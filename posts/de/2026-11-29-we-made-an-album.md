@@ -143,7 +143,7 @@ Nichts. Dies ist einer der beiden Startbeiträge.
   (Recall), die nur den Text, seine Quellen und das [Bewertungsraster](/de/rubric/) sahen. Summen von 35, erst Precision,
   dann Recall: 26 und 24; 25 und 24; 27 und 24; 28 und 25; 29 und 26; 28 und 26; 27 und 26; 29 und 26. Die Schleife
   endete nach drei Runden ohne Verbesserung; die achte Runde, gleichauf mit der fünften und ohne deren eine unbelegte
-  Behauptung, ist der Text oben. Jede Wertung und jede Begründung steht auf der [Wertungstafel](/de/scorecard/).
+  Behauptung, ist der Text oben. Jede Wertung und jede Begründung steht auf der Seite [Precision und Recall](/de/precision-and-recall/).
 - **Nach der Bewertung ergänzt.** Der Film, die Hörlinks und Backprops eine Zeile, die den Film einführt, kamen nach der
   letzten bewerteten Runde hinzu. Sie fügen keine neue Behauptung über die Welt hinzu, also wurde keine neue Runde
   gefahren.

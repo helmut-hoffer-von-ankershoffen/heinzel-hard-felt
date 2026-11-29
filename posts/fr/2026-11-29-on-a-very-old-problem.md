@@ -323,7 +323,7 @@ Rien. Ce billet est l'un des deux billets de lancement.
   28 et 28 ; 30 et 28. Le dixième tour a obtenu la meilleure note et c'est le texte ci-dessus. À partir du cinquième
   tour, les sources sont devenues primaires : la déclaration de la Lean FRO et de la Mathlib Initiative, la page de
   Rubinstein à Waterloo, les fichiers de vérification de Sutherland au MIT et la page du Clay Institute elle-même.
-  Chaque note et sa raison figurent sur le [tableau des notes](/fr/scorecard/).
+  Chaque note et sa raison figurent sur la page [Precision et Recall](/fr/precision-and-recall/).
 - **Coupé.** Un paragraphe de Minimax, une blague qui convertissait le prix en bouteilles à un taux que nous ne
   pouvions pas sourcer, et la phrase « aucune version lisible par une personne n'existe encore », vraie au premier jet
   et devenue fausse le 28 novembre.

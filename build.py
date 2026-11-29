@@ -21,7 +21,7 @@ from typing import NoReturn
 
 import markdown
 
-import broom
+import doom
 import scores
 import timeline
 
@@ -41,7 +41,7 @@ REQUIRED = frozenset({"title", "description", "date", "author", "byline", "tags"
 RESERVED = frozenset(
     {*LANGS, "tags", "posts", "pages", "parts", "images", "about", "rubric", "scorecard", "feed.xml"}
     | {"letters", "corrections", "worry-or-sweep", "privacy", "imprint", "timeline", "data", "tools"}
-    | {"the-box", "sources", "authors", "p-broom"}
+    | {"the-box", "sources", "authors", "p-broom", "p-doom", "team", "precision-and-recall"}
 )
 MAX_TAGS = 3
 # The threshold to print: each judge's total, "grounded" from both, and every criterion.
@@ -473,11 +473,10 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
     purpose = f'<p class="purpose"><strong>{esc(t["purpose_1"])}</strong> {esc(t["purpose_2"])}</p>' if home else ""
     links = [
         ("/", t["latest"]),
-        ("/letters/", t["letters"]),
-        ("/timeline/", t["timeline"]),
         ("/worry-or-sweep/", t["worry_title"]),
-        ("/authors/", t["authors"]),
-        ("/scorecard/", t["scorecard"]),
+        ("/timeline/", t["timeline"]),
+        ("/precision-and-recall/", t["pr_title"]),
+        ("/letters/", t["letters"]),
         ("/about/", t["about"]),
     ]
     current = ' aria-current="page"'
@@ -488,7 +487,7 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
     <a class="cover" href="{pre}/" tabindex="-1" aria-hidden="true"><picture>
       <source type="image/webp" srcset="/images/cover-600.webp">
       <img src="/images/cover-600.jpg" width="600" height="600" alt=""></picture></a>
-    {broom_teaser(ctx)}
+    {doom_teaser(ctx)}
     <div class="mast-text">
       <a class="experiment chip" href="{pre}/about/">{esc(t["experiment"])}</a>
       <{tag} class="masthead-title"><a href="{pre}/">{WORDMARK}</a></{tag}>
@@ -571,14 +570,15 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
     <p>{TITLE}. {esc(t["tagline"])}</p>
     <nav class="foot-group" aria-label="{esc(t["footer_blog"])}">
       <a href="{prefix(ctx.lang)}/">{esc(t["latest"])}</a>
-      <a href="{prefix(ctx.lang)}/timeline/">{esc(t["timeline"])}</a>
       <a href="{prefix(ctx.lang)}/worry-or-sweep/">{esc(t["worry_title"])}</a>
+      <a href="{prefix(ctx.lang)}/timeline/">{esc(t["timeline"])}</a>
+      <a href="{prefix(ctx.lang)}/precision-and-recall/">{esc(t["pr_title"])}</a>
       <a href="{prefix(ctx.lang)}/letters/">{esc(t["letters"])}</a>
-      <a href="{prefix(ctx.lang)}/authors/">{esc(t["authors"])}</a>
-      <a href="{prefix(ctx.lang)}/scorecard/">{esc(t["scorecard"])}</a>
-      <a href="{prefix(ctx.lang)}/rubric/">{esc(t["rubric"])}</a>
       <a href="{prefix(ctx.lang)}/about/">{esc(t["about"])}</a>
+      <a href="{prefix(ctx.lang)}/team/">{esc(t["team_title"])}</a>
       <a href="{prefix(ctx.lang)}/sources/">{esc(t["sources_title"])}</a>
+      <a href="{prefix(ctx.lang)}/rubric/">{esc(t["rubric"])}</a>
+      <a href="{prefix(ctx.lang)}/corrections/">{esc(t["corrections"])}</a>
       <a href="{prefix(ctx.lang)}/tags/">{esc(t["tags"])}</a>
       <a href="{prefix(ctx.lang)}/feed.xml">{esc(t["feed"])}</a>
     </nav>
@@ -622,7 +622,7 @@ def entry(ctx: Ctx, p: Post) -> str:
     <div class="entry-text">
       <h3 class="entry-title"><a href="{p.path(ctx.lang)}">{esc(v.title)}</a></h3>
       <p class="entry-desc">{esc(v.description)}</p>
-      <p class="entry-author">{marks(p)}<span>{author_link(ctx, p, v.author)}</span></p>
+      <p class="entry-author">{author_link(ctx, p, v.author, marks(p))}</p>
       <div class="entry-meta">{chips(ctx, p.tags)}{judges_means(p.slug)}</div>
     </div>
     <a class="entry-picture" href="{p.path(ctx.lang)}" tabindex="-1" aria-hidden="true">{square(p, v.hero_alt)}</a>
@@ -640,7 +640,7 @@ def lead(ctx: Ctx, p: Post) -> str:
     <time class="meta" datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time>{chips(ctx, p.tags)}
     {judges_means(p.slug)}</p>
   <h2 class="lead-title"><a href="{p.path(ctx.lang)}">{esc(v.title)}</a></h2>
-  <p class="byline">{marks(p)}<span class="author">{author_link(ctx, p, v.author)}</span></p>
+  <p class="byline">{author_link(ctx, p, v.author, marks(p))}</p>
   <a class="lead-picture" href="{p.path(ctx.lang)}" tabindex="-1" aria-hidden="true">
     {picture(p, v.hero_alt, "hero-picture", "(min-width: 1100px) 1040px, 100vw")}</a>
   <div class="lead-text">
@@ -695,9 +695,9 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
     {rolling(ctx, "letters", "/letters/", "letters_empty")}
     {rolling_corrections(ctx)}
     <section class="rolling" aria-label="{esc(ctx.t["worry_title"])}">
-      <h2 class="frame-head wos-head">{crab_avatar(30)}
+      <h2 class="frame-head wos-head">{crab_avatar(ctx, 30)}
         <a href="{prefix(ctx.lang)}/worry-or-sweep/">{esc(ctx.t["worry_title"])}</a></h2>
-      {broom_block(ctx, large=False)}
+      {doom_block(ctx, large=False)}
       {wos_rows(ctx, max(WOS, key=lambda e: e["date"])) if WOS else esc(ctx.t["worry_empty"])}
     </section>
   </aside>
@@ -749,11 +749,17 @@ def tr(field: dict[str, str], lang: str) -> str:
     return field.get(lang) or field["en"]
 
 
-def author_link(ctx: Ctx, p: Post, text: str) -> str:
-    """The byline, linked to the author's page when there is one."""
+def team_href(ctx: Ctx, slug: str) -> str:
+    """The address of a member's page on the editorial team."""
+    return f"{prefix(ctx.lang)}/team/{slug}/"
+
+
+def author_link(ctx: Ctx, p: Post, text: str, mark: str = "") -> str:
+    """The byline: the author's felt mark and name, linked to the author's page when there is one."""
+    inner = f'{mark}<span class="author">{esc(text)}</span>'
     if p.author_slug in AUTHORS:
-        return f'<a href="{prefix(ctx.lang)}/authors/{p.author_slug}/">{esc(text)}</a>'
-    return esc(text)
+        return f'<a class="byline-link" href="{team_href(ctx, p.author_slug)}">{inner}</a>'
+    return inner
 
 
 def portrait(a: dict[str, object], size: int = 120) -> str:
@@ -769,76 +775,141 @@ def portrait(a: dict[str, object], size: int = 120) -> str:
 
 
 def author_card(ctx: Ctx, p: Post) -> str:
-    """The small card at the end of an article: portrait, two lines of bio, more by the author."""
+    """The small card at the end of an article: portrait, two lines of bio, more by the author, the team."""
     a = AUTHORS.get(p.author_slug)
     if not a:
         return ""
     bio = tr(a["bio"], ctx.lang)
     short = " ".join(re.split(r"(?<=[.!?。])\s*", bio)[:2])
     more = ctx.t["more_by"].replace("{name}", str(a["name"]))
+    href = team_href(ctx, str(a["slug"]))
     return f"""<aside class="author-card">
-  {portrait(a)}
-  <div><p class="author-card-name">{esc(str(a["name"]))}</p><p>{esc(short)}</p>
-  <p class="read-on"><a href="{prefix(ctx.lang)}/authors/{a["slug"]}/">{esc(more)}</a></p></div>
+  <a class="portrait-link" href="{href}">{portrait(a)}</a>
+  <div><p class="author-card-name"><a href="{href}">{esc(str(a["name"]))}</a></p><p>{esc(short)}</p>
+  <p class="read-on"><a href="{href}">{esc(more)}</a> ·
+  <a href="{prefix(ctx.lang)}/team/">{esc(ctx.t["team_link"])}</a></p></div>
 </aside>"""
 
 
-def authors_index(ctx: Ctx) -> str:
-    """Every author as a card, and the critics apart."""
+def member_card(ctx: Ctx, a: dict[str, object]) -> str:
+    """One member of the editorial team as a card: portrait, name, role in one line; all of it links to the bio."""
+    return (
+        f'<li class="team-card"><a href="{team_href(ctx, str(a["slug"]))}">{portrait(a)}'
+        f'<span class="team-name">{esc(str(a["name"]))}</span></a>'
+        f'<p class="team-role">{esc(tr(a["role"], ctx.lang))}</p></li>'
+    )
+
+
+def team_page(ctx: Ctx) -> str:
+    """The editorial team: the writers, the referees in their box, the crab at the desk, and who is not on it."""
     t = ctx.t
-    cards = "".join(
-        f'<li class="author-tile"><a href="{prefix(ctx.lang)}/authors/{a["slug"]}/">{portrait(a)}'
-        f'<span class="author-tile-name">{esc(str(a["name"]))}</span></a>'
-        f"<p>{esc(tr(a['name_meaning'], ctx.lang))}</p></li>"
-        for a in AUTHORS.values()
+
+    def group(name: str) -> str:
+        return "".join(member_card(ctx, a) for a in AUTHORS.values() if a["group"] == name)
+
+    inner = f"""<p class="team-opening">{esc(t["team_opening"])}</p>
+<section class="team-group" aria-labelledby="team-writers"><h2 id="team-writers">{esc(t["team_writers"])}</h2>
+<ul class="team-cards">{group("writer")}</ul></section>
+<section class="team-group team-referees" aria-labelledby="team-referees">
+<h2 id="team-referees">{esc(t["team_referees"])}</h2>
+<a class="team-box" href="{prefix(ctx.lang)}/precision-and-recall/">{scores.picture_of_the_box("box-photo")}</a>
+<p class="team-note">{esc(t["team_referees_note"])}</p>
+<ul class="team-cards">{group("referee")}</ul></section>
+<section class="team-group team-desk" aria-labelledby="team-desk"><h2 id="team-desk">{esc(t["team_desk"])}</h2>
+<p class="team-note">{esc(t["team_desk_note"])}</p>
+<ul class="team-cards">{group("desk")}</ul></section>
+<p class="team-not">{esc(t["team_not"])} <a href="{prefix(ctx.lang)}/about/">{esc(t["about"])} →</a></p>"""
+    return simple_page(ctx, Head(t["team_title"], t["team_intro"], "/team/"), t["team_intro"], inner)
+
+
+def voices(role: str) -> tuple[str, str, list[str]]:
+    """The model voicing a referee today, since when, and the earlier ones, from the scorecard data."""
+    firsts: dict[str, str] = {}
+    for j in sorted((j for j in CARD.judgings if j.role == role), key=lambda j: (j.date, j.seq)):
+        firsts.setdefault(j.model, j.date)
+    for c in CONCEPT:
+        if c["role"] == role:
+            firsts.setdefault(c["model"], c["date"])
+    if not firsts:
+        return "", "", []
+    latest = max(CARD.judgings, key=lambda j: (j.role == role, j.date, j.seq)).model
+    return latest, firsts[latest], [m for m in firsts if m != latest]
+
+
+def judged_list(ctx: Ctx, role: str, posts: list[Post]) -> str:
+    """Every judging a referee has made, newest first, with the total."""
+    t = ctx.t
+    titles = {p.slug: (p.versions[ctx.lang].title, p.path(ctx.lang)) for p in posts}
+    rows = []
+    for j in sorted((j for j in CARD.judgings if j.role == role), key=lambda j: (j.date, j.seq), reverse=True):
+        title, href = titles.get(j.post, (j.post, f"{prefix(ctx.lang)}/precision-and-recall/"))
+        rows.append(
+            f'<li><span class="meta">{esc(t["pr_kind_article"])} · {esc(j.date)} · rubric v{esc(j.rubric)}</span> '
+            f'<a href="{href}">{esc(title)}</a> <span class="num">{j.total}/35</span></li>'
+        )
+    concept_href = f"{prefix(ctx.lang)}/precision-and-recall/#concept"
+    rows.extend(
+        f'<li><span class="meta">{esc(t["pr_kind_concept"])} · {esc(c["date"])} · rubric v{esc(str(c["rubric"]))}'
+        f'</span> <a href="{concept_href}">{esc(t["concept_title"])}</a> <span class="num">{c["total"]}/30</span></li>'
+        for c in CONCEPT
+        if c["role"] == role
     )
-    critics = (
-        f'<li class="author-tile"><a href="{prefix(ctx.lang)}/the-box/">{scores.avatar("precision", 120)}'
-        f'<span class="author-tile-name">{esc(t["role_precision"])}</span></a></li>'
-        f'<li class="author-tile"><a href="{prefix(ctx.lang)}/the-box/">{scores.avatar("recall", 120)}'
-        f'<span class="author-tile-name">{esc(t["role_recall"])}</span></a></li>'
-    )
-    inner = f"""<ul class="author-tiles">{cards}</ul>
-<h2>{esc(t["the_critics"])}</h2>
-<ul class="author-tiles">{critics}</ul>"""
-    return simple_page(ctx, Head(t["authors"], t["authors_intro"], "/authors/"), t["authors_intro"], inner)
+    return f'<ul class="judged">{"".join(rows)}</ul>'
+
+
+def voice_line(ctx: Ctx, role: str) -> str:
+    """'Voiced by … since …. Earlier voices: …' in small print."""
+    model, since, earlier = voices(role)
+    if not model:
+        return ""
+    when = long_date(date.fromisoformat(since), ctx.lang)
+    rest = ctx.t["pr_earlier"].format(list=", ".join(earlier)) if earlier else ctx.t["pr_earlier_none"]
+    return f"{esc(ctx.t['pr_voiced'].format(model=model, date=when))} {esc(rest)}"
 
 
 def author_page(ctx: Ctx, a: dict[str, object], posts: list[Post]) -> str:
-    """One author: portrait, what the name means, a short bio, and the articles."""
+    """One member of the team: portrait, what the name means, the bio, and the work: articles, judgings or editions."""
     t = ctx.t
-    slugs = {a["slug"], *a.get("members", [])}
+    slug = str(a["slug"])
+    slugs = {slug, *a.get("members", [])}
     mine = [
         p
         for p in posts
         if p.author_slug in slugs
-        or (
-            a["slug"] in AUTHORS
-            and p.author_slug == "latent-heinzels"
-            and a["slug"] in AUTHORS["latent-heinzels"].get("members", [])
-        )
+        or (p.author_slug == "latent-heinzels" and slug in AUTHORS["latent-heinzels"].get("members", []))
     ]
-    items = "\n".join(entry(ctx, p) for p in mine)
     members = ""
     if a.get("members"):
-        links = ", ".join(
-            f'<a href="{prefix(ctx.lang)}/authors/{m}/">{esc(str(AUTHORS[m]["name"]))}</a>' for m in a["members"]
-        )
+        links = ", ".join(f'<a href="{team_href(ctx, m)}">{esc(str(AUTHORS[m]["name"]))}</a>' for m in a["members"])
         members = f'<p><b>{esc(t["members"])}:</b> {links}. <a href="{BAND}/">latent-heinzels.heinzel.team</a></p>'
-    listing = f'<ol class="entries">{items}</ol>' if mine else f'<p class="empty">{esc(t["no_posts"])}</p>'
-    if a["slug"] == "the-crab":
+    small = ""
+    if a["group"] == "desk":
+        heading = t["crab_editions"]
         eds = "".join(
             f'<li><a href="{prefix(ctx.lang)}/worry-or-sweep/">'
-            f"{long_date(date.fromisoformat(ed['date']), ctx.lang)}</a></li>"
+            f"{long_date(date.fromisoformat(ed['date']), ctx.lang)}</a> · "
+            f"{round(doom.value(ed) * 100)}%</li>"
             for ed in sorted(WOS, key=lambda e: e["date"], reverse=True)
         )
         listing = f'<ul class="corrections">{eds}</ul>'
+        title = t["crab_title"]
+    elif a["group"] == "referee":
+        heading = t["pr_judged_head"]
+        listing = judged_list(ctx, slug, posts)
+        small = f'<p class="smallprint">{voice_line(ctx, slug)} {esc(t["pr_fictional"])}</p>'
+        title = str(a["name"])
+    else:
+        heading = t["articles_by"]
+        items = "\n".join(entry(ctx, p) for p in mine)
+        listing = f'<ol class="entries">{items}</ol>' if mine else f'<p class="empty">{esc(t["no_posts"])}</p>'
+        title = str(a["name"])
     inner = f"""<div class="author-head">{portrait(a, 200)}
 <div><p class="frame-head">{esc(t["name_means"])}</p><p class="name-meaning">{esc(tr(a["name_meaning"], ctx.lang))}</p>
-<p>{esc(tr(a["bio"], ctx.lang))}</p>{members}</div></div>
-<h2 class="contents-head">{esc(t["crab_editions"] if a["slug"] == "the-crab" else t["articles_by"])}</h2>
-{listing}"""
-    head = Head(str(a["name"]), tr(a["bio"], ctx.lang), f"/authors/{a['slug']}/")
+<p>{esc(tr(a["bio"], ctx.lang))}</p>{members}{small}</div></div>
+<h2 class="contents-head">{esc(heading)}</h2>
+{listing}
+<p class="read-on"><a href="{prefix(ctx.lang)}/team/">{esc(t["team_link"])}</a></p>"""
+    head = Head(title, tr(a["bio"], ctx.lang), f"/team/{slug}/")
     return simple_page(ctx, head, "", inner)
 
 
@@ -851,7 +922,7 @@ def wos_rows(ctx: Ctx, edition: dict[str, object], limit: int = 0) -> str:
             f'<li class="wos-row wos-{e["verdict"]}"><span class="wos-source">{esc(e["source"])} · '
             f"{long_date(date.fromisoformat(e['date']), ctx.lang)}</span>"
             f'<a class="wos-headline" href="{esc(e["url"])}" rel="noopener" lang="en">{esc(e["headline"])}</a>'
-            f'<span class="wos-verdict">{crab_avatar(26)}<span class="chip">{esc(verdict)}</span></span>'
+            f'<span class="wos-verdict">{crab_avatar(ctx, 26)}<span class="chip">{esc(verdict)}</span></span>'
             f'<span class="wos-line">{esc(tr(e["line"], ctx.lang))}</span></li>'
         )
     return f'<ol class="wos">{"".join(rows)}</ol>'
@@ -863,7 +934,7 @@ def wos_page(ctx: Ctx) -> str:
     editions = "".join(
         f'<section class="wos-edition"><h2>{long_date(date.fromisoformat(ed["date"]), ctx.lang)}</h2>'
         f'<p class="wos-intro">{esc(tr(ed["intro"], ctx.lang))}</p>{wos_rows(ctx, ed)}'
-        f'<p class="meta"><a href="{prefix(ctx.lang)}/authors/the-crab/">{esc(t["wos_by"])}</a> · '
+        f'<p class="meta"><a href="{team_href(ctx, "the-crab")}">{esc(t["wos_by"])}</a> · '
         f'<a href="{prefix(ctx.lang)}/sources/">{esc(t["sources_title"])}</a></p></section>'
         for ed in sorted(WOS, key=lambda e: e["date"], reverse=True)
     )
@@ -872,87 +943,112 @@ def wos_page(ctx: Ctx) -> str:
   sizes="(min-width: 1100px) 1040px, 100vw">
   <img src="/images/crab-at-work-1360.jpg" width="1360" height="768" alt="{esc(t["crab_alt"])}"></picture>
   <figcaption>{esc(t["crab_caption"])}</figcaption></figure>
-{broom_block(ctx, large=True)}
-<p class="wos-rule">{crab_avatar(48)} {esc(t["wos_rule"])}</p>"""
+{doom_block(ctx, large=True)}
+{doom_grounding(ctx)}
+<p class="wos-rule">{crab_avatar(ctx, 48)} {esc(t["wos_rule"])}</p>"""
     head = Head(t["worry_title"], t["worry_intro"], "/worry-or-sweep/")
     return simple_page(ctx, head, t["worry_intro"], header + editions)
 
 
-def broom_reading(ctx: Ctx, edition: dict[str, object], *, today: bool = True) -> str:
-    """'3 of 5 swept today', or with the edition's date."""
-    swept, total = broom.ratio(edition)
+DOOM_SOURCE = (
+    "https://www.abc.net.au/news/2023-07-15/whats-your-pdoom-ai-researchers-worry-catastrophe/102591340",
+    (
+        "Ange Lavoipierre, \u201c\u2018What\u2019s your p(doom)?\u2019 How AI could be learning a deceptive trick "
+        "with apocalyptic potential\u201d, ABC News (Australia), 15 July 2023"
+    ),
+)
+
+
+def doom_reading(ctx: Ctx, edition: dict[str, object], *, today: bool = True) -> str:
+    """'2 of today's 5 headlines worried the crab', or with the edition's date."""
+    worried, total = doom.ratio(edition)
     when = long_date(date.fromisoformat(edition["date"]), ctx.lang)
-    if today:
-        return ctx.t["broom_today"].replace("{n}", str(swept)).replace("{total}", str(total))
-    return ctx.t["broom_line"].replace("{n}", str(swept)).replace("{total}", str(total)).replace("{date}", when)
+    key = "doom_today" if today else "doom_line"
+    return ctx.t[key].replace("{n}", str(worried)).replace("{total}", str(total)).replace("{date}", when)
 
 
-def broom_block(ctx: Ctx, *, large: bool) -> str:
-    """The p(broom) dial with its reading and caption; on the large version also the trend."""
+def doom_grounding(ctx: Ctx) -> str:
+    """Two plain sentences on where the name comes from, with a numbered note."""
+    url, title = DOOM_SOURCE
+    return f"""<div class="doom-ground"><p>{esc(ctx.t["doom_ground_1"])}<sup class="cite"><a href="#doom-note-1"
+  id="doom-ref-1">1</a></sup> {esc(ctx.t["doom_ground_2"])}</p>
+<ol class="references doom-notes" aria-label="{esc(ctx.t["doom_notes"])}"><li id="doom-note-1"><a href="{url}"
+  rel="noopener" lang="en">{esc(title)}</a></li></ol></div>"""
+
+
+def doom_block(ctx: Ctx, *, large: bool) -> str:
+    """The p(doom) dial with its reading and caption; on the large version also the trend."""
     if not WOS:
         return ""
     ed = max(WOS, key=lambda e: e["date"])
-    pct = round(broom.value(ed) * 100)
+    v = doom.value(ed)
     t = ctx.t
     trend = ""
     if large:
-        trend = f"""<figure class="figure broom-trend">{broom.trend(WOS, t)}</figure>
-<p class="box-links"><a href="{prefix(ctx.lang)}/p-broom/">{esc(t["broom_more"])} →</a></p>"""
-    return f"""<div class="broom{" broom-large" if large else ""}">
-  {broom.dial(ed, t["broom_dial_alt"], mini=not large)}
-  <p class="broom-read"><span class="broom-name">p(broom)</span> <span class="broom-num">{pct}%</span>
-  <span class="broom-count">{esc(broom_reading(ctx, ed, today=False))}</span></p>
-  <p class="broom-caption"><a href="{prefix(ctx.lang)}/p-broom/">{esc(t["broom_caption"])}</a></p>
+        trend = f"""<figure class="figure doom-trend">{doom.trend(WOS, t)}</figure>
+<p class="box-links"><a href="{prefix(ctx.lang)}/p-doom/">{esc(t["doom_more"])} →</a></p>"""
+    return f"""<div class="doom doom-{doom.band(v)}{" doom-large" if large else ""}">
+  {doom.dial(ed, t["doom_dial_alt"], mini=not large)}
+  <p class="doom-read"><span class="doom-name">p(doom)</span> <span class="doom-num">{round(v * 100)}%</span>
+  <span class="doom-count">{esc(doom_reading(ctx, ed, today=False))}</span></p>
+  <p class="doom-caption"><a href="{prefix(ctx.lang)}/p-doom/">{esc(t["doom_caption"])}</a></p>
   {trend}
 </div>"""
 
 
-def broom_teaser(ctx: Ctx) -> str:
-    """The small p(broom) label in the masthead."""
+def doom_teaser(ctx: Ctx) -> str:
+    """The small p(doom) label in the masthead: the dial, the number, what it is, and a link to the explanation."""
     if not WOS:
         return ""
     ed = max(WOS, key=lambda e: e["date"])
-    pct = round(broom.value(ed) * 100)
-    return f"""<a class="broom-teaser" href="{prefix(ctx.lang)}/worry-or-sweep/">
-  {broom.dial(ed, ctx.t["broom_dial_alt"], mini=True)}
-  <span class="teaser-text"><span class="broom-name">p(broom)</span> <span class="broom-num">{pct}%</span>
-  <span class="teaser-line">· {esc(broom_reading(ctx, ed))}</span>
-  <span class="teaser-explain">{esc(ctx.t["broom_explain"])}</span></span>
-</a>"""
+    v = doom.value(ed)
+    pre = prefix(ctx.lang)
+    return f"""<div class="doom-teaser doom-{doom.band(v)}">
+  <a class="teaser-dial" href="{pre}/worry-or-sweep/" tabindex="-1" aria-hidden="true">
+    {doom.dial(ed, ctx.t["doom_dial_alt"], mini=True)}</a>
+  <p class="teaser-text"><a href="{pre}/worry-or-sweep/"><span class="doom-name">p(doom)</span>
+  <span class="doom-num">{round(v * 100)}%</span></a>
+  <span class="teaser-line">{esc(doom_reading(ctx, ed))}</span>
+  <a class="teaser-what" href="{pre}/p-doom/">{esc(ctx.t["doom_what"])}</a></p>
+</div>"""
 
 
-def broom_page(ctx: Ctx) -> str:
-    """p(broom) over time: the trend, the pile, every edition, the method and the data."""
+def doom_page(ctx: Ctx) -> str:
+    """p(doom) over time: the grounding, the trend, the pile, every edition, the method and the data."""
     t = ctx.t
     rows = "".join(
         f"<tr><td>{long_date(date.fromisoformat(e['date']), ctx.lang)}</td>"
-        f'<td class="num">{round(broom.value(e) * 100)}%</td>'
-        f'<td class="num">{broom.ratio(e)[0]}</td><td class="num">{broom.ratio(e)[1] - broom.ratio(e)[0]}</td>'
+        f'<td class="num doom-{doom.band(doom.value(e))}">{round(doom.value(e) * 100)}%</td>'
+        f'<td class="num">{doom.ratio(e)[0]}</td><td class="num">{doom.ratio(e)[1] - doom.ratio(e)[0]}</td>'
         f"<td>{esc(', '.join(x['source'] for x in e['entries']))}</td></tr>"
         for e in sorted(WOS, key=lambda e: e["date"], reverse=True)
     )
-    method = "".join(f"<p>{esc(t[k])}</p>" for k in ("broom_method_1", "broom_method_2", "broom_method_3"))
-    inner = f"""{broom_block(ctx, large=False)}
-<figure class="figure">{broom.trend(WOS, t, large=True)}</figure>
+    method = "".join(f"<p>{esc(t[k])}</p>" for k in ("doom_method_1", "doom_method_2", "doom_method_3", "doom_bands"))
+    inner = f"""{doom_block(ctx, large=False)}
+{doom_grounding(ctx)}
+<figure class="figure">{doom.trend(WOS, t, large=True)}</figure>
 <h2>{esc(t["pile_title"])}</h2>
-<figure class="figure">{broom.pile(WOS, t)}<figcaption>{esc(t["pile_caption"])}</figcaption></figure>
+<figure class="figure">{doom.pile(WOS, t)}<figcaption>{esc(t["pile_caption"])}</figcaption></figure>
 <div class="table-wrap"><table class="scores-table"><thead><tr><th>{esc(t["col_date"])}</th>
-<th class="num">p(broom)</th><th class="num">{esc(t["col_swept"])}</th>
-<th class="num">{esc(t["col_worried"])}</th><th>{esc(t["col_sources"])}</th></tr></thead>
+<th class="num">p(doom)</th><th class="num">{esc(t["col_worried"])}</th>
+<th class="num">{esc(t["col_swept"])}</th><th>{esc(t["col_sources"])}</th></tr></thead>
 <tbody>{rows}</tbody></table></div>
 <p class="empty">{esc(t["too_few"])}</p>
-<h2>{esc(t["broom_method"])}</h2>
+<h2>{esc(t["doom_method"])}</h2>
 {method}
-<p>{esc(t["broom_data"])} <a href="/p-broom.json">p-broom.json</a></p>"""
-    head = Head(t["broom_page_title"], t["broom_page_intro"], "/p-broom/")
-    return simple_page(ctx, head, t["broom_page_intro"], inner)
+<p>{esc(t["doom_data"])} <a href="/p-doom.json">p-doom.json</a></p>
+<p class="wos-rule">{crab_avatar(ctx, 48)}
+<a href="{prefix(ctx.lang)}/worry-or-sweep/">{esc(t["worry_title"])} →</a></p>"""
+    head = Head(t["doom_page_title"], t["doom_page_intro"], "/p-doom/")
+    return simple_page(ctx, head, t["doom_page_intro"], inner)
 
 
-def crab_avatar(size: int = 32) -> str:
-    """The crab's small felt portrait."""
+def crab_avatar(ctx: Ctx, size: int = 32) -> str:
+    """The crab's small felt portrait, linked to her page on the team."""
     return (
-        f'<picture class="avatar crab-avatar"><source type="image/webp" srcset="/images/crab-240.webp">'
-        f'<img src="/images/crab-240.jpg" width="{size}" height="{size}" alt="The crab" loading="lazy"></picture>'
+        f'<a class="avatar-link" href="{team_href(ctx, "the-crab")}"><picture class="avatar crab-avatar">'
+        f'<source type="image/webp" srcset="/images/crab-240.webp"><img src="/images/crab-240.jpg" width="{size}" '
+        f'height="{size}" alt="The crab" loading="lazy"></picture></a>'
     )
 
 
@@ -983,9 +1079,10 @@ def labels(ctx: Ctx) -> dict[str, str]:
     """The interface strings plus the links the score figures need, in the page's language."""
     pre = prefix(ctx.lang)
     return ctx.t | {
-        "scorecard_href": f"{pre}/scorecard/",
+        "scorecard_href": f"{pre}/precision-and-recall/",
         "rubric_href": f"{pre}/rubric/",
-        "the_box_href": f"{pre}/the-box/",
+        "the_box_href": f"{pre}/precision-and-recall/",
+        "team_href": f"{pre}/team/",
     }
 
 
@@ -1088,7 +1185,7 @@ def post_page(ctx: Ctx, p: Post) -> str:
 <article class="post">
   <header class="post-head">
     <h1 class="post-title">{esc(v.title)}</h1>
-    <p class="byline">{marks(p)}<span class="author">{author_link(ctx, p, v.author)}</span></p>
+    <p class="byline">{author_link(ctx, p, v.author, marks(p))}</p>
     <p class="affiliation">{esc(v.byline)}</p>
     <p class="post-meta"><time class="meta" datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time></p>
     {chips(ctx, p.tags)}
@@ -1205,9 +1302,10 @@ def about_page(ctx: Ctx) -> str:
     <div class="stitch" aria-hidden="true"></div>
   </header>
   <div class="post-body">
+<p class="team-first"><a href="{prefix(ctx.lang)}/team/">{esc(ctx.t["team_link"])} →</a></p>
 {render(source, ctx.lang, [])}
 <p class="concept-line">{esc(ctx.t["concept_about"])}
-<a href="{prefix(ctx.lang)}/the-box/">{esc(ctx.t["the_box_title"])} →</a></p>
+<a href="{prefix(ctx.lang)}/precision-and-recall/#concept">{esc(ctx.t["pr_title"])} →</a></p>
   </div>
   <p class="back"><a href="{prefix(ctx.lang)}/">{esc(ctx.t["all_posts"])}</a></p>
 </article>
@@ -1339,18 +1437,45 @@ def score_detail(ctx: Ctx, p: Post) -> str:
 <h3><a href="{p.path(ctx.lang)}">{esc(v.title)}</a> <span class="verdict">{esc(verdict)}</span></h3>
 <p class="reasons-note">{esc(t["reasons_note"])}</p>
 <div class="table-wrap" lang="en"><table class="scores-table reasons-table">
-<thead><tr><th></th><th class="num" colspan="2">{esc(t["role_precision"])}</th>
-<th class="num" colspan="2">{esc(t["role_recall"])}</th></tr></thead>
+<thead><tr><th></th><th class="num" colspan="2">{critic_head(ctx, "precision")}</th>
+<th class="num" colspan="2">{critic_head(ctx, "recall")}</th></tr></thead>
 <tbody>{rows}</tbody></table></div>
 {totals}
 {hist_html}
 </section>"""
 
 
-def scorecard_page(ctx: Ctx, posts: list[Post]) -> str:
-    """The scorecard: every post's latest means per judge, the figure over time, the method and the caveats."""
+def critic_head(ctx: Ctx, role: str) -> str:
+    """A column head: the critic's portrait and name, linked to his page."""
+    return f'{scores.avatar(role, 32, labels(ctx))} <a href="{team_href(ctx, role)}">{esc(ctx.t["role_" + role])}</a>'
+
+
+def pr_card(ctx: Ctx, role: str) -> str:
+    """One referee as a card: portrait, name, the card line, the voice, the bio link."""
+    a = AUTHORS[role]
+    href = team_href(ctx, role)
+    return f"""<div class="pr-card"><a class="portrait-link" href="{href}">{portrait(a, 120)}</a>
+<div><h3><a href="{href}">{esc(str(a["name"]))}</a></h3><p class="pr-line">{esc(tr(a["role"], ctx.lang))}</p>
+<p class="smallprint">{voice_line(ctx, role)}</p>
+<p class="read-on"><a href="{href}">{esc(ctx.t["pr_bio"])}</a></p></div></div>"""
+
+
+def exchange_html(ctx: Ctx, take: dict[str, object]) -> str:
+    """One dated exchange of the two on the whole blog."""
+    lines = take["lines"].get(ctx.lang) or take["lines"]["en"]
+    rows = "".join(
+        f'<div class="line line-{who.lower()}">{scores.avatar(who.lower(), 36, labels(ctx))}<p><span class="speaker">'
+        f"{esc(ctx.t['role_' + who.lower()])}</span> {esc(text)}</p></div>"
+        for who, text in lines
+    )
+    dateline = ctx.t["take_dateline"].format(date=take["date"], n=take["articles"])
+    return f'<div class="exchange">{rows}</div><p class="dateline">{esc(dateline)}</p>'
+
+
+def pr_page(ctx: Ctx, posts: list[Post]) -> str:
+    """Precision and Recall: the two in their box, what they judge, their take, the concept, every score, the method."""
     t = ctx.t
-    head_cells = "".join(f'<th class="num">{esc(t["role_" + r])}</th>' for r in ("precision", "recall"))
+    head_cells = "".join(f'<th class="num">{critic_head(ctx, r)}</th>' for r in ("precision", "recall"))
     table = f"""<div class="table-wrap"><table class="scores-table">
 <thead><tr><th>{esc(t["sc_post"])}</th><th></th>{head_cells}<th class="num">{esc(t["sc_sources"])}</th>
 <th class="num">{esc(t["sc_notes"])}</th><th class="num">{esc(t["sc_corrections"])}</th></tr></thead>
@@ -1361,56 +1486,29 @@ def scorecard_page(ctx: Ctx, posts: list[Post]) -> str:
     method = "".join(
         f"<p>{esc(t[k].format(rubric=CARD.rubric))}</p>" for k in ("sc_method_1", "sc_method_2", "sc_method_3")
     )
-    details = "".join(score_detail(ctx, p) for p in posts)
-    inner = f"""{table}
-{details}
-{concept(ctx)}
+    judges = "".join(f"<li>{esc(t[k])}</li>" for k in ("pr_judge_1", "pr_judge_2", "pr_judge_3"))
+    earlier = "".join(exchange_html(ctx, take) for take in reversed(TAKES[:-1]))
+    earlier_html = f"<h2>{esc(t['what_before'])}</h2>{earlier}" if earlier else ""
+    inner = f"""<figure class="hero box-hero">{scores.picture_of_the_box("box-photo")}</figure>
+<div class="pr-cards">{pr_card(ctx, "precision")}{pr_card(ctx, "recall")}</div>
+<p class="team-first"><a href="{prefix(ctx.lang)}/team/">{esc(t["team_link"])} →</a></p>
+<h2>{esc(t["pr_judge_head"])}</h2>
+<ul class="pr-judges">{judges}</ul>
+<h2>{esc(t["pr_take_head"])}</h2>
+{exchange_html(ctx, TAKES[-1])}
+<div id="concept">{concept(ctx)}</div>
+<h2 id="scores">{esc(t["pr_scores_head"])}</h2>
+{table}
+{"".join(score_detail(ctx, p) for p in posts)}
 <h2>{esc(t["sc_over_time"])}</h2>
 {figure}
+{earlier_html}
 <h2>{esc(t["sc_method"])}</h2>
 {method}
-<p><a href="{prefix(ctx.lang)}/rubric/">{esc(t["rubric"])}</a></p>
+<p><a href="{prefix(ctx.lang)}/rubric/">{esc(t["rubric_link"])} →</a></p>
 <h2>{esc(t["sc_caveats"])}</h2>
 <p>{esc(t["sc_caveat"])}</p>"""
-    return simple_page(
-        ctx, Head(t["scorecard_title"], t["scorecard_intro"], "/scorecard/"), t["scorecard_intro"], inner
-    )
-
-
-def critic(t: dict[str, str], role: str) -> str:
-    """One critic's portrait and introduction."""
-    return (
-        f'<div class="critic">{scores.avatar(role, 96)}<h2>{esc(t["role_" + role])}</h2>'
-        f"<p>{esc(t['the_box_' + role])}</p></div>"
-    )
-
-
-def the_box_page(ctx: Ctx) -> str:
-    """Precision and Recall: who they are, and everything they have said about the blog as a whole."""
-    t = ctx.t
-    takes = ""
-    for take in reversed(TAKES):
-        lines = take["lines"].get(ctx.lang) or take["lines"]["en"]
-        rows = "".join(
-            f'<div class="line line-{who.lower()}">{scores.avatar(who.lower(), 36)}<p><span class="speaker">'
-            f"{esc(t['role_' + who.lower()])}</span> {esc(text)}</p></div>"
-            for who, text in lines
-        )
-        dateline = t["take_dateline"].format(date=take["date"], n=take["articles"])
-        takes += f'<div class="exchange">{rows}</div><p class="dateline">{esc(dateline)}</p>'
-    inner = f"""<figure class="hero box-hero">{scores.picture_of_the_box("box-photo")}</figure>
-<div class="critics">
-  {critic(t, "precision")}
-  {critic(t, "recall")}
-</div>
-<p>{esc(t["the_box_more"])}</p>
-{concept(ctx)}
-<h2>{esc(t["what_before"])}</h2>
-{takes}
-<p class="box-links"><a href="{prefix(ctx.lang)}/scorecard/">{esc(t["all_scores"])} →</a>
-<a href="{prefix(ctx.lang)}/rubric/">{esc(t["rubric_link"])} →</a></p>"""
-    head = Head(t["the_box_title"], t["the_box_intro"], "/the-box/")
-    return simple_page(ctx, head, t["the_box_intro"], inner)
+    return simple_page(ctx, Head(t["pr_title"], t["pr_intro"], "/precision-and-recall/"), t["pr_intro"], inner)
 
 
 ROLLING = (
@@ -1496,8 +1594,41 @@ def sitemap(rests: list[tuple[str, str]]) -> str:
     )
 
 
+CHARACTER_IMG = re.compile(r'<img src="/images/(?:authors/([a-z-]+)|(crab|precision|recall)-240)\.jpg"')
+
+
+def check_avatars(rel: str, text: str) -> None:
+    """Fail when a character's portrait is rendered without a link, except on that character's own page."""
+    depth, pos = 0, 0
+    for m in re.finditer(r"<a[\s>]|</a>|" + CHARACTER_IMG.pattern, text):
+        token = m.group(0)
+        if token.startswith("</a"):
+            depth -= 1
+        elif token.startswith("<a"):
+            depth += 1
+        elif depth <= 0:
+            slug = m.group(1) or {"crab": "the-crab"}.get(m.group(2), m.group(2))
+            if f"/team/{slug}/" not in rel:
+                fail(rel, f"the portrait of {slug} is not a link (near character {m.start() - pos})")
+
+
+def redirect(rel: str, to: str) -> None:
+    """A stub at an old address that sends the reader to the new one."""
+    write(
+        rel,
+        f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Moved</title>
+<meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{SITE}{to}">
+<meta name="robots" content="noindex"></head>
+<body><p>This page has moved: <a href="{to}">{to}</a></p></body></html>
+""",
+    )
+
+
 def write(rel: str, text: str) -> None:
     """Write one generated file and mark each new directory on its way as built, so the next build can clear it."""
+    if rel.endswith(".html"):
+        check_avatars(rel, text)
     path = ROOT / rel.lstrip("/")
     path.parent.mkdir(parents=True, exist_ok=True)
     d = path.parent
@@ -1514,6 +1645,35 @@ def clear() -> None:
             shutil.rmtree(d)
 
 
+def write_doom_data() -> None:
+    """p-doom.json, and a note at the old p-broom.json address."""
+    data = [
+        {
+            "date": e["date"],
+            "p_doom": round(doom.value(e), 4),
+            "worried": doom.ratio(e)[0],
+            "sorted": doom.ratio(e)[1],
+            "headlines": [{k: x[k] for k in ("source", "date", "headline", "url", "verdict")} for x in e["entries"]],
+        }
+        for e in sorted(WOS, key=lambda e: e["date"])
+    ]
+    note = "p(doom) = worried / sorted; the share of the day's headlines the crab filed under worry."
+    payload = {"licence": "CC BY 4.0", "definition": note, "editions": data}
+    write("/p-doom.json", json.dumps(payload, ensure_ascii=False, indent=1) + "\n")
+    moved = {"moved_to": f"{SITE}/p-doom.json", "note": "p(broom) is now p(doom), inverted: worried / sorted."}
+    write("/p-broom.json", json.dumps(moved, indent=1) + "\n")
+
+
+MOVED = (
+    ("/scorecard/", "/precision-and-recall/"),
+    ("/the-box/", "/precision-and-recall/"),
+    ("/p-broom/", "/p-doom/"),
+    ("/authors/", "/team/"),
+    *((f"/authors/{slug}/", f"/team/{slug}/") for slug in ("token", "epoch", "backprop", "bit", "latent-heinzels")),
+    ("/authors/the-crab/", "/team/the-crab/"),
+)
+
+
 def main() -> None:
     """Build every page in every language."""
     vocabulary = load_tags()
@@ -1526,21 +1686,20 @@ def main() -> None:
         ("/tags/", ""),
         ("/about/", ""),
         ("/rubric/", ""),
-        ("/scorecard/", ""),
+        ("/precision-and-recall/", ""),
         ("/letters/", ""),
         ("/corrections/", ""),
         ("/worry-or-sweep/", ""),
-        ("/the-box/", ""),
         ("/sources/", ""),
-        ("/p-broom/", ""),
-        ("/authors/", ""),
+        ("/p-doom/", ""),
+        ("/team/", ""),
         ("/privacy/", ""),
         ("/imprint/", ""),
         ("/timeline/", TIMELINE.events[-1].date.isoformat() if TIMELINE.events else ""),
     ]
     rests += [(f"/{p.slug}/", p.date.isoformat()) for p in posts]
     rests += [(f"/tags/{t}/", "") for t in vocabulary]
-    rests += [(f"/authors/{a}/", "") for a in AUTHORS]
+    rests += [(f"/team/{a}/", "") for a in AUTHORS]
     for lang in LIVE:
         ctx = Ctx(lang=lang, t=chrome[lang], tags=vocabulary)
         pre = prefix(lang)
@@ -1550,7 +1709,7 @@ def main() -> None:
         write(f"{pre}/tags/index.html", tag_index(ctx, posts))
         write(f"{pre}/about/index.html", about_page(ctx))
         write(f"{pre}/rubric/index.html", rubric_page(ctx))
-        write(f"{pre}/scorecard/index.html", scorecard_page(ctx, posts))
+        write(f"{pre}/precision-and-recall/index.html", pr_page(ctx, posts))
         link_timeline(posts, lang)
         write(f"{pre}/timeline/index.html", timeline_page(ctx))
         for key, path, intro, empty in ROLLING:
@@ -1561,13 +1720,14 @@ def main() -> None:
                 inner = f'<p class="empty">{linkify(ctx, ctx.t["letters_empty"])}</p>'
             head = Head(ctx.t[key], ctx.t[intro], f"/{path}/")
             write(f"{pre}/{path}/index.html", simple_page(ctx, head, ctx.t[intro], inner))
-        write(f"{pre}/the-box/index.html", the_box_page(ctx))
         write(f"{pre}/worry-or-sweep/index.html", wos_page(ctx))
         write(f"{pre}/sources/index.html", sources_page(ctx))
-        write(f"{pre}/p-broom/index.html", broom_page(ctx))
-        write(f"{pre}/authors/index.html", authors_index(ctx))
+        write(f"{pre}/p-doom/index.html", doom_page(ctx))
+        write(f"{pre}/team/index.html", team_page(ctx))
         for a in AUTHORS.values():
-            write(f"{pre}/authors/{a['slug']}/index.html", author_page(ctx, a, posts))
+            write(f"{pre}/team/{a['slug']}/index.html", author_page(ctx, a, posts))
+        for old, new in MOVED:
+            redirect(f"{pre}{old}index.html", f"{pre}{new}")
         for name in ("privacy", "imprint"):
             write(f"{pre}/{name}/index.html", legal_page(ctx, name))
         for tag in vocabulary.values():
@@ -1577,17 +1737,7 @@ def main() -> None:
     write("/timeline.json", timeline.as_json(TIMELINE, SITE))
     write("/404.html", not_found(Ctx(lang="en", t=chrome["en"], tags=vocabulary)))
     write("/sitemap.xml", sitemap(rests))
-    data = [
-        {
-            "date": e["date"],
-            "p_broom": round(broom.value(e), 4),
-            "swept": broom.ratio(e)[0],
-            "sorted": broom.ratio(e)[1],
-            "headlines": [{k: x[k] for k in ("source", "date", "headline", "url", "verdict")} for x in e["entries"]],
-        }
-        for e in sorted(WOS, key=lambda e: e["date"])
-    ]
-    write("/p-broom.json", json.dumps({"licence": "CC BY 4.0", "editions": data}, ensure_ascii=False, indent=1) + "\n")
+    write_doom_data()
     write("/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     write("/CNAME", "hard-felt.heinzel.team\n")
     write("/.nojekyll", "")

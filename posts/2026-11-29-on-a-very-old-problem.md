@@ -313,7 +313,7 @@ Nothing. This is one of the two launch posts.
   Precision then Recall: 27 and 27; 28 and 27; 27 and 27; 26 and 27; 28 and 28; 29 and 27; 29 and 28; 28 and 28;
   28 and 28; 30 and 28. The tenth round scored best and is the text above. From the fifth round on, the sources
   became primary: the Lean FRO and Mathlib statement, Rubinstein's Waterloo page, Sutherland's MIT verification files
-  and the Clay Institute's own page. Every score and reason is on the [scorecard](/scorecard/).
+  and the Clay Institute's own page. Every score and reason is on the [Precision and Recall page](/precision-and-recall/).
 - **Cut.** A paragraph by Minimax, a joke that turned the prize money into bottles at a price we could not source, and
   the sentence "no version a person can read exists yet", which was true on the first draft and stopped being true
   on 28 November.

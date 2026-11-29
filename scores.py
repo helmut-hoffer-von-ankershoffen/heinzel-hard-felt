@@ -178,13 +178,16 @@ def time_figure(history: list[Judging], labels: dict[str, str]) -> str:
     return "".join(out)
 
 
-def avatar(role: str, size: int = 44) -> str:
-    """A critic's small felt portrait."""
+def avatar(role: str, size: int = 44, labels: dict[str, str] | None = None) -> str:
+    """A critic's small felt portrait, linked to his page on the editorial team when the labels give the address."""
     name = "Precision" if role == "precision" else "Recall"
-    return (
+    pic = (
         f'<picture class="avatar avatar-{role}"><source type="image/webp" srcset="/images/{role}-240.webp">'
         f'<img src="/images/{role}-240.jpg" width="{size}" height="{size}" alt="{name}" loading="lazy"></picture>'
     )
+    if labels and "team_href" in labels:
+        return f'<a class="avatar-link" href="{labels["team_href"]}{role}/">{pic}</a>'
+    return pic
 
 
 def reasons_table(latest: dict[str, Judging], labels: dict[str, str]) -> str:
@@ -241,7 +244,7 @@ def box(card: Card, post: str, labels: dict[str, str], lang: str) -> str:
         return ""
     p, r = latest.get("precision"), latest.get("recall")
     means = "".join(
-        f'<li>{avatar(role)}<span class="who">{esc(labels["role_" + role])}'
+        f'<li>{avatar(role, 44, labels)}<span class="who">{esc(labels["role_" + role])}'
         f'<svg class="key" viewBox="0 0 14 14" aria-hidden="true">{mark(role, 7, 7, 5)}</svg></span>'
         f'<span class="num">{j.mean:.1f}</span><span class="model">{esc(j.model)}</span></li>'
         for role, j in (("precision", p), ("recall", r))
@@ -256,7 +259,7 @@ def box(card: Card, post: str, labels: dict[str, str], lang: str) -> str:
     cap2 = esc(labels["fig2_caption"]) + esc(first)
     exchange = card.box.get(post, {}).get(lang) or card.box.get(post, {}).get("en", [])
     lines = "".join(
-        f'<div class="line line-{who.lower()}">{avatar(who.lower(), 40)}<p><span class="speaker">'
+        f'<div class="line line-{who.lower()}">{avatar(who.lower(), 40, labels)}<p><span class="speaker">'
         f"{esc(labels['role_' + who.lower()])}</span> {esc(text)}</p></div>"
         for who, text in exchange
     )
@@ -399,8 +402,8 @@ def criteria_table(card: Card, posts: list[tuple[str, str]], labels: dict[str, s
         link = f'<a href="{labels["rubric_href"]}#{c.replace("_", "-")}">{esc(labels["c_" + c])}</a>'
         rows.append(f'<tr><th scope="row">{link}</th>{cells[0]}<td>{axis}</td>{cells[1]}</tr>')
     head = (
-        f'<thead><tr><th></th><th class="num">{avatar("precision", 24)}</th><th class="axis-head">1 … 5</th>'
-        f'<th class="num">{avatar("recall", 24)}</th></tr></thead>'
+        f'<thead><tr><th></th><th class="num">{avatar("precision", 24, labels)}</th><th class="axis-head">1 … 5</th>'
+        f'<th class="num">{avatar("recall", 24, labels)}</th></tr></thead>'
     )
     return f'<div class="table-wrap"><table class="criteria">{head}<tbody>{"".join(rows)}</tbody></table></div>'
 
@@ -414,14 +417,14 @@ def quality_panel(card: Card, posts: list[tuple[str, str]], labels: dict[str, st
         value = f"{sum(j.mean for j in latest) / len(latest):.1f}" if latest else ""
         model = latest[-1].model if latest else ""
         heads.append(
-            f'<div class="headline">{avatar(role, 48)}<span class="who">{esc(labels["role_" + role])}</span>'
+            f'<div class="headline">{avatar(role, 48, labels)}<span class="who">{esc(labels["role_" + role])}</span>'
             f'<span class="big">{value}</span><span class="of">/ 5</span><span class="model">{esc(model)}</span></div>'
         )
     counts = extras["counts"]
     facts = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in counts.items())
     take = extras["take"]
     lines = "".join(
-        f'<div class="line line-{who.lower()}">{avatar(who.lower(), 36)}<p><span class="speaker">'
+        f'<div class="line line-{who.lower()}">{avatar(who.lower(), 36, labels)}<p><span class="speaker">'
         f"{esc(labels['role_' + who.lower()])}</span> {esc(text)}</p></div>"
         for who, text in take["lines"]
     )
@@ -477,7 +480,7 @@ def concept_section(records: list[dict[str, object]], lines: list[list[str]], la
             out.append(mark(role, x_of(v, left, right), y + dy))
     out.append("</svg>")
     totals = "".join(
-        f'<li>{avatar(role)}<span class="who">{esc(labels["role_" + role])}</span>'
+        f'<li>{avatar(role, 44, labels)}<span class="who">{esc(labels["role_" + role])}</span>'
         f'<span class="num">{r["total"]}/30</span><span class="model">{esc(str(r["model"]))}</span></li>'
         for role, r in latest.items()
     )
@@ -496,7 +499,7 @@ def concept_section(records: list[dict[str, object]], lines: list[list[str]], la
         f"<p><b>{esc(labels['role_' + role])}:</b> {esc(str(r['one_change']))}</p>" for role, r in latest.items()
     )
     talk = "".join(
-        f'<div class="line line-{who.lower()}">{avatar(who.lower(), 40)}<p><span class="speaker">'
+        f'<div class="line line-{who.lower()}">{avatar(who.lower(), 40, labels)}<p><span class="speaker">'
         f"{esc(labels['role_' + who.lower()])}</span> {esc(text)}</p></div>"
         for who, text in lines
     )

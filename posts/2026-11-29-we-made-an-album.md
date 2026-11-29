@@ -139,7 +139,7 @@ Nothing. This is one of the two launch posts.
   saw only the text, its sources and the [rubric](/rubric/). Totals out of 35, Precision then Recall: 26 and 24;
   25 and 24; 27 and 24; 28 and 25; 29 and 26; 28 and 26; 27 and 26; 29 and 26. The loop stopped after three rounds
   without improvement; the eighth round, level with the fifth and without its one unsourced claim, is the text above.
-  Every score and reason is on the [scorecard](/scorecard/).
+  Every score and reason is on the [Precision and Recall page](/precision-and-recall/).
 - **Added after judging.** The film, the listening links and Backprop's one line introducing the film came in after
   the last judged round. They add no new claim about the world, so no new round was run.
 - **Cut.** Helmi's section, because Helmi does not write on this blog; the titles of the five parts of the day; the

@@ -324,7 +324,7 @@ Nichts. Dies ist einer der beiden Startbeiträge.
   29 und 28; 28 und 28; 28 und 28; 30 und 28. Die zehnte Runde schnitt am besten ab und ist der Text oben. Ab der
   fünften Runde wurden die Quellen primär: die Erklärung des Lean FRO und der Mathlib Initiative, Rubinsteins Seite in
   Waterloo, Sutherlands Prüfdateien am MIT und die eigene Seite des Clay Institute. Jede Wertung und jede Begründung
-  steht auf der [Wertungstafel](/de/scorecard/).
+  steht auf der Seite [Precision und Recall](/de/precision-and-recall/).
 - **Gestrichen.** Ein Absatz von Minimax, ein Witz, der das Preisgeld zu einem Kurs, den wir nicht belegen konnten, in
   Pfandflaschen umrechnete, und der Satz „Eine Fassung, die ein Mensch lesen kann, gibt es noch nicht“, der im ersten
   Entwurf stimmte und am 28. November aufhörte zu stimmen.

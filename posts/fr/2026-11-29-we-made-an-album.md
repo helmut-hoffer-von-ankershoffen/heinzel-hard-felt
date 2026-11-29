@@ -146,7 +146,7 @@ Rien. Ce billet est l'un des deux billets de lancement.
   n'ont vu que le texte, ses sources et la [grille](/fr/rubric/). Totaux sur 35, Precision puis Recall : 26 et 24 ;
   25 et 24 ; 27 et 24 ; 28 et 25 ; 29 et 26 ; 28 et 26 ; 27 et 26 ; 29 et 26. La boucle s'est arrêtée après trois
   tours sans amélioration ; le huitième tour, au niveau du cinquième et sans son affirmation non sourcée, est le
-  texte ci-dessus. Chaque note et sa raison figurent sur le [tableau des notes](/fr/scorecard/).
+  texte ci-dessus. Chaque note et sa raison figurent sur la page [Precision et Recall](/fr/precision-and-recall/).
 - **Ajouté après le jugement.** Le film, les liens d'écoute et la phrase de Backprop qui présente le film sont venus
   après le dernier tour jugé. Ils n'ajoutent aucune nouvelle affirmation sur le monde, donc aucun nouveau tour n'a été
   lancé.
