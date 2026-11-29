@@ -443,3 +443,75 @@ def quality_panel(card: Card, posts: list[tuple[str, str]], labels: dict[str, st
   <p class="box-links"><a href="{labels["scorecard_href"]}">{esc(labels["all_scores"])} →</a>
   <a href="{labels["rubric_href"]}">{esc(labels["rubric_link"])} →</a></p>
 </section>"""
+
+
+CONCEPT = ("purpose", "honesty", "method", "usefulness", "voice_design", "sustainability")
+
+
+def concept_section(records: list[dict[str, object]], lines: list[list[str]], labels: dict[str, str]) -> str:
+    """The concept, judged: a dot plot of the latest judging per role, the reasons, the changes, the exchange."""
+    latest: dict[str, dict[str, object]] = {}
+    for r in sorted(records, key=lambda r: r["date"]):
+        latest[str(r["role"])] = r
+    if not latest:
+        return ""
+    width, left, right, top, row = 440, 130, 420, 14, 28
+    height = top + row * len(CONCEPT) + 34
+    alt = esc(labels["concept_title"])
+    out = [f'<svg class="fig fig-criteria" viewBox="0 0 {width} {height}" role="img" aria-label="{alt}">']
+    for tick in range(1, 6):
+        x = x_of(tick, left, right)
+        out.append(f'<line class="grid" x1="{x:.1f}" y1="{top - 6}" x2="{x:.1f}" y2="{height - 26}"/>')
+        out.append(f'<text class="tick" x="{x:.1f}" y="{height - 10}">{tick}</text>')
+    for i, c in enumerate(CONCEPT):
+        y = top + i * row + row / 2
+        out.append(f'<text class="label" x="0" y="{y + 4:.1f}">{esc(labels["k_" + c])}</text>')
+        out.append(f'<line class="row" x1="{left}" y1="{y:.1f}" x2="{right}" y2="{y:.1f}"/>')
+        vals = {role: r["scores"][c]["score"] for role, r in latest.items()}
+        if len(vals) == 2:  # noqa: PLR2004
+            xs = sorted(x_of(v, left, right) for v in vals.values())
+            out.append(f'<line class="span" x1="{xs[0]:.1f}" y1="{y:.1f}" x2="{xs[1]:.1f}" y2="{y:.1f}"/>')
+        same = len(set(vals.values())) == 1
+        for role, v in vals.items():
+            dy = (-3.5 if role == "precision" else 3.5) if same else 0
+            out.append(mark(role, x_of(v, left, right), y + dy))
+    out.append("</svg>")
+    totals = "".join(
+        f'<li>{avatar(role)}<span class="who">{esc(labels["role_" + role])}</span>'
+        f'<span class="num">{r["total"]}/30</span><span class="model">{esc(str(r["model"]))}</span></li>'
+        for role, r in latest.items()
+    )
+    rows = "".join(
+        f'<tr><th scope="row">{esc(labels["k_" + c])}</th>'
+        + "".join(
+            f'<td><span class="num">{latest[role]["scores"][c]["score"]}</span> '
+            f"{esc(latest[role]['scores'][c]['reason'])}</td>"
+            for role in ("precision", "recall")
+            if role in latest
+        )
+        + "</tr>"
+        for c in CONCEPT
+    )
+    changes = "".join(
+        f"<p><b>{esc(labels['role_' + role])}:</b> {esc(str(r['one_change']))}</p>" for role, r in latest.items()
+    )
+    talk = "".join(
+        f'<div class="line line-{who.lower()}">{avatar(who.lower(), 40)}<p><span class="speaker">'
+        f"{esc(labels['role_' + who.lower()])}</span> {esc(text)}</p></div>"
+        for who, text in lines
+    )
+    date = max(str(r["date"]) for r in latest.values())
+    return f"""<section class="box concept-box" aria-label="{esc(labels["concept_title"])}">
+  <h2 class="box-head">{esc(labels["concept_title"])} · {esc(date)}</h2>
+  <p class="concept-intro">{esc(labels["concept_intro"])}</p>
+  <ul class="means">{totals}</ul>
+  <figure class="figure">{"".join(out)}</figure>
+  <details class="why"><summary>{esc(labels["why_scores"])}</summary>
+    <p class="reasons-note">{esc(labels["reasons_note"])}</p>
+    <div class="table-wrap" lang="en"><table class="reasons"><thead><tr><th></th>
+    <th>{esc(labels["role_precision"])}</th>
+    <th>{esc(labels["role_recall"])}</th></tr></thead><tbody>{rows}</tbody></table></div>
+    <p class="frame-head">{esc(labels["one_change"])}</p><div lang="en">{changes}</div>
+  </details>
+  <div class="exchange">{talk}</div>
+</section>"""

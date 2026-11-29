@@ -728,6 +728,17 @@ def rolling_corrections(ctx: Ctx) -> str:
 
 
 CARD = scores.load(ROOT / "scorecard.yaml")
+_RAW = json.loads((ROOT / "scorecard.yaml").read_text(encoding="utf-8"))
+CONCEPT = _RAW.get("concept", [])
+CONCEPT_LINES = _RAW.get("concept_box", {})
+
+
+def concept(ctx: Ctx) -> str:
+    """The concept of the blog, as the two critics judged it."""
+    lines = CONCEPT_LINES.get(ctx.lang) or CONCEPT_LINES.get("en", [])
+    return scores.concept_section(CONCEPT, lines, labels(ctx))
+
+
 AUTHORS = {a["slug"]: a for a in json.loads((ROOT / "authors.yaml").read_text(encoding="utf-8"))}
 WOS = json.loads((ROOT / "worry-or-sweep.yaml").read_text(encoding="utf-8"))
 SOURCES = json.loads((ROOT / "sources.yaml").read_text(encoding="utf-8"))
@@ -818,7 +829,7 @@ def author_page(ctx: Ctx, a: dict[str, object], posts: list[Post]) -> str:
     if a["slug"] == "the-crab":
         eds = "".join(
             f'<li><a href="{prefix(ctx.lang)}/worry-or-sweep/">'
-            f'{long_date(date.fromisoformat(ed["date"]), ctx.lang)}</a></li>'
+            f"{long_date(date.fromisoformat(ed['date']), ctx.lang)}</a></li>"
             for ed in sorted(WOS, key=lambda e: e["date"], reverse=True)
         )
         listing = f'<ul class="corrections">{eds}</ul>'
@@ -914,7 +925,7 @@ def broom_page(ctx: Ctx) -> str:
     """p(broom) over time: the trend, the pile, every edition, the method and the data."""
     t = ctx.t
     rows = "".join(
-        f'<tr><td>{long_date(date.fromisoformat(e["date"]), ctx.lang)}</td>'
+        f"<tr><td>{long_date(date.fromisoformat(e['date']), ctx.lang)}</td>"
         f'<td class="num">{round(broom.value(e) * 100)}%</td>'
         f'<td class="num">{broom.ratio(e)[0]}</td><td class="num">{broom.ratio(e)[1] - broom.ratio(e)[0]}</td>'
         f"<td>{esc(', '.join(x['source'] for x in e['entries']))}</td></tr>"
@@ -1195,6 +1206,8 @@ def about_page(ctx: Ctx) -> str:
   </header>
   <div class="post-body">
 {render(source, ctx.lang, [])}
+<p class="concept-line">{esc(ctx.t["concept_about"])}
+<a href="{prefix(ctx.lang)}/the-box/">{esc(ctx.t["the_box_title"])} →</a></p>
   </div>
   <p class="back"><a href="{prefix(ctx.lang)}/">{esc(ctx.t["all_posts"])}</a></p>
 </article>
@@ -1351,6 +1364,7 @@ def scorecard_page(ctx: Ctx, posts: list[Post]) -> str:
     details = "".join(score_detail(ctx, p) for p in posts)
     inner = f"""{table}
 {details}
+{concept(ctx)}
 <h2>{esc(t["sc_over_time"])}</h2>
 {figure}
 <h2>{esc(t["sc_method"])}</h2>
@@ -1390,6 +1404,7 @@ def the_box_page(ctx: Ctx) -> str:
   {critic(t, "recall")}
 </div>
 <p>{esc(t["the_box_more"])}</p>
+{concept(ctx)}
 <h2>{esc(t["what_before"])}</h2>
 {takes}
 <p class="box-links"><a href="{prefix(ctx.lang)}/scorecard/">{esc(t["all_scores"])} →</a>

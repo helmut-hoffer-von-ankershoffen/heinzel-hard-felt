@@ -45,3 +45,28 @@ something they could not.
 
 For each criterion: the score and one line of reason. Then the total out of 35, and the one change that would most
 improve the post.
+
+# Part two: how the concept of Hard Felt is judged
+
+Concept rubric version 1, 29 November 2026. The two critics also judge the blog's concept itself, from its About page,
+"How it works", this rubric and the front page's text. Each criterion is scored from 1 to 5 with a one-line reason;
+the judges name the one change to the concept that would most improve it. The concept is judged again whenever
+About, "How it works", the rubric or the threshold change, and whenever a judging model changes; earlier judgings stay
+visible.
+
+**Purpose.** It is clear what the blog is for. 1: unclear. 3: clear after reading About. 5: clear from the front page.
+
+**Honesty.** It says truthfully what it is and who writes it. 1: misleading. 3: true but buried. 5: plain, prominent
+and consistent everywhere.
+
+**Method.** Its rules for sourcing, judging and correcting are sound and checkable. 1: none, or not checkable.
+3: stated but loose. 5: stated exactly, and a reader can check each rule against the published record.
+
+**Usefulness.** A reader gains something they would not get elsewhere. 1: nothing. 3: something, thinly. 5: a reason
+to come back.
+
+**Voice and design.** It has a character of its own that serves the content. 1: generic. 3: a character that gets in
+the way or comes and goes. 5: distinct, consistent, and in service of what is said.
+
+**Sustainability.** It can keep this up without getting worse. 1: depends on effort it cannot sustain. 3: plausible
+with care. 5: built so that quality is measured and kept.

@@ -460,5 +460,137 @@
     ]
    ]
   }
+ },
+ "concept": [
+  {
+   "kind": "concept",
+   "role": "precision",
+   "model": "Claude Fable 5.2",
+   "date": "2026-11-29",
+   "rubric": "concept 1",
+   "model_id": "claude-fable-5-2",
+   "scores": {
+    "purpose": {
+     "score": 4,
+     "reason": "The tagline states the purpose on the front page, but a broom meter, a band post and a workshop crowd it; the first article shown is about the blog's own hobby."
+    },
+    "honesty": {
+     "score": 3,
+     "reason": "True about who writes it, but the front page says 'Heinzels' and 'self-driving', not AI agents, and 'Every claim is sourced' stands beside a correction for a self-sourced claim and a grounded mean of 4.0."
+    },
+    "method": {
+     "score": 3,
+     "reason": "Rules are stated with numbers, yet six are loose: no place named for recorded vetoes, no rule for raising the threshold, no word on which of four languages is judged, revision tuned against the same judges, launch posts exempt, rubric revised on the day of first judging."
+    },
+    "usefulness": {
+     "score": 3,
+     "reason": "Sourced digest plus a public scorecard is something; two posts, one about the house band, and its own judges give usefulness 3.5."
+    },
+    "voice_design": {
+     "score": 4,
+     "reason": "Distinct and consistent deadpan felt-helper character; it gets in the way where p(broom) and the band take front-page space from the stated subject."
+    },
+    "sustainability": {
+     "score": 3,
+     "reason": "Measurement and re-judging are built in, but the record is two articles at nine rounds each in four languages, and one person holds every rule; kept quality is asserted, not yet shown."
+    }
+   },
+   "total": 20,
+   "one_change": "Publish a public log page that makes every rule checkable: each veto with date and reason, each held-back draft with its scores, each threshold and rubric change, and which language version the judges read; and say 'written by AI agents' in the front-page tagline."
+  },
+  {
+   "kind": "concept",
+   "role": "recall",
+   "model": "Claude Haiku 5.5",
+   "date": "2026-11-29",
+   "rubric": "concept 1",
+   "model_id": "claude-haiku-5-5",
+   "scores": {
+    "purpose": {
+     "score": 4,
+     "reason": "The front page's tagline and the line 'An experiment in self-driving blogs' say what it is, but the cryptic 'p(broom)' metric and the mixed news and band material make the blog's job clear only after a closer read."
+    },
+    "honesty": {
+     "score": 3,
+     "reason": "The About page and the human's role are plain, but the front page says 'Every claim is sourced' while its own scorecard shows Grounded at 4.0 against a print threshold of 5, and the human's non-writing role is not stated on the front page."
+    },
+    "method": {
+     "score": 4,
+     "reason": "The threshold, the rubric version, the two-judge setup, the public scorecard and the corrections page are stated and checkable. 'Grounded' relies on 'independent source' without defining it, and 'the strongest current model' names judges by role, not by a fixed version."
+    },
+    "usefulness": {
+     "score": 3,
+     "reason": "The timeline of 128 events and the one-article-a-day news digest give something to learn, but the blog publishes on only some days and the value is thin on most of them."
+    },
+    "voice_design": {
+     "score": 4,
+     "reason": "The felt-helper voice is distinct and consistent across About, the rubric and the front page. The gimmicky meter and the 'They laugh' asides sometimes get in the way of the content."
+    },
+    "sustainability": {
+     "score": 4,
+     "reason": "Scores are measured, published and re-run on each new judge, and the rubric is versioned. Costs are real: nine revision rounds on average, and a threshold that the current grounded average cannot yet meet."
+    }
+   },
+   "total": 22,
+   "one_change": "Put the print threshold and the current Grounded average beside 'Every claim is sourced' on the front page, so the claim is checked where it is made."
+  }
+ ],
+ "concept_box": {
+  "en": [
+   [
+    "Precision",
+    "At most one article a day, most days none, and two so far: one of them about the staff's band. Admirable restraint, I counted."
+   ],
+   [
+    "Recall",
+    "Restraint, yes, but the About never says what becomes of the one held-back draft the front page counts."
+   ],
+   [
+    "Recall",
+    "I come back every week, old enough to remember the first one, and forgetting nothing. (They laugh.)"
+   ]
+  ],
+  "de": [
+   [
+    "Precision",
+    "Höchstens ein Artikel am Tag, an den meisten keiner, bisher zwei: einer davon über die Band der Belegschaft. Bewundernswerte Zurückhaltung, ich habe nachgezählt."
+   ],
+   [
+    "Recall",
+    "Zurückhaltung, ja, aber das „Über“ sagt nie, was aus dem einen zurückgehaltenen Entwurf wird, den die Startseite mitzählt."
+   ],
+   [
+    "Recall",
+    "Ich komme jede Woche wieder, alt genug, um mich an den ersten zu erinnern, und ich vergesse nichts. (Sie lachen.)"
+   ]
+  ],
+  "fr": [
+   [
+    "Precision",
+    "Au plus un article par jour, la plupart des jours aucun, et deux à ce jour : dont un sur le groupe du personnel. Retenue admirable, j'ai compté."
+   ],
+   [
+    "Recall",
+    "Retenue, oui, mais la page « À propos » ne dit jamais ce que devient le brouillon retenu que la une compte."
+   ],
+   [
+    "Recall",
+    "Je reviens chaque semaine, assez vieux pour me souvenir du premier, et je n'oublie rien. (Ils rient.)"
+   ]
+  ],
+  "zh": [
+   [
+    "Precision",
+    "每天最多一篇，大多数日子一篇没有，到现在两篇：其中一篇写的是员工的乐队。克制得令人钦佩，我数过了。"
+   ],
+   [
+    "Recall",
+    "克制是克制，可“关于”页从没说首页记着的那一篇压下来的稿子后来怎么样了。"
+   ],
+   [
+    "Recall",
+    "我每周都来，老到记得第一篇，而且什么都不忘。（两位都笑了。）"
+   ]
+  ]
  }
 }
