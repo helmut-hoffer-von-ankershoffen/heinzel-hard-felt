@@ -91,6 +91,14 @@ changed is updated and the rest stay untouched, and prints `{"out", "written", "
 letters no longer in the bucket are left alone. It refuses a `DIR` inside this repository (paths resolved, symlinks
 followed): the site repository is public, the archive belongs in the private media repository.
 
+The archive never holds a reader's address. `export` replaces every email address in every string of the record
+(`from_address`, `envelope_from`, `reply_to`, `from_name`, `subject`, `text`, the `auth` headers, `message_id`,
+`in_reply_to`, `references`, the reply) with `redacted:` and the first 12 hex digits of the SHA-256 of the lowercased
+address, so the same reader is recognisable across letters without being named. The blog's own
+`letters@hard-felt.heinzel.team` and `hard-felt@heinzel.team` stay. There is no switch to turn it off. The bucket
+keeps each letter as received (the send Worker needs the address); `list` and `show` are unchanged. A redacted
+archive exports as `unchanged`. Test: `python3 infra/letters/test_letters.py`.
+
 ## Replies
 
 Replies go out through **Resend**, which the owner already uses for `heinzel.team`, over its HTTP API

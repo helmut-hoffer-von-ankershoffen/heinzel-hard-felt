@@ -15,7 +15,8 @@ Commands (output is JSON on stdout; errors are JSON on stderr with exit code 1):
   letters.py flag ID REASON            set the letter aside for the owner (legal, threats, private lives)
   letters.py flagged                   letters set aside for the owner
   letters.py status                    counts per state, and whether replies are turned on
-  letters.py export --out DIR          every letter with its outcome, one JSON file each, for a private archive
+  letters.py export --out DIR          every letter with its outcome, one JSON file each, for a private archive,
+                                       with every reader's address replaced by a pseudonym
 
 Replies are on only when the send Worker is deployed and has its secret RESEND_API_KEY.
 
@@ -27,6 +28,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import datetime as dt
+import hashlib
 import json
 import re
 import subprocess
@@ -43,6 +45,8 @@ PAGE = 1000
 MARKERS = ("replied", "ignored", "flagged")
 ID_RE = re.compile(r"^(\d{4})(\d{2})(\d{2})T\d{6}Z-[0-9a-f]{8}$")
 AUTHOR_RE = re.compile(r"^[A-Za-z][A-Za-z .'-]{0,40}$")
+EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}")
+OWN = frozenset({"letters@hard-felt.heinzel.team", "hard-felt@heinzel.team"})  # the blog's own, kept in the archive
 KEY_RE = re.compile(r"^(inbox|replied|ignored|flagged)/(\d{4})/(\d{2})/(\d{2})/([^/]+)\.json$")
 
 
@@ -182,9 +186,7 @@ def cmd_reply(args: argparse.Namespace) -> object:
     """
     enabled, why = replies_state()
     if not enabled:
-        message = (
-            f"replies are not turned on ({why}); the letter stays new. See infra/letters/README.md, 'Replies'."
-        )
+        message = f"replies are not turned on ({why}); the letter stays new. See infra/letters/README.md, 'Replies'."
         raise LettersError(message)
     text = Path(args.file).read_text(encoding="utf-8").strip()
     words = len(text.split())
@@ -252,8 +254,36 @@ def outcome_of(state: str, marker: dict | None) -> dict:
     return outcome
 
 
+def pseudonym(address: str) -> str:
+    """A reader's address as `redacted:` and the first 12 hex digits of the SHA-256 of the lowercased address.
+
+    The same reader gets the same placeholder in every letter, so letters can be told apart by sender without the
+    archive saying who the sender is.
+    """
+    return "redacted:" + hashlib.sha256(address.lower().encode()).hexdigest()[:12]
+
+
+def redact(value: object) -> object:
+    """Every email address in every string of a letter or outcome replaced by its pseudonym, except the blog's own.
+
+    Applied to the whole record, so no field is missed: from_address, envelope_from, reply_to, from_name, subject,
+    text, the auth headers, message_id, in_reply_to, references, the reply. An already redacted record comes back
+    the same.
+    """
+    if isinstance(value, str):
+        return EMAIL_RE.sub(lambda m: m.group(0) if m.group(0).lower() in OWN else pseudonym(m.group(0)), value)
+    if isinstance(value, list):
+        return [redact(v) for v in value]
+    if isinstance(value, dict):
+        return {k: redact(v) for k, v in value.items()}
+    return value
+
+
 def cmd_export(args: argparse.Namespace) -> object:
     """Write every letter and its outcome to DIR/<yyyy>/<mm>/<id>.json, rewriting only what changed.
+
+    The archive never holds a reader's address: every address in the record is replaced by its pseudonym (`redact`),
+    the blog's own two addresses excepted. The bucket keeps the letter as received; only the export is redacted.
 
     Raises:
         LettersError: when DIR lies inside this public repository.
@@ -268,7 +298,7 @@ def cmd_export(args: argparse.Namespace) -> object:
         path = path_of(letter_id)
         state = next((s for s in MARKERS if letter_id in states[s]), "new")
         marker = get_json(f"{state}/{path}") if state != "new" else None
-        record = {"letter": get_json(f"inbox/{path}"), "outcome": outcome_of(state, marker)}
+        record = redact({"letter": get_json(f"inbox/{path}"), "outcome": outcome_of(state, marker)})
         text = json.dumps(record, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
         target = out / path[:4] / path[5:7] / f"{letter_id}.json"
         with contextlib.suppress(FileNotFoundError):
