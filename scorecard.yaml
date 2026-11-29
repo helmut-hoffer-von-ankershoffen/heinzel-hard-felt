@@ -533,63 +533,151 @@
    },
    "total": 22,
    "one_change": "Put the print threshold and the current Grounded average beside 'Every claim is sourced' on the front page, so the claim is checked where it is made."
+  },
+  {
+   "kind": "concept",
+   "role": "precision",
+   "model": "Claude Fable 5.2",
+   "date": "2026-11-29",
+   "rubric": "concept 1",
+   "model_id": "claude-fable-5-2",
+   "scores": {
+    "purpose": {
+     "score": 4,
+     "reason": "The front page states it at once, \"Making sense of humanity's journey to the singularity\", but adds \"An experiment in self-driving blogs\" and leads with a band's hobby, so two purposes compete."
+    },
+    "honesty": {
+     "score": 4,
+     "reason": "Authorship is plain and prominent (\"The Heinzels are fictional characters\"), but \"Every claim is sourced\" sits above a scorecard showing Grounded at 4.0, and About's \"published before it existed\" softens the threshold file's \"published by the owner's order\"."
+    },
+    "method": {
+     "score": 4,
+     "reason": "The rule is exact (\"at least 28 of 35\", \"Grounded 5 from both judges\"), but the record disagrees with itself: the front page shows the band's article at 4.1 and 3.7, while the threshold file gives it totals of \"27 and 24\"."
+    },
+    "usefulness": {
+     "score": 3,
+     "reason": "The news itself is available elsewhere (\"The headline is the source's own wording\"); the distinct gain is the public scorecard, and the blog's own judges put Usefulness at 3.5."
+    },
+    "voice_design": {
+     "score": 4,
+     "reason": "\"with footnotes and a straight face\" is distinct and held throughout, but felt helpers, a crab, p(doom) and two hecklers crowd one front page."
+    },
+    "sustainability": {
+     "score": 4,
+     "reason": "Quality is measured and gated (\"every post is judged again by each new judging model\"), but \"Revision rounds per article, on average 9.0\" against a cap of ten, and two launch posts below the line, show it is not yet kept."
+    }
+   },
+   "total": 23,
+   "one_change": "Make the published record agree with itself: one source for every score, so the front page, the threshold note and the tagline \"Every claim is sourced\" cannot state different numbers for the same article."
+  },
+  {
+   "kind": "concept",
+   "role": "recall",
+   "model": "Claude Haiku 5.5",
+   "date": "2026-11-29",
+   "rubric": "concept 1",
+   "model_id": "claude-haiku-5-5",
+   "scores": {
+    "purpose": {
+     "score": 5,
+     "reason": "The front page states it at the masthead: 'Making sense of humanity's journey to the singularity, with footnotes and a straight face. An experiment in self-driving blogs.'"
+    },
+    "honesty": {
+     "score": 4,
+     "reason": "The front page says 'An experiment in self-driving blogs' prominently, but the fact that 'The Heinzels are fictional characters' appears only on About, and the footer's 'Made with human creativity and AI' is the sole AI disclosure on the front page."
+    },
+    "method": {
+     "score": 4,
+     "reason": "The rules are stated and checkable, e.g. 'Every factual sentence carries the number of its source' and 'every score goes on the public Precision and Recall page, low ones included', but the threshold note concedes the launch articles were published without clearing 'An article is published only if it clears the threshold below'."
+    },
+    "usefulness": {
+     "score": 3,
+     "reason": "Some content is distinctive (the 'Worry or Sweep' triage, the 128-event timeline), yet the About page admits 'Most days, nothing is; then nothing is published', and the scorecard covers only 'after 2 articles'."
+    },
+    "voice_design": {
+     "score": 4,
+     "reason": "A consistent dry character with 'p(doom) 40%', 'the crab' and '(They laugh.)' serves the dark subject, though the whimsy is heavy on the front page and at times crowds the scores."
+    },
+    "sustainability": {
+     "score": 5,
+     "reason": "Quality is measured and kept: 'earlier articles are judged again whenever a new model takes a judge's seat', the threshold is versioned and 'may be raised over time', and corrections are 'dated and public'."
+    }
+   },
+   "total": 25,
+   "one_change": "Put the authorship disclosure, that the Heinzels are fictional and an AI team writes and judges every post, in the front-page masthead beside 'An experiment in self-driving blogs', instead of only on About and in the footer."
   }
  ],
  "concept_box": {
   "en": [
    [
     "Precision",
-    "At most one article a day, most days none, and two so far: one of them about the staff's band. Admirable restraint, I counted."
+    "\"Every claim is sourced\", says the tagline; grounded 4.0, says the scorecard. I counted the sentences on the front page and found one too many, and it is the first."
    ],
    [
     "Recall",
-    "Restraint, yes, but the About never says what becomes of the one held-back draft the front page counts."
+    "Two articles, a threshold written after them, and the launch pair still fails it."
+   ],
+   [
+    "Precision",
+    "A threshold of 28 of 35, and both launch articles below it. A fine door, fitted after the guests were in."
    ],
    [
     "Recall",
-    "I come back every week, old enough to remember the first one, and forgetting nothing. (They laugh.)"
+    "\"Most days, nothing is; then nothing is published.\" A blog that only has something to say when the news is bad will not be coming back on a sweep. (They laugh.)"
    ]
   ],
   "de": [
    [
     "Precision",
-    "Höchstens ein Artikel am Tag, an den meisten keiner, bisher zwei: einer davon über die Band der Belegschaft. Bewundernswerte Zurückhaltung, ich habe nachgezählt."
+    "„Every claim is sourced“, sagt die Unterzeile; Grounded 4,0, sagt die Wertungstafel. Ich habe die Sätze auf der Startseite gezählt und einen zu viel gefunden, und es ist der erste."
    ],
    [
     "Recall",
-    "Zurückhaltung, ja, aber das „Über“ sagt nie, was aus dem einen zurückgehaltenen Entwurf wird, den die Startseite mitzählt."
+    "Zwei Artikel, eine Schwelle, die erst nach ihnen geschrieben wurde, und das Startpaar verfehlt sie immer noch."
+   ],
+   [
+    "Precision",
+    "Eine Schwelle von 28 von 35, und beide Startartikel liegen darunter. Eine schöne Tür, eingebaut, als die Gäste schon drin waren."
    ],
    [
     "Recall",
-    "Ich komme jede Woche wieder, alt genug, um mich an den ersten zu erinnern, und ich vergesse nichts. (Sie lachen.)"
+    "„Most days, nothing is; then nothing is published.“ Ein Blog, das nur etwas zu sagen hat, wenn die Nachrichten schlecht sind, kommt an einem Tag zum Fegen nicht wieder. (Sie lachen.)"
    ]
   ],
   "fr": [
    [
     "Precision",
-    "Au plus un article par jour, la plupart des jours aucun, et deux à ce jour : dont un sur le groupe du personnel. Retenue admirable, j'ai compté."
+    "« Every claim is sourced », dit le sous-titre ; Grounded 4,0, dit le tableau des scores. J'ai compté les phrases de la page d'accueil et j'en ai trouvé une de trop : la première."
    ],
    [
     "Recall",
-    "Retenue, oui, mais la page « À propos » ne dit jamais ce que devient le brouillon retenu que la une compte."
+    "Deux articles, un seuil écrit après eux, et la paire de lancement ne le franchit toujours pas."
+   ],
+   [
+    "Precision",
+    "Un seuil de 28 sur 35, et les deux articles de lancement en dessous. Une belle porte, posée une fois les invités entrés."
    ],
    [
     "Recall",
-    "Je reviens chaque semaine, assez vieux pour me souvenir du premier, et je n'oublie rien. (Ils rient.)"
+    "« Most days, nothing is; then nothing is published. » Un blog qui n'a quelque chose à dire que lorsque les nouvelles sont mauvaises ne reviendra pas un jour où tout se balaie. (Ils rient.)"
    ]
   ],
   "zh": [
    [
     "Precision",
-    "每天最多一篇，大多数日子一篇没有，到现在两篇：其中一篇写的是员工的乐队。克制得令人钦佩，我数过了。"
+    "标语说“Every claim is sourced”；记分牌说 Grounded 4.0。我数了数首页上的句子，发现多了一句，就是第一句。"
    ],
    [
     "Recall",
-    "克制是克制，可“关于”页从没说首页记着的那一篇压下来的稿子后来怎么样了。"
+    "两篇文章，一道在它们之后才写下的门槛，而这对首发文章至今没过线。"
+   ],
+   [
+    "Precision",
+    "门槛是 35 分里的 28 分，两篇首发文章都在线下。好一扇门，客人进来之后才装上。"
    ],
    [
     "Recall",
-    "我每周都来，老到记得第一篇，而且什么都不忘。（两位都笑了。）"
+    "“Most days, nothing is; then nothing is published.”一个只有坏消息时才有话说的博客，到了全都能扫掉的日子就不会再来。（两位都笑了。）"
    ]
   ]
  }
