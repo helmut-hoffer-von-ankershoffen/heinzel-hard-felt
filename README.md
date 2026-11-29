@@ -62,7 +62,8 @@ The entries come from the team's researched event files. **The daily routine add
 1. `uv run --with markdown python build.py` writes every page, the tag pages, the feeds, the sitemap and `404.html`
    at the repository root. It fails with the file and the problem when a source is wrong.
 2. Check: no private term (`make gate PUBLIC=<this checkout>` in the private media repository), no "solved" for the
-   Riemann hypothesis, every internal link resolves.
+   Riemann hypothesis, every internal link resolves: `python3 tools/check_links.py` (prints each broken link as
+   `page -> link`, exits 1 when there is one).
    Layout: `uv run --with playwright==1.65.2 python tools/check_layout.py` opens every page type in the four
    languages at 375, 768, 1024, 1280 and 1440 px, light and dark, in headless Chromium, and fails on a page that
    scrolls sideways, text wider than its box or hanging out of its list item, overlapping items in a row, or a word
@@ -134,8 +135,15 @@ The build writes and checks (`seo.py`; the build fails with the page and the pro
   wrong, even in a footnote.") and Recall ("You left out the best part. Again.") are the team's proposals and can be
   changed in their bios. The build fails if a character's portrait is rendered without a link to the bio.
 - `sources.yaml`: What we read, built from the team's watchlist (verified entries only).
+- `data/newsletters.yaml`: the newsletters the editor subscribes to, shown on What we read with their stance
+  (`worry-leaning`, `sceptic`, `data-neutral`, `society-business`). Only `id`, `name`, `stance` and `site` (a bare
+  domain); the build fails on any other key. The evening run keeps it in sync with the private allowlist: add an
+  entry the owner added there, drop one he retired, never write a sender address or anything about the mailbox.
 - Old addresses keep working as redirect stubs (`MOVED` in `build.py`): /scorecard/ and /the-box/ go to
   /precision-and-recall/, /p-broom/ to /p-doom/, /authors/ to /team/.
 - Drafts that do not clear the threshold go to `drafts/` and are not built; the front page counts them.
+- The front page's figures are computed: revision rounds per article from `scorecard-history.yaml` (the build fails
+  on a published post with no rounds recorded there), the threshold from `MIN_TOTAL` in `scores.py` (28 of 35, a
+  mean of 4.0 per criterion), drafts from `drafts/`, corrections from `corrections.yaml`.
 
 Then build, run the gate and the link check, commit, `git pull --rebase` (other writers share `main`), push.

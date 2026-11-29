@@ -1,7 +1,7 @@
 // hard-felt-letters-send: sends the daily routine's replies to letters through Resend's HTTP API.
 //
-// NOT DEPLOYED. It needs the secret RESEND_API_KEY (a Resend key restricted to sending); without it the Worker
-// sends nothing and leaves every queued reply where it is (see ../README.md, "Turn on replies").
+// Deployed since 29 November 2026. It needs the secret RESEND_API_KEY (a Resend key restricted to sending); without it
+// the Worker sends nothing and leaves every queued reply where it is (see ../README.md, "Replies").
 //
 // No fetch handler: a cron trigger drains outbox/<id>.json, which letters.py writes with the cf CLI. Each reply goes
 // only to the letter's authenticated From address, threaded with In-Reply-To and References, as plain text with the

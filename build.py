@@ -48,7 +48,7 @@ RESERVED = frozenset(
 )
 MAX_TAGS = 3
 # The threshold to print: each judge's total, "grounded" from both, and every criterion.
-MIN_TOTAL = 28
+MIN_TOTAL = scores.MIN_TOTAL
 SCALE_TOP = 5
 MIN_CRITERION = 3
 QUOTED_MIN = 2
@@ -783,15 +783,31 @@ def wos_band(ctx: Ctx) -> str:
 </section>"""
 
 
+def revision_rounds(posts: list[Post]) -> dict[str, int]:
+    """How many judged rounds each published post went through, from scorecard-history.yaml."""
+    raw = json.loads((ROOT / "scorecard-history.yaml").read_text(encoding="utf-8"))
+    history = {h["post"]: len(h["rounds"]) for h in raw["posts"]}
+    missing = [p.slug for p in posts if p.slug not in history]
+    if missing:
+        fail("scorecard-history.yaml", f"no rounds recorded for {', '.join(missing)}")
+    return {p.slug: history[p.slug] for p in posts}
+
+
+def decimal(value: float, lang: str) -> str:
+    """One decimal, with a comma in German and French."""
+    text = f"{value:.1f}"
+    return text.replace(".", ",") if lang in {"de", "fr"} else text
+
+
 def index_page(ctx: Ctx, posts: list[Post]) -> str:
     """The rolling front page: the lead, Worry or Sweep, the earlier posts as cards, the timeline, three panels."""
     published = [(p.slug, p.date.isoformat()) for p in posts]
-    rounds = {"on-a-very-old-problem": 10, "we-made-an-album": 8}
+    rounds = revision_rounds(posts)
     counts = {
         ctx.t["q_posts"]: str(len(posts)),
         ctx.t["q_drafts"]: str(len(list((ROOT / "drafts").glob("*.md")))),
         ctx.t["q_corrections"]: str(len(CORRECTIONS)),
-        ctx.t["q_rounds"]: f"{sum(rounds.get(p.slug, 1) for p in posts) / max(len(posts), 1):.1f}",
+        ctx.t["q_rounds"]: decimal(sum(rounds.values()) / max(len(posts), 1), ctx.lang),
     }
     take = TAKES[-1]
     take_lines = said_in(take["lines"], ctx.lang, "box.yaml")
@@ -1205,7 +1221,8 @@ def doom_block(ctx: Ctx, *, large: bool) -> str:
 <p class="box-links"><a href="{prefix(ctx.lang)}/p-doom/">{esc(t["doom_more"])} →</a></p>"""
     return f"""<div class="doom doom-{doom.band(v)}{" doom-large" if large else ""}">
   {doom.dial(ed, t["doom_dial_alt"], mini=not large)}
-  <p class="doom-read">{crab_avatar(ctx, 56 if large else 44)}<span class="doom-name">p(doom)</span> <span class="doom-num">{round(v * 100)}%</span>
+  <p class="doom-read">{crab_avatar(ctx, 56 if large else 44)}<span class="doom-name">p(doom)</span>
+  <span class="doom-num">{round(v * 100)}%</span>
   <span class="doom-count">{esc(doom_reading(ctx, ed, today=False))}</span></p>
   <p class="doom-caption"><a href="{prefix(ctx.lang)}/p-doom/">{esc(t["doom_caption"])}</a></p>
   {trend}
@@ -1285,7 +1302,38 @@ def sources_page(ctx: Ctx) -> str:
         )
         groups.append(f'<h2>{esc(t["kind_" + kind])}</h2><ul class="sources-list">{rows}</ul>')
     head = Head(t["sources_title"], t["sources_intro"], "/sources/")
-    return simple_page(ctx, head, t["sources_intro"], "".join(groups))
+    return simple_page(ctx, head, t["sources_intro"], "".join(groups) + newsletters(ctx))
+
+
+STANCES = ("worry-leaning", "sceptic", "data-neutral", "society-business")
+
+
+def load_newsletters() -> list[dict[str, str]]:
+    """data/newsletters.yaml: the newsletters the editor subscribes to, with name, site and stance only."""
+    where = "data/newsletters.yaml"
+    items = json.loads((ROOT / where).read_text(encoding="utf-8"))["newsletters"]
+    for n in items:
+        if set(n) != {"id", "name", "stance", "site"}:
+            fail(where, f"{n.get('id')}: needs exactly id, name, stance, site (nothing about the mailbox)")
+        if n["stance"] not in STANCES:
+            fail(where, f"{n['id']}: stance must be one of {', '.join(STANCES)}")
+        if not re.fullmatch(r"[a-z0-9.-]+\.[a-z]{2,}", n["site"]):
+            fail(where, f"{n['id']}: site must be a bare domain, got {n['site']!r}")
+    return items
+
+
+NEWSLETTERS = load_newsletters()
+
+
+def newsletters(ctx: Ctx) -> str:
+    """The newsletters the editor subscribes to, each with its stance."""
+    t = ctx.t
+    rows = "".join(
+        f'<li><a href="https://{esc(n["site"])}/" rel="noopener">{esc(n["name"])}</a> '
+        f'<span class="meta">{esc(t["stance_" + n["stance"]])}</span></li>'
+        for n in sorted(NEWSLETTERS, key=lambda n: (STANCES.index(n["stance"]), n["name"].lower()))
+    )
+    return f'<h2>{esc(t["nl_title"])}</h2><p>{esc(t["nl_intro"])}</p><ul class="sources-list">{rows}</ul>'
 
 
 TAKES = json.loads((ROOT / "box.yaml").read_text(encoding="utf-8"))
@@ -2163,6 +2211,20 @@ def write_manifest() -> None:
     write("/site.webmanifest", json.dumps(manifest, indent=1) + "\n")
 
 
+def finish(rests: list[tuple[str, str]]) -> None:
+    """The sitemap and manifest, then the checks that need every page: translations, uniqueness, sitemap, feeds."""
+    translated.STORE.check(english_only())
+    write("/sitemap.xml", sitemap(rests))
+    write_manifest()
+    seo.check_unique(SEEN, fail)
+    seo.check_sitemap((ROOT / "sitemap.xml").read_text(encoding="utf-8"), SEEN, len(LIVE), fail)
+    for lang in LIVE:
+        rel = f"{prefix(lang)}/feed.xml"
+        seo.check_feed(rel, (ROOT / rel.lstrip("/")).read_text(encoding="utf-8"), SITE, fail)
+        feed_title = re.search(r"<title>(.*?)</title>", (ROOT / rel.lstrip("/")).read_text(encoding="utf-8"))
+        seo.check_named(rel, feed_title.group(1) if feed_title else "", TITLE, fail)
+
+
 def main() -> None:
     """Build every page in every language."""
     vocabulary = load_tags()
@@ -2206,16 +2268,7 @@ def main() -> None:
     link_timeline(posts)
     write("/timeline.json", timeline.as_json(TIMELINE, SITE))
     write("/404.html", not_found(Ctx(lang="en", t=chrome["en"], tags=vocabulary)))
-    translated.STORE.check(english_only())
-    write("/sitemap.xml", sitemap(rests))
-    write_manifest()
-    seo.check_unique(SEEN, fail)
-    seo.check_sitemap((ROOT / "sitemap.xml").read_text(encoding="utf-8"), SEEN, len(LIVE), fail)
-    for lang in LIVE:
-        rel = f"{prefix(lang)}/feed.xml"
-        seo.check_feed(rel, (ROOT / rel.lstrip("/")).read_text(encoding="utf-8"), SITE, fail)
-        feed_title = re.search(r"<title>(.*?)</title>", (ROOT / rel.lstrip("/")).read_text(encoding="utf-8"))
-        seo.check_named(rel, feed_title.group(1) if feed_title else "", TITLE, fail)
+    finish(rests)
     write_doom_data()
     write("/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     write("/CNAME", "hard-felt.heinzel.team\n")

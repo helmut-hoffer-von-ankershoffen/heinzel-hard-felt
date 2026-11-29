@@ -36,7 +36,7 @@ from pathlib import Path
 
 BUCKET = "hard-felt-letters"
 SEND_WORKER = "hard-felt-letters-send"
-SEND_SECRET = "RESEND_API_KEY"
+SEND_SECRET = "RESEND_API_KEY"  # noqa: S105 - the secret's name, not its value
 REPO = Path(__file__).resolve().parents[2]  # the public site repository
 MAX_WORDS = 120
 PAGE = 1000
@@ -183,7 +183,7 @@ def cmd_reply(args: argparse.Namespace) -> object:
     enabled, why = replies_state()
     if not enabled:
         message = (
-            f"replies are not turned on ({why}); the letter stays new. See infra/letters/README.md, 'Turn on replies'."
+            f"replies are not turned on ({why}); the letter stays new. See infra/letters/README.md, 'Replies'."
         )
         raise LettersError(message)
     text = Path(args.file).read_text(encoding="utf-8").strip()

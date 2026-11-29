@@ -11,7 +11,8 @@ account, the same one the zone's existing personal forwarding rule uses. It is k
 forward that fails is logged (`forward-failed`) and changes nothing else: the letter stays stored and the delivery
 succeeds. `letters.py export` copies every letter with its outcome into the private archive.
 
-Replies are **not turned on yet**. See [Turn on replies](#turn-on-replies).
+Replies are **on** since 29 November 2026: the send Worker runs every 10 minutes and answers queued replies by
+mail. See [Replies](#replies).
 
 ## What exists
 
@@ -22,7 +23,7 @@ Replies are **not turned on yet**. See [Turn on replies](#turn-on-replies).
 | Email Worker | `hard-felt-letters` | `receive/`. Has only an `email` handler: no `fetch`, no route, workers.dev and preview URLs off. Logs and traces on. Secret `FORWARD_TO`: the owner's mailbox, for the copy of each stored letter |
 | R2 bucket | `hard-felt-letters` | Private: no r2.dev URL, no custom domain. Location hint Western Europe |
 | Forwarded copy | the owner's mailbox | A verified Email Routing destination address. Gets a copy of every stored letter, with the header `X-Hard-Felt-Letter: <id>` |
-| Send Worker | `hard-felt-letters-send` | `send/`. **Not deployed**. Sends through Resend's HTTP API with the secret `RESEND_API_KEY`; from `FROM_ADDRESS`, a plain var, `Hard Felt <hard-felt@heinzel.team>` |
+| Send Worker | `hard-felt-letters-send` | `send/`. Deployed with its secret, runs every 10 minutes (a cron trigger; the account's workers.dev subdomain exists only because timers need one; no HTTP endpoint). Sends through Resend's HTTP API with the secret `RESEND_API_KEY`; from `FROM_ADDRESS`, a plain var, `Hard Felt <hard-felt@heinzel.team>` |
 | Resend | domain `heinzel.team` | Already verified there for the apex (`resend._domainkey`, `send.heinzel.team`). The subdomain `hard-felt.heinzel.team` is not |
 | Private archive | the private media repository | `letters.py export` writes every letter and its outcome there; never into this public repository |
 
@@ -79,9 +80,9 @@ python3 infra/letters/letters.py status                        # counts, and whe
 python3 infra/letters/letters.py export --out DIR              # every letter and its outcome, for the private archive
 ```
 
-Replies are on only when the send Worker `hard-felt-letters-send` is deployed **and** has the secret
-`RESEND_API_KEY`. Until then `status` shows `replies_enabled: false` with the reason, and `reply` exits 1, writes
-nothing, and the letter stays new.
+Replies are on when the send Worker `hard-felt-letters-send` is deployed **and** has the secret `RESEND_API_KEY`;
+both hold since 29 November 2026. Should either go, `status` shows `replies_enabled: false` with the reason, and
+`reply` exits 1, writes nothing, and the letter stays new.
 
 `export --out DIR` writes every letter in the bucket, whatever its state (new, replied, ignored, flagged), to
 `DIR/<yyyy>/<mm>/<id>.json`: `{"letter": <the stored letter>, "outcome": {"state", "reason", "author", "reply",
@@ -90,28 +91,27 @@ changed is updated and the rest stay untouched, and prints `{"out", "written", "
 letters no longer in the bucket are left alone. It refuses a `DIR` inside this repository (paths resolved, symlinks
 followed): the site repository is public, the archive belongs in the private media repository.
 
-## Turn on replies
+## Replies
 
 Replies go out through **Resend**, which the owner already uses for `heinzel.team`, over its HTTP API
-(`POST https://api.resend.com/emails`). Resend has verified the apex, so the sender is
-`Hard Felt <hard-felt@heinzel.team>` with `Reply-To: letters@hard-felt.heinzel.team`: a reader's answer comes back
-to the letters address. Once the owner verifies `hard-felt.heinzel.team` in Resend as well, `FROM_ADDRESS` in
-`send/cloudflare.config.ts` can become `Hard Felt <letters@hard-felt.heinzel.team>`. The owner has to:
+(`POST https://api.resend.com/emails`), from `Hard Felt <hard-felt@heinzel.team>` with
+`Reply-To: letters@hard-felt.heinzel.team`, so a reader's answer comes back to the letters address. Once the owner
+verifies `hard-felt.heinzel.team` in Resend as well, `FROM_ADDRESS` in `send/cloudflare.config.ts` can become
+`Hard Felt <letters@hard-felt.heinzel.team>`.
 
-1. Create a Resend API key with **Sending access** only, restricted to the domain `heinzel.team`, named
-   `hard-felt-letters-send`. Nobody else handles the key.
-2. Review `send/send.mjs`, then deploy it: `cd infra/letters/send && npm ci && npx cf deploy`. It runs every 10
-   minutes and has no HTTP endpoint. Then set the key:
-   `npx wrangler secret put RESEND_API_KEY --name hard-felt-letters-send` (needs `npx wrangler login` once; paste
-   the key at the prompt; it is never stored in a file). With only the signed-in `cf` CLI:
-   `read -rs KEY && cf workers secrets update RESEND_API_KEY --worker hard-felt-letters-send --type secret_text
-   --text "$KEY"; unset KEY`. A later `npx cf deploy` keeps the secret (checked on the Email Worker).
-3. Test it once: send a letter from your own mailbox, queue a reply with `letters.py reply`, and check that it
-   arrives threaded, from `hard-felt@heinzel.team`, with `Reply-To` the letters address, and that its headers show
-   DKIM `pass` for `heinzel.team`. `letters.py status` must show `replies_enabled: true`.
+State, 29 November 2026: the send Worker is deployed with its secret and runs every 10 minutes. Tested end to end
+that day: a letter was stored, forwarded and archived, and its reply was delivered, threaded. Not yet verified: the
+DKIM result and the `Reply-To` header of the delivered mail; check both in the headers of the next reply.
 
-Until the secret is set, the Worker sends nothing: each run logs `outcome: off` and leaves every queued reply in
-`outbox/`, untouched.
+The key is a Resend API key with **Sending access** only, restricted to `heinzel.team`, named
+`hard-felt-letters-send`. Only the owner sets or rotates it, from the macOS keychain, with the signed-in `cf` CLI:
+
+```
+cf workers secrets update RESEND_API_KEY --worker hard-felt-letters-send --type secret_text --text "$(security find-generic-password -s hard-felt-resend-key -w)"
+```
+
+Agents never handle the key. A later `npx cf deploy` of `send/` keeps the secret. Without the secret the Worker
+sends nothing: each run logs `outcome: off` and leaves every queued reply in `outbox/`, untouched.
 
 The send Worker's limits: replies go only to the letter's `From` address, and only when DMARC passed or SPF
 passed for the same domain, as plain text, with

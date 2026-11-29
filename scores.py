@@ -193,6 +193,14 @@ def avatar(role: str, size: int = 44, labels: dict[str, str] | None = None) -> s
     return pic
 
 
+def threshold_label(labels: dict[str, str]) -> str:
+    """'threshold to print, 4.0' in the page's language, from the threshold itself."""
+    value = f"{THRESHOLD:.1f}"
+    if labels.get("lang") in {"de", "fr"}:
+        value = value.replace(".", ",")
+    return labels["q_threshold"].format(threshold=value)
+
+
 def said(text: str, labels: dict[str, str]) -> str:
     """A judge's English text on a page: our translation first and the marked original on a localized page."""
     return translated.STORE.both(text, labels.get("lang", "en"), labels.get("tr_original", ""), esc)
@@ -310,7 +318,8 @@ def box(card: Card, post: str, labels: dict[str, str], lang: str) -> str:
 </section>"""
 
 
-THRESHOLD = 4.0
+MIN_TOTAL = 28  # the threshold to print: each judge's total out of 35, as the rubric states
+THRESHOLD = MIN_TOTAL / len(CRITERIA)  # the same threshold as a mean per criterion, the line in the figures
 
 
 def quality_figure(card: Card, posts: list[tuple[str, str]], labels: dict[str, str]) -> str:
@@ -339,7 +348,7 @@ def quality_figure(card: Card, posts: list[tuple[str, str]], labels: dict[str, s
         out.append(f'<line class="grid" x1="{left}" y1="{ym(v):.1f}" x2="{right}" y2="{ym(v):.1f}"/>')
         out.append(f'<text class="tick tick-y" x="{left - 8}" y="{ym(v) + 4:.1f}">{v}</text>')
     out.append(f'<line class="threshold" x1="{left}" y1="{ym(THRESHOLD):.1f}" x2="{right}" y2="{ym(THRESHOLD):.1f}"/>')
-    out.append(f'<text class="note" x="{right}" y="{ym(THRESHOLD) - 6:.1f}">{esc(labels["q_threshold"])}</text>')
+    out.append(f'<text class="note" x="{right}" y="{ym(THRESHOLD) - 6:.1f}">{esc(threshold_label(labels))}</text>')
     out.append(f'<line class="axis" x1="{left}" y1="{bottom}" x2="{right}" y2="{bottom}"/>')
     shown = set()
     for slug, d in sorted(posts, key=lambda item: item[1]):
