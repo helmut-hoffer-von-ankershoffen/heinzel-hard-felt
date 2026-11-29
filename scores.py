@@ -12,6 +12,9 @@ import json
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+import translated
+from timeline import original
+
 if TYPE_CHECKING:
     from collections.abc import Callable
     from pathlib import Path
@@ -190,28 +193,54 @@ def avatar(role: str, size: int = 44, labels: dict[str, str] | None = None) -> s
     return pic
 
 
+def said(text: str, labels: dict[str, str]) -> str:
+    """A judge's English text on a page: our translation first and the marked original on a localized page."""
+    return translated.STORE.both(text, labels.get("lang", "en"), labels.get("tr_original", ""), esc)
+
+
+def exchange_lines(lines: list[list[str]], english: list[list[str]], labels: dict[str, str], size: int) -> str:
+    """The critics' exchange in the page's language.
+
+    On a localized page each line also shows the English original the critics wrote, marked as the original.
+
+    Raises:
+        ValueError: the two languages have a different number of lines.
+    """
+    lang = labels.get("lang", "en")
+    if len(lines) != len(english):
+        msg = f"an exchange has {len(lines)} lines in {lang} and {len(english)} in English"
+        raise ValueError(msg)
+    return "".join(
+        f'<div class="line line-{who.lower()}">{avatar(who.lower(), size, labels)}<p><span class="speaker">'
+        f"{esc(labels['role_' + who.lower()])}</span> {esc(text)}"
+        f"{original(en, lang, labels.get('tr_original', '')) if lang != 'en' else ''}</p></div>"
+        for (who, text), (_, en) in zip(lines, english, strict=True)
+    )
+
+
 def reasons_table(latest: dict[str, Judging], labels: dict[str, str]) -> str:
     """The judges' one-line reasons per criterion, for a fold-out."""
     p, r = latest.get("precision"), latest.get("recall")
     rows = []
     for c in CRITERIA:
         cells = "".join(
-            f'<td><span class="num">{j.scores[c]}</span> {esc(j.reasons[c])}</td>' if j else "<td></td>" for j in (p, r)
+            f'<td><span class="num">{j.scores[c]}</span> {said(j.reasons[c], labels)}</td>' if j else "<td></td>"
+            for j in (p, r)
         )
         rows.append(f'<tr><th scope="row">{esc(labels["c_" + c])}</th>{cells}</tr>')
     change = "".join(
-        f"<p><b>{esc(labels['role_' + role])}:</b> {esc(j.one_change)}</p>"
+        f"<p><b>{esc(labels['role_' + role])}:</b> {said(j.one_change, labels)}</p>"
         for role, j in (("precision", p), ("recall", r))
         if j
     )
     return f"""<details class="why">
   <summary>{esc(labels["why_scores"])}</summary>
   <p class="reasons-note">{esc(labels["reasons_note"])}</p>
-  <div class="table-wrap" lang="en"><table class="reasons">
+  <div class="table-wrap"><table class="reasons">
     <thead><tr><th></th><th>{avatar("precision", 24, labels)} {esc(labels["role_precision"])}</th>
     <th>{avatar("recall", 24, labels)} {esc(labels["role_recall"])}</th></tr></thead>
     <tbody>{"".join(rows)}</tbody></table></div>
-  <p class="frame-head">{esc(labels["one_change"])}</p><div lang="en">{change}</div>
+  <p class="frame-head">{esc(labels["one_change"])}</p><div>{change}</div>
 </details>"""
 
 
@@ -258,12 +287,8 @@ def box(card: Card, post: str, labels: dict[str, str], lang: str) -> str:
         rubric=rubric, date=date, precision=p.model if p else "", recall=r.model if r else ""
     )
     cap2 = esc(labels["fig2_caption"]) + esc(first)
-    exchange = card.box.get(post, {}).get(lang) or card.box.get(post, {}).get("en", [])
-    lines = "".join(
-        f'<div class="line line-{who.lower()}">{avatar(who.lower(), 40, labels)}<p><span class="speaker">'
-        f"{esc(labels['role_' + who.lower()])}</span> {esc(text)}</p></div>"
-        for who, text in exchange
-    )
+    exchanges = card.box.get(post, {})
+    lines = exchange_lines(exchanges.get(lang, []), exchanges.get("en", []), labels, 40)
     small = esc(labels["box_smallprint"].format(precision=p.model if p else "", recall=r.model if r else ""))
     return f"""<section class="box" aria-label="{esc(labels["box"])}">
   <a class="box-picture" href="{labels["the_box_href"]}">{picture_of_the_box("box-photo")}</a>
@@ -424,11 +449,7 @@ def quality_panel(card: Card, posts: list[tuple[str, str]], labels: dict[str, st
     counts = extras["counts"]
     facts = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in counts.items())
     take = extras["take"]
-    lines = "".join(
-        f'<div class="line line-{who.lower()}">{avatar(who.lower(), 36, labels)}<p><span class="speaker">'
-        f"{esc(labels['role_' + who.lower()])}</span> {esc(text)}</p></div>"
-        for who, text in take["lines"]
-    )
+    lines = exchange_lines(take["lines"], take["english"], labels, 36)
     first = min(d for _, d in posts) if posts else ""
     dateline = labels["take_dateline"].format(date=take["date"], n=take["articles"])
     return f"""<section class="quality box-front" aria-label="{esc(labels["front_box"])}">
@@ -454,7 +475,9 @@ def quality_panel(card: Card, posts: list[tuple[str, str]], labels: dict[str, st
 CONCEPT = ("purpose", "honesty", "method", "usefulness", "voice_design", "sustainability")
 
 
-def concept_section(records: list[dict[str, object]], lines: list[list[str]], labels: dict[str, str]) -> str:
+def concept_section(
+    records: list[dict[str, object]], lines: list[list[str]], labels: dict[str, str], english: list[list[str]]
+) -> str:
     """The concept, judged: a dot plot of the latest judging per role, the reasons, the changes, the exchange."""
     latest: dict[str, dict[str, object]] = {}
     for r in sorted(records, key=lambda r: r["date"]):
@@ -491,7 +514,7 @@ def concept_section(records: list[dict[str, object]], lines: list[list[str]], la
         f'<tr><th scope="row">{esc(labels["k_" + c])}</th>'
         + "".join(
             f'<td><span class="num">{latest[role]["scores"][c]["score"]}</span> '
-            f"{esc(latest[role]['scores'][c]['reason'])}</td>"
+            f"{said(str(latest[role]['scores'][c]['reason']), labels)}</td>"
             for role in ("precision", "recall")
             if role in latest
         )
@@ -499,13 +522,10 @@ def concept_section(records: list[dict[str, object]], lines: list[list[str]], la
         for c in CONCEPT
     )
     changes = "".join(
-        f"<p><b>{esc(labels['role_' + role])}:</b> {esc(str(r['one_change']))}</p>" for role, r in latest.items()
+        f"<p><b>{esc(labels['role_' + role])}:</b> {said(str(r['one_change']), labels)}</p>"
+        for role, r in latest.items()
     )
-    talk = "".join(
-        f'<div class="line line-{who.lower()}">{avatar(who.lower(), 40, labels)}<p><span class="speaker">'
-        f"{esc(labels['role_' + who.lower()])}</span> {esc(text)}</p></div>"
-        for who, text in lines
-    )
+    talk = exchange_lines(lines, english, labels, 40)
     date = max(str(r["date"]) for r in latest.values())
     return f"""<section class="box concept-box" aria-label="{esc(labels["concept_title"])}">
   <h2 class="box-head">{esc(labels["concept_title"])} · {esc(date)}</h2>
@@ -514,10 +534,10 @@ def concept_section(records: list[dict[str, object]], lines: list[list[str]], la
   <figure class="figure">{"".join(out)}</figure>
   <details class="why"><summary>{esc(labels["why_scores"])}</summary>
     <p class="reasons-note">{esc(labels["reasons_note"])}</p>
-    <div class="table-wrap" lang="en"><table class="reasons"><thead><tr><th></th>
+    <div class="table-wrap"><table class="reasons"><thead><tr><th></th>
     <th>{avatar("precision", 24, labels)} {esc(labels["role_precision"])}</th>
     <th>{avatar("recall", 24, labels)} {esc(labels["role_recall"])}</th></tr></thead><tbody>{rows}</tbody></table></div>
-    <p class="frame-head">{esc(labels["one_change"])}</p><div lang="en">{changes}</div>
+    <p class="frame-head">{esc(labels["one_change"])}</p><div>{changes}</div>
   </details>
   <div class="exchange">{talk}</div>
 </section>"""

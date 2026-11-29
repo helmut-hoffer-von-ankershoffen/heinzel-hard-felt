@@ -22,7 +22,11 @@ PNG_SIZES = (192, 512)
 
 
 def svg_png(size: int) -> Image.Image:
-    """favicon.svg rendered at one size."""
+    """favicon.svg rendered at one size.
+
+    Raises:
+        SystemExit: rsvg-convert is not installed.
+    """
     rsvg = shutil.which("rsvg-convert")
     if not rsvg:
         msg = "rsvg-convert not found; install librsvg"

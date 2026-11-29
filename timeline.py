@@ -35,6 +35,53 @@ MONTH_NAMES = [
     "November",
     "December",
 ]
+# Month names per language: the full name, the short one under the overview's ticks, the initial on the scrubber.
+MONTHS = {
+    "en": MONTH_NAMES,
+    "de": [
+        "Januar",
+        "Februar",
+        "März",
+        "April",
+        "Mai",
+        "Juni",
+        "Juli",
+        "August",
+        "September",
+        "Oktober",
+        "November",
+        "Dezember",
+    ],
+    "fr": [
+        "janvier",
+        "février",
+        "mars",
+        "avril",
+        "mai",
+        "juin",
+        "juillet",
+        "août",
+        "septembre",
+        "octobre",
+        "novembre",
+        "décembre",
+    ],
+    "zh": [f"{m}月" for m in range(1, 13)],
+}
+SHORT = {
+    "en": [m[:3] for m in MONTH_NAMES],
+    "de": ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"],
+    "fr": ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."],
+    "zh": [f"{m}月" for m in range(1, 13)],
+}
+INITIAL = {
+    "en": list("JFMAMJJASOND"),
+    "de": list("JFMAMJJASOND"),
+    "fr": list("JFMAMJJASOND"),
+    "zh": [str(m) for m in range(1, 13)],
+}
+HTML_LANG = {"en": "en", "de": "de", "fr": "fr", "zh": "zh-Hans"}
+TRANSLATED = ("de", "fr", "zh")
 TEASER = 5
 
 
@@ -54,6 +101,15 @@ class Event:
     tags: list[str]
     sources: list[dict[str, str]]
     posts: list[tuple[str, str]] = field(default_factory=list)  # (path, title) of the articles that cover it
+    tr: dict[str, dict[str, str]] = field(default_factory=dict)  # lang -> {headline, text}: our translations
+
+    def headline_in(self, lang: str) -> str:
+        """The headline in a language: the original in English, our translation in the others."""
+        return self.headline if lang == "en" else self.tr[lang]["headline"]
+
+    def text_in(self, lang: str) -> str:
+        """The sentence or two in a language, as above."""
+        return self.text if lang == "en" else self.tr[lang]["text"]
 
     @property
     def month(self) -> str:
@@ -110,16 +166,62 @@ def load(path: Path, tags: set[str], fail: Callable[[str, str], None]) -> Timeli
     return Timeline(events=events, licence=data.get("licence", ""), about=data.get("about", ""))
 
 
-def month_label(month: str, short: bool = False) -> str:
-    """2026-07 as July 2026, or Jul."""
+def translations(tl: Timeline, path: Path, fail: Callable[[str, str], None]) -> None:
+    """Attach our translations from data/timeline-i18n.yaml to every event; the build fails when one is missing.
+
+    Each entry is keyed by the event's id and holds `en` (the headline and text it translates, copied) and `de`,
+    `fr`, `zh`, each {headline, text}. An entry whose `en` no longer matches the event is stale and fails too, as
+    does an entry for an event that is not on the timeline.
+    """
+    where = "data/timeline-i18n.yaml"
+    data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    for e in tl.events:
+        entry = data.get(e.id)
+        if not entry:
+            fail(where, f"{e.id}: no translation; add headline and text in {', '.join(TRANSLATED)}")
+        if entry.get("en") != {"headline": e.headline, "text": e.text}:
+            fail(where, f"{e.id}: the English changed since it was translated; translate it again and copy the new en")
+        for lang in TRANSLATED:
+            tr = entry.get(lang) or {}
+            if not (tr.get("headline", "").strip() and tr.get("text", "").strip()) or set(tr) != {"headline", "text"}:
+                fail(where, f"{e.id}: {lang} needs exactly a headline and a text")
+            e.tr[lang] = tr
+    orphans = sorted(set(data) - tl.ids())
+    if orphans:
+        fail(where, f"translations for events not on the timeline: {', '.join(orphans)}")
+
+
+def month_label(month: str, short: bool = False, lang: str = "en") -> str:
+    """2026-07 as July 2026 (Juli 2026, juillet 2026, 2026年7月), or Jul."""
     y, m = month.split("-")
-    name = MONTH_NAMES[int(m) - 1]
-    return name[:3] if short else f"{name} {y}"
+    if short:
+        return SHORT[lang][int(m) - 1]
+    if lang == "zh":
+        return f"{y}年{int(m)}月"
+    return f"{MONTHS[lang][int(m) - 1]} {y}"
 
 
-def day_label(d: date) -> str:
-    """7 July."""
-    return f"{d.day} {MONTH_NAMES[d.month - 1]}"
+def day_label(d: date, lang: str = "en") -> str:
+    """7 July, 7. Juli, 7 juillet, 7月7日."""
+    if lang == "zh":
+        return f"{d.month}月{d.day}日"
+    dot = "." if lang == "de" else ""
+    return f"{d.day}{dot} {MONTHS[lang][d.month - 1]}"
+
+
+def full_date(d: date, lang: str = "en") -> str:
+    """7 July 2025, 7. Juli 2025, 7 juillet 2025, 2025年7月7日."""
+    return f"{d.year}年{day_label(d, lang)}" if lang == "zh" else f"{day_label(d, lang)} {d.year}"
+
+
+def original(text: str, lang: str, mark: str, css: str = "tr-orig") -> str:
+    """The English original under our translation, marked so nobody takes the translation for the source's words."""
+    if lang == "en":
+        return ""
+    return (
+        f'<span class="{css}" lang="en"><span class="tr-mark" lang="{HTML_LANG[lang]}">{esc(mark)}</span> '
+        f"{esc(text)}</span>"
+    )
 
 
 # --- The overview: months as ticks on a stitched line, one felt dot per event, the density strip below ----------
@@ -127,7 +229,7 @@ def day_label(d: date) -> str:
 W, LEFT, RIGHT, DOT, GAP = 1000, 14, 14, 6.2, 1.5
 
 
-def overview(tl: Timeline, label: str, count_label: Callable[[int], str]) -> str:
+def overview(tl: Timeline, label: str, count_label: Callable[[int], str], lang: str = "en") -> str:
     """The overview figure as inline SVG; each month is a link to its place in the list."""
     months = tl.months()
     if not months:
@@ -145,7 +247,7 @@ def overview(tl: Timeline, label: str, count_label: Callable[[int], str]) -> str
         dots = "".join(
             f'<circle class="ov-dot{" ov-covered" if e.posts else ""}" data-id="{esc(e.id)}" cx="{x:.1f}" '
             f'cy="{base - 10 - j * (DOT * 2 + GAP) - DOT:.1f}" r="{DOT}">'
-            f"<title>{day_label(e.date)}: {esc(e.headline)}</title></circle>"
+            f"<title>{day_label(e.date, lang)}: {esc(e.headline_in(lang))}</title></circle>"
             for j, e in enumerate(evs)
         )
         bar = 30 * len(evs) / peak
@@ -157,11 +259,12 @@ def overview(tl: Timeline, label: str, count_label: Callable[[int], str]) -> str
         )
         cols.append(
             f'<a class="ov-month" href="#{month}" data-month="{month}" '
-            f'aria-label="{esc(month_label(month))}: {esc(count_label(len(evs)))}">'
+            f'aria-label="{esc(month_label(month, lang=lang))}: {esc(count_label(len(evs)))}">'
             f'<rect class="ov-hit" x="{x - step / 2:.1f}" y="0" width="{step:.1f}" height="{base + 78}"/>'
             f'<g class="ov-dots" filter="url(#felt-small)">{dots}</g>'
             f'<path class="ov-tick" d="M{x:.1f} {base - 4}v8"/>'
-            f'<text class="ov-label" x="{x:.1f}" y="{base + 21}">{month_label(month, short=True)}</text>'
+            f'<text class="ov-label" x="{x:.1f}" y="{base + 21}">'
+            f"{esc(month_label(month, short=True, lang=lang))}</text>"
             f'<rect class="ov-bar" x="{x - step * 0.3:.1f}" y="{base + 58 - bar:.1f}" width="{step * 0.6:.1f}" '
             f'height="{bar:.1f}" rx="1.5"/>{year}</a>'
         )
@@ -174,7 +277,7 @@ def overview(tl: Timeline, label: str, count_label: Callable[[int], str]) -> str
     )
 
 
-def scrubber(tl: Timeline, label: str, count_label: Callable[[int], str]) -> str:
+def scrubber(tl: Timeline, label: str, count_label: Callable[[int], str], lang: str = "en") -> str:
     """The overview for a phone: one bar per month, the initial below, each a link; kept at the top while reading."""
     months = tl.months()
     counts = Counter(e.month for e in tl.events)
@@ -188,11 +291,11 @@ def scrubber(tl: Timeline, label: str, count_label: Callable[[int], str]) -> str
         year = f'<text class="sc-year" x="{x + 3:.1f}" y="26">{y}</text>' if m == "01" or i == 0 else ""
         cols.append(
             f'<a class="ov-month" href="#{month}" data-month="{month}" '
-            f'aria-label="{esc(month_label(month))}: {esc(count_label(n))}">'
+            f'aria-label="{esc(month_label(month, lang=lang))}: {esc(count_label(n))}">'
             f'<rect class="ov-hit" x="{x:.1f}" y="0" width="{step:.1f}" height="130"/>{year}'
             f'<rect class="ov-bar" x="{x + step * 0.18:.1f}" y="{92 - bar:.1f}" width="{step * 0.64:.1f}" '
             f'height="{bar:.1f}" rx="3"/>'
-            f'<text class="sc-label" x="{x + step / 2:.1f}" y="124">{MONTH_NAMES[int(m) - 1][0]}</text></a>'
+            f'<text class="sc-label" x="{x + step / 2:.1f}" y="124">{INITIAL[lang][int(m) - 1]}</text></a>'
         )
     return (
         f'<svg class="sc" viewBox="0 0 1000 132" role="group" aria-label="{esc(label)}">'
@@ -211,6 +314,12 @@ class Labels:
     tag_name: Callable[[str], str]
     tag_href: Callable[[str], str]
     filter_href: Callable[[str], str] = lambda s: f"/timeline/tag/{s}/"
+    lang: str = "en"
+
+    @property
+    def mark(self) -> str:
+        """The marker in front of an English original: our translation, and the original's language."""
+        return self.t.get("tr_original", "")
 
 
 def event_html(e: Event, lab: Labels) -> str:
@@ -226,13 +335,17 @@ def event_html(e: Event, lab: Labels) -> str:
         links = "".join(f'<li><a href="{p}">{esc(title)}</a></li>' for p, title in e.posts)
         posts = f'<div class="tl-posts"><p class="tl-posts-head">{esc(t["tl_posts_on_this"])}</p><ul>{links}</ul></div>'
     covered = f' <span class="tl-covered">{esc(t["tl_covered"])}</span>' if e.posts else ""
+    orig_head = original(e.headline, lab.lang, lab.mark, "tr-orig tl-orig")
+    orig_head = f"<p>{orig_head}</p>\n    " if orig_head else ""
+    orig_text = original(e.text, lab.lang, lab.mark, "tr-orig tl-orig")
+    orig_text = f"\n      <p>{orig_text}</p>" if orig_text else ""
     return f"""<li class="tl-event{" is-covered" if e.posts else ""}" id="e-{esc(e.id)}" data-tags="{" ".join(e.tags)}">
-  <time class="tl-date" datetime="{e.date.isoformat()}">{day_label(e.date)}</time>
+  <time class="tl-date" datetime="{e.date.isoformat()}">{day_label(e.date, lab.lang)}</time>
   <div class="tl-body">
-    <h4 class="tl-headline"><a class="tl-anchor" href="#e-{esc(e.id)}">{esc(e.headline)}</a>{covered}</h4>
-    <ul class="chips tl-row-chips" aria-label="{esc(t["filed_under"])}">{tags}</ul>
+    <h4 class="tl-headline"><a class="tl-anchor" href="#e-{esc(e.id)}">{esc(e.headline_in(lab.lang))}</a>{covered}</h4>
+    {orig_head}<ul class="chips tl-row-chips" aria-label="{esc(t["filed_under"])}">{tags}</ul>
     <div class="tl-detail" id="d-{esc(e.id)}">
-      <p class="tl-text">{esc(e.text)}</p>
+      <p class="tl-text">{esc(e.text_in(lab.lang))}</p>{orig_text}
       <ol class="tl-sources" aria-label="{esc(t["sources"])}">{sources}</ol>
       {posts}
     </div>
@@ -261,7 +374,7 @@ def listing(tl: Timeline, lab: Labels) -> str:
         items = "\n".join(event_html(e, lab) for e in newest_first(evs, key=lambda e: e.date))
         out.append(
             f'<section class="tl-month" id="{month}" data-month="{month}" aria-labelledby="h{month}">'
-            f'<h3 class="tl-month-head" id="h{month}"><a href="#{month}">{month_label(month)}</a>'
+            f'<h3 class="tl-month-head" id="h{month}"><a href="#{month}">{month_label(month, lang=lab.lang)}</a>'
             f' <span class="tl-count">{esc(count)}</span></h3>\n<ol class="tl-events">\n{items}\n</ol></section>'
         )
     if year:
@@ -288,10 +401,12 @@ def tag_filter(tl: Timeline, lab: Labels) -> str:
 def controls(tl: Timeline, lab: Labels) -> str:
     """The other filters, hidden until timeline.js shows them: a text filter, jump to month, order, status."""
     t = lab.t
-    options = "".join(f'<option value="{m}">{esc(month_label(m))}</option>' for m in reversed(tl.months()))
+    options = "".join(
+        f'<option value="{m}">{esc(month_label(m, lang=lab.lang))}</option>' for m in reversed(tl.months())
+    )
     return (
         ""
-         f"""<div class="tl-controls" hidden>
+        f"""<div class="tl-controls" hidden>
   <div class="tl-row">
     <label class="tl-search"><span class="tl-label">{esc(t["tl_search_label"])}</span>
       <input type="search" class="tl-q" placeholder="{esc(t["tl_search_placeholder"])}" autocomplete="off"
@@ -320,11 +435,13 @@ def body(tl: Timeline, lab: Labels, lang: str, english_note: bool, status: str =
     """Everything inside the page's article: the scan status, method note, overview, controls, list."""
     t = lab.t
     count = lambda n: t["tl_events_one"] if n == 1 else t["tl_events_many"].replace("{n}", str(n))  # noqa: E731
-    note = f'<p class="tl-lang-note">{esc(t["tl_english_only"])}</p>' if english_note else ""
+    note = f'<p class="tl-lang-note">{esc(t["tl_translated_note"])}</p>' if english_note else ""
     method = "".join(f"<p>{t[k]}</p>" for k in ("tl_method_1", "tl_method_2", "tl_method_3"))
     first, last = tl.events[0].date, tl.events[-1].date
     span = t["tl_span"].format(
-        n=len(tl.events), first=month_label(first.strftime("%Y-%m")), last=month_label(last.strftime("%Y-%m"))
+        n=len(tl.events),
+        first=month_label(first.strftime("%Y-%m"), lang=lang),
+        last=month_label(last.strftime("%Y-%m"), lang=lang),
     )
     data = " ".join(
         f'data-{k}="{esc(t[v])}"'
@@ -336,6 +453,7 @@ def body(tl: Timeline, lab: Labels, lang: str, english_note: bool, status: str =
             ("perma", "tl_perma"),
         )
     )
+    scrub = scrubber(tl, t["tl_overview_label"], count, lang)
     return f"""<div class="tl" data-lang="{lang}" {data}>
 {status}
 {tag_filter(tl, lab)}
@@ -346,10 +464,10 @@ def body(tl: Timeline, lab: Labels, lang: str, english_note: bool, status: str =
 {note}
 {controls(tl, lab)}
 <figure class="tl-figure">
-  {overview(tl, t["tl_overview_label"], count)}
+  {overview(tl, t["tl_overview_label"], count, lang)}
   <figcaption>{esc(span)} {esc(t["tl_overview_caption"])}</figcaption>
 </figure>
-<nav class="tl-scrub" aria-label="{esc(t["tl_overview_label"])}">{scrubber(tl, t["tl_overview_label"], count)}</nav>
+<nav class="tl-scrub" aria-label="{esc(t["tl_overview_label"])}">{scrub}</nav>
 <p class="tl-empty" hidden>{esc(t["tl_none"])}</p>
 <div class="tl-list">
 {listing(tl, lab)}
@@ -357,12 +475,13 @@ def body(tl: Timeline, lab: Labels, lang: str, english_note: bool, status: str =
 </div>"""
 
 
-def teaser(tl: Timeline, t: dict[str, str], pre: str, tag_name: Callable[[str], str] = str) -> str:
+def teaser(tl: Timeline, t: dict[str, str], pre: str, tag_name: Callable[[str], str] = str, lang: str = "en") -> str:
     """The front page's strip: the last few events on a stitched line, and the way to the whole timeline."""
     last = newest_first(tl.events, key=lambda e: (e.date, e.id))[:TEASER]
     items = "".join(
         f'<li class="tt-item"><a href="{pre}/timeline/#e-{esc(e.id)}"><time datetime="{e.date.isoformat()}">'
-        f'{day_label(e.date)} {e.date.year}</time><span class="tt-head">{esc(e.headline)}</span></a>'
+        f'{full_date(e.date, lang)}</time><span class="tt-head">{esc(e.headline_in(lang))}</span>'
+        f"{original(e.headline, lang, t.get('tr_original', ''), 'tr-orig tt-orig')}</a>"
         + (
             f'<a class="chip tt-tag" href="{pre}/timeline/tag/{e.tags[0]}/">{esc(tag_name(e.tags[0]))}</a>'
             if e.tags
@@ -388,6 +507,10 @@ def as_json(tl: Timeline, site: str) -> str:
         "licence_url": "https://creativecommons.org/licenses/by/4.0/",
         "attribution": f"Hard Felt, {site}/timeline/",
         "about": tl.about,
+        "translations_note": (
+            "headline and text are the originals; translations are Hard Felt's own (machine translation, checked by "
+            "sample), not the sources' words."
+        ),
         "events": [
             {
                 "id": e.id,
@@ -398,6 +521,7 @@ def as_json(tl: Timeline, site: str) -> str:
                 "sources": e.sources,
                 "url": f"{site}/timeline/#e-{e.id}",
                 "posts": [f"{site}{p}" for p, _ in e.posts],
+                "translations": e.tr,
             }
             for e in tl.events
         ],
@@ -409,8 +533,10 @@ def tag_listing(tl: Timeline, lab: Labels, slug: str, pre: str) -> str:
     """The events with one tag, newest first, each linked to its place on the whole timeline (works without JS)."""
     evs = newest_first((e for e in tl.events if slug in e.tags), key=lambda e: (e.date, e.id))
     items = "".join(
-        f'<li class="tl-tag-item"><time class="meta" datetime="{e.date.isoformat()}">{day_label(e.date)} {e.date.year}'
-        f'</time> <a href="{pre}/timeline/#e-{esc(e.id)}">{esc(e.headline)}</a> <ul class="chips tl-row-chips">'
+        f'<li class="tl-tag-item"><time class="meta" datetime="{e.date.isoformat()}">{full_date(e.date, lab.lang)}'
+        f'</time> <a href="{pre}/timeline/#e-{esc(e.id)}">{esc(e.headline_in(lab.lang))}</a>'
+        f"{original(e.headline, lab.lang, lab.mark, 'tr-orig tl-orig')}"
+        f' <ul class="chips tl-row-chips">'
         + "".join(
             f'<li><a class="chip tl-chip" href="{lab.filter_href(s)}">{esc(lab.tag_name(s))}</a></li>' for s in e.tags
         )

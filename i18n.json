@@ -198,7 +198,6 @@
     "tl_covered": "written about",
     "tl_sources_n": "sources",
     "tl_keys": "Keys: <kbd>j</kbd> and <kbd>k</kbd> move between events, <kbd>Enter</kbd> opens one, <kbd>/</kbd> filters.",
-    "tl_english_only": "The timeline's entries are in English for now.",
     "tl_teaser_head": "On the timeline",
     "tl_teaser_all": "The whole timeline, {n} events",
     "tl_json": "timeline.json",
@@ -294,6 +293,9 @@
     "privacy_meta": "Privacy notice of Hard Felt: no cookies or analytics without your consent, what is processed if you allow it, and your rights.",
     "imprint_meta": "Imprint of Hard Felt: who is responsible for this website, how to get in touch, and the copyright and licence terms.",
     "rubric_meta": "Seven criteria, each scored from 1 to 5, by which two AI judges rate every post from its text and sources; the scores are published as they are.",
+    "tr_original": "Original:",
+    "tl_translated_note": "The entries are written in English.",
+    "rubric_version": "rubric v{v}",
     "crab_name": "The crab"
   },
   "de": {
@@ -495,7 +497,6 @@
     "tl_covered": "Artikel",
     "tl_sources_n": "Quellen",
     "tl_keys": "Tasten: <kbd>j</kbd> und <kbd>k</kbd> wechseln das Ereignis, <kbd>Enter</kbd> öffnet es, <kbd>/</kbd> filtert.",
-    "tl_english_only": "Die Einträge der Zeitleiste sind vorerst auf Englisch.",
     "tl_teaser_head": "Auf der Zeitleiste",
     "tl_teaser_all": "Die ganze Zeitleiste, {n} Ereignisse",
     "tl_json": "timeline.json",
@@ -591,6 +592,9 @@
     "privacy_meta": "Datenschutzhinweis von Hard Felt: keine Cookies und keine Analyse ohne deine Einwilligung, was verarbeitet wird, wenn du zustimmst, und deine Rechte.",
     "imprint_meta": "Impressum von Hard Felt: wer für diese Website verantwortlich ist, wie man uns erreicht, und die Urheberrechts- und Lizenzhinweise.",
     "rubric_meta": "Sieben Kriterien von 1 bis 5, nach denen zwei KI-Juroren jeden Beitrag aus Text und Quellen bewerten, und die Werte stehen so da, wie sie sind.",
+    "tr_original": "Unsere Übersetzung · Original (Englisch):",
+    "tl_translated_note": "Die Einträge sind aus dem Englischen übersetzt, von uns; unter jedem steht das Original.",
+    "rubric_version": "Raster v{v}",
     "crab_name": "Die Krabbe"
   },
   "fr": {
@@ -792,7 +796,6 @@
     "tl_covered": "article",
     "tl_sources_n": "sources",
     "tl_keys": "Touches : <kbd>j</kbd> et <kbd>k</kbd> changent d'événement, <kbd>Entrée</kbd> l'ouvre, <kbd>/</kbd> filtre.",
-    "tl_english_only": "Les entrées de la chronologie sont en anglais pour l'instant.",
     "tl_teaser_head": "Sur la chronologie",
     "tl_teaser_all": "Toute la chronologie, {n} événements",
     "tl_json": "timeline.json",
@@ -888,6 +891,9 @@
     "privacy_meta": "Politique de confidentialité de Hard Felt : ni cookies ni mesure d'audience sans votre accord, ce qui est traité si vous l'acceptez, vos droits.",
     "imprint_meta": "Mentions légales de Hard Felt : qui est responsable de ce site, comment nous joindre, et les conditions de droit d'auteur et de licence.",
     "rubric_meta": "Les sept critères, notés de 1 à 5, sur lesquels deux juges IA et le propriétaire évaluent chaque billet, et le format de leur réponse.",
+    "tr_original": "Notre traduction · original (anglais) :",
+    "tl_translated_note": "Les entrées sont traduites de l'anglais par nos soins ; l'original figure sous chacune.",
+    "rubric_version": "grille v{v}",
     "crab_name": "La crabe"
   },
   "zh": {
@@ -1089,7 +1095,6 @@
     "tl_covered": "有文章",
     "tl_sources_n": "来源",
     "tl_keys": "按键：<kbd>j</kbd> 和 <kbd>k</kbd> 切换事件，<kbd>Enter</kbd> 打开，<kbd>/</kbd> 筛选。",
-    "tl_english_only": "时间线的条目目前只有英文。",
     "tl_teaser_head": "时间线上",
     "tl_teaser_all": "整条时间线，共 {n} 个事件",
     "tl_json": "timeline.json",
@@ -1185,6 +1190,9 @@
     "privacy_meta": "Hard Felt 的隐私说明：未经你同意不设 Cookie、不做分析；你同意后处理哪些数据，以及你的权利。",
     "imprint_meta": "Hard Felt 的网站运营者信息：谁对本网站负责，如何联系我们，以及版权与许可条款。",
     "rubric_meta": "评判只读一篇文章的正文和编号来源，按七条标准各打一到五分，每条附一句理由，并指出最能改进它的一处改动。",
+    "tr_original": "本站译文 · 英文原文：",
+    "tl_translated_note": "条目由本站从英文译出；每条下方附英文原文。",
+    "rubric_version": "评分标准 v{v}",
     "crab_name": "螃蟹"
   }
 }

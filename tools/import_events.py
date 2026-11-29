@@ -16,6 +16,10 @@ SHA-256 of that name. A file marked as parody is left out unless an edit gives i
 The script fails closed: an entry whose text still reads like a research note ("this file", "not verified", "see
 the ...") stops it, so the entry gets an edit before it is published. data/timeline.yaml is JSON, which is valid
 YAML, so the build reads it without a YAML library.
+
+Every event also needs our translation into German, French and Chinese in data/timeline-i18n.yaml, keyed by its id:
+{"en": {"headline", "text"} copied from the event, "de"/"fr"/"zh": {"headline", "text"}}. The script lists the events
+that lack one or whose English changed since; the build fails until each has it.
 """
 
 from __future__ import annotations
@@ -34,6 +38,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "timeline.yaml"
 EDITS = ROOT / "data" / "timeline-edits.json"
+I18N = ROOT / "data" / "timeline-i18n.yaml"
 START = date(2025, 6, 1)
 MAX_TAGS = 3
 MAX_SENTENCES = 2
@@ -93,7 +98,9 @@ RESIDUE = re.compile(
     r"heinzel|in this folder|per the encyclopedia|internal_reference|hm:private",
     re.IGNORECASE,
 )
-UNVERIFIED = re.compile(r"not verified|search summary only|search summaries? only|\(search summary|not opened\)", re.IGNORECASE)
+UNVERIFIED = re.compile(
+    r"not verified|search summary only|search summaries? only|\(search summary|not opened\)", re.IGNORECASE
+)
 LINK = re.compile(r"^- \[([^\]]+)\]\((https?://[^)\s]+)\)(?:,\s*([^,\n]+))?", re.MULTILINE)
 
 
@@ -297,6 +304,25 @@ def main() -> None:
     sys.stdout.write(f"wrote {len(events)} events to {OUT.relative_to(ROOT)}; left out {len(left_out)}:\n")
     for key, reason in left_out:
         sys.stdout.write(f"  {key}: {reason}\n")
+    untranslated = needs_translation(events)
+    if untranslated:
+        sys.stdout.write(
+            f"{len(untranslated)} events need translations in {I18N.relative_to(ROOT)} before the build passes "
+            "(per id: en with the headline and text copied, and de, fr, zh each with headline and text):\n"
+        )
+        for key in untranslated:
+            sys.stdout.write(f"  {key}\n")
+
+
+def needs_translation(events: list[dict]) -> list[str]:
+    """The events whose translations are missing or were made from an English text that has since changed."""
+    done = json.loads(I18N.read_text(encoding="utf-8")) if I18N.exists() else {}
+    return [
+        e["id"]
+        for e in events
+        if done.get(e["id"], {}).get("en") != {"headline": e["headline"], "text": e["text"]}
+        or not all(done[e["id"]].get(lang) for lang in ("de", "fr", "zh"))
+    ]
 
 
 if __name__ == "__main__":

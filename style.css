@@ -740,7 +740,8 @@ html.asking body { padding-bottom: calc(var(--consent-room, 0px) + 20px); }
 .tt-item::before { content: ""; position: absolute; left: 0; top: -25px; width: 14px; height: 14px; border-radius: 50%; background: var(--fibre) 0 0 / 120px 120px, var(--felt); }
 .tt-item a { display: block; text-decoration: none; }
 .tt-item time { display: block; font: 500 .66rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
-.tt-head { font: 600 1rem/1.3 var(--serif); text-wrap: pretty; }
+.tt-head { font: 600 1rem/1.3 var(--serif); text-wrap: pretty; hyphens: auto; } /* long German compounds in narrow columns */
+.tt-orig { hyphens: auto; }
 .tt-item a:hover .tt-head { text-decoration: underline; }
 .tt-all { text-align: center; margin-top: 18px; }
 @media (max-width: 760px) {
@@ -989,3 +990,9 @@ th .avatar img { --av: 32px; }
 .tl-tag-list > li > a { font-weight: 600; }
 @media (max-width: 560px) { .tl-row-chips { margin-top: 6px; } }
 .tt-item a.tt-tag { display: inline-block; }
+
+/* Our translations of English-only content: the translation reads first, the English original follows in small
+   print, marked as the original, so a translated line is never taken for the source's own words. */
+.tr-orig { display: block; margin-top: .2em; font: 400 .8em/1.45 var(--serif); font-style: normal; color: var(--muted); letter-spacing: normal; text-transform: none; }
+.tr-mark { font: 600 .62rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; margin-right: .4em; color: var(--muted); }
+.tl-body > p:has(> .tl-orig), .tl-detail > p:has(> .tl-orig) { margin: .1em 0 .5em; }

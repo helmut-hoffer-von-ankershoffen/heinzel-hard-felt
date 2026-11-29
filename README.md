@@ -43,13 +43,18 @@ The entries come from the team's researched event files. **The daily routine add
 2. Run `uv run --with pyyaml python tools/import_events.py <directory of event files>`. It takes only the date, a
    neutral headline, a sentence or two, the sources of verified facts and one to three tags, and leaves out any fact
    marked not verified. It fails on an entry that still reads like a research note.
-3. Read the new entries by eye. Rewrite, retag or leave out an entry in `data/timeline-edits.json` (`events` or
+3. Translate each new or changed entry into German, French and Chinese in `data/timeline-i18n.yaml` (JSON), keyed by
+   the event's id: `{"en": {"headline": ..., "text": ...}` copied exactly from the event, `"de"`, `"fr"`, `"zh"`
+   each `{"headline": ..., "text": ...}}`. Names of people, companies, models, papers and laws stay as they are. The
+   import lists the ids that need it; the build fails on a missing, incomplete or stale translation (the English
+   changed since) and on a translation for an event that is not on the timeline.
+4. Read the new entries by eye. Rewrite, retag or leave out an entry in `data/timeline-edits.json` (`events` or
    `skip`, keyed by the file name), and run the import again. Deaths and self-harm, party politics and elections,
    and anything resting mainly on unverified facts stay out.
-4. Write `data/timeline-meta.yaml` every evening, also when nothing was added: `last_scanned` (the date of the
+5. Write `data/timeline-meta.yaml` every evening, also when nothing was added: `last_scanned` (the date of the
    scan) and `added` (the number of new events; `0` shows "Scanned today; nothing worth adding."). The page's status
    line ("Last scanned … · Latest event … · n events") is built from it, so readers can see that the scan happened.
-5. Build, check and push as below. An article that covers an event lists it in its frontmatter,
+6. Build, check and push as below. An article that covers an event lists it in its frontmatter,
    `events: [<id>]`, and the timeline links and marks it.
 
 ## Build and publish
@@ -67,6 +72,24 @@ The entries come from the team's researched event files. **The daily routine add
 
 The rubric the judges score by is `rubric.md`. No cookies, no trackers, no external fonts; the only scripts are our own (`theme.js`, `timeline.js` and the
 analytics that loads only after consent).
+
+## Translations
+
+Everything a reader sees exists in the page's language. What the team writes is written in all four (posts,
+`i18n.json`, tags, bios, corrections, the critics' exchanges in `box.yaml` and `scorecard.yaml`'s `concept_box`,
+the crab's lines); the build fails when a language is missing. What exists only in English is shown in our
+translation with the English original under it, marked "Our translation · Original (English)", so a translation is
+never taken for a source's or a judge's own words; the originals are the record and are never changed:
+
+- timeline events: `data/timeline-i18n.yaml`, see the timeline steps above;
+- the judges' reasons and "one change" of every judging and concept judging (`scorecard.yaml`), the headlines of
+  Worry or Sweep (`worry-or-sweep.yaml`) and the notes on What we read (`sources.yaml`): `data/translations.yaml`, a
+  list of `{"kind": "judging" | "worry-or-sweep" | "source-note" | "letter" | "correction", "en": <the English
+  exactly>, "de": ..., "fr": ..., "zh": ...}`. The build fails when any such English text in the data has no entry
+  and when an entry translates a text that is no longer in the data.
+- Where a critic quotes an article, the quotation stays in English inside the translation. Proper names, model
+  names and titles of papers and works stay as they are. Run the gate after translating: an ordinary word in another
+  language can match a private term.
 
 ## SEO
 

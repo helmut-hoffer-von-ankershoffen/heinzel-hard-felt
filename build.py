@@ -26,6 +26,7 @@ import markdown
 import scores
 import seo
 import timeline
+import translated
 
 ROOT = Path(__file__).resolve().parent
 POSTS = ROOT / "posts"
@@ -793,8 +794,16 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
         ctx.t["q_rounds"]: f"{sum(rounds.get(p.slug, 1) for p in posts) / max(len(posts), 1):.1f}",
     }
     take = TAKES[-1]
-    take_lines = take["lines"].get(ctx.lang) or take["lines"]["en"]
-    extras = {"counts": counts, "take": {"date": take["date"], "articles": take["articles"], "lines": take_lines}}
+    take_lines = said_in(take["lines"], ctx.lang, "box.yaml")
+    extras = {
+        "counts": counts,
+        "take": {
+            "date": take["date"],
+            "articles": take["articles"],
+            "lines": take_lines,
+            "english": take["lines"]["en"],
+        },
+    }
     earlier = ""
     if len(posts) > 1:
         cards = "\n".join(card(ctx, p) for p in posts[1:])
@@ -804,12 +813,17 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
 {cards}
   </ol>
 </section>"""
+    teaser = (
+        timeline.teaser(TIMELINE, ctx.t, prefix(ctx.lang), lambda s: ctx.tags[s].name(ctx.lang), ctx.lang)
+        if TIMELINE.events
+        else ""
+    )
     body = f"""{masthead(ctx, "/", home=True)}
 <main id="main" class="front">
 {lead(ctx, posts[0]) if posts else ""}
 {wos_band(ctx)}
 {earlier}
-{timeline.teaser(TIMELINE, ctx.t, prefix(ctx.lang), lambda s: ctx.tags[s].name(ctx.lang)) if TIMELINE.events else ""}
+{teaser}
 <div class="panels">
   {scores.quality_panel(CARD, published, labels(ctx), extras)}
   {rolling(ctx, "letters", "/letters/", "letters_empty")}
@@ -879,7 +893,7 @@ def correction_items(ctx: Ctx, limit: int = 0) -> str:
         items = items[:limit]
     rows = "".join(
         f'<li><time class="meta" datetime="{c["date"]}">{long_date(date.fromisoformat(c["date"]), ctx.lang)}</time> '
-        f'<a href="{prefix(ctx.lang)}/{c["post"]}/">{esc(c["text"].get(ctx.lang) or c["text"]["en"])}</a></li>'
+        f'<a href="{prefix(ctx.lang)}/{c["post"]}/">{esc(said_in(c["text"], ctx.lang, "corrections.yaml"))}</a></li>'
         for c in items
     )
     return f'<ol class="corrections">{rows}</ol>' if rows else f"<p>{esc(ctx.t['corrections_empty'])}</p>"
@@ -901,9 +915,9 @@ CONCEPT_LINES = _RAW.get("concept_box", {})
 
 def concept(ctx: Ctx) -> str:
     """The concept of the blog, as the two critics judged it."""
-    lines = CONCEPT_LINES.get(ctx.lang) or CONCEPT_LINES.get("en", [])
+    lines = said_in(CONCEPT_LINES, ctx.lang, "scorecard.yaml concept_box")
     note = f'<p class="reasons-note">{esc(ctx.t["concept_note"])}</p>'
-    return scores.concept_section(CONCEPT, lines, labels(ctx)) + note
+    return scores.concept_section(CONCEPT, lines, labels(ctx), CONCEPT_LINES["en"]) + note
 
 
 AUTHORS = {a["slug"]: a for a in json.loads((ROOT / "authors.yaml").read_text(encoding="utf-8"))}
@@ -911,9 +925,16 @@ WOS = json.loads((ROOT / "worry-or-sweep.yaml").read_text(encoding="utf-8"))
 SOURCES = json.loads((ROOT / "sources.yaml").read_text(encoding="utf-8"))
 
 
+def said_in[T](field: dict[str, T], lang: str, where: str) -> T:
+    """A text the team wrote in every language; the build fails when the page's language is missing."""
+    if lang not in field or not field[lang]:
+        fail(where, f"no {lang} version of {str(field.get('en', ''))[:60]!r}")
+    return field[lang]
+
+
 def tr(field: dict[str, str], lang: str) -> str:
     """A translated field, falling back to English."""
-    return field.get(lang) or field["en"]
+    return said_in(field, lang, "a translated field")
 
 
 def team_href(ctx: Ctx, slug: str) -> str:
@@ -1018,7 +1039,11 @@ def judged_list(ctx: Ctx, role: str, posts: list[Post]) -> str:
                 j.date,
                 j.seq,
                 judged_row(
-                    t["pr_kind_article"], j.date, str(j.rubric), f'<a href="{href}">{esc(title)}</a>', f"{j.total}/35"
+                    ctx,
+                    t["pr_kind_article"],
+                    j.date,
+                    str(j.rubric),
+                    (f'<a href="{href}">{esc(title)}</a>', f"{j.total}/35"),
                 ),
             )
         )
@@ -1026,7 +1051,7 @@ def judged_list(ctx: Ctx, role: str, posts: list[Post]) -> str:
         (
             c["date"],
             0,
-            judged_row(t["pr_kind_concept"], c["date"], str(c["rubric"]), concept_link, f"{c['total']}/30"),
+            judged_row(ctx, t["pr_kind_concept"], c["date"], str(c["rubric"]), (concept_link, f"{c['total']}/30")),
         )
         for c in CONCEPT
         if c["role"] == role
@@ -1035,11 +1060,14 @@ def judged_list(ctx: Ctx, role: str, posts: list[Post]) -> str:
     return f'<ul class="judged">{items}</ul>'
 
 
-def judged_row(kind: str, when: str, rubric: str, link: str, total: str) -> str:
+def judged_row(ctx: Ctx, kind: str, when: str, rubric: str, link_total: tuple[str, str]) -> str:
     """One judging in a referee's list: kind, date, rubric version, the linked title, the total."""
+    link, total = link_total
+    day = long_date(date.fromisoformat(when), ctx.lang)
+    version = ctx.t["rubric_version"].format(v=rubric.removeprefix("concept ").strip())
     return (
-        f'<li><span class="meta">{esc(kind)} · <time datetime="{when}">{esc(when)}</time> · '
-        f'rubric v{esc(rubric)}</span> {link} <span class="num">{total}</span></li>'
+        f'<li><span class="meta">{esc(kind)} · <time datetime="{when}">{esc(day)}</time> · '
+        f'{esc(version)}</span> {link} <span class="num">{total}</span></li>'
     )
 
 
@@ -1108,7 +1136,8 @@ def wos_rows(ctx: Ctx, edition: dict[str, object], limit: int = 0) -> str:
         rows.append(
             f'<li class="wos-row wos-{e["verdict"]}"><span class="wos-source">{esc(e["source"])} · '
             f"{long_date(date.fromisoformat(e['date']), ctx.lang)}</span>"
-            f'<a class="wos-headline" href="{esc(e["url"])}" rel="noopener" lang="en">{esc(e["headline"])}</a>'
+            f'<a class="wos-headline" href="{esc(e["url"])}" rel="noopener"'
+            f"{' lang="en"' if ctx.lang == 'en' else ''}>{said(e['headline'], ctx)}</a>"
             f'<span class="wos-verdict">{crab_avatar(ctx, 26)}<span class="chip">{esc(verdict)}</span></span>'
             f'<span class="wos-line">{esc(tr(e["line"], ctx.lang))}</span></li>'
         )
@@ -1250,7 +1279,7 @@ def sources_page(ctx: Ctx) -> str:
             continue
         rows = "".join(
             f'<li><a href="{esc(s["url"])}" rel="noopener">{esc(s["name"])}</a> '
-            f'<span class="src-note" lang="en">{esc(s["note"])}</span> '
+            f'<span class="src-note">{said(s["note"], ctx)}</span> '
             f'<span class="meta">{esc(t["verified_on"].replace("{date}", s["verified"]))}</span></li>'
             for s in items
         )
@@ -1271,10 +1300,32 @@ def labels(ctx: Ctx) -> dict[str, str]:
         "rubric_href": f"{pre}/rubric/",
         "the_box_href": f"{pre}/precision-and-recall/",
         "team_href": f"{pre}/team/",
+        "lang": ctx.lang,
     }
 
 
+translated.STORE = translated.Store(ROOT / "data" / "translations.yaml", fail)
+
+
+def english_only() -> set[str]:
+    """Every text the data holds only in English: the judges' reasons and changes, outside headlines, source notes."""
+    raw = json.loads((ROOT / "scorecard.yaml").read_text(encoding="utf-8"))
+    texts = {
+        str(x)
+        for r in [*raw["records"], *raw.get("concept", [])]
+        for x in [r["one_change"], *(v["reason"] for v in r["scores"].values())]
+    }
+    texts |= {x["headline"] for e in WOS for x in e["entries"]}
+    return texts | {s["note"] for s in SOURCES}
+
+
+def said(english: str, ctx: Ctx) -> str:
+    """English-only content on a page: our translation and the marked original, or the English on English pages."""
+    return translated.STORE.both(english, ctx.lang, ctx.t["tr_original"], esc)
+
+
 TIMELINE = timeline.load(ROOT / "data" / "timeline.yaml", {b["slug"] for b in read_blocks(ROOT / "tags.yaml")}, fail)
+timeline.translations(TIMELINE, ROOT / "data" / "timeline-i18n.yaml", fail)
 
 
 def link_timeline(posts: list[Post], lang: str = "en") -> None:
@@ -1319,6 +1370,7 @@ def tl_labels_for(ctx: Ctx) -> timeline.Labels:
         tag_name=lambda s: ctx.tags[s].name(ctx.lang),
         tag_href=lambda s: f"{pre}/tags/{s}/",
         filter_href=lambda s: f"{pre}/timeline/tag/{s}/" if s else f"{pre}/timeline/",
+        lang=ctx.lang,
     )
 
 
@@ -1727,7 +1779,7 @@ def score_detail(ctx: Ctx, p: Post) -> str:
     rows = "".join(
         f'<tr><th scope="row"><a href="{prefix(ctx.lang)}/rubric/#{c.replace("_", "-")}">{esc(t["c_" + c])}</a></th>'
         + "".join(
-            f'<td class="num">{j.scores[c]}</td><td class="reason">{esc(j.reasons[c])}</td>'
+            f'<td class="num">{j.scores[c]}</td><td class="reason">{said(j.reasons[c], ctx)}</td>'
             if j
             else "<td></td><td></td>"
             for j in (pr, rc)
@@ -1742,7 +1794,7 @@ def score_detail(ctx: Ctx, p: Post) -> str:
     verdict = t["cleared"] if cleared else t["not_cleared"]
     totals = "".join(
         f"<p><b>{esc(t['role_' + role])}</b> ({esc(j.model)}): {esc(t['sc_total'])} {j.total}/35. "
-        f"{esc(t['one_change'])}: {esc(j.one_change)}</p>"
+        f"{esc(t['one_change'])}: {said(j.one_change, ctx)}</p>"
         for role, j in (("precision", pr), ("recall", rc))
         if j
     )
@@ -1756,7 +1808,7 @@ def score_detail(ctx: Ctx, p: Post) -> str:
     return f"""<section class="score-detail" id="{p.slug}">
 <h3><a href="{p.path(ctx.lang)}">{esc(v.title)}</a> <span class="verdict">{esc(verdict)}</span></h3>
 <p class="reasons-note">{esc(t["reasons_note"])}</p>
-<div class="table-wrap" lang="en"><table class="scores-table reasons-table">
+<div class="table-wrap"><table class="scores-table reasons-table">
 <thead><tr><th></th><th class="num" colspan="2">{critic_head(ctx, "precision")}</th>
 <th class="num" colspan="2">{critic_head(ctx, "recall")}</th></tr></thead>
 <tbody>{rows}</tbody></table></div>
@@ -1782,12 +1834,8 @@ def pr_card(ctx: Ctx, role: str) -> str:
 
 def exchange_html(ctx: Ctx, take: dict[str, object]) -> str:
     """One dated exchange of the two on the whole blog."""
-    lines = take["lines"].get(ctx.lang) or take["lines"]["en"]
-    rows = "".join(
-        f'<div class="line line-{who.lower()}">{scores.avatar(who.lower(), 36, labels(ctx))}<p><span class="speaker">'
-        f"{esc(ctx.t['role_' + who.lower()])}</span> {esc(text)}</p></div>"
-        for who, text in lines
-    )
+    lines = said_in(take["lines"], ctx.lang, "box.yaml")
+    rows = scores.exchange_lines(lines, take["lines"]["en"], labels(ctx), 36)
     dateline = ctx.t["take_dateline"].format(date=take["date"], n=take["articles"])
     return f'<div class="exchange">{rows}</div><p class="dateline">{esc(dateline)}</p>'
 
@@ -2158,6 +2206,7 @@ def main() -> None:
     link_timeline(posts)
     write("/timeline.json", timeline.as_json(TIMELINE, SITE))
     write("/404.html", not_found(Ctx(lang="en", t=chrome["en"], tags=vocabulary)))
+    translated.STORE.check(english_only())
     write("/sitemap.xml", sitemap(rests))
     write_manifest()
     seo.check_unique(SEEN, fail)

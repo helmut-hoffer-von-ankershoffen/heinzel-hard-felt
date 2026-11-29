@@ -101,7 +101,8 @@ PROBE = r"""
     const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     const r = document.createRange();
     for (let n = walk.nextNode(); n; n = walk.nextNode()) {
-      if (!n.textContent.trim() || (own && n.parentElement !== el) || placed(n, el) || hidden(n.parentElement)) continue;
+      if (!n.textContent.trim() || (own && n.parentElement !== el)) continue;
+      if (placed(n, el) || hidden(n.parentElement)) continue;
       r.selectNodeContents(n);
       rects.push(...[...r.getClientRects()].filter(x => x.width > 0 && x.height > 0));
     }
@@ -151,7 +152,9 @@ PROBE = r"""
     const outer = boxes.map(union);
     const near = (a, b) => a && b && a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
     for (let i = 0; i < kids.length; i++) for (let j = i + 1; j < kids.length; j++) {
-      if (near(outer[i], outer[j]) && clash(boxes[i], boxes[j])) problems.push({kind: "items overlap", where: `${path(kids[i])} / ${path(kids[j])}`});
+      if (near(outer[i], outer[j]) && clash(boxes[i], boxes[j])) {
+        problems.push({kind: "items overlap", where: `${path(kids[i])} / ${path(kids[j])}`});
+      }
     }
     // One item alone in the last line of a wrapped row.
     const pcs = getComputedStyle(parent);
@@ -193,10 +196,17 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
         """Say nothing."""
 
 
+class Server(http.server.ThreadingHTTPServer):
+    """A local server that does not report a browser closing a connection early."""
+
+    def handle_error(self, *_: object) -> None:
+        """Say nothing: an aborted image download is not a layout problem."""
+
+
 def serve() -> tuple[http.server.ThreadingHTTPServer, str]:
     """Serve the repository root on a free local port."""
     handler = functools.partial(Quiet, directory=str(ROOT))
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    server = Server(("127.0.0.1", 0), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     return server, f"http://127.0.0.1:{server.server_address[1]}"
 
