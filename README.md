@@ -174,9 +174,13 @@ The build writes and checks (`seo.py`; the build fails with the page and the pro
   their target).
 - The four Atom feeds (`/feed.xml`, `/de/feed.xml`, ...) parse, have ids, `updated` (a correction counts), authors
   and only absolute links.
-- `favicon.ico`, `images/icon-192.png` and `images/icon-512.png` exist (made by
-  `uv run --with pillow python tools/make_icons.py` from `favicon.svg` and the cover); `site.webmanifest` and
-  `theme-color` use the paper colour (`theme.js` switches it with the theme).
+- Icons, all made from one master, `favicon.svg` (the serif H drawn as one path on the 16 px grid, no text, no font),
+  by `uv run --with pillow python tools/make_icons.py`: `favicon.ico` (16/32/48, plain bitmaps), opaque
+  `favicon-32/48/96/192.png` and `apple-touch-icon.png` (180; also at the old `images/icon-180.png`) for readers that
+  take only a PNG, such as WhatsApp's link previews, and `images/icon-192.png`, `icon-512.png` and
+  `icon-512-maskable.png` for `site.webmanifest`. The head links them in the order the band site uses (ico, 48, 96,
+  apple-touch, then the SVG). The build fails when one is missing or has another size, or the master has a `<text>`.
+  `site.webmanifest` and `theme-color` use the paper colour (`theme.js` switches it with the theme).
 
 ## Daily data and what each change regenerates
 

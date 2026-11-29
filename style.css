@@ -1042,19 +1042,19 @@ th .avatar img { --av: 32px; }
    events. Colours are the felt portrait's and do not change with the theme; a thin dark edge holds the figure on
    light and dark paper. The only motion is a slow breath, off for readers who ask for less motion. */
 .cp { display: block; overflow: visible; }
-.cp-foot { fill: #7f8a9b; stroke: #343a46; stroke-width: .7; }
-.cp-body { fill: #9ba6b6; stroke: #343a46; stroke-width: .8; }
+.cp-foot { fill: #7f8a9b; stroke: #1c2029; stroke-width: 1; }
+.cp-body { fill: #9ba6b6; stroke: #1c2029; stroke-width: 1.2; }
 .cp-shine { fill: #fff; opacity: .22; }
 .cp-stitch { fill: none; stroke: #fff; stroke-opacity: .4; stroke-width: .6; stroke-dasharray: 1.2 1.6; }
-.cp-ledger { fill: #8a6339; stroke: #3b2a17; stroke-width: .6; }
+.cp-ledger { fill: #8a6339; stroke: #2a1d10; stroke-width: .9; }
 .cp-pages { fill: #f1e9d6; }
-.cp-hand { fill: #8e99aa; stroke: #343a46; stroke-width: .6; }
-.cp-beard { fill: #f4efe4; stroke: #c9c0ae; stroke-width: .5; }
-.cp-hat { fill: #2b3354; stroke: #181c30; stroke-width: .6; }
+.cp-hand { fill: #8e99aa; stroke: #1c2029; stroke-width: .9; }
+.cp-beard { fill: #f7f3ea; stroke: #6f6858; stroke-width: .6; }
+.cp-hat { fill: #2b3354; stroke: #10131f; stroke-width: .9; }
 .cp-brim { fill: #232a47; }
-.cp-eye { fill: none; stroke: #1d1f24; stroke-width: 1.4; stroke-linecap: round; }
+.cp-eye { fill: none; stroke: #14161a; stroke-width: 1.7; stroke-linecap: round; }
 .cp-breath { transform-box: fill-box; transform-origin: 50% 100%; animation: cp-breathe 4.8s ease-in-out infinite; }
-@keyframes cp-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 1.035); } }
+@keyframes cp-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.01, 1.025); } }
 @media (prefers-reduced-motion: reduce) { .cp-breath { animation: none; } }
 .cp-link { display: inline-block; line-height: 0; border-radius: 50%; }
 .cp-link:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
@@ -1062,20 +1062,20 @@ th .avatar img { --av: 32px; }
 .cp-inline .cp { display: inline-block; }
 .cp-note { font: 500 .7rem var(--sans); letter-spacing: .06em; color: var(--muted); }
 /* On the timeline page: the head of the newest month's dashed line. */
-.tl-keeper { position: relative; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 0 6px; margin-left: -38px; list-style: none; }
+.tl-keeper { position: relative; display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 0 8px; margin-left: -41px; list-style: none; }
 .tl-keeper .cp-link { position: relative; z-index: 1; background: var(--paper); border-radius: 50%; }
 /* On the front page's strip: the head of the stitched line, before the first point. */
-.tt-list.has-keeper { padding-left: 50px; }
-.tt-list.has-keeper::before { left: 18px; }
-.tt-keeper { position: absolute; left: 0; top: -16px; list-style: none; }
+.tt-list.has-keeper { padding-left: 58px; margin-top: 14px; }
+.tt-list.has-keeper::before { left: 22px; }
+.tt-keeper { position: absolute; left: 0; top: -11px; list-style: none; }
 .tt-keeper .cp-link { background: var(--paper); }
 /* Filtered timeline pages and a bio's list: the keeper heads the list. */
 .tl-tag-list > li.tl-tag-keeper { display: flex; align-items: center; gap: 10px; border-bottom: 1px dashed var(--rule); }
 @media (max-width: 760px) {
-  .tl-keeper { margin-left: -32px; }
-  .tt-list.has-keeper { padding: 44px 0 0 28px; }
-  .tt-list.has-keeper::before { left: 6px; top: 40px; }
-  .tt-keeper { left: -6px; top: 0; }
+  .tl-keeper { margin-left: -38px; }
+  .tt-list.has-keeper { padding: 56px 0 0 28px; }
+  .tt-list.has-keeper::before { left: 6px; top: 48px; }
+  .tt-keeper { left: -14px; top: 0; }
 }
 
 /* The header's line: when the blog last changed, and what. On the front page each part's moment folds out under it. */

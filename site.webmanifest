@@ -8,16 +8,22 @@
  "background_color": "#f6f2e8",
  "icons": [
   {
-   "src": "/images/icon-192.png",
+   "src": "/images/icon-192.png?v=2224b87b",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "/images/icon-512.png",
+   "src": "/images/icon-512.png?v=83aeb876",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
+  },
+  {
+   "src": "/images/icon-512-maskable.png?v=dc9187f7",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
   }
  ]
 }

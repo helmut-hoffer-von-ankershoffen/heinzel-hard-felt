@@ -59,7 +59,19 @@ SEP = "\N{MIDDLE DOT}"  # between a page's name and the site's in <title>
 # The paper of style.css (--paper), light and dark: the browser bar and the installed site's colours.
 PAPER = {"light": "#f6f2e8", "dark": "#1d1c1a"}
 LICENCE = "https://creativecommons.org/licenses/by/4.0/"
-ICONS = ("favicon.ico", "images/icon-192.png", "images/icon-512.png", "images/icon-180.png")
+# Every icon, made from favicon.svg by tools/make_icons.py, and its size (the .ico holds 16, 32 and 48).
+ICONS = {
+    "favicon.ico": (16, 32, 48),
+    "favicon-32.png": (32,),
+    "favicon-48.png": (48,),
+    "favicon-96.png": (96,),
+    "favicon-192.png": (192,),
+    "apple-touch-icon.png": (180,),
+    "images/icon-180.png": (180,),
+    "images/icon-192.png": (192,),
+    "images/icon-512.png": (512,),
+    "images/icon-512-maskable.png": (512,),
+}
 MARKER = ".built"
 MONTHS = {
     "en": "January February March April May June July August September October November December",
@@ -630,9 +642,11 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
 <link rel="canonical" href="{url}">
 {alternates}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/images/icon-180.png">
-<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="/favicon.svg?v={file_version("favicon.svg")}" type="image/svg+xml">
+<link rel="manifest" href="/site.webmanifest?v={file_version("images/icon-512.png")}">
 <link rel="alternate" type="application/atom+xml" title="{TITLE}" href="{prefix(ctx.lang)}/feed.xml">{jsonld}
 <link rel="stylesheet" href="/style.css?v={style_version()}">
 <script src="/theme.js?v={file_version("theme.js")}"></script>
@@ -834,7 +848,7 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
 {cards}
   </ol>
 </section>"""
-    teaser = timeline.teaser(TIMELINE, tl_labels_for(ctx, 36), prefix(ctx.lang)) if TIMELINE.events else ""
+    teaser = timeline.teaser(TIMELINE, tl_labels_for(ctx, 42), prefix(ctx.lang)) if TIMELINE.events else ""
     body = f"""{masthead(ctx, "/", home=True)}
 <main id="main" class="front">
 {lead(ctx, posts[0]) if posts else ""}
@@ -1622,7 +1636,7 @@ def scan_status(ctx: Ctx) -> str:
     )
 
 
-def tl_labels_for(ctx: Ctx, keeper_size: int = 34) -> timeline.Labels:
+def tl_labels_for(ctx: Ctx, keeper_size: int = 42) -> timeline.Labels:
     """The strings, tag names and links the timeline needs, in the page's language."""
     pre = prefix(ctx.lang)
     return timeline.Labels(
@@ -2417,11 +2431,33 @@ def sitemap_pages(posts: list[Post], vocabulary: dict[str, Tag]) -> list[tuple[s
     return rests
 
 
+def icon_sizes(data: bytes) -> tuple[int, ...]:
+    """The pixel sizes in a PNG (from its header) or an ICO (from its directory; 0 means 256)."""
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return (int.from_bytes(data[16:20], "big"),) if data[16:20] == data[20:24] else (-1,)
+    if data[:4] == b"\x00\x00\x01\x00":
+        count = int.from_bytes(data[4:6], "little")
+        return tuple(sorted(data[6 + 16 * i] or 256 for i in range(count)))
+    return ()
+
+
+def check_icons() -> None:
+    """Every icon exists, is square and has its declared size; the master favicon.svg has no text, only paths."""
+    remake = "run: uv run --with pillow python tools/make_icons.py"
+    for name, sizes in ICONS.items():
+        path = ROOT / name
+        if not path.is_file():
+            fail(name, f"missing; {remake}")
+        if icon_sizes(path.read_bytes()) != sizes:
+            fail(name, f"has sizes {icon_sizes(path.read_bytes())}, expected {sizes}; {remake}")
+    master = (ROOT / "favicon.svg").read_text(encoding="utf-8")
+    if "<text" in master or 'id="mark"' not in master:
+        fail("favicon.svg", 'the mark must be drawn as paths (id="mark"), with no <text> and no font')
+
+
 def write_manifest() -> None:
     """site.webmanifest: the name, the icons and the paper colours, for a reader who adds the site to a home screen."""
-    for icon in ICONS:
-        if not (ROOT / icon).is_file():
-            fail(icon, "missing; run: uv run --with pillow python tools/make_icons.py")
+    check_icons()
     manifest = {
         "name": TITLE,
         "short_name": TITLE,
@@ -2431,8 +2467,21 @@ def write_manifest() -> None:
         "theme_color": PAPER["light"],
         "background_color": PAPER["light"],
         "icons": [
-            {"src": f"/images/icon-{s}.png", "sizes": f"{s}x{s}", "type": "image/png", "purpose": "any"}
-            for s in (192, 512)
+            *(
+                {
+                    "src": f"/images/icon-{s}.png?v={file_version(f'images/icon-{s}.png')}",
+                    "sizes": f"{s}x{s}",
+                    "type": "image/png",
+                    "purpose": "any",
+                }
+                for s in (192, 512)
+            ),
+            {
+                "src": f"/images/icon-512-maskable.png?v={file_version('images/icon-512-maskable.png')}",
+                "sizes": "512x512",
+                "type": "image/png",
+                "purpose": "maskable",
+            },
         ],
     }
     for key in ("name", "short_name"):
