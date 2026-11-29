@@ -1,0 +1,48 @@
+{
+ "licence": "CC BY 4.0",
+ "editions": [
+  {
+   "date": "2026-11-29",
+   "p_broom": 0.6,
+   "swept": 3,
+   "sorted": 5,
+   "headlines": [
+    {
+     "source": "Latent Space",
+     "date": "2026-11-27",
+     "headline": "Inside the AI Training Data Market — Gabe Greenberg, G2i",
+     "url": "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/",
+     "verdict": "sweep"
+    },
+    {
+     "source": "Hugging Face blog",
+     "date": "2026-11-26",
+     "headline": "Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon",
+     "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
+     "verdict": "sweep"
+    },
+    {
+     "source": "METR",
+     "date": "2026-11-24",
+     "headline": "Interpreting a recent acceleration in pretraining loss",
+     "url": "https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/",
+     "verdict": "worry"
+    },
+    {
+     "source": "UK AI Security Institute",
+     "date": "2026-11-23",
+     "headline": "Attack policy selection can make monitor evaluations misleading",
+     "url": "https://www.aisi.gov.uk/blog/attack-policy-selection-can-make-monitor-evaluations-misleading",
+     "verdict": "worry"
+    },
+    {
+     "source": "AI as Normal Technology",
+     "date": "2026-11-23",
+     "headline": "Management consulting is not a thin wrapper on intelligence",
+     "url": "https://www.normaltech.ai/p/management-consulting-is-not-a-thin",
+     "verdict": "sweep"
+    }
+   ]
+  }
+ ]
+}

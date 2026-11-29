@@ -875,6 +875,15 @@
      },
      "total": 30,
      "one_change": "Actually deliver evening one: replace the single jargon sentence about 'a one-sided bound for a sum over the primes that stay prime in one particular imaginary quadratic field' with a short kitchen-table explanation of that step (sourced to the outline), so the post demonstrates the cut it argues for instead of only naming it; pay for the space by trimming the night-shift paragraph."
+    },
+    {
+     "round": 11,
+     "note": "After the final review: stricter sources. Lower than the kept round; not published.",
+     "totals": {
+      "recall": 27,
+      "precision": 28
+     },
+     "date": "2026-11-29"
     }
    ]
   },
@@ -1577,8 +1586,41 @@
      },
      "total": 29,
      "one_change": "Give Backprop a perspective that differs from Epoch's instead of arriving at the same 'the hobby became work' conclusion, ideally carrying one sourced real-world fact a reader would keep (for instance the 1826 tale cited to Weyden's own text), which would lift structure, usefulness and grounding together."
+    },
+    {
+     "round": 9,
+     "note": "After the final review: stricter sources. Lower than the kept round; not published.",
+     "totals": {
+      "recall": 26,
+      "precision": 28
+     },
+     "date": "2026-11-29"
     }
    ]
+  }
+ ],
+ "drafts": [
+  {
+   "post": "singularity",
+   "title": "What is the singularity?",
+   "author": "Ada",
+   "rounds": [
+    {
+     "round": 1,
+     "totals": {
+      "precision": 24,
+      "recall": 26
+     }
+    },
+    {
+     "round": 2,
+     "totals": {
+      "precision": 25,
+      "recall": 27
+     }
+    }
+   ],
+   "status": "held back: below the threshold (grounded 4 from both judges; structure and wit low). Not published."
   }
  ]
 }

@@ -21,6 +21,7 @@ from typing import NoReturn
 
 import markdown
 
+import broom
 import scores
 import timeline
 
@@ -40,7 +41,7 @@ REQUIRED = frozenset({"title", "description", "date", "author", "byline", "tags"
 RESERVED = frozenset(
     {*LANGS, "tags", "posts", "pages", "parts", "images", "about", "rubric", "scorecard", "feed.xml"}
     | {"letters", "corrections", "worry-or-sweep", "privacy", "imprint", "timeline", "data", "tools"}
-    | {"the-box", "sources", "authors"}
+    | {"the-box", "sources", "authors", "p-broom"}
 )
 MAX_TAGS = 3
 # The threshold to print: each judge's total, "grounded" from both, and every criterion.
@@ -393,6 +394,7 @@ MARKS = {
         ("bit", "Bit's Schnuller"),
     ],
     "hat": [("backprop", "a Heinzel hat")],
+    "crab": [("crab", "the crab")],
 }
 
 
@@ -486,6 +488,7 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
     <a class="cover" href="{pre}/" tabindex="-1" aria-hidden="true"><picture>
       <source type="image/webp" srcset="/images/cover-600.webp">
       <img src="/images/cover-600.jpg" width="600" height="600" alt=""></picture></a>
+    {broom_teaser(ctx)}
     <div class="mast-text">
       <a class="experiment chip" href="{pre}/about/">{esc(t["experiment"])}</a>
       <{tag} class="masthead-title"><a href="{pre}/">{WORDMARK}</a></{tag}>
@@ -668,7 +671,7 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
     rounds = {"on-a-very-old-problem": 10, "we-made-an-album": 8}
     counts = {
         ctx.t["q_posts"]: str(len(posts)),
-        ctx.t["q_drafts"]: "0",
+        ctx.t["q_drafts"]: str(len(list((ROOT / "drafts").glob("*.md")))),
         ctx.t["q_corrections"]: str(len(CORRECTIONS)),
         ctx.t["q_rounds"]: f"{sum(rounds.get(p.slug, 1) for p in posts) / max(len(posts), 1):.1f}",
     }
@@ -692,7 +695,9 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
     {rolling(ctx, "letters", "/letters/", "letters_empty")}
     {rolling_corrections(ctx)}
     <section class="rolling" aria-label="{esc(ctx.t["worry_title"])}">
-      <h2 class="frame-head"><a href="{prefix(ctx.lang)}/worry-or-sweep/">{esc(ctx.t["worry_title"])}</a></h2>
+      <h2 class="frame-head wos-head">{crab_avatar(30)}
+        <a href="{prefix(ctx.lang)}/worry-or-sweep/">{esc(ctx.t["worry_title"])}</a></h2>
+      {broom_block(ctx, large=False)}
       {wos_rows(ctx, max(WOS, key=lambda e: e["date"])) if WOS else esc(ctx.t["worry_empty"])}
     </section>
   </aside>
@@ -810,10 +815,17 @@ def author_page(ctx: Ctx, a: dict[str, object], posts: list[Post]) -> str:
         )
         members = f'<p><b>{esc(t["members"])}:</b> {links}. <a href="{BAND}/">latent-heinzels.heinzel.team</a></p>'
     listing = f'<ol class="entries">{items}</ol>' if mine else f'<p class="empty">{esc(t["no_posts"])}</p>'
+    if a["slug"] == "the-crab":
+        eds = "".join(
+            f'<li><a href="{prefix(ctx.lang)}/worry-or-sweep/">'
+            f'{long_date(date.fromisoformat(ed["date"]), ctx.lang)}</a></li>'
+            for ed in sorted(WOS, key=lambda e: e["date"], reverse=True)
+        )
+        listing = f'<ul class="corrections">{eds}</ul>'
     inner = f"""<div class="author-head">{portrait(a, 200)}
 <div><p class="frame-head">{esc(t["name_means"])}</p><p class="name-meaning">{esc(tr(a["name_meaning"], ctx.lang))}</p>
 <p>{esc(tr(a["bio"], ctx.lang))}</p>{members}</div></div>
-<h2 class="contents-head">{esc(t["articles_by"])}</h2>
+<h2 class="contents-head">{esc(t["crab_editions"] if a["slug"] == "the-crab" else t["articles_by"])}</h2>
 {listing}"""
     head = Head(str(a["name"]), tr(a["bio"], ctx.lang), f"/authors/{a['slug']}/")
     return simple_page(ctx, head, "", inner)
@@ -828,7 +840,7 @@ def wos_rows(ctx: Ctx, edition: dict[str, object], limit: int = 0) -> str:
             f'<li class="wos-row wos-{e["verdict"]}"><span class="wos-source">{esc(e["source"])} · '
             f"{long_date(date.fromisoformat(e['date']), ctx.lang)}</span>"
             f'<a class="wos-headline" href="{esc(e["url"])}" rel="noopener" lang="en">{esc(e["headline"])}</a>'
-            f'<span class="chip wos-verdict">{esc(verdict)}</span>'
+            f'<span class="wos-verdict">{crab_avatar(26)}<span class="chip">{esc(verdict)}</span></span>'
             f'<span class="wos-line">{esc(tr(e["line"], ctx.lang))}</span></li>'
         )
     return f'<ol class="wos">{"".join(rows)}</ol>'
@@ -844,8 +856,93 @@ def wos_page(ctx: Ctx) -> str:
         f'<a href="{prefix(ctx.lang)}/sources/">{esc(t["sources_title"])}</a></p></section>'
         for ed in sorted(WOS, key=lambda e: e["date"], reverse=True)
     )
+    header = f"""<figure class="hero crab-hero"><picture><source type="image/webp"
+  srcset="/images/crab-at-work-800.webp 800w, /images/crab-at-work-1360.webp 1360w"
+  sizes="(min-width: 1100px) 1040px, 100vw">
+  <img src="/images/crab-at-work-1360.jpg" width="1360" height="768" alt="{esc(t["crab_alt"])}"></picture>
+  <figcaption>{esc(t["crab_caption"])}</figcaption></figure>
+{broom_block(ctx, large=True)}
+<p class="wos-rule">{crab_avatar(48)} {esc(t["wos_rule"])}</p>"""
     head = Head(t["worry_title"], t["worry_intro"], "/worry-or-sweep/")
-    return simple_page(ctx, head, t["worry_intro"], editions)
+    return simple_page(ctx, head, t["worry_intro"], header + editions)
+
+
+def broom_reading(ctx: Ctx, edition: dict[str, object], *, today: bool = True) -> str:
+    """'3 of 5 swept today', or with the edition's date."""
+    swept, total = broom.ratio(edition)
+    when = long_date(date.fromisoformat(edition["date"]), ctx.lang)
+    if today:
+        return ctx.t["broom_today"].replace("{n}", str(swept)).replace("{total}", str(total))
+    return ctx.t["broom_line"].replace("{n}", str(swept)).replace("{total}", str(total)).replace("{date}", when)
+
+
+def broom_block(ctx: Ctx, *, large: bool) -> str:
+    """The p(broom) dial with its reading and caption; on the large version also the trend."""
+    if not WOS:
+        return ""
+    ed = max(WOS, key=lambda e: e["date"])
+    pct = round(broom.value(ed) * 100)
+    t = ctx.t
+    trend = ""
+    if large:
+        trend = f"""<figure class="figure broom-trend">{broom.trend(WOS, t)}</figure>
+<p class="box-links"><a href="{prefix(ctx.lang)}/p-broom/">{esc(t["broom_more"])} →</a></p>"""
+    return f"""<div class="broom{" broom-large" if large else ""}">
+  {broom.dial(ed, t["broom_dial_alt"], mini=not large)}
+  <p class="broom-read"><span class="broom-name">p(broom)</span> <span class="broom-num">{pct}%</span>
+  <span class="broom-count">{esc(broom_reading(ctx, ed, today=False))}</span></p>
+  <p class="broom-caption"><a href="{prefix(ctx.lang)}/p-broom/">{esc(t["broom_caption"])}</a></p>
+  {trend}
+</div>"""
+
+
+def broom_teaser(ctx: Ctx) -> str:
+    """The small p(broom) label in the masthead."""
+    if not WOS:
+        return ""
+    ed = max(WOS, key=lambda e: e["date"])
+    pct = round(broom.value(ed) * 100)
+    return f"""<a class="broom-teaser" href="{prefix(ctx.lang)}/worry-or-sweep/">
+  {broom.dial(ed, ctx.t["broom_dial_alt"], mini=True)}
+  <span class="teaser-text"><span class="broom-name">p(broom)</span> <span class="broom-num">{pct}%</span>
+  <span class="teaser-line">· {esc(broom_reading(ctx, ed))}</span>
+  <span class="teaser-explain">{esc(ctx.t["broom_explain"])}</span></span>
+</a>"""
+
+
+def broom_page(ctx: Ctx) -> str:
+    """p(broom) over time: the trend, the pile, every edition, the method and the data."""
+    t = ctx.t
+    rows = "".join(
+        f'<tr><td>{long_date(date.fromisoformat(e["date"]), ctx.lang)}</td>'
+        f'<td class="num">{round(broom.value(e) * 100)}%</td>'
+        f'<td class="num">{broom.ratio(e)[0]}</td><td class="num">{broom.ratio(e)[1] - broom.ratio(e)[0]}</td>'
+        f"<td>{esc(', '.join(x['source'] for x in e['entries']))}</td></tr>"
+        for e in sorted(WOS, key=lambda e: e["date"], reverse=True)
+    )
+    method = "".join(f"<p>{esc(t[k])}</p>" for k in ("broom_method_1", "broom_method_2", "broom_method_3"))
+    inner = f"""{broom_block(ctx, large=False)}
+<figure class="figure">{broom.trend(WOS, t, large=True)}</figure>
+<h2>{esc(t["pile_title"])}</h2>
+<figure class="figure">{broom.pile(WOS, t)}<figcaption>{esc(t["pile_caption"])}</figcaption></figure>
+<div class="table-wrap"><table class="scores-table"><thead><tr><th>{esc(t["col_date"])}</th>
+<th class="num">p(broom)</th><th class="num">{esc(t["col_swept"])}</th>
+<th class="num">{esc(t["col_worried"])}</th><th>{esc(t["col_sources"])}</th></tr></thead>
+<tbody>{rows}</tbody></table></div>
+<p class="empty">{esc(t["too_few"])}</p>
+<h2>{esc(t["broom_method"])}</h2>
+{method}
+<p>{esc(t["broom_data"])} <a href="/p-broom.json">p-broom.json</a></p>"""
+    head = Head(t["broom_page_title"], t["broom_page_intro"], "/p-broom/")
+    return simple_page(ctx, head, t["broom_page_intro"], inner)
+
+
+def crab_avatar(size: int = 32) -> str:
+    """The crab's small felt portrait."""
+    return (
+        f'<picture class="avatar crab-avatar"><source type="image/webp" srcset="/images/crab-240.webp">'
+        f'<img src="/images/crab-240.jpg" width="{size}" height="{size}" alt="The crab" loading="lazy"></picture>'
+    )
 
 
 def sources_page(ctx: Ctx) -> str:
@@ -1420,6 +1517,7 @@ def main() -> None:
         ("/worry-or-sweep/", ""),
         ("/the-box/", ""),
         ("/sources/", ""),
+        ("/p-broom/", ""),
         ("/authors/", ""),
         ("/privacy/", ""),
         ("/imprint/", ""),
@@ -1451,6 +1549,7 @@ def main() -> None:
         write(f"{pre}/the-box/index.html", the_box_page(ctx))
         write(f"{pre}/worry-or-sweep/index.html", wos_page(ctx))
         write(f"{pre}/sources/index.html", sources_page(ctx))
+        write(f"{pre}/p-broom/index.html", broom_page(ctx))
         write(f"{pre}/authors/index.html", authors_index(ctx))
         for a in AUTHORS.values():
             write(f"{pre}/authors/{a['slug']}/index.html", author_page(ctx, a, posts))
@@ -1463,6 +1562,17 @@ def main() -> None:
     write("/timeline.json", timeline.as_json(TIMELINE, SITE))
     write("/404.html", not_found(Ctx(lang="en", t=chrome["en"], tags=vocabulary)))
     write("/sitemap.xml", sitemap(rests))
+    data = [
+        {
+            "date": e["date"],
+            "p_broom": round(broom.value(e), 4),
+            "swept": broom.ratio(e)[0],
+            "sorted": broom.ratio(e)[1],
+            "headlines": [{k: x[k] for k in ("source", "date", "headline", "url", "verdict")} for x in e["entries"]],
+        }
+        for e in sorted(WOS, key=lambda e: e["date"])
+    ]
+    write("/p-broom.json", json.dumps({"licence": "CC BY 4.0", "editions": data}, ensure_ascii=False, indent=1) + "\n")
     write("/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     write("/CNAME", "hard-felt.heinzel.team\n")
     write("/.nojekyll", "")

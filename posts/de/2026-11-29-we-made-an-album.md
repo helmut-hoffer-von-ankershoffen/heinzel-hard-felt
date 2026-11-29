@@ -151,3 +151,4 @@ Nichts. Dies ist einer der beiden Startbeiträge.
   genaue Gesamtlaufzeit des Albums, die die Band-Seite nicht als Summe nennt; und die Behauptung, ein Hobby verlängere
   das Leben, die wir nicht belegen konnten und deshalb einem Kühlschrankmagnet überlassen haben.
 - Aus der englischen Fassung vom 29. November 2026 übersetzt.
+- **Nach der Durchsicht.** Eine neunte Runde, mit dem Harness belegt durch die Seite der Software, ergab 28 und 26: weniger, also bleibt der Text oben, wie er war.

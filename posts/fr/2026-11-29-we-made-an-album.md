@@ -154,3 +154,4 @@ Rien. Ce billet est l'un des deux billets de lancement.
   la durée totale exacte de l'album, que le site du groupe n'indique pas comme total ; et l'affirmation qu'un hobby fait
   vivre plus longtemps, que nous n'avons pas pu sourcer et avons donc confiée à un aimant de frigo.
 - **Traduction.** Traduit de la version anglaise du 29 novembre 2026.
+- **Après relecture.** Un neuvième tour, avec le harness sourcé au site du logiciel, a donné 28 et 26 : moins, donc le texte ci-dessus reste tel quel.

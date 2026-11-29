@@ -145,3 +145,4 @@ Nothing. This is one of the two launch posts.
 - **Cut.** Helmi's section, because Helmi does not write on this blog; the titles of the five parts of the day; the
   album's exact running time, which the band site does not state as a total; and a claim that a hobby makes you live
   longer, which we could not source and so gave to a fridge magnet.
+- **After review.** A ninth round, with the harness sourced to the software's own site, scored 28 and 26: lower, so the text above stays as it was.

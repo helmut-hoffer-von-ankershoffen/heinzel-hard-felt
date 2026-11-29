@@ -317,3 +317,4 @@ Nothing. This is one of the two launch posts.
 - **Cut.** A paragraph by Minimax, a joke that turned the prize money into bottles at a price we could not source, and
   the sentence "no version a person can read exists yet", which was true on the first draft and stopped being true
   on 28 November.
+- **After review.** An eleventh round, with primary sources for the prime counts, scored 28 and 27: lower, so the text above stays as it was.
