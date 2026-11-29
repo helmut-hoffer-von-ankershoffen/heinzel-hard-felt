@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
-<!-- Hard Felt's mark, the master of every icon: a serif capital H in ink on paper, drawn as one path on the 16 px grid
-     (stems two pixels wide, hairline crossbar and serifs one pixel, bracketed serifs), so it is the same everywhere and
-     crisp in a tab. A thin ink keyline keeps the paper tile visible on a light tab bar. tools/make_icons.py renders
-     the .ico and the PNGs from this file; edit it here and run that script. -->
-<rect id="tile" x=".25" y=".25" width="15.5" height="15.5" rx="3" fill="#f3ede0" stroke="#1b1d1c" stroke-opacity=".35" stroke-width=".5"/>
-<path id="mark" fill="#1b1d1c" d="M2.5 3H7V4Q6 4 6 5V7H10V5Q10 4 9 4V3H13.5V4Q12 4 12 5V11Q12 12 13.5 12V13H9V12Q10 12 10 11V8H6V11Q6 12 7 12V13H2.5V12Q4 12 4 11V5Q4 4 2.5 4Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<!-- Hard Felt's mark at 96 px and up, the master of favicon.svg and the larger icons: the site's classical serif
+     capital H (thin crossbar, bracketed hairline serifs, gently waisted stems), drawn as paths so it needs no font,
+     in ink on a paper tile with a thin keyline. The sturdy H for 16 to 48 px is favicon-small.svg.
+     tools/make_icons.py renders every icon from these two masters; edit them here and run that script. -->
+<rect id="tile" x=".5" y=".5" width="63" height="63" rx="6" fill="#f3ede0" stroke="#1b1d1c" stroke-opacity=".3" stroke-width="1"/>
+<path id="mark" fill="#1b1d1c" d="M14.6 15H26.8V16.2Q23.6 16.4 23.2 18.8Q22.9 30.5 23.2 42.2Q23.6 44.6 26.8 44.8V46H14.6V44.8Q18.1 44.6 18.5 42.2Q18.8 30.5 18.5 18.8Q18.1 16.4 14.6 16.2ZM49.4 15H37.2V16.2Q40.4 16.4 40.8 18.8Q41.1 30.5 40.8 42.2Q40.4 44.6 37.2 44.8V46H49.4V44.8Q45.9 44.6 45.5 42.2Q45.2 30.5 45.5 18.8Q45.9 16.4 49.4 16.2ZM23 29.3H41V31.2H23Z"/>
 </svg>

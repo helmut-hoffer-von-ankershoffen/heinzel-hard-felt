@@ -60,17 +60,17 @@ SEP = "\N{MIDDLE DOT}"  # between a page's name and the site's in <title>
 PAPER = {"light": "#f6f2e8", "dark": "#1d1c1a"}
 LICENCE = "https://creativecommons.org/licenses/by/4.0/"
 # Every icon, made from favicon.svg by tools/make_icons.py, and its size (the .ico holds 16, 32 and 48).
-ICONS = {
-    "favicon.ico": (16, 32, 48),
-    "favicon-32.png": (32,),
-    "favicon-48.png": (48,),
-    "favicon-96.png": (96,),
-    "favicon-192.png": (192,),
-    "apple-touch-icon.png": (180,),
-    "images/icon-180.png": (180,),
-    "images/icon-192.png": (192,),
-    "images/icon-512.png": (512,),
-    "images/icon-512-maskable.png": (512,),
+ICONS = {  # file: its sizes and its master (the elegant H, or the sturdy H for small sizes)
+    "favicon.ico": ((16, 32, 48), "favicon-small.svg"),
+    "favicon-32.png": ((32,), "favicon-small.svg"),
+    "favicon-48.png": ((48,), "favicon-small.svg"),
+    "favicon-96.png": ((96,), "favicon.svg"),
+    "favicon-192.png": ((192,), "favicon.svg"),
+    "apple-touch-icon.png": ((180,), "favicon.svg"),
+    "images/icon-180.png": ((180,), "favicon.svg"),
+    "images/icon-192.png": ((192,), "favicon.svg"),
+    "images/icon-512.png": ((512,), "favicon.svg"),
+    "images/icon-512-maskable.png": ((512,), "favicon.svg"),
 }
 MARKER = ".built"
 MONTHS = {
@@ -2442,17 +2442,20 @@ def icon_sizes(data: bytes) -> tuple[int, ...]:
 
 
 def check_icons() -> None:
-    """Every icon exists, is square and has its declared size; the master favicon.svg has no text, only paths."""
+    """Every icon exists, is square, has its declared size and is newer than its master; masters are paths, no text."""
     remake = "run: uv run --with pillow python tools/make_icons.py"
-    for name, sizes in ICONS.items():
+    for master in sorted({m for _, m in ICONS.values()}):
+        svg = (ROOT / master).read_text(encoding="utf-8")
+        if "<text" in svg or 'id="mark"' not in svg or 'id="tile"' not in svg:
+            fail(master, 'the H must be drawn as paths (id="mark") on a tile (id="tile"), with no <text> and no font')
+    for name, (sizes, master) in ICONS.items():
         path = ROOT / name
         if not path.is_file():
             fail(name, f"missing; {remake}")
         if icon_sizes(path.read_bytes()) != sizes:
             fail(name, f"has sizes {icon_sizes(path.read_bytes())}, expected {sizes}; {remake}")
-    master = (ROOT / "favicon.svg").read_text(encoding="utf-8")
-    if "<text" in master or 'id="mark"' not in master:
-        fail("favicon.svg", 'the mark must be drawn as paths (id="mark"), with no <text> and no font')
+        if git_date(master) > git_date(name):
+            fail(name, f"is older than its master {master}; {remake}")
 
 
 def write_manifest() -> None:
