@@ -3,7 +3,13 @@
 Readers write to **letters@hard-felt.heinzel.team**. Cloudflare Email Routing hands every message for that address
 to the Email Worker `hard-felt-letters`. The Worker stores each accepted letter in the private R2 bucket
 `hard-felt-letters`. The daily routine reads new letters with `letters.py` and answers, ignores or flags each one.
-No mailbox and no personal address is involved.
+
+The bucket is the record. After a letter is stored, and only then, the Worker forwards a copy of the original message
+to the owner's mailbox, so he can read along. The destination is a verified Email Routing destination address of the
+account, the same one the zone's existing personal forwarding rule uses. It is kept only as the Worker's secret
+`FORWARD_TO` and never written into this repository. Dropped automatic mail and rejected mail are not forwarded. A
+forward that fails is logged (`forward-failed`) and changes nothing else: the letter stays stored and the delivery
+succeeds. `letters.py export` copies every letter with its outcome into the private archive.
 
 Replies are **not turned on yet**. See [Turn on replies](#turn-on-replies).
 
@@ -13,9 +19,12 @@ Replies are **not turned on yet**. See [Turn on replies](#turn-on-replies).
 | --- | --- | --- |
 | Email Routing on the subdomain | `hard-felt.heinzel.team` | Zone `heinzel.team`. Adds 3 MX records (`route1-3.mx.cloudflare.net`) and the SPF TXT `v=spf1 include:_spf.mx.cloudflare.net ~all` beside the site's proxied CNAME. The CNAME and the apex are unchanged |
 | Routing rule | `Hard Felt letters to Worker hard-felt-letters` | Literal `to` = `letters@hard-felt.heinzel.team`, action: Worker `hard-felt-letters` |
-| Email Worker | `hard-felt-letters` | `receive/`. Has only an `email` handler: no `fetch`, no route, workers.dev and preview URLs off. Logs and traces on |
+| Email Worker | `hard-felt-letters` | `receive/`. Has only an `email` handler: no `fetch`, no route, workers.dev and preview URLs off. Logs and traces on. Secret `FORWARD_TO`: the owner's mailbox, for the copy of each stored letter |
 | R2 bucket | `hard-felt-letters` | Private: no r2.dev URL, no custom domain. Location hint Western Europe |
-| Send Worker | `hard-felt-letters-send` | `send/`. **Not deployed**: the source is ready but untested |
+| Forwarded copy | the owner's mailbox | A verified Email Routing destination address. Gets a copy of every stored letter, with the header `X-Hard-Felt-Letter: <id>` |
+| Send Worker | `hard-felt-letters-send` | `send/`. **Not deployed**. Sends through Resend's HTTP API with the secret `RESEND_API_KEY`; from `FROM_ADDRESS`, a plain var, `Hard Felt <hard-felt@heinzel.team>` |
+| Resend | domain `heinzel.team` | Already verified there for the apex (`resend._domainkey`, `send.heinzel.team`). The subdomain `hard-felt.heinzel.team` is not |
+| Private archive | the private media repository | `letters.py export` writes every letter and its outcome there; never into this public repository |
 
 ## What the Worker accepts
 
@@ -67,31 +76,49 @@ python3 infra/letters/letters.py ignore <id> spam              # no answer, with
 python3 infra/letters/letters.py flag <id> legal threat        # for the owner, not answered
 python3 infra/letters/letters.py flagged                       # what waits for the owner
 python3 infra/letters/letters.py status                        # counts, and whether replies are on
+python3 infra/letters/letters.py export --out DIR              # every letter and its outcome, for the private archive
 ```
 
-While replies are off, `reply` exits 1, writes nothing, and the letter stays new.
+Replies are on only when the send Worker `hard-felt-letters-send` is deployed **and** has the secret
+`RESEND_API_KEY`. Until then `status` shows `replies_enabled: false` with the reason, and `reply` exits 1, writes
+nothing, and the letter stays new.
+
+`export --out DIR` writes every letter in the bucket, whatever its state (new, replied, ignored, flagged), to
+`DIR/<yyyy>/<mm>/<id>.json`: `{"letter": <the stored letter>, "outcome": {"state", "reason", "author", "reply",
+"at"}}` (only the fields that apply). It rewrites a file only when its content changed, so a letter whose outcome
+changed is updated and the rest stay untouched, and prints `{"out", "written", "unchanged", "total"}`. Files of
+letters no longer in the bucket are left alone. It refuses a `DIR` inside this repository (paths resolved, symlinks
+followed): the site repository is public, the archive belongs in the private media repository.
 
 ## Turn on replies
 
-Readers are arbitrary recipients. Cloudflare Email Sending delivers to them only on the **Workers Paid** plan. On
-Workers Free it delivers only to verified destination addresses of the account. The owner has to:
+Replies go out through **Resend**, which the owner already uses for `heinzel.team`, over its HTTP API
+(`POST https://api.resend.com/emails`). Resend has verified the apex, so the sender is
+`Hard Felt <hard-felt@heinzel.team>` with `Reply-To: letters@hard-felt.heinzel.team`: a reader's answer comes back
+to the letters address. Once the owner verifies `hard-felt.heinzel.team` in Resend as well, `FROM_ADDRESS` in
+`send/cloudflare.config.ts` can become `Hard Felt <letters@hard-felt.heinzel.team>`. The owner has to:
 
-1. Upgrade the account to Workers Paid in the dashboard. That costs money, so it is the owner's decision. 3,000
-   emails a month are included.
-2. Onboard `hard-felt.heinzel.team` for Email Sending: **Compute > Email Service > Email Sending > Onboard Domain**.
-   Cloudflare adds the `cf-bounce` MX, SPF, DKIM and DMARC records to the subdomain. Keep one `v=spf1` TXT at
-   `hard-felt`: if Cloudflare proposes a second one, merge the includes into the existing one. Start DMARC at
-   `p=none`, then move to `p=quarantine` once reports look clean.
-3. Review `send/send.mjs`, then deploy it: `cd infra/letters/send && npm ci && npx cf deploy`. It runs every 10
-   minutes, has no HTTP endpoint and no secret, and may send only from `letters@hard-felt.heinzel.team`.
-4. Test it once: send a letter from your own mailbox, queue a reply with `letters.py reply`, and check that it
-   arrives threaded and that its headers show DKIM `pass` for `hard-felt.heinzel.team`.
+1. Create a Resend API key with **Sending access** only, restricted to the domain `heinzel.team`, named
+   `hard-felt-letters-send`. Nobody else handles the key.
+2. Review `send/send.mjs`, then deploy it: `cd infra/letters/send && npm ci && npx cf deploy`. It runs every 10
+   minutes and has no HTTP endpoint. Then set the key:
+   `npx wrangler secret put RESEND_API_KEY --name hard-felt-letters-send` (paste it at the prompt; it is never
+   stored in a file). Without `wrangler login`, `cf workers secrets update RESEND_API_KEY --worker
+   hard-felt-letters-send --type secret_text --text "$KEY"` does the same. A later `npx cf deploy` keeps the secret.
+3. Test it once: send a letter from your own mailbox, queue a reply with `letters.py reply`, and check that it
+   arrives threaded, from `hard-felt@heinzel.team`, with `Reply-To` the letters address, and that its headers show
+   DKIM `pass` for `heinzel.team`. `letters.py status` must show `replies_enabled: true`.
+
+Until the secret is set, the Worker sends nothing: each run logs `outcome: off` and leaves every queued reply in
+`outbox/`, untouched.
 
 The send Worker's limits: replies go only to the letter's `From` address, and only when DMARC passed or SPF
 passed for the same domain, as plain text, with
 `In-Reply-To`, `References` and `Auto-Submitted: auto-replied`. One reply per letter. At most 120 words. At most 30
 replies per UTC day; more stay queued until the next day. If a send fails, the letter stays new and the reason
-goes to `outbox-refused/`. Every reply ends with this footer:
+goes to `outbox-refused/` (Resend's status and message, never the key). Each request carries the
+`Idempotency-Key` `hard-felt-reply-<id>`, so Resend sends a retried request for the same letter only once within
+24 hours. Every reply ends with this footer:
 
 ```
 --
@@ -102,7 +129,10 @@ Letters may be quoted on the blog without the sender's name unless they say othe
 
 ## Deploy the Email Worker
 
-From `receive/`: `npm ci && npx cf deploy`. `cloudflare.config.ts` holds the name, the R2 binding, observability,
+From `receive/`: `npm ci && npx cf deploy`. The secret `FORWARD_TO` is set apart from the code and survives a
+deploy; to change it, `npx wrangler secret put FORWARD_TO --name hard-felt-letters` (or `cf workers secrets update
+FORWARD_TO --worker hard-felt-letters --type secret_text --text ...`), with a verified destination address only.
+Without the secret, letters are stored and nothing is forwarded. `cloudflare.config.ts` holds the name, the R2 binding, observability,
 and turns workers.dev and preview URLs off. The routing rule is a zone setting, created once with
 `cf email-routing rules create`, and a deploy does not change it.
 
@@ -113,13 +143,29 @@ To test without sending mail, run it locally with Cloudflare's simulator. Start 
 POST a raw RFC 5322 message with a `Message-ID` header:
 `curl -X POST 'http://localhost:8787/cdn-cgi/local/email?from=reader@example.org&to=letters@hard-felt.heinzel.team' --data-binary @letter.eml`.
 It answers `200` when the letter is stored or dropped, `400` with the reason when it is rejected, and `500` once
-the day's cap is reached.
+the day's cap is reached. The simulator uses a local bucket and does not deliver forwards: start it with
+`npx cf dev --var FORWARD_TO:owner@example.org` and it logs `Email handler forwarded message with rcptTo: ...` for a
+stored letter, and nothing for a dropped one.
+
+To see what happened to a real letter: the Worker's log line `{"event":"letter","outcome":...,"forwarded":true}`
+(and `forward-failed` with the reason) is under Workers > `hard-felt-letters` > Observability. From the shell, the
+last 24 hours:
+
+```sh
+now=$(($(date +%s)*1000)); cf o11y telemetry query --body "{\"queryId\":\"letters\",\"view\":\"events\",\"limit\":50,
+\"timeframe\":{\"from\":$((now-86400000)),\"to\":$now},\"parameters\":{\"filters\":[{\"key\":\"\$metadata.service\",
+\"operation\":\"eq\",\"type\":\"string\",\"value\":\"hard-felt-letters\"}]}}" | jq -c '.events.events[].source | select(.event?)'
+```
+
+Email
+Routing's activity log (zone `heinzel.team` > Email > Email Routing > Activity log) shows the delivery to the Worker;
+the forwarded copy arrives in the owner's mailbox with the header `X-Hard-Felt-Letter: <id>`.
 
 ## First real test
 
-Nothing real has gone through the live path yet. Send one short plain-text letter to
+Nothing real has gone through the live path yet, and the forwarding has not been tried with real mail. Send one short plain-text letter to
 `letters@hard-felt.heinzel.team` from your own mailbox, then run `python3 infra/letters/letters.py list`. The letter
-should appear with `auth` `pass`. If it doesn't, check the Worker's logs (Workers > `hard-felt-letters` >
+should appear with `auth` `pass`, and a copy should arrive in the owner's mailbox. If it doesn't, check the Worker's logs (Workers > `hard-felt-letters` >
 Observability) and Email Routing's activity log. Afterwards, `ignore` the test letter so it stops showing as new.
 
 ## Retire it
@@ -127,7 +173,7 @@ Observability) and Email Routing's activity log. Afterwards, `ignore` the test l
 1. Delete the routing rule (Email Routing > Routing rules), then remove `hard-felt.heinzel.team` under Email
    Routing > Settings > Subdomains. That removes the three MX records and the SPF TXT at `hard-felt`. Leave the
    CNAME alone.
-2. Delete the Workers `hard-felt-letters` and, if deployed, `hard-felt-letters-send`. If Email Sending was
-   onboarded, remove the domain there too.
+2. Delete the Workers `hard-felt-letters` (with its secret) and, if deployed, `hard-felt-letters-send`. Revoke the
+   Resend key `hard-felt-letters-send`.
 3. Export what the blog still needs, then empty and delete the bucket `hard-felt-letters`.
 4. Take the address off the About page and the footer.

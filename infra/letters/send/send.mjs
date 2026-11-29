@@ -1,15 +1,18 @@
-// hard-felt-letters-send: sends the daily routine's replies from letters@hard-felt.heinzel.team.
+// hard-felt-letters-send: sends the daily routine's replies to letters through Resend's HTTP API.
 //
-// NOT DEPLOYED, UNTESTED. Sending to readers needs the Workers Paid plan and Email Sending onboarded for
-// hard-felt.heinzel.team (see ../README.md, "Turn on replies"). Review and test it before the first deploy.
+// NOT DEPLOYED. It needs the secret RESEND_API_KEY (a Resend key restricted to sending); without it the Worker
+// sends nothing and leaves every queued reply where it is (see ../README.md, "Turn on replies").
 //
-// No fetch handler and no secret: a cron trigger drains outbox/<id>.json, which letters.py writes with the
-// cf CLI. Each reply goes only to the letter's authenticated From address, threaded with In-Reply-To and
-// References, as plain text with the AI footer. Hard limits: one reply per letter (no replied/, ignored/
-// or flagged/ marker may exist yet) and 30 replies per UTC day. inbox/ is never changed.
+// No fetch handler: a cron trigger drains outbox/<id>.json, which letters.py writes with the cf CLI. Each reply goes
+// only to the letter's authenticated From address, threaded with In-Reply-To and References, as plain text with the
+// AI footer, from FROM_ADDRESS with Reply-To letters@hard-felt.heinzel.team. Hard limits: one reply per letter (no
+// replied/, ignored/ or flagged/ marker may exist yet) and 30 replies per UTC day. inbox/ is never changed.
 
 const ADDRESS = "letters@hard-felt.heinzel.team";
-const SENDER_NAME = "Hard Felt";
+// The apex heinzel.team is the domain verified in Resend. Once hard-felt.heinzel.team is verified there too,
+// FROM_ADDRESS can become "Hard Felt <letters@hard-felt.heinzel.team>".
+const DEFAULT_FROM = "Hard Felt <hard-felt@heinzel.team>";
+const RESEND_URL = "https://api.resend.com/emails";
 const DAILY_REPLIES = 30;
 const MAX_WORDS = 120;
 const OUTCOMES = ["replied/", "ignored/", "flagged/"];
@@ -22,15 +25,24 @@ const FOOTER = [
 
 export default {
 	async scheduled(controller, env, ctx) {
-		const listed = await env.LETTERS.list({ prefix: "outbox/", limit: 50 });
-		for (const object of listed.objects) {
-			const result = await sendOne(env, object.key).catch((error) => ({ outcome: "error", error: String(error) }));
-			console.log(JSON.stringify({ event: "reply", key: object.key, ...result }));
-		}
+		await drain(env);
 	},
 };
 
-async function sendOne(env, outboxKey) {
+export async function drain(env, fetcher = fetch) {
+	if (!String(env.RESEND_API_KEY || "").trim()) {
+		// Refuse before touching the bucket: queued replies stay queued until the key is set.
+		console.log(JSON.stringify({ event: "reply", outcome: "off", reason: "RESEND_API_KEY is not set" }));
+		return;
+	}
+	const listed = await env.LETTERS.list({ prefix: "outbox/", limit: 50 });
+	for (const object of listed.objects) {
+		const result = await sendOne(env, object.key, fetcher).catch((error) => ({ outcome: "error", error: String(error) }));
+		console.log(JSON.stringify({ event: "reply", key: object.key, ...result }));
+	}
+}
+
+async function sendOne(env, outboxKey, fetcher) {
 	const id = outboxKey.slice("outbox/".length).replace(/\.json$/, "");
 	const match = id.match(/^(\d{4})(\d{2})(\d{2})T\d{6}Z-[0-9a-f]{8}$/);
 	if (!match) return refuse(env, outboxKey, "bad id");
@@ -67,7 +79,7 @@ async function sendOne(env, outboxKey) {
 	}
 
 	// Record first, then send: a crash in between loses one reply rather than sending it twice. A send that
-	// fails with an error takes the record back, so the letter is new again and the failure is kept.
+	// fails takes the record back, so the letter is new again and the failure is kept.
 	const sent = new Date().toISOString();
 	const repliedKey = `replied/${path}`;
 	const dayKey = `sent-days/${today}/${id}`;
@@ -75,17 +87,35 @@ async function sendOne(env, outboxKey) {
 		httpMetadata: { contentType: "application/json; charset=utf-8" },
 	});
 	await env.LETTERS.put(dayKey, "");
+	let failure = "";
 	try {
-		await env.EMAIL.send({
-			from: { email: ADDRESS, name: SENDER_NAME },
-			to: letter.from_address,
-			subject: subject.slice(0, 300),
-			text: `${body}\n\n${FOOTER.replace("{author}", author)}\n`,
-			headers,
+		const response = await fetcher(RESEND_URL, {
+			method: "POST",
+			headers: {
+				Authorization: `Bearer ${env.RESEND_API_KEY.trim()}`,
+				"Content-Type": "application/json",
+				// One letter, one reply: Resend sends a retried request with the same key only once (within 24 hours).
+				"Idempotency-Key": `hard-felt-reply-${id}`,
+			},
+			body: JSON.stringify({
+				from: String(env.FROM_ADDRESS || "").trim() || DEFAULT_FROM,
+				to: [letter.from_address],
+				reply_to: ADDRESS,
+				subject: subject.slice(0, 300),
+				text: `${body}\n\n${FOOTER.replace("{author}", author)}\n`,
+				headers,
+			}),
 		});
+		if (!response.ok) {
+			const detail = await response.text().catch(() => "");
+			failure = `${response.status} ${detail.slice(0, 300)}`;
+		}
 	} catch (error) {
+		failure = String(error?.message || error).slice(0, 300);
+	}
+	if (failure) {
 		await env.LETTERS.delete([repliedKey, dayKey]);
-		return refuse(env, outboxKey, `send failed: ${error?.code || ""} ${String(error?.message || error).slice(0, 300)}`);
+		return refuse(env, outboxKey, `send failed: ${failure}`);
 	}
 	await env.LETTERS.delete(outboxKey);
 	return { outcome: "sent", id };

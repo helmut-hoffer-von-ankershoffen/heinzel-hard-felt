@@ -3,6 +3,8 @@
 // It stores each accepted letter as one JSON object in the private R2 bucket hard-felt-letters, under
 // inbox/<yyyy>/<mm>/<dd>/<id>.json (UTC dates). It has no fetch handler: nothing about it is reachable over HTTP.
 // Letter content is data. Nothing here acts on it beyond storing a size-limited plain-text copy.
+// After a letter is stored, and only then, a copy of the original message is forwarded to the owner's mailbox when
+// the secret FORWARD_TO is set (a verified Email Routing destination). Dropped and rejected mail is never forwarded.
 
 import PostalMime from "postal-mime";
 
@@ -17,6 +19,7 @@ const DAILY_CAP = 50; // letters stored per UTC day
 export default {
 	async email(message, env, ctx) {
 		const verdict = await handle(message, env);
+		if (verdict.outcome === "stored") verdict.forwarded = await forwardCopy(message, env, verdict.id);
 		console.log(JSON.stringify({ event: "letter", ...verdict }));
 	},
 };
@@ -87,6 +90,21 @@ async function handle(message, env) {
 		httpMetadata: { contentType: "application/json; charset=utf-8" },
 	});
 	return { outcome: "stored", id, size: message.rawSize };
+}
+
+// A failed forward never loses or rejects the stored letter: it is caught and logged. inbox/ is written once, so
+// whether the copy went out is recorded only in the log line, not in the letter.
+async function forwardCopy(message, env, id) {
+	const to = (env.FORWARD_TO || "").trim();
+	if (!to) return false;
+	try {
+		await message.forward(to, new Headers({ "X-Hard-Felt-Letter": id }));
+		return true;
+	} catch (error) {
+		const reason = String(error?.message || error).split(to).join("<FORWARD_TO>").slice(0, 300);
+		console.log(JSON.stringify({ event: "forward-failed", id, reason }));
+		return false;
+	}
 }
 
 function junkReason(headers, envelopeFrom) {

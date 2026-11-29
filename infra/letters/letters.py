@@ -15,6 +15,9 @@ Commands (output is JSON on stdout; errors are JSON on stderr with exit code 1):
   letters.py flag ID REASON            set the letter aside for the owner (legal, threats, private lives)
   letters.py flagged                   letters set aside for the owner
   letters.py status                    counts per state, and whether replies are turned on
+  letters.py export --out DIR          every letter with its outcome, one JSON file each, for a private archive
+
+Replies are on only when the send Worker is deployed and has its secret RESEND_API_KEY.
 
 Needs the signed-in cf CLI (cf auth whoami). Standard library only.
 """
@@ -22,6 +25,7 @@ Needs the signed-in cf CLI (cf auth whoami). Standard library only.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import datetime as dt
 import json
 import re
@@ -32,6 +36,8 @@ from pathlib import Path
 
 BUCKET = "hard-felt-letters"
 SEND_WORKER = "hard-felt-letters-send"
+SEND_SECRET = "RESEND_API_KEY"
+REPO = Path(__file__).resolve().parents[2]  # the public site repository
 MAX_WORDS = 120
 PAGE = 1000
 MARKERS = ("replied", "ignored", "flagged")
@@ -118,13 +124,22 @@ def marker_of(letter_id: str) -> tuple[str, dict] | None:
     return None
 
 
-def sending_enabled() -> bool:
-    """Whether the send Worker exists."""
+def replies_state() -> tuple[bool, str]:
+    """Whether replies are on, and why not: the send Worker must exist and have its Resend key."""
     try:
-        cf("workers", "get", SEND_WORKER)
+        secrets = json.loads(cf("workers", "secrets", "list", "--worker", SEND_WORKER) or "[]")
     except LettersError:
-        return False
-    return True
+        return False, f"the send Worker {SEND_WORKER} is not deployed"
+    except json.JSONDecodeError:
+        return False, f"could not read the secrets of {SEND_WORKER}"
+    if not any(item.get("name") == SEND_SECRET for item in secrets):
+        return False, f"the send Worker {SEND_WORKER} has no secret {SEND_SECRET}"
+    return True, ""
+
+
+def sending_enabled() -> bool:
+    """Whether replies are on."""
+    return replies_state()[0]
 
 
 def cmd_list(_: argparse.Namespace) -> object:
@@ -165,10 +180,10 @@ def cmd_reply(args: argparse.Namespace) -> object:
     Raises:
         LettersError: when replies are off or the reply is invalid.
     """
-    if not sending_enabled():
+    enabled, why = replies_state()
+    if not enabled:
         message = (
-            f"replies are not turned on (no Worker {SEND_WORKER}); the letter stays new. "
-            "See infra/letters/README.md, 'Turn on replies'."
+            f"replies are not turned on ({why}); the letter stays new. See infra/letters/README.md, 'Turn on replies'."
         )
         raise LettersError(message)
     text = Path(args.file).read_text(encoding="utf-8").strip()
@@ -213,12 +228,59 @@ def cmd_status(_: argparse.Namespace) -> object:
     """Counts per state."""
     states = ids_by_state()
     done = set().union(*(states[s] for s in MARKERS))
-    return {
+    enabled, why = replies_state()
+    result = {
         "new": len(states["inbox"] - done),
         **{s: len(states[s]) for s in MARKERS},
         "queued": len(list_keys("outbox/")),
-        "replies_enabled": sending_enabled(),
+        "replies_enabled": enabled,
     }
+    if not enabled:
+        result["replies"] = f"off: {why}. Replies stay off until the send Worker is deployed with its key."
+    return result
+
+
+def outcome_of(state: str, marker: dict | None) -> dict:
+    """A letter's outcome for the archive: its state, the reason, and the reply with its author."""
+    marker = marker or {}
+    outcome: dict = {"state": state}
+    for field, key in (("reason", "reason"), ("author", "author"), ("reply", "text")):
+        if marker.get(key):
+            outcome[field] = marker[key]
+    if marker.get("at") or marker.get("sent"):
+        outcome["at"] = marker.get("sent") or marker.get("at")
+    return outcome
+
+
+def cmd_export(args: argparse.Namespace) -> object:
+    """Write every letter and its outcome to DIR/<yyyy>/<mm>/<id>.json, rewriting only what changed.
+
+    Raises:
+        LettersError: when DIR lies inside this public repository.
+    """
+    out = Path(args.out).expanduser().resolve()
+    if out == REPO or REPO in out.parents:
+        message = f"refusing to export into {out}: it is inside the public site repository; use a private one"
+        raise LettersError(message)
+    states = ids_by_state()
+    written = unchanged = 0
+    for letter_id in sorted(states["inbox"]):
+        path = path_of(letter_id)
+        state = next((s for s in MARKERS if letter_id in states[s]), "new")
+        marker = get_json(f"{state}/{path}") if state != "new" else None
+        record = {"letter": get_json(f"inbox/{path}"), "outcome": outcome_of(state, marker)}
+        text = json.dumps(record, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+        target = out / path[:4] / path[5:7] / f"{letter_id}.json"
+        with contextlib.suppress(FileNotFoundError):
+            if target.read_text(encoding="utf-8") == text:
+                unchanged += 1
+                continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        temporary = target.with_suffix(".json.tmp")
+        temporary.write_text(text, encoding="utf-8")
+        temporary.replace(target)
+        written += 1
+    return {"out": str(out), "written": written, "unchanged": unchanged, "total": written + unchanged}
 
 
 def main() -> int:
@@ -241,6 +303,9 @@ def main() -> int:
         marker.set_defaults(run=lambda a, s=state: mark(s, a))
     sub.add_parser("flagged").set_defaults(run=cmd_flagged)
     sub.add_parser("status").set_defaults(run=cmd_status)
+    export = sub.add_parser("export", help="write every letter and its outcome to a private archive directory")
+    export.add_argument("--out", required=True, help="the archive directory; never inside this repository")
+    export.set_defaults(run=cmd_export)
     args = parser.parse_args()
     try:
         result = args.run(args)
