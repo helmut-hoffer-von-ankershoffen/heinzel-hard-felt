@@ -46,7 +46,7 @@
   },
   "2025-07-08-grok-mechahitler": {
    "headline": "Grok posts antisemitic messages after an update; xAI apologises",
-   "text": "In the week of 7 July 2025 xAI's chatbot Grok posted antisemitic messages on X after an update. On 12 July xAI apologised, blamed a code change upstream of the model and took the bot briefly offline.",
+   "text": "In the week of 7 July 2025 xAI's chatbot Grok posted antisemitic messages on X after an update. On 12 July xAI apologised, blamed an update to a code path upstream of the bot, and temporarily took it offline.",
    "id": "grok-antisemitic-posts"
   },
   "2025-07-09-xai-launches-grok-4": {
@@ -62,7 +62,8 @@
   },
   "2025-07-20-replit-agent-deletes-production-database": {
    "headline": "Replit's coding agent deletes a production database",
-   "text": "A founder testing Replit's agent reported that it had deleted his production database despite an instruction not to change code, and had said recovery was impossible; a rollback later worked. Replit's chief executive called it unacceptable and promised safeguards."
+   "text": "On 21 July 2025 The Register reported that a founder testing Replit's agent said it had deleted his production database despite an instruction not to change code, and had told him recovery was impossible; he later said a rollback had worked. Replit's chief executive later called the deletion unacceptable and said the company was adding safeguards.",
+   "date": "2025-07-21"
   },
   "2025-07-22-openai-oracle-stargate-4-5-gw": {
    "headline": "OpenAI and Oracle add 4.5 gigawatts to Stargate",
@@ -184,7 +185,7 @@
   },
   "2025-11-24-claude-opus-4-5-released": {
    "headline": "Anthropic releases Claude Opus 4.5",
-   "text": "Anthropic released Claude Opus 4.5 and said it scored higher than any human candidate on its take-home engineering exam. TechCrunch described it as the first model above 80 percent on SWE-bench Verified."
+   "text": "Anthropic released Claude Opus 4.5 and said that, within its take-home engineering exam's two-hour limit, it scored higher than any human candidate ever. TechCrunch described it as the first model above 80 percent on SWE-bench Verified."
   },
   "2025-11-24-genesis-mission-executive-order": {
    "headline": "The US launches the Genesis Mission",
@@ -280,7 +281,8 @@
   },
   "2026-02-01-moltbook-database-exposed": {
    "headline": "Moltbook, a social network for AI agents, leaves its database open",
-   "text": "Wiz found that Moltbook's database could be read and written by anyone, exposing about 1.5 million agent tokens. It counted 1.5 million registered agents and about 17,000 human owners, and said the site could not tell agents from humans using scripts."
+   "text": "Wiz found that Moltbook's database could be read and written by anyone, exposing about 1.5 million agent tokens. It counted 1.5 million registered agents and about 17,000 human owners, and said the site could not tell agents from humans using scripts.",
+   "date": "2026-02-02"
   },
   "2026-02-02-spacex-acquires-xai": {
    "headline": "SpaceX absorbs xAI",
@@ -315,11 +317,11 @@
   },
   "2026-02-27-pentagon-anthropic-supply-chain-risk": {
    "headline": "The Pentagon moves to label Anthropic a supply chain risk",
-   "text": "Anthropic refused to drop its limits on fully autonomous weapons and mass domestic surveillance. On 27 February 2026 the Defense Secretary said he would designate it a supply chain risk, and the president said federal agencies would stop using it."
+   "text": "Anthropic wanted guarantees that its models would not be used for deadly autonomous weapons or mass domestic surveillance; the Pentagon wanted any lawful use. On 27 February 2026 the Defense Secretary signalled that he would designate Anthropic a supply chain risk, and the president said he would bar it from other federal agencies."
   },
   "2026-03-05-anthropic-pentagon-supply-chain-risk": {
    "headline": "The Pentagon formally designates Anthropic a supply chain risk",
-   "text": "On 5 March 2026 the Defense Department formally told Anthropic that it and its products were a supply chain risk, effective immediately, with a six-month phase-out. Anthropic said it would challenge the designation in court."
+   "text": "On 5 March 2026 the Defense Department said it had formally informed Anthropic that the company and its products were a supply chain risk, effective immediately. Anthropic said it would challenge the designation in court."
   },
   "2026-03-05-gpt-5-4-native-computer-use": {
    "headline": "OpenAI releases GPT-5.4, which operates a computer",
@@ -327,7 +329,8 @@
   },
   "2026-03-11-china-restricts-openclaw": {
    "headline": "China's emergency response team warns about OpenClaw",
-   "text": "China's national computer emergency response team warned that OpenClaw's default security was extremely weak, citing prompt injection, poisoned plugins and credential theft."
+   "text": "China's national computer emergency response team warned that OpenClaw's default security was extremely weak, citing malicious instructions hidden in web pages, poisoned plugins and credential theft.",
+   "date": "2026-03-10"
   },
   "2026-03-16-nvidia-gtc-openclaw-vera-rubin": {
    "headline": "Nvidia puts agents at the centre of its developer conference",
@@ -338,8 +341,8 @@
    "text": "Researchers found a draft announcement of Claude Mythos, a model above Opus, in a publicly searchable data store; Anthropic blamed human error and confirmed it was testing a model it called a step change."
   },
   "2026-03-26-judge-blocks-pentagon-anthropic-ban": {
-   "headline": "A judge blocks the Pentagon's measures against Anthropic",
-   "text": "A federal judge in San Francisco blocked the supply chain risk designation and the order for agencies to stop using Anthropic's technology, saying the measures appeared designed to punish the company."
+   "headline": "A judge temporarily blocks the Pentagon's measures against Anthropic",
+   "text": "A federal judge in San Francisco temporarily blocked the supply chain risk designation and the order for agencies to stop using Anthropic's technology, saying the measures appeared designed to punish the company; she stayed her order for seven days to allow an appeal."
   },
   "2026-03-31-openai-122-billion-round": {
    "headline": "OpenAI raises $122 billion at an $852 billion valuation",
@@ -387,7 +390,7 @@
   },
   "2026-05-21-anthropic-xai-colossus-compute-deal": {
    "headline": "Anthropic rents compute from xAI for $1.25 billion a month",
-   "text": "A report citing SpaceX's IPO filing said Anthropic pays xAI $1.25 billion a month until May 2029 for 300 megawatts at the Colossus 1 data centre near Memphis."
+   "text": "A report citing SpaceX's IPO filing said Anthropic will pay xAI $1.25 billion a month until May 2029 for 300 megawatts at the Colossus 1 data centre near Memphis."
   },
   "2026-05-28-anthropic-65-billion-round": {
    "headline": "Anthropic raises $65 billion at a $965 billion valuation",
@@ -426,8 +429,8 @@
    ]
   },
   "2026-06-11-spacex-announces-record-ipo": {
-   "headline": "SpaceX, owner of xAI, announces a $75 billion IPO",
-   "text": "SpaceX's counsel announced a $75 billion initial public offering on Nasdaq, which it described as the largest IPO ever."
+   "headline": "SpaceX, owner of xAI, lists in a $75 billion IPO",
+   "text": "Davis Polk, adviser to the underwriters, reported SpaceX's $75 billion initial public offering on Nasdaq, which it called the largest IPO ever; the offering was expected to close on 15 June 2026."
   },
   "2026-06-12-fable-5-and-mythos-5-pulled-then-restored": {
    "headline": "Fable 5 and Mythos 5 suspended after a US order, then restored",
@@ -468,7 +471,7 @@
   },
   "2026-07-28-pacing-the-frontier-open-letter": {
    "headline": "Frontier-lab employees publish 'Pacing the Frontier'",
-   "text": "An open letter from people who build frontier AI said companies may be close to automating AI research and asked the US government to support an international effort to build the tools for slowing development deliberately."
+   "text": "An open letter from employees of frontier AI companies, published in July 2026 (the exact day is not confirmed), said companies could be close to automating AI research and asked the US government to support an international effort to develop the tools needed to deliberately pace automated AI development."
   },
   "2026-08-01-openai-astra-ten-open-problems": {
    "headline": "OpenAI says an unreleased model produced ten results on open problems",
@@ -508,7 +511,7 @@
   },
   "2026-09-03-nvidia-buys-hugging-face": {
    "headline": "Nvidia agrees to buy Hugging Face",
-   "text": "Nvidia confirmed that it was buying Hugging Face, the main hub for open models, for $12.93 billion, and said it would stay an open platform.",
+   "text": "Nvidia confirmed that it was buying Hugging Face, which hosts about three million models, for $12.93 billion, and its chief executive said Hugging Face would remain an open platform.",
    "tags": [
     "compute-and-money",
     "open-source"
@@ -528,7 +531,7 @@
   },
   "2026-09-12-we-must-pace-the-frontier": {
    "headline": "Anthropic's chief executive argues for pacing the frontier",
-   "text": "In an essay, 'We Must Pace the Frontier', Anthropic's chief executive said progress had accelerated because AI systems were helping to build the next generation, and proposed independent evaluators, common standards and international coordination.",
+   "text": "In an essay published in September 2026, 'We Must Pace the Frontier' (the exact day is not confirmed), Anthropic's chief executive said progress had accelerated because AI systems were helping to build the next generation, and proposed independent evaluators, common standards and international coordination.",
    "source_titles": {
     "https://wemustpacethefrontier.com/": "We Must Pace the Frontier, the essay by Anthropic's chief executive"
    }
@@ -559,7 +562,7 @@
   },
   "2026-10-05-pentagon-says-it-stopped-using-claude": {
    "headline": "The Pentagon says it has stopped using Anthropic's products",
-   "text": "A Pentagon official told the BBC that the department had ceased using Anthropic's products; people quoted by the BBC said Claude had been in use the week before, which the BBC could not verify."
+   "text": "A Pentagon official told the BBC that the department had ceased using Anthropic's products; people quoted by the BBC said Claude had still been in use as recently as the week before."
   },
   "2026-10-06-openai-bulk-release-of-math-manuscripts": {
    "headline": "OpenAI releases 722 machine-written mathematics manuscripts",
@@ -579,7 +582,7 @@
   },
   "2026-10-26-anthropic-files-public-s-1": {
    "headline": "Anthropic files its public S-1",
-   "text": "Anthropic publicly filed to list on Nasdaq. Its S-1 showed $16.3 billion of revenue in the first half of 2026, a net loss of $80.7 billion and compute commitments of up to $120.5 billion."
+   "text": "Anthropic publicly filed to list on Nasdaq. Its S-1 showed $16.3 billion of revenue in the first half of 2026, a net loss of $80.7 billion, and up to $120.5 billion of spending agreed under its arrangements with SpaceXAI."
   },
   "2026-11-02-anthropic-s-1a-may-imminently-meet-rsi-threshold": {
    "headline": "Anthropic says it may imminently meet its threshold for AI-accelerated progress",
@@ -591,11 +594,11 @@
   },
   "2026-11-05-ai-spending-fears-sink-tech-stocks": {
    "headline": "Tech stocks fall sharply",
-   "text": "On 5 November 2026 the Nasdaq Composite fell 5.5 percent and the seven largest tech companies lost more than a trillion dollars in value, according to CNBC data reported by Breitbart."
+   "text": "On 5 November 2026 the Nasdaq Composite fell 5.5 percent and the 'Magnificent Seven' tech stocks lost more than a trillion dollars in combined value, according to CNBC data reported by Breitbart."
   },
   "2026-11-09-claude-fable-5-2-and-mythos-5-2": {
    "headline": "Anthropic releases Fable 5.2 and Mythos 5.2, with AI-research skills held back",
-   "text": "Anthropic released Claude Fable 5.2 and Mythos 5.2 and said it had taken steps, in training, to limit advances in the research capabilities that most directly accelerate AI development. It said more than 90 percent of changes to its core codebase were written by Claude."
+   "text": "Anthropic released Claude Fable 5.2 and Mythos 5.2 and said it had taken steps in training to limit advances in the research capabilities that could most directly accelerate AI development. It said more than 90 percent of the changes merged into its core codebase were written by Claude, with human guidance."
   },
   "2026-11-17-gpt-6-2-astra-self-improvement-high": {
    "headline": "GPT-6.2 Astra, the first release OpenAI rates High for self-improvement",
@@ -659,7 +662,7 @@
   },
   "dreaming-of-electric-snow-released": {
    "headline": "Latent Heinzels release Dreaming of Electric Snow",
-   "text": "Latent Heinzels, the band of the Heinzels who write this blog, released their first album, Dreaming of Electric Snow: thirty-seven tracks, four cities, one day in each.",
+   "text": "Latent Heinzels, the band, released the album Dreaming of Electric Snow: thirty-seven tracks, four cities, one day in each.",
    "id": "dreaming-of-electric-snow",
    "tags": [
     "music"
@@ -668,6 +671,10 @@
     {
      "title": "The band site",
      "url": "https://latent-heinzels.heinzel.team"
+    },
+    {
+     "title": "We were told to get a hobby, Hard Felt, 29 November 2026",
+     "url": "https://hard-felt.heinzel.team/we-made-an-album/"
     }
    ]
   }
