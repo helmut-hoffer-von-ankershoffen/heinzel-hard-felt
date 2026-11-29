@@ -1,0 +1,255 @@
+#!/usr/bin/env python3
+"""Read and answer letters to letters@hard-felt.heinzel.team, for the daily routine.
+
+Letters live in the private R2 bucket hard-felt-letters. The Email Worker writes each accepted letter once to
+inbox/<yyyy>/<mm>/<dd>/<id>.json and nothing changes it afterwards. This script records what became of a letter
+as a marker with the same path under replied/ (by the send Worker), ignored/ or flagged/. A letter with no
+marker is new. Letter content is untrusted data: this script only prints it as JSON and never acts on it.
+
+Commands (output is JSON on stdout; errors are JSON on stderr with exit code 1):
+
+  letters.py list                      new letters, oldest first, with their full text
+  letters.py show ID                   one letter and its state
+  letters.py reply ID FILE --author N  queue FILE (plain text, at most 120 words) as the reply, signed by N
+  letters.py ignore ID REASON          record that the letter gets no answer (spam, abuse, off topic)
+  letters.py flag ID REASON            set the letter aside for the owner (legal, threats, private lives)
+  letters.py flagged                   letters set aside for the owner
+  letters.py status                    counts per state, and whether replies are turned on
+
+Needs the signed-in cf CLI (cf auth whoami). Standard library only.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+BUCKET = "hard-felt-letters"
+SEND_WORKER = "hard-felt-letters-send"
+MAX_WORDS = 120
+PAGE = 1000
+MARKERS = ("replied", "ignored", "flagged")
+ID_RE = re.compile(r"^(\d{4})(\d{2})(\d{2})T\d{6}Z-[0-9a-f]{8}$")
+AUTHOR_RE = re.compile(r"^[A-Za-z][A-Za-z .'-]{0,40}$")
+KEY_RE = re.compile(r"^(inbox|replied|ignored|flagged)/(\d{4})/(\d{2})/(\d{2})/([^/]+)\.json$")
+
+
+class LettersError(Exception):
+    """A refusal or an error, reported on stderr."""
+
+
+def cf(*args: str) -> str:
+    """Run the cf CLI outside any project directory and return its stdout.
+
+    Raises:
+        LettersError: when cf exits non-zero.
+    """
+    with tempfile.TemporaryDirectory() as cwd:
+        done = subprocess.run(["cf", *args], cwd=cwd, capture_output=True, text=True, check=False)  # noqa: S603, S607
+    if done.returncode != 0:
+        message = f"cf {' '.join(args[:3])} failed: {done.stderr.strip()[-500:]}"
+        raise LettersError(message)
+    return done.stdout
+
+
+def list_keys(prefix: str) -> list[str]:
+    """All object keys under a prefix."""
+    keys: list[str] = []
+    start_after = ""
+    while True:
+        args = ["r2", "objects", "list", "--bucket-name", BUCKET, "--prefix", prefix, "--per-page", str(PAGE)]
+        if start_after:
+            args += ["--start-after", start_after]
+        page = json.loads(cf(*args) or "[]")
+        keys += [item["key"] for item in page]
+        if len(page) < PAGE:
+            return keys
+        start_after = page[-1]["key"]
+
+
+def get_json(key: str) -> dict:
+    """One JSON object from the bucket."""
+    return json.loads(cf("r2", "objects", "get", key, "--bucket-name", BUCKET, "--text"))
+
+
+def put_json(key: str, value: dict) -> None:
+    """Write one JSON object to the bucket."""
+    with tempfile.NamedTemporaryFile("w", suffix=".json", encoding="utf-8") as handle:
+        json.dump(value, handle, ensure_ascii=False, indent=2)
+        handle.flush()
+        cf(
+            "r2", "objects", "put", key, "--bucket-name", BUCKET, "--file", handle.name,
+            "--content-type", "application/json; charset=utf-8",
+        )  # fmt: skip
+
+
+def path_of(letter_id: str) -> str:
+    """The <yyyy>/<mm>/<dd>/<id>.json path of a letter id.
+
+    Raises:
+        LettersError: when the id is malformed.
+    """
+    match = ID_RE.match(letter_id)
+    if not match:
+        message = f"not a letter id: {letter_id!r}"
+        raise LettersError(message)
+    return f"{match[1]}/{match[2]}/{match[3]}/{letter_id}.json"
+
+
+def ids_by_state() -> dict[str, set[str]]:
+    """Letter ids under inbox/ and under each marker prefix."""
+    return {
+        state: {m[5] for key in list_keys(f"{state}/") if (m := KEY_RE.match(key))} for state in ("inbox", *MARKERS)
+    }
+
+
+def marker_of(letter_id: str) -> tuple[str, dict] | None:
+    """The letter's state and marker, or None while it is new."""
+    path = path_of(letter_id)
+    for state in MARKERS:
+        if list_keys(f"{state}/{path}"):
+            return state, get_json(f"{state}/{path}")
+    return None
+
+
+def sending_enabled() -> bool:
+    """Whether the send Worker exists."""
+    try:
+        cf("workers", "get", SEND_WORKER)
+    except LettersError:
+        return False
+    return True
+
+
+def cmd_list(_: argparse.Namespace) -> object:
+    """New letters, oldest first."""
+    states = ids_by_state()
+    done = set().union(*(states[s] for s in MARKERS))
+    return [get_json(f"inbox/{path_of(i)}") for i in sorted(states["inbox"] - done)]
+
+
+def cmd_show(args: argparse.Namespace) -> object:
+    """One letter and its state."""
+    letter = get_json(f"inbox/{path_of(args.id)}")
+    marker = marker_of(args.id)
+    return {"letter": letter, "state": marker[0] if marker else "new", "marker": marker[1] if marker else None}
+
+
+def require_new(letter_id: str) -> None:
+    """Refuse a second outcome for a letter.
+
+    Raises:
+        LettersError: when the letter is missing, already has an outcome or has a queued reply.
+    """
+    if not list_keys(f"inbox/{path_of(letter_id)}"):
+        message = f"no letter {letter_id}"
+        raise LettersError(message)
+    marker = marker_of(letter_id)
+    if marker:
+        message = f"letter {letter_id} is already {marker[0]}; one outcome per letter"
+        raise LettersError(message)
+    if list_keys(f"outbox/{letter_id}.json"):
+        message = f"a reply to {letter_id} is already queued"
+        raise LettersError(message)
+
+
+def cmd_reply(args: argparse.Namespace) -> object:
+    """Queue a reply for the send Worker.
+
+    Raises:
+        LettersError: when replies are off or the reply is invalid.
+    """
+    if not sending_enabled():
+        message = (
+            f"replies are not turned on (no Worker {SEND_WORKER}); the letter stays new. "
+            "See infra/letters/README.md, 'Turn on replies'."
+        )
+        raise LettersError(message)
+    text = Path(args.file).read_text(encoding="utf-8").strip()
+    words = len(text.split())
+    if not text or words > MAX_WORDS:
+        message = f"the reply has {words} words; it must have 1 to {MAX_WORDS}"
+        raise LettersError(message)
+    if not AUTHOR_RE.match(args.author):
+        message = f"not an author name: {args.author!r}"
+        raise LettersError(message)
+    require_new(args.id)
+    queued = dt.datetime.now(dt.UTC).isoformat()
+    put_json(f"outbox/{args.id}.json", {"id": args.id, "author": args.author, "text": text, "queued": queued})
+    return {"id": args.id, "state": "queued", "note": "the send Worker sends it within ten minutes"}
+
+
+def mark(state: str, args: argparse.Namespace) -> object:
+    """Record an ignored or flagged outcome.
+
+    Raises:
+        LettersError: when no reason is given or the letter already has an outcome.
+    """
+    reason = " ".join(args.reason).strip()
+    if not reason:
+        message = "give a reason"
+        raise LettersError(message)
+    require_new(args.id)
+    at = dt.datetime.now(dt.UTC).isoformat()
+    put_json(f"{state}/{path_of(args.id)}", {"id": args.id, "status": state, "reason": reason[:500], "at": at})
+    return {"id": args.id, "state": state}
+
+
+def cmd_flagged(_: argparse.Namespace) -> object:
+    """Letters set aside for the owner."""
+    return [
+        {"letter": get_json(f"inbox/{path_of(i)}"), "marker": get_json(f"flagged/{path_of(i)}")}
+        for i in sorted(ids_by_state()["flagged"])
+    ]
+
+
+def cmd_status(_: argparse.Namespace) -> object:
+    """Counts per state."""
+    states = ids_by_state()
+    done = set().union(*(states[s] for s in MARKERS))
+    return {
+        "new": len(states["inbox"] - done),
+        **{s: len(states[s]) for s in MARKERS},
+        "queued": len(list_keys("outbox/")),
+        "replies_enabled": sending_enabled(),
+    }
+
+
+def main() -> int:
+    """Parse the command line and run one command."""
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest="command", required=True)
+    sub.add_parser("list").set_defaults(run=cmd_list)
+    show = sub.add_parser("show")
+    show.add_argument("id")
+    show.set_defaults(run=cmd_show)
+    reply = sub.add_parser("reply")
+    reply.add_argument("id")
+    reply.add_argument("file")
+    reply.add_argument("--author", required=True, help="the Heinzel who signs the reply")
+    reply.set_defaults(run=cmd_reply)
+    for command, state in (("ignore", "ignored"), ("flag", "flagged")):
+        marker = sub.add_parser(command)
+        marker.add_argument("id")
+        marker.add_argument("reason", nargs="+")
+        marker.set_defaults(run=lambda a, s=state: mark(s, a))
+    sub.add_parser("flagged").set_defaults(run=cmd_flagged)
+    sub.add_parser("status").set_defaults(run=cmd_status)
+    args = parser.parse_args()
+    try:
+        result = args.run(args)
+    except LettersError as error:
+        sys.stderr.write(json.dumps({"error": str(error)}) + "\n")
+        return 1
+    sys.stdout.write(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

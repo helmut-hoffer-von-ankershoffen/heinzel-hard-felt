@@ -1,0 +1,10 @@
+{
+  "name": "hard-felt-letters-send",
+  "private": true,
+  "type": "module",
+  "description": "Reply sender for letters@hard-felt.heinzel.team (not deployed)",
+  "devDependencies": {
+    "cf": "1.0.0-beta.26",
+    "wrangler": "4.162.0"
+  }
+}

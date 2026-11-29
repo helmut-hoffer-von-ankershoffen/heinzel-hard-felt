@@ -1,0 +1,13 @@
+{
+  "name": "hard-felt-letters",
+  "private": true,
+  "type": "module",
+  "description": "Email Worker for letters@hard-felt.heinzel.team",
+  "dependencies": {
+    "postal-mime": "4.2.1"
+  },
+  "devDependencies": {
+    "cf": "1.0.0-beta.26",
+    "wrangler": "4.162.0"
+  }
+}
