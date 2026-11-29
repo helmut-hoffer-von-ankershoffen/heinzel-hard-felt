@@ -94,8 +94,9 @@ async function sendOne(env, outboxKey, fetcher) {
 			headers: {
 				Authorization: `Bearer ${env.RESEND_API_KEY.trim()}`,
 				"Content-Type": "application/json",
-				// One letter, one reply: Resend sends a retried request with the same key only once (within 24 hours).
-				"Idempotency-Key": `hard-felt-reply-${id}`,
+				// Resend sends a retried request with the same key only once (within 24 hours). The key covers the
+				// letter and the reply's text, so a corrected reply queued after a refusal is not blocked by it.
+				"Idempotency-Key": await idempotencyKey(id, author, body),
 			},
 			body: JSON.stringify({
 				from: String(env.FROM_ADDRESS || "").trim() || DEFAULT_FROM,
@@ -119,6 +120,12 @@ async function sendOne(env, outboxKey, fetcher) {
 	}
 	await env.LETTERS.delete(outboxKey);
 	return { outcome: "sent", id };
+}
+
+async function idempotencyKey(id, author, body) {
+	const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${author}\n${body}`));
+	const hex = [...new Uint8Array(digest)].slice(0, 8).map((b) => b.toString(16).padStart(2, "0")).join("");
+	return `hard-felt-reply-${id}-${hex}`;
 }
 
 async function refuse(env, outboxKey, reason) {

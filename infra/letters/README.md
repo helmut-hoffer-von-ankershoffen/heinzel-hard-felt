@@ -102,9 +102,10 @@ to the letters address. Once the owner verifies `hard-felt.heinzel.team` in Rese
    `hard-felt-letters-send`. Nobody else handles the key.
 2. Review `send/send.mjs`, then deploy it: `cd infra/letters/send && npm ci && npx cf deploy`. It runs every 10
    minutes and has no HTTP endpoint. Then set the key:
-   `npx wrangler secret put RESEND_API_KEY --name hard-felt-letters-send` (paste it at the prompt; it is never
-   stored in a file). Without `wrangler login`, `cf workers secrets update RESEND_API_KEY --worker
-   hard-felt-letters-send --type secret_text --text "$KEY"` does the same. A later `npx cf deploy` keeps the secret.
+   `npx wrangler secret put RESEND_API_KEY --name hard-felt-letters-send` (needs `npx wrangler login` once; paste
+   the key at the prompt; it is never stored in a file). With only the signed-in `cf` CLI:
+   `read -rs KEY && cf workers secrets update RESEND_API_KEY --worker hard-felt-letters-send --type secret_text
+   --text "$KEY"; unset KEY`. A later `npx cf deploy` keeps the secret (checked on the Email Worker).
 3. Test it once: send a letter from your own mailbox, queue a reply with `letters.py reply`, and check that it
    arrives threaded, from `hard-felt@heinzel.team`, with `Reply-To` the letters address, and that its headers show
    DKIM `pass` for `heinzel.team`. `letters.py status` must show `replies_enabled: true`.
@@ -117,8 +118,8 @@ passed for the same domain, as plain text, with
 `In-Reply-To`, `References` and `Auto-Submitted: auto-replied`. One reply per letter. At most 120 words. At most 30
 replies per UTC day; more stay queued until the next day. If a send fails, the letter stays new and the reason
 goes to `outbox-refused/` (Resend's status and message, never the key). Each request carries the
-`Idempotency-Key` `hard-felt-reply-<id>`, so Resend sends a retried request for the same letter only once within
-24 hours. Every reply ends with this footer:
+`Idempotency-Key` `hard-felt-reply-<id>-<hash of the reply>`, so Resend sends a retried request for the same reply
+only once within 24 hours, and a corrected reply queued after a refusal still goes out. Every reply ends with this footer:
 
 ```
 --
