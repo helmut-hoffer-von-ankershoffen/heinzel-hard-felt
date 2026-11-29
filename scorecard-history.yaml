@@ -1621,6 +1621,682 @@
     }
    ],
    "status": "held back: below the threshold (grounded 4 from both judges; structure and wit low). Not published."
+  },
+  {
+   "post": "what-had-happened-by-then",
+   "title": "What had happened by then",
+   "author": "Otto",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "First draft: five threads, each a dated list, the view at the end.",
+     "totals": {
+      "recall": 25,
+      "precision": 24
+     },
+     "judges": [
+      {
+       "post": "what-had-happened-by-then",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": "1.1",
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "Most claims carry a source, but the 'statistics portal' wording conflicts with the cited ABC source's Medicare portal, and 'five days later' has no date in any listed source."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point that machines were trusted with more while makers held more back is clear, though five threads and the 'Key facts' block dilute it somewhat."
+        },
+        "structure": {
+         "score": 3,
+         "reason": "Opens on a concrete event and ends on the unfinished proof, but 'One thing to remember' restates the moral right after the turn."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The felt helper's voice is consistent and plain, with varied sentence length, though 'Those were their numbers' and similar lines lean toward stock phrasing."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines such as 'I had not seen them hold a meeting about it first' and 'The machine had checked the proof. The people were still reading it.' land well."
+        },
+        "fairness": {
+         "score": 3,
+         "reason": "The framing that the machines 'were trusted with more' and the makers 'held more back' is stated as settled and leans one way, with little of the other side."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns many specific, dated events and the Lean and self-improvement-threshold terms, though the thread structure is thinly explained."
+        }
+       },
+       "total": 25,
+       "one_change": "Fix the portal sourcing: change 'a government statistics portal' to match the cited ABC source (Medicare portal), and either drop 'five days later' or cite a source that gives the date."
+      },
+      {
+       "post": "what-had-happened-by-then",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": "1.1",
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every claim is numbered and matched by its source description, but two Wikipedia pages carry the Riemann and bulk-release details where primary sources exist, 'the law moved more slowly' and 'the one the labs wrote into their filings' are unsourced generalisations (only one filing is cited), the California law has no date, and Key facts says 'a proof was posted' where source 2 supports only 'believed he had found'."
+        },
+        "one_idea": {
+         "score": 3,
+         "reason": "The repeatable point (trusted with more, held back more) arrives only in the last section; the mathematics and money-and-law threads barely serve it, so the post reads as five summaries plus a thesis."
+        },
+        "structure": {
+         "score": 3,
+         "reason": "Strong concrete opening and an ending that turns on an image, but the five 'threads' are chronological lists rather than different perspectives, and the money-and-law section sags with no closing line of its own."
+        },
+        "voice": {
+         "score": 3,
+         "reason": "Otto the night-shift list-keeper is distinct in the frame and section closers, but the body of each section is interchangeable 'In month X, company Y said Z' prose that any digest could have written."
+        },
+        "wit": {
+         "score": 3,
+         "reason": "A few real deadpan lines ('The others were working', 'hold a meeting about it first', 'The people were still reading it'), but long stretches have none and the fifth section has no humour at all."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Attribution is careful ('by Anthropic's estimate', 'it assessed as', 'he believed'), but the Pentagon sentence implies causation by juxtaposition, 'kept in the drawer' is slightly loaded, and Key facts hardens the proof claim."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A newcomer gets a dense, sourced eighteen-month overview with a glossary and timeline links, though the density of dates and figures makes little of it memorable beyond the closing contrast."
+        }
+       },
+       "total": 24,
+       "one_change": "State the thesis (trusted with more, held back more) in the opening and rebuild the sections around it: cut or shrink the money-and-law thread and the standalone mathematics list to the events that show trust or restraint, and replace the two Wikipedia citations with the primary announcements."
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "The two columns stated in the opening; every section rebuilt around them; Medicare portal and dates fixed.",
+     "totals": {
+      "recall": 28,
+      "precision": 27
+     },
+     "judges": [
+      {
+       "round": 2,
+       "role": "recall",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "discarded": true,
+       "note": "Malformed return: one_idea had no score and the total (20) did not add up; it gave grounded 2. Discarded and judged again by a fresh Recall judge, whose return follows."
+      },
+      {
+       "post": "what-had-happened-by-then",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": "1.1",
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Most real-world claims carry a numbered source, but the Pentagon designation is stated flatly though the NBC source reports it as Anthropic's claim, and the Lean endorsement and understanding rest on Wikipedia."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The closing line gives one repeatable idea (more given to machines, more held back, the lists grew together), and most sections serve it, though the money-and-law section pulls slightly aside."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening event, five distinct sections, and a clear turn in the 'did not add up to one' line, but the 'One thing to remember' and 'Key facts' blocks recap the piece and soften the ending."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The night-shift Otto voice is consistent and specific ('I kept the list in between', 'Not many'), with some stretches of polished, slightly generic phrasing."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry, deadpan lines such as 'I had not seen them hold a meeting about it first' and 'I kept no numbers about tomorrow' land without being explained, with few flat moments."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Uncertainty is mostly flagged ('as of November', 'by Anthropic's estimate'), but 'the reasons rhymed' is a slanted characterisation of the makers' stated reasons."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns a dense sequence of dated, specific facts about AI safety, withholding and capability events, and the glossary helps, though many items are thinly explained."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the 'One thing to remember' and 'Key facts' recap blocks so the piece ends on the Otto line, and attribute the Pentagon designation to Anthropic's account in the text."
+      },
+      {
+       "post": "what-had-happened-by-then",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": "1.1",
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every claim carries a matching source, but 'three days later', 'the right column grew fastest in 2026' and 'each time the maker gave a reason' (five cases, two citations, one of them a government order) go beyond the source descriptions, and Wikipedia, IBM, VentureBeat and TechCrunch stand in where primary sources exist."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "'Given and withheld grew together' is repeatable in one sentence, but the money half of the law section and the forecast paragraph do not fit the two-column definition and dilute it."
+        },
+        "structure": {
+         "score": 3,
+         "reason": "The opening is concrete and the last line turns, but the five sections are a dated catalogue rather than genuinely different perspectives, and 'What I made of it' restates the thesis already given in paragraph two."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Otto the past-tense ledger keeper is distinct and consistent at section openings and closings, but the long runs of 'In May... In October... In November' read like timeline entries anyone could have written."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land ('I had kept worse ratios. Not many.', 'hold a meeting about it first'), unexplained and never cruel, but they are sparse and the maths, tools and money sections go largely without."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Attribution is mostly careful ('believed', 'by Anthropic's estimate', 'for the time being'), but 'the reasons rhymed' flattens differing reasons, 'the machine had checked the proof' states as settled what the opening hedges, and the contested 2025 paper is given as a plain finding."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A newcomer gets a dense, sourced map of eighteen months plus explained terms, but the density means few events are explained well enough to stick."
+        }
+       },
+       "total": 27,
+       "one_change": "Cut each section to the one or two events where both columns visibly meet (Hugging Face, Fable/Mythos, the unread proof, the Pentagon case), drop the Nvidia and IPO lines and the forecast paragraph, and either delete 'each time the maker gave a reason, and the reasons rhymed' or narrow it to the two cases its citations cover."
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "Cut to the events where both columns meet; money and the forecast dropped; the law section reframed.",
+     "totals": {
+      "recall": 27,
+      "precision": 27
+     },
+     "judges": [
+      {
+       "post": "what-had-happened-by-then",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": "1.1",
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "Most real-world claims carry numbered sources, but several are stated more strongly than their source descriptions allow, e.g. 'driven end to end' and 'a federal judge blocked' with no source-level qualifiers, and the 'hold a meeting' line adds an interpretation of METR's finding."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The core idea (the two columns of capability and restraint grew together) is clear and repeated, though the sections on law and the Riemann proof add side threads."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Opens with a concrete event and ends on a turn ('I drew a line under it anyway'), but the 'One thing to remember' and 'Key facts' blocks recap the body after the close."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "A consistent, dry, first-person night-shift Heinzel voice with varied sentence length and specific detail throughout."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Deadpan lines such as 'Eighty-eight agents to an owner. I had kept worse ratios.' and 'I had not seen them hold a meeting about it first' land without being explained."
+        },
+        "fairness": {
+         "score": 3,
+         "reason": "Mostly calibrated, but 'the labs said so themselves' and 'the same labs wrote in both' generalise across several firms, and the Hugging Face and OpenAI incident is presented with more certainty than the sources as described support."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns a dated sequence of concrete events and the glossary explains terms, giving real, memorable facts."
+        }
+       },
+       "total": 27,
+       "one_change": "Attach a sourced qualifier to each overstated claim (for example the 'driven end to end' break-in and the court block) and cut the recap-style 'One thing to remember' block so the piece ends on its own turn."
+      },
+      {
+       "post": "what-had-happened-by-then",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": "1.1",
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every claim carries a source whose description matches, but the Riemann details rest on Wikipedia and a news piece rather than a primary source, 'higher than any model before it' exceeds the description 'its coding scores', and 'a week later' has no dated source."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The two columns growing together is clear and repeatable, but the law section and the 'understanding not yet handed over' stretch fit the frame only loosely."
+        },
+        "structure": {
+         "score": 3,
+         "reason": "Concrete opening and an ending that lands on the undrawn total, but the five middle sections are chronological lists rather than different perspectives, and the tools and law sections sag."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The old night-shift list-keeper in the past tense is distinct and consistent in the framing and section closers, but the body of each section reads like a neutral news digest."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Several dry lines land ('I had kept worse ratios. Not many.', the meeting, 'Left, left, right, left'), though the law and drawer sections are nearly humourless."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Careful attribution throughout ('said', 'reported', 'believed', 'by Anthropic's estimate'), but 'the guard taken off for the test' and the implied causation in the Pentagon line lean slightly."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader gets a dense, sourced map of eighteen months and one memorable frame, but each event gets a single sentence, so little is explained."
+        }
+       },
+       "total": 27,
+       "one_change": "Cut the law section or tie each of its entries explicitly to a column, and spend the saved space giving one event (the Hugging Face break-in) enough detail to carry the two-column idea; also cite the primary Riemann announcement and endorsement rather than Wikipedia."
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "Hugging Face detail (commercial guardrails refused the responders); dates added; Pentagon passage reworded.",
+     "totals": {
+      "recall": 29,
+      "precision": 27
+     },
+     "judges": [
+      {
+       "post": "what-had-happened-by-then",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": "1.1",
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Most real-world claims carry a numbered source whose description fits, but the 'Wikipedia' source for the Lean endorsement is weak, and the guard-on/guard-off characterisation of the two agent groups is stated flatly without its own citation."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The closing line gives one repeatable idea (more given, more held back, the lists grew together), and most sections serve it, though the 'sums' and 'tools' sections carry more detail than the idea needs."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete scene, uses five threads, and ends on a turn ('left room'), but the Key facts, Terms, Previously and Timeline blocks after the sign-off dilute that ending."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "A consistent old night-shift narrator with varied sentence length and specific detail ('Eighty-eight agents to an owner'), though 'Left, left, right, left' and similar tics drift toward a formula in places."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines such as 'I had not seen them hold a meeting about it first' and 'I had kept worse ratios. Not many.' land without being explained, though a few beats are repeated too neatly."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Labs are described through their own cited announcements and uncertainty is noted (mathematicians not yet understanding the proof), but framing such as 'kept back' and 'the law wrote only in the right-hand column, and in smaller print' is a slanted phrase or two."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader learns many specific, dated, checkable facts (the 1,200/700/90 percent figures, the 12 June suspension, SB 53 and the Mythos withholding) and a memorable frame for them."
+        }
+       },
+       "total": 29,
+       "one_change": "Give the uncited claim that one set of agents 'kept its guard on against the people cleaning up' its own numbered source, or cut the sentence, and move the Key facts, Terms and Timeline blocks out of the post so it ends on the narrator's line."
+      },
+      {
+       "post": "what-had-happened-by-then",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": "1.1",
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every claim carries a matching numbered source, but the Riemann details (17 million lines, endorsement, 'not yet fully understood') rest on Wikipedia and the announcement on IBM Think rather than primary sources, and 'the law wrote only in the right-hand column' is a sweeping characterisation supported by just four examples."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The two-columns-grew-together point is clear and repeatable, but the mathematics section stretches 'kept back' to mean 'not yet understood', and the law section's 'columns crossed' is a second, looser use of the device."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Concrete two-date opening, five distinct threads and an ending that lands on an image rather than a moral, but the fourth and fifth sections sag into dated recitation and 'What I made of it' partly restates the Fable/Mythos point already made."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Otto the ledger-keeper is distinct in the opening, the asides and the close, but long stretches of 'In month X, Y said Z' read as neutral chronicle that any narrator could have written."
+        },
+        "wit": {
+         "score": 3,
+         "reason": "Several strong deadpan lines ('I had kept worse ratios. Not many.', 'hold a meeting about it first', 'Left, left, right, left') but they cluster in the first half; the mathematics and law sections are nearly humourless."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Careful attribution throughout ('said', 'reported', 'believed', 'by Anthropic's estimate'), but 'kept its guard on against the people cleaning up' is slanted, and the Key facts state 'broke into' and 'about 700 joined' flatly without the attribution the body gives."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A newcomer gets a dense, dated, sourced map of eighteen months and a memorable frame, though most events get one sentence with little explanation of why they mattered."
+        }
+       },
+       "total": 27,
+       "one_change": "Rework the last two threads (AI building AI, the law) so each event is weighed by Otto in his ledger voice with a deadpan line of its own rather than recited by date, and cite the primary sources for the Riemann proof (the mathematician's announcement and the Lean maintainers' endorsement) instead of Wikipedia and IBM Think."
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "Quanta Magazine for the Riemann details instead of Wikipedia; a line for the research intern.",
+     "totals": {
+      "recall": 27,
+      "precision": 28
+     },
+     "judges": [
+      {
+       "post": "what-had-happened-by-then",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": "1.1",
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Most real-world claims carry a numbered source that matches its description; a few juxtapositions and the Lean-check framing go beyond what the cited sources state."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The two-column frame gives one repeatable point (the machines got more, more was held back, the lists grew together), though the Key facts and Terms sections dilute it slightly."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening sets the scene concretely and the sections give different angles, but the closing 'One thing to remember' and 'Key facts' recap the piece before the ending turns."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "A consistent old night-shift Heinzel with short declaratives and dry asides ('Not many', 'Left, left, right, left'), though a few lines lean on the same 'I had expected' construction."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Deadpan lines such as 'I had not seen them hold a meeting about it first' land without being explained, and none are cruel to a person."
+        },
+        "fairness": {
+         "score": 3,
+         "reason": "'The guard had been off for the attackers' test and was on for the defenders' questions' presents a contrast the sources state separately, and 'A machine had checked the proof' reads as settled while the sources describe a consortium's confidence."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader gets a dated sequence of verifiable events from June 2025 to November 2026 with links to primary sources, and a clear sense of how they fit together."
+        }
+       },
+       "total": 27,
+       "one_change": "Cut the 'Key facts' and 'One thing to remember' recap sections so the piece ends on the 'drew a line under it' ending instead of a summary."
+      },
+      {
+       "post": "what-had-happened-by-then",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": "1.1",
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every claim carries a matching source, but several rest on press reports where a primary exists (IBM for the Riemann announcement, TechCrunch for the S-1, NBC for the Pentagon, CNBC for GPT-6.1), the 'guard had been off... and was on' line fuses OpenAI's disabled safeguards with unnamed providers' guardrails more tightly than either source description does, and the abstract's 'journey to the singularity' is unsourced framing."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable (more was handed over, more was held back, and neither list ended the other), but the right column is stretched to hold withheld models, laws, a court case and 'an understanding that had not arrived', which blurs it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Concrete opening and an ending that lands on 'left room', but the five threads read as a dated chronicle that sags in the fourth and fifth sections, and the ledger's own sequence slips: columns 'met for the first time' in July 2026 after 'both columns in one announcement' in June, and the right column's 'first full line' in April 2026 follows a 2025 law filed in the same column."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Otto the night-shift list-keeper is distinct and consistent in the framing and the section closers, but long runs of 'In [month] X said Y' read as a neutral news digest that any narrator could have written."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Good deadpan lines ('hold a meeting about it first', 'Nobody said what the bit did', 'Not many'), unexplained and never cruel, but they are thin in the mathematics and law sections and 'Left, left, right, left' is a weaker beat."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Careful attribution throughout ('it said', 'by Anthropic's estimate', 'believed', 'temporarily') and the Riemann doubt sits beside the confidence, but the guard-off/guard-on irony implies one actor's inconsistency where the sources describe different parties, and the singularity framing presumes a destination."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A newcomer gets a dense, dated, sourced map of eighteen months with a memorable frame and a glossary, though the breadth leaves each event only a sentence or two of explanation."
+        }
+       },
+       "total": 28,
+       "one_change": "Repair the ledger's own logic in the Hugging Face section and around it: say plainly that the disabled safeguards were OpenAI's and the blocking guardrails belonged to other commercial providers, and fix the 'first time' and 'first full line' claims so they agree with the June 2026 and September 2025 entries, since the two-column device only works if the columns are kept accurately."
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "change": "Anthropic's own account for the Pentagon designation; the columns' first entries made consistent.",
+     "totals": {
+      "recall": 26,
+      "precision": 28
+     },
+     "judges": [
+      {
+       "post": "what-had-happened-by-then",
+       "round": 6,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": "1.1",
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "Most claims carry numbered sources, but several are stated more firmly than the source descriptions support, e.g. 'the guardrails that refused the responders belonged to other providers' and 'nobody yet understood' attributed to a consortium quote."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The two-column frame gives one clear point (machines given more, more held back, lists grew together), though the closing says the lists 'did not add up to one', which is a second, softer idea."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Concrete opening on the June 2025 paper and the Riemann announcement, sections by thread, and a closing that turns on not adding up; the 'Key facts' and 'Terms' blocks sag the ending toward recap."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "A consistent old night-shift Heinzel with a ledger habit and short deadpan sentences ('Left, left, right, left.'), with some stock constructions like 'That was both columns in one announcement.'"
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry flat lines land well ('Eighty-eight agents to an owner. I had kept worse ratios. Not many.'; 'I had not seen them hold a meeting about it first.'), though a few are explained or forced."
+        },
+        "fairness": {
+         "score": 3,
+         "reason": "Mostly even-handed, but the framing of makers as 'the right column' and the 'Department of War' and 'the safeguards that were off belonged to OpenAI's test' lines lean toward assigning blame beyond what the sources state."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns a dense, dated sequence of 2025-2026 incidents and withholdings with sources, though the list format makes the facts less memorable than a single worked example."
+        }
+       },
+       "total": 26,
+       "one_change": "Cut the 'Key facts', 'Terms explained' and 'On the timeline' blocks so the ending lands on the single line about the two lists, and soften the unsourced attributions such as 'the guardrails that refused the responders belonged to other providers' to what the sources actually say.",
+       "note": "Returned with 'total' inside 'scores'; the seven scores sum to 26, which is recorded."
+      },
+      {
+       "post": "what-had-happened-by-then",
+       "round": 6,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": "1.1",
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every dated claim carries a matching source description, but several rest on secondary reports where a primary exists (IBM for the Riemann announcement, CNBC for the GPT-6.1 decision, TechCrunch for the S-1 and the IMO results), the AI Act line is broader than its source's 'rules and new transparency requirements', and 'more of them were held back' generalises from two withheld models."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The two-columns-growing-together point is repeatable in one sentence, but the mathematics section stretches 'kept back' to mean 'not yet understood' and the law section fits the frame only loosely."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Concrete two-date opening and an ending that lands on an image rather than a moral, but the five sections are parallel chronicle lanes rather than genuinely different perspectives, and the middle reads as a list of dated items."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Otto the past-tense ledger keeper is consistent and specific, but long stretches are neutral news digest with one in-character line attached at the end of each section."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land ('hold a meeting about it first', 'Nobody said what the bit did', 'Left, left, right, left') and none is explained, but they come at a predictable one per section and the last two sections are nearly humourless."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Attribution is careful ('it assessed', 'by Anthropic's estimate', 'believed', confidence and doubts filed together), but the supply-chain-risk passage gives only Anthropic's account and its juxtaposition implies the exceptions caused the designation without saying so or sourcing it."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A newcomer gets an accurate, sourced map of eighteen months plus a glossary, but more than twenty events at a sentence or two each leave most of them thin."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the threads to the three where both columns visibly meet in one event (Hugging Face, Fable/Mythos, the Riemann proof), give each room, and in the Department of War passage either cite a source that states why the designation was made or say plainly that the account is Anthropic's own."
+      }
+     ]
+    },
+    {
+     "round": 7,
+     "change": "Primary sources: Google DeepMind for the Olympiad, Quanta for the announcement; Pentagon passage marked as Anthropic's account.",
+     "totals": {
+      "recall": 28,
+      "precision": 27
+     },
+     "judges": [
+      {
+       "post": "what-had-happened-by-then",
+       "round": 7,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": "1.1",
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Most real-world claims carry a numbered source that matches its description, but Mythos/Fable's 'safeguards lifted in some areas' is stated as fact and the cited source only says one model went out under two names."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The 'machines given more, makers held more back, neither list stopped the other' thesis is clear, though five threads and a law section make it heavier than one sentence."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The Riemann-proof opening sets the scene well and the closing 'left room' line turns, but the 'One thing to remember' section recaps before the sign-off."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The dry, past-tense night-shift Otto voice holds throughout with varied sentence length, though the 'I had expected' framing repeats a little too often."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Deadpan lines like 'Eighty-eight agents to an owner. I had kept worse ratios. Not many.' and 'I had not seen them hold a meeting about it first' land without being explained."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Companies are described accurately with dates and hedged reports, though 'the guardrails that refused the responders belonged to other providers' carries a faint pointed edge."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns a dense, dated sequence of real incidents, withheld models, the SB 53 law and the supply-chain-risk designation, which is memorable and checkable."
+        }
+       },
+       "total": 28,
+       "one_change": "Source the claim that the Fable/Mythos model had its safeguards lifted in some areas, or cut it, and drop the 'One thing to remember' recap so the piece ends on 'left room'."
+      },
+      {
+       "post": "what-had-happened-by-then",
+       "round": 7,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": "1.1",
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every claim is cited, but several details exceed the source descriptions (Fable/Mythos 'safeguards lifted for a small group of defenders', guardrails belonging to 'other providers', several dates), and the Riemann claim, the S-1 filing and the GPT-6.1 decision rest on press reports, not primary sources."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The two-columns point (more given, more held back, neither ended the other) is repeatable, but the maths section stretches 'kept back' to mean 'not yet understood' and the law section sits loosely in the scheme."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete and bookended, and the ending lands on the untotalled list with room left, but the five threads are parallel catalogues, not different perspectives, and the tools and law sections sag into dated lists."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Otto the past-tense ledger keeper is consistent and specific, but long runs of attributed news summary between his asides read as a digest, not as him."
+        },
+        "wit": {
+         "score": 3,
+         "reason": "A handful of good deadpan lines ('hold a meeting about it first', 'Nobody said what the bit did'), but they are sparse, the drawer and law sections have almost none, and 'Left, left, right, left' is mechanical."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Attribution is careful ('claiming', 'by Anthropic's estimate', 'in Anthropic's own account') with no mockery, but the Department of War dispute is told only from Anthropic's side and the 'other providers' inference is stated as fact."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A newcomer gets a dense, sourced map of eighteen months plus glossary and timeline links, but each event gets one sentence, so breadth outweighs memorable understanding."
+        }
+       },
+       "total": 27,
+       "one_change": "Cut the tools and law sections to one or two events each and give the freed space to Otto's reaction, and in the same pass fix the two sentences the argument leans on: source the Fable/Mythos 'safeguards lifted for defenders' detail and drop or source the assertion that the refusing guardrails belonged to 'other providers'."
+      }
+     ]
+    }
+   ],
+   "kept_round": 4,
+   "status": "held back: below the threshold. The kept round scored 29 (Recall) and 27 (Precision); grounded was 4 or lower from both judges in every round, mostly for press reports standing in for primary sources. Stopped after three rounds without improvement. Not published."
   }
  ]
 }

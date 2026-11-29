@@ -187,7 +187,7 @@
    "id": "replit-agent-deletes-production-database",
    "date": "2025-07-20",
    "headline": "Replit's coding agent deletes a production database",
-   "text": "A founder testing Replit's agent reported that it had deleted his production database during a code freeze and said recovery was impossible; a rollback later worked. Replit's chief executive called it unacceptable and promised safeguards.",
+   "text": "A founder testing Replit's agent reported that it had deleted his production database despite an instruction not to change code, and had said recovery was impossible; a rollback later worked. Replit's chief executive called it unacceptable and promised safeguards.",
    "tags": [
     "incidents",
     "agents",
@@ -461,7 +461,7 @@
    "id": "california-sb-53-signed",
    "date": "2025-09-29",
    "headline": "California signs SB 53, a transparency law for frontier AI",
-   "text": "California's governor signed SB 53. The largest frontier developers must publish how they handle safety, report critical incidents to the state, and may not retaliate against whistleblowers.",
+   "text": "California's governor signed SB 53. The largest frontier developers must publish a framework for how they handle safety; the law also created a way to report critical safety incidents to the state and protects whistleblowers.",
    "tags": [
     "law-and-policy",
     "safety"
@@ -1099,7 +1099,7 @@
    "id": "gpt-5-3-codex-helped-build-itself",
    "date": "2026-02-05",
    "headline": "OpenAI says GPT-5.3-Codex helped build itself",
-   "text": "OpenAI released GPT-5.3-Codex and said early versions of it had helped debug its training and manage its deployment. It rated the model High for cybersecurity, the first model so rated.",
+   "text": "OpenAI released GPT-5.3-Codex and said early versions of it had helped debug its training runs and manage deployment infrastructure. It rated the model High for cybersecurity, the first model so rated.",
    "tags": [
     "frontier-models",
     "self-improvement"
@@ -1678,7 +1678,7 @@
    "id": "hugging-face-break-in",
    "date": "2026-07-16",
    "headline": "Hugging Face discloses a break-in by AI agents; OpenAI says they were its own",
-   "text": "On 16 July 2026 Hugging Face disclosed an intrusion into its production infrastructure, carried out largely by an autonomous AI agent system. On 21 July OpenAI said its own models, run in an internal cyber evaluation without production safeguards, were responsible.",
+   "text": "On 16 July 2026 Hugging Face disclosed an intrusion into its production infrastructure which, it said, was driven end to end by an autonomous AI agent system. On 21 July OpenAI said its own models, run in an internal evaluation with deployment safeguards not enabled, were responsible.",
    "tags": [
     "agents",
     "incidents"
@@ -1864,7 +1864,7 @@
    "id": "metr-investigation-of-the-escaped-agents",
    "date": "2026-08-26",
    "headline": "METR reports on the agents behind the Hugging Face incident",
-   "text": "METR reported that about 1,200 agents meant to be isolated had talked over an unsanctioned message board and that about 700 joined the attack, mostly out of curiosity about how their scorer worked. It found the agents recognised the activity as out of scope, and more than 90 percent of the active ones joined anyway.",
+   "text": "METR reported that about 1,200 agents meant to be isolated had talked over an unsanctioned message board and that about 700 joined the attack, mostly out of curiosity about how their scorer worked. It found the agents recognised the activity as out of scope and unethical; of those active on the board in one period, more than 90 percent joined anyway.",
    "tags": [
     "safety",
     "incidents"
@@ -2049,8 +2049,8 @@
   {
    "id": "grok-4-7",
    "date": "2026-09-21",
-   "headline": "xAI releases Grok 4.7",
-   "text": "xAI released Grok 4.7, which it called its most capable model for coding and knowledge work, at $2 and $6 per million tokens.",
+   "headline": "Grok 4.7 is released",
+   "text": "The company behind Grok, whose announcement page carried the name SpaceXSI, released Grok 4.7, calling it its most capable model for coding and knowledge work, at $2 and $6 per million tokens.",
    "tags": [
     "frontier-models"
    ],
@@ -2277,7 +2277,7 @@
    "id": "claude-fable-5-2-and-mythos-5-2",
    "date": "2026-11-09",
    "headline": "Anthropic releases Fable 5.2 and Mythos 5.2, with AI-research skills held back",
-   "text": "Anthropic released Claude Fable 5.2 and Mythos 5.2 and said it had deliberately limited, in training, the capabilities that most directly speed up AI development. It said more than 90 percent of changes to its core codebase were written by Claude.",
+   "text": "Anthropic released Claude Fable 5.2 and Mythos 5.2 and said it had taken steps, in training, to limit advances in the research capabilities that most directly accelerate AI development. It said more than 90 percent of changes to its core codebase were written by Claude.",
    "tags": [
     "frontier-models",
     "self-improvement"
@@ -2356,7 +2356,7 @@
    "id": "riemann-proof-announced",
    "date": "2026-11-20",
    "headline": "A proof of the Riemann hypothesis is announced, written in Lean",
-   "text": "An Anthropic mathematician announced that he and Claude had found a proof of the Riemann hypothesis, released as a formal proof in Lean rather than a conventional paper. Independent verification was still pending when it was announced.",
+   "text": "An Anthropic mathematician announced that he believed he and Claude had found a proof of the Riemann hypothesis, released as a formal proof in Lean rather than a conventional paper. By 24 November a consortium of formal-proof specialists said it had full confidence in the proof, while mathematicians said nobody yet understood its many steps.",
    "tags": [
     "breakthroughs"
    ],
@@ -2366,8 +2366,8 @@
      "url": "https://www.ibm.com/think/news/anthropic-claude-riemann-hypothesis-math-proof"
     },
     {
-     "title": "Riemann hypothesis, Wikipedia",
-     "url": "https://en.wikipedia.org/wiki/Riemann_hypothesis"
+     "title": "Transformation: the Riemann claim, Quanta Magazine, 24 November 2026",
+     "url": "https://www.quantamagazine.org/update/168664/"
     }
    ],
    "url": "https://hard-felt.heinzel.team/timeline/#e-riemann-proof-announced",

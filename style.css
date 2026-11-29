@@ -741,6 +741,14 @@ html.asking body { padding-bottom: calc(var(--consent-room, 0px) + 20px); }
   .tt-item::before { left: -28px; top: 3px; width: 12px; height: 12px; }
   .tt { margin-top: 0; }
 }
+/* The threads as lanes, for an article that draws them */
+.diagram-wide .diagram-svg { max-width: none; }
+.lanes-svg .d-lane { stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 6 5; opacity: .5; }
+.lanes-svg .d-lbl { font: 600 12px var(--sans); fill: var(--ink); text-anchor: end; letter-spacing: .02em; }
+.lanes-svg .d-ev { fill: var(--felt); }
+.lanes-svg .d-axis { stroke: var(--rule); stroke-width: 1; }
+.lanes-svg .d-mon { font: 400 11px var(--sans); fill: var(--muted); text-anchor: middle; }
+.lanes-svg .d-yr { font: 600 11px var(--sans); fill: var(--ink); }
 /* --- end of the timeline --------------------------------------------------------------------------------------- */
 /* Authors */
 .portrait img, .author-tile .avatar img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 1px solid var(--rule); }
