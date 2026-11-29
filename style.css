@@ -1,4 +1,5 @@
-/* The Heinzel Blog: ink on paper, one column, nothing to look at but the text and its pictures. */
+/* Hard Felt: ink on paper, one column, nothing to look at but the text and its pictures.
+   The felt shows in two quiet places only: a faint fibre in the paper and hand-stitched rules. */
 :root {
   --paper: #faf8f3;
   --ink: #1b1d1c;
@@ -7,6 +8,7 @@
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --measure: 38rem;
+  --felt: .05;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -15,6 +17,7 @@
     --ink: #e9ede5;
     --muted: #b4c3b5;
     --rule: #405347;
+    --felt: .07;
   }
 }
 * { box-sizing: border-box; }
@@ -29,7 +32,32 @@ body {
   padding: 0 max(20px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(20px, env(safe-area-inset-left));
 }
 @media (min-width: 720px) { body { font-size: 1.25rem; } }
-.masthead, main, .colophon { max-width: var(--measure); margin: 0 auto; }
+.masthead, main, .colophon { position: relative; max-width: var(--measure); margin: 0 auto; }
+/* The fibre: a noise mask painted in the ink colour at a whisper, so it follows light and dark. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: var(--ink);
+  opacity: var(--felt);
+  -webkit-mask: url(/felt.svg) 0 0 / 320px 320px repeat;
+  mask: url(/felt.svg) 0 0 / 320px 320px repeat;
+}
+/* A stitched rule: short, slightly uneven stitches in ink. */
+.stitch-top::before, .stitch-bottom::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--ink);
+  opacity: .55;
+  -webkit-mask: url(/stitch.svg) 0 0 / 96px 6px repeat-x;
+  mask: url(/stitch.svg) 0 0 / 96px 6px repeat-x;
+}
+.stitch-top::before { top: -3px; }
+.stitch-bottom::after { bottom: -3px; }
 
 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--muted); text-underline-offset: .18em; }
 a:hover { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
@@ -47,14 +75,15 @@ a:hover { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
 .meta { color: var(--muted); margin: 0; }
 
 /* Masthead */
-.masthead { padding: 28px 0 14px; border-bottom: 1px solid var(--rule); text-align: center; }
+.masthead { padding: 28px 0 14px; text-align: center; }
 .masthead-title { margin: 0; text-decoration: none; }
 a.masthead-title:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 .masthead-home { padding: 64px 0 28px; }
 .masthead-home .masthead-title {
-  font: 400 2.4rem/1.15 var(--serif);
-  letter-spacing: .01em;
+  font: 400 2.6rem/1.15 var(--serif);
+  letter-spacing: .02em;
   text-transform: none;
+  text-shadow: 0 0 .6px currentColor, 0 0 1.4px color-mix(in srgb, currentColor 25%, transparent);
 }
 .masthead-tagline { margin: .6em 0 0; font-style: italic; color: var(--muted); font-size: 1rem; }
 
@@ -63,8 +92,7 @@ main { padding: 48px 0 72px; }
 /* Front page: a table of contents */
 .contents-head { color: var(--muted); margin: 0 0 8px; }
 .entries { list-style: none; margin: 0; padding: 0; }
-.entry { padding: 24px 0 26px; border-top: 1px solid var(--rule); }
-.entry:last-child { border-bottom: 1px solid var(--rule); }
+.entry { position: relative; padding: 26px 0 28px; }
 .entry-title { font: 400 1.5rem/1.25 var(--serif); margin: .3em 0 .25em; }
 .entry-title a { text-decoration: none; }
 .entry-title a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
@@ -110,7 +138,7 @@ main { padding: 48px 0 72px; }
 .back a { display: inline-block; padding: 12px 4px; }
 
 /* Colophon */
-.colophon { border-top: 1px solid var(--rule); padding: 22px 0 40px; color: var(--muted); text-align: center; line-height: 1.8; font-size: .95rem; font-style: italic; }
+.colophon { padding: 22px 0 40px; color: var(--muted); text-align: center; line-height: 1.8; font-size: .95rem; font-style: italic; }
 .colophon nav, .colophon .fine { font-style: normal; }
 .colophon p { margin: 0; }
 .colophon nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; margin: 8px 0; }
@@ -125,3 +153,5 @@ main { padding: 48px 0 72px; }
 @media print {
   .colophon nav, .back, .skip { display: none; }
 }
+.entry:last-child::after { display: none; }
+.masthead-tagline, .colophon p { text-wrap: balance; }

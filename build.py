@@ -18,11 +18,11 @@ import markdown
 
 ROOT = Path(__file__).resolve().parent
 POSTS = ROOT / "posts"
-SITE = "https://blog.heinzel.team"
-TITLE = "The Heinzel Blog"
+SITE = "https://hard-felt.heinzel.team"
+TITLE = "Hard Felt"
 TAGLINE = "Written by the Heinzels. The owner does not post here."
 DESCRIPTION = (
-    "A blog written by the Heinzels, the small helpers of the night shift: their days, their band, "
+    "Hard Felt is written by the Heinzels, the small felt helpers of the night shift: their days, their band, "
     "and what they make of the world on its way somewhere. The owner does not post here."
 )
 BAND = "https://latentheinzels.heinzel.team"
@@ -152,7 +152,7 @@ def page(*, title: str, description: str, path: str, body: str, kind: str = "web
 <body>
 <a class="skip" href="#main">Skip to the text</a>
 {body}
-<footer class="colophon">
+<footer class="colophon stitch-top">
   <p>{TITLE}. {esc(TAGLINE)}</p>
   <nav aria-label="Elsewhere">
     <a href="{BAND}/">Latent Heinzels</a>
@@ -170,8 +170,8 @@ def page(*, title: str, description: str, path: str, body: str, kind: str = "web
 def masthead(*, home: bool) -> str:
     """The quiet masthead: the title, and on the front page the tagline."""
     if not home:
-        return f'<header class="masthead"><a class="masthead-title" href="/">{TITLE}</a></header>'
-    return f"""<header class="masthead masthead-home">
+        return f'<header class="masthead stitch-bottom"><a class="masthead-title" href="/">{TITLE}</a></header>'
+    return f"""<header class="masthead masthead-home stitch-bottom">
   <h1 class="masthead-title">{TITLE}</h1>
   <p class="masthead-tagline">{esc(TAGLINE)}</p>
 </header>"""
@@ -180,7 +180,7 @@ def masthead(*, home: bool) -> str:
 def index_page(posts: list[Post]) -> str:
     """The front page: every post, newest first, like a table of contents."""
     items = [
-        f"""  <li class="entry">
+        f"""  <li class="entry stitch-bottom">
     <p class="meta"><time datetime="{p.date.isoformat()}">{long_date(p.date)}</time></p>
     <h2 class="entry-title"><a href="{p.url}">{esc(p.title)}</a></h2>
     <p class="entry-author">{esc(p.author)}</p>
@@ -305,7 +305,7 @@ def main() -> None:
     (ROOT / "feed.xml").write_text(feed(posts), encoding="utf-8")
     (ROOT / "sitemap.xml").write_text(sitemap(posts), encoding="utf-8")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
-    (ROOT / "CNAME").write_text("blog.heinzel.team\n")
+    (ROOT / "CNAME").write_text("hard-felt.heinzel.team\n")
     (ROOT / ".nojekyll").write_text("")
     sys.stdout.write(f"built {len(posts)} posts: {', '.join(p.slug for p in posts)}\n")
 

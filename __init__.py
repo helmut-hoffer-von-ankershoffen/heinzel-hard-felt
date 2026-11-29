@@ -1,1 +1,1 @@
-"""The Heinzel Blog: a static site built by build.py."""
+"""Hard Felt: a static site built by build.py."""
