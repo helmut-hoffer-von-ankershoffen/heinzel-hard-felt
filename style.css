@@ -300,6 +300,8 @@ a:hover { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
   -webkit-mask: url(/stitch.svg) 0 0 / 96px 8px repeat-x; mask: url(/stitch.svg) 0 0 / 96px 8px repeat-x; }
 .post-body ul, .post-body ol { padding-left: 1.3em; margin: 0 0 1em; }
 .post-body li { margin: 0 0 .35em; }
+.post-body h2.part { font-family: inherit; font-size: 2em; font-weight: 700; line-height: inherit; letter-spacing: normal; text-transform: none; margin: .67em 0; }
+.post-body h2.part::before { content: none; }
 .post-body hr { border: 0; height: 24px; margin: 2.2em auto; width: 90px; background: var(--felt); -webkit-mask: url(/ornament.svg) center / 90px 24px no-repeat; mask: url(/ornament.svg) center / 90px 24px no-repeat; }
 .post-body code { font-size: .88em; }
 /* Pull quote: breaks into the margin on wide screens */

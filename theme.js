@@ -12,6 +12,13 @@
   if (kept === "light" || kept === "dark") root.dataset.theme = kept;
   root.classList.add("js");
 
+  // The browser bar takes the paper's colour of the theme in use (data-light and data-dark on the meta tag).
+  function paint() {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", meta.dataset[current()] || meta.content);
+  }
+  paint();
+
   function current() {
     return root.dataset.theme === "dark" ? "dark" : "light";
   }
@@ -24,6 +31,7 @@
     button.addEventListener("click", () => {
       const next = current() === "dark" ? "light" : "dark";
       root.dataset.theme = next;
+      paint();
       try {
         localStorage.setItem(KEY, next);
       } catch {

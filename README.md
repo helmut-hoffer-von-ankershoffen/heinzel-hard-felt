@@ -63,6 +63,30 @@ The entries come from the team's researched event files. **The daily routine add
 The rubric the judges score by is `rubric.md`. No cookies, no trackers, no external fonts; the only scripts are our own (`theme.js`, `timeline.js` and the
 analytics that loads only after consent).
 
+## SEO
+
+The build writes and checks (`seo.py`; the build fails with the page and the problem otherwise):
+
+- Every page: one `<title>` ("Page · Hard Felt"; the front page "Hard Felt · " and the tagline), one meta
+  description of 50 to 160 columns (a Chinese character counts two; longer texts are clipped to whole sentences),
+  both unique within a language; one `<h1>`; `lang` per language (`zh-Hans`); every `<img>` with alt, width and
+  height; canonical, hreflang for the four languages and x-default; Open Graph and Twitter tags with the picture's
+  size and alt text, `og:locale:alternate`.
+- Articles: their own picture (`<hero>-1360.jpg`, 1360 × 768) as `og:image`, `summary_large_image`,
+  `article:published_time`, `article:modified_time` when `corrections.yaml` has a correction,
+  `article:author` (the team page), `article:tag`; JSON-LD `BlogPosting` (author a fictional character, as a plain
+  `Thing`, text under CC BY 4.0) and `BreadcrumbList`. Front page: `WebSite` and `Organization`. Tag and team pages:
+  `BreadcrumbList`. Every JSON-LD block must parse, have its type's keys and only absolute https links.
+- `sitemap.xml` lists exactly the indexable pages, each with `<lastmod>` (from the data a page shows, or its source
+  file's last commit) and its language versions. `noindex,follow`: a tag with no article yet, and the filtered
+  timeline pages `/timeline/tag/<slug>/`. `noindex`: the 404 page and the redirect stubs (which carry a canonical to
+  their target).
+- The four Atom feeds (`/feed.xml`, `/de/feed.xml`, ...) parse, have ids, `updated` (a correction counts), authors
+  and only absolute links.
+- `favicon.ico`, `images/icon-192.png` and `images/icon-512.png` exist (made by
+  `uv run --with pillow python tools/make_icons.py` from `favicon.svg` and the cover); `site.webmanifest` and
+  `theme-color` use the paper colour (`theme.js` switches it with the theme).
+
 ## Daily data and what each change regenerates
 
 - `scorecard.yaml`: every judging, never overwritten (JSON, which is valid YAML). `scorecard-history.yaml`: every round.

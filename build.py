@@ -13,17 +13,18 @@ import html
 import json
 import re
 import shutil
+import subprocess
 import sys
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import NoReturn
 
-import markdown
-
 import dated
 import doom
+import markdown
 import scores
+import seo
 import timeline
 
 ROOT = Path(__file__).resolve().parent
@@ -50,7 +51,11 @@ MIN_TOTAL = 28
 SCALE_TOP = 5
 MIN_CRITERION = 3
 QUOTED_MIN = 2
-DASH = "\N{EN DASH}"
+SEP = "\N{MIDDLE DOT}"  # between a page's name and the site's in <title>
+# The paper of style.css (--paper), light and dark: the browser bar and the installed site's colours.
+PAPER = {"light": "#f6f2e8", "dark": "#1d1c1a"}
+LICENCE = "https://creativecommons.org/licenses/by/4.0/"
+ICONS = ("favicon.ico", "images/icon-192.png", "images/icon-512.png", "images/icon-180.png")
 MARKER = ".built"
 MONTHS = {
     "en": "January February March April May June July August September October November December",
@@ -507,23 +512,103 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
 
 
 @dataclass
+class Image:
+    """A picture for link previews: its path on the site, its size and what it shows."""
+
+    src: str
+    width: int
+    height: int
+    alt: str
+
+
+@dataclass
+class Article:
+    """What a post's page adds to its head: dates, author, tags."""
+
+    published: str
+    modified: str
+    author_url: str
+    tags: list[str]
+
+
+@dataclass
 class Head:
-    """What a page says about itself. `rest` is its path without the language prefix, like / or /tags/music/."""
+    """What a page says about itself. `rest` is its path without the language prefix, like / or /tags/music/.
+
+    `title` is the page's name (also its visible heading on simple pages); `doc_title`, when given, replaces the
+    "Title · Hard Felt" in <title>. `meta` replaces the description in the head only; the build clips either to 160.
+    """
 
     title: str
     description: str
     rest: str
     kind: str = "website"
+    doc_title: str = ""
+    meta: str = ""
+    image: Image | None = None
+    article: Article | None = None
+    jsonld: list[dict[str, object]] = field(default_factory=list)
+    robots: str = ""
+    localized: bool = True
+    large: bool = False
+
+
+def cover(ctx: Ctx) -> Image:
+    """The felt cover, the preview picture of every page without its own."""
+    return Image("/images/cover-1200.jpg", 1200, 630, ctx.t["cover_alt"])
+
+
+def head_tags(ctx: Ctx, head: Head) -> str:
+    """The preview tags: Open Graph and Twitter, with the picture and, on a post, its dates, author and tags."""
+    title = esc(head.title)
+    description = esc(seo.clip(head.meta or head.description))
+    image = head.image or cover(ctx)
+    lines = [
+        f'<meta property="og:type" content="{head.kind}">',
+        f'<meta property="og:site_name" content="{TITLE}">',
+        f'<meta property="og:url" content="{SITE}{prefix(ctx.lang)}{head.rest}">',
+        f'<meta property="og:title" content="{title}">',
+        f'<meta property="og:description" content="{description}">',
+        f'<meta property="og:locale" content="{OG_LOCALE[ctx.lang]}">',
+    ]
+    if head.localized:
+        lines += [f'<meta property="og:locale:alternate" content="{OG_LOCALE[x]}">' for x in LIVE if x != ctx.lang]
+    lines += [
+        f'<meta property="og:image" content="{SITE}{image.src}">',
+        f'<meta property="og:image:width" content="{image.width}">',
+        f'<meta property="og:image:height" content="{image.height}">',
+        f'<meta property="og:image:alt" content="{esc(image.alt)}">',
+    ]
+    if head.article:
+        a = head.article
+        lines.append(f'<meta property="article:published_time" content="{a.published}">')
+        if a.modified:
+            lines.append(f'<meta property="article:modified_time" content="{a.modified}">')
+        lines.append(f'<meta property="article:author" content="{a.author_url}">')
+        lines += [f'<meta property="article:tag" content="{esc(tag)}">' for tag in a.tags]
+    lines += [
+        f'<meta name="twitter:card" content="{"summary_large_image" if head.large else "summary"}">',
+        f'<meta name="twitter:title" content="{title}">',
+        f'<meta name="twitter:description" content="{description}">',
+        f'<meta name="twitter:image" content="{SITE}{image.src}">',
+        f'<meta name="twitter:image:alt" content="{esc(image.alt)}">',
+    ]
+    return "\n".join(lines)
 
 
 def page(ctx: Ctx, head: Head, body: str) -> str:
     """The shared page shell: head, the given body, the colophon."""
-    title, description, rest, kind = head.title, head.description, head.rest, head.kind
+    title, rest = head.title, head.rest
     url = SITE + (prefix(ctx.lang) + rest)
-    full_title = title if title == TITLE else f"{title} {DASH} {TITLE}"
-    alternates = "\n".join(
-        f'<link rel="alternate" hreflang="{HTML_LANG[lang]}" href="{SITE}{prefix(lang)}{rest}">' for lang in LIVE
-    )
+    full_title = head.doc_title or f"{title} {SEP} {TITLE}"
+    alternates = ""
+    if head.localized:
+        alternates = "\n".join(
+            f'<link rel="alternate" hreflang="{HTML_LANG[lang]}" href="{SITE}{prefix(lang)}{rest}">' for lang in LIVE
+        )
+        alternates += f'\n<link rel="alternate" hreflang="x-default" href="{SITE}{rest}">'
+    robots = f'<meta name="robots" content="{head.robots}">\n' if head.robots else ""
+    jsonld = "".join(f"\n{seo.ld_script(block)}" for block in head.jsonld)
     t = ctx.t
     return f"""<!doctype html>
 <html lang="{HTML_LANG[ctx.lang]}">
@@ -533,25 +618,17 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="{PAPER["light"]}" data-light="{PAPER["light"]}" data-dark="{PAPER["dark"]}">
 <title>{esc(full_title)}</title>
-<meta name="description" content="{esc(description)}">
-<meta property="og:type" content="{kind}">
-<meta property="og:site_name" content="{TITLE}">
-<meta property="og:url" content="{url}">
-<meta property="og:title" content="{esc(title)}">
-<meta property="og:description" content="{esc(description)}">
-<meta property="og:locale" content="{OG_LOCALE[ctx.lang]}">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="{esc(title)}">
-<meta name="twitter:description" content="{esc(description)}">
+<meta name="description" content="{esc(seo.clip(head.meta or head.description))}">
+{robots}{head_tags(ctx, head)}
 <link rel="canonical" href="{url}">
 {alternates}
-<link rel="alternate" hreflang="x-default" href="{SITE}{rest}">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta property="og:image" content="{SITE}/images/cover-1200.jpg">
 <link rel="apple-touch-icon" href="/images/icon-180.png">
-<link rel="alternate" type="application/atom+xml" title="{TITLE}" href="{prefix(ctx.lang)}/feed.xml">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/atom+xml" title="{TITLE}" href="{prefix(ctx.lang)}/feed.xml">{jsonld}
 <link rel="stylesheet" href="/style.css?v={style_version()}">
 <script src="/theme.js?v={file_version("theme.js")}"></script>
 <script src="/analytics.js?v={file_version("analytics.js")}" defer></script>
@@ -739,7 +816,60 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
   {rolling_corrections(ctx)}
 </div>
 </main>"""
-    return page(ctx, Head(TITLE, ctx.t["description"], "/"), body)
+    head = Head(
+        TITLE,
+        ctx.t["description"],
+        "/",
+        doc_title=f"{TITLE} {SEP} {ctx.t['purpose_1']}",
+        meta=ctx.t["meta_home"],
+        jsonld=[home_ld(ctx)],
+        large=True,
+    )
+    return page(ctx, head, body)
+
+
+def publisher() -> dict[str, object]:
+    """Hard Felt as the publisher, with its logo."""
+    return {
+        "@type": "Organization",
+        "@id": f"{SITE}/#publisher",
+        "name": TITLE,
+        "url": f"{SITE}/",
+        "logo": {"@type": "ImageObject", "url": f"{SITE}/images/icon-512.png", "width": 512, "height": 512},
+    }
+
+
+def home_ld(ctx: Ctx) -> dict[str, object]:
+    """The front page's structured data: the website and its publisher."""
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebSite",
+                "@id": f"{SITE}{prefix(ctx.lang)}/#website",
+                "url": f"{SITE}{prefix(ctx.lang)}/",
+                "name": TITLE,
+                "description": ctx.t["meta_home"],
+                "inLanguage": HTML_LANG[ctx.lang],
+                "publisher": {"@id": f"{SITE}/#publisher"},
+                "license": LICENCE,
+            },
+            publisher(),
+        ],
+    }
+
+
+def breadcrumbs(ctx: Ctx, *steps: tuple[str, str]) -> dict[str, object]:
+    """A breadcrumb trail from the front page: each step is (name, path without the language prefix)."""
+    trail = [(TITLE, "/"), *steps]
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": name, "item": f"{SITE}{prefix(ctx.lang)}{path}"}
+            for i, (name, path) in enumerate(trail, 1)
+        ],
+    }
 
 
 def correction_items(ctx: Ctx, limit: int = 0) -> str:
@@ -966,6 +1096,7 @@ def author_page(ctx: Ctx, a: dict[str, object], posts: list[Post]) -> str:
 {listing}
 <p class="read-on"><a href="{prefix(ctx.lang)}/team/">{esc(t["team_link"])}</a></p>"""
     head = Head(title, tr(a["bio"], ctx.lang), f"/team/{slug}/")
+    head.jsonld = [breadcrumbs(ctx, (t["team_title"], "/team/"), (title, head.rest))]
     return simple_page(ctx, head, "", inner)
 
 
@@ -1200,7 +1331,10 @@ def timeline_tag_page(ctx: Ctx, tag: Tag) -> str:
     inner = f"""{timeline.tag_listing(TIMELINE, tl_labels_for(ctx), tag.slug, pre)}
 <p class="read-on"><a href="{pre}/timeline/?tag={tag.slug}">{esc(t["tl_tag_whole"])}</a>
 · <a href="{pre}/tags/{tag.slug}/">{esc(t["tl_tag_articles"].format(tag=name))}</a></p>"""
-    return simple_page(ctx, Head(title, intro, f"/timeline/tag/{tag.slug}/"), intro, inner)
+    # A filtered view of /timeline/ with no text of its own: followed, not indexed, not in the sitemap.
+    meta = f"{intro} {tag.text[ctx.lang]['definition']}"
+    head = Head(title, intro, f"/timeline/tag/{tag.slug}/", meta=meta, robots="noindex,follow")
+    return simple_page(ctx, head, intro, inner)
 
 
 def timeline_page(ctx: Ctx) -> str:
@@ -1311,7 +1445,76 @@ def post_page(ctx: Ctx, p: Post) -> str:
   <p class="back"><a href="{prefix(ctx.lang)}/">{esc(ctx.t["all_posts"])}</a></p>
 </article>
 </main>"""
-    return page(ctx, Head(v.title, v.description, rest, "article"), once(body))
+    image = hero_image(p, v.hero_alt) or cover(ctx)
+    author_url = (
+        f"{SITE}{team_href(ctx, p.author_slug)}" if p.author_slug in AUTHORS else f"{SITE}{prefix(ctx.lang)}/team/"
+    )
+    tag_names = [ctx.tags[s].name(ctx.lang) for s in p.tags]
+    head = Head(
+        v.title,
+        v.description,
+        rest,
+        "article",
+        image=image,
+        article=Article(stamp(p), modified(p), author_url, tag_names),
+        large=True,
+    )
+    head.jsonld = [post_ld(ctx, p, head), breadcrumbs(ctx, (v.title, rest))]
+    return page(ctx, head, once(body))
+
+
+def hero_image(p: Post, alt: str) -> Image | None:
+    """A post's own picture at its largest rendition (the pipeline makes 1360 x 768), for link previews."""
+    return Image(f"/images/{p.hero}-1360.jpg", 1360, 768, alt) if p.hero else None
+
+
+def modified(p: Post) -> str:
+    """When a post was last corrected, or nothing; never earlier than its publication."""
+    dates = [c["date"] for c in CORRECTIONS if c["post"] == p.slug]
+    if not dates:
+        return ""
+    when = datetime.fromisoformat(f"{max(dates)}T12:00:00+00:00")
+    return max(when, datetime.fromisoformat(stamp(p))).isoformat()
+
+
+def post_ld(ctx: Ctx, p: Post, head: Head) -> dict[str, object]:
+    """A post's structured data: the article, its fictional author, the publisher, the licence of the text."""
+    v = p.versions[ctx.lang]
+    url = f"{SITE}{p.path(ctx.lang)}"
+    image = head.image or cover(ctx)
+    article = head.article
+    assert article is not None  # noqa: S101 - set by post_page
+    data: dict[str, object] = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "@id": f"{url}#article",
+        "headline": v.title,
+        "description": v.description,
+        "image": {
+            "@type": "ImageObject",
+            "url": f"{SITE}{image.src}",
+            "width": image.width,
+            "height": image.height,
+            "caption": image.alt,
+        },
+        "datePublished": article.published,
+        "inLanguage": HTML_LANG[ctx.lang],
+        "author": {
+            "@type": "Thing",
+            "name": v.author,
+            "url": article.author_url,
+            "description": ctx.t["ld_fictional"],
+        },
+        "publisher": publisher(),
+        "mainEntityOfPage": url,
+        "url": url,
+        "isAccessibleForFree": True,
+        "license": LICENCE,
+        "keywords": article.tags,
+    }
+    if article.modified:
+        data["dateModified"] = article.modified
+    return data
 
 
 def once(html_text: str) -> str:
@@ -1389,7 +1592,17 @@ def tag_page(ctx: Ctx, tag: Tag, posts: list[Post]) -> str:
 {listing}
 {on_timeline}
 </main>"""
-    return page(ctx, Head(text["name"], text["definition"], rest), body)
+    head = Head(
+        text["name"],
+        text["definition"],
+        rest,
+        doc_title=f"{text['name']} {SEP} {ctx.t['tags']} {SEP} {TITLE}",
+        meta=f"{text['definition']} {ctx.t['is_not']}: {text['is_not']}",
+        # A tag with no article yet is a definition and an empty list: followed, not indexed.
+        robots="" if tagged else "noindex,follow",
+        jsonld=[breadcrumbs(ctx, (ctx.t["tags"], "/tags/"), (text["name"], rest))],
+    )
+    return page(ctx, head, body)
 
 
 def about_page(ctx: Ctx) -> str:
@@ -1423,11 +1636,12 @@ def rubric_page(ctx: Ctx) -> str:
     if ctx.lang == "en":
         text = (ROOT / "rubric.md").read_text(encoding="utf-8")
         title, _, source = text.partition("\n")
-        title, description = title.lstrip("# ").strip(), ctx.t["rubric"]
+        title, description = title.lstrip("# ").strip(), ctx.t["rubric_meta"]
     else:
         meta, source = frontmatter(ROOT / "pages" / ctx.lang / "rubric.md")
         title, description = meta["title"], meta["description"]
-    html_body = render(source, ctx.lang, [])
+    # The page's title is its one <h1>; a part heading in the text is set as an <h2> that looks the same.
+    html_body = re.sub(r"<h1>(.*?)</h1>", r'<h2 class="part">\1</h2>', render(source, ctx.lang, []))
     names = {
         "Grounded": "grounded",
         "One idea": "one-idea",
@@ -1480,7 +1694,7 @@ def legal_page(ctx: Ctx, name: str) -> str:
     found = re.search(r"<h1>(.*?)</h1>", inner)
     title = found.group(1) if found else ctx.t[f"{name}_title"]
     inner = re.sub(r"<h1>.*?</h1>\s*", "", inner, count=1)
-    return simple_page(ctx, Head(title, ctx.t[f"{name}_title"], f"/{name}/"), "", inner)
+    return simple_page(ctx, Head(title, ctx.t[f"{name}_meta"], f"/{name}/"), "", inner)
 
 
 def score_rows(ctx: Ctx, posts: list[Post]) -> str:
@@ -1619,7 +1833,6 @@ def pr_page(ctx: Ctx, posts: list[Post]) -> str:
 ROLLING = (
     ("letters", "letters", "letters_intro", "letters_empty"),
     ("corrections", "corrections", "corrections_intro", "corrections_empty"),
-    ("worry_title", "worry-or-sweep", "worry_intro", "worry_empty"),
 )
 
 
@@ -1636,9 +1849,10 @@ def not_found(ctx: Ctx) -> str:
   <p class="back"><a href="/">{esc(ctx.t["all_posts"])}</a></p>
 </article>
 </main>"""
-    html_out = page(ctx, Head(ctx.t["nf_title"], ctx.t["nf_description"], "/404.html"), body)
-    # The 404 page has no language versions of its own.
-    return re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n', "", html_out)
+    # The 404 page has no language versions of its own and is not indexed.
+    head = Head(ctx.t["nf_title"], ctx.t["nf_description"], "/404.html", robots="noindex", localized=False)
+    head.meta = f"{ctx.t['nf_description']} {ctx.t['nf_body']}"
+    return page(ctx, head, body)
 
 
 def stamp(p: Post) -> str:
@@ -1649,7 +1863,7 @@ def stamp(p: Post) -> str:
 def feed(ctx: Ctx, posts: list[Post]) -> str:
     """The Atom feed of one language, with each post's full text and its tags as categories."""
     pre = prefix(ctx.lang)
-    updated = stamp(posts[0]) if posts else datetime.now(UTC).isoformat()
+    updated = max(modified(p) or stamp(p) for p in posts) if posts else datetime.now(UTC).isoformat()
     entries = []
     for p in posts:
         v = p.versions[ctx.lang]
@@ -1662,10 +1876,10 @@ def feed(ctx: Ctx, posts: list[Post]) -> str:
     <link href="{SITE}{p.path(ctx.lang)}"/>
     <id>{SITE}{p.path(ctx.lang)}</id>
     <published>{stamp(p)}</published>
-    <updated>{stamp(p)}</updated>
+    <updated>{modified(p) or stamp(p)}</updated>
     <author><name>{esc(v.author)}</name></author>{cats}
     <summary>{esc(v.description)}</summary>
-    <content type="html">{esc(v.body)}</content>
+    <content type="html">{esc(absolute(v.body, SITE + p.path(ctx.lang)))}</content>
   </entry>
 """)
     return f"""<?xml version="1.0" encoding="utf-8"?>
@@ -1681,15 +1895,40 @@ def feed(ctx: Ctx, posts: list[Post]) -> str:
 """
 
 
+def absolute(body: str, url: str) -> str:
+    """A post's HTML with every link absolute, for feed readers: #notes to the post, /paths to the site."""
+    body = re.sub(r'(href|src)="#', rf'\1="{url}#', body)
+    return re.sub(r'(href|src)="/(?!/)', rf'\1="{SITE}/', body)
+
+
+def git_date(*patterns: str) -> str:
+    """The day the newest of these source files last changed: today when one has uncommitted changes."""
+    git = shutil.which("git")
+    if not git:
+        return ""
+
+    def ask(*args: str) -> str:
+        # git itself, found on PATH, with fixed arguments and this repository's own paths.
+        out = subprocess.run([git, *args, "--", *patterns], cwd=ROOT, capture_output=True, text=True, check=False)  # noqa: S603
+        return out.stdout.strip()
+
+    if ask("status", "--porcelain"):
+        return date.today().isoformat()  # noqa: DTZ011 - the local day of the edit
+    return ask("log", "-1", "--format=%cs")
+
+
 def sitemap(rests: list[tuple[str, str]]) -> str:
-    """The sitemap: every page in every language, each listing its language versions."""
+    """The sitemap: every indexable page in every language, its last change and its language versions."""
     urls = []
     for rest, lastmod in rests:
+        if not lastmod:
+            fail("sitemap.xml", f"no date of last change for {rest}")
         alts = "".join(
             f'\n    <xhtml:link rel="alternate" hreflang="{HTML_LANG[lang]}" href="{SITE}{prefix(lang)}{rest}"/>'
             for lang in LIVE
         )
-        mod = f"<lastmod>{lastmod}</lastmod>" if lastmod else ""
+        alts += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{rest}"/>'
+        mod = f"<lastmod>{lastmod}</lastmod>"
         urls.extend(f"  <url><loc>{SITE}{prefix(lang)}{rest}</loc>{mod}{alts}\n  </url>" for lang in LIVE)
     return (
         '<?xml version="1.0" encoding="utf-8"?>\n'
@@ -1730,8 +1969,15 @@ def redirect(rel: str, to: str) -> None:
     )
 
 
+SEEN: list[seo.Seen] = []  # every page written, as the head checks read it
+
+
 def write(rel: str, text: str) -> None:
     """Write one generated file and mark each new directory on its way as built, so the next build can clear it."""
+    if rel.endswith(".html") and 'http-equiv="refresh"' not in text:
+        lang = next((x for x in LIVE if x != "en" and rel.startswith(f"/{x}/")), "en")
+        home = rel == f"{prefix(lang)}/index.html"
+        SEEN.append(seo.check_page(rel, text, HTML_LANG[lang], seo.Target(SITE, fail), home=home))
     if rel.endswith(".html"):
         check_avatars(rel, text)
         wrong = dated.ascending(text)
@@ -1791,6 +2037,80 @@ MOVED = (
 )
 
 
+def sitemap_pages(posts: list[Post], vocabulary: dict[str, Tag]) -> list[tuple[str, str]]:
+    """Every indexable page (path without the language prefix) and the day it last changed.
+
+    The day comes from the data a page shows (posts, corrections, editions, judgings, the evening scan) or, for a
+    page made from a source file, from that file's last commit. A tag without articles and the filtered timeline
+    pages are `noindex` and left out.
+    """
+
+    def newest(*days: str) -> str:
+        return max(d for d in days if d)
+
+    post_day = {p.slug: modified(p)[:10] or p.date.isoformat() for p in posts}
+    posts_day = newest(*post_day.values())
+    corrected = newest(*(c["date"] for c in CORRECTIONS)) if CORRECTIONS else ""
+    edition = newest(*(e["date"] for e in WOS)) if WOS else ""
+    scanned = TIMELINE_META["last_scanned"]
+    judged = newest(*(j.date for j in CARD.judgings), *(c["date"] for c in CONCEPT), *(x["date"] for x in TAKES))
+    chrome = git_date("i18n.json")
+    team = newest(git_date("authors.yaml"), chrome)
+
+    def by(slug: str) -> str:
+        slugs = {slug, *AUTHORS[slug].get("members", [])}
+        mine = [post_day[p.slug] for p in posts if p.author_slug in slugs]
+        band = AUTHORS["latent-heinzels"].get("members", [])
+        mine += [post_day[p.slug] for p in posts if p.author_slug == "latent-heinzels" and slug in band]
+        extra = {"desk": edition, "referee": judged}.get(str(AUTHORS[slug]["group"]), "")
+        return newest(team, extra, *mine)
+
+    rests = [
+        ("/", newest(posts_day, corrected, edition, scanned, judged, chrome)),
+        ("/tags/", newest(posts_day, git_date("tags.yaml"), chrome)),
+        ("/about/", newest(git_date("pages/about.md", "pages/*/about.md"), chrome)),
+        ("/rubric/", newest(git_date("rubric.md", "pages/*/rubric.md"), chrome)),
+        ("/precision-and-recall/", newest(judged, posts_day, chrome)),
+        ("/letters/", chrome),
+        ("/corrections/", newest(corrected, chrome)),
+        ("/worry-or-sweep/", newest(edition, chrome)),
+        ("/sources/", newest(*(s["verified"] for s in SOURCES), chrome)),
+        ("/p-doom/", newest(edition, chrome)),
+        ("/team/", team),
+        ("/privacy/", git_date("pages/legal/privacy.html", "pages/legal/*/privacy.html")),
+        ("/imprint/", git_date("pages/legal/imprint.html", "pages/legal/*/imprint.html")),
+        ("/timeline/", newest(scanned, chrome)),
+    ]
+    rests += [(f"/{p.slug}/", post_day[p.slug]) for p in posts]
+    for slug in vocabulary:
+        tagged = [post_day[p.slug] for p in posts if slug in p.tags]
+        if tagged:
+            rests.append((f"/tags/{slug}/", newest(*tagged, git_date("tags.yaml"))))
+    rests += [(f"/team/{a}/", by(a)) for a in AUTHORS]
+    return rests
+
+
+def write_manifest() -> None:
+    """site.webmanifest: the name, the icons and the paper colours, for a reader who adds the site to a home screen."""
+    for icon in ICONS:
+        if not (ROOT / icon).is_file():
+            fail(icon, "missing; run: uv run --with pillow python tools/make_icons.py")
+    manifest = {
+        "name": TITLE,
+        "short_name": TITLE,
+        "start_url": "/",
+        "scope": "/",
+        "display": "browser",
+        "theme_color": PAPER["light"],
+        "background_color": PAPER["light"],
+        "icons": [
+            {"src": f"/images/icon-{s}.png", "sizes": f"{s}x{s}", "type": "image/png", "purpose": "any"}
+            for s in (192, 512)
+        ],
+    }
+    write("/site.webmanifest", json.dumps(manifest, indent=1) + "\n")
+
+
 def main() -> None:
     """Build every page in every language."""
     vocabulary = load_tags()
@@ -1798,25 +2118,7 @@ def main() -> None:
     posts = load_posts(vocabulary, chrome)
     link_timeline(posts)
     clear()
-    rests: list[tuple[str, str]] = [
-        ("/", posts[0].date.isoformat() if posts else ""),
-        ("/tags/", ""),
-        ("/about/", ""),
-        ("/rubric/", ""),
-        ("/precision-and-recall/", ""),
-        ("/letters/", ""),
-        ("/corrections/", ""),
-        ("/worry-or-sweep/", ""),
-        ("/sources/", ""),
-        ("/p-doom/", ""),
-        ("/team/", ""),
-        ("/privacy/", ""),
-        ("/imprint/", ""),
-        ("/timeline/", TIMELINE.events[-1].date.isoformat() if TIMELINE.events else ""),
-    ]
-    rests += [(f"/{p.slug}/", p.date.isoformat()) for p in posts]
-    rests += [(f"/tags/{t}/", "") for t in vocabulary]
-    rests += [(f"/team/{a}/", "") for a in AUTHORS]
+    rests = sitemap_pages(posts, vocabulary)
     for lang in LIVE:
         ctx = Ctx(lang=lang, t=chrome[lang], tags=vocabulary)
         pre = prefix(lang)
@@ -1853,6 +2155,12 @@ def main() -> None:
     write("/timeline.json", timeline.as_json(TIMELINE, SITE))
     write("/404.html", not_found(Ctx(lang="en", t=chrome["en"], tags=vocabulary)))
     write("/sitemap.xml", sitemap(rests))
+    write_manifest()
+    seo.check_unique(SEEN, fail)
+    seo.check_sitemap((ROOT / "sitemap.xml").read_text(encoding="utf-8"), SEEN, len(LIVE), fail)
+    for lang in LIVE:
+        rel = f"{prefix(lang)}/feed.xml"
+        seo.check_feed(rel, (ROOT / rel.lstrip("/")).read_text(encoding="utf-8"), SITE, fail)
     write_doom_data()
     write("/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     write("/CNAME", "hard-felt.heinzel.team\n")
