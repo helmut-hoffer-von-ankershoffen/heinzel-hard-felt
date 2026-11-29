@@ -128,21 +128,44 @@
     state.words = [];
     state.covered = false;
     q.value = "";
-    for (const b of tagButtons) b.setAttribute("aria-pressed", "false");
+    pressTags();
     coveredButton.setAttribute("aria-pressed", "false");
     apply();
   }
 
-  for (const b of tagButtons) {
-    b.addEventListener("click", () => {
-      const tag = b.dataset.tag;
-      const on = !state.tags.has(tag);
-      if (on) state.tags.add(tag);
-      else state.tags.delete(tag);
+  // Tags: the row of labels at the top (All first) and the labels on every entry filter the list to one tag; the
+  // address follows (?tag=slug), so a filtered view can be linked. Without this script they are links to
+  // /timeline/tag/<slug>/.
+  function pressTags() {
+    for (const b of tagButtons) {
+      const on = b.dataset.tag ? state.tags.has(b.dataset.tag) : state.tags.size === 0;
       b.setAttribute("aria-pressed", String(on));
-      apply();
-    });
+    }
   }
+  function setTag(tag, remember) {
+    state.tags.clear();
+    if (tag) state.tags.add(tag);
+    pressTags();
+    apply();
+    if (!remember) return;
+    const url = new URL(location.href);
+    if (tag) url.searchParams.set("tag", tag);
+    else url.searchParams.delete("tag");
+    url.hash = "";
+    history.replaceState(history.state, "", url);
+  }
+  for (const b of tagButtons) b.setAttribute("role", "button");
+  root.addEventListener("click", (ev) => {
+    const a = ev.target.closest(".tl-tag, .tl-chip");
+    if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+    ev.preventDefault();
+    const tag = a.dataset.tag || "";
+    const again = tag && state.tags.size === 1 && state.tags.has(tag);
+    setTag(again ? "" : tag, true);
+    if (a.classList.contains("tl-chip")) {
+      root.querySelector(".tl-row-tags").scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block: "start" });
+    }
+  });
   coveredButton.addEventListener("click", () => {
     state.covered = !state.covered;
     coveredButton.setAttribute("aria-pressed", String(state.covered));
@@ -252,6 +275,7 @@
     for (const m of months) watch.observe(m);
   }
 
-  apply();
+  const wantedTag = new URLSearchParams(location.search).get("tag");
+  setTag(tagButtons.some((b) => b.dataset.tag === wantedTag) ? wantedTag : "", false);
   if (location.hash) go(location.hash, false);
 })();

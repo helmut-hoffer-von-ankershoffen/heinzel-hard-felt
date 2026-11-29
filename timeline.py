@@ -15,11 +15,26 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import TYPE_CHECKING
 
+from dated import newest_first
+
 if TYPE_CHECKING:
     from collections.abc import Callable
     from pathlib import Path
 
-MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+MONTH_NAMES = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+]
 TEASER = 5
 
 
@@ -129,7 +144,8 @@ def overview(tl: Timeline, label: str, count_label: Callable[[int], str]) -> str
         evs = by_month[month]
         dots = "".join(
             f'<circle class="ov-dot{" ov-covered" if e.posts else ""}" data-id="{esc(e.id)}" cx="{x:.1f}" '
-            f'cy="{base - 10 - j * (DOT * 2 + GAP) - DOT:.1f}" r="{DOT}"><title>{day_label(e.date)}: {esc(e.headline)}</title></circle>'
+            f'cy="{base - 10 - j * (DOT * 2 + GAP) - DOT:.1f}" r="{DOT}">'
+            f"<title>{day_label(e.date)}: {esc(e.headline)}</title></circle>"
             for j, e in enumerate(evs)
         )
         bar = 30 * len(evs) / peak
@@ -152,7 +168,8 @@ def overview(tl: Timeline, label: str, count_label: Callable[[int], str]) -> str
     height = base + 80
     return (
         f'<svg class="ov" viewBox="0 0 {W} {height}" role="group" aria-label="{esc(label)}">'
-        f'<path class="ov-line" d="M{LEFT} {base}H{W - RIGHT}"/><path class="ov-base" d="M{LEFT} {base + 58.5}H{W - RIGHT}"/>'
+        f'<path class="ov-line" d="M{LEFT} {base}H{W - RIGHT}"/>'
+        f'<path class="ov-base" d="M{LEFT} {base + 58.5}H{W - RIGHT}"/>'
         f"{''.join(cols)}</svg>"
     )
 
@@ -193,12 +210,16 @@ class Labels:
     t: dict[str, str]
     tag_name: Callable[[str], str]
     tag_href: Callable[[str], str]
+    filter_href: Callable[[str], str] = lambda s: f"/timeline/tag/{s}/"
 
 
 def event_html(e: Event, lab: Labels) -> str:
     """One event: date, headline, sentence, tags, numbered sources, and the articles that cover it."""
     t = lab.t
-    tags = "".join(f'<li><a class="chip" href="{lab.tag_href(s)}">{esc(lab.tag_name(s))}</a></li>' for s in e.tags)
+    tags = "".join(
+        f'<li><a class="chip tl-chip" href="{lab.filter_href(s)}" data-tag="{s}">{esc(lab.tag_name(s))}</a></li>'
+        for s in e.tags
+    )
     sources = "".join(f'<li><a rel="noopener" href="{esc(s["url"])}">{esc(s["title"])}</a></li>' for s in e.sources)
     posts = ""
     if e.posts:
@@ -209,9 +230,9 @@ def event_html(e: Event, lab: Labels) -> str:
   <time class="tl-date" datetime="{e.date.isoformat()}">{day_label(e.date)}</time>
   <div class="tl-body">
     <h4 class="tl-headline"><a class="tl-anchor" href="#e-{esc(e.id)}">{esc(e.headline)}</a>{covered}</h4>
+    <ul class="chips tl-row-chips" aria-label="{esc(t["filed_under"])}">{tags}</ul>
     <div class="tl-detail" id="d-{esc(e.id)}">
       <p class="tl-text">{esc(e.text)}</p>
-      <div class="tl-foot"><ul class="chips" aria-label="{esc(t["filed_under"])}">{tags}</ul></div>
       <ol class="tl-sources" aria-label="{esc(t["sources"])}">{sources}</ol>
       {posts}
     </div>
@@ -226,7 +247,7 @@ def listing(tl: Timeline, lab: Labels) -> str:
     for e in tl.events:
         by_month.setdefault(e.month, []).append(e)
     out, year = [], ""
-    for month in reversed(tl.months()):
+    for month in newest_first(tl.months(), key=str):
         y = month[:4]
         if y != year:
             if year:
@@ -237,7 +258,7 @@ def listing(tl: Timeline, lab: Labels) -> str:
             year = y
         evs = by_month.get(month, [])
         count = t["tl_events_one"] if len(evs) == 1 else t["tl_events_many"].replace("{n}", str(len(evs)))
-        items = "\n".join(event_html(e, lab) for e in reversed(evs))
+        items = "\n".join(event_html(e, lab) for e in newest_first(evs, key=lambda e: e.date))
         out.append(
             f'<section class="tl-month" id="{month}" data-month="{month}" aria-labelledby="h{month}">'
             f'<h3 class="tl-month-head" id="h{month}"><a href="#{month}">{month_label(month)}</a>'
@@ -248,18 +269,29 @@ def listing(tl: Timeline, lab: Labels) -> str:
     return "\n".join(out)
 
 
-def controls(tl: Timeline, lab: Labels) -> str:
-    """The filters, hidden until timeline.js shows them: tag toggles with counts, a text filter, jump to month."""
+def tag_filter(tl: Timeline, lab: Labels) -> str:
+    """The tag filter at the top: All first, then every tag with its count; links that work without JavaScript."""
     t = lab.t
     counts = Counter(s for e in tl.events for s in e.tags)
     order = [s for s, _ in counts.most_common()]
     toggles = "".join(
-        f'<li><button class="chip tl-tag" type="button" data-tag="{s}" aria-pressed="false">'
-        f'{esc(lab.tag_name(s))} <span class="tl-tag-n">{counts[s]}</span></button></li>'
+        f'<li><a class="chip tl-tag" href="{lab.filter_href(s)}" data-tag="{s}">'
+        f'{esc(lab.tag_name(s))} <span class="tl-tag-n">{counts[s]}</span></a></li>'
         for s in order
     )
+    return f"""<nav class="tl-row tl-row-tags" aria-label="{esc(t["tl_filter_label"])}">
+  <ul class="chips tl-tags"><li><a class="chip tl-tag tl-all" href="{lab.filter_href("")}" data-tag="">
+  {esc(t["tl_all"])} <span class="tl-tag-n">{len(tl.events)}</span></a></li>{toggles}</ul>
+</nav>"""
+
+
+def controls(tl: Timeline, lab: Labels) -> str:
+    """The other filters, hidden until timeline.js shows them: a text filter, jump to month, order, status."""
+    t = lab.t
     options = "".join(f'<option value="{m}">{esc(month_label(m))}</option>' for m in reversed(tl.months()))
-    return f"""<div class="tl-controls" hidden>
+    return (
+        ""
+         f"""<div class="tl-controls" hidden>
   <div class="tl-row">
     <label class="tl-search"><span class="tl-label">{esc(t["tl_search_label"])}</span>
       <input type="search" class="tl-q" placeholder="{esc(t["tl_search_placeholder"])}" autocomplete="off"
@@ -267,8 +299,7 @@ def controls(tl: Timeline, lab: Labels) -> str:
     <label class="tl-jump"><span class="tl-label">{esc(t["tl_jump"])}</span>
       <select class="tl-month-select"><option value="">{esc(t["tl_jump_choose"])}</option>{options}</select></label>
   </div>
-  <div class="tl-row tl-row-tags" role="group" aria-label="{esc(t["tl_filter_label"])}">
-    <ul class="chips tl-tags">{toggles}</ul>
+  <div class="tl-row">
     <button class="tl-covered-only" type="button" aria-pressed="false">{esc(t["tl_covered_only"])}</button>
   </div>
   <div class="tl-row tl-row-order" role="group" aria-label="{esc(t["tl_order_label"])}">
@@ -282,6 +313,7 @@ def controls(tl: Timeline, lab: Labels) -> str:
   </div>
   <p class="tl-keys">{t["tl_keys"]}</p>
 </div>"""
+    )
 
 
 def body(tl: Timeline, lab: Labels, lang: str, english_note: bool, status: str = "") -> str:
@@ -306,17 +338,18 @@ def body(tl: Timeline, lab: Labels, lang: str, english_note: bool, status: str =
     )
     return f"""<div class="tl" data-lang="{lang}" {data}>
 {status}
+{tag_filter(tl, lab)}
 <details class="tl-method" open>
   <summary>{esc(t["tl_method"])}</summary>
   {method}
 </details>
 {note}
+{controls(tl, lab)}
 <figure class="tl-figure">
   {overview(tl, t["tl_overview_label"], count)}
   <figcaption>{esc(span)} {esc(t["tl_overview_caption"])}</figcaption>
 </figure>
 <nav class="tl-scrub" aria-label="{esc(t["tl_overview_label"])}">{scrubber(tl, t["tl_overview_label"], count)}</nav>
-{controls(tl, lab)}
 <p class="tl-empty" hidden>{esc(t["tl_none"])}</p>
 <div class="tl-list">
 {listing(tl, lab)}
@@ -324,12 +357,18 @@ def body(tl: Timeline, lab: Labels, lang: str, english_note: bool, status: str =
 </div>"""
 
 
-def teaser(tl: Timeline, t: dict[str, str], pre: str) -> str:
+def teaser(tl: Timeline, t: dict[str, str], pre: str, tag_name: Callable[[str], str] = str) -> str:
     """The front page's strip: the last few events on a stitched line, and the way to the whole timeline."""
-    last = list(reversed(tl.events[-TEASER:]))
+    last = newest_first(tl.events, key=lambda e: (e.date, e.id))[:TEASER]
     items = "".join(
         f'<li class="tt-item"><a href="{pre}/timeline/#e-{esc(e.id)}"><time datetime="{e.date.isoformat()}">'
-        f'{day_label(e.date)} {e.date.year}</time><span class="tt-head">{esc(e.headline)}</span></a></li>'
+        f'{day_label(e.date)} {e.date.year}</time><span class="tt-head">{esc(e.headline)}</span></a>'
+        + (
+            f'<a class="chip tt-tag" href="{pre}/timeline/tag/{e.tags[0]}/">{esc(tag_name(e.tags[0]))}</a>'
+            if e.tags
+            else ""
+        )
+        + "</li>"
         for e in last
     )
     return f"""<section class="tt" aria-labelledby="tt-head">
@@ -364,3 +403,23 @@ def as_json(tl: Timeline, site: str) -> str:
         ],
     }
     return json.dumps(data, ensure_ascii=False, indent=1) + "\n"
+
+
+def tag_listing(tl: Timeline, lab: Labels, slug: str, pre: str) -> str:
+    """The events with one tag, newest first, each linked to its place on the whole timeline (works without JS)."""
+    evs = newest_first((e for e in tl.events if slug in e.tags), key=lambda e: (e.date, e.id))
+    items = "".join(
+        f'<li class="tl-tag-item"><time class="meta" datetime="{e.date.isoformat()}">{day_label(e.date)} {e.date.year}'
+        f'</time> <a href="{pre}/timeline/#e-{esc(e.id)}">{esc(e.headline)}</a> <ul class="chips tl-row-chips">'
+        + "".join(
+            f'<li><a class="chip tl-chip" href="{lab.filter_href(s)}">{esc(lab.tag_name(s))}</a></li>' for s in e.tags
+        )
+        + "</ul></li>"
+        for e in evs
+    )
+    return f'<ol class="tl-tag-list">{items}</ol>'
+
+
+def tag_count(tl: Timeline, slug: str) -> int:
+    """How many events carry the tag."""
+    return sum(slug in e.tags for e in tl.events)

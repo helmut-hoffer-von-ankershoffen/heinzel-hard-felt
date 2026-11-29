@@ -21,6 +21,7 @@ from typing import NoReturn
 
 import markdown
 
+import dated
 import doom
 import scores
 import timeline
@@ -299,7 +300,7 @@ def load_posts(vocabulary: dict[str, Tag], chrome: dict[str, dict[str, str]]) ->
     if stray:
         fail("posts/", f"translation without an English post: {', '.join(sorted(stray))}")
     posts = [load_post(path, vocabulary, chrome) for path in english]
-    return sorted(posts, key=lambda p: (p.date, p.order, p.slug), reverse=True)
+    return dated.newest_first(posts, key=lambda p: (p.date, p.order, p.slug))
 
 
 FRAME = ("k_facts", "k_remember", "k_terms", "k_previously", "k_timeline", "sources", "how_made")
@@ -665,8 +666,47 @@ def linkify(ctx: Ctx, text: str) -> str:
     return esc(text).replace(address, f'<a href="mailto:{address}">{address}</a>')
 
 
+def card(ctx: Ctx, p: Post) -> str:
+    """An earlier post as a picture card: the felt picture, date and tags, title, abstract, the author, the means."""
+    v = p.versions[ctx.lang]
+    return f"""  <li class="card">
+    <a class="card-picture" href="{p.path(ctx.lang)}" tabindex="-1" aria-hidden="true">{square(p, v.hero_alt)}</a>
+    <time class="meta" datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time>
+    <h3 class="card-title"><a href="{p.path(ctx.lang)}">{esc(v.title)}</a></h3>
+    <p class="card-desc">{esc(v.description)}</p>
+    <p class="entry-author">{author_link(ctx, p, v.author, marks(p))}</p>
+    <div class="entry-meta">{chips(ctx, p.tags)}{judges_means(p.slug)}</div>
+  </li>"""
+
+
+def wos_band(ctx: Ctx) -> str:
+    """Worry or Sweep as a full-width band under the lead: the crab and the dial at the left, the verdicts beside."""
+    if not WOS:
+        return ""
+    t, pre = ctx.t, prefix(ctx.lang)
+    ed = max(WOS, key=lambda e: e["date"])
+    return f"""<section class="wos-band" aria-labelledby="wos-band-head">
+  <div class="wos-band-side">
+    <a class="wos-band-crab" href="{team_href(ctx, "the-crab")}"><picture><source type="image/webp"
+      srcset="/images/crab-at-work-800.webp"><img src="/images/crab-at-work-1360.jpg" width="1360" height="768"
+      alt="{esc(t["crab_alt"])}" loading="lazy"></picture></a>
+    {doom_block(ctx, large=False)}
+  </div>
+  <div class="wos-band-main">
+    <h2 class="frame-head wos-head" id="wos-band-head">{crab_avatar(ctx, 30)}
+      <a href="{pre}/worry-or-sweep/">{esc(t["worry_title"])}</a>
+      <span class="meta">{long_date(date.fromisoformat(ed["date"]), ctx.lang)}</span></h2>
+    <p class="wos-intro">{esc(tr(ed["intro"], ctx.lang))}</p>
+    {wos_rows(ctx, ed)}
+    <p class="box-links"><a href="{team_href(ctx, "the-crab")}">{esc(t["wos_by"])}</a> ·
+      <a href="{pre}/worry-or-sweep/">{esc(t["worry_title"])} →</a> ·
+      <a href="{pre}/p-doom/">{esc(t["doom_more"])} →</a></p>
+  </div>
+</section>"""
+
+
 def index_page(ctx: Ctx, posts: list[Post]) -> str:
-    """The rolling front page: the lead, the earlier posts, the critics' box and the rolling sections."""
+    """The rolling front page: the lead, Worry or Sweep, the earlier posts as cards, the timeline, three panels."""
     published = [(p.slug, p.date.isoformat()) for p in posts]
     rounds = {"on-a-very-old-problem": 10, "we-made-an-album": 8}
     counts = {
@@ -678,29 +718,25 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
     take = TAKES[-1]
     take_lines = take["lines"].get(ctx.lang) or take["lines"]["en"]
     extras = {"counts": counts, "take": {"date": take["date"], "articles": take["articles"], "lines": take_lines}}
-    earlier = "\n".join(entry(ctx, p) for p in posts[1:])
+    earlier = ""
+    if len(posts) > 1:
+        cards = "\n".join(card(ctx, p) for p in posts[1:])
+        earlier = f"""<section class="earlier" aria-labelledby="earlier-head">
+  <h2 class="contents-head" id="earlier-head">{esc(ctx.t["earlier"])}</h2>
+  <ol class="cards">
+{cards}
+  </ol>
+</section>"""
     body = f"""{masthead(ctx, "/", home=True)}
 <main id="main" class="front">
 {lead(ctx, posts[0]) if posts else ""}
-{timeline.teaser(TIMELINE, ctx.t, prefix(ctx.lang)) if TIMELINE.events else ""}
-<div class="front-grid">
-  <div class="front-main">
-    <h2 class="contents-head">{esc(ctx.t["earlier"])}</h2>
-    <ol class="entries">
+{wos_band(ctx)}
 {earlier}
-    </ol>
-  </div>
-  <aside class="front-side">
-    {scores.quality_panel(CARD, published, labels(ctx), extras)}
-    {rolling(ctx, "letters", "/letters/", "letters_empty")}
-    {rolling_corrections(ctx)}
-    <section class="rolling" aria-label="{esc(ctx.t["worry_title"])}">
-      <h2 class="frame-head wos-head">{crab_avatar(ctx, 30)}
-        <a href="{prefix(ctx.lang)}/worry-or-sweep/">{esc(ctx.t["worry_title"])}</a></h2>
-      {doom_block(ctx, large=False)}
-      {wos_rows(ctx, max(WOS, key=lambda e: e["date"])) if WOS else esc(ctx.t["worry_empty"])}
-    </section>
-  </aside>
+{timeline.teaser(TIMELINE, ctx.t, prefix(ctx.lang), lambda s: ctx.tags[s].name(ctx.lang)) if TIMELINE.events else ""}
+<div class="panels">
+  {scores.quality_panel(CARD, published, labels(ctx), extras)}
+  {rolling(ctx, "letters", "/letters/", "letters_empty")}
+  {rolling_corrections(ctx)}
 </div>
 </main>"""
     return page(ctx, Head(TITLE, ctx.t["description"], "/"), body)
@@ -708,7 +744,7 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
 
 def correction_items(ctx: Ctx, limit: int = 0) -> str:
     """The corrections, newest first, each dated and linked to its post."""
-    items = sorted(CORRECTIONS, key=lambda c: c["date"], reverse=True)
+    items = dated.newest_first(CORRECTIONS, key=lambda c: c["date"])
     if limit:
         items = items[:limit]
     rows = "".join(
@@ -841,15 +877,17 @@ def judged_list(ctx: Ctx, role: str, posts: list[Post]) -> str:
     t = ctx.t
     titles = {p.slug: (p.versions[ctx.lang].title, p.path(ctx.lang)) for p in posts}
     rows = []
-    for j in sorted((j for j in CARD.judgings if j.role == role), key=lambda j: (j.date, j.seq), reverse=True):
+    for j in dated.newest_first((j for j in CARD.judgings if j.role == role), key=lambda j: (j.date, j.seq)):
         title, href = titles.get(j.post, (j.post, f"{prefix(ctx.lang)}/precision-and-recall/"))
         rows.append(
-            f'<li><span class="meta">{esc(t["pr_kind_article"])} · {esc(j.date)} · rubric v{esc(j.rubric)}</span> '
+            f'<li><span class="meta">{esc(t["pr_kind_article"])} · <time datetime="{j.date}">{esc(j.date)}</time> · '
+            f"rubric v{esc(j.rubric)}</span> "
             f'<a href="{href}">{esc(title)}</a> <span class="num">{j.total}/35</span></li>'
         )
     concept_href = f"{prefix(ctx.lang)}/precision-and-recall/#concept"
     rows.extend(
-        f'<li><span class="meta">{esc(t["pr_kind_concept"])} · {esc(c["date"])} · rubric v{esc(str(c["rubric"]))}'
+        f'<li><span class="meta">{esc(t["pr_kind_concept"])} · <time datetime="{c["date"]}">{esc(c["date"])}</time> · '
+        f"rubric v{esc(str(c['rubric']))}"
         f'</span> <a href="{concept_href}">{esc(t["concept_title"])}</a> <span class="num">{c["total"]}/30</span></li>'
         for c in CONCEPT
         if c["role"] == role
@@ -886,10 +924,10 @@ def author_page(ctx: Ctx, a: dict[str, object], posts: list[Post]) -> str:
     if a["group"] == "desk":
         heading = t["crab_editions"]
         eds = "".join(
-            f'<li><a href="{prefix(ctx.lang)}/worry-or-sweep/">'
-            f"{long_date(date.fromisoformat(ed['date']), ctx.lang)}</a> · "
+            f'<li><a href="{prefix(ctx.lang)}/worry-or-sweep/"><time datetime="{ed["date"]}">'
+            f"{long_date(date.fromisoformat(ed['date']), ctx.lang)}</time></a> · "
             f"{round(doom.value(ed) * 100)}%</li>"
-            for ed in sorted(WOS, key=lambda e: e["date"], reverse=True)
+            for ed in dated.newest_first(WOS, key=lambda e: e["date"])
         )
         listing = f'<ul class="corrections">{eds}</ul>'
         title = t["crab_title"]
@@ -936,7 +974,7 @@ def wos_page(ctx: Ctx) -> str:
         f'<p class="wos-intro">{esc(tr(ed["intro"], ctx.lang))}</p>{wos_rows(ctx, ed)}'
         f'<p class="meta"><a href="{team_href(ctx, "the-crab")}">{esc(t["wos_by"])}</a> · '
         f'<a href="{prefix(ctx.lang)}/sources/">{esc(t["sources_title"])}</a></p></section>'
-        for ed in sorted(WOS, key=lambda e: e["date"], reverse=True)
+        for ed in dated.newest_first(WOS, key=lambda e: e["date"])
     )
     header = f"""<figure class="hero crab-hero"><picture><source type="image/webp"
   srcset="/images/crab-at-work-800.webp 800w, /images/crab-at-work-1360.webp 1360w"
@@ -1021,7 +1059,7 @@ def doom_page(ctx: Ctx) -> str:
         f'<td class="num doom-{doom.band(doom.value(e))}">{round(doom.value(e) * 100)}%</td>'
         f'<td class="num">{doom.ratio(e)[0]}</td><td class="num">{doom.ratio(e)[1] - doom.ratio(e)[0]}</td>'
         f"<td>{esc(', '.join(x['source'] for x in e['entries']))}</td></tr>"
-        for e in sorted(WOS, key=lambda e: e["date"], reverse=True)
+        for e in dated.newest_first(WOS, key=lambda e: e["date"])
     )
     method = "".join(f"<p>{esc(t[k])}</p>" for k in ("doom_method_1", "doom_method_2", "doom_method_3", "doom_bands"))
     inner = f"""{doom_block(ctx, large=False)}
@@ -1123,12 +1161,34 @@ def scan_status(ctx: Ctx) -> str:
     )
 
 
+def tl_labels_for(ctx: Ctx) -> timeline.Labels:
+    """The strings, tag names and links the timeline needs, in the page's language."""
+    pre = prefix(ctx.lang)
+    return timeline.Labels(
+        t=ctx.t,
+        tag_name=lambda s: ctx.tags[s].name(ctx.lang),
+        tag_href=lambda s: f"{pre}/tags/{s}/",
+        filter_href=lambda s: f"{pre}/timeline/tag/{s}/" if s else f"{pre}/timeline/",
+    )
+
+
+def timeline_tag_page(ctx: Ctx, tag: Tag) -> str:
+    """The events with one tag: the timeline filtered, for readers without JavaScript and for links."""
+    t, pre = ctx.t, prefix(ctx.lang)
+    name = tag.name(ctx.lang)
+    n = timeline.tag_count(TIMELINE, tag.slug)
+    title = t["tl_tag_title"].format(tag=name)
+    intro = t["tl_tag_intro"].format(n=n, tag=name)
+    inner = f"""{timeline.tag_listing(TIMELINE, tl_labels_for(ctx), tag.slug, pre)}
+<p class="read-on"><a href="{pre}/timeline/?tag={tag.slug}">{esc(t["tl_tag_whole"])}</a>
+· <a href="{pre}/tags/{tag.slug}/">{esc(t["tl_tag_articles"].format(tag=name))}</a></p>"""
+    return simple_page(ctx, Head(title, intro, f"/timeline/tag/{tag.slug}/"), intro, inner)
+
+
 def timeline_page(ctx: Ctx) -> str:
     """The timeline of the field: the method, the overview, the filters and the month-by-month list."""
-    t, pre = ctx.t, prefix(ctx.lang)
-    tl_labels = timeline.Labels(
-        t=t, tag_name=lambda s: ctx.tags[s].name(ctx.lang), tag_href=lambda s: f"{pre}/tags/{s}/"
-    )
+    t = ctx.t
+    tl_labels = tl_labels_for(ctx)
     inner = timeline.body(TIMELINE, tl_labels, ctx.lang, english_note=ctx.lang != "en", status=scan_status(ctx))
     body = f"""{masthead(ctx, "/timeline/", home=False)}
 <main id="main" class="tl-main">
@@ -1292,6 +1352,13 @@ def tag_page(ctx: Ctx, tag: Tag, posts: list[Post]) -> str:
     items = "\n".join(entry(ctx, p) for p in tagged)
     listing = f'<ol class="entries">\n{items}\n</ol>' if tagged else f'<p class="empty">{esc(ctx.t["no_posts"])}</p>'
     rest = f"/tags/{tag.slug}/"
+    n = timeline.tag_count(TIMELINE, tag.slug)
+    on_timeline = (
+        f'<p class="read-on tag-timeline"><a href="{prefix(ctx.lang)}/timeline/tag/{tag.slug}/">'
+        f"{esc(ctx.t['tl_on_timeline_n'].format(n=n))}</a></p>"
+        if n
+        else ""
+    )
     body = f"""{masthead(ctx, rest, home=False)}
 <main id="main">
 <header class="page-head">
@@ -1302,6 +1369,7 @@ def tag_page(ctx: Ctx, tag: Tag, posts: list[Post]) -> str:
 </header>
 <h2 class="contents-head">{count(ctx, len(tagged))}</h2>
 {listing}
+{on_timeline}
 </main>"""
     return page(ctx, Head(text["name"], text["definition"], rest), body)
 
@@ -1506,7 +1574,7 @@ def pr_page(ctx: Ctx, posts: list[Post]) -> str:
         f"<p>{esc(t[k].format(rubric=CARD.rubric))}</p>" for k in ("sc_method_1", "sc_method_2", "sc_method_3")
     )
     judges = "".join(f"<li>{esc(t[k])}</li>" for k in ("pr_judge_1", "pr_judge_2", "pr_judge_3"))
-    earlier = "".join(exchange_html(ctx, take) for take in reversed(TAKES[:-1]))
+    earlier = "".join(exchange_html(ctx, take) for take in dated.newest_first(TAKES[:-1], key=lambda x: x["date"]))
     earlier_html = f"<h2>{esc(t['what_before'])}</h2>{earlier}" if earlier else ""
     inner = f"""<figure class="hero box-hero">{scores.picture_of_the_box("box-photo")}</figure>
 <div class="pr-cards">{pr_card(ctx, "precision")}{pr_card(ctx, "recall")}</div>
@@ -1648,6 +1716,9 @@ def write(rel: str, text: str) -> None:
     """Write one generated file and mark each new directory on its way as built, so the next build can clear it."""
     if rel.endswith(".html"):
         check_avatars(rel, text)
+        wrong = dated.ascending(text)
+        if wrong:
+            fail(rel, f"a dated list runs oldest first ({wrong[0]} before {wrong[1]}); sort it with dated.newest_first")
     path = ROOT / rel.lstrip("/")
     path.parent.mkdir(parents=True, exist_ok=True)
     d = path.parent
@@ -1681,6 +1752,15 @@ def write_doom_data() -> None:
     write("/p-doom.json", json.dumps(payload, ensure_ascii=False, indent=1) + "\n")
     moved = {"moved_to": f"{SITE}/p-doom.json", "note": "p(broom) is now p(doom), inverted: worried / sorted."}
     write("/p-broom.json", json.dumps(moved, indent=1) + "\n")
+
+
+def write_tag_pages(ctx: Ctx, vocabulary: dict[str, Tag], posts: list[Post]) -> None:
+    """Every tag's page, and its page on the timeline when events carry it."""
+    pre = prefix(ctx.lang)
+    for tag in vocabulary.values():
+        write(f"{pre}/tags/{tag.slug}/index.html", tag_page(ctx, tag, posts))
+        if timeline.tag_count(TIMELINE, tag.slug):
+            write(f"{pre}/timeline/tag/{tag.slug}/index.html", timeline_tag_page(ctx, tag))
 
 
 MOVED = (
@@ -1749,8 +1829,7 @@ def main() -> None:
             redirect(f"{pre}{old}index.html", f"{pre}{new}")
         for name in ("privacy", "imprint"):
             write(f"{pre}/{name}/index.html", legal_page(ctx, name))
-        for tag in vocabulary.values():
-            write(f"{pre}/tags/{tag.slug}/index.html", tag_page(ctx, tag, posts))
+        write_tag_pages(ctx, vocabulary, posts)
         write(f"{pre}/feed.xml", feed(ctx, posts))
     link_timeline(posts)
     write("/timeline.json", timeline.as_json(TIMELINE, SITE))

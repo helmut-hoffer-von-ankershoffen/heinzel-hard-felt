@@ -439,8 +439,10 @@ def quality_panel(card: Card, posts: list[tuple[str, str]], labels: dict[str, st
     <figcaption><span class="fig-no">{esc(labels["fig"])} 1.</span>
     {esc(labels["q_caption"].format(first=first))}</figcaption>
   </figure>
+  <details class="sub-scores"><summary>{esc(labels["show_subscores"])}</summary>
   {criteria_table(card, posts, labels)}
   <dl class="counts">{facts}</dl>
+  </details>
   <div class="exchange">{lines}</div>
   <p class="dateline">{esc(dateline)}</p>
   <p class="box-links"><a href="{labels["scorecard_href"]}">{esc(labels["all_scores"])} →</a>
