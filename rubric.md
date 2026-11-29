@@ -1,0 +1,43 @@
+# How a Hard Felt post is judged
+
+Rubric version 1, 29 November 2026. Each judge reads only the published text of a post and its numbered sources, scores
+seven criteria from 1 to 5, gives a one-line reason for each, and names the one change that would most improve the
+post. The scores are published on the scorecard as they are, low ones included.
+
+## The seven criteria
+
+**Grounded.** Every statement about the real world carries a numbered source that supports it; views are marked as the
+author's and read from cited facts; no forecasts of the author's own.
+1: real-world claims with no source, or sources that do not say what the post says. 3: most claims sourced, a few
+loose ones. 5: every real-world claim sourced and supported; nothing presented as fact that is opinion or guess.
+
+**One idea.** The post has a single point a reader could repeat to a friend in one sentence.
+1: no clear point, or several competing ones. 3: a point exists but is diluted by asides. 5: one clear idea, and
+every section serves it.
+
+**Structure.** An opening that sets the scene or the event in a few concrete sentences, a small set of genuinely
+different perspectives, and an ending that lands on one thought rather than a summary or a moral.
+1: no discernible arc. 3: the arc is there but sags, or the ending recaps. 5: the arc is clean and the ending turns.
+
+**Voice.** The author sounds like one particular, consistent character, and reads as if a person wrote it: varied
+sentence length, specific detail, no stock phrases.
+1: generic or machine-sounding. 3: a voice in places, generic in others. 5: unmistakably this character throughout.
+
+**Wit.** Humour from deadpan precision: exact facts stated flatly, mostly light with a flash of the dark; no joke
+announced or explained; never cruel to a person.
+1: no humour, or humour that is cruel or explained. 3: some good lines, some flat or forced ones. 5: consistently
+funny in a dry way that serves the point.
+
+**Fairness.** Real people and institutions are treated accurately and without mockery; uncertainty is stated as
+uncertainty; nothing is overstated.
+1: mockery, overstatement or a claim stated as settled that is not. 3: mostly fair, with a slanted phrase or two.
+5: scrupulously fair and calibrated.
+
+**Usefulness.** A reader who knows nothing comes away knowing something true they did not know, or able to do
+something they could not.
+1: nothing learned. 3: something learned, thinly. 5: a reader learns something real and memorable.
+
+## Return format
+
+For each criterion: the score and one line of reason. Then the total out of 35, and the one change that would most
+improve the post.

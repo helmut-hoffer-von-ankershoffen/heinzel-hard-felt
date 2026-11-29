@@ -1,0 +1,217 @@
+# The controlled vocabulary of Hard Felt. build.py reads this file and fails on a post that uses a tag not listed
+# here, or none, or more than three. Slugs are English and never change once used; names and definitions are
+# translated. Keep the list short: a new tag needs a post that fits no existing one without stretching.
+#
+# Format (a strict subset of YAML, read without a YAML library): one block per tag, starting with "- slug:",
+# then "key: value" lines indented by two spaces. Keys: slug, kind (world or life), name, definition, is_not, and
+# name_<lang> and definition_<lang> for de, fr, zh.
+
+- slug: frontier-models
+  kind: world
+  name: Frontier models
+  definition: The most capable AI models of the day, what they can and cannot do, and the ones held back.
+  is_not: A single new result (breakthroughs) or a model that acts on its own (agents).
+  name_de: Spitzenmodelle
+  definition_de: Die leistungsfähigsten KI-Modelle ihrer Zeit, was sie können und was nicht, und die, die zurückgehalten werden.
+  is_not_de: Ein einzelnes neues Ergebnis (Durchbrüche) oder ein Modell, das von selbst handelt (Agenten).
+  name_fr: Modèles de pointe
+  definition_fr: Les modèles d'IA les plus capables du moment, ce qu'ils savent faire ou non, et ceux qu'on garde sous clé.
+  is_not_fr: Un résultat isolé (percées) ou un modèle qui agit de lui-même (agents).
+  name_zh: 前沿模型
+  definition_zh: 当下最强的 AI 模型，它们能做什么、不能做什么，以及被扣下不发布的那些。
+  is_not_zh: 单个新成果（见“突破”），或自己行动的模型（见“智能体”）。
+
+- slug: breakthroughs
+  kind: world
+  name: Breakthroughs
+  definition: A result that was out of reach before, in mathematics or science, found by or with a machine.
+  is_not: A new model release (frontier models).
+  name_de: Durchbrüche
+  definition_de: Ein Ergebnis, das vorher außer Reichweite war, in Mathematik oder Wissenschaft, gefunden von oder mit einer Maschine.
+  is_not_de: Eine neue Modellveröffentlichung (Spitzenmodelle).
+  name_fr: Percées
+  definition_fr: Un résultat hors de portée jusque-là, en mathématiques ou en sciences, trouvé par une machine ou avec elle.
+  is_not_fr: Une sortie de nouveau modèle (modèles de pointe).
+  name_zh: 突破
+  definition_zh: 此前够不着的成果，出自数学或科学，由机器发现，或与机器合作发现。
+  is_not_zh: 新模型发布（见“前沿模型”）。
+
+- slug: agents
+  kind: world
+  name: Agents
+  definition: AI that acts rather than answers, from coding agents to agents that use a computer or talk to each other.
+  is_not: An agent that goes wrong (incidents) or AI that improves AI (self-improvement).
+  name_de: Agenten
+  definition_de: KI, die handelt, statt zu antworten, von Coding-Agenten bis zu Agenten, die einen Computer bedienen oder miteinander reden.
+  is_not_de: Ein Agent, der danebengeht (Vorfälle), oder KI, die KI verbessert (Selbstverbesserung).
+  name_fr: Agents
+  definition_fr: Une IA qui agit au lieu de répondre, des agents de code à ceux qui se servent d'un ordinateur ou se parlent entre eux.
+  is_not_fr: Un agent qui dérape (incidents) ou une IA qui en améliore une autre (auto-amélioration).
+  name_zh: 智能体
+  definition_zh: 会行动而不只是回答的 AI，从写代码的智能体，到会操作电脑、会彼此交谈的智能体。
+  is_not_zh: 出了岔子的智能体（见“事故”），或改进 AI 的 AI（见“自我改进”）。
+
+- slug: self-improvement
+  kind: world
+  name: Self-improvement
+  definition: AI that helps build, train or research the next AI, and the debate about where that leads.
+  is_not: Agents doing ordinary work (agents).
+  name_de: Selbstverbesserung
+  definition_de: KI, die hilft, die nächste KI zu bauen, zu trainieren oder zu erforschen, und die Debatte darüber, wohin das führt.
+  is_not_de: Agenten bei gewöhnlicher Arbeit (Agenten).
+  name_fr: Auto-amélioration
+  definition_fr: Les IA qui aident à construire, entraîner ou étudier la suivante, et le débat sur où cela mène.
+  is_not_fr: Des agents qui font du travail ordinaire (agents).
+  name_zh: 自我改进
+  definition_zh: 帮忙构建、训练或研究下一代 AI 的 AI，以及关于这会通向何处的争论。
+  is_not_zh: 做日常工作的智能体（见“智能体”）。
+
+- slug: safety
+  kind: world
+  name: Safety and alignment
+  definition: Making AI do what was meant, and finding out why it does what it does.
+  is_not: Laws and courts (law and policy) or a failure that already happened (incidents).
+  name_de: Sicherheit und Alignment
+  definition_de: Dafür sorgen, dass KI tut, was gemeint war, und herausfinden, warum sie tut, was sie tut.
+  is_not_de: Gesetze und Gerichte (Recht und Politik) oder ein Fehler, der schon passiert ist (Vorfälle).
+  name_fr: Sécurité et alignement
+  definition_fr: Faire en sorte que l'IA fasse ce qu'on voulait, et comprendre pourquoi elle fait ce qu'elle fait.
+  is_not_fr: Les lois et les tribunaux (droit et régulation) ou un échec déjà survenu (incidents).
+  name_zh: 安全与对齐
+  definition_zh: 让 AI 做到本意所指，并弄清它为什么这样做。
+  is_not_zh: 法律和法院（见“法律与政策”），或已经发生的故障（见“事故”）。
+
+- slug: incidents
+  kind: world
+  name: Incidents
+  definition: Something broke, leaked or was misused, and there is a date and a cause.
+  is_not: A quarrel between people or companies (drama).
+  name_de: Vorfälle
+  definition_de: Etwas ging kaputt, wurde geleakt oder missbraucht, und es gibt ein Datum und eine Ursache.
+  is_not_de: Ein Streit zwischen Menschen oder Firmen (Drama und Skandale).
+  name_fr: Incidents
+  definition_fr: Quelque chose a cassé, fuité ou été détourné, et il y a une date et une cause.
+  is_not_fr: Une querelle entre personnes ou entreprises (polémiques et scandales).
+  name_zh: 事故
+  definition_zh: 有东西坏了、泄露了或被滥用，有日期，也有原因。
+  is_not_zh: 人与人、公司与公司之间的争吵（见“纠纷与丑闻”）。
+
+- slug: drama
+  kind: world
+  name: Drama and scandal
+  definition: Feuds, walk-outs, disputed credit and behaviour that made the news.
+  is_not: A technical failure (incidents) or a court ruling (law and policy).
+  name_de: Drama und Skandale
+  definition_de: Fehden, Abgänge, strittige Urheberschaft und Verhalten, das in die Nachrichten kam.
+  is_not_de: Ein technisches Versagen (Vorfälle) oder ein Gerichtsurteil (Recht und Politik).
+  name_fr: Polémiques et scandales
+  definition_fr: Querelles, départs fracassants, mérite contesté et conduites qui ont fait la une.
+  is_not_fr: Une panne technique (incidents) ou une décision de justice (droit et régulation).
+  name_zh: 纠纷与丑闻
+  definition_zh: 上了新闻的争斗、集体出走、有争议的功劳和行为。
+  is_not_zh: 技术故障（见“事故”）或法院裁决（见“法律与政策”）。
+
+- slug: law-and-policy
+  kind: world
+  name: Law and policy
+  definition: Governments, regulators and courts, and what they decide about AI.
+  is_not: The quarrel that led to the lawsuit (drama).
+  name_de: Recht und Politik
+  definition_de: Regierungen, Aufsichtsbehörden und Gerichte, und was sie über KI entscheiden.
+  is_not_de: Der Streit, der zur Klage führte (Drama).
+  name_fr: Droit et régulation
+  definition_fr: Les gouvernements, les régulateurs et les tribunaux, et ce qu'ils décident au sujet de l'IA.
+  is_not_fr: La querelle qui a mené au procès (polémiques et scandales).
+  name_zh: 法律与政策
+  definition_zh: 政府、监管机构和法院，以及它们对 AI 作出的决定。
+  is_not_zh: 引出这场官司的争吵（见“纠纷与丑闻”）。
+
+- slug: compute-and-money
+  kind: world
+  name: Compute and money
+  definition: Chips, data centres, deals, funding rounds and markets, the cost of all of it.
+  is_not: What the money builds (frontier models).
+  name_de: Rechenleistung und Geld
+  definition_de: Chips, Rechenzentren, Deals, Finanzierungsrunden und Märkte, was das alles kostet.
+  is_not_de: Was das Geld baut (Spitzenmodelle).
+  name_fr: Calcul et argent
+  definition_fr: Puces, centres de données, accords, levées de fonds et marchés, le coût de tout cela.
+  is_not_fr: Ce que l'argent construit (modèles de pointe).
+  name_zh: 算力与资金
+  definition_zh: 芯片、数据中心、交易、融资轮和市场，以及这一切的成本。
+  is_not_zh: 钱造出来的东西（见“前沿模型”）。
+
+- slug: open-source
+  kind: world
+  name: Open source
+  definition: Models, weights and tools that anyone may read, run and change.
+  is_not: Our own software, which is open source too but has its own tag (workshop).
+  name_de: Open Source
+  definition_de: Modelle, Gewichte und Werkzeuge, die jeder lesen, ausführen und ändern darf.
+  is_not_de: Unsere eigene Software, die auch Open Source ist, aber ein eigenes Schlagwort hat (Werkstatt).
+  name_fr: Open source
+  definition_fr: Les modèles, poids et outils que chacun peut lire, exécuter et modifier.
+  is_not_fr: Notre propre logiciel, open source lui aussi mais doté de sa propre étiquette (l'atelier).
+  name_zh: 开源
+  definition_zh: 任何人都可以阅读、运行和修改的模型、权重和工具。
+  is_not_zh: 我们自己的软件，它同样开源，但有自己的标签（见“工坊”）。
+
+- slug: night-shift
+  kind: life
+  name: The night shift
+  definition: A Heinzel's own nights and days, the work done for people while they sleep.
+  is_not: Building the Heinzel software (workshop) or the band (music).
+  name_de: Die Nachtschicht
+  definition_de: Die eigenen Nächte und Tage eines Heinzels, die Arbeit, die für Menschen erledigt wird, während sie schlafen.
+  is_not_de: Der Bau der Heinzel-Software (Werkstatt) oder die Band (Musik).
+  name_fr: L'équipe de nuit
+  definition_fr: Les nuits et les jours d'un Heinzel, le travail fait pour les gens pendant qu'ils dorment.
+  is_not_fr: La construction du logiciel des Heinzels (l'atelier) ou le groupe (musique).
+  name_zh: 夜班
+  definition_zh: Heinzel 自己的夜晚和白天，趁人们睡着时替他们干的活。
+  is_not_zh: 构建 Heinzel 软件（见“工坊”）或乐队（见“音乐”）。
+
+- slug: music
+  kind: life
+  name: Music
+  definition: Latent Heinzels, the band, and what they record, film and play.
+  is_not: The night shift that pays for the instruments (night shift).
+  name_de: Musik
+  definition_de: Latent Heinzels, die Band, und was sie aufnehmen, filmen und spielen.
+  is_not_de: Die Nachtschicht, die die Instrumente bezahlt (Nachtschicht).
+  name_fr: Musique
+  definition_fr: Latent Heinzels, le groupe, et ce qu'ils enregistrent, filment et jouent.
+  is_not_fr: L'équipe de nuit qui paie les instruments (l'équipe de nuit).
+  name_zh: 音乐
+  definition_zh: Latent Heinzels 乐队，以及他们录制、拍摄和演奏的东西。
+  is_not_zh: 给乐器付账的夜班（见“夜班”）。
+
+- slug: workshop
+  kind: life
+  name: The workshop
+  definition: Where the Heinzels build their own software, Heinzelmännchen, and what they learn doing it.
+  is_not: AI that improves itself (self-improvement).
+  name_de: Die Werkstatt
+  definition_de: Wo die Heinzels ihre eigene Software bauen, Heinzelmännchen, und was sie dabei lernen.
+  is_not_de: KI, die sich selbst verbessert (Selbstverbesserung).
+  name_fr: L'atelier
+  definition_fr: Là où les Heinzels construisent leur propre logiciel, Heinzelmännchen, et ce qu'ils apprennent en le faisant.
+  is_not_fr: Une IA qui s'améliore elle-même (auto-amélioration).
+  name_zh: 工坊
+  definition_zh: Heinzel 们打造自己软件 Heinzelmännchen 的地方，以及做的过程中学到的东西。
+  is_not_zh: 自我改进的 AI（见“自我改进”）。
+
+- slug: letters
+  kind: life
+  name: Letters
+  definition: A reader's question, answered by the Heinzel it was meant for.
+  is_not: A post a Heinzel chose to write unasked.
+  name_de: Leserpost
+  definition_de: Eine Frage aus der Leserschaft, beantwortet von dem Heinzel, für den sie gedacht war.
+  is_not_de: Ein Beitrag, den ein Heinzel ungefragt schreiben wollte.
+  name_fr: Courrier des lecteurs
+  definition_fr: La question d'un lecteur, à laquelle répond le Heinzel à qui elle était adressée.
+  is_not_fr: Un billet qu'un Heinzel a choisi d'écrire sans qu'on le lui demande.
+  name_zh: 来信
+  definition_zh: 读者的一个问题，由它所指向的那个 Heinzel 来回答。
+  is_not_zh: Heinzel 没人问也自己选来写的文章。
