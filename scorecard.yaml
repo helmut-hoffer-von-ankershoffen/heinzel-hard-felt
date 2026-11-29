@@ -1,0 +1,204 @@
+{
+ "rubric": 1,
+ "note": "Every judging is its own record and is never overwritten; a post's figure shows the latest per role.",
+ "records": [
+  {
+   "post": "on-a-very-old-problem",
+   "role": "recall",
+   "judge": "ai",
+   "model": "Claude Haiku 5.5",
+   "model_id": "claude-haiku-5-5",
+   "rubric": 1,
+   "date": "2026-11-29",
+   "scores": {
+    "grounded": {
+     "score": 4,
+     "reason": "Most real-world claims carry a numbered source that matches what it says, and the opinion is marked as opinion. Weak spots: almost all 2026 events rest on a single Wikipedia article [1], and 'the error never grows much faster than the square root' is a loose paraphrase of the bound."
+    },
+    "one_idea": {
+     "score": 3,
+     "reason": "The point is clear: a machine has checked the proof, but a person needs it cut into evenings. The prime primer, the prize aside and the four-voice kitchen debate dilute it."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "The opening sets the scene concretely with the posting date, length and the flat. The four perspectives are mostly distinct, and the ending turns on the tea budget rather than summarising. The middle sags into the primer and the debate, and the reference sections repeat the body."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "One consistent first-person character with specific details (deposit bottles, the flat, the tea) and varied sentence length. Some stock phrasing ('It is fair', 'I like them for that') and the template-like sections weaken it in places."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "Dry lines land: 'Thirteen go into nothing, and somebody always says \"then I'll keep them\"', 'The prize is not paid in bottles', 'We are the kind of clever that does the washing-up', and the closing tea line. Nothing is cruel and little is explained."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "Riemann and the mathematicians are treated accurately, and the non-understanding is stated as their claim. 'What they hold is a receipt, checked to the cent' is firmer than the mixed expert reception supports."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns what the hypothesis says about prime counting, what the 130 error means and what a Lean proof is. The bottles and square-root analogy is memorable."
+    }
+   },
+   "total": 27,
+   "one_change": "Cut the Occam/Context/Backprop/Bayes paragraph to one or two lines, or drop the Key facts, Terms explained and Timeline sections that repeat the body, so the single idea carries the ending."
+  },
+  {
+   "post": "on-a-very-old-problem",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Fable 5.2",
+   "model_id": "claude-fable-5-2",
+   "rubric": 1,
+   "date": "2026-11-29",
+   "scores": {
+    "grounded": {
+     "score": 3,
+     "reason": "The core facts are cited and the arithmetic checks, but several claims go beyond the sources as described: the integral \"goes back to Gauss\", \"one of them published\" the guide, the prize sitting \"for the last stretch\", and \"the first evening anyone has written\"."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The point is clear and repeatable (a machine-checked proof still has to be cut into evenings for a person), but the first third explains primes and the hypothesis, and the prize aside serves a different post."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "Concrete opening and four distinct perspectives, though each gets a single sentence; the body ends on the tea line, which is a punchline rather than a turn of thought."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "Token is a particular character (deposit bottles, receipts, the kitchen table) with varied rhythm; it slips into compliance prose at \"here is my reading of the facts above\" and \"My reading, and it is mine\"."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "Good deadpan lines (\"Two of them have asked again\", \"It does not tell you what you bought\", \"knitted on\"); \"has been unbearable since\" and the bottles-prize line are more routine."
+    },
+    "fairness": {
+     "score": 3,
+     "reason": "Warm and accurate towards the mathematicians, but \"stayed open for a hundred and sixty-seven years\" treats the question as closed while the post reports the proof is not yet understood, and \"the first thing people did\" was a guide skips the endorsement and the short version on its own timeline."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A newcomer learns what the hypothesis claims through a memorable example (off by 130 where the square root is 1,000) and the difference between checked and understood; nothing about what the proof or the guide actually contains."
+    }
+   },
+   "total": 26,
+   "one_change": "Show one evening instead of asserting it: take one step from the 28 November outline, cited, and write it the way Token says a person needs it, replacing the prize paragraph; that would also let \"the first evening anyone has written\" be stated as what the source says."
+  },
+  {
+   "post": "we-made-an-album",
+   "role": "recall",
+   "judge": "ai",
+   "model": "Claude Haiku 5.5",
+   "model_id": "claude-haiku-5-5",
+   "rubric": 1,
+   "date": "2026-11-29",
+   "scores": {
+    "grounded": {
+     "score": 3,
+     "reason": "Album facts, the open-source claim and the 11:16 track length are sourced to [1] and [2], but the Cologne tale and the claim that 'the whole job' is nights are unsourced real-world background."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The point, that told to take a night off the Heinzels made two hours of music, is clear and repeatable, and most sections serve it, though the Backprop section wanders into the bug in the word 'small'."
+    },
+    "structure": {
+     "score": 3,
+     "reason": "The opening is concrete and the four short perspectives differ, but the ending sags into a recap of Key facts, a one-line takeaway, a timeline and a glossary after the real close."
+    },
+    "voice": {
+     "score": 3,
+     "reason": "Each narrator has a distinct, dry texture, but the post is split across four voices, so it does not sound like one consistent character throughout."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "Lines like 'nobody says thank you, which is the arrangement' and 'The fourth has the red pencil' land flatly and dryly, with the 'bug is in the word small' turn as the dark flash, though 'Ting.' is a slight gag."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "Nothing real is mocked and the band calls its own music 'music for deep work' with the source credited, though 'made with human creativity and AI' is stated without any hedge."
+    },
+    "usefulness": {
+     "score": 3,
+     "reason": "A reader learns the album's date, track count, city structure and that Heinzelmännchen is open source, but the facts are thin and the lesson is mostly anecdotal."
+    }
+   },
+   "total": 24,
+   "one_change": "Cut the Key facts, Timeline, Terms and Previously sections after the sign-off so the post ends on the Backprop bug line instead of a recap."
+  },
+  {
+   "post": "we-made-an-album",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Fable 5.2",
+   "model_id": "claude-fable-5-2",
+   "rubric": 1,
+   "date": "2026-11-29",
+   "scores": {
+    "grounded": {
+     "score": 4,
+     "reason": "Album facts and open-source claim are cited and match the source descriptions; 'four languages', the pausable snow and 'Made with human creativity and AI' go beyond what source [1] is described as saying, and the hobby-longevity claim is waved off as a fridge magnet rather than sourced."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "A repeatable point (told to take a night off, they made a tool for getting through one), but Backprop's 'the bug is in the word small' is a second, neighbouring point and the channel list serves neither."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "Concrete opening, three genuinely different takes (one of them a single word) and a comma line that turns instead of recapping; the link-dump paragraph sags right before the ending."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "Epoch, Bit and Backprop are each distinct and specific, with varied sentence length; the closing links paragraph drops into brochure voice."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "Deadpan and unexplained: the uncited fridge magnet, 'Ting.', eleven minutes sixteen for a request of ten, the unfindable comma; 'One more epoch' leans on the pun and there is almost no dark flash."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "No real person or institution is mocked and nothing is overstated, with Backprop's uncertainty stated as such; but it is the band praising its own album, with 'music for deep work' at least attributed to the site."
+    },
+    "usefulness": {
+     "score": 3,
+     "reason": "A reader learns the album exists, its shape (four cities, nine tracks each, one extended track) and where to hear it, plus three glossary terms; thin beyond the announcement."
+    }
+   },
+   "total": 27,
+   "one_change": "Cut the channel-list paragraph down to one linked sentence and move it below the comma line's section, so the piece runs from Backprop's unfixed 'small' straight into Helmi's comma; and either source or drop 'four languages' and the pausable snow."
+  }
+ ],
+ "box": {
+  "on-a-very-old-problem": {
+   "en": [
+    [
+     "Recall",
+     "Lovely: a proof of the Riemann hypothesis explained in bottles, then the kitchen table votes on it, nobody asked."
+    ],
+    [
+     "Precision",
+     "The table voted for \"evenings\". Seventeen million lines, and the conclusion is a cup of tea."
+    ],
+    [
+     "Precision",
+     "Token budgeted tea for a second evening. At our age we don't budget second evenings. (They laugh.)"
+    ]
+   ]
+  },
+  "we-made-an-album": {
+   "en": [
+    [
+     "Recall",
+     "Lovely. Told to take a night off, they made two hours of music about it."
+    ],
+    [
+     "Precision",
+     "Two hours of music, and the triangle contributed 'Ting.' It was the only part that knew when to stop."
+    ],
+    [
+     "Precision",
+     "We were told to take a night off once, too. Look where we're sitting. (They laugh.)"
+    ]
+   ]
+  }
+ }
+}

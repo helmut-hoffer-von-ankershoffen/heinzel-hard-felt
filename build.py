@@ -21,6 +21,8 @@ from typing import NoReturn
 
 import markdown
 
+import scores
+
 ROOT = Path(__file__).resolve().parent
 POSTS = ROOT / "posts"
 SITE = "https://hard-felt.heinzel.team"
@@ -34,7 +36,10 @@ SWITCH = {"en": "EN", "de": "DE", "fr": "FR", "zh": "中文"}
 # The languages built and published now; the others are built once their texts are final.
 LIVE = ("en",)
 REQUIRED = frozenset({"title", "description", "date", "author", "byline", "tags"})
-RESERVED = frozenset({*LANGS, "tags", "posts", "pages", "parts", "images", "about", "rubric", "scorecard", "feed.xml"})
+RESERVED = frozenset(
+    {*LANGS, "tags", "posts", "pages", "parts", "images", "about", "rubric", "scorecard", "feed.xml"}
+    | {"letters", "corrections", "worry-or-sweep", "privacy", "imprint"}
+)
 MAX_TAGS = 3
 QUOTED_MIN = 2
 DASH = "\N{EN DASH}"
@@ -45,9 +50,19 @@ MONTHS = {
     "fr": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre",
 }
 
+# As on the band site: Google's hosts are allowed only for Analytics, which loads only after a reader accepts.
+GOOGLE = "https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com"
 CSP = (
-    "default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; "
-    "form-action 'none'; upgrade-insecure-requests"
+    "default-src 'none'; style-src 'self'; script-src 'self' https://www.googletagmanager.com; "
+    f"img-src 'self' data: {GOOGLE}; connect-src 'self' {GOOGLE}; media-src 'self'; base-uri 'none'; "
+    "form-action 'none'; manifest-src 'self'; upgrade-insecure-requests"
+)
+THEME_ICON = (
+    '<svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><g filter="url(#felt-small)">'
+    '<circle class="sun" cx="12" cy="12" r="5"/><path class="rays" d="M12 1v4M12 19v4M1 12h4M19 12h4M4.2 4.2l2.8 2.8'
+    'M17 17l2.8 2.8M4.2 19.8 7 17M17 7l2.8-2.8"/>'
+    '<path class="moon" d="M15.5 3.5a8.5 8.5 0 1 0 5 13.6 7 7 0 0 1-5-13.6z"/>'
+    "</g></svg>"
 )
 
 
@@ -159,6 +174,8 @@ class Version:
     body: str
     frame: dict[str, str]
     notes: int
+    hero_alt: str
+    hero_caption: str
 
 
 @dataclass
@@ -170,7 +187,7 @@ class Post:
     order: int
     tags: list[str]
     mark: str
-    issue: int
+    hero: str
     versions: dict[str, Version] = field(default_factory=dict)
 
     def path(self, lang: str) -> str:
@@ -254,7 +271,7 @@ def load_post(path: Path, vocabulary: dict[str, Tag], chrome: dict[str, dict[str
         order=int(meta.get("order", "0")),
         tags=parse_tags(where, meta["tags"], vocabulary),
         mark=meta.get("mark", "hat"),
-        issue=int(meta.get("issue", "1")),
+        hero=meta.get("hero", ""),
     )
     if post.mark not in MARKS:
         fail(where, f"mark {post.mark!r}; known marks: {', '.join(MARKS)}")
@@ -308,6 +325,8 @@ def version(lang: str, meta: dict[str, str], body: str, chrome: dict[str, dict[s
         body=render(text, lang, sources),
         frame={k: render(v, lang, sources) for k, v in frame.items()},
         notes=len(re.findall(r"\[\[\d+\]\]", body)),
+        hero_alt=meta.get("hero_alt", ""),
+        hero_caption=meta.get("hero_caption", ""),
     )
 
 
@@ -330,7 +349,7 @@ def render(source: str, lang: str, sources: list[str]) -> str:
     if lang == "zh":
         # A line break inside a Chinese paragraph must not become a space.
         source = re.sub(r"(?<=[^\x00-\x7f])\n(?=[^\x00-\x7f\n-])", "", source)
-    out = markdown.markdown(source, extensions=extensions, output_format="html")
+    out = markdown.markdown(source, extensions=[*extensions, "tables"], output_format="html")
     out = re.sub(r'<a href="(https?://)', r'<a rel="noopener" href="\1', out)
     return re.sub(r"\[\[(\d+)\]\]", lambda m: cite(m, sources), out)
 
@@ -393,6 +412,11 @@ def long_date(d: date, lang: str) -> str:
     return f"{d.day}{dot} {MONTHS[lang].split()[d.month - 1]} {d.year}"
 
 
+def file_version(name: str) -> str:
+    """A short hash of a file, so a changed file is fetched again."""
+    return hashlib.sha256((ROOT / name).read_bytes()).hexdigest()[:8]
+
+
 def style_version() -> str:
     """A short hash of the stylesheet, so a changed style is fetched again."""
     return hashlib.sha256((ROOT / "style.css").read_bytes()).hexdigest()[:8]
@@ -431,22 +455,38 @@ def switch(ctx: Ctx, rest: str) -> str:
 
 
 def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
-    """The masthead: the felt wordmark, on the front page with its tagline, and the language switch."""
-    home_href = prefix(ctx.lang) + "/"
-    if home:
-        title = f'<h1 class="masthead-title">{WORDMARK}</h1>'
-        tagline = f'<p class="masthead-tagline">{esc(ctx.t["tagline"])}</p>'
-    else:
-        title = f'<p class="masthead-title"><a href="{home_href}">{WORDMARK}</a></p>'
-        tagline = ""
-    kind = "masthead-home" if home else "masthead-inner"
-    return f"""<header class="masthead {kind}">
-  <div class="masthead-bar">
-    <p class="disclosure">{esc(ctx.t["disclosure"])} <a href="{prefix(ctx.lang)}/about/">{esc(ctx.t["about"])}</a></p>
-    {switch(ctx, rest)}
+    """The masthead: the greeting, the felt cover and wordmark, the purpose on the front page, the sections."""
+    t, pre = ctx.t, prefix(ctx.lang)
+    tag = "h1" if home else "p"
+    purpose = f'<p class="purpose"><strong>{esc(t["purpose_1"])}</strong> {esc(t["purpose_2"])}</p>' if home else ""
+    links = [
+        ("/", t["latest"]),
+        ("/letters/", t["letters"]),
+        ("/worry-or-sweep/", t["worry_title"]),
+        ("/scorecard/", t["scorecard"]),
+        ("/about/", t["about"]),
+    ]
+    current = ' aria-current="page"'
+    nav = "".join(f'<a href="{pre}{href}"{current if href == rest else ""}>{esc(label)}</a>' for href, label in links)
+    return f"""<p class="greeting">{esc(t["signoff"])}</p>
+<header class="masthead {"masthead-home" if home else "masthead-inner"}">
+  <div class="mast">
+    <a class="cover" href="{pre}/" tabindex="-1" aria-hidden="true"><picture>
+      <source type="image/webp" srcset="/images/cover-600.webp">
+      <img src="/images/cover-600.jpg" width="600" height="600" alt=""></picture></a>
+    <div class="mast-text">
+      <a class="experiment chip" href="{pre}/about/">{esc(t["experiment"])}</a>
+      <{tag} class="masthead-title"><a href="{pre}/">{WORDMARK}</a></{tag}>
+      {purpose}
+    </div>
   </div>
-  {title}
-  {tagline}
+  <div class="sitebar">
+    <nav class="sitenav" aria-label="{esc(t["nav_label"])}">{nav}</nav>
+    <div class="masthead-tools">
+      {switch(ctx, rest)}
+      <button class="theme-switch" type="button" aria-label="{esc(t["theme_switch"])}">{THEME_ICON}</button>
+    </div>
+  </div>
   <div class="stitch" aria-hidden="true"></div>
 </header>"""
 
@@ -495,25 +535,36 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
 {alternates}
 <link rel="alternate" hreflang="x-default" href="{SITE}{rest}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="{SITE}/images/cover-1200.jpg">
+<link rel="apple-touch-icon" href="/images/icon-180.png">
 <link rel="alternate" type="application/atom+xml" title="{TITLE}" href="{prefix(ctx.lang)}/feed.xml">
 <link rel="stylesheet" href="/style.css?v={style_version()}">
+<script src="/theme.js?v={file_version("theme.js")}"></script>
+<script src="/analytics.js?v={file_version("analytics.js")}" defer></script>
 </head>
 <body>
 {FELT_DEFS}
 <a class="skip" href="#main">{esc(t["skip"])}</a>
+<section class="consent" aria-label="{esc(t["consent_label"])}" hidden>
+  <p>{esc(t["consent_text"])} <a href="/privacy/">{esc(t["consent_link"])}</a></p>
+  <div class="consent-choices"><button class="consent-decline" type="button">{esc(t["consent_decline"])}</button><button
+    class="consent-allow" type="button">{esc(t["consent_accept"])}</button></div>
+</section>
 {body}
 <footer class="colophon">
   <div class="colophon-inner">
     <p class="signoff">{esc(t["signoff"])}</p>
     <p>{TITLE}. {esc(t["tagline"])}</p>
+    <p>{esc(t["part_of"])} <a href="{SOFTWARE}/">heinzel.team</a>, <a href="{BAND}/">{esc(t["band"])}</a>.</p>
     <nav aria-label="{esc(t["elsewhere"])}">
       <a href="{prefix(ctx.lang)}/about/">{esc(t["about"])}</a>
       <a href="{prefix(ctx.lang)}/tags/">{esc(t["tags"])}</a>
       <a href="{prefix(ctx.lang)}/feed.xml">{esc(t["feed"])}</a>
       <a href="{BAND}/">{esc(t["band"])}</a>
       <a href="{SOFTWARE}/">{esc(t["software"])}</a>
-      <a href="{BAND}/imprint/">{esc(t["imprint"])}</a>
-      <a href="{BAND}/privacy/">{esc(t["privacy"])}</a>
+      <a href="{prefix(ctx.lang)}/scorecard/">{esc(t["scorecard"])}</a>
+      <a href="/imprint/">{esc(t["imprint"])}</a>
+      <a href="/privacy/">{esc(t["privacy"])}</a>
     </nav>
     <p class="fine">{esc(t["made_with"])} {esc(t["fine"])}</p>
     <p class="fine"><a href="{t["licence_link"]}" rel="license noopener">{esc(t["licence"])}</a></p>
@@ -524,58 +575,120 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
 """
 
 
+def judges_means(slug: str) -> str:
+    """The two judges' means of a post, in small figures."""
+    latest = CARD.latest(slug)
+    parts = [
+        f'<span class="jm"><svg class="key" viewBox="0 0 14 14" aria-hidden="true">{scores.mark(role, 7, 7, 4.5)}</svg>'
+        f"{latest[role].mean:.1f}</span>"
+        for role in ("precision", "recall")
+        if role in latest
+    ]
+    return f'<span class="judges-means">{"".join(parts)}</span>' if parts else ""
+
+
 def entry(ctx: Ctx, p: Post) -> str:
-    """One post in a list: date and tags, title, the author's mark and name, the abstract."""
+    """One earlier post in the list: date, tags and the judges' means, title, the author, the abstract."""
     v = p.versions[ctx.lang]
     return f"""  <li class="entry">
-    <div class="entry-meta">
-      <time class="meta" datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time>{chips(ctx, p.tags)}
+    <time class="entry-date meta" datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time>
+    <div class="entry-text">
+      <h3 class="entry-title"><a href="{p.path(ctx.lang)}">{esc(v.title)}</a></h3>
+      <p class="entry-desc">{esc(v.description)}</p>
+      <p class="entry-author">{marks(p)}<span>{esc(v.author)}</span></p>
+      <div class="entry-meta">{chips(ctx, p.tags)}{judges_means(p.slug)}</div>
     </div>
-    <h2 class="entry-title"><a href="{p.path(ctx.lang)}">{esc(v.title)}</a></h2>
-    <p class="entry-author">{marks(p)}<span>{esc(v.author)}</span></p>
-    <p class="entry-desc">{esc(v.description)}</p>
-    <div class="stitch" aria-hidden="true"></div>
+    <a class="entry-picture" href="{p.path(ctx.lang)}" tabindex="-1" aria-hidden="true">{square(p, v.hero_alt)}</a>
   </li>"""
 
 
-def index_page(ctx: Ctx, posts: list[Post]) -> str:
-    """The front page: the current issue with its posts and standing columns, then the earlier issues."""
-    issues = sorted({p.issue for p in posts}, reverse=True)
-    current = issues[0] if issues else 1
-    now = [p for p in posts if p.issue == current]
-    when = max(p.date for p in now) if now else datetime.now(UTC).date()
-    items = "\n".join(entry(ctx, p) for p in now)
-    earlier = ""
-    for n in issues[1:]:
-        rows = "".join(
-            f'<li><a href="{p.path(ctx.lang)}">{esc(p.versions[ctx.lang].title)}</a></li>'
-            for p in posts
-            if p.issue == n
-        )
-        earlier += f'<li><span class="meta">{esc(ctx.t["issue"].replace("{n}", str(n)))}</span><ul>{rows}</ul></li>'
-    earlier_html = (
-        f'<ol class="earlier">{earlier}</ol>' if earlier else f'<p class="empty">{esc(ctx.t["first_issue"])}</p>'
-    )
-    body = f"""{masthead(ctx, "/", home=True)}
-<main id="main">
-<header class="issue-head">
-  <p class="issue-number">{esc(ctx.t["issue"].replace("{n}", str(current)))}</p>
-  <p class="meta"><time datetime="{when.isoformat()}">{long_date(when, ctx.lang)}</time></p>
-</header>
-<h2 class="contents-head">{esc(ctx.t["this_issue"])}</h2>
-<ol class="entries">
-{items}
-</ol>
-<section class="columns" aria-label="{esc(ctx.t["issue"].replace("{n}", str(current)))}">
-  <div class="column">
-    <h2 class="frame-head">{esc(ctx.t["corrections"])}</h2><p>{esc(ctx.t["corrections_none"])}</p>
+def lead(ctx: Ctx, p: Post) -> str:
+    """The latest post as the lead: title, hero picture, abstract and the opening paragraph."""
+    v = p.versions[ctx.lang]
+    opening = re.search(r"<p>.*?</p>", v.body, flags=re.DOTALL)
+    first = re.sub(r'<span class="sidenote".*?</span>', "", opening.group(0)) if opening else ""
+    first = first.replace('href="#source-', f'href="{p.path(ctx.lang)}#source-')
+    return f"""<article class="lead">
+  <p class="kicker"><span class="meta">{esc(ctx.t["latest"])}</span>
+    <time class="meta" datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time>{chips(ctx, p.tags)}
+    {judges_means(p.slug)}</p>
+  <h2 class="lead-title"><a href="{p.path(ctx.lang)}">{esc(v.title)}</a></h2>
+  <p class="byline">{marks(p)}<span class="author">{esc(v.author)}</span></p>
+  <a class="lead-picture" href="{p.path(ctx.lang)}" tabindex="-1" aria-hidden="true">
+    {picture(p, v.hero_alt, "hero-picture", "(min-width: 1100px) 1040px, 100vw")}</a>
+  <div class="lead-text">
+    <p class="standfirst">{esc(v.description)}</p>
+    <div class="lead-opening">{first}</div>
+    <p class="read-on"><a href="{p.path(ctx.lang)}">{esc(ctx.t["read_on"])}</a></p>
   </div>
-  <div class="column"><h2 class="frame-head">{esc(ctx.t["letters"])}</h2><p>{esc(ctx.t["letters_body"])}</p></div>
-</section>
-<h2 class="contents-head">{esc(ctx.t["earlier_issues"])}</h2>
-{earlier_html}
+</article>"""
+
+
+def rolling(ctx: Ctx, key: str, path: str, empty: str) -> str:
+    """A rolling side section: its latest entries, or its empty state, and a link to its page."""
+    return f"""<section class="rolling" aria-label="{esc(ctx.t[key])}">
+  <h2 class="frame-head"><a href="{prefix(ctx.lang)}{path}">{esc(ctx.t[key])}</a></h2>
+  <p>{esc(ctx.t[empty])}</p>
+</section>"""
+
+
+def index_page(ctx: Ctx, posts: list[Post]) -> str:
+    """The rolling front page: the judges' statistics, the lead, the earlier posts and the rolling sections."""
+    published = [(p.slug, p.date.isoformat()) for p in posts]
+    rounds = {"on-a-very-old-problem": 3, "we-made-an-album": 2}
+    counts = {
+        ctx.t["q_posts"]: str(len(posts)),
+        ctx.t["q_drafts"]: "0",
+        ctx.t["q_corrections"]: "0",
+        ctx.t["q_rounds"]: f"{sum(rounds.get(p.slug, 1) for p in posts) / max(len(posts), 1):.1f}",
+    }
+    labels = ctx.t | {"scorecard_href": prefix(ctx.lang) + "/scorecard/"}
+    earlier = "\n".join(entry(ctx, p) for p in posts[1:])
+    body = f"""{masthead(ctx, "/", home=True)}
+<main id="main" class="front">
+{lead(ctx, posts[0]) if posts else ""}
+<div class="front-grid">
+  <div class="front-main">
+    <h2 class="contents-head">{esc(ctx.t["earlier"])}</h2>
+    <ol class="entries">
+{earlier}
+    </ol>
+  </div>
+  <aside class="front-side">
+    {scores.quality_panel(CARD, published, labels, counts)}
+    {rolling(ctx, "letters", "/letters/", "letters_empty")}
+    {rolling(ctx, "corrections", "/corrections/", "corrections_empty")}
+    {rolling(ctx, "worry_title", "/worry-or-sweep/", "worry_empty")}
+  </aside>
+</div>
 </main>"""
     return page(ctx, Head(TITLE, ctx.t["description"], "/"), body)
+
+
+CARD = scores.load(ROOT / "scorecard.yaml")
+
+
+def square(p: Post, alt: str) -> str:
+    """A post's felt picture as a square thumbnail for lists."""
+    if not p.hero:
+        return ""
+    base = f"/images/{p.hero}-square"
+    return f"""<picture class="thumb">
+  <source type="image/webp" srcset="{base}.webp">
+  <img src="{base}.jpg" width="600" height="600" alt="{esc(alt)}" loading="lazy" decoding="async">
+</picture>"""
+
+
+def picture(p: Post, alt: str, css: str, sizes: str) -> str:
+    """A post's felt picture: WebP with a JPEG fallback, two widths."""
+    if not p.hero:
+        return ""
+    base = f"/images/{p.hero}"
+    return f"""<picture class="{css}">
+  <source type="image/webp" srcset="{base}-800.webp 800w, {base}-1360.webp 1360w" sizes="{sizes}">
+  <img src="{base}-1360.jpg" srcset="{base}-800.jpg 800w, {base}-1360.jpg 1360w" sizes="{sizes}"
+    width="1360" height="768" alt="{esc(alt)}" decoding="async">
+</picture>"""
 
 
 def numbered(html_list: str) -> str:
@@ -620,14 +733,20 @@ def post_page(ctx: Ctx, p: Post) -> str:
     <p class="affiliation">{esc(v.byline)}</p>
     <p class="post-meta"><time class="meta" datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time></p>
     {chips(ctx, p.tags)}
-    <p class="standfirst"><span class="abstract-label">{esc(ctx.t["abstract"])}.</span> {esc(v.description)}</p>
-    <div class="stitch" aria-hidden="true"></div>
   </header>
-  {frame_box(ctx, v, "k_facts", "frame facts")}
-  <div class="post-body">
+  <figure class="hero">
+    {picture(p, v.hero_alt, "hero-picture", "(min-width: 1100px) 1040px, 100vw")}
+    <figcaption>{esc(v.hero_caption)}</figcaption>
+  </figure>
+  <div class="article-grid">
+    <p class="standfirst"><span class="abstract-label">{esc(ctx.t["abstract"])}</span> {esc(v.description)}</p>
+    {frame_box(ctx, v, "k_facts", "frame facts")}
+    <div class="post-body">
 {v.body}
+    </div>
   </div>
   {frame_box(ctx, v, "k_remember", "frame remember")}
+  {scores.box(CARD, p.slug, ctx.t | {"scorecard_href": prefix(ctx.lang) + "/scorecard/"}, ctx.lang)}
   <footer class="endmatter">
     {frame_box(ctx, v, "k_terms", "frame terms")}
     {frame_box(ctx, v, "k_previously", "frame previously")}
@@ -758,6 +877,89 @@ def rubric_page(ctx: Ctx) -> str:
     return page(ctx, Head(title, description, "/rubric/"), body)
 
 
+def simple_page(ctx: Ctx, head: Head, intro: str, inner: str) -> str:
+    """A plain page in the site's shell: a title, an intro and its content."""
+    lead_in = f'<p class="standfirst">{esc(intro)}</p>' if intro else ""
+    body = f"""{masthead(ctx, head.rest, home=False)}
+<main id="main">
+<article class="post page">
+  <header class="post-head">
+    <h1 class="post-title">{esc(head.title)}</h1>
+    {lead_in}
+    <div class="stitch" aria-hidden="true"></div>
+  </header>
+  <div class="post-body">
+{inner}
+  </div>
+</article>
+</main>"""
+    return page(ctx, head, body)
+
+
+def legal_page(ctx: Ctx, name: str) -> str:
+    """The privacy notice or the imprint, adapted from the band site's (pages/legal/)."""
+    inner = (ROOT / "pages" / "legal" / f"{name}.html").read_text(encoding="utf-8")
+    found = re.search(r"<h1>(.*?)</h1>", inner)
+    title = found.group(1) if found else ctx.t[f"{name}_title"]
+    inner = re.sub(r"<h1>.*?</h1>\s*", "", inner, count=1)
+    return simple_page(ctx, Head(title, ctx.t[f"{name}_title"], f"/{name}/"), "", inner)
+
+
+def score_rows(ctx: Ctx, posts: list[Post]) -> str:
+    """One table row per post: date, title, the latest mean per judge, sources, notes, corrections."""
+    rows = []
+    for p in posts:
+        latest = CARD.latest(p.slug)
+        cells = "".join(
+            f'<td class="num">{latest[r].mean:.1f}</td>'
+            if r in latest
+            else f'<td class="num">{esc(ctx.t["not_yet"])}</td>'
+            for r in ("precision", "recall", "owner")
+        )
+        v = p.versions[ctx.lang]
+        sources = numbered(v.frame.get("sources", "")).count('<li id="source-')
+        rows.append(
+            f'<tr><td><time datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time></td>'
+            f'<td><a href="{p.path(ctx.lang)}">{esc(v.title)}</a></td>{cells}'
+            f'<td class="num">{sources}</td><td class="num">{v.notes}</td><td class="num">0</td></tr>'
+        )
+    return "".join(rows)
+
+
+def scorecard_page(ctx: Ctx, posts: list[Post]) -> str:
+    """The scorecard: every post's latest means per judge, the figure over time, the method and the caveats."""
+    t = ctx.t
+    head_cells = "".join(f'<th class="num">{esc(t["role_" + r])}</th>' for r in ("precision", "recall", "owner"))
+    table = f"""<div class="table-wrap"><table class="scores-table">
+<thead><tr><th>{esc(t["sc_post"])}</th><th></th>{head_cells}<th class="num">{esc(t["sc_sources"])}</th>
+<th class="num">{esc(t["sc_notes"])}</th><th class="num">{esc(t["sc_corrections"])}</th></tr></thead>
+<tbody>{score_rows(ctx, posts)}</tbody></table></div>"""
+    published = [(p.slug, p.date.isoformat()) for p in posts]
+    figure = f"""<figure class="figure">{scores.quality_figure(CARD, published, t)}
+<figcaption><span class="fig-no">{esc(t["fig"])} 1.</span> {esc(t["fig3_caption"])}</figcaption></figure>"""
+    method = "".join(
+        f"<p>{esc(t[k].format(rubric=CARD.rubric))}</p>" for k in ("sc_method_1", "sc_method_2", "sc_method_3")
+    )
+    inner = f"""{table}
+<h2>{esc(t["sc_over_time"])}</h2>
+{figure}
+<h2>{esc(t["sc_method"])}</h2>
+{method}
+<p><a href="{prefix(ctx.lang)}/rubric/">{esc(t["rubric"])}</a></p>
+<h2>{esc(t["sc_caveats"])}</h2>
+<p>{esc(t["sc_caveat"])}</p>"""
+    return simple_page(
+        ctx, Head(t["scorecard_title"], t["scorecard_intro"], "/scorecard/"), t["scorecard_intro"], inner
+    )
+
+
+ROLLING = (
+    ("letters", "letters", "letters_intro", "letters_empty"),
+    ("corrections", "corrections", "corrections_intro", "corrections_empty"),
+    ("worry_title", "worry-or-sweep", "worry_intro", "worry_empty"),
+)
+
+
 def not_found(ctx: Ctx) -> str:
     """The 404 page; root-absolute links so it works at any depth."""
     body = f"""{masthead(ctx, "/", home=False)}
@@ -863,6 +1065,10 @@ def main() -> None:
         ("/tags/", ""),
         ("/about/", ""),
         ("/rubric/", ""),
+        ("/scorecard/", ""),
+        ("/letters/", ""),
+        ("/corrections/", ""),
+        ("/worry-or-sweep/", ""),
     ]
     rests += [(f"/{p.slug}/", p.date.isoformat()) for p in posts]
     rests += [(f"/tags/{t}/", "") for t in vocabulary]
@@ -875,6 +1081,15 @@ def main() -> None:
         write(f"{pre}/tags/index.html", tag_index(ctx, posts))
         write(f"{pre}/about/index.html", about_page(ctx))
         write(f"{pre}/rubric/index.html", rubric_page(ctx))
+        write(f"{pre}/scorecard/index.html", scorecard_page(ctx, posts))
+        for key, path, intro, empty in ROLLING:
+            inner = f'<p class="empty">{esc(ctx.t[empty])}</p>'
+            write(
+                f"{pre}/{path}/index.html",
+                simple_page(ctx, Head(ctx.t[key], ctx.t[intro], f"/{path}/"), ctx.t[intro], inner),
+            )
+    for name in ("privacy", "imprint"):
+        write(f"/{name}/index.html", legal_page(Ctx(lang="en", t=chrome["en"], tags=vocabulary), name))
         for tag in vocabulary.values():
             write(f"{pre}/tags/{tag.slug}/index.html", tag_page(ctx, tag, posts))
         write(f"{pre}/feed.xml", feed(ctx, posts))

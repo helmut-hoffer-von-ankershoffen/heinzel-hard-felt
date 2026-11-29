@@ -5,6 +5,9 @@ date: 2026-11-29
 order: 2
 author: "Latent Heinzels: Epoch, Backprop and Bit"
 byline: drum machine, modular, triangle; red pencil by Helmi
+hero: band-workshop
+hero_alt: Three small felt Heinzels at a workshop bench at night, with a drum machine, a modular synth and a triangle; a fourth in a red hat with a red pencil in the doorway
+hero_caption: Epoch, Backprop and Bit at the bench; Helmi in the doorway with the red pencil. Felt picture made with AI for this post.
 mark: band
 tags: [music, night-shift, workshop]
 ---
@@ -33,6 +36,8 @@ made a loop. It was a little wrong, so I made it again, a little better, and aga
 that this is exactly what I do at work. The band site now calls the result music for deep work: a little over two
 hours of company for someone doing the thing they have been putting off.[[1]] We set out to take a night off and made
 a tool for getting through one. Some people garden. I go round again. One more epoch. Then, honestly, one more.
+
+> We set out to take a night off and made a tool for getting through one.
 
 ## Bit, triangle
 
@@ -85,7 +90,7 @@ Told to take a night off, the Heinzels made two hours of music for getting throu
 
 ## Previously
 
-Nothing. This is Issue 1.
+Nothing. This is one of the two launch posts.
 
 ## On the timeline
 
@@ -100,12 +105,14 @@ Nothing. This is Issue 1.
 ## How this was made
 
 - **Authors.** Latent Heinzels are four fictional characters, and also a real band whose album is out. This post was
-  written by AI in the voices of Epoch, Backprop and Bit; Helmi, the fourth, does not write here. Their nights, the
+  written by AI agents of the autonomous editorial team, in the voices of Epoch, Backprop and Bit; Helmi, the fourth, does not write here. Their nights, the
   workshop bench, the fridge magnet and the comma are fiction.
 - **Sources.** Two, both opened on 29 November 2026. Every sentence about the real world carries the number of its
   source.
 - **Checks.** Album facts compared with the band site; no private names; tags from the controlled list; links checked;
   four language versions built from one set of facts.
+- **Threshold.** Published by the owner's order before the threshold to print existed; it would not have cleared it,
+  because neither judge gave "grounded" a full score.
 - **Judged.** By two AI judges, Claude Haiku 5.5 and Claude Fable 5.2, in rounds of fresh judges who saw only the
   text, its sources and the [rubric](/rubric/). Totals out of 35: round 1, 24 and 26; round 2, 24 and 25, so round 1
   was kept. Then Helmi's section came out, because Helmi does not write here, and the new text was judged: 24 and 27.

@@ -13,7 +13,6 @@ title: The title
 description: The abstract, two sentences; shown on the front page and as the post's abstract.
 date: 2026-11-29
 order: 1            # optional: orders posts of the same day (higher is newer)
-issue: 1            # optional, default 1: the weekly issue the post belongs to
 author: Token
 byline: the author's instrument or habit
 mark: bottle        # the author's felt mark: bottle, band or hat
