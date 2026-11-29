@@ -20,6 +20,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import NoReturn
 
+import checkpoint
 import dated
 import doom
 import markdown
@@ -831,11 +832,7 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
 {cards}
   </ol>
 </section>"""
-    teaser = (
-        timeline.teaser(TIMELINE, ctx.t, prefix(ctx.lang), lambda s: ctx.tags[s].name(ctx.lang), ctx.lang)
-        if TIMELINE.events
-        else ""
-    )
+    teaser = timeline.teaser(TIMELINE, tl_labels_for(ctx, 36), prefix(ctx.lang)) if TIMELINE.events else ""
     body = f"""{masthead(ctx, "/", home=True)}
 <main id="main" class="front">
 {lead(ctx, posts[0]) if posts else ""}
@@ -1115,7 +1112,17 @@ def author_page(ctx: Ctx, a: dict[str, object], posts: list[Post]) -> str:
         links = ", ".join(f'<a href="{team_href(ctx, m)}">{esc(str(AUTHORS[m]["name"]))}</a>' for m in a["members"])
         members = f'<p><b>{esc(t["members"])}:</b> {links}. <a href="{BAND}/">latent-heinzels.heinzel.team</a></p>'
     small = ""
-    if a["group"] == "desk":
+    if slug == "checkpoint":
+        heading, title = t["cp_lately"], t["cp_title"]
+        lab = tl_labels_for(ctx)
+        lab.keeper = ""
+        latest = dated.newest_first(TIMELINE.events, key=lambda e: (e.date, e.id))[:10]
+        listing = timeline.tag_listing(timeline.Timeline(latest, "", ""), lab, "", prefix(ctx.lang), every=True)
+        listing += (
+            f'<p class="read-on"><a href="{prefix(ctx.lang)}/timeline/">{esc(t["tl_title"])} →</a> · '
+            f'<a href="{prefix(ctx.lang)}/timeline/#method">{esc(t["cp_how"])} →</a></p>'
+        )
+    elif a["group"] == "desk":
         heading = t["crab_editions"]
         eds = "".join(
             f'<li><a href="{prefix(ctx.lang)}/worry-or-sweep/"><time datetime="{ed["date"]}">'
@@ -1532,11 +1539,12 @@ def scan_status(ctx: Ctx) -> str:
     )
     nothing = f' <span class="tl-nothing">{esc(t["tl_scan_nothing"])}</span>' if TIMELINE_META.get("added") == 0 else ""
     return (
-        f'<p class="tl-scan meta">{esc(line)}{nothing} · <a href="{pre}/sources/">{esc(t["tl_sources_link"])} →</a></p>'
+        f'<p class="tl-scan meta">{keeper(ctx, 18, "cp-inline")} {esc(line)}{nothing} · {esc(t["cp_kept_by"])} · '
+        f'<a href="{pre}/sources/">{esc(t["tl_sources_link"])} →</a></p>'
     )
 
 
-def tl_labels_for(ctx: Ctx) -> timeline.Labels:
+def tl_labels_for(ctx: Ctx, keeper_size: int = 34) -> timeline.Labels:
     """The strings, tag names and links the timeline needs, in the page's language."""
     pre = prefix(ctx.lang)
     return timeline.Labels(
@@ -1545,7 +1553,13 @@ def tl_labels_for(ctx: Ctx) -> timeline.Labels:
         tag_href=lambda s: f"{pre}/tags/{s}/",
         filter_href=lambda s: f"{pre}/timeline/tag/{s}/" if s else f"{pre}/timeline/",
         lang=ctx.lang,
+        keeper=keeper(ctx, keeper_size),
     )
+
+
+def keeper(ctx: Ctx, size: int = 34, css: str = "") -> str:
+    """Checkpoint, small, linked to the bio: the head of the line wherever timeline events are shown."""
+    return checkpoint.figure(ctx.t["cp_alt"], team_href(ctx, "checkpoint"), size, css)
 
 
 def timeline_tag_page(ctx: Ctx, tag: Tag) -> str:
@@ -1616,8 +1630,9 @@ def frame_box(ctx: Ctx, v: Version, key: str, css: str) -> str:
     """One framing section, if the post has it."""
     if key not in v.frame:
         return ""
+    head = f"{keeper(ctx, 22, 'cp-inline')} " if key == "k_timeline" else ""
     return f"""<section class="{css}" aria-label="{esc(ctx.t[key])}">
-  <h2 class="frame-head">{esc(ctx.t[key])}</h2>
+  <h2 class="frame-head">{head}{esc(ctx.t[key])}</h2>
   {v.frame[key]}
 </section>"""
 
@@ -1803,7 +1818,8 @@ def tag_page(ctx: Ctx, tag: Tag, posts: list[Post]) -> str:
     rest = f"/tags/{tag.slug}/"
     n = timeline.tag_count(TIMELINE, tag.slug)
     on_timeline = (
-        f'<p class="read-on tag-timeline"><a href="{prefix(ctx.lang)}/timeline/tag/{tag.slug}/">'
+        f'<p class="read-on tag-timeline">{keeper(ctx, 22, "cp-inline")} '
+        f'<a href="{prefix(ctx.lang)}/timeline/tag/{tag.slug}/">'
         f"{esc(ctx.t['tl_on_timeline_one' if n == 1 else 'tl_on_timeline_n'].format(n=n))}</a></p>"
         if n
         else ""
@@ -2162,7 +2178,9 @@ def sitemap(rests: list[tuple[str, str]]) -> str:
     )
 
 
-CHARACTER_IMG = re.compile(r'<img src="/images/(?:authors/([a-z-]+)|(crab|precision|recall)-240)\.jpg"')
+CHARACTER_IMG = re.compile(
+    r'<img src="/images/(?:authors/([a-z-]+)|(crab|precision|recall)-240)\.jpg"|<svg class="(cp)" viewBox'
+)
 
 
 def check_avatars(rel: str, text: str) -> None:
@@ -2175,7 +2193,7 @@ def check_avatars(rel: str, text: str) -> None:
         elif token.startswith("<a"):
             depth += 1
         elif depth <= 0:
-            slug = m.group(1) or {"crab": "the-crab"}.get(m.group(2), m.group(2))
+            slug = m.group(1) or {"crab": "the-crab", "cp": "checkpoint"}.get(m.group(2) or m.group(3), m.group(2))
             if f"/team/{slug}/" not in rel:
                 fail(rel, f"the portrait of {slug} is not a link (near character {m.start() - pos})")
 

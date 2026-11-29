@@ -315,6 +315,13 @@ class Labels:
     tag_href: Callable[[str], str]
     filter_href: Callable[[str], str] = lambda s: f"/timeline/tag/{s}/"
     lang: str = "en"
+    keeper: str = ""  # the small Checkpoint, linked to the bio, at the head of the line
+
+    def keeper_item(self, css: str) -> str:
+        """Checkpoint at the head of a list of events, with the line that says who keeps it."""
+        if not self.keeper:
+            return ""
+        return f'<li class="{css}">{self.keeper}<span class="cp-note">{esc(self.t["cp_kept_by"])}</span></li>'
 
     @property
     def mark(self) -> str:
@@ -359,7 +366,7 @@ def listing(tl: Timeline, lab: Labels) -> str:
     by_month: dict[str, list[Event]] = {}
     for e in tl.events:
         by_month.setdefault(e.month, []).append(e)
-    out, year = [], ""
+    out, year, first = [], "", True
     for month in newest_first(tl.months(), key=str):
         y = month[:4]
         if y != year:
@@ -372,6 +379,9 @@ def listing(tl: Timeline, lab: Labels) -> str:
         evs = by_month.get(month, [])
         count = t["tl_events_one"] if len(evs) == 1 else t["tl_events_many"].replace("{n}", str(len(evs)))
         items = "\n".join(event_html(e, lab) for e in newest_first(evs, key=lambda e: e.date))
+        if first and evs:
+            items = lab.keeper_item("tl-keeper") + "\n" + items
+            first = False
         out.append(
             f'<section class="tl-month" id="{month}" data-month="{month}" aria-labelledby="h{month}">'
             f'<h3 class="tl-month-head" id="h{month}"><a href="#{month}">{month_label(month, lang=lab.lang)}</a>'
@@ -457,7 +467,7 @@ def body(tl: Timeline, lab: Labels, lang: str, english_note: bool, status: str =
     return f"""<div class="tl" data-lang="{lang}" {data}>
 {status}
 {tag_filter(tl, lab)}
-<details class="tl-method" open>
+<details class="tl-method" id="method" open>
   <summary>{esc(t["tl_method"])}</summary>
   {method}
 </details>
@@ -475,8 +485,10 @@ def body(tl: Timeline, lab: Labels, lang: str, english_note: bool, status: str =
 </div>"""
 
 
-def teaser(tl: Timeline, t: dict[str, str], pre: str, tag_name: Callable[[str], str] = str, lang: str = "en") -> str:
-    """The front page's strip: the last few events on a stitched line, and the way to the whole timeline."""
+def teaser(tl: Timeline, lab: Labels, pre: str) -> str:
+    """The front page's strip: the last few events on a stitched line, Checkpoint at its head, the way on."""
+    t, lang, tag_name = lab.t, lab.lang, lab.tag_name
+    head = f'<li class="tt-keeper">{lab.keeper}</li>' if lab.keeper else ""
     last = newest_first(tl.events, key=lambda e: (e.date, e.id))[:TEASER]
     items = "".join(
         f'<li class="tt-item"><a href="{pre}/timeline/#e-{esc(e.id)}"><time datetime="{e.date.isoformat()}">'
@@ -493,7 +505,7 @@ def teaser(tl: Timeline, t: dict[str, str], pre: str, tag_name: Callable[[str], 
     return f"""<section class="tt" aria-labelledby="tt-head">
   <h2 class="frame-head tt-title" id="tt-head"><a href="{pre}/timeline/">{esc(t["tl_teaser_head"])}</a></h2>
   <p class="tt-sub">{esc(t["tl_teaser_sub"])}</p>
-  <ol class="tt-list">{items}</ol>
+  <ol class="tt-list{" has-keeper" if lab.keeper else ""}">{head}{items}</ol>
   <p class="read-on tt-all"><a href="{pre}/timeline/">{esc(t["tl_teaser_all"].format(n=len(tl.events)))}</a></p>
 </section>"""
 
@@ -529,9 +541,9 @@ def as_json(tl: Timeline, site: str) -> str:
     return json.dumps(data, ensure_ascii=False, indent=1) + "\n"
 
 
-def tag_listing(tl: Timeline, lab: Labels, slug: str, pre: str) -> str:
+def tag_listing(tl: Timeline, lab: Labels, slug: str, pre: str, *, every: bool = False) -> str:
     """The events with one tag, newest first, each linked to its place on the whole timeline (works without JS)."""
-    evs = newest_first((e for e in tl.events if slug in e.tags), key=lambda e: (e.date, e.id))
+    evs = newest_first((e for e in tl.events if every or slug in e.tags), key=lambda e: (e.date, e.id))
     items = "".join(
         f'<li class="tl-tag-item"><time class="meta" datetime="{e.date.isoformat()}">{full_date(e.date, lab.lang)}'
         f'</time> <a href="{pre}/timeline/#e-{esc(e.id)}">{esc(e.headline_in(lab.lang))}</a>'
@@ -543,7 +555,7 @@ def tag_listing(tl: Timeline, lab: Labels, slug: str, pre: str) -> str:
         + "</ul></li>"
         for e in evs
     )
-    return f'<ol class="tl-tag-list">{items}</ol>'
+    return f'<ol class="tl-tag-list">{lab.keeper_item("tl-tag-keeper")}{items}</ol>'
 
 
 def tag_count(tl: Timeline, slug: str) -> int:

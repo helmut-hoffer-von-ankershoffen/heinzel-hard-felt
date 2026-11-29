@@ -43,6 +43,7 @@ def page_paths() -> list[str]:
         "/team/",
         "/team/token/",
         "/team/precision/",
+        "/team/checkpoint/",
         "/letters/",
         "/about/",
         "/rubric/",

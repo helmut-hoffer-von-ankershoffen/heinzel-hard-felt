@@ -92,6 +92,23 @@ never taken for a source's or a judge's own words; the originals are the record 
   names and titles of papers and works stay as they are. Run the gate after translating: an ordinary word in another
   language can match a private term.
 
+## Checkpoint, the timeline's keeper
+
+Checkpoint is a Heinzel of the desk, beside the crab: not an author, writes no articles, no pronouns. A checkpoint
+is a model saved as it was at one moment; Checkpoint sleeps through the day, wakes once every evening, writes down
+what happened and sleeps again, which is why the timeline changes once a day. Entry in `authors.yaml` (`group:
+desk`), portrait `images/authors/checkpoint.{jpg,webp}` (600 px, the felt photograph like the others).
+
+The look: as the crab is boxy, Checkpoint is round: a ball of grey-blue wool with an ink-blue pointed hat tipped to
+one side, a white moustache and tuft of beard, mitten hands holding a brown ledger, two small feet, eyes closed
+("the one who is asleep"). Two renditions of the same being: the felt portrait for the team and the bio page, and a
+drawn figure (`checkpoint.py`, inline SVG, 40 × 44 units, colours in `style.css` under `.cp-*`, the same in light and
+dark with a thin dark edge) that is the head point of every line of events: the newest month on `/timeline/` (with
+"kept by Checkpoint, who wakes every evening"), the front page's strip, the filtered timeline pages, the status line,
+the "On the timeline" box of an article and the timeline link of a tag page. Every instance links to
+`/team/checkpoint/` with the localized text alternative `cp_alt`; the build fails on one that does not. The only
+motion is a slow breath, off under `prefers-reduced-motion`. The timeline's events stay the stitched dots.
+
 ## The meter: models and tokens
 
 `/the-meter/` and a box under the referees on every article show which model did what and how many tokens it took,

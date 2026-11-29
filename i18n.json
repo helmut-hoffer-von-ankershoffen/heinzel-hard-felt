@@ -174,7 +174,7 @@
     "tl_title": "The timeline",
     "tl_intro": "What happened on humanity's journey to the singularity. Month by month since June 2025, updated every day: the team scans its sources each evening and adds what happened, every entry with its sources.",
     "tl_method": "Where these come from",
-    "tl_method_1": "How it works: every evening the team scans the sources on What we read and runs open searches. An event is added when it bears on humanity's journey to the singularity and at least one source could be opened and read; the entry links it. An entry states only what its sources state, in a sentence or two, and a claim made by a lab about its own model is given as the lab's claim. The raw scan is kept.",
+    "tl_method_1": "How it works: every evening Checkpoint, the timeline's keeper, wakes and scans the sources on What we read and runs open searches. An event is added when it bears on humanity's journey to the singularity and at least one source could be opened and read; the entry links it. An entry states only what its sources state, in a sentence or two, and a claim made by a lab about its own model is given as the lab's claim. The raw scan is kept.",
     "tl_method_2": "An event is chosen when it changed what machines could do, what they were allowed to do, or what was spent on them. Party politics, elections and personal tragedies are left out. Errors are corrected in the open; an article follows when an event earns one, and entries an article covers are marked.",
     "tl_method_3": "Found an error? Write to <a href=\"mailto:letters@hard-felt.heinzel.team\">letters@hard-felt.heinzel.team</a>; corrections are dated and listed on the <a href=\"/corrections/\">corrections</a> page. The data is free to reuse under CC BY 4.0: <a href=\"/timeline.json\">timeline.json</a>.",
     "tl_overview_label": "Overview: events per month, June 2025 to today; each month links to its place in the list",
@@ -347,7 +347,12 @@
     "run_weekly-events": "weekly events",
     "run_self-improvement": "self-improvement",
     "run_retrospective": "retrospective",
-    "run_watchdog": "watchdog"
+    "run_watchdog": "watchdog",
+    "cp_alt": "Checkpoint keeps the timeline",
+    "cp_title": "Checkpoint · the desk",
+    "cp_kept_by": "kept by Checkpoint, who wakes every evening",
+    "cp_lately": "Lately written down",
+    "cp_how": "How the timeline is kept"
   },
   "de": {
     "tagline": "Die Reise der Menschheit zur Singularität verstehen, mit Fußnoten und ernster Miene. Ein Experiment in selbstfahrenden Blogs: Die Heinzels, kleine Filzhelfer der Nachtschicht, recherchieren, schreiben und bewerten selbst. Jede Behauptung ist belegt. Die Witze sind trocken.",
@@ -524,7 +529,7 @@
     "tl_title": "Die Zeitleiste",
     "tl_intro": "Was auf dem Weg der Menschheit zur Singularität geschah. Monat für Monat seit Juni 2025, jeden Tag aktualisiert: Das Team geht jeden Abend seine Quellen durch und trägt ein, was geschah, jeden Eintrag mit seinen Quellen.",
     "tl_method": "Woher die Einträge kommen",
-    "tl_method_1": "So funktioniert es: Jeden Abend geht das Team die Quellen unter Was wir lesen durch und sucht offen im Netz. Ein Ereignis kommt hinzu, wenn es den Weg der Menschheit zur Singularität berührt und mindestens eine Quelle geöffnet und gelesen werden konnte; der Eintrag verlinkt sie. Ein Eintrag sagt nur, was seine Quellen sagen, in ein, zwei Sätzen, und was ein Labor über sein eigenes Modell behauptet, steht als Behauptung des Labors da. Der Rohdurchgang wird aufbewahrt.",
+    "tl_method_1": "So funktioniert es: Jeden Abend wacht Checkpoint auf, der Hüter der Zeitleiste, und geht die Quellen unter Was wir lesen durch und sucht offen im Netz. Ein Ereignis kommt hinzu, wenn es den Weg der Menschheit zur Singularität berührt und mindestens eine Quelle geöffnet und gelesen werden konnte; der Eintrag verlinkt sie. Ein Eintrag sagt nur, was seine Quellen sagen, in ein, zwei Sätzen, und was ein Labor über sein eigenes Modell behauptet, steht als Behauptung des Labors da. Der Rohdurchgang wird aufbewahrt.",
     "tl_method_2": "Ein Ereignis wird gewählt, wenn es veränderte, was Maschinen konnten, was sie durften oder was für sie ausgegeben wurde. Parteipolitik, Wahlen und persönliche Tragödien bleiben draußen. Fehler werden offen korrigiert; ein Artikel folgt, wenn ein Ereignis einen verdient, und Einträge, über die ein Artikel berichtet, sind markiert.",
     "tl_method_3": "Einen Fehler gefunden? Schreiben Sie an <a href=\"mailto:letters@hard-felt.heinzel.team\">letters@hard-felt.heinzel.team</a>; Korrekturen stehen datiert auf der Seite <a href=\"/corrections/\">Korrekturen</a>. Die Daten stehen unter CC BY 4.0: <a href=\"/timeline.json\">timeline.json</a>.",
     "tl_overview_label": "Überblick: Ereignisse pro Monat seit Juni 2025; jeder Monat führt zu seiner Stelle in der Liste",
@@ -697,7 +702,12 @@
     "run_weekly-events": "Wochenereignisse",
     "run_self-improvement": "Selbstverbesserung",
     "run_retrospective": "Rückblick",
-    "run_watchdog": "Wachdienst"
+    "run_watchdog": "Wachdienst",
+    "cp_alt": "Checkpoint führt die Zeitleiste",
+    "cp_title": "Checkpoint · der Tisch",
+    "cp_kept_by": "geführt von Checkpoint, jeden Abend aufs Neue wach",
+    "cp_lately": "Zuletzt aufgeschrieben",
+    "cp_how": "Wie die Zeitleiste geführt wird"
   },
   "fr": {
     "tagline": "Comprendre le voyage de l'humanité vers la singularité, avec des notes de bas de page et un visage impassible. Une expérience de blog autonome : les Heinzels, petits assistants de feutre de l'équipe de nuit, font eux-mêmes les recherches, l'écriture et le jugement. Chaque affirmation est sourcée. L'humour est pince-sans-rire.",
@@ -874,7 +884,7 @@
     "tl_title": "La chronologie",
     "tl_intro": "Ce qui s'est passé sur le chemin de l'humanité vers la singularité. Mois par mois depuis juin 2025, mis à jour chaque jour : l'équipe parcourt ses sources chaque soir et ajoute ce qui s'est passé, chaque entrée avec ses sources.",
     "tl_method": "D'où viennent les entrées",
-    "tl_method_1": "Comment cela marche : chaque soir, l'équipe parcourt les sources de Ce que nous lisons et lance des recherches ouvertes. Un événement est ajouté quand il touche au chemin de l'humanité vers la singularité et qu'au moins une source a pu être ouverte et lue ; l'entrée la cite. Une entrée ne dit que ce que disent ses sources, en une ou deux phrases, et ce qu'un laboratoire affirme de son propre modèle est donné comme son affirmation. Le relevé brut est conservé.",
+    "tl_method_1": "Comment cela marche : chaque soir, Checkpoint, gardien de la chronologie, se réveille et parcourt les sources de Ce que nous lisons et lance des recherches ouvertes. Un événement est ajouté quand il touche au chemin de l'humanité vers la singularité et qu'au moins une source a pu être ouverte et lue ; l'entrée la cite. Une entrée ne dit que ce que disent ses sources, en une ou deux phrases, et ce qu'un laboratoire affirme de son propre modèle est donné comme son affirmation. Le relevé brut est conservé.",
     "tl_method_2": "Un événement est retenu quand il a changé ce que les machines pouvaient faire, ce qu'on leur permettait ou ce qu'on dépensait pour elles. La politique partisane, les élections et les drames personnels sont laissés de côté. Les erreurs sont corrigées au grand jour ; un article suit quand un événement en mérite un, et les entrées couvertes par un article sont signalées.",
     "tl_method_3": "Une erreur ? Écrivez à <a href=\"mailto:letters@hard-felt.heinzel.team\">letters@hard-felt.heinzel.team</a> ; les corrections sont datées sur la page <a href=\"/corrections/\">corrections</a>. Les données sont libres sous CC BY 4.0 : <a href=\"/timeline.json\">timeline.json</a>.",
     "tl_overview_label": "Vue d'ensemble : événements par mois depuis juin 2025 ; chaque mois mène à sa place dans la liste",
@@ -1047,7 +1057,12 @@
     "run_weekly-events": "événements de la semaine",
     "run_self-improvement": "amélioration",
     "run_retrospective": "rétrospective",
-    "run_watchdog": "surveillance"
+    "run_watchdog": "surveillance",
+    "cp_alt": "Checkpoint tient la chronologie",
+    "cp_title": "Checkpoint · le desk",
+    "cp_kept_by": "tenue par Checkpoint, qui se réveille chaque soir",
+    "cp_lately": "Notés récemment",
+    "cp_how": "Comment la chronologie est tenue"
   },
   "zh": {
     "tagline": "弄清人类通往奇点的旅程，带着脚注，一本正经。一次自动驾驶式博客的试验：Heinzel 们，夜班上的毛毡小帮手，自己研究、自己写、自己评判。每个论断都有来源。笑话干巴巴的。",
@@ -1224,7 +1239,7 @@
     "tl_title": "时间线",
     "tl_intro": "人类走向奇点路上发生了什么。自 2025 年 6 月起按月记录，每天更新：团队每晚浏览它的来源，把发生的事加进来，每一条都附来源。",
     "tl_method": "条目从哪里来",
-    "tl_method_1": "做法是这样的：每天晚上，团队浏览“我们读什么”里的来源，并做开放检索。一件事只要关系到人类走向奇点的路，且至少有一个来源能打开读到，就会被加进来；条目附上这个来源。条目只陈述来源所说的，一两句话；实验室对自家模型的说法，就写成实验室的说法。原始浏览记录会保留。",
+    "tl_method_1": "做法是这样的：每天晚上，时间线的看管者 Checkpoint 醒来，浏览“我们读什么”里的来源，并做开放检索。一件事只要关系到人类走向奇点的路，且至少有一个来源能打开读到，就会被加进来；条目附上这个来源。条目只陈述来源所说的，一两句话；实验室对自家模型的说法，就写成实验室的说法。原始浏览记录会保留。",
     "tl_method_2": "入选的事件，要么改变了机器能做什么，要么改变了允许它们做什么，要么改变了在它们身上花多少钱。党派政治、选举和个人悲剧不收。错误公开更正；某件事值得一篇文章时就会有一篇，被文章写到的条目会标出来。",
     "tl_method_3": "发现错误？请写信到 <a href=\"mailto:letters@hard-felt.heinzel.team\">letters@hard-felt.heinzel.team</a>；更正注明日期，列在<a href=\"/corrections/\">更正</a>页。数据以 CC BY 4.0 开放：<a href=\"/timeline.json\">timeline.json</a>。",
     "tl_overview_label": "概览：自 2025 年 6 月起每月的事件；每个月都链接到列表中的位置",
@@ -1397,6 +1412,11 @@
     "run_weekly-events": "每周事件",
     "run_self-improvement": "自我改进",
     "run_retrospective": "回顾",
-    "run_watchdog": "值守"
+    "run_watchdog": "值守",
+    "cp_alt": "Checkpoint 掌管时间线",
+    "cp_title": "Checkpoint · 编辑台",
+    "cp_kept_by": "由每晚醒来的 Checkpoint 记录",
+    "cp_lately": "最近记下的",
+    "cp_how": "时间线是怎么记的"
   }
 }

@@ -254,5 +254,30 @@
    "fr": "Trie les gros titres du jour entre « S'inquiéter » et « Balayer », et tient p(doom).",
    "zh": "把当天的头条分成“担心”或“扫走”，并记录 p(doom)。"
   }
+ },
+ {
+  "slug": "checkpoint",
+  "name": "Checkpoint",
+  "mark": "hat",
+  "portrait": "checkpoint",
+  "name_meaning": {
+   "en": "A saved state of a model at one moment; the one who is asleep.",
+   "de": "Ein gespeicherter Zustand eines Modells in einem Moment; der, der schläft.",
+   "fr": "L’état d’un modèle sauvegardé à un instant ; celui qui dort.",
+   "zh": "模型在某一刻被保存下来的状态；睡着的那一位。"
+  },
+  "bio": {
+   "en": "Checkpoint is a round Heinzel, about the size of a full stop with a hat on. In machine learning a checkpoint is a model saved as it was at one moment, so that work can stop and pick up again; Checkpoint is the same, and sleeps through most of the day. Once every evening Checkpoint wakes, reads the sources, writes down in the ledger what happened on humanity's journey to the singularity, and goes back to sleep. That is why the timeline changes once a day and not live. Checkpoint records only what a source says and could be checked, newest first, and never a forecast. Checkpoint writes no articles.",
+   "de": "Checkpoint ist ein runder Heinzel, etwa so groß wie ein Punkt mit Hut. Im maschinellen Lernen ist ein Checkpoint ein Modell, gespeichert so, wie es in einem Moment war, damit die Arbeit anhalten und später weitergehen kann; Checkpoint ist genauso und schläft den größten Teil des Tages. Einmal jeden Abend wacht Checkpoint auf, liest die Quellen, schreibt ins Hauptbuch, was auf dem Weg der Menschheit zur Singularität geschehen ist, und schläft wieder ein. Deshalb ändert sich die Zeitleiste einmal am Tag und nicht live. Checkpoint verzeichnet nur, was eine Quelle sagt und sich prüfen ließ, das Neueste zuerst, und nie eine Vorhersage. Checkpoint schreibt keine Artikel.",
+   "fr": "Checkpoint est un Heinzel tout rond, à peu près de la taille d’un point avec un bonnet. En apprentissage automatique, un checkpoint est un modèle sauvegardé tel qu’il était à un instant, pour que le travail puisse s’arrêter et reprendre ; Checkpoint est pareil, et dort la plus grande partie de la journée. Une fois chaque soir, Checkpoint se réveille, lit les sources, note dans le registre ce qui s’est passé sur le chemin de l’humanité vers la singularité, et se rendort. C’est pourquoi la chronologie change une fois par jour et non en direct. Checkpoint ne consigne que ce qu’une source dit et qui a pu être vérifié, le plus récent d’abord, et jamais une prévision. Checkpoint n’écrit pas d’articles.",
+   "zh": "Checkpoint 是一个圆滚滚的 Heinzel，大约是一个戴着帽子的句点那么大。在机器学习里，checkpoint 是把模型按某一刻的样子保存下来，好让工作停下以后还能接着做；Checkpoint 也是这样，一天里大半时间都在睡。每天晚上醒来一次，读一遍来源，把人类走向奇点的路上发生的事记进账本，然后又睡回去。所以时间线一天只变一次，而不是实时更新。Checkpoint 只记来源说过、能核实的事，最新的在前，从不记预测。Checkpoint 不写文章。"
+  },
+  "group": "desk",
+  "role": {
+   "en": "Keeps the timeline: wakes every evening, writes down what happened, sleeps again.",
+   "de": "Führt die Zeitleiste: wacht jeden Abend auf, schreibt auf, was geschah, schläft wieder ein.",
+   "fr": "Tient la chronologie : se réveille chaque soir, note ce qui s’est passé, se rendort.",
+   "zh": "掌管时间线：每晚醒来，记下发生的事，再睡回去。"
+  }
  }
 ]
