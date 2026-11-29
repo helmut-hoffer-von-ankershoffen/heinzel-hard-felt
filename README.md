@@ -58,6 +58,11 @@ The entries come from the team's researched event files. **The daily routine add
    at the repository root. It fails with the file and the problem when a source is wrong.
 2. Check: no private term (`make gate PUBLIC=<this checkout>` in the private media repository), no "solved" for the
    Riemann hypothesis, every internal link resolves.
+   Layout: `uv run --with playwright==1.65.2 python tools/check_layout.py` opens every page type in the four
+   languages at 375, 768, 1024, 1280 and 1440 px, light and dark, in headless Chromium, and fails on a page that
+   scrolls sideways, text wider than its box or hanging out of its list item, overlapping items in a row, or a word
+   broken over two lines without hyphenation; it warns on one item left alone in a wrapped row (`--quick` for the
+   edit loop, `--shots DIR` for screenshots, never of the imprint).
 3. Commit the sources and the built files together and push to `main`; GitHub Pages serves the root.
 
 The rubric the judges score by is `rubric.md`. No cookies, no trackers, no external fonts; the only scripts are our own (`theme.js`, `timeline.js` and the

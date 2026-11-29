@@ -496,7 +496,8 @@ a:hover { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #111; position: relative; z-index: 1; }
 .listen { margin: 1.4em 0 2em; padding: 14px 16px; background: var(--fibre) 0 0 / 240px 240px, var(--label); border-radius: 4px; }
 .listen-head { margin: 0 0 10px !important; font: 600 .68rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--label-ink); }
-.listen .chips { gap: 8px 10px; }
+.listen .chips { display: block; text-wrap: balance; }
+.listen .chips li { display: inline-block; margin: 0 6px 8px 0; }
 .listen .chip { font-size: .68rem; background: var(--paper); }
 .listen .chip span { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--muted); margin-left: 4px; }
 /* Scorecard details */
@@ -541,11 +542,12 @@ main > .entries, main > .contents-head { max-width: 52rem; margin-left: auto; ma
 .signoff { font-style: italic; color: var(--band-ink); font-size: 1.15rem; margin-bottom: .5em !important; }
 :lang(zh-Hans) .signoff { font-style: normal; }
 .colophon nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 16px; margin: 14px auto 6px; max-width: 31rem; }
-.colophon nav.foot-group { display: grid; grid-template-columns: repeat(6, minmax(0, max-content)); justify-content: center; gap: 0 22px; max-width: none; }
-.colophon nav.foot-small, .elsewhere nav.foot-group { grid-template-columns: repeat(2, max-content); }
-@media (max-width: 1000px) { .colophon nav.foot-group:not(.foot-small) { grid-template-columns: repeat(4, minmax(0, max-content)); } }
-@media (max-width: 600px) { .colophon nav.foot-group:not(.foot-small) { grid-template-columns: repeat(3, minmax(0, 1fr)); justify-content: stretch; } .colophon nav.foot-group a { min-width: 0; overflow-wrap: anywhere; hyphens: auto; } .elsewhere nav.foot-group { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 420px) { .colophon nav.foot-group { gap: 0 12px; } .colophon nav a { font-size: .62rem; } }
+/* The footer's links: centred lines of whole labels, balanced so no label is left alone on the last line. Each
+   link is as wide as its words and never broken inside, so a long German or French label takes the room it needs
+   instead of running into its neighbour. */
+.colophon nav.foot-group { display: block; text-align: center; text-wrap: balance; max-width: 46rem; }
+.colophon nav.foot-group a { white-space: nowrap; margin: 0 9px; }
+@media (max-width: 420px) { .colophon nav.foot-group a { margin: 0 5px; } .colophon nav a { font-size: .62rem; } }
 .foot-small { margin-top: 0 !important; }
 .elsewhere { margin-top: 26px; padding-top: 22px; position: relative; }
 .elsewhere::before { content: ""; position: absolute; left: 20%; right: 20%; top: 0; height: 8px; background: var(--band-ink); opacity: .45;
@@ -722,7 +724,8 @@ html.asking body { padding-bottom: calc(var(--consent-room, 0px) + 20px); }
   .tl-date { line-height: 1.4; padding: 0; }
   .tl-headline { font-size: 1.06rem; }
   .tl-jump { flex: 1 1 100%; }
-  .tl-tags { flex: 1 1 100%; gap: 6px; }
+  .tl-tags { flex: 1 1 100%; display: block; text-wrap: balance; } /* balanced lines: no filter left alone */
+  .tl-tags > li { display: inline-block; margin: 0 6px 6px 0; }
   .tl-tag { min-height: 30px; padding: 6px 9px 5px; }
   .tl-row-status { gap: 8px; }
 }
@@ -901,6 +904,7 @@ td.doom-calm { color: var(--doom-green); } td.doom-doom { color: var(--doom-red)
 .pr-judges { padding-left: 1.2em; }
 .judged { list-style: none; padding: 0; }
 .judged li { padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.judged li { display: flow-root; } /* the floated total stays inside its own item */
 .judged .num { font-variant-numeric: lining-nums tabular-nums; font-weight: 600; float: right; }
 th .avatar-link { vertical-align: middle; margin-right: 4px; }
 th .avatar img { --av: 32px; }
