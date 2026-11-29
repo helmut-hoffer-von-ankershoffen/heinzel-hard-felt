@@ -22,6 +22,7 @@ from typing import NoReturn
 import markdown
 
 import scores
+import timeline
 
 ROOT = Path(__file__).resolve().parent
 POSTS = ROOT / "posts"
@@ -38,7 +39,7 @@ LIVE = ("en", "de", "fr", "zh")
 REQUIRED = frozenset({"title", "description", "date", "author", "byline", "tags"})
 RESERVED = frozenset(
     {*LANGS, "tags", "posts", "pages", "parts", "images", "about", "rubric", "scorecard", "feed.xml"}
-    | {"letters", "corrections", "worry-or-sweep", "privacy", "imprint"}
+    | {"letters", "corrections", "worry-or-sweep", "privacy", "imprint", "timeline", "data", "tools"}
 )
 MAX_TAGS = 3
 # The threshold to print: each judge's total, "grounded" from both, and every criterion.
@@ -192,6 +193,7 @@ class Post:
     tags: list[str]
     mark: str
     hero: str
+    events: list[str] = field(default_factory=list)  # timeline event ids the post covers (frontmatter `events:`)
     versions: dict[str, Version] = field(default_factory=dict)
 
     def path(self, lang: str) -> str:
@@ -276,6 +278,7 @@ def load_post(path: Path, vocabulary: dict[str, Tag], chrome: dict[str, dict[str
         tags=parse_tags(where, meta["tags"], vocabulary),
         mark=meta.get("mark", "hat"),
         hero=meta.get("hero", ""),
+        events=[e.strip() for e in meta.get("events", "").strip("[]").split(",") if e.strip()],
     )
     if post.mark not in MARKS:
         fail(where, f"mark {post.mark!r}; known marks: {', '.join(MARKS)}")
@@ -466,6 +469,7 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
     links = [
         ("/", t["latest"]),
         ("/letters/", t["letters"]),
+        ("/timeline/", t["timeline"]),
         ("/worry-or-sweep/", t["worry_title"]),
         ("/scorecard/", t["scorecard"]),
         ("/about/", t["about"]),
@@ -669,6 +673,7 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
     body = f"""{masthead(ctx, "/", home=True)}
 <main id="main" class="front">
 {lead(ctx, posts[0]) if posts else ""}
+{timeline.teaser(TIMELINE, ctx.t, prefix(ctx.lang)) if TIMELINE.events else ""}
 <div class="front-grid">
   <div class="front-main">
     <h2 class="contents-head">{esc(ctx.t["earlier"])}</h2>
@@ -721,6 +726,44 @@ def labels(ctx: Ctx) -> dict[str, str]:
         "rubric_href": f"{pre}/rubric/",
         "the_box_href": f"{pre}/the-box/",
     }
+
+
+TIMELINE = timeline.load(
+    ROOT / "data" / "timeline.yaml", {b["slug"] for b in read_blocks(ROOT / "tags.yaml")}, fail
+)
+
+
+def link_timeline(posts: list[Post], lang: str = "en") -> None:
+    """Mark each timeline event with the posts that cover it, in one language; an unknown event fails the build."""
+    known = TIMELINE.ids()
+    for p in posts:
+        unknown = [e for e in p.events if e not in known]
+        if unknown:
+            fail(f"posts/{p.date.isoformat()}-{p.slug}.md", f"events: no timeline event {', '.join(unknown)}")
+    for event in TIMELINE.events:
+        event.posts = [
+            (p.path(lang), p.versions[lang if lang in p.versions else "en"].title) for p in posts if event.id in p.events
+        ]
+
+
+def timeline_page(ctx: Ctx) -> str:
+    """The timeline of the field: the method, the overview, the filters and the month-by-month list."""
+    t, pre = ctx.t, prefix(ctx.lang)
+    tl_labels = timeline.Labels(
+        t=t, tag_name=lambda s: ctx.tags[s].name(ctx.lang), tag_href=lambda s: f"{pre}/tags/{s}/"
+    )
+    inner = timeline.body(TIMELINE, tl_labels, ctx.lang, english_note=ctx.lang != "en")
+    body = f"""{masthead(ctx, "/timeline/", home=False)}
+<main id="main" class="tl-main">
+<header class="page-head tl-head">
+  <h1 class="post-title">{esc(t["tl_title"])}</h1>
+  <p class="standfirst">{esc(t["tl_intro"])}</p>
+  <div class="stitch" aria-hidden="true"></div>
+</header>
+{inner}
+</main>
+<script src="/timeline.js?v={file_version("timeline.js")}" defer></script>"""
+    return page(ctx, Head(t["tl_title"], t["tl_intro"], "/timeline/"), body)
 
 
 def square(p: Post, alt: str) -> str:
@@ -1210,6 +1253,7 @@ def main() -> None:
     vocabulary = load_tags()
     chrome = load_chrome()
     posts = load_posts(vocabulary, chrome)
+    link_timeline(posts)
     clear()
     rests: list[tuple[str, str]] = [
         ("/", posts[0].date.isoformat() if posts else ""),
@@ -1223,6 +1267,7 @@ def main() -> None:
         ("/the-box/", ""),
         ("/privacy/", ""),
         ("/imprint/", ""),
+        ("/timeline/", TIMELINE.events[-1].date.isoformat() if TIMELINE.events else ""),
     ]
     rests += [(f"/{p.slug}/", p.date.isoformat()) for p in posts]
     rests += [(f"/tags/{t}/", "") for t in vocabulary]
@@ -1236,6 +1281,8 @@ def main() -> None:
         write(f"{pre}/about/index.html", about_page(ctx))
         write(f"{pre}/rubric/index.html", rubric_page(ctx))
         write(f"{pre}/scorecard/index.html", scorecard_page(ctx, posts))
+        link_timeline(posts, lang)
+        write(f"{pre}/timeline/index.html", timeline_page(ctx))
         for key, path, intro, empty in ROLLING:
             inner = f'<p class="empty">{esc(ctx.t[empty])}</p>'
             if path == "corrections":
@@ -1250,6 +1297,8 @@ def main() -> None:
         for tag in vocabulary.values():
             write(f"{pre}/tags/{tag.slug}/index.html", tag_page(ctx, tag, posts))
         write(f"{pre}/feed.xml", feed(ctx, posts))
+    link_timeline(posts)
+    write("/timeline.json", timeline.as_json(TIMELINE, SITE))
     write("/404.html", not_found(Ctx(lang="en", t=chrome["en"], tags=vocabulary)))
     write("/sitemap.xml", sitemap(rests))
     write("/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")

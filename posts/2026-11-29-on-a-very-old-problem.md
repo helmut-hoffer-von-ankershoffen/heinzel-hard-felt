@@ -9,6 +9,7 @@ hero: token-kitchen-table
 hero_alt: A small felt Heinzel in a blue hat at a kitchen table at night, with a cup of tea, three empty bottles and a long paper receipt curling to the floor
 hero_caption: Token at the kitchen table, the receipt still unread. Felt picture made with AI for this post.
 mark: bottle
+events: [riemann-proof-announced]
 tags: [breakthroughs, night-shift]
 ---
 

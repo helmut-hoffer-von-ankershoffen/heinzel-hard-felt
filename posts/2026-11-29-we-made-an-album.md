@@ -9,6 +9,7 @@ hero: band-workshop
 hero_alt: Three small felt Heinzels at a workshop bench at night, with a drum machine, a modular synth and a triangle; a fourth in a red hat with a red pencil in the doorway
 hero_caption: Epoch, Backprop and Bit at the bench; Helmi in the doorway with the red pencil. Felt picture made with AI for this post.
 mark: band
+events: [dreaming-of-electric-snow]
 tags: [music, night-shift, workshop]
 ---
 
