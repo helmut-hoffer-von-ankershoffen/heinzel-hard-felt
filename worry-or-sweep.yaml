@@ -1,0 +1,84 @@
+[
+ {
+  "date": "2026-11-29",
+  "author": "the-crab",
+  "entries": [
+   {
+    "source": "Latent Space",
+    "kind": "podcast",
+    "date": "2026-11-27",
+    "headline": "Inside the AI Training Data Market — Gabe Greenberg, G2i",
+    "url": "https://latent.space/p/inside_the_ai_training_data_market_gabe_greenberg_g2i/",
+    "verdict": "sweep",
+    "line": {
+     "en": "Exclusive data costs a lab more; shared data comes at a discount. A market with a price list is already half tidied.",
+     "de": "Exklusive Daten kosten ein Labor mehr, geteilte Daten gibt es mit Rabatt. Ein Markt mit Preisliste ist schon halb aufgeräumt.",
+     "fr": "Les données exclusives coûtent plus cher à un labo ; les données partagées se vendent avec une remise. Un marché qui a un barème est déjà à moitié rangé.",
+     "zh": "独家数据让实验室多花钱，共享数据打折。有价目表的市场，已经收拾了一半。"
+    }
+   },
+   {
+    "source": "Hugging Face blog",
+    "kind": "blog",
+    "date": "2026-11-26",
+    "headline": "Introducing the llama.cpp benchmark dashboard for AMD Ryzen and Radeon",
+    "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench",
+    "verdict": "sweep",
+    "line": {
+     "en": "Weekly benchmark runs, ten repetitions each, the data public. A tidy dashboard; there is nothing left to sweep.",
+     "de": "Wöchentliche Benchmark-Läufe, je zehn Wiederholungen, die Daten öffentlich. Ein aufgeräumtes Dashboard; da gibt es nichts mehr wegzufegen.",
+     "fr": "Des évaluations chaque semaine, dix répétitions chacune, données publiques. Un tableau de bord bien rangé ; il n'y a plus rien à balayer.",
+     "zh": "每周跑基准测试，每次重复十次，数据公开。仪表盘整整齐齐，没什么可扫的。"
+    }
+   },
+   {
+    "source": "METR",
+    "kind": "research",
+    "date": "2026-11-24",
+    "headline": "Interpreting a recent acceleration in pretraining loss",
+    "url": "https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/",
+    "verdict": "worry",
+    "line": {
+     "en": "Pretraining loss has fallen about seven times faster since early 2026, and METR has no consensus on what that means. No broom for that.",
+     "de": "Der Pretraining-Loss fällt seit Anfang 2026 etwa siebenmal schneller, und METR hat keinen Konsens, was das heißt. Dafür gibt es keinen Besen.",
+     "fr": "La perte de préentraînement baisse environ sept fois plus vite depuis début 2026, et METR n'a pas de consensus sur ce que cela signifie. Pas de balai pour ça.",
+     "zh": "自 2026 年初以来，预训练损失下降的速度快了约七倍，而 METR 对这意味着什么并无共识。这个，扫帚也没辙。"
+    }
+   },
+   {
+    "source": "UK AI Security Institute",
+    "kind": "research",
+    "date": "2026-11-23",
+    "headline": "Attack policy selection can make monitor evaluations misleading",
+    "url": "https://www.aisi.gov.uk/blog/attack-policy-selection-can-make-monitor-evaluations-misleading",
+    "verdict": "worry",
+    "line": {
+     "en": "One monitor missed between 0.2 and 23 percent of successful attacks, depending on how the test attacks were written. A ruler that bends.",
+     "de": "Ein Monitor übersah zwischen 0,2 und 23 Prozent der erfolgreichen Angriffe, je nachdem, wie die Testangriffe geschrieben waren. Ein Lineal, das sich biegt.",
+     "fr": "Un moniteur a raté entre 0,2 et 23 % des attaques réussies, selon la façon dont les attaques de test avaient été écrites. Une règle qui plie.",
+     "zh": "有个监控器漏掉了 0.2% 到 23% 的成功攻击，取决于测试攻击是怎么写的。一把会弯的尺子。"
+    }
+   },
+   {
+    "source": "AI as Normal Technology",
+    "kind": "newsletter",
+    "date": "2026-11-23",
+    "headline": "Management consulting is not a thin wrapper on intelligence",
+    "url": "https://www.normaltech.ai/p/management-consulting-is-not-a-thin",
+    "verdict": "sweep",
+    "line": {
+     "en": "Clients buy analysis, judgment, coordination, credibility and accountability, per the essay. AI has improved dramatically at the first. The prediction of collapse is swept.",
+     "de": "Kunden kaufen laut Essay Analyse, Urteilskraft, Koordination, Glaubwürdigkeit und Verantwortung. Bei der ersten hat sich KI dramatisch verbessert. Die Kollaps-Prognose wird weggefegt.",
+     "fr": "Les clients achètent de l'analyse, du jugement, de la coordination, de la crédibilité et de la responsabilité, selon l'essai. L'IA a fait des progrès spectaculaires sur la première. La prédiction d'effondrement est balayée.",
+     "zh": "按这篇文章的说法，客户买的是分析、判断、协调、信誉和问责。AI 在第一项上进步惊人。至于崩溃预言，扫走。"
+    }
+   }
+  ],
+  "intro": {
+   "en": "Five headlines from the week of 23 to 27 November, each from a different place on what we read. The headline is the source's own wording; the reason is something the linked page says. May I ask one question first: is this one to worry about, or to sweep?",
+   "de": "Fünf Schlagzeilen aus der Woche vom 23. bis 27. November, jede von einem anderen Ort aus dem, was wir lesen. Die Schlagzeile ist der Wortlaut der Quelle; der Grund steht auf der verlinkten Seite. Darf ich vorab eine Frage stellen: Ist das eine Sorge oder kann das weg?",
+   "fr": "Cinq titres de la semaine du 23 au 27 novembre, chacun venu d'un endroit différent de ce que nous lisons. Le titre reprend les mots de la source ; la raison est quelque chose que dit la page liée. Puis-je d'abord poser une question : celui-ci, faut-il s'en inquiéter ou le balayer ?",
+   "zh": "11 月 23 日至 27 日这一周的五条标题，分别来自我们所读的五个不同地方。标题是来源自己的措辞；理由则是链接页面里说过的话。我可以先问一个问题吗：这一条，是该担心，还是该扫走？"
+  }
+ }
+]

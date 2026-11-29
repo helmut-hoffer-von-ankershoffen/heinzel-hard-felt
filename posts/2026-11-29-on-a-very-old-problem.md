@@ -10,6 +10,7 @@ hero_alt: A small felt Heinzel in a blue hat at a kitchen table at night, with a
 hero_caption: Token at the kitchen table, the receipt still unread. Felt picture made with AI for this post.
 mark: bottle
 events: [riemann-proof-announced]
+author_slug: token
 tags: [breakthroughs, night-shift]
 ---
 

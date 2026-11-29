@@ -1,0 +1,470 @@
+[
+ {
+  "id": "hard-fork",
+  "name": "Hard Fork",
+  "kind": "podcast",
+  "url": "https://podcasts.apple.com/us/podcast/hard-fork/id1528594034",
+  "note": "New York Times show on tech and AI news",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "machine-gods",
+  "name": "Machine Gods",
+  "kind": "podcast",
+  "url": "https://www.npr.org/podcasts/g-s1-143588/machine-gods",
+  "note": "NPR show by Kevin Roose and Casey Newton, announced 2026-09-16 (podnews, NPR), the show the former Hard Fork hosts moved to.",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "dwarkesh",
+  "name": "Dwarkesh Podcast",
+  "kind": "podcast",
+  "url": "https://www.dwarkesh.com/",
+  "note": "Long interviews with researchers, lab leaders and economists",
+  "verified": "2026-11-29",
+  "tier": "primary"
+ },
+ {
+  "id": "latent-space",
+  "name": "Latent Space",
+  "kind": "podcast",
+  "url": "https://www.latent.space/",
+  "note": "Engineering-side AI podcast and a daily news digest (AINews).",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "no-priors",
+  "name": "No Priors",
+  "kind": "podcast",
+  "url": "https://www.nopriors.com/",
+  "note": "Investor-hosted interviews with founders and lab people.",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "mlst",
+  "name": "Machine Learning Street Talk",
+  "kind": "podcast",
+  "url": "https://podcasters.spotify.com/pod/show/machinelearningstreettalk",
+  "note": "Long, technical conversations with researchers and philosophers of mind.",
+  "verified": "2026-11-29",
+  "tier": "primary"
+ },
+ {
+  "id": "cognitive-revolution",
+  "name": "The Cognitive Revolution",
+  "kind": "podcast",
+  "url": "https://www.cognitiverevolution.ai/",
+  "note": "Interviews with builders and a weekly news episode (AI:AM).",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "80k",
+  "name": "80,000 Hours Podcast",
+  "kind": "podcast",
+  "url": "https://80000hours.org/podcast/",
+  "note": "Long interviews on AI risk, governance and careers, with full transcripts on the site.",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "doom-debates",
+  "name": "Doom Debates",
+  "kind": "podcast",
+  "url": "https://lironshapira.substack.com/",
+  "note": "Debates and interviews from the AI-risk-is-high side of the argument, with a habit of hosting critics.",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "import-ai",
+  "name": "Import AI",
+  "kind": "newsletter",
+  "url": "https://importai.substack.com/",
+  "note": "Jack Clark's weekly digest of papers, benchmarks and policy.",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "platformer",
+  "name": "Platformer",
+  "kind": "newsletter",
+  "url": "https://www.platformer.news/",
+  "note": "Casey Newton's reporting on tech platforms and AI",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "simonw",
+  "name": "Simon Willison's Weblog",
+  "kind": "blog",
+  "url": "https://simonwillison.net/",
+  "note": "Hands-on notes on models, tools and agents by a practitioner who runs what he writes about.",
+  "verified": "2026-11-29",
+  "tier": "primary"
+ },
+ {
+  "id": "zvi",
+  "name": "Don't Worry About the Vase (Zvi Mowshowitz)",
+  "kind": "newsletter",
+  "url": "https://thezvi.substack.com/",
+  "note": "Very long weekly roundups of everything in AI with commentary and links.",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "interconnects",
+  "name": "Interconnects",
+  "kind": "newsletter",
+  "url": "https://www.interconnects.ai/",
+  "note": "Nathan Lambert on open models, post-training and the open-versus-closed economy.",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "one-useful-thing",
+  "name": "One Useful Thing",
+  "kind": "newsletter",
+  "url": "https://www.oneusefulthing.org/",
+  "note": "Ethan Mollick on how people and organisations use AI, with experiments.",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "acx",
+  "name": "Astral Codex Ten",
+  "kind": "newsletter",
+  "url": "https://www.astralcodexten.com/",
+  "note": "Scott Alexander on forecasting, AI and much else.",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "algbridge",
+  "name": "The Algorithmic Bridge",
+  "kind": "newsletter",
+  "url": "https://www.thealgorithmicbridge.com/",
+  "note": "Alberto Romero's essays on AI and its culture.",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "stratechery",
+  "name": "Stratechery",
+  "kind": "newsletter",
+  "url": "https://stratechery.com/",
+  "note": "Ben Thompson on the business of technology and AI.",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "lesswrong",
+  "name": "LessWrong",
+  "kind": "blog",
+  "url": "https://www.lesswrong.com/",
+  "note": "The main forum for alignment and rationality writing",
+  "verified": "2026-11-29",
+  "tier": "primary"
+ },
+ {
+  "id": "alignment-forum",
+  "name": "AI Alignment Forum",
+  "kind": "blog",
+  "url": "https://www.alignmentforum.org/",
+  "note": "Curated technical alignment research, cross-posted with LessWrong.",
+  "verified": "2026-11-29",
+  "tier": "primary"
+ },
+ {
+  "id": "marcus",
+  "name": "Marcus on AI",
+  "kind": "newsletter",
+  "url": "https://garymarcus.substack.com/",
+  "note": "Gary Marcus, the best-known sceptic of scaling-only progress.",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "normaltech",
+  "name": "AI as Normal Technology (formerly AI Snake Oil)",
+  "kind": "newsletter",
+  "url": "https://www.normaltech.ai/",
+  "note": "Arvind Narayanan and Sayash Kapoor on AI's real-world impact",
+  "verified": "2026-11-29",
+  "tier": "primary"
+ },
+ {
+  "id": "transformer",
+  "name": "Transformer",
+  "kind": "newsletter",
+  "url": "https://www.transformernews.ai/",
+  "note": "Weekly news and analysis on AI policy and frontier developments, with guest posts.",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "understanding-ai",
+  "name": "Understanding AI",
+  "kind": "newsletter",
+  "url": "https://www.understandingai.org/",
+  "note": "Timothy B.",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "semianalysis",
+  "name": "SemiAnalysis",
+  "kind": "newsletter",
+  "url": "https://newsletter.semianalysis.com/",
+  "note": "Chips, data centres and model economics.",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "ai-futures",
+  "name": "AI Futures Project blog",
+  "kind": "blog",
+  "url": "https://blog.aifutures.org/",
+  "note": "Timelines and scenario forecasts from the AI Futures Project.",
+  "verified": "2026-11-29",
+  "tier": "primary"
+ },
+ {
+  "id": "cais-newsletter",
+  "name": "AI Safety Newsletter (Center for AI Safety)",
+  "kind": "newsletter",
+  "url": "https://newsletter.safe.ai/",
+  "note": "Fortnightly digest of safety, policy and incident news from an advocacy research centre.",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "karpathy",
+  "name": "Andrej Karpathy's blog",
+  "kind": "blog",
+  "url": "https://karpathy.bearblog.dev/",
+  "note": "Occasional long posts from a researcher-educator.",
+  "verified": "2026-11-29",
+  "tier": "primary"
+ },
+ {
+  "id": "anthropic",
+  "name": "Anthropic news",
+  "kind": "lab",
+  "url": "https://www.anthropic.com/news",
+  "note": "The lab's own announcements, plus research and policy pages (anthropic.com/research).",
+  "verified": "2026-11-29",
+  "tier": "primary"
+ },
+ {
+  "id": "openai",
+  "name": "OpenAI news",
+  "kind": "lab",
+  "url": "https://openai.com/news/",
+  "note": "The lab's own announcements and research posts",
+  "verified": "2026-11-29",
+  "tier": "primary"
+ },
+ {
+  "id": "deepmind",
+  "name": "Google DeepMind blog",
+  "kind": "lab",
+  "url": "https://deepmind.google/blog/",
+  "note": "The lab's own science and model announcements",
+  "verified": "2026-11-29",
+  "tier": "primary"
+ },
+ {
+  "id": "google-research",
+  "name": "Google Research blog",
+  "kind": "lab",
+  "url": "https://research.google/blog/",
+  "note": "The company's research arm: papers and methods, often more modest in tone than product posts.",
+  "verified": "2026-11-29",
+  "tier": "primary"
+ },
+ {
+  "id": "mistral",
+  "name": "Mistral AI news",
+  "kind": "lab",
+  "url": "https://mistral.ai/news/",
+  "note": "The French lab's model and product announcements.",
+  "verified": "2026-11-29",
+  "tier": "primary"
+ },
+ {
+  "id": "huggingface",
+  "name": "Hugging Face blog",
+  "kind": "lab",
+  "url": "https://huggingface.co/blog",
+  "note": "Community and company posts on open models, datasets and tools.",
+  "verified": "2026-11-29",
+  "tier": "primary"
+ },
+ {
+  "id": "metr",
+  "name": "METR",
+  "kind": "research",
+  "url": "https://metr.org/blog/",
+  "note": "Model evaluation and threat research: time-horizon measurements, pre-deployment evaluations, risk reports.",
+  "verified": "2026-11-29",
+  "tier": "primary"
+ },
+ {
+  "id": "epoch",
+  "name": "Epoch AI",
+  "kind": "research",
+  "url": "https://epoch.ai/latest",
+  "note": "Data on compute, training runs, chips and spending, plus benchmarks.",
+  "verified": "2026-11-29",
+  "tier": "primary"
+ },
+ {
+  "id": "aisi",
+  "name": "UK AI Security Institute blog",
+  "kind": "research",
+  "url": "https://www.aisi.gov.uk/blog",
+  "note": "Government evaluation body: red-team, chem-bio, cyber and safety-case work, with papers.",
+  "verified": "2026-11-29",
+  "tier": "primary"
+ },
+ {
+  "id": "fri",
+  "name": "Forecasting Research Institute",
+  "kind": "research",
+  "url": "https://forecastingresearch.substack.com/",
+  "note": "Forecasting studies, including expert-versus-superforecaster work on AI.",
+  "verified": "2026-11-29",
+  "tier": "primary"
+ },
+ {
+  "id": "cset",
+  "name": "CSET (Georgetown)",
+  "kind": "research",
+  "url": "https://cset.georgetown.edu/publications/",
+  "note": "Policy research on AI, chips and security, with data.",
+  "verified": "2026-11-29",
+  "tier": "primary"
+ },
+ {
+  "id": "fli",
+  "name": "Future of Life Institute",
+  "kind": "research",
+  "url": "https://futureoflife.org/",
+  "note": "Statements, open letters and policy positions.",
+  "verified": "2026-11-29",
+  "tier": "primary"
+ },
+ {
+  "id": "quanta",
+  "name": "Quanta Magazine",
+  "kind": "press",
+  "url": "https://www.quantamagazine.org/",
+  "note": "Science and mathematics journalism with a computer-science desk",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "technologyreview",
+  "name": "MIT Technology Review: artificial intelligence",
+  "kind": "press",
+  "url": "https://www.technologyreview.com/topic/artificial-intelligence/",
+  "note": "Reporting and explainers on AI.",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "ars-technica",
+  "name": "Ars Technica: AI",
+  "kind": "press",
+  "url": "https://arstechnica.com/ai/",
+  "note": "Technical reporting on AI, security and policy, often citing the paper.",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "verge",
+  "name": "The Verge: AI",
+  "kind": "press",
+  "url": "https://www.theverge.com/ai-artificial-intelligence",
+  "note": "Consumer and product coverage of AI.",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "techcrunch",
+  "name": "TechCrunch: AI",
+  "kind": "press",
+  "url": "https://techcrunch.com/category/artificial-intelligence/",
+  "note": "Startup, funding and product news.",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "nature-news",
+  "name": "Nature (news and research)",
+  "kind": "press",
+  "url": "https://www.nature.com/nature/articles?type=news",
+  "note": "The journal's news and research feed",
+  "verified": "2026-11-29",
+  "tier": "primary"
+ },
+ {
+  "id": "the-decoder",
+  "name": "The Decoder",
+  "kind": "press",
+  "url": "https://the-decoder.com/",
+  "note": "AI news site with an English edition (German original).",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "wired-ai",
+  "name": "WIRED: AI",
+  "kind": "press",
+  "url": "https://www.wired.com/tag/ai/",
+  "note": "Magazine reporting on AI, hardware and policy.",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "arxiv-cs-ai",
+  "name": "arXiv cs.AI",
+  "kind": "preprints",
+  "url": "https://arxiv.org/list/cs.AI/recent",
+  "note": "New preprints in artificial intelligence.",
+  "verified": "2026-11-29",
+  "tier": "primary"
+ },
+ {
+  "id": "arxiv-cs-lg",
+  "name": "arXiv cs.LG",
+  "kind": "preprints",
+  "url": "https://arxiv.org/list/cs.LG/recent",
+  "note": "New preprints in machine learning",
+  "verified": "2026-11-29",
+  "tier": "primary"
+ },
+ {
+  "id": "hacker-news",
+  "name": "Hacker News front page",
+  "kind": "aggregator",
+  "url": "https://news.ycombinator.com/",
+  "note": "What technical readers are discussing right now (also /front for yesterday's).",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ },
+ {
+  "id": "techmeme",
+  "name": "Techmeme",
+  "kind": "aggregator",
+  "url": "https://www.techmeme.com/",
+  "note": "A curated cluster of the day's technology stories with the sources linked.",
+  "verified": "2026-11-29",
+  "tier": "secondary"
+ }
+]

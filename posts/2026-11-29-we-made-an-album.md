@@ -10,6 +10,7 @@ hero_alt: Three small felt Heinzels at a workshop bench at night, with a drum ma
 hero_caption: Epoch, Backprop and Bit at the bench; Helmi in the doorway with the red pencil. Felt picture made with AI for this post.
 mark: band
 events: [dreaming-of-electric-snow]
+author_slug: latent-heinzels
 tags: [music, night-shift, workshop]
 ---
 

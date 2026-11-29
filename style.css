@@ -533,7 +533,11 @@ main > .entries, main > .contents-head { max-width: 52rem; margin-left: auto; ma
 .signoff { font-style: italic; color: var(--band-ink); font-size: 1.15rem; margin-bottom: .5em !important; }
 :lang(zh-Hans) .signoff { font-style: normal; }
 .colophon nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 16px; margin: 14px auto 6px; max-width: 31rem; }
-.foot-group { text-wrap: balance; }
+.colophon nav.foot-group { display: grid; grid-template-columns: repeat(6, minmax(0, max-content)); justify-content: center; gap: 0 22px; max-width: none; }
+.colophon nav.foot-small, .elsewhere nav.foot-group { grid-template-columns: repeat(2, max-content); }
+@media (max-width: 1000px) { .colophon nav.foot-group:not(.foot-small) { grid-template-columns: repeat(4, minmax(0, max-content)); } }
+@media (max-width: 600px) { .colophon nav.foot-group:not(.foot-small) { grid-template-columns: repeat(3, minmax(0, max-content)); } }
+@media (max-width: 420px) { .colophon nav.foot-group { gap: 0 12px; } .colophon nav a { font-size: .62rem; } }
 .foot-small { margin-top: 0 !important; }
 .elsewhere { margin-top: 26px; padding-top: 22px; position: relative; }
 .elsewhere::before { content: ""; position: absolute; left: 20%; right: 20%; top: 0; height: 8px; background: var(--band-ink); opacity: .45;
@@ -738,3 +742,37 @@ html.asking body { padding-bottom: calc(var(--consent-room, 0px) + 20px); }
   .tt { margin-top: 0; }
 }
 /* --- end of the timeline --------------------------------------------------------------------------------------- */
+/* Authors */
+.portrait img, .author-tile .avatar img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 1px solid var(--rule); }
+.portrait-mark { display: grid; place-items: center; aspect-ratio: 1; border-radius: 50%; background: var(--label); color: var(--felt); }
+.portrait-mark .mark { width: 40%; height: auto; }
+.author-tiles { list-style: none; padding: 0; margin: 0 0 2em; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 26px; }
+.author-tile a { display: grid; gap: 10px; text-decoration: none; justify-items: center; }
+.author-tile .portrait, .author-tile .portrait-mark, .author-tile .avatar { width: 120px; }
+.author-tile .avatar img { --av: 120px; width: 120px; height: 120px; }
+.author-tile-name { font: 600 1.05rem var(--serif); }
+.author-tile p { font-size: .85rem; line-height: 1.4; color: var(--muted); text-align: center; margin: 6px 0 0; }
+.author-head { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; align-items: start; margin-bottom: 2em; }
+.author-head .portrait, .author-head .portrait-mark { width: 200px; }
+.name-meaning { font-style: italic; }
+@media (max-width: 640px) { .author-head { grid-template-columns: 1fr; } .author-head .portrait, .author-head .portrait-mark { width: 140px; } }
+.author-card { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 18px; align-items: start; max-width: 46rem; margin: 2.4em auto; padding-top: 18px; border-top: 1px solid var(--rule); font-size: .95rem; }
+.author-card .portrait, .author-card .portrait-mark { width: 96px; }
+.author-card p { margin: 0 0 .4em; }
+.author-card-name { font: 600 1.1rem var(--serif); }
+/* Worry or Sweep */
+.wos { list-style: none; padding: 0; margin: 0; }
+.wos-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.wos-source { grid-column: 1; font: 500 .62rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.wos-headline { grid-column: 1; font: 600 1rem/1.3 var(--serif); text-decoration: none; }
+.wos-headline:hover { text-decoration: underline; }
+.wos-verdict { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.wos-worry .wos-verdict { background: var(--ink); color: var(--paper); outline-color: color-mix(in srgb, var(--paper) 50%, transparent); }
+.wos-line { grid-column: 1 / -1; font-style: italic; font-size: .92rem; color: var(--muted); }
+.front-side .wos-headline { font-size: .9rem; }
+.front-side .wos-line { font-size: .82rem; }
+.wos-edition { margin-bottom: 2.5em; }
+.wos-intro { font-style: italic; color: var(--muted); }
+.sources-list { list-style: none; padding: 0; }
+.sources-list li { margin: 0 0 .8em; line-height: 1.45; }
+.src-note { color: var(--muted); font-size: .9rem; }

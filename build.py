@@ -40,6 +40,7 @@ REQUIRED = frozenset({"title", "description", "date", "author", "byline", "tags"
 RESERVED = frozenset(
     {*LANGS, "tags", "posts", "pages", "parts", "images", "about", "rubric", "scorecard", "feed.xml"}
     | {"letters", "corrections", "worry-or-sweep", "privacy", "imprint", "timeline", "data", "tools"}
+    | {"the-box", "sources", "authors"}
 )
 MAX_TAGS = 3
 # The threshold to print: each judge's total, "grounded" from both, and every criterion.
@@ -193,6 +194,7 @@ class Post:
     tags: list[str]
     mark: str
     hero: str
+    author_slug: str
     events: list[str] = field(default_factory=list)  # timeline event ids the post covers (frontmatter `events:`)
     versions: dict[str, Version] = field(default_factory=dict)
 
@@ -279,6 +281,7 @@ def load_post(path: Path, vocabulary: dict[str, Tag], chrome: dict[str, dict[str
         mark=meta.get("mark", "hat"),
         hero=meta.get("hero", ""),
         events=[e.strip() for e in meta.get("events", "").strip("[]").split(",") if e.strip()],
+        author_slug=meta.get("author_slug", ""),
     )
     if post.mark not in MARKS:
         fail(where, f"mark {post.mark!r}; known marks: {', '.join(MARKS)}")
@@ -471,6 +474,7 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
         ("/letters/", t["letters"]),
         ("/timeline/", t["timeline"]),
         ("/worry-or-sweep/", t["worry_title"]),
+        ("/authors/", t["authors"]),
         ("/scorecard/", t["scorecard"]),
         ("/about/", t["about"]),
     ]
@@ -564,12 +568,14 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
     <p>{TITLE}. {esc(t["tagline"])}</p>
     <nav class="foot-group" aria-label="{esc(t["footer_blog"])}">
       <a href="{prefix(ctx.lang)}/">{esc(t["latest"])}</a>
+      <a href="{prefix(ctx.lang)}/timeline/">{esc(t["timeline"])}</a>
       <a href="{prefix(ctx.lang)}/worry-or-sweep/">{esc(t["worry_title"])}</a>
       <a href="{prefix(ctx.lang)}/letters/">{esc(t["letters"])}</a>
-      <a href="{prefix(ctx.lang)}/the-box/">{esc(t["the_box_title"])}</a>
+      <a href="{prefix(ctx.lang)}/authors/">{esc(t["authors"])}</a>
       <a href="{prefix(ctx.lang)}/scorecard/">{esc(t["scorecard"])}</a>
       <a href="{prefix(ctx.lang)}/rubric/">{esc(t["rubric"])}</a>
       <a href="{prefix(ctx.lang)}/about/">{esc(t["about"])}</a>
+      <a href="{prefix(ctx.lang)}/sources/">{esc(t["sources_title"])}</a>
       <a href="{prefix(ctx.lang)}/tags/">{esc(t["tags"])}</a>
       <a href="{prefix(ctx.lang)}/feed.xml">{esc(t["feed"])}</a>
     </nav>
@@ -613,7 +619,7 @@ def entry(ctx: Ctx, p: Post) -> str:
     <div class="entry-text">
       <h3 class="entry-title"><a href="{p.path(ctx.lang)}">{esc(v.title)}</a></h3>
       <p class="entry-desc">{esc(v.description)}</p>
-      <p class="entry-author">{marks(p)}<span>{esc(v.author)}</span></p>
+      <p class="entry-author">{marks(p)}<span>{author_link(ctx, p, v.author)}</span></p>
       <div class="entry-meta">{chips(ctx, p.tags)}{judges_means(p.slug)}</div>
     </div>
     <a class="entry-picture" href="{p.path(ctx.lang)}" tabindex="-1" aria-hidden="true">{square(p, v.hero_alt)}</a>
@@ -631,7 +637,7 @@ def lead(ctx: Ctx, p: Post) -> str:
     <time class="meta" datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time>{chips(ctx, p.tags)}
     {judges_means(p.slug)}</p>
   <h2 class="lead-title"><a href="{p.path(ctx.lang)}">{esc(v.title)}</a></h2>
-  <p class="byline">{marks(p)}<span class="author">{esc(v.author)}</span></p>
+  <p class="byline">{marks(p)}<span class="author">{author_link(ctx, p, v.author)}</span></p>
   <a class="lead-picture" href="{p.path(ctx.lang)}" tabindex="-1" aria-hidden="true">
     {picture(p, v.hero_alt, "hero-picture", "(min-width: 1100px) 1040px, 100vw")}</a>
   <div class="lead-text">
@@ -685,7 +691,10 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
     {scores.quality_panel(CARD, published, labels(ctx), extras)}
     {rolling(ctx, "letters", "/letters/", "letters_empty")}
     {rolling_corrections(ctx)}
-    {rolling(ctx, "worry_title", "/worry-or-sweep/", "worry_empty")}
+    <section class="rolling" aria-label="{esc(ctx.t["worry_title"])}">
+      <h2 class="frame-head"><a href="{prefix(ctx.lang)}/worry-or-sweep/">{esc(ctx.t["worry_title"])}</a></h2>
+      {wos_rows(ctx, max(WOS, key=lambda e: e["date"])) if WOS else esc(ctx.t["worry_empty"])}
+    </section>
   </aside>
 </div>
 </main>"""
@@ -714,6 +723,150 @@ def rolling_corrections(ctx: Ctx) -> str:
 
 
 CARD = scores.load(ROOT / "scorecard.yaml")
+AUTHORS = {a["slug"]: a for a in json.loads((ROOT / "authors.yaml").read_text(encoding="utf-8"))}
+WOS = json.loads((ROOT / "worry-or-sweep.yaml").read_text(encoding="utf-8"))
+SOURCES = json.loads((ROOT / "sources.yaml").read_text(encoding="utf-8"))
+
+
+def tr(field: dict[str, str], lang: str) -> str:
+    """A translated field, falling back to English."""
+    return field.get(lang) or field["en"]
+
+
+def author_link(ctx: Ctx, p: Post, text: str) -> str:
+    """The byline, linked to the author's page when there is one."""
+    if p.author_slug in AUTHORS:
+        return f'<a href="{prefix(ctx.lang)}/authors/{p.author_slug}/">{esc(text)}</a>'
+    return esc(text)
+
+
+def portrait(a: dict[str, object], size: int = 120) -> str:
+    """An author's felt portrait, or the felt mark when there is none."""
+    name = str(a["portrait"])
+    if not name:
+        return f'<span class="portrait-mark">{mark_svg(part(MARKS[str(a["mark"])][0][0]), str(a["name"]))}</span>'
+    return (
+        f'<picture class="portrait"><source type="image/webp" srcset="/images/authors/{name}.webp">'
+        f'<img src="/images/authors/{name}.jpg" width="{size}" height="{size}" alt="{esc(str(a["name"]))}" '
+        f'loading="lazy"></picture>'
+    )
+
+
+def author_card(ctx: Ctx, p: Post) -> str:
+    """The small card at the end of an article: portrait, two lines of bio, more by the author."""
+    a = AUTHORS.get(p.author_slug)
+    if not a:
+        return ""
+    bio = tr(a["bio"], ctx.lang)
+    short = " ".join(re.split(r"(?<=[.!?。])\s*", bio)[:2])
+    more = ctx.t["more_by"].replace("{name}", str(a["name"]))
+    return f"""<aside class="author-card">
+  {portrait(a)}
+  <div><p class="author-card-name">{esc(str(a["name"]))}</p><p>{esc(short)}</p>
+  <p class="read-on"><a href="{prefix(ctx.lang)}/authors/{a["slug"]}/">{esc(more)}</a></p></div>
+</aside>"""
+
+
+def authors_index(ctx: Ctx) -> str:
+    """Every author as a card, and the critics apart."""
+    t = ctx.t
+    cards = "".join(
+        f'<li class="author-tile"><a href="{prefix(ctx.lang)}/authors/{a["slug"]}/">{portrait(a)}'
+        f'<span class="author-tile-name">{esc(str(a["name"]))}</span></a>'
+        f"<p>{esc(tr(a['name_meaning'], ctx.lang))}</p></li>"
+        for a in AUTHORS.values()
+    )
+    critics = (
+        f'<li class="author-tile"><a href="{prefix(ctx.lang)}/the-box/">{scores.avatar("precision", 120)}'
+        f'<span class="author-tile-name">{esc(t["role_precision"])}</span></a></li>'
+        f'<li class="author-tile"><a href="{prefix(ctx.lang)}/the-box/">{scores.avatar("recall", 120)}'
+        f'<span class="author-tile-name">{esc(t["role_recall"])}</span></a></li>'
+    )
+    inner = f"""<ul class="author-tiles">{cards}</ul>
+<h2>{esc(t["the_critics"])}</h2>
+<ul class="author-tiles">{critics}</ul>"""
+    return simple_page(ctx, Head(t["authors"], t["authors_intro"], "/authors/"), t["authors_intro"], inner)
+
+
+def author_page(ctx: Ctx, a: dict[str, object], posts: list[Post]) -> str:
+    """One author: portrait, what the name means, a short bio, and the articles."""
+    t = ctx.t
+    slugs = {a["slug"], *a.get("members", [])}
+    mine = [
+        p
+        for p in posts
+        if p.author_slug in slugs
+        or (
+            a["slug"] in AUTHORS
+            and p.author_slug == "latent-heinzels"
+            and a["slug"] in AUTHORS["latent-heinzels"].get("members", [])
+        )
+    ]
+    items = "\n".join(entry(ctx, p) for p in mine)
+    members = ""
+    if a.get("members"):
+        links = ", ".join(
+            f'<a href="{prefix(ctx.lang)}/authors/{m}/">{esc(str(AUTHORS[m]["name"]))}</a>' for m in a["members"]
+        )
+        members = f'<p><b>{esc(t["members"])}:</b> {links}. <a href="{BAND}/">latent-heinzels.heinzel.team</a></p>'
+    listing = f'<ol class="entries">{items}</ol>' if mine else f'<p class="empty">{esc(t["no_posts"])}</p>'
+    inner = f"""<div class="author-head">{portrait(a, 200)}
+<div><p class="frame-head">{esc(t["name_means"])}</p><p class="name-meaning">{esc(tr(a["name_meaning"], ctx.lang))}</p>
+<p>{esc(tr(a["bio"], ctx.lang))}</p>{members}</div></div>
+<h2 class="contents-head">{esc(t["articles_by"])}</h2>
+{listing}"""
+    head = Head(str(a["name"]), tr(a["bio"], ctx.lang), f"/authors/{a['slug']}/")
+    return simple_page(ctx, head, "", inner)
+
+
+def wos_rows(ctx: Ctx, edition: dict[str, object], limit: int = 0) -> str:
+    """One edition of Worry or Sweep as a small scoreboard."""
+    rows = []
+    for e in edition["entries"][: limit or None]:
+        verdict = ctx.t[e["verdict"]]
+        rows.append(
+            f'<li class="wos-row wos-{e["verdict"]}"><span class="wos-source">{esc(e["source"])} · '
+            f"{long_date(date.fromisoformat(e['date']), ctx.lang)}</span>"
+            f'<a class="wos-headline" href="{esc(e["url"])}" rel="noopener" lang="en">{esc(e["headline"])}</a>'
+            f'<span class="chip wos-verdict">{esc(verdict)}</span>'
+            f'<span class="wos-line">{esc(tr(e["line"], ctx.lang))}</span></li>'
+        )
+    return f'<ol class="wos">{"".join(rows)}</ol>'
+
+
+def wos_page(ctx: Ctx) -> str:
+    """Every edition of Worry or Sweep, newest first."""
+    t = ctx.t
+    editions = "".join(
+        f'<section class="wos-edition"><h2>{long_date(date.fromisoformat(ed["date"]), ctx.lang)}</h2>'
+        f'<p class="wos-intro">{esc(tr(ed["intro"], ctx.lang))}</p>{wos_rows(ctx, ed)}'
+        f'<p class="meta"><a href="{prefix(ctx.lang)}/authors/the-crab/">{esc(t["wos_by"])}</a> · '
+        f'<a href="{prefix(ctx.lang)}/sources/">{esc(t["sources_title"])}</a></p></section>'
+        for ed in sorted(WOS, key=lambda e: e["date"], reverse=True)
+    )
+    head = Head(t["worry_title"], t["worry_intro"], "/worry-or-sweep/")
+    return simple_page(ctx, head, t["worry_intro"], editions)
+
+
+def sources_page(ctx: Ctx) -> str:
+    """What we read: the verified sources, grouped by kind."""
+    t = ctx.t
+    groups = []
+    for kind in ("lab", "research", "preprints", "newsletter", "blog", "podcast", "press", "aggregator"):
+        items = [s for s in SOURCES if s["kind"] == kind]
+        if not items:
+            continue
+        rows = "".join(
+            f'<li><a href="{esc(s["url"])}" rel="noopener">{esc(s["name"])}</a> '
+            f'<span class="src-note" lang="en">{esc(s["note"])}</span> '
+            f'<span class="meta">{esc(t["verified_on"].replace("{date}", s["verified"]))}</span></li>'
+            for s in items
+        )
+        groups.append(f'<h2>{esc(t["kind_" + kind])}</h2><ul class="sources-list">{rows}</ul>')
+    head = Head(t["sources_title"], t["sources_intro"], "/sources/")
+    return simple_page(ctx, head, t["sources_intro"], "".join(groups))
+
+
 TAKES = json.loads((ROOT / "box.yaml").read_text(encoding="utf-8"))
 CORRECTIONS = json.loads((ROOT / "corrections.yaml").read_text(encoding="utf-8"))
 
@@ -728,9 +881,7 @@ def labels(ctx: Ctx) -> dict[str, str]:
     }
 
 
-TIMELINE = timeline.load(
-    ROOT / "data" / "timeline.yaml", {b["slug"] for b in read_blocks(ROOT / "tags.yaml")}, fail
-)
+TIMELINE = timeline.load(ROOT / "data" / "timeline.yaml", {b["slug"] for b in read_blocks(ROOT / "tags.yaml")}, fail)
 
 
 def link_timeline(posts: list[Post], lang: str = "en") -> None:
@@ -742,7 +893,9 @@ def link_timeline(posts: list[Post], lang: str = "en") -> None:
             fail(f"posts/{p.date.isoformat()}-{p.slug}.md", f"events: no timeline event {', '.join(unknown)}")
     for event in TIMELINE.events:
         event.posts = [
-            (p.path(lang), p.versions[lang if lang in p.versions else "en"].title) for p in posts if event.id in p.events
+            (p.path(lang), p.versions[lang if lang in p.versions else "en"].title)
+            for p in posts
+            if event.id in p.events
         ]
 
 
@@ -827,7 +980,7 @@ def post_page(ctx: Ctx, p: Post) -> str:
 <article class="post">
   <header class="post-head">
     <h1 class="post-title">{esc(v.title)}</h1>
-    <p class="byline">{marks(p)}<span class="author">{esc(v.author)}</span></p>
+    <p class="byline">{marks(p)}<span class="author">{author_link(ctx, p, v.author)}</span></p>
     <p class="affiliation">{esc(v.byline)}</p>
     <p class="post-meta"><time class="meta" datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time></p>
     {chips(ctx, p.tags)}
@@ -844,6 +997,7 @@ def post_page(ctx: Ctx, p: Post) -> str:
     </div>
   </div>
   {frame_box(ctx, v, "k_remember", "frame remember")}
+  {author_card(ctx, p)}
   {scores.box(CARD, p.slug, labels(ctx), ctx.lang)}
   <footer class="endmatter">
     {frame_box(ctx, v, "k_terms", "frame terms")}
@@ -1116,7 +1270,7 @@ def critic(t: dict[str, str], role: str) -> str:
     """One critic's portrait and introduction."""
     return (
         f'<div class="critic">{scores.avatar(role, 96)}<h2>{esc(t["role_" + role])}</h2>'
-        f'<p>{esc(t["the_box_" + role])}</p></div>'
+        f"<p>{esc(t['the_box_' + role])}</p></div>"
     )
 
 
@@ -1265,12 +1419,15 @@ def main() -> None:
         ("/corrections/", ""),
         ("/worry-or-sweep/", ""),
         ("/the-box/", ""),
+        ("/sources/", ""),
+        ("/authors/", ""),
         ("/privacy/", ""),
         ("/imprint/", ""),
         ("/timeline/", TIMELINE.events[-1].date.isoformat() if TIMELINE.events else ""),
     ]
     rests += [(f"/{p.slug}/", p.date.isoformat()) for p in posts]
     rests += [(f"/tags/{t}/", "") for t in vocabulary]
+    rests += [(f"/authors/{a}/", "") for a in AUTHORS]
     for lang in LIVE:
         ctx = Ctx(lang=lang, t=chrome[lang], tags=vocabulary)
         pre = prefix(lang)
@@ -1292,6 +1449,11 @@ def main() -> None:
             head = Head(ctx.t[key], ctx.t[intro], f"/{path}/")
             write(f"{pre}/{path}/index.html", simple_page(ctx, head, ctx.t[intro], inner))
         write(f"{pre}/the-box/index.html", the_box_page(ctx))
+        write(f"{pre}/worry-or-sweep/index.html", wos_page(ctx))
+        write(f"{pre}/sources/index.html", sources_page(ctx))
+        write(f"{pre}/authors/index.html", authors_index(ctx))
+        for a in AUTHORS.values():
+            write(f"{pre}/authors/{a['slug']}/index.html", author_page(ctx, a, posts))
         for name in ("privacy", "imprint"):
             write(f"{pre}/{name}/index.html", legal_page(ctx, name))
         for tag in vocabulary.values():
