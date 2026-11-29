@@ -1,0 +1,127 @@
+/* The Heinzel Blog: ink on paper, one column, nothing to look at but the text and its pictures. */
+:root {
+  --paper: #faf8f3;
+  --ink: #1b1d1c;
+  --muted: #5a605c;
+  --rule: #d6d3ca;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --measure: 38rem;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #18231e;
+    --ink: #e9ede5;
+    --muted: #b4c3b5;
+    --rule: #405347;
+  }
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.1875rem/1.62 var(--serif);
+  font-kerning: normal;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  padding: 0 max(20px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(20px, env(safe-area-inset-left));
+}
+@media (min-width: 720px) { body { font-size: 1.25rem; } }
+.masthead, main, .colophon { max-width: var(--measure); margin: 0 auto; }
+
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--muted); text-underline-offset: .18em; }
+a:hover { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.skip { position: absolute; left: -999em; }
+.skip:focus { left: 20px; top: 12px; background: var(--paper); padding: 4px 8px; }
+
+.meta, .colophon nav, .colophon .fine, .masthead-title, .entry-author, .back, .contents-head, .post-body .references-head {
+  font-family: var(--sans);
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.meta { color: var(--muted); margin: 0; }
+
+/* Masthead */
+.masthead { padding: 28px 0 14px; border-bottom: 1px solid var(--rule); text-align: center; }
+.masthead-title { margin: 0; text-decoration: none; }
+a.masthead-title:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.masthead-home { padding: 64px 0 28px; }
+.masthead-home .masthead-title {
+  font: 400 2.4rem/1.15 var(--serif);
+  letter-spacing: .01em;
+  text-transform: none;
+}
+.masthead-tagline { margin: .6em 0 0; font-style: italic; color: var(--muted); font-size: 1rem; }
+
+main { padding: 48px 0 72px; }
+
+/* Front page: a table of contents */
+.contents-head { color: var(--muted); margin: 0 0 8px; }
+.entries { list-style: none; margin: 0; padding: 0; }
+.entry { padding: 24px 0 26px; border-top: 1px solid var(--rule); }
+.entry:last-child { border-bottom: 1px solid var(--rule); }
+.entry-title { font: 400 1.5rem/1.25 var(--serif); margin: .3em 0 .25em; }
+.entry-title a { text-decoration: none; }
+.entry-title a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.entry-author { margin: 0 0 .5em; letter-spacing: .08em; }
+.entry-desc { margin: 0; font-style: italic; color: var(--muted); }
+
+/* A post, set like a paper */
+.post-head { text-align: center; padding-bottom: 28px; margin-bottom: 36px; border-bottom: 1px solid var(--rule); }
+.post-title { font: 400 2.1rem/1.18 var(--serif); margin: .2em 0 .6em; text-wrap: balance; }
+.byline { margin: 0; font-variant-caps: small-caps; letter-spacing: .04em; font-size: 1.05rem; }
+.affiliation { margin: .15em 0 .9em; font-style: italic; color: var(--muted); font-size: .95rem; }
+.standfirst {
+  margin: 1.6em auto 0;
+  max-width: 30rem;
+  text-align: left;
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.55;
+  hyphens: auto;
+}
+.post-body { hyphens: auto; overflow-wrap: break-word; }
+.post-body p { margin: 0 0 1em; }
+.post-body h2 { font: 600 1.05rem/1.3 var(--serif); letter-spacing: .01em; margin: 2.2em 0 .7em; }
+.post-body h3 { font: italic 400 1rem/1.3 var(--serif); margin: 1.8em 0 .6em; }
+.post-body ul, .post-body ol { padding-left: 1.3em; margin: 0 0 1em; }
+.post-body li { margin: 0 0 .35em; }
+.post-body blockquote { margin: 1.2em 0; padding: 0 0 0 1em; border-left: 1px solid var(--rule); color: var(--muted); }
+.post-body hr { border: 0; border-top: 1px solid var(--rule); margin: 2em 0; }
+.post-body code { font-size: .88em; }
+
+/* Pictures and films: full column width, thin rule, small italic caption. The only colour on a page. */
+.post-body img, .post-body video { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+.post-body figure { margin: 1.8em 0; }
+.post-body figcaption { margin-top: .5em; font-style: italic; font-size: .85rem; color: var(--muted); line-height: 1.45; }
+
+/* Sources as a numbered reference list */
+.post-body .references-head { color: var(--muted); margin: 3em 0 .8em; padding-top: 1.4em; border-top: 1px solid var(--rule); }
+.references { list-style: none; counter-reset: ref; padding: 0; font-size: .85rem; line-height: 1.5; }
+.references li { counter-increment: ref; position: relative; padding-left: 2.4em; margin: 0 0 .7em; }
+.references li::before { content: "[" counter(ref) "]"; position: absolute; left: 0; color: var(--muted); font-variant-numeric: lining-nums tabular-nums; }
+
+.back { margin: 48px 0 0; text-align: center; }
+.back a { display: inline-block; padding: 12px 4px; }
+
+/* Colophon */
+.colophon { border-top: 1px solid var(--rule); padding: 22px 0 40px; color: var(--muted); text-align: center; line-height: 1.8; font-size: .95rem; font-style: italic; }
+.colophon nav, .colophon .fine { font-style: normal; }
+.colophon p { margin: 0; }
+.colophon nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 22px; margin: 8px 0; }
+.colophon nav a { display: inline-block; padding: 10px 2px; color: var(--ink); }
+
+@media (max-width: 480px) {
+  .masthead-home { padding-top: 44px; }
+  .masthead-home .masthead-title { font-size: 2rem; }
+  .post-title { font-size: 1.75rem; }
+  main { padding-top: 36px; }
+}
+@media print {
+  .colophon nav, .back, .skip { display: none; }
+}
