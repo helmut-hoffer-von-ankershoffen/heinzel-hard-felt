@@ -120,14 +120,16 @@ a:hover { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
 .sitenav { display: flex; flex-wrap: wrap; gap: 0 4px; }
 .sitenav a { font: 600 .7rem var(--sans); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: 9px 8px 8px; color: var(--ink); }
 .sitenav a:first-child { padding-left: 0; }
-.sitenav a[aria-current="page"], .sitenav a:hover { box-shadow: inset 0 -2px 0 var(--ink); }
+.sitenav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--ink); }
+/* Hover only where a pointer can hover: on touch screens a tapped link keeps :hover and would look like a second current page. */
+@media (hover: hover) { .sitenav a:hover { box-shadow: inset 0 -2px 0 var(--ink); } }
 .masthead-tools { display: flex; align-items: center; gap: 6px; }
 .langs { display: flex; gap: 2px; font-family: var(--sans); }
 .langs a { display: inline-block; padding: 8px 7px; text-decoration: none; color: var(--muted); }
 .langs a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -1px 0 var(--ink); }
 .theme-switch { display: none; width: 40px; height: 40px; padding: 8px; border: 0; background: none; color: var(--felt); cursor: pointer; border-radius: 50%; }
 .js .theme-switch { display: inline-block; }
-.theme-switch:hover { background: var(--label); }
+@media (hover: hover) { .theme-switch:hover { background: var(--label); } }
 .theme-icon { width: 24px; height: 24px; display: block; fill: currentColor; stroke: currentColor; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
 .theme-switch:hover .theme-icon { transform: rotate(-20deg); }
 .theme-icon .rays { fill: none; stroke-width: 2; stroke-linecap: round; }
@@ -695,7 +697,7 @@ html.asking body { padding-bottom: calc(var(--consent-room, 0px) + 20px); }
   display: inline; padding: 0; margin: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
   text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .18em; transition: text-decoration-color .2s ease;
 }
-.tl-toggle:hover { text-decoration-color: var(--ink); }
+@media (hover: hover) { .tl-toggle:hover { text-decoration-color: var(--ink); } }
 .tl-toggle::before { content: "+"; display: inline-block; width: 1.05em; margin-left: -1.05em; font: 400 1rem var(--sans); color: var(--muted); transition: transform .25s ease; }
 .tl-js .tl-body { padding-left: 1.05em; }
 .is-open .tl-toggle::before { transform: rotate(45deg); }
@@ -982,7 +984,7 @@ th .avatar img { --av: 32px; }
 .tl-row-tags { margin: 0 0 14px; }
 .tl-row-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 5px 0 0; padding: 0; list-style: none; }
 .tl-row-chips .chip { font-size: .6rem; padding: 3px 7px 2px; }
-.tl-chip:hover { text-decoration: underline; }
+@media (hover: hover) { .tl-chip:hover { text-decoration: underline; } }
 .tl.is-filtered .ov-dot:not(.is-off) { fill: var(--ink); }
 .tt-tag { display: inline-block; margin-top: 6px; font-size: .58rem; padding: 3px 7px 2px; }
 .tl-tag-list { list-style: none; padding: 0; margin: 0 0 1.4em; }
