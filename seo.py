@@ -304,3 +304,60 @@ def ld_script(data: dict[str, object]) -> str:
     """A JSON-LD block; `<` is escaped so the text cannot end the script element."""
     text = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     return f'<script type="application/ld+json">{text}</script>'
+
+
+# --- The publication's own name ----------------------------------------------------------------------------------
+
+BAND_NAME = re.compile(r"latent[\s_-]*heinzels", re.IGNORECASE)
+# Where the band is named on purpose in the imprint: its pictures, characters, names and music keep their rights.
+BAND_ALLOWED = (
+    "the characters, names and music of Latent Heinzels",
+    "die Figuren, Namen und die Musik von Latent Heinzels",
+    "les personnages, les noms et la musique de Latent Heinzels",
+    "以及 Latent Heinzels 的角色、名称和音乐",
+)
+
+
+def _meta(text: str, attr: str, name: str) -> list[str]:
+    return re.findall(rf'<meta {attr}="{re.escape(name)}" content="([^"]*)"', text)
+
+
+def _identity_head(rel: str, text: str, title: str, fail: Callable[[str, str], None]) -> None:
+    """The title suffix, og:site_name and the JSON-LD website and publisher carry the site's own name."""
+    page_title = re.search(r"<title>(.*?)</title>", text, re.DOTALL)
+    if page_title and not (page_title.group(1).endswith(f" {title}") or page_title.group(1).startswith(f"{title} ")):
+        fail(rel, f"<title> does not carry the site's name {title!r}")
+    for value in _meta(text, "property", "og:site_name") + _meta(text, "name", "application-name"):
+        if value != title:
+            fail(rel, f"og:site_name or application-name is {value!r}, not {title!r}")
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.DOTALL):
+        for node in _nodes(json.loads(block)):
+            if node.get("@type") in {"WebSite", "Organization"} and node.get("name") != title:
+                fail(rel, f"JSON-LD {node.get('@type')} name is {node.get('name')!r}, not {title!r}")
+
+
+def check_identity(rel: str, text: str, title: str, fail: Callable[[str, str], None]) -> None:
+    """Check that the site's own name is Hard Felt wherever the publication names itself.
+
+    That is the title suffix, og:site_name, the JSON-LD publisher and website, the footer's own lines, the imprint
+    and the privacy notice. The band, Latent Heinzels, appears there only in the allowed places: the imprint's
+    rights note (BAND_ALLOWED) and the footer's link under "elsewhere".
+    """
+    _identity_head(rel, text, title, fail)
+    footer = re.search(r'<footer class="colophon">(.*?)<div class="elsewhere">', text, re.DOTALL)
+    parts = [("the footer's own lines", footer.group(1) if footer else "")]
+    if re.search(r"/(imprint|privacy)/index\.html$", rel):
+        main = re.search(r'<main id="main">(.*?)</main>', text, re.DOTALL)
+        body = main.group(1) if main else ""
+        for allowed in BAND_ALLOWED:
+            body = body.replace(allowed, "")
+        parts.append(("the imprint or privacy notice", body))
+    for where, value in parts:
+        if BAND_NAME.search(value):
+            fail(rel, f"{where} names Latent Heinzels where the publication's own name, {title}, belongs")
+
+
+def check_named(rel: str, name: str, title: str, fail: Callable[[str, str], None]) -> None:
+    """A feed's title or the manifest's name: exactly the site's name."""
+    if name != title:
+        fail(rel, f"the site's name here is {name!r}, not {title!r}")

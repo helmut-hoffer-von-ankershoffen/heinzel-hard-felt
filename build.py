@@ -1978,6 +1978,7 @@ def write(rel: str, text: str) -> None:
         lang = next((x for x in LIVE if x != "en" and rel.startswith(f"/{x}/")), "en")
         home = rel == f"{prefix(lang)}/index.html"
         SEEN.append(seo.check_page(rel, text, HTML_LANG[lang], seo.Target(SITE, fail), home=home))
+        seo.check_identity(rel, text, TITLE, fail)
     if rel.endswith(".html"):
         check_avatars(rel, text)
         wrong = dated.ascending(text)
@@ -2108,6 +2109,8 @@ def write_manifest() -> None:
             for s in (192, 512)
         ],
     }
+    for key in ("name", "short_name"):
+        seo.check_named("site.webmanifest", str(manifest[key]), TITLE, fail)
     write("/site.webmanifest", json.dumps(manifest, indent=1) + "\n")
 
 
@@ -2161,6 +2164,8 @@ def main() -> None:
     for lang in LIVE:
         rel = f"{prefix(lang)}/feed.xml"
         seo.check_feed(rel, (ROOT / rel.lstrip("/")).read_text(encoding="utf-8"), SITE, fail)
+        feed_title = re.search(r"<title>(.*?)</title>", (ROOT / rel.lstrip("/")).read_text(encoding="utf-8"))
+        seo.check_named(rel, feed_title.group(1) if feed_title else "", TITLE, fail)
     write_doom_data()
     write("/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     write("/CNAME", "hard-felt.heinzel.team\n")
