@@ -1,6 +1,7 @@
 // The timeline, made explorable: tag toggles, a text filter, folding, keys, deep links and the current month on the
-// overview. Without this script the page is a complete list and the overview's months are plain links. No
-// libraries, nothing fetched, nothing stored, nothing sent anywhere.
+// overview, and the order (newest first by default; ?order=asc or the toggle turns it round, and the choice is
+// remembered in this browser). Without this script the page is a complete list, newest first, and the overview's
+// months are plain links. No libraries, nothing fetched, nothing sent anywhere.
 (() => {
   const root = document.querySelector(".tl");
   if (!root) return;
@@ -56,6 +57,42 @@
   root.classList.add("tl-js");
 
   const state = { tags: new Set(), words: [], covered: false };
+
+  // Order: the list is built newest first; turning it round reverses years, months and events in place.
+  const list = root.querySelector(".tl-list");
+  const orderButtons = [...root.querySelectorAll(".tl-order")];
+  let order = "desc";
+  function flip() {
+    for (const y of [...list.querySelectorAll(":scope > .tl-year")].reverse()) list.append(y);
+    for (const y of years) for (const m of [...y.querySelectorAll(":scope > .tl-month")].reverse()) y.append(m);
+    for (const ol of root.querySelectorAll(".tl-events")) for (const li of [...ol.children].reverse()) ol.append(li);
+    events.reverse();
+    months.reverse();
+  }
+  function setOrder(next, remember) {
+    if (next !== "asc") next = "desc";
+    if (next !== order) {
+      flip();
+      order = next;
+    }
+    for (const b of orderButtons) b.setAttribute("aria-pressed", String(b.dataset.order === order));
+    if (!remember) return;
+    try {
+      localStorage.setItem("hardfelt-tl-order", order);
+    } catch (e) {}
+    const url = new URL(location.href);
+    if (order === "asc") url.searchParams.set("order", "asc");
+    else url.searchParams.delete("order");
+    history.replaceState(history.state, "", url);
+  }
+  for (const b of orderButtons) b.addEventListener("click", () => setOrder(b.dataset.order, true));
+  let wanted = new URLSearchParams(location.search).get("order");
+  if (!wanted) {
+    try {
+      wanted = localStorage.getItem("hardfelt-tl-order");
+    } catch (e) {}
+  }
+  setOrder(wanted, false);
 
   function open(e, yes) {
     e.detail.hidden = !yes;

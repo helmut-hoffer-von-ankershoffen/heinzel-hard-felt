@@ -1104,13 +1104,32 @@ def link_timeline(posts: list[Post], lang: str = "en") -> None:
         ]
 
 
+TIMELINE_META = json.loads((ROOT / "data" / "timeline-meta.yaml").read_text(encoding="utf-8"))
+
+
+def scan_status(ctx: Ctx) -> str:
+    """'Last scanned: … · Latest event: … · n events', from data/timeline-meta.yaml, which the evening run writes."""
+    t, pre = ctx.t, prefix(ctx.lang)
+    if not TIMELINE.events:
+        return ""
+    scanned = date.fromisoformat(TIMELINE_META["last_scanned"])
+    latest = TIMELINE.events[-1].date
+    line = t["tl_status"].format(
+        scan=long_date(scanned, ctx.lang), latest=long_date(latest, ctx.lang), n=len(TIMELINE.events)
+    )
+    nothing = f' <span class="tl-nothing">{esc(t["tl_scan_nothing"])}</span>' if TIMELINE_META.get("added") == 0 else ""
+    return (
+        f'<p class="tl-scan meta">{esc(line)}{nothing} · <a href="{pre}/sources/">{esc(t["tl_sources_link"])} →</a></p>'
+    )
+
+
 def timeline_page(ctx: Ctx) -> str:
     """The timeline of the field: the method, the overview, the filters and the month-by-month list."""
     t, pre = ctx.t, prefix(ctx.lang)
     tl_labels = timeline.Labels(
         t=t, tag_name=lambda s: ctx.tags[s].name(ctx.lang), tag_href=lambda s: f"{pre}/tags/{s}/"
     )
-    inner = timeline.body(TIMELINE, tl_labels, ctx.lang, english_note=ctx.lang != "en")
+    inner = timeline.body(TIMELINE, tl_labels, ctx.lang, english_note=ctx.lang != "en", status=scan_status(ctx))
     body = f"""{masthead(ctx, "/timeline/", home=False)}
 <main id="main" class="tl-main">
 <header class="page-head tl-head">

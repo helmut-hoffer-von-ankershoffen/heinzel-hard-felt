@@ -19,9 +19,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable
     from pathlib import Path
 
-MONTH_NAMES = (
-    "January February March April May June July August September October November December"
-).split()
+MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 TEASER = 5
 
 
@@ -155,7 +153,7 @@ def overview(tl: Timeline, label: str, count_label: Callable[[int], str]) -> str
     return (
         f'<svg class="ov" viewBox="0 0 {W} {height}" role="group" aria-label="{esc(label)}">'
         f'<path class="ov-line" d="M{LEFT} {base}H{W - RIGHT}"/><path class="ov-base" d="M{LEFT} {base + 58.5}H{W - RIGHT}"/>'
-        f'{"".join(cols)}</svg>'
+        f"{''.join(cols)}</svg>"
     )
 
 
@@ -222,13 +220,13 @@ def event_html(e: Event, lab: Labels) -> str:
 
 
 def listing(tl: Timeline, lab: Labels) -> str:
-    """The whole list: years, months, events, oldest first, as the journey went."""
+    """The whole list: years, months, events, newest first; timeline.js can turn it round (?order=asc)."""
     t = lab.t
     by_month: dict[str, list[Event]] = {}
     for e in tl.events:
         by_month.setdefault(e.month, []).append(e)
     out, year = [], ""
-    for month in tl.months():
+    for month in reversed(tl.months()):
         y = month[:4]
         if y != year:
             if year:
@@ -239,7 +237,7 @@ def listing(tl: Timeline, lab: Labels) -> str:
             year = y
         evs = by_month.get(month, [])
         count = t["tl_events_one"] if len(evs) == 1 else t["tl_events_many"].replace("{n}", str(len(evs)))
-        items = "\n".join(event_html(e, lab) for e in evs)
+        items = "\n".join(event_html(e, lab) for e in reversed(evs))
         out.append(
             f'<section class="tl-month" id="{month}" data-month="{month}" aria-labelledby="h{month}">'
             f'<h3 class="tl-month-head" id="h{month}"><a href="#{month}">{month_label(month)}</a>'
@@ -273,6 +271,10 @@ def controls(tl: Timeline, lab: Labels) -> str:
     <ul class="chips tl-tags">{toggles}</ul>
     <button class="tl-covered-only" type="button" aria-pressed="false">{esc(t["tl_covered_only"])}</button>
   </div>
+  <div class="tl-row tl-row-order" role="group" aria-label="{esc(t["tl_order_label"])}">
+    <button class="tl-order" type="button" data-order="desc" aria-pressed="true">{esc(t["tl_newest"])}</button>
+    <button class="tl-order" type="button" data-order="asc" aria-pressed="false">{esc(t["tl_oldest"])}</button>
+  </div>
   <div class="tl-row tl-row-status">
     <p class="tl-status" aria-live="polite"></p>
     <button class="tl-clear" type="button" hidden>{esc(t["tl_clear"])}</button>
@@ -282,8 +284,8 @@ def controls(tl: Timeline, lab: Labels) -> str:
 </div>"""
 
 
-def body(tl: Timeline, lab: Labels, lang: str, english_note: bool) -> str:
-    """Everything inside the page's article: method note, overview, controls, list."""
+def body(tl: Timeline, lab: Labels, lang: str, english_note: bool, status: str = "") -> str:
+    """Everything inside the page's article: the scan status, method note, overview, controls, list."""
     t = lab.t
     count = lambda n: t["tl_events_one"] if n == 1 else t["tl_events_many"].replace("{n}", str(n))  # noqa: E731
     note = f'<p class="tl-lang-note">{esc(t["tl_english_only"])}</p>' if english_note else ""
@@ -303,6 +305,7 @@ def body(tl: Timeline, lab: Labels, lang: str, english_note: bool) -> str:
         )
     )
     return f"""<div class="tl" data-lang="{lang}" {data}>
+{status}
 <details class="tl-method" open>
   <summary>{esc(t["tl_method"])}</summary>
   {method}
@@ -323,7 +326,7 @@ def body(tl: Timeline, lab: Labels, lang: str, english_note: bool) -> str:
 
 def teaser(tl: Timeline, t: dict[str, str], pre: str) -> str:
     """The front page's strip: the last few events on a stitched line, and the way to the whole timeline."""
-    last = tl.events[-TEASER:]
+    last = list(reversed(tl.events[-TEASER:]))
     items = "".join(
         f'<li class="tt-item"><a href="{pre}/timeline/#e-{esc(e.id)}"><time datetime="{e.date.isoformat()}">'
         f'{day_label(e.date)} {e.date.year}</time><span class="tt-head">{esc(e.headline)}</span></a></li>'
@@ -331,6 +334,7 @@ def teaser(tl: Timeline, t: dict[str, str], pre: str) -> str:
     )
     return f"""<section class="tt" aria-labelledby="tt-head">
   <h2 class="frame-head tt-title" id="tt-head"><a href="{pre}/timeline/">{esc(t["tl_teaser_head"])}</a></h2>
+  <p class="tt-sub">{esc(t["tl_teaser_sub"])}</p>
   <ol class="tt-list">{items}</ol>
   <p class="read-on tt-all"><a href="{pre}/timeline/">{esc(t["tl_teaser_all"].format(n=len(tl.events)))}</a></p>
 </section>"""
@@ -339,7 +343,7 @@ def teaser(tl: Timeline, t: dict[str, str], pre: str) -> str:
 def as_json(tl: Timeline, site: str) -> str:
     """The machine-readable copy, /timeline.json, under CC BY 4.0."""
     data = {
-        "title": "Hard Felt: a timeline of the journey to the singularity",
+        "title": "Hard Felt: a timeline of humanity's journey to the singularity",
         "url": f"{site}/timeline/",
         "licence": "CC BY 4.0",
         "licence_url": "https://creativecommons.org/licenses/by/4.0/",
