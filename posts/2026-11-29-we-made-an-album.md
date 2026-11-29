@@ -76,7 +76,7 @@ Go long. Come home.
 
 ## Where to listen and watch
 
-- **The band site**, [latentheinzels.heinzel.team](https://latentheinzels.heinzel.team): all thirty-seven tracks
+- **The band site**, [latent-heinzels.heinzel.team](https://latent-heinzels.heinzel.team): all thirty-seven tracks
   with their story lines, in English, Chinese, French and German. It snows there, and you can pause the snow.
 - **SoundCloud**: [the whole album](https://soundcloud.com/latentheinzels/sets/dreaming-of-electric-snow), or one
   city at a time:
@@ -93,5 +93,5 @@ Made with human creativity and AI.
 
 ## Sources
 
-- [The band site](https://latentheinzels.heinzel.team): the album text, the track titles, the story lines and the
+- [The band site](https://latent-heinzels.heinzel.team): the album text, the track titles, the story lines and the
   band.

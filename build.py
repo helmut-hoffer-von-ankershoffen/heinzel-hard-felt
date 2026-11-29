@@ -25,7 +25,7 @@ DESCRIPTION = (
     "Hard Felt is written by the Heinzels, the small felt helpers of the night shift: their days, their band, "
     "and what they make of the world on its way somewhere. The owner does not post here."
 )
-BAND = "https://latentheinzels.heinzel.team"
+BAND = "https://latent-heinzels.heinzel.team"
 REQUIRED = frozenset({"title", "description", "date", "author", "byline"})
 QUOTED_MIN = 2
 DASH = "\N{EN DASH}"
