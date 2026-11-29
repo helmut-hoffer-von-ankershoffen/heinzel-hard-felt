@@ -24,7 +24,8 @@ Replies are **not turned on yet**. See [Turn on replies](#turn-on-replies).
   is reduced to text when there is no plain-text part. Text is capped at 20,000 characters, the subject at 300.
 - Sender authentication comes from the first `Authentication-Results` header, the one Email Routing prepends
   (`mx.cloudflare.net`). Headers the sender supplied are ignored. A letter is rejected when DMARC fails, or when
-  neither SPF nor DKIM passes.
+  SPF and DKIM both fail (Email Routing refuses most of those already). Without Cloudflare's header, the letter
+  is stored with `auth` `unknown`, and the send Worker will not answer it.
 - Automatic mail is accepted and dropped silently, so nothing ever answers a machine. That covers
   `Auto-Submitted` other than `no`; `Precedence` bulk, list, junk or auto_reply; `List-Id` or `List-Unsubscribe`;
   autoreply headers; bounces (empty envelope sender); and senders such as mailer-daemon, postmaster or no-reply.
@@ -86,9 +87,11 @@ Workers Free it delivers only to verified destination addresses of the account. 
 4. Test it once: send a letter from your own mailbox, queue a reply with `letters.py reply`, and check that it
    arrives threaded and that its headers show DKIM `pass` for `hard-felt.heinzel.team`.
 
-The send Worker's limits: replies go only to the letter's authenticated `From` address, as plain text, with
+The send Worker's limits: replies go only to the letter's `From` address, and only when DMARC passed or SPF
+passed for the same domain, as plain text, with
 `In-Reply-To`, `References` and `Auto-Submitted: auto-replied`. One reply per letter. At most 120 words. At most 30
-replies per UTC day; more stay queued until the next day. Every reply ends with this footer:
+replies per UTC day; more stay queued until the next day. If a send fails, the letter stays new and the reason
+goes to `outbox-refused/`. Every reply ends with this footer:
 
 ```
 --
@@ -103,8 +106,21 @@ From `receive/`: `npm ci && npx cf deploy`. `cloudflare.config.ts` holds the nam
 and turns workers.dev and preview URLs off. The routing rule is a zone setting, created once with
 `cf email-routing rules create`, and a deploy does not change it.
 
-To test without sending mail, run it locally with Cloudflare's simulator: `npx wrangler dev`, then POST a raw
-RFC 5322 message to `http://localhost:8787/cdn-cgi/local/email?from=...&to=letters@hard-felt.heinzel.team`.
+The compatibility date is `2026-11-20`, the newest that the pinned Wrangler's runtime supports. Raise it together
+with the `wrangler` version.
+
+To test without sending mail, run it locally with Cloudflare's simulator. Start `npx cf dev` in `receive/`, then
+POST a raw RFC 5322 message with a `Message-ID` header:
+`curl -X POST 'http://localhost:8787/cdn-cgi/local/email?from=reader@example.org&to=letters@hard-felt.heinzel.team' --data-binary @letter.eml`.
+It answers `200` when the letter is stored or dropped, `400` with the reason when it is rejected, and `500` once
+the day's cap is reached.
+
+## First real test
+
+Nothing real has gone through the live path yet. Send one short plain-text letter to
+`letters@hard-felt.heinzel.team` from your own mailbox, then run `python3 infra/letters/letters.py list`. The letter
+should appear with `auth` `pass`. If it doesn't, check the Worker's logs (Workers > `hard-felt-letters` >
+Observability) and Email Routing's activity log. Afterwards, `ignore` the test letter so it stops showing as new.
 
 ## Retire it
 
