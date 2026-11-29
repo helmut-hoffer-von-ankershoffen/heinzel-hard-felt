@@ -41,6 +41,10 @@ RESERVED = frozenset(
     | {"letters", "corrections", "worry-or-sweep", "privacy", "imprint"}
 )
 MAX_TAGS = 3
+# The threshold to print: each judge's total, "grounded" from both, and every criterion.
+MIN_TOTAL = 28
+SCALE_TOP = 5
+MIN_CRITERION = 3
 QUOTED_MIN = 2
 DASH = "\N{EN DASH}"
 MARKER = ".built"
@@ -54,7 +58,7 @@ MONTHS = {
 GOOGLE = "https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com"
 CSP = (
     "default-src 'none'; style-src 'self'; script-src 'self' https://www.googletagmanager.com; "
-    f"img-src 'self' data: {GOOGLE}; connect-src 'self' {GOOGLE}; media-src 'self'; base-uri 'none'; "
+    f"img-src 'self' data: {GOOGLE}; connect-src 'self' {GOOGLE}; media-src 'self' {BAND}; base-uri 'none'; "
     "form-action 'none'; manifest-src 'self'; upgrade-insecure-requests"
 )
 THEME_ICON = (
@@ -554,19 +558,30 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
   <div class="colophon-inner">
     <p class="signoff">{esc(t["signoff"])}</p>
     <p>{TITLE}. {esc(t["tagline"])}</p>
-    <p>{esc(t["part_of"])} <a href="{SOFTWARE}/">heinzel.team</a>, <a href="{BAND}/">{esc(t["band"])}</a>.</p>
-    <nav aria-label="{esc(t["elsewhere"])}">
+    <nav class="foot-group" aria-label="{esc(t["footer_blog"])}">
+      <a href="{prefix(ctx.lang)}/">{esc(t["latest"])}</a>
+      <a href="{prefix(ctx.lang)}/worry-or-sweep/">{esc(t["worry_title"])}</a>
+      <a href="{prefix(ctx.lang)}/letters/">{esc(t["letters"])}</a>
+      <a href="{prefix(ctx.lang)}/the-box/">{esc(t["the_box_title"])}</a>
+      <a href="{prefix(ctx.lang)}/scorecard/">{esc(t["scorecard"])}</a>
+      <a href="{prefix(ctx.lang)}/rubric/">{esc(t["rubric"])}</a>
       <a href="{prefix(ctx.lang)}/about/">{esc(t["about"])}</a>
       <a href="{prefix(ctx.lang)}/tags/">{esc(t["tags"])}</a>
       <a href="{prefix(ctx.lang)}/feed.xml">{esc(t["feed"])}</a>
-      <a href="{BAND}/">{esc(t["band"])}</a>
-      <a href="{SOFTWARE}/">{esc(t["software"])}</a>
-      <a href="{prefix(ctx.lang)}/scorecard/">{esc(t["scorecard"])}</a>
-      <a href="/imprint/">{esc(t["imprint"])}</a>
-      <a href="/privacy/">{esc(t["privacy"])}</a>
+    </nav>
+    <nav class="foot-group foot-small" aria-label="{esc(t["footer_small"])}">
+      <a href="{prefix(ctx.lang)}/imprint/">{esc(t["imprint"])}</a>
+      <a href="{prefix(ctx.lang)}/privacy/">{esc(t["privacy"])}</a>
     </nav>
     <p class="fine">{esc(t["made_with"])} {esc(t["fine"])}</p>
     <p class="fine"><a href="{t["licence_link"]}" rel="license noopener">{esc(t["licence"])}</a></p>
+    <div class="elsewhere">
+      <p class="elsewhere-head">{esc(t["footer_elsewhere"])}</p>
+      <nav class="foot-group" aria-label="{esc(t["footer_elsewhere"])}">
+        <a href="{BAND}/">Latent Heinzels <span>{esc(t["band_note"])}</span></a>
+        <a href="{SOFTWARE}/">Heinzelmännchen <span>{esc(t["software_note"])}</span></a>
+      </nav>
+    </div>
   </div>
 </footer>
 </body>
@@ -627,21 +642,29 @@ def rolling(ctx: Ctx, key: str, path: str, empty: str) -> str:
     """A rolling side section: its latest entries, or its empty state, and a link to its page."""
     return f"""<section class="rolling" aria-label="{esc(ctx.t[key])}">
   <h2 class="frame-head"><a href="{prefix(ctx.lang)}{path}">{esc(ctx.t[key])}</a></h2>
-  <p>{esc(ctx.t[empty])}</p>
+  <p>{linkify(ctx, ctx.t[empty])}</p>
 </section>"""
 
 
+def linkify(ctx: Ctx, text: str) -> str:
+    """Escape a string and turn the letters address in it into a mail link."""
+    address = ctx.t["letters_address"]
+    return esc(text).replace(address, f'<a href="mailto:{address}">{address}</a>')
+
+
 def index_page(ctx: Ctx, posts: list[Post]) -> str:
-    """The rolling front page: the judges' statistics, the lead, the earlier posts and the rolling sections."""
+    """The rolling front page: the lead, the earlier posts, the critics' box and the rolling sections."""
     published = [(p.slug, p.date.isoformat()) for p in posts]
-    rounds = {"on-a-very-old-problem": 3, "we-made-an-album": 2}
+    rounds = {"on-a-very-old-problem": 10, "we-made-an-album": 8}
     counts = {
         ctx.t["q_posts"]: str(len(posts)),
         ctx.t["q_drafts"]: "0",
-        ctx.t["q_corrections"]: "0",
+        ctx.t["q_corrections"]: str(len(CORRECTIONS)),
         ctx.t["q_rounds"]: f"{sum(rounds.get(p.slug, 1) for p in posts) / max(len(posts), 1):.1f}",
     }
-    labels = ctx.t | {"scorecard_href": prefix(ctx.lang) + "/scorecard/"}
+    take = TAKES[-1]
+    take_lines = take["lines"].get(ctx.lang) or take["lines"]["en"]
+    extras = {"counts": counts, "take": {"date": take["date"], "articles": take["articles"], "lines": take_lines}}
     earlier = "\n".join(entry(ctx, p) for p in posts[1:])
     body = f"""{masthead(ctx, "/", home=True)}
 <main id="main" class="front">
@@ -654,9 +677,9 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
     </ol>
   </div>
   <aside class="front-side">
-    {scores.quality_panel(CARD, published, labels, counts)}
+    {scores.quality_panel(CARD, published, labels(ctx), extras)}
     {rolling(ctx, "letters", "/letters/", "letters_empty")}
-    {rolling(ctx, "corrections", "/corrections/", "corrections_empty")}
+    {rolling_corrections(ctx)}
     {rolling(ctx, "worry_title", "/worry-or-sweep/", "worry_empty")}
   </aside>
 </div>
@@ -664,7 +687,40 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
     return page(ctx, Head(TITLE, ctx.t["description"], "/"), body)
 
 
+def correction_items(ctx: Ctx, limit: int = 0) -> str:
+    """The corrections, newest first, each dated and linked to its post."""
+    items = sorted(CORRECTIONS, key=lambda c: c["date"], reverse=True)
+    if limit:
+        items = items[:limit]
+    rows = "".join(
+        f'<li><time class="meta" datetime="{c["date"]}">{long_date(date.fromisoformat(c["date"]), ctx.lang)}</time> '
+        f'<a href="{prefix(ctx.lang)}/{c["post"]}/">{esc(c["text"].get(ctx.lang) or c["text"]["en"])}</a></li>'
+        for c in items
+    )
+    return f'<ol class="corrections">{rows}</ol>' if rows else f"<p>{esc(ctx.t['corrections_empty'])}</p>"
+
+
+def rolling_corrections(ctx: Ctx) -> str:
+    """The rolling Corrections section on the front page."""
+    return f"""<section class="rolling" aria-label="{esc(ctx.t["corrections"])}">
+  <h2 class="frame-head"><a href="{prefix(ctx.lang)}/corrections/">{esc(ctx.t["corrections"])}</a></h2>
+  {correction_items(ctx, 3)}
+</section>"""
+
+
 CARD = scores.load(ROOT / "scorecard.yaml")
+TAKES = json.loads((ROOT / "box.yaml").read_text(encoding="utf-8"))
+CORRECTIONS = json.loads((ROOT / "corrections.yaml").read_text(encoding="utf-8"))
+
+
+def labels(ctx: Ctx) -> dict[str, str]:
+    """The interface strings plus the links the score figures need, in the page's language."""
+    pre = prefix(ctx.lang)
+    return ctx.t | {
+        "scorecard_href": f"{pre}/scorecard/",
+        "rubric_href": f"{pre}/rubric/",
+        "the_box_href": f"{pre}/the-box/",
+    }
 
 
 def square(p: Post, alt: str) -> str:
@@ -745,7 +801,7 @@ def post_page(ctx: Ctx, p: Post) -> str:
     </div>
   </div>
   {frame_box(ctx, v, "k_remember", "frame remember")}
-  {scores.box(CARD, p.slug, ctx.t | {"scorecard_href": prefix(ctx.lang) + "/scorecard/"}, ctx.lang)}
+  {scores.box(CARD, p.slug, labels(ctx), ctx.lang)}
   <footer class="endmatter">
     {frame_box(ctx, v, "k_terms", "frame terms")}
     {frame_box(ctx, v, "k_previously", "frame previously")}
@@ -861,6 +917,18 @@ def rubric_page(ctx: Ctx) -> str:
     else:
         meta, source = frontmatter(ROOT / "pages" / ctx.lang / "rubric.md")
         title, description = meta["title"], meta["description"]
+    html_body = render(source, ctx.lang, [])
+    names = {
+        "Grounded": "grounded",
+        "One idea": "one-idea",
+        "Structure": "structure",
+        "Voice": "voice",
+        "Wit": "wit",
+        "Fairness": "fairness",
+        "Usefulness": "usefulness",
+    }
+    for name, anchor in names.items():
+        html_body = html_body.replace(f"<p><strong>{name}.</strong>", f'<p id="{anchor}"><strong>{name}.</strong>', 1)
     body = f"""{masthead(ctx, "/rubric/", home=False)}
 <main id="main">
 <article class="post">
@@ -869,7 +937,7 @@ def rubric_page(ctx: Ctx) -> str:
     <div class="stitch" aria-hidden="true"></div>
   </header>
   <div class="post-body">
-{render(source, ctx.lang, [])}
+{html_body}
   </div>
 </article>
 </main>"""
@@ -925,6 +993,51 @@ def score_rows(ctx: Ctx, posts: list[Post]) -> str:
     return "".join(rows)
 
 
+def score_detail(ctx: Ctx, p: Post) -> str:
+    """One article's full record: every criterion from each judge with its reason, totals, the threshold, history."""
+    t = ctx.t
+    latest = CARD.latest(p.slug)
+    pr, rc = latest.get("precision"), latest.get("recall")
+    rows = "".join(
+        f'<tr><th scope="row"><a href="{prefix(ctx.lang)}/rubric/#{c.replace("_", "-")}">{esc(t["c_" + c])}</a></th>'
+        + "".join(
+            f'<td class="num">{j.scores[c]}</td><td class="reason">{esc(j.reasons[c])}</td>'
+            if j
+            else "<td></td><td></td>"
+            for j in (pr, rc)
+        )
+        + "</tr>"
+        for c in scores.CRITERIA
+    )
+    cleared = bool(pr and rc) and all(
+        j.total >= MIN_TOTAL and j.scores["grounded"] == SCALE_TOP and min(j.scores.values()) >= MIN_CRITERION
+        for j in (pr, rc)
+    )
+    verdict = t["cleared"] if cleared else t["not_cleared"]
+    totals = "".join(
+        f"<p><b>{esc(t['role_' + role])}</b> ({esc(j.model)}): {esc(t['sc_total'])} {j.total}/35. "
+        f"{esc(t['one_change'])}: {esc(j.one_change)}</p>"
+        for role, j in (("precision", pr), ("recall", rc))
+        if j
+    )
+    older = [j for j in CARD.history(p.slug) if j not in latest.values()]
+    hist = "".join(
+        f"<li>{esc(j.date)}, rubric v{esc(j.rubric)}, {esc(t['role_' + j.role])} ({esc(j.model)}): {j.total}/35</li>"
+        for j in older
+    )
+    hist_html = f"<h4>{esc(t['history'])}</h4><ul>{hist}</ul>" if hist else ""
+    v = p.versions[ctx.lang]
+    return f"""<section class="score-detail" id="{p.slug}">
+<h3><a href="{p.path(ctx.lang)}">{esc(v.title)}</a> <span class="verdict">{esc(verdict)}</span></h3>
+<div class="table-wrap"><table class="scores-table reasons-table">
+<thead><tr><th></th><th class="num" colspan="2">{esc(t["role_precision"])}</th>
+<th class="num" colspan="2">{esc(t["role_recall"])}</th></tr></thead>
+<tbody>{rows}</tbody></table></div>
+{totals}
+{hist_html}
+</section>"""
+
+
 def scorecard_page(ctx: Ctx, posts: list[Post]) -> str:
     """The scorecard: every post's latest means per judge, the figure over time, the method and the caveats."""
     t = ctx.t
@@ -939,7 +1052,9 @@ def scorecard_page(ctx: Ctx, posts: list[Post]) -> str:
     method = "".join(
         f"<p>{esc(t[k].format(rubric=CARD.rubric))}</p>" for k in ("sc_method_1", "sc_method_2", "sc_method_3")
     )
+    details = "".join(score_detail(ctx, p) for p in posts)
     inner = f"""{table}
+{details}
 <h2>{esc(t["sc_over_time"])}</h2>
 {figure}
 <h2>{esc(t["sc_method"])}</h2>
@@ -950,6 +1065,41 @@ def scorecard_page(ctx: Ctx, posts: list[Post]) -> str:
     return simple_page(
         ctx, Head(t["scorecard_title"], t["scorecard_intro"], "/scorecard/"), t["scorecard_intro"], inner
     )
+
+
+def critic(t: dict[str, str], role: str) -> str:
+    """One critic's portrait and introduction."""
+    return (
+        f'<div class="critic">{scores.avatar(role, 96)}<h2>{esc(t["role_" + role])}</h2>'
+        f'<p>{esc(t["the_box_" + role])}</p></div>'
+    )
+
+
+def the_box_page(ctx: Ctx) -> str:
+    """Precision and Recall: who they are, and everything they have said about the blog as a whole."""
+    t = ctx.t
+    takes = ""
+    for take in reversed(TAKES):
+        lines = take["lines"].get(ctx.lang) or take["lines"]["en"]
+        rows = "".join(
+            f'<div class="line line-{who.lower()}">{scores.avatar(who.lower(), 36)}<p><span class="speaker">'
+            f"{esc(t['role_' + who.lower()])}</span> {esc(text)}</p></div>"
+            for who, text in lines
+        )
+        dateline = t["take_dateline"].format(date=take["date"], n=take["articles"])
+        takes += f'<div class="exchange">{rows}</div><p class="dateline">{esc(dateline)}</p>'
+    inner = f"""<figure class="hero box-hero">{scores.picture_of_the_box("box-photo")}</figure>
+<div class="critics">
+  {critic(t, "precision")}
+  {critic(t, "recall")}
+</div>
+<p>{esc(t["the_box_more"])}</p>
+<h2>{esc(t["what_before"])}</h2>
+{takes}
+<p class="box-links"><a href="{prefix(ctx.lang)}/scorecard/">{esc(t["all_scores"])} →</a>
+<a href="{prefix(ctx.lang)}/rubric/">{esc(t["rubric_link"])} →</a></p>"""
+    head = Head(t["the_box_title"], t["the_box_intro"], "/the-box/")
+    return simple_page(ctx, head, t["the_box_intro"], inner)
 
 
 ROLLING = (
@@ -1083,10 +1233,13 @@ def main() -> None:
         write(f"{pre}/scorecard/index.html", scorecard_page(ctx, posts))
         for key, path, intro, empty in ROLLING:
             inner = f'<p class="empty">{esc(ctx.t[empty])}</p>'
-            write(
-                f"{pre}/{path}/index.html",
-                simple_page(ctx, Head(ctx.t[key], ctx.t[intro], f"/{path}/"), ctx.t[intro], inner),
-            )
+            if path == "corrections":
+                inner = correction_items(ctx)
+            if path == "letters":
+                inner = f'<p class="empty">{linkify(ctx, ctx.t["letters_empty"])}</p>'
+            head = Head(ctx.t[key], ctx.t[intro], f"/{path}/")
+            write(f"{pre}/{path}/index.html", simple_page(ctx, head, ctx.t[intro], inner))
+        write(f"{pre}/the-box/index.html", the_box_page(ctx))
     for name in ("privacy", "imprint"):
         write(f"/{name}/index.html", legal_page(Ctx(lang="en", t=chrome["en"], tags=vocabulary), name))
         for tag in vocabulary.values():

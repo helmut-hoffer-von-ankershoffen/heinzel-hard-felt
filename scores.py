@@ -29,8 +29,9 @@ class Judging:
     role: str
     model: str
     model_id: str
-    rubric: int
+    rubric: str
     date: str
+    seq: int
     scores: dict[str, int]
     reasons: dict[str, str]
     total: int
@@ -46,20 +47,20 @@ class Judging:
 class Card:
     """Everything on the scorecard."""
 
-    rubric: int
+    rubric: str
     judgings: list[Judging]
     box: dict[str, dict[str, list[list[str]]]]
 
     def latest(self, post: str) -> dict[str, Judging]:
         """The latest judging per role for one post."""
         out: dict[str, Judging] = {}
-        for j in sorted((j for j in self.judgings if j.post == post), key=lambda j: j.date):
+        for j in sorted((j for j in self.judgings if j.post == post), key=lambda j: (j.date, j.seq)):
             out[j.role] = j
         return out
 
     def history(self, post: str) -> list[Judging]:
         """Every judging of one post, oldest first."""
-        return sorted((j for j in self.judgings if j.post == post), key=lambda j: (j.date, j.role))
+        return sorted((j for j in self.judgings if j.post == post), key=lambda j: (j.seq, j.role))
 
 
 def load(path: Path) -> Card:
@@ -71,8 +72,9 @@ def load(path: Path) -> Card:
             role=r["role"],
             model=r["model"],
             model_id=r["model_id"],
-            rubric=r["rubric"],
+            rubric=str(r["rubric"]),
             date=r["date"],
+            seq=int(r.get("seq", 1)),
             scores={c: r["scores"][c]["score"] for c in CRITERIA},
             reasons={c: r["scores"][c]["reason"] for c in CRITERIA},
             total=r["total"],
@@ -80,7 +82,7 @@ def load(path: Path) -> Card:
         )
         for r in data["records"]
     ]
-    return Card(rubric=data["rubric"], judgings=judgings, box=data.get("box", {}))
+    return Card(rubric=str(data["rubric"]), judgings=judgings, box=data.get("box", {}))
 
 
 def esc(value: str) -> str:
@@ -132,13 +134,16 @@ def criteria_figure(latest: dict[str, Judging], labels: dict[str, str]) -> str:
 
 
 def time_figure(history: list[Judging], labels: dict[str, str]) -> str:
-    """Fig. 2: the mean score of each judging against its date, one line per role, each point named by its model."""
-    width, left, right, top, bottom = 440, 40, 400, 14, 120
-    dates = sorted({j.date for j in history})
-    span = max(len(dates) - 1, 1)
+    """Fig. 2: the mean score of each judging in order, one line per role, each point named by its model and date.
 
-    def xd(d: str) -> float:
-        return (left + right) / 2 if len(dates) == 1 else left + dates.index(d) * (right - left) / span
+    Points are placed by the order of the judgings, not by date, so two judgings on one day stay apart.
+    """
+    width, left, right, top, bottom = 440, 40, 330, 14, 120
+    seqs = sorted({j.seq for j in history})
+    span = max(len(seqs) - 1, 1)
+
+    def xs(q: int) -> float:
+        return (left + right) / 2 if len(seqs) == 1 else left + 20 + seqs.index(q) * (right - left - 40) / span
 
     def ym(m: float) -> float:
         return bottom - (m - SCALE[0]) * (bottom - top) / (SCALE[1] - SCALE[0])
@@ -149,19 +154,70 @@ def time_figure(history: list[Judging], labels: dict[str, str]) -> str:
         out.append(f'<line class="grid" x1="{left}" y1="{ym(v):.1f}" x2="{right}" y2="{ym(v):.1f}"/>')
         out.append(f'<text class="tick tick-y" x="{left - 8}" y="{ym(v) + 4:.1f}">{v}</text>')
     out.append(f'<line class="axis" x1="{left}" y1="{bottom}" x2="{right}" y2="{bottom}"/>')
-    out.extend(f'<text class="tick" x="{xd(d):.1f}" y="{bottom + 16}">{esc(d)}</text>' for d in dates)
+    for q in seqs:
+        first = next(j for j in history if j.seq == q)
+        out.append(
+            f'<text class="tick" x="{xs(q):.1f}" y="{bottom + 16}">{esc(first.date)} · v{esc(str(first.rubric))}</text>'
+        )
     for role in ROLES:
         points = [j for j in history if j.role == role]
         if len(points) > 1:
-            path = " ".join(f"{xd(j.date):.1f},{ym(j.mean):.1f}" for j in points)
+            path = " ".join(f"{xs(j.seq):.1f},{ym(j.mean):.1f}" for j in points)
             out.append(f'<polyline class="line line-{role}" points="{path}"/>')
         for j in points:
-            x, y = xd(j.date), ym(j.mean)
+            x, y = xs(j.seq), ym(j.mean)
             out.append(mark(role, x, y))
-            dy = -8 if role == "precision" else 16
-            out.append(f'<text class="point" x="{x + 10:.1f}" y="{y + dy:.1f}">{j.mean:.1f} {esc(j.model)}</text>')
+        last = points[-1] if points else None
+        if last:
+            dy = -9 if role == "precision" else 17
+            out.append(
+                f'<text class="point" x="{xs(last.seq) + 10:.1f}" y="{ym(last.mean) + dy:.1f}">'
+                f"{last.mean:.1f} {esc(last.model)}</text>"
+            )
     out.append("</svg>")
     return "".join(out)
+
+
+def avatar(role: str, size: int = 44) -> str:
+    """A critic's small felt portrait."""
+    name = "Precision" if role == "precision" else "Recall"
+    return (
+        f'<picture class="avatar avatar-{role}"><source type="image/webp" srcset="/images/{role}-240.webp">'
+        f'<img src="/images/{role}-240.jpg" width="{size}" height="{size}" alt="{name}" loading="lazy"></picture>'
+    )
+
+
+def reasons_table(latest: dict[str, Judging], labels: dict[str, str]) -> str:
+    """The judges' one-line reasons per criterion, for a fold-out."""
+    p, r = latest.get("precision"), latest.get("recall")
+    rows = []
+    for c in CRITERIA:
+        cells = "".join(
+            f'<td><span class="num">{j.scores[c]}</span> {esc(j.reasons[c])}</td>' if j else "<td></td>" for j in (p, r)
+        )
+        rows.append(f'<tr><th scope="row">{esc(labels["c_" + c])}</th>{cells}</tr>')
+    change = "".join(
+        f"<p><b>{esc(labels['role_' + role])}:</b> {esc(j.one_change)}</p>"
+        for role, j in (("precision", p), ("recall", r))
+        if j
+    )
+    return f"""<details class="why">
+  <summary>{esc(labels["why_scores"])}</summary>
+  <div class="table-wrap"><table class="reasons">
+    <thead><tr><th></th><th>{esc(labels["role_precision"])}</th><th>{esc(labels["role_recall"])}</th></tr></thead>
+    <tbody>{"".join(rows)}</tbody></table></div>
+  <p class="frame-head">{esc(labels["one_change"])}</p>{change}
+</details>"""
+
+
+def picture_of_the_box(css: str) -> str:
+    """The two critics in their theatre box."""
+    return (
+        f'<picture class="{css}"><source type="image/webp" srcset="/images/the-box-800.webp 800w, '
+        f'/images/the-box-1360.webp 1360w" sizes="(min-width: 760px) 720px, 100vw">'
+        '<img src="/images/the-box-1360.jpg" width="1360" height="768" loading="lazy" '
+        'alt="Precision and Recall, two old felt Heinzels in evening dress, in their box above the stage"></picture>'
+    )
 
 
 BALCONY = """<svg class="balcony" viewBox="0 0 200 74" role="img" aria-label="{label}">
@@ -178,45 +234,49 @@ BALCONY = """<svg class="balcony" viewBox="0 0 200 74" role="img" aria-label="{l
 
 
 def box(card: Card, post: str, labels: dict[str, str], lang: str) -> str:
-    """The box above the stage: Precision and Recall, their figures, and their exchange about the post."""
+    """The box above the stage: Precision and Recall, their figures, their reasons and their exchange."""
     latest = card.latest(post)
     if not latest:
         return ""
     p, r = latest.get("precision"), latest.get("recall")
-    means = []
-    for role, j in (("precision", p), ("recall", r)):
-        value = f"{j.mean:.1f}" if j else labels["not_yet"]
-        means.append(
-            f'<li><svg class="key" viewBox="0 0 14 14" aria-hidden="true">{mark(role, 7, 7, 5)}</svg>'
-            f'<span class="who">{esc(labels["role_" + role])}</span><span class="num">{value}</span></li>'
-        )
+    means = "".join(
+        f'<li>{avatar(role)}<span class="who">{esc(labels["role_" + role])}'
+        f'<svg class="key" viewBox="0 0 14 14" aria-hidden="true">{mark(role, 7, 7, 5)}</svg></span>'
+        f'<span class="num">{j.mean:.1f}</span><span class="model">{esc(j.model)}</span></li>'
+        for role, j in (("precision", p), ("recall", r))
+        if j
+    )
     first = "" if len(card.history(post)) > len(latest) else f" {labels['first_judging']}"
     date = max(j.date for j in latest.values())
+    rubric = max(str(j.rubric) for j in latest.values())
     cap1 = labels["fig1_caption"].format(
-        rubric=card.rubric, date=date, precision=p.model if p else "", recall=r.model if r else ""
+        rubric=rubric, date=date, precision=p.model if p else "", recall=r.model if r else ""
     )
     cap2 = esc(labels["fig2_caption"]) + esc(first)
-    small = esc(labels["box_smallprint"].format(precision=p.model if p else "", recall=r.model if r else ""))
     exchange = card.box.get(post, {}).get(lang) or card.box.get(post, {}).get("en", [])
     lines = "".join(
-        f'<p class="line"><span class="speaker">{esc(labels["role_" + who.lower()])}</span> {esc(text)}</p>'
+        f'<div class="line line-{who.lower()}">{avatar(who.lower(), 40)}<p><span class="speaker">'
+        f"{esc(labels['role_' + who.lower()])}</span> {esc(text)}</p></div>"
         for who, text in exchange
     )
+    small = esc(labels["box_smallprint"].format(precision=p.model if p else "", recall=r.model if r else ""))
     return f"""<section class="box" aria-label="{esc(labels["box"])}">
-  {BALCONY.format(label=esc(labels["balcony_alt"]))}
-  <h2 class="box-head">{esc(labels["box"])}</h2>
+  <a class="box-picture" href="{labels["the_box_href"]}">{picture_of_the_box("box-photo")}</a>
+  <h2 class="box-head"><a href="{labels["the_box_href"]}">{esc(labels["box"])}</a></h2>
+  <ul class="means">{means}</ul>
   <figure class="figure">
     {criteria_figure(latest, labels)}
-    <ul class="means">{"".join(means)}</ul>
-    <figcaption><span class="fig-no">{esc(labels["fig"])} 1.</span> {esc(cap1)}</figcaption>
+    <figcaption><span class="fig-no">{esc(labels["fig"])} 1.</span> {esc(cap1)}
+    <a href="{labels["rubric_href"]}">{esc(labels["rubric"])}</a> ·
+    <a href="{labels["scorecard_href"]}#{post}">{esc(labels["scorecard_row"])}</a></figcaption>
   </figure>
+  {reasons_table(latest, labels)}
   <figure class="figure figure-small">
     {time_figure(card.history(post), labels)}
     <figcaption><span class="fig-no">{esc(labels["fig"])} 2.</span> {cap2}</figcaption>
   </figure>
   <div class="exchange">{lines}</div>
-  <p class="smallprint">{small}
-  <a href="{labels["scorecard_href"]}">{esc(labels["scorecard"])}</a></p>
+  <p class="smallprint">{small}</p>
 </section>"""
 
 
@@ -230,14 +290,15 @@ def quality_figure(card: Card, posts: list[tuple[str, str]], labels: dict[str, s
     rule marks each date from which a role's model changed.
     """
     width, left, right, top, bottom = 560, 44, 520, 16, 170
-    dates = sorted({d for _, d in posts})
-    span = max(len(dates) - 1, 1)
+    order = [slug for slug, _ in sorted(posts, key=lambda item: item[1])]
+    span = max(len(order) - 1, 1)
 
-    def xd(d: str) -> float:
-        if len(dates) == 1:
+    def xd(slug: str) -> float:
+        """Posts are placed in order of publication, so two posts of one day stay apart."""
+        if len(order) == 1:
             return (left + right) / 2
-        pad = 40
-        return left + pad + dates.index(d) * (right - left - 2 * pad) / span
+        pad = 60
+        return left + pad + order.index(slug) * (right - left - 2 * pad) / span
 
     def ym(m: float) -> float:
         return bottom - (m - SCALE[0]) * (bottom - top) / (SCALE[1] - SCALE[0])
@@ -250,7 +311,14 @@ def quality_figure(card: Card, posts: list[tuple[str, str]], labels: dict[str, s
     out.append(f'<line class="threshold" x1="{left}" y1="{ym(THRESHOLD):.1f}" x2="{right}" y2="{ym(THRESHOLD):.1f}"/>')
     out.append(f'<text class="note" x="{right}" y="{ym(THRESHOLD) - 6:.1f}">{esc(labels["q_threshold"])}</text>')
     out.append(f'<line class="axis" x1="{left}" y1="{bottom}" x2="{right}" y2="{bottom}"/>')
-    out.extend(f'<text class="tick" x="{xd(d):.1f}" y="{bottom + 18}">{esc(d)}</text>' for d in dates)
+    shown = set()
+    for slug, d in sorted(posts, key=lambda item: item[1]):
+        same = [s for s, dd in posts if dd == d]
+        x = sum(xd(s) for s in same) / len(same)
+        if d not in shown:
+            out.append(f'<text class="tick" x="{x:.1f}" y="{bottom + 18}">{esc(d)}</text>')
+            shown.add(d)
+        out.append(f'<line class="grid" x1="{xd(slug):.1f}" y1="{bottom}" x2="{xd(slug):.1f}" y2="{bottom + 5}"/>')
     for role in ROLES:
         out.extend(series(card, posts, role, xd, ym))
     out.append("</svg>")
@@ -263,14 +331,14 @@ def series(
     """One judge's line over the posts; earlier models' judgings of the same posts as faint points."""
     out: list[str] = []
     main: list[tuple[float, float]] = []
-    for slug, d in sorted(posts, key=lambda item: item[1]):
+    for slug, _d in sorted(posts, key=lambda item: item[1]):
         judged = [j for j in card.history(slug) if j.role == role]
         if not judged:
             continue
         last = judged[-1]
-        main.append((xd(d), ym(last.mean)))
+        main.append((xd(slug), ym(last.mean)))
         out.extend(
-            mark(role, xd(d), ym(old.mean), 3.2).replace('class="m-', 'class="faint m-')
+            mark(role, xd(slug), ym(old.mean), 3.2).replace('class="m-', 'class="faint m-')
             for old in judged[:-1]
             if old.model != last.model
         )
@@ -304,30 +372,73 @@ def sparkline(card: Card, posts: list[tuple[str, str]], criterion: str, label: s
     return "".join(out)
 
 
-def quality_panel(card: Card, posts: list[tuple[str, str]], labels: dict[str, str], counts: dict[str, str]) -> str:
-    """The home page's panel: a headline mean per judge, the figure over time, one strip per criterion, counts."""
+def criteria_table(card: Card, posts: list[tuple[str, str]], labels: dict[str, str]) -> str:
+    """The seven criteria as readable rows: the mean per judge over all posts, and both marks on a small axis."""
+    rows = []
+    for c in CRITERIA:
+        cells, marks_svg = [], []
+        for role in ("precision", "recall"):
+            js = [card.latest(slug).get(role) for slug, _ in posts]
+            js = [j for j in js if j]
+            m = sum(j.scores[c] for j in js) / len(js) if js else None
+            cells.append(f'<td class="num">{m:.1f}</td>' if m is not None else '<td class="num"></td>')
+            if m is not None:
+                dy = -3 if role == "precision" else 3
+                marks_svg.append(mark(role, x_of(m, 6, 114), 9 + dy, 4))
+        axis = (
+            '<svg class="mini" viewBox="0 0 120 18" aria-hidden="true">'
+            '<line class="grid" x1="6" y1="9" x2="114" y2="9"/>'
+            + "".join(
+                f'<line class="grid" x1="{x_of(t, 6, 114):.1f}" y1="5" x2="{x_of(t, 6, 114):.1f}" y2="13"/>'
+                for t in range(1, 6)
+            )
+            + "".join(marks_svg)
+            + "</svg>"
+        )
+        link = f'<a href="{labels["rubric_href"]}#{c.replace("_", "-")}">{esc(labels["c_" + c])}</a>'
+        rows.append(f'<tr><th scope="row">{link}</th>{cells[0]}<td>{axis}</td>{cells[1]}</tr>')
+    head = (
+        f'<thead><tr><th></th><th class="num">{avatar("precision", 24)}</th><th class="axis-head">1 … 5</th>'
+        f'<th class="num">{avatar("recall", 24)}</th></tr></thead>'
+    )
+    return f'<div class="table-wrap"><table class="criteria">{head}<tbody>{"".join(rows)}</tbody></table></div>'
+
+
+def quality_panel(card: Card, posts: list[tuple[str, str]], labels: dict[str, str], extras: dict[str, object]) -> str:
+    """The front page's box: the critics on the whole blog, their numbers, the figure, the criteria, their take."""
     heads = []
-    for role in ROLES:
+    for role in ("precision", "recall"):
         latest = [card.latest(slug).get(role) for slug, _ in posts]
         latest = [j for j in latest if j]
-        value = f"{sum(j.mean for j in latest) / len(latest):.1f}" if latest else labels["not_yet"]
+        value = f"{sum(j.mean for j in latest) / len(latest):.1f}" if latest else ""
         model = latest[-1].model if latest else ""
         heads.append(
-            f'<div class="headline"><svg class="key" viewBox="0 0 14 14" aria-hidden="true">{mark(role, 7, 7, 5)}</svg>'
-            f'<span class="who">{esc(labels["role_" + role])}</span><span class="big">{value}</span>'
-            f'<span class="of">/ 5</span><span class="model">{esc(model)}</span></div>'
+            f'<div class="headline">{avatar(role, 48)}<span class="who">{esc(labels["role_" + role])}</span>'
+            f'<span class="big">{value}</span><span class="of">/ 5</span><span class="model">{esc(model)}</span></div>'
         )
-    strip = "".join(sparkline(card, posts, c, labels["c_" + c]) for c in CRITERIA)
+    counts = extras["counts"]
     facts = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in counts.items())
+    take = extras["take"]
+    lines = "".join(
+        f'<div class="line line-{who.lower()}">{avatar(who.lower(), 36)}<p><span class="speaker">'
+        f"{esc(labels['role_' + who.lower()])}</span> {esc(text)}</p></div>"
+        for who, text in take["lines"]
+    )
     first = min(d for _, d in posts) if posts else ""
-    return f"""<section class="quality" aria-label="{esc(labels["q_title"])}">
-  <h2 class="frame-head">{esc(labels["q_title"])}</h2>
+    dateline = labels["take_dateline"].format(date=take["date"], n=take["articles"])
+    return f"""<section class="quality box-front" aria-label="{esc(labels["front_box"])}">
+  <a class="box-picture" href="{labels["the_box_href"]}">{picture_of_the_box("box-photo")}</a>
+  <h2 class="frame-head"><a href="{labels["the_box_href"]}">{esc(labels["front_box"])}</a></h2>
   <div class="headlines">{"".join(heads)}</div>
   <figure class="figure">
     {quality_figure(card, posts, labels)}
-    <div class="strip">{strip}</div>
-    <figcaption><span class="fig-no">{esc(labels["fig"])} 1.</span> {esc(labels["q_caption"].format(first=first))}
-    <a href="{labels["scorecard_href"]}">{esc(labels["q_how"])}</a></figcaption>
+    <figcaption><span class="fig-no">{esc(labels["fig"])} 1.</span>
+    {esc(labels["q_caption"].format(first=first))}</figcaption>
   </figure>
+  {criteria_table(card, posts, labels)}
   <dl class="counts">{facts}</dl>
+  <div class="exchange">{lines}</div>
+  <p class="dateline">{esc(dateline)}</p>
+  <p class="box-links"><a href="{labels["scorecard_href"]}">{esc(labels["all_scores"])} →</a>
+  <a href="{labels["rubric_href"]}">{esc(labels["rubric_link"])} →</a></p>
 </section>"""
