@@ -1176,7 +1176,7 @@ def doom_block(ctx: Ctx, *, large: bool) -> str:
 <p class="box-links"><a href="{prefix(ctx.lang)}/p-doom/">{esc(t["doom_more"])} →</a></p>"""
     return f"""<div class="doom doom-{doom.band(v)}{" doom-large" if large else ""}">
   {doom.dial(ed, t["doom_dial_alt"], mini=not large)}
-  <p class="doom-read"><span class="doom-name">p(doom)</span> <span class="doom-num">{round(v * 100)}%</span>
+  <p class="doom-read">{crab_avatar(ctx, 56 if large else 44)}<span class="doom-name">p(doom)</span> <span class="doom-num">{round(v * 100)}%</span>
   <span class="doom-count">{esc(doom_reading(ctx, ed, today=False))}</span></p>
   <p class="doom-caption"><a href="{prefix(ctx.lang)}/p-doom/">{esc(t["doom_caption"])}</a></p>
   {trend}
@@ -1191,6 +1191,7 @@ def doom_teaser(ctx: Ctx) -> str:
     v = doom.value(ed)
     pre = prefix(ctx.lang)
     return f"""<div class="doom-teaser doom-{doom.band(v)}">
+  {crab_avatar(ctx, 44)}
   <a class="teaser-dial" href="{pre}/worry-or-sweep/" tabindex="-1" aria-hidden="true">
     {doom.dial(ed, ctx.t["doom_dial_alt"], mini=True)}</a>
   <p class="teaser-text"><a href="{pre}/worry-or-sweep/"><span class="doom-name">p(doom)</span>
@@ -1235,7 +1236,7 @@ def crab_avatar(ctx: Ctx, size: int = 32) -> str:
     return (
         f'<a class="avatar-link" href="{team_href(ctx, "the-crab")}"><picture class="avatar crab-avatar">'
         f'<source type="image/webp" srcset="/images/crab-240.webp"><img src="/images/crab-240.jpg" width="{size}" '
-        f'height="{size}" alt="The crab" loading="lazy"></picture></a>'
+        f'height="{size}" alt="{esc(ctx.t["crab_name"])}" loading="lazy"></picture></a>'
     )
 
 

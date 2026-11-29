@@ -853,6 +853,12 @@ td.doom-calm { color: var(--doom-green); } td.doom-doom { color: var(--doom-red)
 .doom-teaser { position: relative; display: grid; grid-template-columns: 72px auto; align-items: center; gap: 4px 10px; padding: 8px 12px 8px 8px; color: var(--label-ink); background: var(--fibre) 0 0 / 240px 240px, var(--label); border-radius: 4px; transform: rotate(1deg); justify-self: end; align-self: center; max-width: 19rem; --paper: var(--label); }
 .doom-teaser::after { content: ""; position: absolute; inset: 4px; border: 1px dashed color-mix(in srgb, var(--label-ink) 40%, transparent); border-radius: 3px; pointer-events: none; }
 .doom-teaser .dial { width: 72px; }
+/* The crab sorts the headlines the dial counts: her portrait opens the label, linked to her page. */
+.doom-teaser { grid-template-columns: auto 72px auto; }
+.doom-teaser .crab-avatar img { --av: 44px; }
+.doom-read .avatar-link { display: inline-block; vertical-align: middle; margin-right: 8px; }
+.doom-read .crab-avatar img { --av: 44px; }
+.doom-large .doom-read .crab-avatar img { --av: 56px; }
 .doom-teaser a { text-decoration: none; position: relative; z-index: 1; }
 .teaser-text { margin: 0; font: 500 .74rem/1.35 var(--sans); }
 .teaser-text .doom-name { font-size: 1rem; }
@@ -862,7 +868,8 @@ td.doom-calm { color: var(--doom-green); } td.doom-doom { color: var(--doom-red)
 .masthead-home .mast { grid-template-columns: 11.5rem minmax(0, 1fr) auto; }
 .masthead-home .mast .doom-teaser { order: 3; }
 .masthead-inner .mast { grid-template-columns: 4.6rem minmax(0, 1fr) auto; }
-.masthead-inner .mast .doom-teaser { order: 3; grid-template-columns: 54px auto; padding: 4px 10px 4px 6px; }
+.masthead-inner .mast .doom-teaser { order: 3; grid-template-columns: auto 54px auto; padding: 4px 10px 4px 6px; }
+.masthead-inner .doom-teaser .crab-avatar img { --av: 34px; }
 .masthead-inner .doom-teaser .dial { width: 54px; }
 @media (max-width: 900px) {
   .masthead-home .mast { grid-template-columns: 6rem minmax(0, 1fr); }
