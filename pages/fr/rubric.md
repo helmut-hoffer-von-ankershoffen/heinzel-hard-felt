@@ -6,7 +6,7 @@ lang: fr
 
 Grille, version 1, 29 novembre 2026. Chaque juge lit seulement le texte publié d'un billet et ses sources numérotées,
 note sept critères de 1 à 5, donne pour chacun une raison en une ligne, et nomme le changement qui améliorerait le plus
-le billet. Les notes sont publiées telles quelles sur le tableau des notes, les mauvaises comprises.
+le billet. Les notes sont publiées telles quelles sur la page Precision et Recall, les mauvaises comprises.
 
 ## Les sept critères
 

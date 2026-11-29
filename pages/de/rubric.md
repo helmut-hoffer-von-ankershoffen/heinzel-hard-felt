@@ -6,7 +6,7 @@ lang: de
 
 Bewertungsraster, Version 1, 29. November 2026. Jeder Juror liest nur den veröffentlichten Text eines Beitrags und seine
 nummerierten Quellen, bewertet sieben Kriterien von 1 bis 5, begründet jedes in einer Zeile und nennt die eine
-Änderung, die den Beitrag am meisten verbessern würde. Die Werte stehen auf der Wertungstafel, wie sie sind, auch die
+Änderung, die den Beitrag am meisten verbessern würde. Die Werte stehen auf der Seite Precision und Recall, wie sie sind, auch die
 niedrigen.
 
 ## Die sieben Kriterien

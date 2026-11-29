@@ -208,7 +208,8 @@ def reasons_table(latest: dict[str, Judging], labels: dict[str, str]) -> str:
   <summary>{esc(labels["why_scores"])}</summary>
   <p class="reasons-note">{esc(labels["reasons_note"])}</p>
   <div class="table-wrap" lang="en"><table class="reasons">
-    <thead><tr><th></th><th>{esc(labels["role_precision"])}</th><th>{esc(labels["role_recall"])}</th></tr></thead>
+    <thead><tr><th></th><th>{avatar("precision", 24, labels)} {esc(labels["role_precision"])}</th>
+    <th>{avatar("recall", 24, labels)} {esc(labels["role_recall"])}</th></tr></thead>
     <tbody>{"".join(rows)}</tbody></table></div>
   <p class="frame-head">{esc(labels["one_change"])}</p><div lang="en">{change}</div>
 </details>"""
@@ -514,8 +515,8 @@ def concept_section(records: list[dict[str, object]], lines: list[list[str]], la
   <details class="why"><summary>{esc(labels["why_scores"])}</summary>
     <p class="reasons-note">{esc(labels["reasons_note"])}</p>
     <div class="table-wrap" lang="en"><table class="reasons"><thead><tr><th></th>
-    <th>{esc(labels["role_precision"])}</th>
-    <th>{esc(labels["role_recall"])}</th></tr></thead><tbody>{rows}</tbody></table></div>
+    <th>{avatar("precision", 24, labels)} {esc(labels["role_precision"])}</th>
+    <th>{avatar("recall", 24, labels)} {esc(labels["role_recall"])}</th></tr></thead><tbody>{rows}</tbody></table></div>
     <p class="frame-head">{esc(labels["one_change"])}</p><div lang="en">{changes}</div>
   </details>
   <div class="exchange">{talk}</div>

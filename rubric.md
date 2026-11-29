@@ -3,7 +3,7 @@
 Rubric version 1.1, 29 November 2026. Version 1.1 tightened "grounded": a claim about the world needs an
 independent source. Records judged under version 1 keep that label. Each judge reads only the published text of a post and its numbered sources, scores
 seven criteria from 1 to 5, gives a one-line reason for each, and names the one change that would most improve the
-post. The scores are published on the scorecard as they are, low ones included.
+post. The scores are published on the Precision and Recall page as they are, low ones included.
 
 ## The seven criteria
 

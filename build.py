@@ -772,7 +772,8 @@ CONCEPT_LINES = _RAW.get("concept_box", {})
 def concept(ctx: Ctx) -> str:
     """The concept of the blog, as the two critics judged it."""
     lines = CONCEPT_LINES.get(ctx.lang) or CONCEPT_LINES.get("en", [])
-    return scores.concept_section(CONCEPT, lines, labels(ctx))
+    note = f'<p class="reasons-note">{esc(ctx.t["concept_note"])}</p>'
+    return scores.concept_section(CONCEPT, lines, labels(ctx)) + note
 
 
 AUTHORS = {a["slug"]: a for a in json.loads((ROOT / "authors.yaml").read_text(encoding="utf-8"))}
@@ -873,26 +874,43 @@ def voices(role: str) -> tuple[str, str, list[str]]:
 
 
 def judged_list(ctx: Ctx, role: str, posts: list[Post]) -> str:
-    """Every judging a referee has made, newest first, with the total."""
+    """Every judging a referee has made, articles and the concept together, newest first, with the total."""
     t = ctx.t
     titles = {p.slug: (p.versions[ctx.lang].title, p.path(ctx.lang)) for p in posts}
-    rows = []
-    for j in dated.newest_first((j for j in CARD.judgings if j.role == role), key=lambda j: (j.date, j.seq)):
+    concept_link = f'<a href="{prefix(ctx.lang)}/precision-and-recall/#concept">{esc(t["concept_title"])}</a>'
+    rows: list[tuple[str, int, str]] = []
+    for j in CARD.judgings:
+        if j.role != role:
+            continue
         title, href = titles.get(j.post, (j.post, f"{prefix(ctx.lang)}/precision-and-recall/"))
         rows.append(
-            f'<li><span class="meta">{esc(t["pr_kind_article"])} · <time datetime="{j.date}">{esc(j.date)}</time> · '
-            f"rubric v{esc(j.rubric)}</span> "
-            f'<a href="{href}">{esc(title)}</a> <span class="num">{j.total}/35</span></li>'
+            (
+                j.date,
+                j.seq,
+                judged_row(
+                    t["pr_kind_article"], j.date, str(j.rubric), f'<a href="{href}">{esc(title)}</a>', f"{j.total}/35"
+                ),
+            )
         )
-    concept_href = f"{prefix(ctx.lang)}/precision-and-recall/#concept"
     rows.extend(
-        f'<li><span class="meta">{esc(t["pr_kind_concept"])} · <time datetime="{c["date"]}">{esc(c["date"])}</time> · '
-        f"rubric v{esc(str(c['rubric']))}"
-        f'</span> <a href="{concept_href}">{esc(t["concept_title"])}</a> <span class="num">{c["total"]}/30</span></li>'
+        (
+            c["date"],
+            0,
+            judged_row(t["pr_kind_concept"], c["date"], str(c["rubric"]), concept_link, f"{c['total']}/30"),
+        )
         for c in CONCEPT
         if c["role"] == role
     )
-    return f'<ul class="judged">{"".join(rows)}</ul>'
+    items = "".join(row for _, _, row in dated.newest_first(rows, key=lambda r: (r[0], r[1])))
+    return f'<ul class="judged">{items}</ul>'
+
+
+def judged_row(kind: str, when: str, rubric: str, link: str, total: str) -> str:
+    """One judging in a referee's list: kind, date, rubric version, the linked title, the total."""
+    return (
+        f'<li><span class="meta">{esc(kind)} · <time datetime="{when}">{esc(when)}</time> · '
+        f'rubric v{esc(rubric)}</span> {link} <span class="num">{total}</span></li>'
+    )
 
 
 def voice_line(ctx: Ctx, role: str) -> str:
@@ -1178,7 +1196,7 @@ def timeline_tag_page(ctx: Ctx, tag: Tag) -> str:
     name = tag.name(ctx.lang)
     n = timeline.tag_count(TIMELINE, tag.slug)
     title = t["tl_tag_title"].format(tag=name)
-    intro = t["tl_tag_intro"].format(n=n, tag=name)
+    intro = (t["tl_tag_intro_one"] if n == 1 else t["tl_tag_intro"]).format(n=n, tag=name)
     inner = f"""{timeline.tag_listing(TIMELINE, tl_labels_for(ctx), tag.slug, pre)}
 <p class="read-on"><a href="{pre}/timeline/?tag={tag.slug}">{esc(t["tl_tag_whole"])}</a>
 · <a href="{pre}/tags/{tag.slug}/">{esc(t["tl_tag_articles"].format(tag=name))}</a></p>"""
@@ -1355,7 +1373,7 @@ def tag_page(ctx: Ctx, tag: Tag, posts: list[Post]) -> str:
     n = timeline.tag_count(TIMELINE, tag.slug)
     on_timeline = (
         f'<p class="read-on tag-timeline"><a href="{prefix(ctx.lang)}/timeline/tag/{tag.slug}/">'
-        f"{esc(ctx.t['tl_on_timeline_n'].format(n=n))}</a></p>"
+        f"{esc(ctx.t['tl_on_timeline_one' if n == 1 else 'tl_on_timeline_n'].format(n=n))}</a></p>"
         if n
         else ""
     )
