@@ -26,23 +26,6 @@
   --gutter-r: max(20px, env(safe-area-inset-right, 0px));
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #1d1c1a;
-    --paper-tex: url(/paper-dark.svg);
-    --ink: #ece7db;
-    --muted: #aaa59a;
-    --rule: #3b3a36;
-    --felt: #cbc6ba;
-    --label: #302f2b;
-    --label-ink: #e6e1d5;
-    --band: #121211;
-    --band-ink: #e6e1d5;
-    --band-muted: #a29e94;
-    --fibre: url(/fibre.svg);
-    color-scheme: dark;
-  }
-}
 :root[data-theme="dark"] {
   --paper: #1d1c1a;
   --paper-tex: url(/paper-dark.svg);
@@ -146,10 +129,6 @@ a:hover { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
 .theme-icon .moon { stroke: none; }
 :root[data-theme="dark"] .theme-icon .moon { display: none; }
 :root[data-theme="dark"] .theme-icon .sun, :root[data-theme="dark"] .theme-icon .rays { display: inline; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-icon .moon { display: none; }
-  :root:not([data-theme="light"]) .theme-icon .sun, :root:not([data-theme="light"]) .theme-icon .rays { display: inline; }
-}
 @media (max-width: 640px) {
   .mast { grid-template-columns: 6rem minmax(0, 1fr); gap: 16px; padding: 20px 0 14px; align-items: start; }
   .purpose { grid-column: 1 / -1; font-size: 1.05rem; }

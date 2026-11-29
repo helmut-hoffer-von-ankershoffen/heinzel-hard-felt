@@ -1,6 +1,7 @@
 # How a Hard Felt post is judged
 
-Rubric version 1, 29 November 2026. Each judge reads only the published text of a post and its numbered sources, scores
+Rubric version 1.1, 29 November 2026. Version 1.1 tightened "grounded": a claim about the world needs an
+independent source. Records judged under version 1 keep that label. Each judge reads only the published text of a post and its numbered sources, scores
 seven criteria from 1 to 5, gives a one-line reason for each, and names the one change that would most improve the
 post. The scores are published on the scorecard as they are, low ones included.
 
@@ -9,7 +10,10 @@ post. The scores are published on the scorecard as they are, low ones included.
 **Grounded.** Every statement about the real world carries a numbered source that supports it; views are marked as the
 author's and read from cited facts; no forecasts of the author's own.
 1: real-world claims with no source, or sources that do not say what the post says. 3: most claims sourced, a few
-loose ones. 5: every real-world claim sourced and supported; nothing presented as fact that is opinion or guess.
+loose ones; or a claim about the world sourced only to the blog's own sites (the band site, heinzel.team, the blog),
+which scores no higher than 3. 5: every real-world claim supported by an independent source, the primary source
+where one exists; the blog's own sites are cited only for facts about the blog, the band or the software; nothing
+presented as fact that is opinion or guess.
 
 **One idea.** The post has a single point a reader could repeat to a friend in one sentence.
 1: no clear point, or several competing ones. 3: a point exists but is diluted by asides. 5: one clear idea, and

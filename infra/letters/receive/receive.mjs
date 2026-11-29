@@ -43,8 +43,9 @@ async function handle(message, env) {
 	const raw = await new Response(message.raw).arrayBuffer();
 	const parsed = await PostalMime.parse(raw, { attachmentEncoding: "arraybuffer" });
 
-	const auth = cloudflareAuthResults(parsed.headers);
-	if (auth.dmarc === "fail" || (auth.spf !== "pass" && auth.dkim !== "pass")) {
+	const auth = cloudflareAuthResults(headers, parsed.headers);
+	// Reject only what the results show as failed; Email Routing already refuses mail that fails both SPF and DKIM.
+	if (auth.dmarc === "fail" || (auth.spf === "fail" && auth.dkim === "fail")) {
 		message.setReject("Message failed sender authentication");
 		return { outcome: "rejected", reason: "auth", auth: { spf: auth.spf, dkim: auth.dkim, dmarc: auth.dmarc } };
 	}
@@ -105,12 +106,16 @@ function isAutomatedSender(address) {
 	return /^(mailer-daemon|postmaster|no-?reply|do-?not-?reply|bounces?|notifications?)$/.test(local) || local.startsWith("bounce");
 }
 
-// Trust only the first Authentication-Results header, the one Email Routing prepends.
-function cloudflareAuthResults(parsedHeaders) {
-	const first = (parsedHeaders || []).find((h) => h.key === "authentication-results");
-	const value = first?.value || "";
-	if (!/^\s*mx\.cloudflare\.net\s*;/i.test(value)) {
-		return { spf: "unknown", dkim: "unknown", dmarc: "unknown", header: clip(value, 1000) };
+// Trust only the first Authentication-Results header, the one Email Routing prepends (authserv-id
+// mx.cloudflare.net). message.headers joins repeated headers with ", ", so cut at the next authserv-id.
+// The parsed raw headers are a fallback. Anything else is "unknown" and is stored, not rejected.
+function cloudflareAuthResults(headers, parsedHeaders) {
+	const joined = headers.get("authentication-results") || "";
+	const fromHeaders = joined.split(/,\s*(?=[a-z0-9.-]+\s*;)/i)[0] || "";
+	const fromRaw = (parsedHeaders || []).find((h) => h.key === "authentication-results")?.value || "";
+	const value = [fromHeaders, fromRaw].find((v) => /^\s*mx\.cloudflare\.net\s*;/i.test(v));
+	if (!value) {
+		return { spf: "unknown", dkim: "unknown", dmarc: "unknown", header: clip(fromHeaders || fromRaw, 1000) };
 	}
 	const pick = (name) => (value.match(new RegExp(`\\b${name}=([a-z]+)`, "i"))?.[1] || "none").toLowerCase();
 	return { spf: pick("spf"), dkim: pick("dkim"), dmarc: pick("dmarc"), header: clip(value, 1000) };

@@ -17,7 +17,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 CRITERIA = ("grounded", "one_idea", "structure", "voice", "wit", "fairness", "usefulness")
-ROLES = ("precision", "recall", "owner")
+ROLES = ("precision", "recall")
 SCALE = (1, 5)
 
 
@@ -127,8 +127,6 @@ def criteria_figure(latest: dict[str, Judging], labels: dict[str, str]) -> str:
             j = latest.get(role)
             if j:
                 out.append(mark(role, x_of(j.scores[c], left, right), y + dy))
-        if "owner" in latest:
-            out.append(mark("owner", x_of(latest["owner"].scores[c], left, right), y, 4))
     out.append("</svg>")
     return "".join(out)
 
@@ -186,7 +184,7 @@ def box(card: Card, post: str, labels: dict[str, str], lang: str) -> str:
         return ""
     p, r = latest.get("precision"), latest.get("recall")
     means = []
-    for role, j in (("precision", p), ("recall", r), ("owner", latest.get("owner"))):
+    for role, j in (("precision", p), ("recall", r)):
         value = f"{j.mean:.1f}" if j else labels["not_yet"]
         means.append(
             f'<li><svg class="key" viewBox="0 0 14 14" aria-hidden="true">{mark(role, 7, 7, 5)}</svg>'

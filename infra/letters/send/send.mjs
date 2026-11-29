@@ -42,6 +42,10 @@ async function sendOne(env, outboxKey) {
 	const letterObject = await env.LETTERS.get(`inbox/${path}`);
 	if (!letterObject) return refuse(env, outboxKey, "no such letter");
 	const letter = await letterObject.json();
+	// Reply only to an authenticated From address, so a forged letter cannot aim a reply at someone else.
+	const domain = (address) => String(address || "").split("@").pop().toLowerCase();
+	const aligned = letter.auth?.spf === "pass" && domain(letter.envelope_from) === domain(letter.from_address);
+	if (letter.auth?.dmarc !== "pass" && !aligned) return refuse(env, outboxKey, "sender not authenticated");
 
 	const reply = await (await env.LETTERS.get(outboxKey)).json();
 	const body = String(reply.text || "").trim();
@@ -62,20 +66,28 @@ async function sendOne(env, outboxKey) {
 		headers["References"] = [letter.references, letter.message_id].filter(Boolean).join(" ").trim();
 	}
 
-	// Record first, then send: a failure in between loses one reply rather than sending it twice.
+	// Record first, then send: a crash in between loses one reply rather than sending it twice. A send that
+	// fails with an error takes the record back, so the letter is new again and the failure is kept.
 	const sent = new Date().toISOString();
-	await env.LETTERS.put(`replied/${path}`, JSON.stringify({ id, status: "replied", author, text: body, sent }, null, 2), {
+	const repliedKey = `replied/${path}`;
+	const dayKey = `sent-days/${today}/${id}`;
+	await env.LETTERS.put(repliedKey, JSON.stringify({ id, status: "replied", author, text: body, sent }, null, 2), {
 		httpMetadata: { contentType: "application/json; charset=utf-8" },
 	});
-	await env.LETTERS.put(`sent-days/${today}/${id}`, "");
+	await env.LETTERS.put(dayKey, "");
+	try {
+		await env.EMAIL.send({
+			from: { email: ADDRESS, name: SENDER_NAME },
+			to: letter.from_address,
+			subject: subject.slice(0, 300),
+			text: `${body}\n\n${FOOTER.replace("{author}", author)}\n`,
+			headers,
+		});
+	} catch (error) {
+		await env.LETTERS.delete([repliedKey, dayKey]);
+		return refuse(env, outboxKey, `send failed: ${error?.code || ""} ${String(error?.message || error).slice(0, 300)}`);
+	}
 	await env.LETTERS.delete(outboxKey);
-	await env.EMAIL.send({
-		from: { email: ADDRESS, name: SENDER_NAME },
-		to: letter.from_address,
-		subject: subject.slice(0, 300),
-		text: `${body}\n\n${FOOTER.replace("{author}", author)}\n`,
-		headers,
-	});
 	return { outcome: "sent", id };
 }
 

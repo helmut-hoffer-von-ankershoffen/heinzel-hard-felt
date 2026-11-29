@@ -1,5 +1,5 @@
-// Light or dark: the page follows the device until the reader presses the switch at the top; the choice is kept here.
-// Without this script the page still follows the device. Nothing is sent anywhere.
+// Light paper by default. Dark only when the reader presses the switch at the top; the choice is kept here.
+// Without this script the page is light. Nothing is sent anywhere.
 (() => {
   const KEY = "hardfelt-theme";
   const root = document.documentElement;
@@ -13,8 +13,7 @@
   root.classList.add("js");
 
   function current() {
-    if (root.dataset.theme) return root.dataset.theme;
-    return matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    return root.dataset.theme === "dark" ? "dark" : "light";
   }
 
   document.addEventListener("DOMContentLoaded", () => {

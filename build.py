@@ -517,9 +517,8 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#161715" media="(prefers-color-scheme: dark)">
 <title>{esc(full_title)}</title>
 <meta name="description" content="{esc(description)}">
 <meta property="og:type" content="{kind}">
@@ -914,7 +913,7 @@ def score_rows(ctx: Ctx, posts: list[Post]) -> str:
             f'<td class="num">{latest[r].mean:.1f}</td>'
             if r in latest
             else f'<td class="num">{esc(ctx.t["not_yet"])}</td>'
-            for r in ("precision", "recall", "owner")
+            for r in ("precision", "recall")
         )
         v = p.versions[ctx.lang]
         sources = numbered(v.frame.get("sources", "")).count('<li id="source-')
@@ -929,7 +928,7 @@ def score_rows(ctx: Ctx, posts: list[Post]) -> str:
 def scorecard_page(ctx: Ctx, posts: list[Post]) -> str:
     """The scorecard: every post's latest means per judge, the figure over time, the method and the caveats."""
     t = ctx.t
-    head_cells = "".join(f'<th class="num">{esc(t["role_" + r])}</th>' for r in ("precision", "recall", "owner"))
+    head_cells = "".join(f'<th class="num">{esc(t["role_" + r])}</th>' for r in ("precision", "recall"))
     table = f"""<div class="table-wrap"><table class="scores-table">
 <thead><tr><th>{esc(t["sc_post"])}</th><th></th>{head_cells}<th class="num">{esc(t["sc_sources"])}</th>
 <th class="num">{esc(t["sc_notes"])}</th><th class="num">{esc(t["sc_corrections"])}</th></tr></thead>

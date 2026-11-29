@@ -6,7 +6,7 @@ export default defineConfig({
 	worker: {
 		name: "hard-felt-letters-send",
 		entrypoint: "./send.mjs",
-		compatibilityDate: "2026-11-29",
+		compatibilityDate: "2026-11-20",
 		workersDev: false,
 		previewUrls: false,
 		env: {
