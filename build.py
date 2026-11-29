@@ -34,7 +34,7 @@ HTML_LANG = {"en": "en", "de": "de", "fr": "fr", "zh": "zh-Hans"}
 OG_LOCALE = {"en": "en_US", "de": "de_DE", "fr": "fr_FR", "zh": "zh_CN"}
 SWITCH = {"en": "EN", "de": "DE", "fr": "FR", "zh": "中文"}
 # The languages built and published now; the others are built once their texts are final.
-LIVE = ("en",)
+LIVE = ("en", "de", "fr", "zh")
 REQUIRED = frozenset({"title", "description", "date", "author", "byline", "tags"})
 RESERVED = frozenset(
     {*LANGS, "tags", "posts", "pages", "parts", "images", "about", "rubric", "scorecard", "feed.xml"}
@@ -549,7 +549,7 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
 {FELT_DEFS}
 <a class="skip" href="#main">{esc(t["skip"])}</a>
 <section class="consent" aria-label="{esc(t["consent_label"])}" hidden>
-  <p>{esc(t["consent_text"])} <a href="/privacy/">{esc(t["consent_link"])}</a></p>
+  <p>{esc(t["consent_text"])} <a href="{prefix(ctx.lang)}/privacy/">{esc(t["consent_link"])}</a></p>
   <div class="consent-choices"><button class="consent-decline" type="button">{esc(t["consent_decline"])}</button><button
     class="consent-allow" type="button">{esc(t["consent_accept"])}</button></div>
 </section>
@@ -965,7 +965,8 @@ def simple_page(ctx: Ctx, head: Head, intro: str, inner: str) -> str:
 
 def legal_page(ctx: Ctx, name: str) -> str:
     """The privacy notice or the imprint, adapted from the band site's (pages/legal/)."""
-    inner = (ROOT / "pages" / "legal" / f"{name}.html").read_text(encoding="utf-8")
+    sub = "" if ctx.lang == "en" else f"{ctx.lang}/"
+    inner = (ROOT / "pages" / "legal" / f"{sub}{name}.html").read_text(encoding="utf-8")
     found = re.search(r"<h1>(.*?)</h1>", inner)
     title = found.group(1) if found else ctx.t[f"{name}_title"]
     inner = re.sub(r"<h1>.*?</h1>\s*", "", inner, count=1)
@@ -1029,7 +1030,8 @@ def score_detail(ctx: Ctx, p: Post) -> str:
     v = p.versions[ctx.lang]
     return f"""<section class="score-detail" id="{p.slug}">
 <h3><a href="{p.path(ctx.lang)}">{esc(v.title)}</a> <span class="verdict">{esc(verdict)}</span></h3>
-<div class="table-wrap"><table class="scores-table reasons-table">
+<p class="reasons-note">{esc(t["reasons_note"])}</p>
+<div class="table-wrap" lang="en"><table class="scores-table reasons-table">
 <thead><tr><th></th><th class="num" colspan="2">{esc(t["role_precision"])}</th>
 <th class="num" colspan="2">{esc(t["role_recall"])}</th></tr></thead>
 <tbody>{rows}</tbody></table></div>
@@ -1218,6 +1220,9 @@ def main() -> None:
         ("/letters/", ""),
         ("/corrections/", ""),
         ("/worry-or-sweep/", ""),
+        ("/the-box/", ""),
+        ("/privacy/", ""),
+        ("/imprint/", ""),
     ]
     rests += [(f"/{p.slug}/", p.date.isoformat()) for p in posts]
     rests += [(f"/tags/{t}/", "") for t in vocabulary]
@@ -1240,8 +1245,8 @@ def main() -> None:
             head = Head(ctx.t[key], ctx.t[intro], f"/{path}/")
             write(f"{pre}/{path}/index.html", simple_page(ctx, head, ctx.t[intro], inner))
         write(f"{pre}/the-box/index.html", the_box_page(ctx))
-    for name in ("privacy", "imprint"):
-        write(f"/{name}/index.html", legal_page(Ctx(lang="en", t=chrome["en"], tags=vocabulary), name))
+        for name in ("privacy", "imprint"):
+            write(f"{pre}/{name}/index.html", legal_page(ctx, name))
         for tag in vocabulary.values():
             write(f"{pre}/tags/{tag.slug}/index.html", tag_page(ctx, tag, posts))
         write(f"{pre}/feed.xml", feed(ctx, posts))

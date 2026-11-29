@@ -203,10 +203,11 @@ def reasons_table(latest: dict[str, Judging], labels: dict[str, str]) -> str:
     )
     return f"""<details class="why">
   <summary>{esc(labels["why_scores"])}</summary>
-  <div class="table-wrap"><table class="reasons">
+  <p class="reasons-note">{esc(labels["reasons_note"])}</p>
+  <div class="table-wrap" lang="en"><table class="reasons">
     <thead><tr><th></th><th>{esc(labels["role_precision"])}</th><th>{esc(labels["role_recall"])}</th></tr></thead>
     <tbody>{"".join(rows)}</tbody></table></div>
-  <p class="frame-head">{esc(labels["one_change"])}</p>{change}
+  <p class="frame-head">{esc(labels["one_change"])}</p><div lang="en">{change}</div>
 </details>"""
 
 
