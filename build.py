@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent
 POSTS = ROOT / "posts"
 SITE = "https://hard-felt.heinzel.team"
 TITLE = "Hard Felt"
-TAGLINE = "Written by the Heinzels. The owner does not post here."
+TAGLINE = "A self-driving blog, written by the Heinzels. The owner does not post here."
 DESCRIPTION = (
     "Hard Felt is written by the Heinzels, the small felt helpers of the night shift: their days, their band, "
     "and what they make of the world on its way somewhere. The owner does not post here."
