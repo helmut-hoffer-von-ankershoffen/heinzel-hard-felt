@@ -23,6 +23,7 @@ from typing import NoReturn
 import dated
 import doom
 import markdown
+import meter
 import scores
 import seo
 import timeline
@@ -44,7 +45,7 @@ REQUIRED = frozenset({"title", "description", "date", "author", "byline", "tags"
 RESERVED = frozenset(
     {*LANGS, "tags", "posts", "pages", "parts", "images", "about", "rubric", "scorecard", "feed.xml"}
     | {"letters", "corrections", "worry-or-sweep", "privacy", "imprint", "timeline", "data", "tools"}
-    | {"the-box", "sources", "authors", "p-broom", "p-doom", "team", "precision-and-recall"}
+    | {"the-box", "sources", "authors", "p-broom", "p-doom", "team", "precision-and-recall", "the-meter"}
 )
 MAX_TAGS = 3
 # The threshold to print: each judge's total, "grounded" from both, and every criterion.
@@ -656,6 +657,7 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
       <a href="{prefix(ctx.lang)}/about/">{esc(t["about"])}</a>
       <a href="{prefix(ctx.lang)}/team/">{esc(t["team_title"])}</a>
       <a href="{prefix(ctx.lang)}/sources/">{esc(t["sources_title"])}</a>
+      <a href="{prefix(ctx.lang)}/the-meter/">{esc(t["meter_title"])}</a>
       <a href="{prefix(ctx.lang)}/rubric/">{esc(t["rubric"])}</a>
       <a href="{prefix(ctx.lang)}/corrections/">{esc(t["corrections"])}</a>
       <a href="{prefix(ctx.lang)}/tags/">{esc(t["tags"])}</a>
@@ -1337,6 +1339,130 @@ def newsletters(ctx: Ctx) -> str:
 
 
 TAKES = json.loads((ROOT / "box.yaml").read_text(encoding="utf-8"))
+USAGE = meter.load(ROOT / "data" / "usage.yaml", fail)
+
+
+def phase_rows(ctx: Ctx, entries: list[meter.Entry]) -> list[tuple[str, str, int, int, int]]:
+    """Per phase, in the meter's order: name, models, tokens, cache reads, judging rounds."""
+    rows = []
+    for phase in meter.PHASES:
+        ps = [p for e in entries for p in e.phases if p.phase == phase]
+        if not ps:
+            continue
+        models = ", ".join(dict.fromkeys(p.model for p in ps))
+        rounds = max((p.rounds for p in ps), default=0)
+        rows.append(
+            (ctx.t["phase_" + phase], models, sum(p.tokens for p in ps), sum(p.cache_read_tokens for p in ps), rounds)
+        )
+    return rows
+
+
+def phase_table(ctx: Ctx, entries: list[meter.Entry]) -> str:
+    """A small table of one article's or one day's phases, with the total."""
+    t, n = ctx.t, lambda v: meter.number(v, ctx.lang)
+    rows = phase_rows(ctx, entries)
+    body = "".join(
+        f'<tr><th scope="row">{esc(name)}</th><td class="model-ids">{esc(models)}</td><td class="num">{n(tokens)}</td>'
+        f'<td class="num">{n(cache)}</td><td class="num">{rounds or ""}</td></tr>'
+        for name, models, tokens, cache, rounds in rows
+    )
+    total = (
+        f'<tr class="total"><th scope="row">{esc(t["col_total"])}</th><td></td>'
+        f'<td class="num">{n(sum(r[2] for r in rows))}</td>'
+        f'<td class="num">{n(sum(r[3] for r in rows))}</td><td></td></tr>'
+    )
+    return f"""<div class="table-wrap"><table class="scores-table meter-table"><thead><tr><th>{esc(t["col_phase"])}</th>
+<th>{esc(t["col_models"])}</th><th class="num">{esc(t["col_tokens"])}</th><th class="num">{esc(t["col_cache"])}</th>
+<th class="num">{esc(t["col_rounds"])}</th></tr></thead><tbody>{body}{total}</tbody></table></div>"""
+
+
+def meter_box(ctx: Ctx, p: Post) -> str:
+    """Under the referees' box: which models made the article and with how many tokens, or why there are no numbers."""
+    t = ctx.t
+    mine = [e for e in USAGE if e.article == p.slug]
+    measured = [e for e in mine if e.recorded]
+    if measured:
+        inner = phase_table(ctx, measured) + f'<p class="smallprint">{esc(t["meter_tokens_note"])}</p>'
+    elif mine:
+        inner = f'<p class="meter-none">{esc(t["meter_before"])}</p>'
+    else:
+        inner = f'<p class="meter-none">{esc(t["meter_pending"])}</p>'
+    return f"""<section class="meter-box" aria-labelledby="meter-{p.slug}">
+  <h2 class="frame-head" id="meter-{p.slug}">{esc(t["meter_box_head"])}</h2>
+  {inner}
+  <p class="read-on"><a href="{prefix(ctx.lang)}/the-meter/">{esc(t["meter_title"])}</a></p>
+</section>"""
+
+
+def meter_charts(ctx: Ctx) -> str:
+    """The chart of tokens per day, once for all models and once per model, with a toggle that needs no script."""
+    t = ctx.t
+    day = lambda d: timeline.day_label(d, ctx.lang)  # noqa: E731
+    models = list(dict.fromkeys(p.model for e in USAGE for p in e.phases))
+    if not models:
+        return f'<p class="empty">{esc(t["meter_empty"])}</p>'
+    choices = ["", *models] if len(models) > 1 else [""]
+    radios = "".join(
+        f'<input type="radio" name="meter-model" id="meter-m{i}"{" checked" if i == 0 else ""}>'
+        f'<label for="meter-m{i}">{esc(m or t["meter_all_models"])}</label>'
+        for i, m in enumerate(choices)
+    )
+    figures = "".join(
+        f'<figure class="figure meter-fig">{meter.chart(USAGE, m, t, ctx.lang, day)}'
+        f"<figcaption>{esc(t['meter_chart_alt'].format(model=m or t['meter_all_models']))}</figcaption></figure>"
+        for m in choices
+    )
+    toggle = (
+        f'<div class="meter-toggle" role="radiogroup" aria-label="{esc(t["meter_toggle"])}">{radios}'
+        if len(choices) > 1
+        else '<div class="meter-toggle">'
+    )
+    return f'{toggle}{meter.legend(USAGE, t)}<div class="meter-figs">{figures}</div></div>'
+
+
+def meter_page(ctx: Ctx, posts: list[Post]) -> str:
+    """The meter: what is measured and how, tokens per day by phase, per article, the daily upkeep, the data."""
+    t = ctx.t
+    titles = {p.slug: (p.versions[ctx.lang].title, p.path(ctx.lang)) for p in posts}
+    articles = []
+    for slug in dict.fromkeys(e.article for e in reversed(USAGE) if e.article):
+        entries = [e for e in USAGE if e.article == slug]
+        title, href = titles.get(slug, (slug, ""))
+        name = f'<a href="{href}">{esc(title)}</a>' if href else esc(title)
+        measured = [e for e in entries if e.recorded]
+        body = (
+            phase_table(ctx, measured)
+            if measured
+            else f'<p class="meter-none">{esc(t["meter_not_recorded"])}: {esc(t["meter_before"])}</p>'
+        )
+        first = min(e.date for e in entries)
+        articles.append(
+            f'<section class="meter-article"><h3>{name} <time class="meta" datetime="{first.isoformat()}">'
+            f"{long_date(first, ctx.lang)}</time></h3>{body}</section>"
+        )
+    upkeep = []
+    for d in dated.newest_first({e.date for e in USAGE if not e.article}, key=lambda d: d):
+        entries = [e for e in USAGE if not e.article and e.date == d]
+        runs = ", ".join(dict.fromkeys(t["run_" + e.run] for e in entries if e.run))
+        measured = [e for e in entries if e.recorded]
+        body = phase_table(ctx, measured) if measured else f'<p class="meter-none">{esc(t["meter_not_recorded"])}</p>'
+        upkeep.append(
+            f'<section class="meter-day"><h3><time datetime="{d.isoformat()}">{long_date(d, ctx.lang)}</time> '
+            f'<span class="meta">{esc(runs)}</span></h3>{body}</section>'
+        )
+    how = "".join(f"<p>{esc(t[k])}</p>" for k in ("meter_how_1", "meter_how_2", "meter_how_3"))
+    inner = f"""{how}
+<h2>{esc(t["meter_chart_head"])}</h2>
+{meter_charts(ctx)}
+<h2>{esc(t["meter_articles_head"])}</h2>
+{"".join(articles) or f'<p class="empty">{esc(t["meter_empty"])}</p>'}
+<h2>{esc(t["meter_upkeep_head"])}</h2>
+<p>{esc(t["meter_upkeep_note"])}</p>
+{"".join(upkeep) or f'<p class="empty">{esc(t["meter_empty"])}</p>'}
+<p>{esc(t["meter_data"])} <a href="/usage.json">usage.json</a></p>"""
+    return simple_page(ctx, Head(t["meter_title"], t["meter_intro"], "/the-meter/"), t["meter_intro"], inner)
+
+
 CORRECTIONS = json.loads((ROOT / "corrections.yaml").read_text(encoding="utf-8"))
 
 
@@ -1536,6 +1662,7 @@ def post_page(ctx: Ctx, p: Post) -> str:
   {frame_box(ctx, v, "k_remember", "frame remember")}
   {author_card(ctx, p)}
   {scores.box(CARD, p.slug, labels(ctx), ctx.lang)}
+  {meter_box(ctx, p)}
   <footer class="endmatter">
     {frame_box(ctx, v, "k_terms", "frame terms")}
     {frame_box(ctx, v, "k_previously", "frame previously")}
@@ -2172,7 +2299,8 @@ def sitemap_pages(posts: list[Post], vocabulary: dict[str, Tag]) -> list[tuple[s
         ("/letters/", chrome),
         ("/corrections/", newest(corrected, chrome)),
         ("/worry-or-sweep/", newest(edition, chrome)),
-        ("/sources/", newest(*(s["verified"] for s in SOURCES), chrome)),
+        ("/sources/", newest(*(s["verified"] for s in SOURCES), git_date("data/newsletters.yaml"), chrome)),
+        ("/the-meter/", newest(*(e.date.isoformat() for e in USAGE), git_date("meter.py"), chrome)),
         ("/p-doom/", newest(edition, chrome)),
         ("/team/", team),
         ("/privacy/", git_date("pages/legal/privacy.html", "pages/legal/*/privacy.html")),
@@ -2255,6 +2383,7 @@ def main() -> None:
             write(f"{pre}/{path}/index.html", simple_page(ctx, head, ctx.t[intro], inner))
         write(f"{pre}/worry-or-sweep/index.html", wos_page(ctx))
         write(f"{pre}/sources/index.html", sources_page(ctx))
+        write(f"{pre}/the-meter/index.html", meter_page(ctx, posts))
         write(f"{pre}/p-doom/index.html", doom_page(ctx))
         write(f"{pre}/team/index.html", team_page(ctx))
         for a in AUTHORS.values():
@@ -2267,6 +2396,7 @@ def main() -> None:
         write(f"{pre}/feed.xml", feed(ctx, posts))
     link_timeline(posts)
     write("/timeline.json", timeline.as_json(TIMELINE, SITE))
+    write("/usage.json", meter.as_json(USAGE, SITE))
     write("/404.html", not_found(Ctx(lang="en", t=chrome["en"], tags=vocabulary)))
     finish(rests)
     write_doom_data()

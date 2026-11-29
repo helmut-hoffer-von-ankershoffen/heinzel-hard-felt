@@ -177,7 +177,7 @@ a:hover { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
 .fig text, .spark text { font-size: 12px; fill: var(--muted); }
 .fig .label { fill: var(--ink); font-size: 12.5px; }
 .fig .tick { text-anchor: middle; font-variant-numeric: lining-nums tabular-nums; }
-.fig .tick-y { text-anchor: end; }
+.fig .tick-y, .fig .tick-end { text-anchor: end; }
 .fig .point { font-size: 11px; fill: var(--ink); }
 .fig .note { text-anchor: end; font-size: 11px; font-style: italic; }
 .grid { stroke: var(--rule); stroke-width: 1; }
@@ -996,3 +996,44 @@ th .avatar img { --av: 32px; }
 .tr-orig { display: block; margin-top: .2em; font: 400 .8em/1.45 var(--serif); font-style: normal; color: var(--muted); letter-spacing: normal; text-transform: none; }
 .tr-mark { font: 600 .62rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; margin-right: .4em; color: var(--muted); }
 .tl-body > p:has(> .tl-orig), .tl-detail > p:has(> .tl-orig) { margin: .1em 0 .5em; }
+
+/* The meter: tokens per day stacked by phase, in ink tones only (the p(doom) dial is the one coloured instrument);
+   tones alternate dark and light so neighbours in a stack stay apart. One figure per model, a toggle without script. */
+.fig-meter .seg, .swatch .seg { fill: var(--ink); stroke: var(--paper); stroke-width: .8; }
+.seg.ph-research { fill-opacity: 1; }
+.seg.ph-timeline { fill-opacity: 0.45; }
+.seg.ph-worry-or-sweep { fill-opacity: 0.8; }
+.seg.ph-writing { fill-opacity: 0.3; }
+.seg.ph-judging { fill-opacity: 0.92; }
+.seg.ph-desk { fill-opacity: 0.55; }
+.seg.ph-translation { fill-opacity: 0.7; }
+.seg.ph-letters { fill-opacity: 0.22; }
+.seg.ph-publishing { fill-opacity: 0.62; }
+.seg.ph-improvement { fill-opacity: 0.38; }
+.seg.ph-retrospective { fill-opacity: 0.85; }
+.seg.ph-watchdog { fill-opacity: 0.16; }
+.meter-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; list-style: none; margin: 8px 0 4px; padding: 0; font: 500 .74rem var(--sans); color: var(--muted); }
+.meter-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 12px; height: 12px; }
+.meter-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.meter-toggle label { display: inline-block; margin: 0 6px 8px 0; padding: 6px 10px 5px; font: 600 .7rem var(--sans); letter-spacing: .06em; border: 1px dashed var(--rule); border-radius: 3px; cursor: pointer; }
+.meter-toggle input:checked + label { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.meter-toggle input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 2px; }
+.meter-fig { display: none; margin: 8px 0 0; }
+.meter-fig:only-child { display: block; }
+.meter-toggle input:nth-of-type(1):checked ~ .meter-figs .meter-fig:nth-of-type(1),
+.meter-toggle input:nth-of-type(2):checked ~ .meter-figs .meter-fig:nth-of-type(2),
+.meter-toggle input:nth-of-type(3):checked ~ .meter-figs .meter-fig:nth-of-type(3),
+.meter-toggle input:nth-of-type(4):checked ~ .meter-figs .meter-fig:nth-of-type(4),
+.meter-toggle input:nth-of-type(5):checked ~ .meter-figs .meter-fig:nth-of-type(5),
+.meter-toggle input:nth-of-type(6):checked ~ .meter-figs .meter-fig:nth-of-type(6),
+.meter-toggle input:nth-of-type(7):checked ~ .meter-figs .meter-fig:nth-of-type(7),
+.meter-toggle input:nth-of-type(8):checked ~ .meter-figs .meter-fig:nth-of-type(8),
+.meter-toggle input:nth-of-type(9):checked ~ .meter-figs .meter-fig:nth-of-type(9) { display: block; }
+.meter-box { margin: 22px 0; padding: 14px 16px; border: 1px dashed var(--rule); border-radius: 4px; }
+.meter-box .frame-head { margin-top: 0; }
+.meter-none { font-style: italic; color: var(--muted); margin: .4em 0; }
+.meter-table .model-ids { font: 500 .78rem var(--sans); overflow-wrap: anywhere; }
+.meter-table .total th, .meter-table .total td { font-weight: 700; border-top: 1px solid var(--ink); }
+.meter-article h3, .meter-day h3 { font-size: 1.05rem; margin: 1.2em 0 .4em; }
+.meter-article h3 .meta, .meter-day h3 .meta { margin-left: 6px; font-weight: 400; }

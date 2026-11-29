@@ -92,6 +92,28 @@ never taken for a source's or a judge's own words; the originals are the record 
   names and titles of papers and works stay as they are. Run the gate after translating: an ordinary word in another
   language can match a private term.
 
+## The meter: models and tokens
+
+`/the-meter/` and a box under the referees on every article show which model did what and how many tokens it took,
+from `data/usage.yaml`, which the evening desk and the morning press write with their push
+(`hm usage --public --out <this checkout>/data/usage.yaml`). It is JSON, a list of entries:
+
+```
+{"date": "2026-11-30", "run": "evening-desk", "article": "a-slug" or null, "recorded": true,
+ "phases": [{"phase": "judging", "model": "claude-fable-5-2", "input_tokens": 0, "output_tokens": 0,
+             "cache_read_tokens": 0, "cache_write_tokens": 0, "rounds": 3, "judge": "precision"}]}
+```
+
+`run`: `evening-desk`, `morning-press`, `weekly-events`, `self-improvement`, `retrospective`, `watchdog`, or null
+only on an entry that was not measured. `phase`: `research`, `timeline`, `worry-or-sweep`, `writing`, `judging`,
+`desk`, `translation`, `letters`, `publishing`, `improvement`, `retrospective`, `watchdog`. `rounds` and `judge`
+(`precision` or `recall`) on judging phases only. `recorded: false` with empty `phases` is shown as not recorded,
+never estimated (the two articles of 29 November 2026). `meter.py` fails the build on an unknown key, run, phase or
+judge, a negative or non-integer count, a bad date or slug, or more than eight models. Tokens on the site are input +
+output + cache writes; cache reads are shown apart; never money. The chart is inline SVG, a bar per day stacked by
+phase in ink tones, one figure per model behind a toggle that needs no script; the tables are its text version.
+`/usage.json` is the same data under CC BY 4.0.
+
 ## SEO
 
 The build writes and checks (`seo.py`; the build fails with the page and the problem otherwise):
