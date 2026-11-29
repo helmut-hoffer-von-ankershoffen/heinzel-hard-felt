@@ -29,6 +29,7 @@ import scores
 import seo
 import timeline
 import translated
+import updated
 
 ROOT = Path(__file__).resolve().parent
 POSTS = ROOT / "posts"
@@ -501,6 +502,7 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
       <a class="experiment chip" href="{pre}/about/">{esc(t["experiment"])}</a>
       <{tag} class="masthead-title"><a href="{pre}/">{WORDMARK}</a></{tag}>
       {purpose}
+      {updated_line(ctx, home=home)}
     </div>
   </div>
   <div class="sitebar">
@@ -882,6 +884,7 @@ def home_ld(ctx: Ctx) -> dict[str, object]:
                 "inLanguage": HTML_LANG[ctx.lang],
                 "publisher": {"@id": f"{SITE}/#publisher"},
                 "license": LICENCE,
+                **({"dateModified": last_change()[1].iso()} if last_change() else {}),
             },
             publisher(),
         ],
@@ -1525,6 +1528,78 @@ def link_timeline(posts: list[Post], lang: str = "en") -> None:
 
 
 TIMELINE_META = json.loads((ROOT / "data" / "timeline-meta.yaml").read_text(encoding="utf-8"))
+STAMPS: dict[str, updated.Stamp] = {}
+PUBLISHED: list[Post] = []  # every post, newest first, once main() has read them
+
+
+def stamps() -> dict[str, updated.Stamp]:
+    """When each part of the blog last changed: data/updated.yaml, never earlier than the part's own data."""
+    if not STAMPS:
+        days = lambda xs: max((x for x in xs if x), default="")  # noqa: E731
+        scanned = TIMELINE_META.get("last_scanned", "")
+        derived = {
+            "articles": days(
+                [*(p.date.isoformat() for p in PUBLISHED), *(c["date"] for c in CORRECTIONS if c["post"] != "timeline")]
+            ),
+            "timeline_scanned": scanned,
+            "timeline_changed": scanned if TIMELINE_META.get("added") else "",
+            "worry_or_sweep": days(e["date"] for e in WOS),
+            "corrections": days(c["date"] for c in CORRECTIONS),
+            "judging": days(
+                [*(j.date for j in CARD.judgings), *(c["date"] for c in CONCEPT), *(x["date"] for x in TAKES)]
+            ),
+        }
+        STAMPS.update(updated.load(ROOT / "data" / "updated.yaml", derived, fail))
+    return STAMPS
+
+
+def last_change() -> tuple[str, updated.Stamp] | None:
+    """The part of the blog that changed last, and when."""
+    return updated.latest(stamps())
+
+
+def when(ctx: Ctx, stamp: updated.Stamp) -> str:
+    """29 November 2026, 20:33 (Berlin time), or just the day when only the day is known, in a <time> element."""
+    text = long_date(stamp.day, ctx.lang)
+    if stamp.at:
+        text += f"{'' if ctx.lang == 'zh' else ','} {stamp.at:%H:%M} ({ctx.t['upd_tz']})"
+    return f'<time datetime="{stamp.iso()}">{esc(text)}</time>'
+
+
+def site_part(ctx: Ctx, key: str) -> tuple[str, str]:
+    """A part of the blog: its name in the page's language and its page."""
+    t, pre = ctx.t, prefix(ctx.lang)
+    newest = PUBLISHED[0].path(ctx.lang) if PUBLISHED else f"{pre}/"
+    return {
+        "articles": (t["upd_articles"], newest),
+        "timeline_scanned": (t["upd_scanned"], f"{pre}/timeline/"),
+        "timeline_changed": (t["timeline"], f"{pre}/timeline/"),
+        "worry_or_sweep": (t["worry_title"], f"{pre}/worry-or-sweep/"),
+        "letters": (t["letters"], f"{pre}/letters/"),
+        "corrections": (t["corrections"], f"{pre}/corrections/"),
+        "judging": (t["pr_title"], f"{pre}/precision-and-recall/"),
+    }[key]
+
+
+def updated_line(ctx: Ctx, *, home: bool) -> str:
+    """The header's line: when the blog last changed and what; on the front page, also each part's moment."""
+    last = last_change()
+    if not last:
+        return ""
+    name, href = site_part(ctx, last[0])
+    line = (
+        ctx.t["upd_line"].replace("{when}", when(ctx, last[1])).replace("{what}", f'<a href="{href}">{esc(name)}</a>')
+    )
+    more = ""
+    if home:
+        order = dated.newest_first(stamps(), key=lambda k: (stamps()[k].key, -updated.KEYS.index(k)))
+        items = "".join(
+            f'<li><a href="{site_part(ctx, k)[1]}">{esc(site_part(ctx, k)[0])}</a> {when(ctx, stamps()[k])}</li>'
+            for k in order
+            if k in stamps()
+        )
+        more = f'<details class="updated-more"><summary>{esc(ctx.t["upd_more"])}</summary><ul>{items}</ul></details>'
+    return f'<div class="updated"><p class="updated-line">{line}</p>{more}</div>'
 
 
 def scan_status(ctx: Ctx) -> str:
@@ -1538,6 +1613,9 @@ def scan_status(ctx: Ctx) -> str:
         scan=long_date(scanned, ctx.lang), latest=long_date(latest, ctx.lang), n=len(TIMELINE.events)
     )
     nothing = f' <span class="tl-nothing">{esc(t["tl_scan_nothing"])}</span>' if TIMELINE_META.get("added") == 0 else ""
+    changed = stamps().get("timeline_changed")
+    if changed:
+        line += " · " + t["tl_changed"].format(date=long_date(changed.day, ctx.lang))
     return (
         f'<p class="tl-scan meta">{keeper(ctx, 18, "cp-inline")} {esc(line)}{nothing} · {esc(t["cp_kept_by"])} · '
         f'<a href="{pre}/sources/">{esc(t["tl_sources_link"])} →</a></p>'
@@ -2309,7 +2387,12 @@ def sitemap_pages(posts: list[Post], vocabulary: dict[str, Tag]) -> list[tuple[s
         return newest(team, extra, *mine)
 
     rests = [
-        ("/", newest(posts_day, corrected, edition, scanned, judged, chrome)),
+        (
+            "/",
+            newest(
+                posts_day, corrected, edition, scanned, judged, chrome, *(s.day.isoformat() for s in stamps().values())
+            ),
+        ),
         ("/tags/", newest(posts_day, git_date("tags.yaml"), chrome)),
         ("/about/", newest(git_date("pages/about.md", "pages/*/about.md"), chrome)),
         ("/rubric/", newest(git_date("rubric.md", "pages/*/rubric.md"), chrome)),
@@ -2376,6 +2459,7 @@ def main() -> None:
     vocabulary = load_tags()
     chrome = load_chrome()
     posts = load_posts(vocabulary, chrome)
+    PUBLISHED.extend(posts)
     link_timeline(posts)
     clear()
     rests = sitemap_pages(posts, vocabulary)
@@ -2414,6 +2498,7 @@ def main() -> None:
         write(f"{pre}/feed.xml", feed(ctx, posts))
     link_timeline(posts)
     write("/timeline.json", timeline.as_json(TIMELINE, SITE))
+    write("/updated.json", updated.as_json(stamps(), SITE))
     write("/usage.json", meter.as_json(USAGE, SITE))
     write("/404.html", not_found(Ctx(lang="en", t=chrome["en"], tags=vocabulary)))
     finish(rests)

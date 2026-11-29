@@ -92,6 +92,29 @@ never taken for a source's or a judge's own words; the originals are the record 
   names and titles of papers and works stay as they are. Run the gate after translating: an ordinary word in another
   language can match a private term.
 
+## Last updated
+
+Every page's header says when the blog last changed and what ("Last updated 29 November 2026, 20:33 (Berlin time) ·
+Timeline"); the front page folds out each part's moment, newest first. The source is `data/updated.yaml` (JSON):
+ISO 8601 with offset when the run knows the time, a day when it knows only the day, or null. Each run writes its key
+when it changes that part, in the same push:
+
+| Key | Written by | When |
+| --- | --- | --- |
+| `articles` | morning press | it publishes an article, or corrects one |
+| `timeline_scanned` | evening desk | every evening, also when nothing was added |
+| `timeline_changed` | evening desk | the scan added or changed events |
+| `worry_or_sweep` | evening desk | a new edition (it moves p(doom)) |
+| `letters` | the run that answers | a letter is answered, on the site or by mail |
+| `corrections` | the run that corrects | a correction is recorded in `corrections.yaml` |
+| `judging` | the run that judges | a judging, a re-judging, the critics' take or the concept judgement |
+
+`updated.py` shows, per part, the later of the file and the newest date in that part's own data, so a forgotten
+write cannot make the blog look older; nothing else moves it (not the build, not a design or code change). The build
+fails on an unknown key, a malformed value or a moment more than a day ahead. The same moments go to `/updated.json`,
+the front page's `dateModified` in JSON-LD and its sitemap `<lastmod>`; the timeline's status line says both last
+scanned and last changed.
+
 ## Checkpoint, the timeline's keeper
 
 Checkpoint is a Heinzel of the desk, beside the crab: not an author, writes no articles, no pronouns. A checkpoint

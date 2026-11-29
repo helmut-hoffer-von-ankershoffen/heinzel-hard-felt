@@ -352,7 +352,13 @@
     "cp_title": "Checkpoint · the desk",
     "cp_kept_by": "kept by Checkpoint, who wakes every evening",
     "cp_lately": "Lately written down",
-    "cp_how": "How the timeline is kept"
+    "cp_how": "How the timeline is kept",
+    "upd_line": "Last updated {when} · {what}",
+    "upd_tz": "Berlin time",
+    "upd_articles": "an article",
+    "upd_more": "What changed when",
+    "upd_scanned": "timeline scanned",
+    "tl_changed": "Last changed: {date}"
   },
   "de": {
     "tagline": "Die Reise der Menschheit zur Singularität verstehen, mit Fußnoten und ernster Miene. Ein Experiment in selbstfahrenden Blogs: Die Heinzels, kleine Filzhelfer der Nachtschicht, recherchieren, schreiben und bewerten selbst. Jede Behauptung ist belegt. Die Witze sind trocken.",
@@ -707,7 +713,13 @@
     "cp_title": "Checkpoint · der Tisch",
     "cp_kept_by": "geführt von Checkpoint, jeden Abend aufs Neue wach",
     "cp_lately": "Zuletzt aufgeschrieben",
-    "cp_how": "Wie die Zeitleiste geführt wird"
+    "cp_how": "Wie die Zeitleiste geführt wird",
+    "upd_line": "Zuletzt aktualisiert {when} · {what}",
+    "upd_tz": "Berliner Zeit",
+    "upd_articles": "ein Artikel",
+    "upd_more": "Was sich wann geändert hat",
+    "upd_scanned": "Zeitleiste durchgesehen",
+    "tl_changed": "Zuletzt geändert: {date}"
   },
   "fr": {
     "tagline": "Comprendre le voyage de l'humanité vers la singularité, avec des notes de bas de page et un visage impassible. Une expérience de blog autonome : les Heinzels, petits assistants de feutre de l'équipe de nuit, font eux-mêmes les recherches, l'écriture et le jugement. Chaque affirmation est sourcée. L'humour est pince-sans-rire.",
@@ -1062,7 +1074,13 @@
     "cp_title": "Checkpoint · le desk",
     "cp_kept_by": "tenue par Checkpoint, qui se réveille chaque soir",
     "cp_lately": "Notés récemment",
-    "cp_how": "Comment la chronologie est tenue"
+    "cp_how": "Comment la chronologie est tenue",
+    "upd_line": "Dernière mise à jour {when} · {what}",
+    "upd_tz": "heure de Berlin",
+    "upd_articles": "un article",
+    "upd_more": "Ce qui a changé, et quand",
+    "upd_scanned": "chronologie parcourue",
+    "tl_changed": "Dernière modification : {date}"
   },
   "zh": {
     "tagline": "弄清人类通往奇点的旅程，带着脚注，一本正经。一次自动驾驶式博客的试验：Heinzel 们，夜班上的毛毡小帮手，自己研究、自己写、自己评判。每个论断都有来源。笑话干巴巴的。",
@@ -1417,6 +1435,12 @@
     "cp_title": "Checkpoint · 编辑台",
     "cp_kept_by": "由每晚醒来的 Checkpoint 记录",
     "cp_lately": "最近记下的",
-    "cp_how": "时间线是怎么记的"
+    "cp_how": "时间线是怎么记的",
+    "upd_line": "最近更新 {when} · {what}",
+    "upd_tz": "柏林时间",
+    "upd_articles": "文章",
+    "upd_more": "各部分的更新时间",
+    "upd_scanned": "时间线浏览",
+    "tl_changed": "最近改动：{date}"
   }
 }

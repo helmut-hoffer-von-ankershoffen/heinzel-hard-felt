@@ -137,7 +137,7 @@ a:hover { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
 :root[data-theme="dark"] .theme-icon .sun, :root[data-theme="dark"] .theme-icon .rays { display: inline; }
 @media (max-width: 640px) {
   .mast { grid-template-columns: 6rem minmax(0, 1fr); gap: 16px; padding: 20px 0 14px; align-items: start; }
-  .purpose { grid-column: 1 / -1; font-size: 1.05rem; }
+  .purpose, .masthead-home .updated { grid-column: 1 / -1; font-size: 1.05rem; }
   .purpose strong { font-size: 1.25rem; }
   .masthead-home .mast-text { display: contents; }
   .masthead-home .experiment, .masthead-home .masthead-title { grid-column: 2; }
@@ -651,7 +651,8 @@ html.asking body { padding-bottom: calc(var(--consent-room, 0px) + 20px); }
 }
 .tl-q::placeholder { color: var(--muted); opacity: .8; }
 .tl-jump { flex: 0 1 13rem; }
-.tl-tags { gap: 8px; }
+.tl-tags { display: block; text-wrap: balance; } /* balanced lines: no filter left alone, whatever the counts */
+.tl-tags > li { display: inline-block; margin: 0 6px 8px 0; }
 .tl-tag, .tl-covered-only, .tl-clear, .tl-fold, .tl-order { cursor: pointer; font-family: var(--sans); }
 .tl-tag { min-height: 32px; padding: 7px 12px 6px; border: 0; }
 .tl-tag-n { font-variant-numeric: lining-nums tabular-nums; opacity: .7; margin-left: .25em; }
@@ -724,8 +725,7 @@ html.asking body { padding-bottom: calc(var(--consent-room, 0px) + 20px); }
   .tl-date { line-height: 1.4; padding: 0; }
   .tl-headline { font-size: 1.06rem; }
   .tl-jump { flex: 1 1 100%; }
-  .tl-tags { flex: 1 1 100%; display: block; text-wrap: balance; } /* balanced lines: no filter left alone */
-  .tl-tags > li { display: inline-block; margin: 0 6px 6px 0; }
+  .tl-tags { flex: 1 1 100%; }
   .tl-tag { min-height: 30px; padding: 6px 9px 5px; }
   .tl-row-status { gap: 8px; }
 }
@@ -1075,5 +1075,15 @@ th .avatar img { --av: 32px; }
   .tl-keeper { margin-left: -32px; }
   .tt-list.has-keeper { padding: 44px 0 0 28px; }
   .tt-list.has-keeper::before { left: 6px; top: 40px; }
-  .tt-keeper { left: -11px; top: 0; }
+  .tt-keeper { left: -6px; top: 0; }
 }
+
+/* The header's line: when the blog last changed, and what. On the front page each part's moment folds out under it. */
+.updated { margin: 6px 0 0; }
+.updated-line { margin: 0; font: 500 .74rem/1.45 var(--sans); letter-spacing: .02em; color: var(--muted); text-wrap: balance; }
+.updated-line a { color: var(--ink); }
+.updated-more { margin-top: 2px; font: 500 .72rem/1.5 var(--sans); color: var(--muted); }
+.updated-more summary { cursor: pointer; color: var(--ink); text-decoration: underline dotted; text-underline-offset: 3px; width: max-content; max-width: 100%; }
+.updated-more ul { list-style: none; margin: 4px 0 0; padding: 0; }
+.updated-more li { margin: 2px 0; }
+.updated-more li a { color: var(--ink); margin-right: 4px; }
