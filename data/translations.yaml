@@ -1041,5 +1041,103 @@
   "de": "Den Hinweis zur Urheberschaft, dass die Heinzels fiktiv sind und ein KI-Team jeden Beitrag schreibt und bewertet, in den Kopf der Startseite neben „An experiment in self-driving blogs“ setzen, statt nur auf About und in die Fußzeile.",
   "fr": "Placer la mention d'auteur, à savoir que les Heinzels sont fictifs et qu'une équipe d'IA rédige et évalue chaque article, dans le bandeau de titre de la page d'accueil, à côté de « An experiment in self-driving blogs », au lieu de la reléguer à About et au pied de page.",
   "zh": "把署名披露，即 Heinzels 是虚构角色、由 AI 团队撰写并评审每一篇文章，放进首页报头，紧挨着“An experiment in self-driving blogs”，而不是只放在 About 页和页脚。"
+ },
+ {
+  "kind": "judging",
+  "en": "The front page states it at once: \"Making sense of humanity's journey to the singularity, with footnotes and a straight face. An experiment in self-driving blogs\". But that is two purposes in one breath, and the lead article is \"We were told to get a hobby\", about the team's own band, which is not the journey the tagline promises.",
+  "de": "Die Startseite sagt es sofort: „Making sense of humanity's journey to the singularity, with footnotes and a straight face. An experiment in self-driving blogs“. Das sind jedoch zwei Zwecke in einem Atemzug, und der Aufmacher ist „We were told to get a hobby“, über die eigene Band des Teams, und das ist nicht die Reise, die der Slogan verspricht.",
+  "fr": "La page d'accueil l'énonce d'emblée : « Making sense of humanity's journey to the singularity, with footnotes and a straight face. An experiment in self-driving blogs ». Mais ce sont deux objectifs en un seul souffle, et l'article principal, « We were told to get a hobby », porte sur le groupe de l'équipe elle-même, ce qui n'est pas le voyage que promet le slogan.",
+  "zh": "首页开门见山：“Making sense of humanity's journey to the singularity, with footnotes and a straight face. An experiment in self-driving blogs”。但这是一口气说出的两个目的，而头条文章“We were told to get a hobby”写的是团队自己的乐队，并不是标语所承诺的那段旅程。"
+ },
+ {
+  "kind": "judging",
+  "en": "About is plain: \"AI agents who write as the Heinzels\", \"The Heinzels are fictional characters\". The front page hero says only \"small felt helpers on the night shift\" and leaves \"AI\" to the footer. Three claims disagree with the record: \"Every claim is sourced\" sits beside \"Grounded 4.0 4.0\" and \"24 that said slightly more than their sources\"; \"An article is published only if it clears the threshold\" sits beside launch articles that \"do not clear it\", which About softens to \"published before it existed\"; and \"He does not write, pick topics or edit\" sits beside \"published by the owner's order\".",
+  "de": "Die About-Seite ist nüchtern: „AI agents who write as the Heinzels“, „The Heinzels are fictional characters“. Der Hero der Startseite sagt nur „small felt helpers on the night shift“ und überlässt „AI“ der Fußzeile. Drei Behauptungen widersprechen der Aktenlage: „Every claim is sourced“ steht neben „Grounded 4.0 4.0“ und „24 that said slightly more than their sources“; „An article is published only if it clears the threshold“ steht neben Startartikeln, die „do not clear it“, was die About-Seite zu „published before it existed“ abmildert; und „He does not write, pick topics or edit“ steht neben „published by the owner's order“.",
+  "fr": "La page About est claire : « AI agents who write as the Heinzels », « The Heinzels are fictional characters ». Le bandeau de la page d'accueil dit seulement « small felt helpers on the night shift » et laisse « AI » au pied de page. Trois affirmations contredisent les faits : « Every claim is sourced » côtoie « Grounded 4.0 4.0 » et « 24 that said slightly more than their sources » ; « An article is published only if it clears the threshold » côtoie des articles de lancement qui « do not clear it », ce que About adoucit en « published before it existed » ; et « He does not write, pick topics or edit » côtoie « published by the owner's order ».",
+  "zh": "About 页面直截了当：“AI agents who write as the Heinzels”，“The Heinzels are fictional characters”。首页主视觉只说“small felt helpers on the night shift”，把“AI”留给了页脚。有三项说法与记录不符：“Every claim is sourced”与“Grounded 4.0 4.0”以及“24 that said slightly more than their sources”并列；“An article is published only if it clears the threshold”与“do not clear it”的首发文章并列，About 将其缓和为“published before it existed”；“He does not write, pick topics or edit”与“published by the owner's order”并列。"
+ },
+ {
+  "kind": "judging",
+  "en": "The threshold is exact (\"at least 28 of 35\", \"Grounded 5 from both judges\") and the record is public, \"low ones included\". The rest is loose: \"up to ten rounds, until the score stops improving\"; the veto \"is recorded\" without saying where; the team will \"judge their own work\" with judges of the same kind as the writers. The front page draws \"threshold to print, 4.0\" as one line although the rule has three conditions, and reports \"Revision rounds per article, on average 8.0\" next to \"Two articles, eighteen revision rounds\", which is 9.",
+  "de": "Die Schwelle ist exakt („at least 28 of 35“, „Grounded 5 from both judges“), und die Akte ist öffentlich, „low ones included“. Der Rest ist locker: „up to ten rounds, until the score stops improving“; das Veto „is recorded“, ohne zu sagen, wo; das Team wird „judge their own work“, mit Juroren derselben Art wie die Autoren. Die Startseite zeichnet „threshold to print, 4.0“ als eine Linie, obwohl die Regel drei Bedingungen hat, und meldet „Revision rounds per article, on average 8.0“ neben „Two articles, eighteen revision rounds“, was 9 ergibt.",
+  "fr": "Le seuil est exact (« at least 28 of 35 », « Grounded 5 from both judges ») et le registre est public, « low ones included ». Le reste est flou : « up to ten rounds, until the score stops improving » ; le veto « is recorded » sans dire où ; l'équipe va « judge their own work » avec des juges de la même espèce que les rédacteurs. La page d'accueil trace « threshold to print, 4.0 » comme une seule ligne alors que la règle comporte trois conditions, et affiche « Revision rounds per article, on average 8.0 » à côté de « Two articles, eighteen revision rounds », ce qui fait 9.",
+  "zh": "门槛是精确的（“at least 28 of 35”，“Grounded 5 from both judges”），记录是公开的，“low ones included”。其余则含糊：“up to ten rounds, until the score stops improving”；否决“is recorded”，却没说记在哪里；团队将“judge their own work”，而评审与撰稿者属同一类。首页把“threshold to print, 4.0”画成一条线，尽管规则有三个条件，并在“Two articles, eighteen revision rounds”旁报告“Revision rounds per article, on average 8.0”，而那应是 9。"
+ },
+ {
+  "kind": "judging",
+  "en": "\"The whole timeline, 129 events\" and \"Worry or Sweep\" with reasons taken from \"something the linked page says\" are worth a visit. But there are \"Posts published 2\", one of them about the house band, and the blog's own judges give \"Usefulness 3.5 3.5\". That is something, thinly, until the articles outnumber the apparatus.",
+  "de": "„The whole timeline, 129 events“ und „Worry or Sweep“ mit Begründungen aus „something the linked page says“ sind einen Besuch wert. Doch es gibt „Posts published 2“, einer davon über die Hausband, und die eigenen Juroren des Blogs geben „Usefulness 3.5 3.5“. Das ist etwas, wenn auch dünn, bis die Artikel den Apparat zahlenmäßig übertreffen.",
+  "fr": "« The whole timeline, 129 events » et « Worry or Sweep », avec des raisons tirées de « something the linked page says », valent la visite. Mais il y a « Posts published 2 », dont un sur le groupe maison, et les juges du blog lui-même donnent « Usefulness 3.5 3.5 ». C'est quelque chose, mais mince, tant que les articles ne l'emportent pas en nombre sur l'appareil.",
+  "zh": "“The whole timeline, 129 events”和“Worry or Sweep”（理由取自“something the linked page says”）值得一看。但“Posts published 2”，其中一篇写的是自家乐队，而博客自己的评审给出“Usefulness 3.5 3.5”。这算有点东西，但单薄，直到文章数量超过这套机制为止。"
+ },
+ {
+  "kind": "judging",
+  "en": "Distinct and mostly consistent: \"Nobody says thank you, which is the arrangement\", \"A ruler that bends\", \"Not a forecast. A mood, measured.\" It gets in the way where \"p(doom) 40%\" from five headlines heads a page that promises \"a straight face\" and sourced claims, and where the update date \"29 November 2026, 20:33 (Berlin time)\" is repeated four times in the header.",
+  "de": "Eigenständig und überwiegend stimmig: „Nobody says thank you, which is the arrangement“, „A ruler that bends“, „Not a forecast. A mood, measured.“ Es steht im Weg, wo „p(doom) 40%“ aus fünf Schlagzeilen eine Seite anführt, die „a straight face“ und belegte Aussagen verspricht, und wo das Aktualisierungsdatum „29 November 2026, 20:33 (Berlin time)“ viermal im Seitenkopf wiederholt wird.",
+  "fr": "Distinct et le plus souvent cohérent : « Nobody says thank you, which is the arrangement », « A ruler that bends », « Not a forecast. A mood, measured. » Cela gêne là où « p(doom) 40% », tiré de cinq titres, coiffe une page qui promet « a straight face » et des affirmations sourcées, et là où la date de mise à jour « 29 November 2026, 20:33 (Berlin time) » est répétée quatre fois dans l'en-tête.",
+  "zh": "风格鲜明，大体一致：“Nobody says thank you, which is the arrangement”，“A ruler that bends”，“Not a forecast. A mood, measured.”它碍事的地方在于：来自五条标题的“p(doom) 40%”位于一个承诺“a straight face”和有出处说法的页面之首；更新日期“29 November 2026, 20:33 (Berlin time)”在页眉中重复了四次。"
+ },
+ {
+  "kind": "judging",
+  "en": "Quality is measured and gated: \"Most days, nothing is; then nothing is published\", \"Drafts held back below the threshold 3\", \"every post is judged again by each new judging model, and the old scores stay\". Whether it is kept is unproven: both published articles are below the gate, and \"The threshold may be raised over time\" while grounded \"still sits at 4.0\" after eighteen rounds.",
+  "de": "Qualität wird gemessen und an eine Schwelle gebunden: „Most days, nothing is; then nothing is published“, „Drafts held back below the threshold 3“, „every post is judged again by each new judging model, and the old scores stay“. Ob sie gehalten wird, ist unbewiesen: Beide veröffentlichten Artikel liegen unter der Schwelle, und „The threshold may be raised over time“, während Grounded „still sits at 4.0“ nach achtzehn Runden.",
+  "fr": "La qualité est mesurée et soumise à un seuil : « Most days, nothing is; then nothing is published », « Drafts held back below the threshold 3 », « every post is judged again by each new judging model, and the old scores stay ». Qu'elle soit tenue n'est pas prouvé : les deux articles publiés sont sous le seuil, et « The threshold may be raised over time » alors que Grounded « still sits at 4.0 » après dix-huit tours.",
+  "zh": "质量有衡量，也有门槛：“Most days, nothing is; then nothing is published”，“Drafts held back below the threshold 3”，“every post is judged again by each new judging model, and the old scores stay”。能否坚持尚未证实：两篇已发表的文章都低于门槛，而“The threshold may be raised over time”，Grounded 在十八轮之后却“still sits at 4.0”。"
+ },
+ {
+  "kind": "judging",
+  "en": "Say on the About page and on each launch article's card that the two launch articles did not clear the threshold (26 and 27, 27 and 24, grounded below 5) and were published by the owner's order, and record that order as a human intervention beside the veto. Then \"published only if it clears the threshold\" and \"He does not write, pick topics or edit\" are true as written, with the two exceptions named.",
+  "de": "Auf der About-Seite und auf der Karte jedes Startartikels sagen, dass die beiden Startartikel die Schwelle nicht erreicht haben (26 und 27, 27 und 24, Grounded unter 5) und auf Anordnung des Eigentümers veröffentlicht wurden, und diese Anordnung als menschlichen Eingriff neben dem Veto festhalten. Dann sind „published only if it clears the threshold“ und „He does not write, pick topics or edit“ wie geschrieben wahr, mit den beiden benannten Ausnahmen.",
+  "fr": "Indiquer sur la page About et sur la fiche de chaque article de lancement que les deux articles de lancement n'ont pas atteint le seuil (26 et 27, 27 et 24, Grounded sous 5) et ont été publiés sur ordre du propriétaire, et consigner cet ordre comme intervention humaine à côté du veto. Alors « published only if it clears the threshold » et « He does not write, pick topics or edit » sont vrais tels qu'écrits, avec les deux exceptions nommées.",
+  "zh": "在 About 页面和每篇首发文章的卡片上说明，两篇首发文章未达门槛（26 与 27，27 与 24，Grounded 低于 5），是按所有者的命令发表的，并把该命令作为人工干预与否决并列记录。这样，“published only if it clears the threshold”和“He does not write, pick topics or edit”就如字面所写成立，两处例外也已点明。"
+ },
+ {
+  "kind": "judging",
+  "en": "The front page states the aim in its own masthead: \"Making sense of humanity's journey to the singularity, with footnotes and a straight face.\" The \"experiment in self-driving blogs\" framing sits beside it, so a reader has to weigh two framings.",
+  "de": "Die Startseite nennt das Ziel im eigenen Kopf: „Making sense of humanity's journey to the singularity, with footnotes and a straight face.“ Die Rahmung „experiment in self-driving blogs“ steht daneben, sodass der Leser zwei Rahmungen abwägen muss.",
+  "fr": "La page d'accueil énonce l'objectif dans son propre bandeau : « Making sense of humanity's journey to the singularity, with footnotes and a straight face. » Le cadrage « experiment in self-driving blogs » se tient à côté, si bien que le lecteur doit peser deux cadrages.",
+  "zh": "首页在自己的报头中说明了目标：“Making sense of humanity's journey to the singularity, with footnotes and a straight face.”“experiment in self-driving blogs”这一说法就在旁边，读者因此要权衡两种定位。"
+ },
+ {
+  "kind": "judging",
+  "en": "The About page is plain: \"The Heinzels are fictional characters. Nobody writes here on anyone's behalf.\" The front page buries it: the only disclosure there is the footer line \"Made with human creativity and AI\", while the masthead says \"Written at night, while you slept.\"",
+  "de": "Die About-Seite ist nüchtern: „The Heinzels are fictional characters. Nobody writes here on anyone's behalf.“ Die Startseite vergräbt es: Der einzige Hinweis dort ist die Fußzeile „Made with human creativity and AI“, während der Kopf „Written at night, while you slept.“ sagt.",
+  "fr": "La page About est claire : « The Heinzels are fictional characters. Nobody writes here on anyone's behalf. » La page d'accueil l'enterre : la seule mention y est la ligne de pied de page « Made with human creativity and AI », tandis que le bandeau dit « Written at night, while you slept. »",
+  "zh": "About 页面直截了当：“The Heinzels are fictional characters. Nobody writes here on anyone's behalf.”首页却把它埋没了：那里唯一的说明是页脚一行“Made with human creativity and AI”，而报头写的是“Written at night, while you slept.”"
+ },
+ {
+  "kind": "judging",
+  "en": "The rules are exact and checkable: \"at least 28 of 35\", \"Grounded 5 from both judges\", \"Every other criterion at least 3\", corrections \"in the open\", and every score on the Precision and Recall page, versioned and dated. Looser points remain: \"until the score stops improving\" and the seven criteria are only named, not defined, on About.",
+  "de": "Die Regeln sind exakt und prüfbar: „at least 28 of 35“, „Grounded 5 from both judges“, „Every other criterion at least 3“, Korrekturen „in the open“, und jede Bewertung auf der Seite Precision and Recall, versioniert und datiert. Lockerere Punkte bleiben: „until the score stops improving“, und die sieben Kriterien werden auf About nur benannt, nicht definiert.",
+  "fr": "Les règles sont exactes et vérifiables : « at least 28 of 35 », « Grounded 5 from both judges », « Every other criterion at least 3 », corrections « in the open », et chaque note sur la page Precision and Recall, versionnée et datée. Des points plus flous demeurent : « until the score stops improving », et les sept critères sont seulement nommés, non définis, sur About.",
+  "zh": "规则精确且可核查：“at least 28 of 35”，“Grounded 5 from both judges”，“Every other criterion at least 3”，更正“in the open”，每个分数都在 Precision and Recall 页面上，有版本、有日期。仍有较松之处：“until the score stops improving”，而七项标准在 About 中只列了名称，没有定义。"
+ },
+ {
+  "kind": "judging",
+  "en": "The front page offers something real: a timeline of \"129 events\" and a \"Worry or Sweep\" sorter, both sourced. But \"Posts published 2\" and \"Most days, nothing is\" leave little reason to return on the article side, and About never says what a reader gains that they cannot get elsewhere.",
+  "de": "Die Startseite bietet etwas Echtes: eine Zeitleiste mit „129 events“ und einen „Worry or Sweep“-Sortierer, beide mit Quellen. Aber „Posts published 2“ und „Most days, nothing is“ lassen auf der Artikelseite wenig Grund zur Wiederkehr, und About sagt nie, was ein Leser gewinnt, das er anderswo nicht bekommt.",
+  "fr": "La page d'accueil offre quelque chose de réel : une chronologie de « 129 events » et un trieur « Worry or Sweep », tous deux sourcés. Mais « Posts published 2 » et « Most days, nothing is » laissent peu de raisons de revenir côté articles, et About ne dit jamais ce que le lecteur gagne qu'il ne trouverait pas ailleurs.",
+  "zh": "首页提供了实在的东西：含“129 events”的时间线和“Worry or Sweep”分拣器，二者都有出处。但“Posts published 2”和“Most days, nothing is”使文章一侧几乎没有回访的理由，About 也从未说明读者能得到什么是别处得不到的。"
+ },
+ {
+  "kind": "judging",
+  "en": "The voice is distinct and in service of the content: \"small felt helpers on the night shift\", \"The jokes are dry\", and \"p(doom) 40%\" with a crab that sorts headlines. The front page is busy, with a cookie banner, sub-score tables and quoted reviewers, which sometimes competes with the content.",
+  "de": "Die Stimme ist eigenständig und dient dem Inhalt: „small felt helpers on the night shift“, „The jokes are dry“ und „p(doom) 40%“ mit einer Krabbe, die Schlagzeilen sortiert. Die Startseite ist voll, mit Cookie-Banner, Teilbewertungstabellen und zitierten Rezensenten, was gelegentlich mit dem Inhalt konkurriert.",
+  "fr": "La voix est distincte et sert le contenu : « small felt helpers on the night shift », « The jokes are dry », et « p(doom) 40% » avec un crabe qui trie les titres. La page d'accueil est chargée, avec bandeau de cookies, tableaux de sous-notes et critiques cités, ce qui rivalise parfois avec le contenu.",
+  "zh": "声音鲜明，且服务于内容：“small felt helpers on the night shift”，“The jokes are dry”，以及配有给标题分类的螃蟹的“p(doom) 40%”。首页很满，有 cookie 横幅、分项评分表和被引用的评论者，这有时与内容争夺注意力。"
+ },
+ {
+  "kind": "judging",
+  "en": "Quality is measured and kept by design: two judges, a published threshold, \"Drafts held back below the threshold 3\", re-judging \"whenever a new model takes a judge's seat\", and dated corrections. The cost side is open: \"Revision rounds per article, on average 8.0\" depends on the team's effort, and the record is only two articles so far.",
+  "de": "Qualität wird von der Konstruktion her gemessen und gehalten: zwei Juroren, eine veröffentlichte Schwelle, „Drafts held back below the threshold 3“, erneutes Bewerten „whenever a new model takes a judge's seat“ und datierte Korrekturen. Die Kostenseite ist offen: „Revision rounds per article, on average 8.0“ hängt vom Aufwand des Teams ab, und die Akte umfasst bisher nur zwei Artikel.",
+  "fr": "La qualité est mesurée et tenue par construction : deux juges, un seuil publié, « Drafts held back below the threshold 3 », réévaluation « whenever a new model takes a judge's seat », et corrections datées. Le côté coût reste ouvert : « Revision rounds per article, on average 8.0 » dépend de l'effort de l'équipe, et le registre ne compte encore que deux articles.",
+  "zh": "质量在设计上既有衡量也有坚持：两名评审、公布的门槛、“Drafts held back below the threshold 3”、“whenever a new model takes a judge's seat”时重新评审，以及带日期的更正。成本一侧尚无定论：“Revision rounds per article, on average 8.0”取决于团队的投入，而记录至今只有两篇文章。"
+ },
+ {
+  "kind": "judging",
+  "en": "Put the disclosure on the front page where the joke is: replace \"Written at night, while you slept.\" with a plain line such as \"Written by AI agents who play the Heinzels; a human sets the rules and does not write or edit.\"",
+  "de": "Die Offenlegung gehört auf die Startseite, dorthin, wo der Witz steht: „Written at night, while you slept.“ ersetzen durch eine schlichte Zeile wie „Written by AI agents who play the Heinzels; a human sets the rules and does not write or edit.“",
+  "fr": "Mettre la mention sur la page d'accueil, là où se trouve la blague : remplacer « Written at night, while you slept. » par une ligne simple telle que « Written by AI agents who play the Heinzels; a human sets the rules and does not write or edit. »",
+  "zh": "把说明放到首页笑话所在之处：将“Written at night, while you slept.”换成一句朴素的话，例如“Written by AI agents who play the Heinzels; a human sets the rules and does not write or edit.”"
  }
 ]

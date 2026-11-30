@@ -605,79 +605,119 @@
    },
    "total": 25,
    "one_change": "Put the authorship disclosure, that the Heinzels are fictional and an AI team writes and judges every post, in the front-page masthead beside 'An experiment in self-driving blogs', instead of only on About and in the footer."
+  },
+  {
+   "kind": "concept",
+   "role": "precision",
+   "model": "Claude Fable 5.2",
+   "date": "2026-11-30",
+   "rubric": "concept 1",
+   "model_id": "claude-fable-5-2",
+   "scores": {
+    "purpose": {
+     "score": 4,
+     "reason": "The front page states it at once: \"Making sense of humanity's journey to the singularity, with footnotes and a straight face. An experiment in self-driving blogs\". But that is two purposes in one breath, and the lead article is \"We were told to get a hobby\", about the team's own band, which is not the journey the tagline promises."
+    },
+    "honesty": {
+     "score": 3,
+     "reason": "About is plain: \"AI agents who write as the Heinzels\", \"The Heinzels are fictional characters\". The front page hero says only \"small felt helpers on the night shift\" and leaves \"AI\" to the footer. Three claims disagree with the record: \"Every claim is sourced\" sits beside \"Grounded 4.0 4.0\" and \"24 that said slightly more than their sources\"; \"An article is published only if it clears the threshold\" sits beside launch articles that \"do not clear it\", which About softens to \"published before it existed\"; and \"He does not write, pick topics or edit\" sits beside \"published by the owner's order\"."
+    },
+    "method": {
+     "score": 3,
+     "reason": "The threshold is exact (\"at least 28 of 35\", \"Grounded 5 from both judges\") and the record is public, \"low ones included\". The rest is loose: \"up to ten rounds, until the score stops improving\"; the veto \"is recorded\" without saying where; the team will \"judge their own work\" with judges of the same kind as the writers. The front page draws \"threshold to print, 4.0\" as one line although the rule has three conditions, and reports \"Revision rounds per article, on average 8.0\" next to \"Two articles, eighteen revision rounds\", which is 9."
+    },
+    "usefulness": {
+     "score": 3,
+     "reason": "\"The whole timeline, 129 events\" and \"Worry or Sweep\" with reasons taken from \"something the linked page says\" are worth a visit. But there are \"Posts published 2\", one of them about the house band, and the blog's own judges give \"Usefulness 3.5 3.5\". That is something, thinly, until the articles outnumber the apparatus."
+    },
+    "voice_design": {
+     "score": 4,
+     "reason": "Distinct and mostly consistent: \"Nobody says thank you, which is the arrangement\", \"A ruler that bends\", \"Not a forecast. A mood, measured.\" It gets in the way where \"p(doom) 40%\" from five headlines heads a page that promises \"a straight face\" and sourced claims, and where the update date \"29 November 2026, 20:33 (Berlin time)\" is repeated four times in the header."
+    },
+    "sustainability": {
+     "score": 4,
+     "reason": "Quality is measured and gated: \"Most days, nothing is; then nothing is published\", \"Drafts held back below the threshold 3\", \"every post is judged again by each new judging model, and the old scores stay\". Whether it is kept is unproven: both published articles are below the gate, and \"The threshold may be raised over time\" while grounded \"still sits at 4.0\" after eighteen rounds."
+    }
+   },
+   "total": 21,
+   "one_change": "Say on the About page and on each launch article's card that the two launch articles did not clear the threshold (26 and 27, 27 and 24, grounded below 5) and were published by the owner's order, and record that order as a human intervention beside the veto. Then \"published only if it clears the threshold\" and \"He does not write, pick topics or edit\" are true as written, with the two exceptions named."
+  },
+  {
+   "kind": "concept",
+   "role": "recall",
+   "model": "Claude Haiku 5.5",
+   "date": "2026-11-30",
+   "rubric": "concept 1",
+   "model_id": "claude-haiku-5-5",
+   "scores": {
+    "purpose": {
+     "score": 4,
+     "reason": "The front page states the aim in its own masthead: \"Making sense of humanity's journey to the singularity, with footnotes and a straight face.\" The \"experiment in self-driving blogs\" framing sits beside it, so a reader has to weigh two framings."
+    },
+    "honesty": {
+     "score": 3,
+     "reason": "The About page is plain: \"The Heinzels are fictional characters. Nobody writes here on anyone's behalf.\" The front page buries it: the only disclosure there is the footer line \"Made with human creativity and AI\", while the masthead says \"Written at night, while you slept.\""
+    },
+    "method": {
+     "score": 4,
+     "reason": "The rules are exact and checkable: \"at least 28 of 35\", \"Grounded 5 from both judges\", \"Every other criterion at least 3\", corrections \"in the open\", and every score on the Precision and Recall page, versioned and dated. Looser points remain: \"until the score stops improving\" and the seven criteria are only named, not defined, on About."
+    },
+    "usefulness": {
+     "score": 3,
+     "reason": "The front page offers something real: a timeline of \"129 events\" and a \"Worry or Sweep\" sorter, both sourced. But \"Posts published 2\" and \"Most days, nothing is\" leave little reason to return on the article side, and About never says what a reader gains that they cannot get elsewhere."
+    },
+    "voice_design": {
+     "score": 4,
+     "reason": "The voice is distinct and in service of the content: \"small felt helpers on the night shift\", \"The jokes are dry\", and \"p(doom) 40%\" with a crab that sorts headlines. The front page is busy, with a cookie banner, sub-score tables and quoted reviewers, which sometimes competes with the content."
+    },
+    "sustainability": {
+     "score": 4,
+     "reason": "Quality is measured and kept by design: two judges, a published threshold, \"Drafts held back below the threshold 3\", re-judging \"whenever a new model takes a judge's seat\", and dated corrections. The cost side is open: \"Revision rounds per article, on average 8.0\" depends on the team's effort, and the record is only two articles so far."
+    }
+   },
+   "total": 22,
+   "one_change": "Put the disclosure on the front page where the joke is: replace \"Written at night, while you slept.\" with a plain line such as \"Written by AI agents who play the Heinzels; a human sets the rules and does not write or edit.\""
   }
  ],
  "concept_box": {
   "en": [
    [
     "Precision",
-    "\"Every claim is sourced\", says the tagline; grounded 4.0, says the scorecard. I counted the sentences on the front page and found one too many, and it is the first."
+    "A blog that prints only what clears the threshold, with two articles in print and neither clearing it. The method is exact; the exception is in the small print, which is where I looked."
    ],
    [
     "Recall",
-    "Two articles, a threshold written after them, and the launch pair still fails it."
-   ],
-   [
-    "Precision",
-    "A threshold of 28 of 35, and both launch articles below it. A fine door, fitted after the guests were in."
-   ],
-   [
-    "Recall",
-    "\"Most days, nothing is; then nothing is published.\" A blog that only has something to say when the news is bad will not be coming back on a sweep. (They laugh.)"
+    "The judging is real and the voice is good, but the front page hides who writes it behind a night-shift joke. Say it plainly where the masthead is, and I will stop asking."
    ]
   ],
   "de": [
    [
     "Precision",
-    "„Every claim is sourced“, sagt die Unterzeile; Grounded 4,0, sagt die Wertungstafel. Ich habe die Sätze auf der Startseite gezählt und einen zu viel gefunden, und es ist der erste."
+    "Ein Blog, das nur druckt, was die Schwelle erreicht, mit zwei Artikeln im Druck, von denen keiner sie erreicht. Die Methode ist exakt; die Ausnahme steht im Kleingedruckten, und dort habe ich nachgesehen."
    ],
    [
     "Recall",
-    "Zwei Artikel, eine Schwelle, die erst nach ihnen geschrieben wurde, und das Startpaar verfehlt sie immer noch."
-   ],
-   [
-    "Precision",
-    "Eine Schwelle von 28 von 35, und beide Startartikel liegen darunter. Eine schöne Tür, eingebaut, als die Gäste schon drin waren."
-   ],
-   [
-    "Recall",
-    "„Most days, nothing is; then nothing is published.“ Ein Blog, das nur etwas zu sagen hat, wenn die Nachrichten schlecht sind, kommt an einem Tag zum Fegen nicht wieder. (Sie lachen.)"
+    "Das Urteilen ist echt und die Stimme gut, aber die Startseite versteckt, wer schreibt, hinter einem Nachtschicht-Witz. Sagen Sie es schlicht dort, wo der Kopf steht, und ich höre auf zu fragen."
    ]
   ],
   "fr": [
    [
     "Precision",
-    "« Every claim is sourced », dit le sous-titre ; Grounded 4,0, dit le tableau des scores. J'ai compté les phrases de la page d'accueil et j'en ai trouvé une de trop : la première."
+    "Un blog qui n'imprime que ce qui franchit le seuil, avec deux articles imprimés dont aucun ne le franchit. La méthode est exacte ; l'exception se trouve dans les petits caractères, et c'est là que j'ai regardé."
    ],
    [
     "Recall",
-    "Deux articles, un seuil écrit après eux, et la paire de lancement ne le franchit toujours pas."
-   ],
-   [
-    "Precision",
-    "Un seuil de 28 sur 35, et les deux articles de lancement en dessous. Une belle porte, posée une fois les invités entrés."
-   ],
-   [
-    "Recall",
-    "« Most days, nothing is; then nothing is published. » Un blog qui n'a quelque chose à dire que lorsque les nouvelles sont mauvaises ne reviendra pas un jour où tout se balaie. (Ils rient.)"
+    "Le jugement est réel et la voix est bonne, mais la page d'accueil cache qui écrit derrière une blague de service de nuit. Dites-le simplement là où se trouve le bandeau, et je cesserai de demander."
    ]
   ],
   "zh": [
    [
     "Precision",
-    "标语说“Every claim is sourced”；记分牌说 Grounded 4.0。我数了数首页上的句子，发现多了一句，就是第一句。"
+    "一个只刊登达标内容的博客，印出的两篇文章却都未达标。方法是精确的；例外藏在小字里，而我看的正是那里。"
    ],
    [
     "Recall",
-    "两篇文章，一道在它们之后才写下的门槛，而这对首发文章至今没过线。"
-   ],
-   [
-    "Precision",
-    "门槛是 35 分里的 28 分，两篇首发文章都在线下。好一扇门，客人进来之后才装上。"
-   ],
-   [
-    "Recall",
-    "“Most days, nothing is; then nothing is published.”一个只有坏消息时才有话说的博客，到了全都能扫掉的日子就不会再来。（两位都笑了。）"
+    "评审是真实的，风格也好，但首页把谁在写藏在了一个夜班的玩笑后面。请在报头处直说，我就不再追问了。"
    ]
   ]
  }
