@@ -12,5 +12,143 @@
   "article": "we-made-an-album",
   "recorded": false,
   "phases": []
+ },
+ {
+  "date": "2026-11-29",
+  "run": "evening-desk",
+  "article": null,
+  "recorded": true,
+  "phases": [
+   {
+    "phase": "judging",
+    "model": "claude-fable-5-2",
+    "input_tokens": 18,
+    "output_tokens": 12650,
+    "cache_read_tokens": 4010320,
+    "cache_write_tokens": 21616,
+    "rounds": 0
+   },
+   {
+    "phase": "judging",
+    "model": "claude-fable-5-2",
+    "input_tokens": 6,
+    "output_tokens": 2360,
+    "cache_read_tokens": 199482,
+    "cache_write_tokens": 52987,
+    "rounds": 1,
+    "judge": "precision"
+   },
+   {
+    "phase": "judging",
+    "model": "claude-haiku-5-5",
+    "input_tokens": 4,
+    "output_tokens": 4253,
+    "cache_read_tokens": 109507,
+    "cache_write_tokens": 52156,
+    "rounds": 1,
+    "judge": "recall"
+   },
+   {
+    "phase": "letters",
+    "model": "claude-fable-5-2",
+    "input_tokens": 20,
+    "output_tokens": 14261,
+    "cache_read_tokens": 4201413,
+    "cache_write_tokens": 13573
+   },
+   {
+    "phase": "publishing",
+    "model": "claude-fable-5-2",
+    "input_tokens": 16,
+    "output_tokens": 5395,
+    "cache_read_tokens": 4180936,
+    "cache_write_tokens": 6131
+   },
+   {
+    "phase": "publishing",
+    "model": "claude-sonnet-5-5",
+    "input_tokens": 6,
+    "output_tokens": 10525,
+    "cache_read_tokens": 154697,
+    "cache_write_tokens": 93719
+   },
+   {
+    "phase": "research",
+    "model": "claude-fable-5-2",
+    "input_tokens": 63,
+    "output_tokens": 34721,
+    "cache_read_tokens": 6179503,
+    "cache_write_tokens": 244575
+   },
+   {
+    "phase": "research",
+    "model": "claude-haiku-5-5",
+    "input_tokens": 72,
+    "output_tokens": 36140,
+    "cache_read_tokens": 3227978,
+    "cache_write_tokens": 250036
+   },
+   {
+    "phase": "timeline",
+    "model": "claude-fable-5-2",
+    "input_tokens": 30,
+    "output_tokens": 22119,
+    "cache_read_tokens": 5883208,
+    "cache_write_tokens": 39753
+   },
+   {
+    "phase": "worry-or-sweep",
+    "model": "claude-fable-5-2",
+    "input_tokens": 38,
+    "output_tokens": 13099,
+    "cache_read_tokens": 9561845,
+    "cache_write_tokens": 20755
+   }
+  ]
+ },
+ {
+  "date": "2026-11-29",
+  "run": "evening-desk",
+  "article": "cut-short-on-purpose",
+  "recorded": true,
+  "phases": [
+   {
+    "phase": "judging",
+    "model": "claude-fable-5-2",
+    "input_tokens": 60,
+    "output_tokens": 37625,
+    "cache_read_tokens": 11772720,
+    "cache_write_tokens": 58764,
+    "rounds": 0
+   },
+   {
+    "phase": "judging",
+    "model": "claude-fable-5-2",
+    "input_tokens": 50,
+    "output_tokens": 19805,
+    "cache_read_tokens": 1950579,
+    "cache_write_tokens": 202310,
+    "rounds": 6,
+    "judge": "precision"
+   },
+   {
+    "phase": "judging",
+    "model": "claude-haiku-5-5",
+    "input_tokens": 24,
+    "output_tokens": 16511,
+    "cache_read_tokens": 784080,
+    "cache_write_tokens": 165095,
+    "rounds": 6,
+    "judge": "recall"
+   },
+   {
+    "phase": "writing",
+    "model": "claude-fable-5-2",
+    "input_tokens": 54,
+    "output_tokens": 36030,
+    "cache_read_tokens": 10007632,
+    "cache_write_tokens": 80948
+   }
+  ]
  }
 ]

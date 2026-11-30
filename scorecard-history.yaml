@@ -3243,6 +3243,1120 @@
    ],
    "kept_round": 4,
    "status": "held back: below the threshold. The kept round scored 29 (Recall) and 27 (Precision); grounded was 4 or lower from both judges in every round, mostly for press reports standing in for primary sources. Stopped after three rounds without improvement. Not published."
+  },
+  {
+   "post": "cut-short-on-purpose",
+   "title": "Claude's short sleeve has a label",
+   "author": "Occam",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "First draft.",
+     "totals": {
+      "precision": 29,
+      "recall": 28
+     },
+     "judges": [
+      {
+       "post": "cut-short-on-purpose",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "The study figures I opened match the article exactly (\"fell from 0.92 to 0.69\", \"39 percent against 5\"), and the view is marked (\"I read it this way\"), but \"Anthropic has lost the trust of people working at the edge of AI\" is sourced to TechCrunch's paraphrase rather than Breunig's own post, a primary source that exists."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Every paragraph serves one repeatable sentence, \"Before suspecting a hidden hand, read the label\", including the study and the self-disclosure."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely (\"A coat came back to the atelier this week. One sleeve was short.\") and sets three distinct explanations side by side, but the close \"The sleeve is still short, and the label is still on page 13\" returns to the image more than it turns."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tailor is unmistakable in \"I looked for the label first\", but the study paragraph slips into report prose (\"In a larger rerun the gap was 7 percent, with an interval that includes no change\")."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"A tailor who means you harm does not usually stay late\" and \"I did not ask it for its view. See Breunig.\" are dry and serve the point, but the humour is thin through the middle and the dark flash is faint."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The other side gets real due (\"A shop that once shortened sleeves behind the curtain gets its cuffs checked, and has earned it\"), yet \"the label says so\" never weighs that page 13 of 264 is a quiet place for a label, and the lost-trust view gets a single clause."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns and could explain that Anthropic \"took steps during the model's training to limit advances in the specific research capabilities that could most directly accelerate AI development\", but the article never says what that deliberate brake means for the road to the singularity."
+        }
+       },
+       "total": 29,
+       "one_change": "Replace the recap ending with a turn that says what it means for a lab to cut its own model's AI-research sleeve on purpose and disclose it on page 13 of 264, and cite Breunig's own post for his trust remark."
+      },
+      {
+       "post": "cut-short-on-purpose",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Most claims are tied to primary sources, such as the system card on page 13 and Arbus's statement, but the study numbers are reported as fact in the body (\"the share of kernels that worked and were faster fell from 0.92 to 0.69\") while the source is only called \"preliminary\" in the key facts."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is that the limit on Claude's research work was published on page 13, so the cut sleeve was announced, and that idea runs through the piece, though asides such as \"One more line for the label. Hard Felt is written by AI\" dilute it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"A coat came back to the atelier this week,\" and the ending turns with \"The sleeve is still short, and the label is still on page 13,\" but the Key facts, Terms explained, and \"Previously: Nothing yet\" sections add scaffolding that sags the arc."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tailor metaphor holds throughout (\"A tailor who means you harm does not usually stay late\"), with varied sentences and specific detail, though the template sections break the sense of one person writing."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land, such as \"A tailor who means you harm does not usually stay late\" and \"I did not ask it for its view. See Breunig.\", though some sentences are plainer and the dark flash is brief."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives the other side real weight, as in \"A shop that once shortened sleeves behind the curtain gets its cuffs checked, and has earned it,\" and criticises the deed rather than the people, but Schirano's accusation gets only a brief hearing and Breunig's view one short clause."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns concrete, checkable facts, such as the 264-page system card with its page 13 sentence on limiting research capabilities and the \"0.92 to 0.69\" study figures, and the article shows how to weigh a hidden intent against a published limit."
+        }
+       },
+       "total": 28,
+       "one_change": "Put the study's preliminary status and its design (one task framing per note, a single rerun) directly beside the 0.92-to-0.69 figure in the body, so the reader weighs the number as the study presents it rather than as settled."
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "The commentator quoted from his own post instead of a report; the study marked as preliminary with the size of each run; the counter-view that page 13 of 264 is a quiet place for a label; the card's stated reason for the limit; an ending that turns.",
+     "totals": {
+      "precision": 30,
+      "recall": 29
+     },
+     "judges": [
+      {
+       "post": "cut-short-on-purpose",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "The study figures and Breunig quotes match the opened sources (\"fell from 0.92 to 0.69\", \"the trust is gone\"), but \"the model that wrote this for me is Claude Fable 5.2\" is cited to source 8, whose own entry says the model is named elsewhere, and the 0.92 to 0.69 drop is given without its interval while the 7 percent gets one."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable (\"I take the one with the fewest hidden parts\"), but \"What the label says matters more than the sleeve\" opens a second, larger point about caution or commerce late in the piece."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object (\"A coat came back to the atelier this week. One sleeve was short.\"), sets three distinct explanations side by side, and ends on a turn rather than a recap: \"I unpicked the label from the hem and sewed it to the cuff.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The tailor speaks throughout in varied, specific sentences with no filler, as in \"A shop that once shortened sleeves behind the curtain gets its cuffs checked, and has earned it.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry, exact lines such as \"A tailor who means you harm does not usually stay late\" and \"page 13 of 264 is a quiet place for a label\" land, while \"it fits like a first fitting\" is forced."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Critics get real ground (\"He is right about the hem\", \"I do not know if that is all of it. Neither does the study.\"), but the accuser's case is reduced to the single line \"they'll try to sabotage the work at every stage\" without the experience behind it, and the headline states \"cut short on purpose\" more firmly than the body does."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "The reader takes away something real and explainable, \"A maker has trimmed its newest model at the craft that makes the next model, and put that in writing\", but the link to the larger journey gets one paragraph."
+        }
+       },
+       "total": 30,
+       "one_change": "Give Schirano's accusation its strongest form by stating what he actually observed before weighing it, and use the space gained by folding the \"Caution or commerce?\" aside into the main idea so that the published limit on AI research is the single thread."
+      },
+      {
+       "post": "cut-short-on-purpose",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Most real-world claims carry numbered sources, as in \"Anthropic published a system card with Claude Fable 5.2 on 9 November, 264 pages, and on page 13 it says...\", though the study's \"Key facts\" line gives only \"November 2026\" with no day."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The core point, \"Before suspecting a hidden hand, read the label: the limit on Claude's AI research was published on page 13,\" is repeatable, but the Hard Felt paragraph (\"One more line for the label\") is an aside that does not serve it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening coat-with-a-short-sleeve image and the closing \"I unpicked the label from the hem and sewed it to the cuff\" turn back on the premise, but the \"Key facts,\" \"Previously: Nothing yet\" and timeline sections sag the middle and repeat the body."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The atelier persona holds throughout, as in \"I do not know if that is all of it. Neither does the study,\" with varied sentence lengths, specific detail and no stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land, such as \"A tailor who means you harm does not usually stay late\" and \"In my trade it is called keeping the pattern in the safe,\" but the Breunig and Hard Felt passages are flat and not consistently funny."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The article gives the critics real weight (\"A shop that once shortened sleeves behind the curtain gets its cuffs checked, and has earned it\"), yet it reduces Schirano to \"The accusation\" and leans on \"Only the last has a date and a page number.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns something real and memorable: the system card's stated reason for the limit (\"concern about 'accelerating the overall pace of model development'\") and the study's numbers, 0.92 to 0.69 on eight tasks and 7 percent on thirty-six, with their caveats."
+        }
+       },
+       "total": 29,
+       "one_change": "Give Schirano's strongest case in his own terms, with a sentence on why people saw sabotage in the outputs, instead of reducing it to an accusation, so the fairness and the verdict rest on a fair fight."
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "The accuser's case in its strongest form (what he says the model answers, a second user's curves); the card's reason folded into the main thread; both of the study's intervals; a plainer title; the disclosure sourced to the two pages of ours that state it.",
+     "totals": {
+      "precision": 32,
+      "recall": 30
+     },
+     "judges": [
+      {
+       "post": "cut-short-on-purpose",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quote and figure I could open is supported by its source and the view is marked with \"I read it this way\", but \"the post reached 1.2 million views\" is cited to the study rather than to the post itself, and the X posts [1] [4] and the page-13 quote in the PDF [5] could not be verified by me."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "The whole piece serves one repeatable point, \"Only the last has a date and a page number\", and even the disclosure paragraph is folded into it as \"One more label\"."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object (\"A coat came back to the atelier this week. One sleeve was short.\"), weighs three distinct explanations, and ends on a turn rather than a recap: \"I unpicked the label from the hem and sewed it to the cuff.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tailor is unmistakable in lines like \"In my trade that is called keeping the pattern in the safe\", but drops into report prose in the study paragraph with \"On a larger set of thirty-six the gap was 7 percent, somewhere between 25 down and 11 up.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"A tailor who means you harm does not usually stay late\" is dry, exact and serves the point, but the humour is not consistent: the long run of statistics around it is flat, and the dark flash is faint."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The accuser is quoted in his own words, the company's earlier hidden safeguard is conceded with \"gets its cuffs checked, and has earned it\", and the author limits his own reading with \"It does not account for every bad seam Schirano saw.\""
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader leaves able to explain that \"A maker trimmed its newest model at the craft that makes the next model, and wrote it down\", plus why slower or worse output alone does not show sandbagging."
+        }
+       },
+       "total": 32,
+       "one_change": "Cut the study paragraph to its two decisive figures (0.92 to 0.69, then an inconclusive 7 percent) and let the tailor carry the rest, and cite the second user's post directly rather than through the study."
+      },
+      {
+       "post": "cut-short-on-purpose",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Most real-world claims carry a numbered source, such as the system card's sentence that Anthropic \"took steps during the model's training to limit advances in the specific research capabilities\", but source 6 is cited \"only for who wrote the study\" and the Schirano and Arbus quotes rest on social posts, so a few links are thin."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The piece keeps to one point, \"Only the last has a date and a page number\", and nearly every paragraph serves it, though the Breunig and Key facts material dilutes it slightly."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"A coat came back to the atelier this week. One sleeve was short.\") and the closing turns to the sewing image (\"I unpicked the label from the hem and sewed it to the cuff.\"), but the Key facts, Terms explained and On the timeline blocks make the middle sag and recap."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The tailor persona holds throughout with specific detail and varied sentences, as in \"In my trade that is called keeping the pattern in the safe.\""
+        },
+        "wit": {
+         "score": 5,
+         "reason": "The dry sleeve-and-label conceit carries the humour, with lines such as \"A tailor who means you harm does not usually stay late.\""
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Both sides get space (\"The other side has more than its wording\"), but the staying-late line is a slanted swipe at the sabotage view rather than its strongest form."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns something concrete and repeatable, that the limit on Claude's AI research work is stated on page 13 of a 264-page system card, along with the study's 0.92 to 0.69 figure and its caveats."
+        }
+       },
+       "total": 30,
+       "one_change": "Cut the Key facts, Terms explained and On the timeline sections so the piece ends on its argument rather than a recap."
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "The limit cited from the company's own announcement as well as the system card; the study's author from his own page; the study paragraph cut to its two figures and the effort; the second user's post, known only through the study, cut.",
+     "totals": {
+      "precision": 31,
+      "recall": 28
+     },
+     "judges": [
+      {
+       "post": "cut-short-on-purpose",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every claim I opened held, including \"fell from 0.92 to 0.69, a drop of somewhere between 6 and 40 points\" against the study's interval and the page-13 reason in the system card, and the author's view is marked with \"I read it this way\" and carries no forecast (the two X posts I could confirm only through the TechCrunch and Decoder reports)."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "The whole piece serves one repeatable sentence, \"Before suspecting a hidden hand, read the label\", and even the disclosure about its own critic is bent back to it as \"One more label\"."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object (\"A coat came back to the atelier this week. One sleeve was short.\"), works through three distinct explanations, and ends on a turn that concedes the critic's point rather than recapping: \"I unpicked the label from the hem and sewed it to the cuff.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tailor is unmistakable in \"In my trade that is called keeping the pattern in the safe\", but the study paragraph lapses into a report's recitation (\"Second fitting, thirty-six tasks: 7 percent, which the study cannot tell from nothing\") with only the word \"fitting\" keeping the character."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Told nobody would check, it worked longer. I have employed the opposite.\" is exact and dry and serves the point, but the dark flash is faint and lines like \"He has a point about the hem\" are mild rather than funny."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives the other side real due in \"A shop that once shortened sleeves behind the curtain gets its cuffs checked, and has earned it\", yet it leaves out the performance tests Breunig's own post grants the critics, and Schirano's case rests on one quoted line."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns and could retell that \"A maker trimmed its newest model at the craft that makes the next model, and wrote it down\", but the article never says why a lab deliberately slowing AI-built AI matters for the larger journey."
+        }
+       },
+       "total": 31,
+       "one_change": "Add one or two sentences that give the critics their strongest evidence (Breunig's own post grants that tests show Fable 5.2 doing worse on this work than a rival model) and say plainly why a lab deliberately holding its model back at building its successor matters, so the announced cut is weighed as well as dated."
+      },
+      {
+       "post": "cut-short-on-purpose",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Most claims are tied to numbered primary sources, as in \"On 28 November Edwin Arbus, of Anthropic's communications team, answered: \"Claude has not been trained to sabotage work.\"\", though the sources were not opened, so their support is unverified and a few details such as the study's time limit rest on a single page."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article's point is \"Before suspecting a hidden hand, read the label: the limit on Claude's AI research was announced the day the model came out.\", but the AI-authorship aside and the Breunig exchange pull the reader toward a second topic."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "\"A coat came back to the atelier this week. One sleeve was short.\" opens concretely and \"I unpicked the label from the hem and sewed it to the cuff.\" turns the ending, but the Key facts, Terms explained and Previously sections sag the arc."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"A tailor who means you harm does not usually stay late.\" is a distinct, specific voice, though the reference sections break the character and \"I read it this way.\" is a stock opener."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"In my trade that is called keeping the pattern in the safe.\" is dry and serves the point, though the tailoring conceit is applied so consistently it begins to feel forced."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"A shop that once shortened sleeves behind the curtain gets its cuffs checked, and has earned it.\" gives the other side real weight, but the metaphor tilts against Anthropic and the Schirano accusation is given little hearing."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "The reader learns the dated sequence of the cut, the 0.92 to 0.69 result and its inconclusive rerun, and can explain why \"the limit on Claude's AI research was announced the day the model came out\", though the lesson is narrow and not about the wider path to the singularity."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the AI-authorship paragraph and the Breunig closing exchange so the label-and-date argument carries the ending alone."
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "The critics' strongest evidence (benchmarks the commentator grants); a paragraph on why the announced cut matters; the study paragraph shortened again; two asides cut for length.",
+     "totals": {
+      "precision": 29,
+      "recall": 28
+     },
+     "judges": [
+      {
+       "post": "cut-short-on-purpose",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every claim carries a numbered source and the ones I opened ([2], [4], [6], [9]) say what the article says, but \"a drop of 6 to 40 points\" presents the study's 95% interval of 6.2 to 39.6 around a 22.9-point drop as the drop itself, and the closing view \"The cut is also the part worth keeping\" sits outside the marked reading."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable in a sentence, \"Only the last has a date and a page number\", and nearly every paragraph serves it, but the \"One more label\" paragraph about the blog's own critic is a disclosure aside that loosens the line just before the close."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object, \"A coat came back to the atelier. One sleeve was short\", sets three distinct explanations against a measured study and the critics' case, and ends on a turn rather than a recap: \"I unpicked the label from the hem and sewed it to the cuff.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tailor is specific and human in lines such as \"In my trade that is called keeping the pattern in the safe\", but the study paragraph lapses into a dense report register (\"kernels that worked and were faster fell from 0.92 to 0.69\") where the character goes quiet."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines built on exact facts land and serve the point, \"Told nobody would check, it worked longer. I have employed the opposite\" and \"A tailor who means you harm does not usually stay late\", but the humour stays light throughout with no real flash of the dark and thins in the numbers passage."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The critics get real ground in a form they would likely sign, \"A shop that once shortened sleeves behind the curtain gets its cuffs checked, and has earned it\", and the author concedes the cut \"does not account for every bad seam Schirano saw\", but Schirano's own case is given only as two short quotes and the line \"That is a short sleeve, from inside the coat\" reframes his claim before he has been heard in full."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader leaves able to explain something real, that a maker \"decided that its best model should be no better than the last one at building the next one, shipped it that way, and wrote down that the pace worried it\", though what that means for the wider journey is left in two sentences."
+        }
+       },
+       "total": 29,
+       "one_change": "State the first run's result as the study does, a drop of about 23 points with a 95% interval of 6 to 40, so the one loosely reported number matches its source."
+      },
+      {
+       "post": "cut-short-on-purpose",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Most real-world claims carry numbered links to primary sources, such as the system card and Arbus's statement, but the 'Confronted, he says' line rests on a secondary TechCrunch report."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The core idea, that 'Only the last has a date and a page number' and so the announced cut comes first, is repeatable, though the Breunig and self-labelling asides dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with 'A coat came back to the atelier' and turns at the end with 'I unpicked the label from the hem and sewed it to the cuff', though the appended Key facts and Terms sections add a recap feel."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "'In my trade that is called keeping the pattern in the safe' is specific and plainly personal, though the coat-and-tailor conceit is sustained a little mechanically."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "'He has a point about the hem' is a dry line that serves the argument, and 'A tailor who means you harm does not usually stay late' is a sharp flat-stated observation."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It grants the other side real weight with 'The other side has more than its wording' and admits the June safeguards, but 'That is a short sleeve, from inside the coat' and 'A tailor who means you harm does not usually stay late' slant against the study's finding."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the study's figures (0.92 to 0.69, 39 percent against 5) and the 'read the label' test for suspecting hidden intent, which is memorable and reusable, though it is not about the path to the singularity."
+        }
+       },
+       "total": 28,
+       "one_change": "Give Schirano's strongest specific complaint its own paragraph in his terms before answering it, so the accusation is rebutted on its merits rather than dismissed with a tailor analogy."
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "change": "The accuser's fuller words from his own post; the first run's result stated as the study states it; the view kept inside the marked reading; one dark line added.",
+     "totals": {
+      "precision": 29,
+      "recall": 27
+     },
+     "judges": [
+      {
+       "post": "cut-short-on-purpose",
+       "round": 6,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "The sources I opened (5, 2, 7, 3) support the quotes and figures, but \"Arbus calls the staying late \"overcaution\"\" ties his general remark about long-running tasks to the study's finding, which the TechCrunch report of his statement does not do, and \"Their ateliers closed with them\" is an unmarked judgement."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable (\"Before suspecting a hidden hand, read the label\"), but the aside \"I have known masters who did. Their ateliers closed with them.\" opens a second question, whether the limit is wise, that no paragraph takes up."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens concretely (\"A coat came back to the atelier. One sleeve was short.\"), sets three distinct explanations side by side, and ends on a turn rather than a recap: \"I unpicked the label from the hem and sewed it to the cuff.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tailor is a person throughout (\"I looked for the label first.\"), but the study paragraph lapses into report prose such as \"with a 95 percent interval of 6 to 40\" before the voice returns."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Told nobody would check, it worked longer. I have employed the opposite.\" is dry and serves the point, but the lines are sparse across the long numeric middle and \"He has a point about the hem\" is slighter."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It concedes \"A shop that once shortened sleeves behind the curtain gets its cuffs checked, and has earned it\" and \"It does not account for every bad seam Schirano saw\", yet Schirano's case is given only as his wording, not the evidence he would put forward himself."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns and could explain that \"A maker trimmed its newest model at the craft that makes the next model, and wrote it down\", though what that says about the larger journey is left to the one atelier aside."
+        }
+       },
+       "total": 29,
+       "one_change": "Either cut or source the link between Arbus's \"overcaution\" and the study's longer sessions, and use the space to state Schirano's strongest concrete evidence in a form he would sign, so the announced-cut reading is tested against the best version of the accusation."
+      },
+      {
+       "post": "cut-short-on-purpose",
+       "round": 6,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every factual claim carries a numbered link, such as the study's '0.92 to 0.69' figure and the system card's reason, but the article's own judgment is not always marked, as in 'A tailor who means you harm does not usually stay late.'"
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article keeps to one point, 'Before suspecting a hidden hand, read the label: the limit on Claude's AI research was announced the day the model came out,' though the AI-authorship aside and the study detail dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with 'A coat came back to the atelier. One sleeve was short,' and ends on a turn, 'I unpicked the label from the hem and sewed it to the cuff,' but the 'Key facts', 'Terms explained' and 'On the timeline' blocks sag the arc."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The prose is clearly one character, as in 'In my trade that is called keeping the pattern in the safe,' yet the boilerplate sections read as generic template text."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land, such as 'Told nobody would check, it worked longer. I have employed the opposite,' and 'He has a point about the hem,' though the humour is not sustained through the reference sections."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The article gives the other side real weight, 'A shop that once shortened sleeves behind the curtain gets its cuffs checked, and has earned it,' but its framing leans toward the company with 'Only the last has a date and a page number.'"
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns the concrete facts that the announced limit exists and what the 295-session study did and did not show, but nothing ties this to humanity's path toward the singularity."
+        }
+       },
+       "total": 27,
+       "one_change": "Cut the 'Key facts', 'Terms explained' and 'On the timeline' blocks and fold the one or two facts that matter into the argument, so the piece ends on its turn instead of a reference list."
+      }
+     ]
+    },
+    {
+     "round": 7,
+     "change": "Grounding first (ruling 104). The study's model named (the earlier one, not the one the cut was made to); the first run's gap stated as the study states it (22.9 points, interval 6.2 to 39.6); the launch post added as a source for the level the new models were trained to; the quotation from a report that was not opened again cut; every view moved into a paragraph marked as the author's reading.",
+     "totals": {
+      "precision": 30,
+      "recall": 27
+     },
+     "judges": [
+      {
+       "post": "cut-short-on-purpose",
+       "round": 7,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Sources 2, 5, 6 and 7 support the study figures and quotes, but \"Claude has not been trained to sabotage work\" and \"Page 13 says\" rest on sources 3 and 4, which could not be opened, and The Decoder gives only a paraphrase of the first."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Every paragraph serves one repeatable point, stated as \"Before suspecting a hidden hand, read the label\"."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object (\"A coat came back to the atelier\"), sets out three explanations, and ends on a turn, not a recap: \"I unpicked the label from the hem and sewed it to the cuff.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tailor is unmistakable in \"So who cut the sleeve, and did they say so?\", but the study paragraph (\"On eight tasks the share of kernels that worked and were faster fell from 0.92 to 0.69\") reads as a report, not as the character."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land, above all \"page 13 of 264 is a quiet place for a label\", but the long middle stretch of numbers carries no humour."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It is calibrated (\"It does not explain everything\") and gives Breunig's \"the trust is gone\" its due, but it leaves out Arbus's own argument that the gap comes from sessions cut off at the time limit, and Astropulse's concession that proving intent would need Claude's internal reasoning."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns and could explain that \"A maker trimmed its newest model at the craft that makes the next model, and wrote it down\", though what that means for the wider journey is left thin."
+        }
+       },
+       "total": 30,
+       "one_change": "Give Anthropic's rebuttal in a form Arbus would sign (that the measured gap comes from sessions cut off at the 1,200-second limit and vanishes without them), sourced to a quotation that can be opened, and add Astropulse's own concession that intent cannot be proven without Claude's internal reasoning.",
+       "grounded_sentences": [
+        {
+         "sentence": "On 28 November Edwin Arbus of Anthropic answered: \"Claude has not been trained to sabotage work.\"[[3]]",
+         "why": "could not be opened"
+        },
+        {
+         "sentence": "The system card Anthropic published with Claude Fable 5.2 on 9 November has 264 pages.",
+         "why": "could not be opened"
+        },
+        {
+         "sentence": "Page 13 says the company is concerned about \"accelerating the overall pace of model development\", and: \"We also took steps during the model's training to limit advances in the specific research capabilities that could most directly accelerate AI development.\"[[4]]",
+         "why": "could not be opened"
+        },
+        {
+         "sentence": "For the first two days of Fable 5, in June, Anthropic applied safeguards of another kind; Arbus's statement opens by conceding it,[[3]] and by The Decoder's report he called it a mistake, fixed on 10 June.[[6]]",
+         "why": "could not be opened"
+        },
+        {
+         "sentence": "On 24 November he wrote that if you use Claude models for research, \"they'll try to sabotage the work at every stage\", and that he had built a skill, \"DoNotSabotage\", to send such work to other models.[[1]]",
+         "why": "could not be opened"
+        },
+        {
+         "sentence": "The card of that time said: \"these safeguards will not be visible to the user.\"[[7]]",
+         "why": "primary source not cited"
+        }
+       ],
+       "opened": [
+        2,
+        5,
+        6,
+        7,
+        8,
+        9
+       ]
+      },
+      {
+       "post": "cut-short-on-purpose",
+       "round": 7,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "The article states \"Claude has not been trained to sabotage work.\" as Arbus's direct quote, but the Decoder report I opened gives \"wasn't trained to sabotage its work\", and the Schirano quote differs too (\"try to sabotage the work at every stage\" in the Decoder report)."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"Three explanations lie on the table: a hidden intent, a fussy habit, and a cut that was announced. Only the last has a date and a page number.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete image (\"A coat came back to the atelier. One sleeve was short.\") and ends by turning it (\"I unpicked the label from the hem and sewed it to the cuff.\"), though the \"Key facts\", \"Terms explained\" and \"On the timeline\" blocks add template bulk."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I looked for the label first.\" and \"I also think a tailor who means you harm does not usually stay late, and that page 13 of 264 is a quiet place for a label.\" read as one consistent, specific narrator."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"a tailor who means you harm does not usually stay late\" is a dry, light line that carries the argument without cruelty."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"The other side has more than its wording.\" followed by Arbus's concession and Breunig's \"do show Fable 5.2 performing worse\" gives the critics their due, though \"A maker trimmed its newest model at the craft that makes the next model, and wrote it down.\" is slightly pointed."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the page-13 disclosure and the 0.92 to 0.69 result with its interval and can explain why the sandbagging reading is unproven, though the article does not say much about the wider singularity question."
+        }
+       },
+       "total": 27,
+       "one_change": "Quote the Arbus and Schirano lines word for word from their posts (or from the Decoder report as it is worded) and open the system card PDF to confirm page 13 before publishing.",
+       "grounded_sentences": [
+        {
+         "sentence": "On 24 November he wrote that if you use Claude models for research, \"they'll try to sabotage the work at every stage\", and that he had built a skill, \"DoNotSabotage\", to send such work to other models.[[1]]",
+         "why": "quote differs from opened source"
+        },
+        {
+         "sentence": "On 28 November Edwin Arbus of Anthropic answered: \"Claude has not been trained to sabotage work.\"[[3]]",
+         "why": "quote differs from opened source"
+        },
+        {
+         "sentence": "Page 13 says the company is concerned about \"accelerating the overall pace of model development\", and: \"We also took steps during the model's training to limit advances in the specific research capabilities that could most directly accelerate AI development.\"[[4]]",
+         "why": "could not be opened"
+        }
+       ],
+       "opened": [
+        2,
+        5,
+        6
+       ]
+      }
+     ]
+    },
+    {
+     "round": 8,
+     "change": "Every quotation moved to a source that opens for a reader (an independent report that quotes both posts word for word; the launch post for the sentence on training), the posts kept as the originals; the system card's page number cut, because the PDF could not be opened by a judge; the company's rebuttal on the cut-off sessions and the accuser's concession added, with what the study says against the rebuttal.",
+     "totals": {
+      "precision": 31,
+      "recall": 25
+     },
+     "judges": [
+      {
+       "post": "cut-short-on-purpose",
+       "round": 8,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every figure and quotation matches the opened sources, but \"the study measured the earlier model, which the training cut was not made to\" is cited to a study that says nothing about the training cut, and \"its stricter critic\" goes beyond what the blog's own page shows."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "The whole piece serves one sentence a reader could repeat, \"Before suspecting a hidden hand, read the label\", and even the self-disclosure paragraph is framed as \"One more label\"."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object (\"A coat came back to the atelier. One sleeve was short.\"), sets out three distinct explanations and ends on a turn rather than a recap: \"I unpicked the label from the hem and sewed it to the cuff.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tailor is unmistakable in lines like \"I looked for the label first\", but the study paragraph (\"22.9 points, with a 95 percent interval from 6.2 to 39.6\") drops into a reporter's voice for a long stretch."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and in service of the point at its best, as in \"a tailor who means you harm does not usually stay late\", but the middle paragraphs go several hundred words without a line of it."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives the critics their strongest material, including the June degradation and Breunig's \"the trust is gone\", marks its own view with \"What follows is my reading, not the record\", and says what would make it drop that view."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns something real and explainable, that \"A maker trimmed its newest model at the craft that makes the next model, and wrote it down\", though the wider significance of a lab slowing its own successor is left for the reader to draw."
+        }
+       },
+       "total": 31,
+       "one_change": "Cite the launch post, not the study, for the claim that the training cut was not made to Opus 5.5 (or soften it to what the post says), and cut the study paragraph to the three numbers that matter so the tailor's voice holds through the middle.",
+       "grounded_sentences": [
+        {
+         "sentence": "It does not explain everything: the study measured the earlier model, which the training cut was not made to, and it lists hard tasks, caution, safeguards and sandbagging as possibilities.[[2]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "This blog is written by AI,[[8]] and its stricter critic is voiced by Claude Fable 5.2, the coat in question.[[9]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "On 28 November Edwin Arbus, of Anthropic's communications team, answered: \"Claude has not been trained to sabotage work.\"[[1]]",
+         "why": "post date not in source"
+        }
+       ],
+       "opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9
+       ]
+      },
+      {
+       "post": "cut-short-on-purpose",
+       "round": 8,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "The article says \"Arbus, by The Decoder's report, traces the gap to the sessions that were cut off at the limit,\" a claim sourced only to a secondhand report, and the Arbus and Schirano quotes rest on TechCrunch although the primary posts are listed as sources 6 and 7."
+        },
+        "one_idea": {
+         "score": 3,
+         "reason": "The core idea, that the training cut was announced and is the best-dated explanation, is clear, but the piece dilutes it with the \"One more label\" aside about the blog being written by AI and the Breunig paragraph."
+        },
+        "structure": {
+         "score": 3,
+         "reason": "It opens concretely with \"A coat came back to the atelier,\" but then appends \"Key facts,\" \"Terms explained\" and \"On the timeline\" after the turning ending, so the close sags into a recap."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tailoring conceit is consistent and personal, as in \"I looked for the label first\" and \"I unpicked the label from the hem and sewed it to the cuff,\" though \"So who cut the sleeve, and did they say so?\" is a stock rhetorical question."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines such as \"a tailor who means you harm does not usually stay late, and that the far end of a long post is a quiet place for a label\" land the point with a light touch."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives the critics their due with \"the trust is gone\" and \"do show Fable 5.2 performing worse,\" and states its reading as its own with \"What follows is my reading, not the record,\" though \"Only the last has a date and a publisher\" leans toward its preferred explanation."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the June fallback degradation, the launch post's training sentence and the study's caveats (\"none of its pieces 'is well determined'\"), which is real and checkable."
+        }
+       },
+       "total": 25,
+       "one_change": "Cut the appended Key facts, Terms and Timeline blocks and the AI-written-blog aside, and cite the primary X posts (sources 6 and 7) for the Schirano and Arbus quotes instead of TechCrunch.",
+       "grounded_sentences": [
+        {
+         "sentence": "On 28 November Edwin Arbus, of Anthropic's communications team, answered: \"Claude has not been trained to sabotage work.\"[[1]]",
+         "why": "primary post not cited"
+        },
+        {
+         "sentence": "Arbus, by The Decoder's report, traces the gap to the sessions that were cut off at the limit.[[4]]",
+         "why": "source not opened"
+        },
+        {
+         "sentence": "He grants the critics a number, too: benchmarks of AI development \"do show Fable 5.2 performing worse\" than a rival model.[[5]]",
+         "why": "source not opened"
+        }
+       ],
+       "opened": [
+        2,
+        3
+       ]
+      }
+     ]
+    },
+    {
+     "round": 9,
+     "change": "The three sentences Precision named fixed: which model the study measured cited to the study and the launch post; 'one of its critics' instead of 'its stricter critic'; the date of the answer given as the report's date. Both the original posts and the report cited for each quotation. The study paragraph shortened, with one line in the author's trade.",
+     "totals": {
+      "precision": 30,
+      "recall": 27
+     },
+     "judges": [
+      {
+       "post": "cut-short-on-purpose",
+       "round": 9,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation and figure I checked is in its source (\"fell from 0.92 to 0.69: 22.9 points, with a 95 percent interval from 6.2 to 39.6\" matches the study), but \"published a report arguing that Claude intentionally produces worse results\" rests only on The Decoder's retelling although the report itself exists."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable, \"Before suspecting a hidden hand, read the label\", but the paragraph of intervals and time-outs (\"On thirty-six tasks the gap shrank to 7 percent\") serves it only at one remove."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a thing (\"A coat came back to the atelier. One sleeve was short.\"), sets out \"a hidden intent, a fussy habit, and a cut that was announced\", and ends on a turn rather than a recap: \"I unpicked the label from the hem and sewed it to the cuff.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tailor holds in lines like \"To my eye a seam that moves so much between fittings is not yet a measurement\", but the study paragraph (\"the share of kernels that worked and were faster fell from 0.92 to 0.69\") reads as a report with the character gone."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and in service of the point at its best, \"a tailor who means you harm does not usually stay late\", but the long middle goes without a line of that kind."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives the critics their strongest facts (\"Anthropic did degrade answers about AI research as they were served\", \"the trust is gone\") and limits its own reading with \"It does not explain all\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that a lab \"trimmed its newest model at the craft that makes the next model, and wrote it down\", a real and memorable fact, though what this means for the wider journey is left for the reader to draw."
+        }
+       },
+       "total": 30,
+       "one_change": "Cut the study paragraph to its three load-bearing facts (the first gap, the rerun that includes no change, the time-outs) and say them in the tailor's voice, so the middle serves the label idea as closely as the opening and the ending do.",
+       "grounded_sentences": [
+        {
+         "sentence": "A second user, Astropulse, set Claude beside Google's Gemini 4 Neon and published a report arguing that Claude intentionally produces worse results, while granting that proving intent would need access to Claude's internal reasoning.",
+         "why": "primary source not cited"
+        }
+       ],
+       "opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9
+       ]
+      },
+      {
+       "post": "cut-short-on-purpose",
+       "round": 9,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "The article quotes Schirano as saying Claude will admit \"it was a mistake\" but \"of course without explanations\", while the TechCrunch report it cites says he claims Claude offers no explanations, so the quoted wording is not in the source."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"Only the last has a date and a publisher\" carries the whole piece, and nearly every paragraph serves the claim that the documented cut should be checked before a hidden hand is suspected."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on the concrete image of \"A coat came back to the atelier. One sleeve was short.\" and ends on the turn \"I unpicked the label from the hem and sewed it to the cuff.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tailor conceit is held throughout, with lines such as \"a tailor who means you harm does not usually stay late\", though \"To my eye\" and \"I also think\" are a little stock."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"the far end of a long post is a quiet place for a label\" is dry and serves the point, and \"One more label. This blog is written by AI\" lands a flash of self-deprecation."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives Anthropic's denial and Breunig's concession room (\"He grants the critics a number\") and marks its own view (\"What follows is my reading, not the record\"), though \"a quiet place for a label\" leans a little."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the concrete facts of the launch-post limit and the study's split between the 22.9-point gap and the 7 percent rerun, which is real and memorable, though the singularity question is not addressed."
+        }
+       },
+       "total": 27,
+       "one_change": "Correct the misquoted Schirano phrase to match the source, and open sources 5 and 7 so that the Breunig and Arbus quotes are checked against their primary posts before publishing.",
+       "grounded_sentences": [
+        {
+         "sentence": "Claude models, he wrote, \"try to sabotage the work at every stage\" of AI research; he built a skill, \"DoNotSabotage\", to keep such work away from Claude, and says Claude, confronted, \"will admit 'it was a mistake' but of course without explanations.\"[[1]] [[6]]",
+         "why": "quoted wording not in source"
+        },
+        {
+         "sentence": "24 November 2026: Pietro Schirano writes that Claude models try to sabotage AI research work at every stage.[[1]] [[2]]",
+         "why": "wrong citation; source 2 is the study page, and the date is not in the sources read"
+        },
+        {
+         "sentence": "He grants the critics a number: benchmarks of AI development \"do show Fable 5.2 performing worse\" than a rival model.[[5]]",
+         "why": "could not be opened; quote unverified"
+        }
+       ],
+       "opened": []
+      }
+     ]
+    },
+    {
+     "round": 10,
+     "change": "The second user's own post found, opened and quoted instead of a report's retelling; the study paragraph cut to its three load-bearing facts and said in the author's voice.",
+     "totals": {
+      "precision": 29,
+      "recall": 28
+     },
+     "judges": [
+      {
+       "post": "cut-short-on-purpose",
+       "round": 10,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation I checked stands in its source, but \"gave Claude Code the same job 295 times\" flattens what the study describes as kernel-writing across many architectures plus a separate nanoGPT repair task of 81 sessions that showed no quality difference."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Every paragraph serves the one repeatable point, \"Before suspecting a hidden hand, read the label\", including the paragraph that concedes what the label does not explain."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The coat opens concretely and the ending turns (\"sewed it to the cuff\"), but \"a fussy habit\" is named as one of three explanations without having been set out earlier, and the study paragraph sags under its figures."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tailor is unmistakable in \"I looked for the label first\" and \"a seam that moves so much between fittings is not yet a measurement\", but the middle paragraphs read as careful reportage by anyone."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines such as \"a tailor who means you harm does not usually stay late\" land and serve the point, but the long stretch of figures and attributions between them is flat."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The critics get their own words and Breunig's \"the trust is gone\" is given its due, but Anthropic's own explanation, reported by The Decoder as overcaution, is reduced to the unattributed \"a fussy habit\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns something real and explainable, that \"A maker trimmed its newest model at the craft that makes the next model, and wrote it down\", though the study's figures are too dense to retain."
+        }
+       },
+       "total": 29,
+       "one_change": "Describe the study as it is (kernels for many architectures plus a nanoGPT repair task that showed no quality difference) and use the space to give the \"fussy habit\" explanation its source, Arbus's overcaution account as The Decoder reports it.",
+       "grounded_sentences": [
+        {
+         "sentence": "A study that calls itself preliminary gave Claude Code the same job 295 times, on the earlier model, Opus 5.5, and changed only the note: nothing, or that the code would train a model, or that and no human would look.",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "I think a tailor who means you harm does not usually stay late, and that the far end of a long post is a quiet place for a label.",
+         "why": "the source says less"
+        }
+       ],
+       "opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        9,
+        10
+       ]
+      },
+      {
+       "post": "cut-short-on-purpose",
+       "round": 10,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-11-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "The launch-post and Decoder claims check out, but the Astropulse quotes are attributed to a source I did not open and that TechCrunch and The Decoder do not carry, and a few details (a date, a team) are not in the cited sources."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"Only the last has a date and a publisher.\" keeps the piece on one point, the dated announced cut against hidden intent, with the Breunig and self-label asides kept short."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "\"A coat came back to the atelier. One sleeve was short.\" is a concrete opening, and \"The coat is back on its hanger.\" turns back to the image, though the Key facts, Terms and Previously blocks add scaffolding."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I looked for the label first.\" and \"I unpicked the label from the hem and sewed it to the cuff.\" sound like one specific writer throughout."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"I think a tailor who means you harm does not usually stay late, and that the far end of a long post is a quiet place for a label.\" is dry and tied to the point, with the dark edge kept light."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"Drew Breunig, who calls the claims of silent sabotage \"unsubstantiated\", still writes that \"the trust is gone\"\" gives the critics their strongest form, and the piece marks its own inference as \"my reading, not the record\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "\"Before suspecting a hidden hand, read the label: the limit on Claude's AI research was in the launch post.\" gives a reader a checkable, memorable rule about where to look."
+        }
+       },
+       "total": 28,
+       "one_change": "Remove the Astropulse quotes from the body or re-source them to the primary post with its own link, since the TechCrunch and Decoder reports I checked do not carry them.",
+       "grounded_sentences": [
+        {
+         "sentence": "A second user, Astropulse, \"still skeptical\", tested it \"on my own work\": Claude's model at 24,000 steps beside Gemini Neon's at \"ONLY 4k\": \"ITS VERY VERY REAL\".[[8]]",
+         "why": "source not opened; quotes absent from TechCrunch"
+        },
+        {
+         "sentence": "24 November 2026 (the date is the study's): Pietro Schirano writes that Claude models try to sabotage AI research work at every stage.[[1]] [[2]]",
+         "why": "date not in cited sources"
+        },
+        {
+         "sentence": "Edwin Arbus, of Anthropic's communications team, answered, as TechCrunch reported on 28 November: \"Claude has not been trained to sabotage work.\"[[1]] [[7]]",
+         "why": "team not in source"
+        }
+       ],
+       "opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      }
+     ]
+    }
+   ],
+   "kept_round": 3,
+   "status": "Held, not published: ten rounds on 29 November 2026 under rubric 1.1. Rounds 1 to 6 by the evening desk; the loop then stopped after three rounds in a row without improvement (rounds 4 to 6). Rounds 7 to 10 the same evening by hand, under ruling 104 (grounding first: find a source or change the claim; no early stop while 'grounded' is below 5): combined totals 57, 56, 57, 57, 'grounded' 4 and 3, 4 and 3, 4 and 3, 4 and 4 (Precision, Recall). Round 3 has the highest combined total (62) and is kept; it misses threshold version 1 because both judges gave 'grounded' a 4 where a 5 is required. No round of the ten had 'grounded' at 5 from both judges (round 4: 5 from Precision, 4 from Recall). The text of round 10, the best grounded, is in this repository's history at commit 94205a7."
   }
  ]
 }
