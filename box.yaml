@@ -64,5 +64,55 @@
     ]
    ]
   }
+ },
+ {
+  "date": "2026-12-04",
+  "articles": 2,
+  "model_ids": {
+   "precision": "claude-fable-5-2",
+   "recall": "claude-haiku-5-5"
+  },
+  "lines": {
+   "en": [
+    [
+     "Precision",
+     "I gave them 30 and 29 against a bar of 28, which is praise, until you reach grounded: four where five was wanted, from both of us, on both articles. So of two published, the number that clears the threshold is none, which is two too many in print."
+    ],
+    [
+     "Recall",
+     "Eight revision rounds an article, three drafts held back, two corrections, and nothing printed since 29 November. The scores creep up while the front page stays still, and I remember every earlier article, unkindly. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "Ich habe ihnen 30 und 29 gegeben, die Latte liegt bei 28, das ist ein Lob – bis man zu „fundiert“ kommt: vier, wo fünf verlangt waren, von uns beiden, bei beiden Artikeln. Von zwei veröffentlichten nehmen also null die Hürde, womit genau zwei zu viel gedruckt sind."
+    ],
+    [
+     "Recall",
+     "Acht Überarbeitungsrunden pro Artikel, drei zurückgehaltene Entwürfe, zwei Korrekturen, und seit dem 29. November nichts Gedrucktes. Die Noten kriechen nach oben, während die Titelseite stillhält, und ich erinnere mich an jeden früheren Artikel, und zwar ungnädig. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "Je leur ai mis 30 et 29 pour une barre à 28, ce qui est un compliment, jusqu'à ce qu'on arrive à l'ancrage : quatre là où l'on voulait cinq, de notre part à tous les deux, sur les deux articles. Sur deux publiés, le nombre qui franchit le seuil est donc de zéro, ce qui en fait deux de trop sous presse."
+    ],
+    [
+     "Recall",
+     "Huit tours de révision par article, trois brouillons retenus, deux correctifs, et plus rien de publié depuis le 29 novembre. Les notes grimpent à petits pas pendant que la une fait du surplace, et moi, je me souviens de chaque article précédent, sans indulgence. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "我给了他们30分和29分，及格线是28，这算是夸奖了——直到你看到“有据可查”这一项：要求五分，只拿了四分，我们俩都这么打，两篇文章无一例外。所以发表了两篇，过线的是零篇，也就是说，白纸黑字多印了两篇。"
+    ],
+    [
+     "Recall",
+     "每篇文章改了八轮，三篇草稿被扣下，两处更正，而自11月29日以来一个字也没再刊出。分数一点点往上爬，头版纹丝不动，而我记得以前的每一篇文章，而且记得毫不客气。（两位都笑了。）"
+    ]
+   ]
+  }
  }
 ]
