@@ -130,6 +130,49 @@
      "verdict": "worry"
     }
    ]
+  },
+  {
+   "date": "2026-12-05",
+   "p_doom": 0.6,
+   "worried": 3,
+   "sorted": 5,
+   "headlines": [
+    {
+     "source": "OpenAI",
+     "date": "2026-12-05",
+     "headline": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+     "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+     "verdict": "sweep"
+    },
+    {
+     "source": "Nature",
+     "date": "2026-12-05",
+     "headline": "OpenAI claims another maths breakthrough as Poincaré conjecture falls to AI",
+     "url": "https://www.nature.com/articles/d41586-026-03994-0",
+     "verdict": "sweep"
+    },
+    {
+     "source": "The Decoder",
+     "date": "2026-12-05",
+     "headline": "Anthropic refuses to give the UK Parliament an unredacted METR safety report",
+     "url": "https://the-decoder.com/anthropic-refuses-to-give-the-uk-parliament-an-unredacted-metr-safety-report/",
+     "verdict": "worry"
+    },
+    {
+     "source": "TechCrunch",
+     "date": "2026-12-04",
+     "headline": "The biggest obstacle to runaway AI is paying for compute",
+     "url": "https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute/",
+     "verdict": "worry"
+    },
+    {
+     "source": "Epoch AI",
+     "date": "2026-12-03",
+     "headline": "People spot AI-generated images from recent models 54% of the time, close to chance",
+     "url": "https://epoch.ai/data-insights/ai-image-detection-accuracy",
+     "verdict": "worry"
+    }
+   ]
   }
  ]
 }

@@ -2251,6 +2251,49 @@
    ]
   },
   {
+   "id": "canada-reports-ai-enabled-intrusion",
+   "date": "2026-11-30",
+   "headline": "Canada reports an AI-enabled intrusion into government networks",
+   "text": "On 30 November 2026 Canada said that attackers who appear to have used AI-enabled tools had been active in government networks for weeks, and that the system for export permits had been breached. It did not say who did it or with what.",
+   "tags": [
+    "incidents"
+   ],
+   "sources": [
+    {
+     "title": "Statement from the Office of the Chief Information Officer on cyber threat activity, Treasury Board of Canada Secretariat",
+     "url": "https://www.canada.ca/en/treasury-board-secretariat/news/2026/11/statement-from-the-office-of-the-chief-information-officer-of-the-government-of-canada-on-cyber-threat-activity.html"
+    },
+    {
+     "title": "Statement by Minister of Foreign Affairs on cyber security breach, Global Affairs Canada",
+     "url": "https://www.canada.ca/en/global-affairs/news/2026/11/statement-by-minister-of-foreign-affairs-on-cyber-security-breach.html"
+    }
+   ]
+  },
+  {
+   "id": "claude-finds-quantum-algorithm-against-lattices",
+   "date": "2026-11-30",
+   "headline": "Anthropic publishes lattice results found by an internal research Claude model",
+   "text": "On 30 November 2026 Anthropic published results on lattice problems, the mathematics under new post-quantum encryption, found by an internal research Claude model. The headline algorithm needs a large quantum computer and is far from practical against the current standards.",
+   "tags": [
+    "breakthroughs",
+    "incidents"
+   ],
+   "sources": [
+    {
+     "title": "Four papers on lattices: a Lean 4 formalization, Anthropic on GitHub",
+     "url": "https://github.com/anthropics/formal-math/blob/main/lattices/README.md"
+    },
+    {
+     "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography, CIRG",
+     "url": "https://cirg.org/statements/1/"
+    },
+    {
+     "title": "The cyber industry’s 'open secret': AI attacks are overwhelming the firms meant to stop them, CNBC",
+     "url": "https://www.cnbc.com/2026/12/03/ai-cybersecurity-post-quantum-encryption.html"
+    }
+   ]
+  },
+  {
    "id": "openai-people-must-remain-in-control",
    "date": "2026-11-30",
    "headline": "OpenAI's leaders propose limits on superintelligence",
@@ -2411,6 +2454,31 @@
    ]
   },
   {
+   "id": "minimax-launches-m4",
+   "date": "2026-12-03",
+   "headline": "MiniMax launches M4, built to run on Chinese chips",
+   "text": "On 3 December 2026 the Chinese company MiniMax launched M4, a very large model built to work on several kinds of chips, Chinese ones among them. Its weights were announced but not yet released, and its benchmark claims are the company's own.",
+   "tags": [
+    "frontier-models",
+    "open-source",
+    "compute-and-money"
+   ],
+   "sources": [
+    {
+     "title": "MiniMax launches M4 flagship model, TechNode",
+     "url": "https://technode.com/2026/12/04/minimax-launches-m4-flagship-model-with-million-token-context-and-domestic-chip-support/"
+    },
+    {
+     "title": "Chinese AI Firm MiniMax Surges 48% After Launching Flagship Model, Caixin Global",
+     "url": "https://www.caixinglobal.com/2026-12-04/chinese-ai-firm-minimax-surges-48-after-launching-flagship-model-102511748.html"
+    },
+    {
+     "title": "MiniMax-M4, MiniMax on GitHub",
+     "url": "https://github.com/MiniMax-AI/MiniMax-M4"
+    }
+   ]
+  },
+  {
    "id": "nvidia-chief-testifies-on-chip-smuggling",
    "date": "2026-12-03",
    "headline": "Nvidia's chief tells the Senate he believes its chips are being smuggled",
@@ -2440,6 +2508,26 @@
    ]
   },
   {
+   "id": "dumfries-house-principles-on-ai",
+   "date": "2026-12-04",
+   "headline": "The Dumfries House Principles on AI are launched at Buckingham Palace",
+   "text": "On 4 December 2026 ten principles for artificial intelligence were published at an occasion hosted by King Charles III at Buckingham Palace, with people from the largest AI companies present. They are principles, not law.",
+   "tags": [
+    "law-and-policy",
+    "safety"
+   ],
+   "sources": [
+    {
+     "title": "Ditchley launches the Dumfries House Principles on AI, The Ditchley Foundation",
+     "url": "https://www.ditchley.com/news/ditchley-launches-the-dumfries-house-principles-on-ai"
+    },
+    {
+     "title": "King Charles III and AI tech leaders unveil principles, Associated Press on NBC News",
+     "url": "https://www.nbcnews.com/world/united-kingdom/king-charles-iii-ai-leaders-unveil-principles-head-existential-risks-rcna612789"
+    }
+   ]
+  },
+  {
    "id": "nvidia-delays-report-and-admits-weak-controls",
    "date": "2026-12-04",
    "headline": "Nvidia delays its quarterly report and reports weak financial controls",
@@ -2460,6 +2548,21 @@
    ]
   },
   {
+   "id": "openai-claims-exotic-four-spheres",
+   "date": "2026-12-04",
+   "headline": "OpenAI says an AI model disproved the smooth Poincaré conjecture in four dimensions",
+   "text": "On 4 December 2026 OpenAI announced, as Nature reported the next day, that an AI model had built infinitely many exotic four-dimensional spheres, which would mean the smooth Poincaré conjecture is false in four dimensions. Nature wrote that the six manuscripts were not yet independently verified.",
+   "tags": [
+    "breakthroughs"
+   ],
+   "sources": [
+    {
+     "title": "OpenAI claims another maths breakthrough as Poincaré conjecture falls to AI, Nature (news)",
+     "url": "https://www.nature.com/articles/d41586-026-03994-0"
+    }
+   ]
+  },
+  {
    "id": "openai-revenue-report-sinks-ai-stocks",
    "date": "2026-12-04",
    "headline": "A report of OpenAI missing its revenue target hits AI stocks",
@@ -2475,6 +2578,51 @@
     {
      "title": "Wall Street records sharp drop, Reuters via Free Malaysia Today",
      "url": "https://www.freemalaysiatoday.com/category/business/2026/12/05/wall-street-records-sharp-drop-as-nvidia-sparks-fresh-ai-worries"
+    }
+   ]
+  },
+  {
+   "id": "mi6-chief-asks-for-testing-and-hotlines-on-ai",
+   "date": "2026-12-05",
+   "headline": "The chief of MI6 asks for testing before release and crisis hotlines on AI",
+   "text": "On 5 December 2026 the chief of the UK's Secret Intelligence Service said in a public speech in Doha that recursive self-improvement was imminent, that the service tracks potentially catastrophic risks from AI, and that developers should give independent evaluators access before a model is released. The speech proposed crisis hotlines and incident reporting with China.",
+   "tags": [
+    "law-and-policy",
+    "safety"
+   ],
+   "sources": [
+    {
+     "title": "Speech by Blaise Metreweli, Chief of SIS, 5 December 2026, GOV.UK",
+     "url": "https://www.gov.uk/government/speeches/speech-by-blaise-metreweli-chief-of-sis-5-december-2026"
+    }
+   ]
+  },
+  {
+   "id": "two-labs-confirm-weaknesses-in-cryptography",
+   "date": "2026-12-05",
+   "headline": "OpenAI and Anthropic say their models found weaknesses in cryptography in use",
+   "text": "On 5 December 2026 OpenAI and Anthropic said in a joint statement that their researchers, testing unreleased models, had separately found weaknesses in some of the cryptography that protects the internet, and had reported them to the US government. The statement names no algorithm and says the findings are no immediate threat to the public.",
+   "tags": [
+    "law-and-policy",
+    "breakthroughs",
+    "incidents"
+   ],
+   "sources": [
+    {
+     "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+     "url": "https://openai.com/index/joint-statement-recent-advances-cryptography"
+    },
+    {
+     "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+     "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+    },
+    {
+     "title": "Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities, CISA",
+     "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"
+    },
+    {
+     "title": "Commentary by Shafi Goldwasser, Fortune",
+     "url": "https://fortune.com/2026/12/04/ai-quantum-computing-cryptography-goldwasser-anthropic-lattice/"
     }
    ]
   }
