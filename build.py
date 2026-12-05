@@ -1158,6 +1158,11 @@ def author_page(ctx: Ctx, a: dict[str, object], posts: list[Post]) -> str:
         small = f'<p class="smallprint">{voice_line(ctx, slug)} {esc(t["pr_fictional"])}</p>'
         title = str(a["name"])
     else:
+        if slug == READER:
+            small = (
+                f'<p class="smallprint">{listen_credit(ctx)} '
+                f'<a href="{prefix(ctx.lang)}/listen/">{esc(t["listen_all"])} →</a></p>'
+            )
         heading = t["articles_by"]
         items = "\n".join(entry(ctx, p) for p in mine)
         listing = f'<ol class="entries">{items}</ol>' if mine else f'<p class="empty">{esc(t["no_posts"])}</p>'
@@ -2010,13 +2015,29 @@ def rubric_page(ctx: Ctx) -> str:
     return page(ctx, Head(title, description, "/rubric/"), body)
 
 
+# Who reads the episodes, which model gives the voice, and since when. Named like the referees' voices.
+READER, READER_MODEL, READER_SINCE = "otto", "Qwen3-TTS 1.7B", "2026-12-05"
+
+
+def listen_credit(ctx: Ctx) -> str:
+    """'Read by Otto, voiced by … since ….', the name linked to the reader's page."""
+    name = f'<a href="{team_href(ctx, READER)}">{esc(str(AUTHORS[READER]["name"]))}</a>'
+    when = long_date(date.fromisoformat(READER_SINCE), ctx.lang)
+    line = esc(ctx.t["listen_by"].format(name="\0", model=READER_MODEL, date=when))
+    return line.replace("\0", name)
+
+
 def listen_box(ctx: Ctx, what: str) -> str:
     """Where listen.js puts a player: "episode" (the newest), a part's id, or "all". Hidden until there is audio."""
     t = ctx.t
     data = " ".join(
         f'data-{key}="{esc(t["listen_" + key])}"' for key in ("episode", "part", "all", "parts", "text", "ai", "min")
     )
-    return f'<div class="listen-box" data-listen="{esc(what)}" data-href="{prefix(ctx.lang)}/listen/" {data} hidden></div>'
+    face = f'<a class="listen-face" href="{team_href(ctx, READER)}">{portrait(AUTHORS[READER], 48)}</a>'
+    return (
+        f'<div class="listen-box" data-listen="{esc(what)}" data-href="{prefix(ctx.lang)}/listen/" {data} hidden>'
+        f'<div class="listen-by">{face}<p>{listen_credit(ctx)}</p></div></div>'
+    )
 
 
 def listen_page(ctx: Ctx) -> str:

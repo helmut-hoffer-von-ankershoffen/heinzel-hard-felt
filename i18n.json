@@ -360,7 +360,7 @@
     "upd_scanned": "timeline scanned",
     "tl_changed": "Last changed: {date}",
     "listen_title": "Listen",
-    "listen_intro": "What is new on Hard Felt, one episode a day, read by an AI voice. Play it whole, or one part at a time.",
+    "listen_intro": "What is new on Hard Felt, one episode a day, read by Otto in an AI voice. Play it whole, or one part at a time.",
     "listen_meta": "Hard Felt as audio: each day's Worry or Sweep, timeline and articles as one episode or part by part, read by an AI voice.",
     "listen_episode": "Play the episode",
     "listen_part": "Listen",
@@ -368,6 +368,7 @@
     "listen_parts": "One part at a time",
     "listen_text": "Read along",
     "listen_ai": "AI voice",
+    "listen_by": "Read by {name}, voiced by {model} since {date}.",
     "listen_min": "min"
   },
   "de": {
@@ -731,7 +732,7 @@
     "upd_scanned": "Zeitleiste durchgesehen",
     "tl_changed": "Zuletzt geändert: {date}",
     "listen_title": "Anhören",
-    "listen_intro": "Was neu ist auf Hard Felt, eine Folge pro Tag, gelesen von einer KI-Stimme. Ganz abspielen oder Teil für Teil.",
+    "listen_intro": "Was neu ist auf Hard Felt, eine Folge pro Tag, gelesen von Otto mit einer KI-Stimme. Ganz abspielen oder Teil für Teil.",
     "listen_meta": "Hard Felt zum Anhören: Worry or Sweep, Zeitleiste und Artikel eines Tages als eine Folge oder einzeln, gelesen von einer KI-Stimme.",
     "listen_episode": "Folge abspielen",
     "listen_part": "Anhören",
@@ -739,6 +740,7 @@
     "listen_parts": "Teil für Teil",
     "listen_text": "Mitlesen",
     "listen_ai": "KI-Stimme",
+    "listen_by": "Gelesen von {name}, gesprochen von {model} seit {date}.",
     "listen_min": "Min."
   },
   "fr": {
@@ -1102,7 +1104,7 @@
     "upd_scanned": "chronologie parcourue",
     "tl_changed": "Dernière modification : {date}",
     "listen_title": "Écouter",
-    "listen_intro": "Les nouveautés de Hard Felt, un épisode par jour, lu par une voix d'IA. En entier ou partie par partie.",
+    "listen_intro": "Les nouveautés de Hard Felt, un épisode par jour, lu par Otto avec une voix d'IA. En entier ou partie par partie.",
     "listen_meta": "Hard Felt en audio : Worry or Sweep, la chronologie et les articles du jour en un épisode ou partie par partie, lus par une voix d'IA.",
     "listen_episode": "Lancer l'épisode",
     "listen_part": "Écouter",
@@ -1110,6 +1112,7 @@
     "listen_parts": "Partie par partie",
     "listen_text": "Lire le texte",
     "listen_ai": "voix d'IA",
+    "listen_by": "Lu par {name}, avec la voix de {model} depuis le {date}.",
     "listen_min": "min"
   },
   "zh": {
@@ -1473,7 +1476,7 @@
     "upd_scanned": "时间线浏览",
     "tl_changed": "最近改动：{date}",
     "listen_title": "收听",
-    "listen_intro": "Hard Felt 的新内容，每天一期，由人工智能语音朗读。可以整期播放，也可以分段收听。",
+    "listen_intro": "Hard Felt 的新内容，每天一期，由 Otto 用人工智能语音朗读。可以整期播放，也可以分段收听。",
     "listen_meta": "收听 Hard Felt：每天的“担心还是扫走”、时间线和文章，合成一期或分段播放，由人工智能语音朗读。",
     "listen_episode": "播放本期",
     "listen_part": "收听",
@@ -1481,6 +1484,7 @@
     "listen_parts": "分段收听",
     "listen_text": "看文字稿",
     "listen_ai": "人工智能语音",
+    "listen_by": "由 {name} 朗读，自 {date} 起由 {model} 发声。",
     "listen_min": "分钟"
   }
 }

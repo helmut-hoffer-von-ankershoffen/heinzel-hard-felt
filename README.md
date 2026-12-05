@@ -219,6 +219,9 @@ Then build, run the gate and the link check, commit, `git pull --rebase` (other 
 
 ## Listen
 
+Otto reads the episodes; every listen box carries his portrait, the credit and the voice model (`listen_credit` in
+`build.py`, checked by `tools/check_links.py`).
+
 Hard Felt is read aloud by an AI voice. `build.py` only leaves an empty, hidden box (`listen_box`) on the front
 page, Worry or Sweep, the timeline, every article and `/listen/`; `listen.js` fills it from `/audio/latest.json`.
 Nothing about audio is committed here: a job on the editor's Mac composes each day's episode from this site's own

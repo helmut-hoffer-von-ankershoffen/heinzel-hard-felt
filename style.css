@@ -1102,3 +1102,8 @@ th .avatar img { --av: 32px; }
 .listen-edition h2 { margin-top: 0; }
 .listen-fold summary { cursor: pointer; padding: 14px 0; font: 600 .68rem var(--sans); letter-spacing: .12em; text-transform: uppercase; }
 .listen-fold .listen-row { margin: 14px 0; }
+.listen-by { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+.listen-by p { margin: 0; font: .8rem/1.5 var(--sans); color: var(--muted); }
+.listen-by p a { display: inline-block; padding: 4px 0; }
+.listen-face { flex: none; }
+.listen-face picture, .listen-face img { display: block; width: 48px; height: 48px; margin: 0; border-radius: 50%; object-fit: cover; }

@@ -47,6 +47,15 @@ def main() -> int:
                 if not resolves(url):
                     broken += 1
                     sys.stdout.write(f"{page.relative_to(ROOT)} -> {url}\n")
+    unread = [
+        page
+        for page in ROOT.rglob("index.html")
+        if 'class="listen-box"' in (html := page.read_text(encoding="utf-8"))
+        and html.count('class="listen-by"') != html.count('class="listen-box"')
+    ]
+    for page in unread:
+        sys.stdout.write(f"listen box without its reader's credit: {page.relative_to(ROOT)}\n")
+    broken += len(unread)
     sys.stdout.write(f"links: {checked} internal links, {broken} broken\n")
     return 1 if broken else 0
 
