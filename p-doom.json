@@ -87,6 +87,49 @@
      "verdict": "sweep"
     }
    ]
+  },
+  {
+   "date": "2026-12-04",
+   "p_doom": 0.4,
+   "worried": 2,
+   "sorted": 5,
+   "headlines": [
+    {
+     "source": "UK AI Security Institute",
+     "date": "2026-12-02",
+     "headline": "How AI systems are becoming harder to monitor",
+     "url": "https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor",
+     "verdict": "worry"
+    },
+    {
+     "source": "WIRED",
+     "date": "2026-12-02",
+     "headline": "Don’t Panic: AI Is Still Too Lazy to Improve Itself (For Now)",
+     "url": "https://www.wired.com/story/dont-panic-ai-is-still-too-lazy-to-improve-itself-for-now/",
+     "verdict": "sweep"
+    },
+    {
+     "source": "Transformer",
+     "date": "2026-12-04",
+     "headline": "The strongest AI bills yet",
+     "url": "https://www.transformernews.ai/p/the-strongest-ai-bills-yet-safe-frontier-monitor-congress",
+     "verdict": "sweep"
+    },
+    {
+     "source": "METR",
+     "date": "2026-12-01",
+     "headline": "Takeaways from practicing incident investigation",
+     "url": "https://metr.org/notes/2026-12-01-takeaways-from-practicing-incident-investigation/",
+     "verdict": "sweep"
+    },
+    {
+     "source": "TechCrunch",
+     "date": "2026-12-04",
+     "headline": "OpenAI is restricting its independent evaluators, Apollo Research exec says",
+     "url": "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/",
+     "verdict": "worry"
+    }
+   ]
   }
  ]
 }

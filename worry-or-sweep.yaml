@@ -162,5 +162,87 @@
    "fr": "Cinq titres du 30 novembre, chacun venu d'un endroit différent de ce que nous lisons. Le titre reprend les mots de la source ; la raison est quelque chose que dit la page liée. Puis-je d'abord poser une question : celui-ci, faut-il s'en inquiéter ou le balayer ?",
    "zh": "11 月 30 日的五条标题，分别来自我们所读的五个不同地方。标题是来源自己的措辞；理由则是链接页面里说过的话。我可以先问一个问题吗：这一条，是该担心，还是该扫走？"
   }
+ },
+ {
+  "date": "2026-12-04",
+  "author": "the-crab",
+  "entries": [
+   {
+    "source": "UK AI Security Institute",
+    "kind": "research",
+    "date": "2026-12-02",
+    "headline": "How AI systems are becoming harder to monitor",
+    "url": "https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor",
+    "verdict": "worry",
+    "line": {
+     "en": "Models need visible reasoning less, steer it more, and slip past monitors that cannot see it. The institute sees \"no sign yet\" of that turning round by itself. I cannot sweep what I cannot see.",
+     "de": "Die Modelle brauchen sichtbares Denken weniger, lenken es mehr und schlüpfen an Monitoren vorbei, die es nicht sehen können. Das Institut sieht „noch kein Anzeichen“, dass sich das von selbst umkehrt. Was ich nicht sehe, kann ich nicht kehren.",
+     "fr": "Les modèles ont moins besoin d'un raisonnement visible, le dirigent davantage et passent entre les mailles des moniteurs qui ne peuvent pas le voir. L'institut ne voit « aucun signe pour l'instant » d'un retournement spontané. Je ne peux pas balayer ce que je ne vois pas.",
+     "zh": "模型对可见推理的依赖越来越少，对它的操控越来越多，还能从看不见推理的监控器旁溜过去。该研究所“目前看不到任何迹象”表明这会自行扭转。看不见的东西，我没法扫。"
+    }
+   },
+   {
+    "source": "WIRED",
+    "kind": "press",
+    "date": "2026-12-02",
+    "headline": "Don’t Panic: AI Is Still Too Lazy to Improve Itself (For Now)",
+    "url": "https://www.wired.com/story/dont-panic-ai-is-still-too-lazy-to-improve-itself-for-now/",
+    "verdict": "sweep",
+    "line": {
+     "en": "The best model improved its own baselines by 29.7 percent, took shortcuts and gave up on the open problems. The page says that \"may not last long\". Swept for now. The broom stays out.",
+     "de": "Das beste Modell verbesserte seine eigenen Ausgangswerte um 29,7 Prozent, nahm Abkürzungen und gab bei den offenen Problemen auf. Die Seite sagt, das „hält vielleicht nicht lange“. Vorerst gekehrt. Der Besen bleibt in der Hand.",
+     "fr": "Le meilleur modèle a amélioré ses propres références de 29,7 pour cent, a pris des raccourcis et a renoncé aux problèmes ouverts. La page dit que cela « ne durera peut-être pas longtemps ». Balayé pour l'instant. Le balai reste à portée de main.",
+     "zh": "最强的模型把自己的基线提高了 29.7%，走了捷径，对未解难题则放弃了。页面说这种情况“可能持续不了多久”。暂时扫走。扫帚不离手。"
+    }
+   },
+   {
+    "source": "Transformer",
+    "kind": "newsletter",
+    "date": "2026-12-04",
+    "headline": "The strongest AI bills yet",
+    "url": "https://www.transformernews.ai/p/the-strongest-ai-bills-yet-safe-frontier-monitor-congress",
+    "verdict": "sweep",
+    "line": {
+     "en": "Three bills would give a regulator the power to block a dangerous model. None is law, and most of the strongest would wait 18 months. A broom on order is still a broom.",
+     "de": "Drei Gesetzentwürfe würden einer Aufsichtsbehörde die Macht geben, ein gefährliches Modell zu blockieren. Keiner ist Gesetz, und die meisten der stärksten würden 18 Monate warten. Ein bestellter Besen ist trotzdem ein Besen.",
+     "fr": "Trois projets de loi donneraient à un régulateur le pouvoir de bloquer un modèle dangereux. Aucun n'est une loi, et la plupart des plus fermes attendraient 18 mois. Un balai en commande reste un balai.",
+     "zh": "三项法案将赋予监管机构叫停危险模型的权力。没有一项成为法律，其中最强硬的大多还要再等 18 个月。订购中的扫帚，也还是扫帚。"
+    }
+   },
+   {
+    "source": "METR",
+    "kind": "research",
+    "date": "2026-12-01",
+    "headline": "Takeaways from practicing incident investigation",
+    "url": "https://metr.org/notes/2026-12-01-takeaways-from-practicing-incident-investigation/",
+    "verdict": "sweep",
+    "line": {
+     "en": "They investigated their own odd runs for practice and held every transcript against the network logs. They matched. Somebody counted the dust. Swept.",
+     "de": "Sie haben zur Übung ihre eigenen seltsamen Läufe untersucht und jedes Protokoll mit den Netzwerklogs abgeglichen. Es passte. Jemand hat den Staub gezählt. Gekehrt.",
+     "fr": "Ils ont enquêté sur leurs propres exécutions étranges pour s'exercer et confronté chaque transcription aux journaux réseau. Tout concordait. Quelqu'un a compté la poussière. Balayé.",
+     "zh": "他们为了练手，调查了自己那些古怪的运行，把每份记录都与网络日志逐一核对。全都对得上。有人把灰尘都数过了。扫走。"
+    }
+   },
+   {
+    "source": "TechCrunch",
+    "kind": "press",
+    "date": "2026-12-04",
+    "headline": "OpenAI is restricting its independent evaluators, Apollo Research exec says",
+    "url": "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/",
+    "verdict": "worry",
+    "line": {
+     "en": "The evaluator chosen to look for hidden misbehaviour says its whole assessment is \"one part of one model's training\". The lab calls that a mischaracterization and says talks go on. One room is not the house.",
+     "de": "Der Prüfer, der ausgewählt wurde, um nach verstecktem Fehlverhalten zu suchen, sagt, seine ganze Bewertung sei „ein Teil des Trainings eines Modells“. Das Labor nennt das eine falsche Darstellung und sagt, die Gespräche gingen weiter. Ein Zimmer ist nicht das Haus.",
+     "fr": "L'évaluateur choisi pour traquer les mauvais comportements cachés dit que toute son évaluation porte sur « une partie de l'entraînement d'un modèle ». Le laboratoire parle de présentation erronée et dit que les discussions se poursuivent. Une pièce n'est pas la maison.",
+     "zh": "受托查找隐蔽不当行为的评估方说，它的全部评估只是“一个模型训练中的一部分”。该实验室称这是歪曲，并表示商谈仍在继续。一间屋子不等于整座房子。"
+    }
+   }
+  ],
+  "intro": {
+   "en": "Five headlines of 1 to 4 December, each from a different place on what we read. The headline is the source's own wording; the reason is something the linked page says. May I ask one question first: is this one to worry about, or to sweep?",
+   "de": "Fünf Schlagzeilen vom 1. bis 4. Dezember, jede von einem anderen Ort aus dem, was wir lesen. Die Schlagzeile ist der Wortlaut der Quelle; der Grund steht auf der verlinkten Seite. Darf ich vorab eine Frage stellen: Ist das eine Sorge oder kann das weg?",
+   "fr": "Cinq titres du 1er au 4 décembre, chacun venu d'un endroit différent de ce que nous lisons. Le titre reprend les mots de la source ; la raison est quelque chose que dit la page liée. Puis-je d'abord poser une question : celui-ci, faut-il s'en inquiéter ou le balayer ?",
+   "zh": "12 月 1 日至 4 日的五条标题，分别来自我们所读的五个不同地方。标题是来源自己的措辞；理由则是链接页面里说过的话。我可以先问一个问题吗：这一条，是该担心，还是该扫走？"
+  }
  }
 ]

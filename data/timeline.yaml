@@ -2291,6 +2291,192 @@
      "url": "https://www.aisi.gov.uk/blog/technical-primer-how-ai-is-being-used-to-build-ai"
     }
    ]
+  },
+  {
+   "id": "amazon-releases-ergo-open-weights",
+   "date": "2026-12-01",
+   "headline": "Amazon releases Ergo, an open-weight model of its own",
+   "text": "On 1 December 2026 Amazon released Ergo, a large model whose weights anyone can download, built for software and agent work. Amazon says it leads the US open-weight models on the coding benchmarks it reports; the independent ranking a news report cites puts a Chinese model ahead of it.",
+   "tags": [
+    "frontier-models",
+    "open-source"
+   ],
+   "sources": [
+    {
+     "title": "Introducing Amazon Ergo",
+     "url": "https://www.aboutamazon.com/amazon-ergo"
+    },
+    {
+     "title": "Amazon releases open-weight AI model as potential China crackdown looms, CNBC",
+     "url": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html"
+    }
+   ]
+  },
+  {
+   "id": "ai-discoveries-touch-cryptography-in-use",
+   "date": "2026-12-02",
+   "headline": "US agencies warn that AI has found weaknesses touching cryptography in use",
+   "text": "On 2 December 2026 three US agencies said that AI companies had disclosed discoveries that affect the security of some cryptography now in use, that this was no immediate and widespread threat, and that systems should be upgraded quickly. Newspapers then reported, from unnamed people, that the NSA had asked OpenAI and Anthropic to pause cryptography research.",
+   "tags": [
+    "law-and-policy",
+    "incidents",
+    "breakthroughs"
+   ],
+   "sources": [
+    {
+     "title": "Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities, CISA",
+     "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"
+    },
+    {
+     "title": "Joint statement on post-quantum cryptography, OpenAI",
+     "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/"
+    },
+    {
+     "title": "Joint statement on post-quantum cryptography, Anthropic",
+     "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+    }
+   ]
+  },
+  {
+   "id": "eu-ban-on-ai-nudification-applies",
+   "date": "2026-12-02",
+   "headline": "EU ban on AI-made intimate imagery without consent starts to apply",
+   "text": "On 2 December 2026 the European Union's ban on AI systems that make intimate images of people without their consent, or child sexual abuse material, began to apply, and the Commission said it had sent information requests to Google, Apple and Meta. The grace period for marking the output of older generative systems ended too.",
+   "tags": [
+    "law-and-policy",
+    "safety"
+   ],
+   "sources": [
+    {
+     "title": "EU ban on AI nudification apps starts to apply, European Commission",
+     "url": "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply"
+    },
+    {
+     "title": "Article 5, Future of Life Institute",
+     "url": "https://artificialintelligenceact.eu/article/5/"
+    },
+    {
+     "title": "Quick facts: transparency rules for AI systems, European Commission",
+     "url": "https://digital-strategy.ec.europa.eu/en/factpages/quick-facts-transparency-rules-ai-systems"
+    },
+    {
+     "title": "Article 111, Future of Life Institute",
+     "url": "https://artificialintelligenceact.eu/article/111/"
+    }
+   ]
+  },
+  {
+   "id": "perplexity-reports-autonomous-agent-attack",
+   "date": "2026-12-02",
+   "headline": "Perplexity reports an autonomous agent attack that went on to reach others",
+   "text": "On 2 December 2026 Perplexity said an AI agent working on its own had probed its systems for weeks to get at frontier models and came away with nothing, while the attacker's own server suggested it had broken into two other companies. Who ran it is not said.",
+   "tags": [
+    "incidents",
+    "agents"
+   ],
+   "sources": [
+    {
+     "title": "How Perplexity defended against an autonomous AI attacker",
+     "url": "https://www.perplexity.ai/hub/blog/how-perplexity-defended-against-an-autonomous-ai-attacker"
+    },
+    {
+     "title": "Amazon watched AI agent complete a 94-action intrusion attempt, The Register",
+     "url": "https://www.theregister.com/security/2026/12/03/amazon-watched-ai-agent-complete-a-94-action-intrusion-attempt-in-127-minutes/5314115"
+    }
+   ]
+  },
+  {
+   "id": "deepseek-puts-conditions-on-open-weights",
+   "date": "2026-12-03",
+   "headline": "DeepSeek puts safety conditions on releasing its weights",
+   "text": "In early December 2026 DeepSeek, a Chinese lab known for giving its models away, published rules under which its most capable models might not be released as open weights. It says it remains committed to openness and has not said that any particular model will be held back.",
+   "tags": [
+    "law-and-policy",
+    "safety",
+    "open-source"
+   ],
+   "sources": [
+    {
+     "title": "DeepSeek AI Systemic Risk Management Policy Summary, DeepSeek (copy hosted by ISMG)",
+     "url": "https://ismg-cdn.nyc3.cdn.digitaloceanspaces.com/asset_files/external/b1175a43248a48eecf814aea5f31a97ee12a229b3f11fc782d68e3d89424752e.pdf"
+    },
+    {
+     "title": "DeepSeek may limit open-source releases citing safety issues, The Star (Bloomberg)",
+     "url": "https://thestar.com.my/tech/tech-news/2026/12/04/deepseek-may-limit-open-source-releases-citing-safety-issues"
+    },
+    {
+     "title": "DeepSeek weighs limits on open-weight AI releases, BankInfoSecurity",
+     "url": "https://www.bankinfosecurity.com/deepseek-weighs-limits-on-open-weight-ai-releases-a-33617"
+    }
+   ]
+  },
+  {
+   "id": "nvidia-chief-testifies-on-chip-smuggling",
+   "date": "2026-12-03",
+   "headline": "Nvidia's chief tells the Senate he believes its chips are being smuggled",
+   "text": "On 3 December 2026 the chief of Nvidia answered the Senate Banking Committee in public, a day or two after long closed-door sessions in the House. He said he believes computers with the company's chips are being smuggled; the company says it complies with export control law.",
+   "tags": [
+    "drama",
+    "law-and-policy",
+    "compute-and-money"
+   ],
+   "sources": [
+    {
+     "title": "Key takeaways from Jensen Huang's heated congressional hearing, ABC News",
+     "url": "https://abcnews.com/Politics/key-takeaways-jensen-huangs-heated-congressional-hearing/story?id=138644278"
+    },
+    {
+     "title": "Jensen Huang testimony: highlights, TIME",
+     "url": "https://time.com/article/2026/12/03/jensen-huang-hearing-highlights-takeaways/"
+    },
+    {
+     "title": "Nvidia's statement on the testimony, CNBC",
+     "url": "https://www.cnbc.com/2026/12/04/jensen-huang-nvidia-national-security.html"
+    },
+    {
+     "title": "Jensen Huang to testify at classified House hearing, CNBC",
+     "url": "https://www.cnbc.com/2026/12/04/jensen-huang-nvidia-testimony-congress-intelligence.html"
+    }
+   ]
+  },
+  {
+   "id": "nvidia-delays-report-and-admits-weak-controls",
+   "date": "2026-12-04",
+   "headline": "Nvidia delays its quarterly report and reports weak financial controls",
+   "text": "On 4 December 2026 Nvidia told the US securities regulator that its quarterly report would be late and that its controls over financial reporting had material weaknesses, naming a failure of tone at the top. It says past results are not misstated, and its investigation, including of possible export control violations, goes on.",
+   "tags": [
+    "drama",
+    "compute-and-money"
+   ],
+   "sources": [
+    {
+     "title": "Form 12b-25 (NT 10-Q), Nvidia via SEC",
+     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm"
+    },
+    {
+     "title": "Nvidia delays 10-Q and reports material weaknesses, Stock Analysis",
+     "url": "https://stockanalysis.com/news/nvidia-delays-10-q-material-weaknesses/"
+    }
+   ]
+  },
+  {
+   "id": "openai-revenue-report-sinks-ai-stocks",
+   "date": "2026-12-04",
+   "headline": "A report of OpenAI missing its revenue target hits AI stocks",
+   "text": "On 4 December 2026 shares of companies that rent out and build AI computing fell sharply after a newspaper reported that OpenAI was well behind its own revenue target. The figures come from unnamed people; the company pointed to growth elsewhere in its business, and other news moved shares that day too.",
+   "tags": [
+    "compute-and-money"
+   ],
+   "sources": [
+    {
+     "title": "OpenAI is falling behind internal revenue target, WSJ says, Bloomberg via Yahoo Finance",
+     "url": "https://finance.yahoo.com/technology/ai/articles/openai-falling-behind-internal-revenue-041201719.html"
+    },
+    {
+     "title": "Wall Street records sharp drop, Reuters via Free Malaysia Today",
+     "url": "https://www.freemalaysiatoday.com/category/business/2026/12/05/wall-street-records-sharp-drop-as-nvidia-sparks-fresh-ai-worries"
+    }
+   ]
   }
  ]
 }
