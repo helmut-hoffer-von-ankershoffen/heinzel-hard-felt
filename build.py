@@ -651,6 +651,7 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
 <link rel="stylesheet" href="/style.css?v={style_version()}">
 <script src="/theme.js?v={file_version("theme.js")}"></script>
 <script src="/analytics.js?v={file_version("analytics.js")}" defer></script>
+<script src="/listen.js?v={file_version("listen.js")}" defer></script>
 </head>
 <body>
 {FELT_DEFS}
@@ -669,6 +670,7 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
       <a href="{prefix(ctx.lang)}/">{esc(t["latest"])}</a>
       <a href="{prefix(ctx.lang)}/worry-or-sweep/">{esc(t["worry_title"])}</a>
       <a href="{prefix(ctx.lang)}/timeline/">{esc(t["timeline"])}</a>
+      <a href="{prefix(ctx.lang)}/listen/">{esc(t["listen_title"])}</a>
       <a href="{prefix(ctx.lang)}/precision-and-recall/">{esc(t["pr_title"])}</a>
       <a href="{prefix(ctx.lang)}/letters/">{esc(t["letters"])}</a>
       <a href="{prefix(ctx.lang)}/about/">{esc(t["about"])}</a>
@@ -851,6 +853,7 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
     teaser = timeline.teaser(TIMELINE, tl_labels_for(ctx, 42), prefix(ctx.lang)) if TIMELINE.events else ""
     body = f"""{masthead(ctx, "/", home=True)}
 <main id="main" class="front">
+{listen_box(ctx, "episode")}
 {lead(ctx, posts[0]) if posts else ""}
 {wos_band(ctx)}
 {earlier}
@@ -1196,7 +1199,8 @@ def wos_page(ctx: Ctx) -> str:
         f'<a href="{prefix(ctx.lang)}/sources/">{esc(t["sources_title"])}</a></p></section>'
         for ed in dated.newest_first(WOS, key=lambda e: e["date"])
     )
-    header = f"""<figure class="hero crab-hero"><picture><source type="image/webp"
+    header = f"""{listen_box(ctx, "worry-or-sweep")}
+<figure class="hero crab-hero"><picture><source type="image/webp"
   srcset="/images/crab-at-work-800.webp 800w, /images/crab-at-work-1360.webp 1360w"
   sizes="(min-width: 1100px) 1040px, 100vw">
   <img src="/images/crab-at-work-1360.jpg" width="1360" height="768" alt="{esc(t["crab_alt"])}"></picture>
@@ -1682,6 +1686,7 @@ def timeline_page(ctx: Ctx) -> str:
   <p class="standfirst">{esc(t["tl_intro"])}</p>
   <div class="stitch" aria-hidden="true"></div>
 </header>
+{listen_box(ctx, "timeline")}
 {inner}
 </main>
 <script src="/timeline.js?v={file_version("timeline.js")}" defer></script>"""
@@ -1755,6 +1760,7 @@ def post_page(ctx: Ctx, p: Post) -> str:
     <p class="post-meta"><time class="meta" datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time></p>
     {chips(ctx, p.tags)}
   </header>
+  {listen_box(ctx, p.slug)}
   <figure class="hero">
     {picture(p, v.hero_alt, "hero-picture", "(min-width: 1100px) 1040px, 100vw")}
     <figcaption>{esc(v.hero_caption)}</figcaption>
@@ -2002,6 +2008,22 @@ def rubric_page(ctx: Ctx) -> str:
 </article>
 </main>"""
     return page(ctx, Head(title, description, "/rubric/"), body)
+
+
+def listen_box(ctx: Ctx, what: str) -> str:
+    """Where listen.js puts a player: "episode" (the newest), a part's id, or "all". Hidden until there is audio."""
+    t = ctx.t
+    data = " ".join(
+        f'data-{key}="{esc(t["listen_" + key])}"' for key in ("episode", "part", "all", "parts", "text", "ai", "min")
+    )
+    return f'<div class="listen-box" data-listen="{esc(what)}" data-href="{prefix(ctx.lang)}/listen/" {data} hidden></div>'
+
+
+def listen_page(ctx: Ctx) -> str:
+    """Every spoken episode, newest first; filled in by listen.js from /audio/latest.json."""
+    t = ctx.t
+    head = Head(t["listen_title"], t["listen_intro"], "/listen/", meta=t["listen_meta"])
+    return simple_page(ctx, head, t["listen_intro"], listen_box(ctx, "all"))
 
 
 def simple_page(ctx: Ctx, head: Head, intro: str, inner: str) -> str:
@@ -2417,6 +2439,7 @@ def sitemap_pages(posts: list[Post], vocabulary: dict[str, Tag]) -> list[tuple[s
         ("/sources/", newest(*(s["verified"] for s in SOURCES), git_date("data/newsletters.yaml"), chrome)),
         ("/the-meter/", newest(*(e.date.isoformat() for e in USAGE), git_date("meter.py"), chrome)),
         ("/p-doom/", newest(edition, chrome)),
+        ("/listen/", newest(edition, chrome)),
         ("/team/", team),
         ("/privacy/", git_date("pages/legal/privacy.html", "pages/legal/*/privacy.html")),
         ("/imprint/", git_date("pages/legal/imprint.html", "pages/legal/*/imprint.html")),
@@ -2536,6 +2559,7 @@ def main() -> None:
             head = Head(ctx.t[key], ctx.t[intro], f"/{path}/")
             write(f"{pre}/{path}/index.html", simple_page(ctx, head, ctx.t[intro], inner))
         write(f"{pre}/worry-or-sweep/index.html", wos_page(ctx))
+        write(f"{pre}/listen/index.html", listen_page(ctx))
         write(f"{pre}/sources/index.html", sources_page(ctx))
         write(f"{pre}/the-meter/index.html", meter_page(ctx, posts))
         write(f"{pre}/p-doom/index.html", doom_page(ctx))

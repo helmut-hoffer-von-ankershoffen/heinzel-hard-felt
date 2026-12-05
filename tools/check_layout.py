@@ -38,6 +38,7 @@ def page_paths() -> list[str]:
         "/",
         "/timeline/",
         "/worry-or-sweep/",
+        "/listen/",
         "/p-doom/",
         "/precision-and-recall/",
         "/team/",

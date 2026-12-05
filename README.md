@@ -216,3 +216,12 @@ The build writes and checks (`seo.py`; the build fails with the page and the pro
   mean of 4.0 per criterion), drafts from `drafts/`, corrections from `corrections.yaml`.
 
 Then build, run the gate and the link check, commit, `git pull --rebase` (other writers share `main`), push.
+
+## Listen
+
+Hard Felt is read aloud by an AI voice. `build.py` only leaves an empty, hidden box (`listen_box`) on the front
+page, Worry or Sweep, the timeline, every article and `/listen/`; `listen.js` fills it from `/audio/latest.json`.
+Nothing about audio is committed here: a job on the editor's Mac composes each day's episode from this site's own
+published data, checks every sentence by transcribing it and uploads it to the private R2 bucket `hard-felt-audio`
+(the job and its rules are in the private media repository). `infra/audio/` is the Worker that serves the bucket
+under `/audio/`, with Range requests (Safari needs them); deploy with `npm ci && npx cf deploy` there.

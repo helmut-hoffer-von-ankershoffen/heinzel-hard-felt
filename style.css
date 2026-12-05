@@ -1089,3 +1089,16 @@ th .avatar img { --av: 32px; }
 .updated-more ul { list-style: none; margin: 4px 0 0; padding: 0; }
 .updated-more li { margin: 2px 0; }
 .updated-more li a { color: var(--ink); margin-right: 4px; }
+
+/* Listen: a stitched label with the browser's own player, filled in by listen.js. 48 px to touch. */
+.listen-box { max-width: var(--text); margin: 0 auto 28px; padding: 14px 16px; border: 1px dashed var(--rule); text-align: left; }
+.listen-box[hidden] { display: none; }
+.listen-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin: 0 0 8px; }
+.listen-label strong { font: 600 .72rem var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.listen-row + .listen-row { margin-top: 14px; }
+.listen-row audio { display: block; width: 100%; min-height: 48px; }
+.listen-more { display: inline-block; margin-top: 6px; padding: 12px 0; font: 600 .68rem var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.listen-edition + .listen-edition { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--rule); }
+.listen-edition h2 { margin-top: 0; }
+.listen-fold summary { cursor: pointer; padding: 14px 0; font: 600 .68rem var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.listen-fold .listen-row { margin: 14px 0; }
