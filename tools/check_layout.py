@@ -311,6 +311,28 @@ def order_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:
     return problems
 
 
+def own_piece_sweep(pw: Playwright, base: str) -> int:
+    """On an article page the bar offers that article, whatever was heard last elsewhere (one tap on play)."""
+    posts = sorted(p.stem[11:] for p in (ROOT / "posts").glob("*.md"))
+    browser = pw.chromium.launch()
+    page = browser.new_page()
+    problems = 0
+    for number, post in enumerate(posts, start=1):  # the stand-in manifest titles each article by its place
+        page.goto(base + f"/{post}/", wait_until="domcontentloaded")
+        page.evaluate("localStorage.setItem('hardfelt-listen', JSON.stringify({key: '2026-11-29/worry-or-sweep', t: 30, o: 1}))")
+        page.goto(base + f"/{post}/", wait_until="load")
+        try:
+            page.wait_for_selector(".dk-txt b", state="attached", timeout=5000)
+        except Exception:  # no audio for this article yet: no bar to check
+            continue
+        title = page.locator(".dk-txt b").inner_text().strip().rstrip("…")
+        if f"number {number}".startswith(title.split(", ")[-1]) is False and not title.endswith(f"number {number}"):
+            problems += 1
+            sys.stdout.write(f"/{post}/: the bar shows {title!r}, not this article (number {number})\n")
+    browser.close()
+    return problems
+
+
 def usage_sweep(pw: Playwright, base: str, langs: tuple[str, ...], themes: tuple[str, ...]) -> tuple[int, int]:
     """The usage box with four model ids in a cell, on an article in each language: the views checked, the problems."""
     posts = sorted(p.stem[11:] for p in (ROOT / "posts").glob("*.md"))
@@ -1748,6 +1770,8 @@ def main() -> int:
                 errors += order_sweep(pw, base, langs)
             if not args.listen:
                 errors += newsletter_sweep(pw, base, langs)
+            if not (args.only or args.listen):
+                errors += own_piece_sweep(pw, base)
             if not (args.only or args.listen):
                 errors += usage_sweep(pw, base, langs, themes)[1]
             browser = pw.chromium.launch()

@@ -962,6 +962,14 @@
           pos[cur] = Math.min(Number(kept.t) || 0, items[cur].seconds);
         }
       } catch (e) { /* a store somebody else wrote to */ }
+      // A page of one piece (an article, Worry or Sweep, the timeline): the bar offers this page's own piece, so
+      // one tap on play reads what is on screen; what was last heard elsewhere does not stand in its way.
+      var slots = document.querySelectorAll("[data-listen-tag]");
+      var own = slots.length === 1 ? find(editions, slots[0].dataset.listenTag, slots[0].dataset.listenDate) : null;
+      if (own && cur !== own) {
+        cur = own;
+        pos[own] = pos[own] || 0;
+      }
       handlers();
       dock.hidden = false;
       root.classList.add("listen-on");
