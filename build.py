@@ -376,12 +376,17 @@ def cite(match: re.Match[str], sources: list[str]) -> str:
     return f'<sup class="cite"><a href="#source-{n}">{n}</a></sup>{note}'
 
 
+GERMAN_MONTHS = "(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)"
+
+
 def render(source: str, lang: str, sources: list[str]) -> str:
     """Markdown to HTML, with [[n]] turned into numbered source notes."""
     extensions = ["sane_lists"] if lang == "zh" else ["smarty", "sane_lists"]
     if lang == "zh":
         # A line break inside a Chinese paragraph must not become a space.
         source = re.sub(r"(?<=[^\x00-\x7f])\n(?=[^\x00-\x7f\n-])", "", source)
+    # A German date at the start of a line ("5. Dezember 2026: ...") is not an ordered list.
+    source = re.sub(rf"^(\s*(?:[-*+]\s+)?)(\d{{1,2}})\. (?={GERMAN_MONTHS})", r"\1\2\\. ", source, flags=re.MULTILINE)
     out = markdown.markdown(source, extensions=[*extensions, "tables"], output_format="html")
     out = re.sub(r'<a href="(https?://)', r'<a rel="noopener" href="\1', out)
     return re.sub(r"\[\[(\d+)\]\]", lambda m: cite(m, sources), out)
