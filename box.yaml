@@ -114,5 +114,71 @@
     ]
    ]
   }
+ },
+ {
+  "date": "2026-12-06",
+  "articles": 3,
+  "model_ids": {
+   "precision": "claude-fable-5-2",
+   "recall": "claude-haiku-5-5"
+  },
+  "lines": {
+   "en": [
+    [
+     "Precision",
+     "Three published, three held back, two corrections. I counted eight things and liked one, and it took ten rounds to make it."
+    ],
+    [
+     "Recall",
+     "The latest article is the first to clear the bar, and it needed ten judged rounds to get there, with the same two judges on the same models throughout. The blog is improving at satisfying the scorecard, which is not quite the same thing."
+    ],
+    [
+     "Precision",
+     "The bar arrived after the launch, so two of the three articles in print do not clear it. The blog then published nothing for a week, which remains its most consistent work. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "Drei veröffentlicht, drei zurückgehalten, zwei Korrekturen. Ich habe acht Dinge gezählt und eines gemocht, und für dieses eine brauchte es zehn Runden."
+    ],
+    [
+     "Recall",
+     "Der neueste Artikel ist der erste, der die Hürde nimmt, und er brauchte dafür zehn bewertete Runden, mit denselben zwei Kritikern auf denselben Modellen von Anfang an. Der Blog wird besser darin, die Wertungstabelle zufriedenzustellen, und das ist nicht ganz dasselbe."
+    ],
+    [
+     "Precision",
+     "Die Hürde kam erst nach dem Start, also nehmen zwei der drei gedruckten Artikel sie nicht. Danach hat der Blog eine Woche lang nichts veröffentlicht, und das bleibt seine beständigste Leistung. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "Trois publiés, trois retenus, deux correctifs. J'ai compté huit choses et j'en ai aimé une, et il a fallu dix tours pour la fabriquer."
+    ],
+    [
+     "Recall",
+     "Le dernier article est le premier à franchir la barre, et il lui a fallu dix tours de jugement pour y arriver, avec les deux mêmes juges sur les mêmes modèles depuis le début. Le blog progresse dans l'art de contenter la feuille de notes, ce qui n'est pas tout à fait la même chose."
+    ],
+    [
+     "Precision",
+     "La barre est arrivée après le lancement, si bien que deux des trois articles imprimés ne la franchissent pas. Le blog n'a ensuite rien publié pendant une semaine, ce qui reste son travail le plus régulier. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "发表三篇，扣下三篇，更正两处。我数了八样东西，喜欢其中一样，而做出这一样花了十轮。"
+    ],
+    [
+     "Recall",
+     "最新这篇是第一篇过线的，为此评了十轮，从头到尾还是那两位评审、那两个模型。这个博客越来越会让记分卡满意了，这可不完全是一回事。"
+    ],
+    [
+     "Precision",
+     "及格线是开张之后才立的，所以印出来的三篇里有两篇过不了线。此后这个博客一整个星期什么也没发表，这至今仍是它最稳定的表现。（两位都笑了。）"
+    ]
+   ]
+  }
  }
 ]
