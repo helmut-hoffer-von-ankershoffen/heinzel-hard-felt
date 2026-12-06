@@ -133,15 +133,19 @@ PROBE = r"""
       if (!n.textContent.trim() || (own && n.parentElement !== el)) continue;
       if (placed(n, el) || hidden(n.parentElement)) continue;
       r.selectNodeContents(n);
-      // What a scrolling box inside the element has scrolled out of sight is not drawn.
+      // What a scrolling box inside the element has scrolled out of sight, or an ellipsis has cut off, is not drawn.
       let clip = null;
-      for (let e = n.parentElement; e && e !== el; e = e.parentElement) {
-        if (["auto", "scroll"].includes(getComputedStyle(e).overflowY)) { clip = e.getBoundingClientRect(); break; }
+      for (let e = n.parentElement; e; e = e.parentElement) {
+        const cs = getComputedStyle(e);
+        if (["hidden", "clip"].includes(cs.overflowX) && cs.textOverflow === "ellipsis") { clip = e.getBoundingClientRect(); break; }
+        if (e === el) break;
+        if (["auto", "scroll"].includes(cs.overflowY)) { clip = e.getBoundingClientRect(); break; }
       }
       const cut = (x) => {
         if (!clip) return x;
         const top = Math.max(x.top, clip.top), bottom = Math.min(x.bottom, clip.bottom);
-        return {left: x.left, right: x.right, top, bottom, width: x.width, height: bottom - top};
+        const left = Math.max(x.left, clip.left), right = Math.min(x.right, clip.right);
+        return {left, right, top, bottom, width: right - left, height: bottom - top};
       };
       rects.push(...[...r.getClientRects()].map(cut).filter(x => x.width > 0 && x.height > 0));
     }
@@ -491,6 +495,14 @@ LISTEN_PROBE = r"""
       const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
       if (ratio < 4.5) problems.push(`contrast ${ratio.toFixed(2)}: ${name(el)}`);
     }
+  }
+  // The collapse button keeps clear of the sheet's top edge and right edge (the rounded corner never clips it).
+  const sheet = document.querySelector("dialog.sheet[open]"), close = sheet && sheet.querySelector(".sheet-close");
+  if (close) {
+    const s = sheet.getBoundingClientRect(), b = close.getBoundingClientRect();
+    if (b.top - s.top < 10) problems.push(`the collapse button is ${Math.round(b.top - s.top)} px under the sheet's top edge`);
+    if (s.right - b.right < 10) problems.push(`the collapse button is ${Math.round(s.right - b.right)} px from the sheet's right edge`);
+    if (b.width < 44 || b.height < 44) problems.push("the collapse button is under 44 px");
   }
   return [...new Set(problems)];
 }
@@ -1465,6 +1477,20 @@ def declutter_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:  
                         if got[0] < got[1] - 1:
                             problems.append(f"{where}: the change list lands under the top bar {got}")
                         page.goto(f"{base}{lang}/", wait_until="load")
+                ctx.close()
+            # The full player's collapse button clears the sheet's edges at 320, 375, 390, 430 and wide.
+            for width in (320, 375, 390, 430, 1280):
+                ctx = new(width < 700, width) if width < 700 else new(False)
+                page = ctx.new_page()
+                page.set_default_timeout(15000)
+                page.goto(f"{base}{lang}/", wait_until="load")
+                page.wait_for_selector(".otto-hero:not([hidden])")
+                page.locator(".otto-hero .otto-tag").click()
+                page.wait_for_selector("dialog.sheet[open]")
+                page.wait_for_timeout(250)
+                for p in page.evaluate(LISTEN_PROBE):
+                    if "collapse" in p:
+                        problems.append(f"{lang}/ player {width}px: {p}")
                 ctx.close()
             # The voice's model is named only in the player, on Listen and on About, whatever the page.
             ctx = new(True)

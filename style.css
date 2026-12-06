@@ -120,7 +120,7 @@ html { scroll-padding-top: calc(var(--topbar-h) + 8px); }
   .topbar-tools { position: sticky; top: 0; z-index: 25; justify-content: flex-end; min-height: var(--tool); padding: 0 var(--gutter-r) 0 var(--gutter-l); color: var(--band-ink); background: url(/fibre.svg) 0 0 / 240px 240px, var(--band); box-shadow: 0 2px 8px color-mix(in srgb, #000 20%, transparent); }
   .topbar-tools::after { display: block; }
   .topbar-tools { justify-content: space-between; }
-  .topbar-upd { margin-right: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .topbar-upd { display: block; line-height: var(--tool); min-height: 0; margin-right: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .topbar-upd .u-long { display: none; }
   .topbar-upd .u-short { display: inline; }
 }
@@ -1263,11 +1263,12 @@ html.asking .dock { padding-bottom: 4px; }
 }
 
 /* The full player: a sheet from the foot on a phone, in the strip's place on a wide screen */
-.sheet { position: fixed; z-index: 31; inset: auto 0 var(--vv-lift, 0px) 0; width: 100%; max-width: none; max-height: calc(100dvh - var(--vv-lift, 0px)); margin: 0; padding: 4px max(14px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px)); overflow: auto; color: var(--ink); background: var(--paper-tex) 0 0 / 300px 300px, var(--paper); border: 0; border-top: 2px solid var(--ink); border-radius: 16px 16px 0 0; box-shadow: 0 -10px 30px color-mix(in srgb, #000 30%, transparent); -webkit-touch-callout: none; }
+.sheet { position: fixed; z-index: 31; inset: auto 0 var(--vv-lift, 0px) 0; width: 100%; max-width: none; max-height: calc(100dvh - var(--vv-lift, 0px)); margin: 0; padding: 6px max(14px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px)); overflow: auto; color: var(--ink); background: var(--paper-tex) 0 0 / 300px 300px, var(--paper); border: 0; border-top: 2px solid var(--ink); border-radius: 16px 16px 0 0; box-shadow: 0 -10px 30px color-mix(in srgb, #000 30%, transparent); -webkit-touch-callout: none; }
 .sheet:not([open]) { display: none; }
 .sheet::backdrop { background: color-mix(in srgb, var(--band) 45%, transparent); }
 .sheet-in { max-width: var(--text); margin: 0 auto; }
-.sheet-top { display: flex; align-items: center; justify-content: space-between; }
+.sheet-top { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding-top: 10px; }
+.sheet-top .gb { width: 44px; height: 44px; margin-right: 0; }
 .sheet-top .gb .ic { width: 22px; height: 22px; }
 .pl { position: relative; padding: 0 2px; text-align: left; }
 .pl-head { display: flex; align-items: center; gap: 12px; }
