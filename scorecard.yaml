@@ -341,6 +341,94 @@
    },
    "total": 29,
    "one_change": "Give Backprop a perspective that differs from Epoch's instead of arriving at the same 'the hobby became work' conclusion, ideally carrying one sourced real-world fact a reader would keep (for instance the 1826 tale cited to Weyden's own text), which would lift structure, usefulness and grounding together."
+  },
+  {
+   "post": "no-lock-named",
+   "role": "recall",
+   "judge": "ai",
+   "model": "Claude Haiku 5.5",
+   "model_id": "claude-haiku-5-5",
+   "rubric": "1.1",
+   "date": "2026-12-05",
+   "round": 12,
+   "seq": 1,
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Source 4 in full, fetched with curl, carries each Goldwasser sentence word for word: 'Responsible disclosure of discoveries that could threaten deployed cryptographic systems is essential, particularly when time is needed to assess their implications and implement appropriate mitigations,' then 'we must distinguish between exercising caution in the disclosure of scientific discoveries and slowing down scientific discovery itself,' then 'The strength of modern cryptography derives in large part from decades of open scientific inquiry, independent peer review and rigorous adversarial scrutiny.'"
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The core idea, 'Somebody knows which lock opens first, and has put in writing that they are not telling yet,' is repeatable, but the bicycle locks, the calendar entry and the Goldwasser rebuttal pull at it."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "The opening on the two locks is concrete and the ending turns ('It cost nothing'), but the 'Key facts', 'One thing to remember' and timeline sections recap the body."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "The first-person student who counts and circles words, e.g. 'I have circled \"immediate\" twice,' is distinct and specific, with a few stock phrases in the sections below the story."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "Dry lines like 'By that rule my flea-market lock is the most trusted object in the flat' land, and the bottle-run calendar joke is flat by comparison."
+    },
+    "fairness": {
+     "score": 5,
+     "reason": "The article gives Goldwasser her two sentences in full order and states what it does not know ('I do not know whether the two labs found the same weaknesses'), while still giving its own verdict as a marked reading."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns what the statement gives and withholds, and why 'immediate' carries the weight, though the piece says little about the singularity the rubric asks for."
+    }
+   },
+   "total": 30,
+   "one_change": "Cut the 'Key facts', 'One thing to remember' and timeline sections so the closing lock image is the last thing the reader meets.",
+   "kind": "final"
+  },
+  {
+   "post": "no-lock-named",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Fable 5.2",
+   "model_id": "claude-fable-5-2",
+   "rubric": "1.1",
+   "date": "2026-12-05",
+   "round": 12,
+   "seq": 1,
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every quotation I checked stands word for word on the page it cites, down to \"are not publishing our methods or exact discovery timelines\", and the verdict is marked as a reading (\"Token's reading, and only Token's\")."
+    },
+    "one_idea": {
+     "score": 5,
+     "reason": "The single idea, that withholding the working is time lent to defenders, is carried from the two bicycle locks to \"I count the withheld working as that same time, lent to everyone else.\""
+    },
+    "structure": {
+     "score": 5,
+     "reason": "It opens on a concrete hallway bicycle, sets the labs, the agencies and Goldwasser against one another, and ends on a turn rather than a recap: \"I have left both locks on. It cost nothing.\""
+    },
+    "voice": {
+     "score": 5,
+     "reason": "The cent-counting student is audible throughout, as in \"I have entered 30 June in the flat's calendar, under the bottle run.\""
+    },
+    "wit": {
+     "score": 4,
+     "reason": "The best lines are dry and exact (\"By that rule my flea-market lock is the most trusted object in the flat\"), but \"I have circled 'immediate' twice\" is a flatter beat that repeats the counting gag."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "The labs' and Goldwasser's positions are given in their own words and her commercial interest is disclosed, but the case for publishing now has no holder beyond the narrator's reflex, \"My first reaction was a student's: show the working.\""
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader can repeat what was said and what was withheld (\"No algorithm is named\"), but learns little about what the cryptography or the post-quantum move is, since the term is glossed only with \"the nation's transition to a post-quantum cryptography readiness posture\"."
+    }
+   },
+   "total": 32,
+   "one_change": "Give the case for publishing the working now to someone other than Token, in a form its holder would sign, or say plainly that none of the four sources makes it.",
+   "kind": "final"
   }
  ],
  "box": {
@@ -457,6 +545,80 @@
     [
      "Precision",
      "传说说它们走了，再也没回来。我们压根没学会走。下周，还是这两个座位。（两位都笑了。）"
+    ]
+   ]
+  },
+  "no-lock-named": {
+   "en": [
+    [
+     "Precision",
+     "Two locks, \"Two labs\", \"two signatures\", \"immediate\" circled twice, and \"I do not know\" twice. Everything in this article comes in pairs except the algorithm."
+    ],
+    [
+     "Recall",
+     "Two locks, one bicycle, and then a Key facts list that repeats the whole story. Charming, like a receipt for the receipt."
+    ],
+    [
+     "Recall",
+     "A dissent: the article treats the withheld working as a matter of time alone, but Goldwasser's own column argues against delay, so the fairness is less settled than the author's \"I count it as the right call\" suggests."
+    ],
+    [
+     "Precision",
+     "\"I count it as the right call, and I do not enjoy it.\" Five counts in one article, and the only figure he arrives at is \"It cost nothing.\" (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "Zwei Schlösser, „Two labs“, „two signatures“, „immediate“ zweimal eingekreist und zweimal „I do not know“. In diesem Artikel kommt alles paarweise, nur der Algorithmus nicht."
+    ],
+    [
+     "Recall",
+     "Zwei Schlösser, ein Fahrrad, und dann eine Faktenliste, die die ganze Geschichte noch einmal erzählt. Reizend, wie ein Kassenbon für den Kassenbon."
+    ],
+    [
+     "Recall",
+     "Ein Einspruch: Der Artikel behandelt den zurückgehaltenen Rechenweg als reine Zeitfrage, aber Goldwassers eigener Kommentar spricht gegen das Verzögern. Die Fairness ist also weniger ausgemacht, als „I count it as the right call“ nahelegt."
+    ],
+    [
+     "Precision",
+     "„I count it as the right call, and I do not enjoy it.“ Fünfmal wird in diesem Artikel gezählt, und die einzige Zahl, bei der er ankommt, ist „It cost nothing.“ (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "Deux cadenas, « Two labs », « two signatures », « immediate » entouré deux fois et « I do not know » deux fois. Dans cet article tout va par paires, sauf l'algorithme."
+    ],
+    [
+     "Recall",
+     "Deux cadenas, un vélo, puis une liste de faits clés qui raconte toute l'histoire une seconde fois. Charmant, comme un ticket de caisse pour le ticket de caisse."
+    ],
+    [
+     "Recall",
+     "Une objection : l'article traite la démonstration retenue comme une simple affaire de temps, alors que la tribune de Goldwasser plaide contre le retard. L'équité est donc moins acquise que ne le laisse entendre « I count it as the right call »."
+    ],
+    [
+     "Precision",
+     "« I count it as the right call, and I do not enjoy it. » Cinq comptes dans un seul article, et le seul chiffre auquel il arrive est « It cost nothing. » (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "两把锁，“Two labs”，“two signatures”，“immediate”圈了两遍，“I do not know”说了两回。这篇文章里什么都成双成对，只有算法除外。"
+    ],
+    [
+     "Recall",
+     "两把锁，一辆自行车，然后是一份把整个故事再讲一遍的要点清单。真可爱，像给收据开了张收据。"
+    ],
+    [
+     "Recall",
+     "一条异议：文章把扣下的推导过程只当成时间问题，可 Goldwasser 自己的专栏是反对拖延的。所以公平与否，并不像作者那句“I count it as the right call”说得那么板上钉钉。"
+    ],
+    [
+     "Precision",
+     "“I count it as the right call, and I do not enjoy it.” 一篇文章里数了五回，最后数出来的唯一数字是“It cost nothing.”（两位都笑了。）"
     ]
    ]
   }

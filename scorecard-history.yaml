@@ -2543,6 +2543,913 @@
      "date": "2026-11-29"
     }
    ]
+  },
+  {
+   "post": "no-lock-named",
+   "kept_round": 10,
+   "note": "Ten rounds, the most the rules allow. Round 10 is the only one in which both judges give \"grounded\" 5; it clears threshold version 1 (Precision 32, Recall 29, no criterion below 4) and is kept. The highest combined total was round 8 (63), with \"grounded\" 4 from both.",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "The first draft.",
+     "judges": [
+      {
+       "post": "no-lock-named",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-05",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "Every quotation matches its page word for word, but \"The cryptographer the statement cites goes further\" applies Goldwasser's \"such discoveries\" line, written about Anthropic's published lattice findings that both she and the labs call distinct, to the undisclosed weaknesses, and \"There three US agencies wrote\" points at the CISA page although both lab pages link \"its December 2 announcement\" to an NSA release the article never cites."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "The whole piece serves one repeatable sentence, \"The weaknesses are old. What is new is that somebody looked, found them twice, and is right not to say where yet.\""
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on \"one bicycle in our hallway and there are two locks on it\", moves through labs, agencies and a cryptographer, and ends on a turn rather than a recap: \"I have left both locks on. It cost nothing.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The counting student is audible throughout, as in \"Where I study, a result without its statement is called a rumour. This one has two signatures.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines that serve the point, such as \"By that rule my flea-market lock is the most trusted object in the flat\" and \"The word \\\"never\\\" is in neither\", though \"The primes were always like that too\" lands flatter."
+        },
+        "fairness": {
+         "score": 3,
+         "reason": "It concedes the other side honestly (\"So I count it as the right call, and I do not enjoy it\"), but \"I do not know which locks are meant\" leaves out the statement's sentence that the findings do not affect NIST's post-quantum standards, and \"found them twice\" states as settled what the body says it does not know."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the shape of a disclosure without details and why withholding can be right (\"If the working lay on the kitchen table tonight, everybody else would have until tonight\"), but not the most practical fact the statement gives, that the post-quantum standards are unaffected."
+        }
+       },
+       "total": 29,
+       "one_change": "Say that Goldwasser's \"welcome them\" line was written about Anthropic's published lattice findings, which the labs call unrelated, and add the statement's own sentence that the findings do not affect NIST's post-quantum standards, citing the NSA release that the labs actually link as the December 2 announcement."
+      },
+      {
+       "post": "no-lock-named",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-05",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "The quotations I checked match the four opened sources, but the article's \"One government, told \"promptly\".\" does not appear in the text I read from the cited statements."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"The weaknesses are old. What is new is that somebody looked, found them twice, and is right not to say where yet.\" is one idea, with the bicycle-lock asides and the Goldwasser detour only slightly diluting it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely on the bicycle with two locks and ends by turning rather than recapping: \"I have left both locks on. It cost nothing.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"Where I study, a result without its statement is called a rumour.\" reads as a specific student's voice throughout."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"By that rule my flea-market lock is the most trusted object in the flat.\" is a dry line that serves the point."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives Goldwasser's view in her own words, notes her company stake, and admits \"I do not know which locks are meant.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what the statement gives and withholds, and the difference between \"immediate\" and \"never\" in the government and lab texts."
+        }
+       },
+       "total": 29,
+       "one_change": "Check the \"promptly\" quote against the statement or cut it, since it is the only quoted word I could not find in the sources."
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "Grounding: eight claims reworded or cut and the statement's sentence on the post-quantum standards added; trimmed to 696 words.",
+     "judges": [
+      {
+       "post": "no-lock-named",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-05",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, date and name matched the page it cites word for word, but \"only which are not\" passes over the statement's second exclusion (Anthropic's lattice papers), the deadline drops \"with critical systems finishing migration earlier\", and \"both are right not to say where yet\" is a view stated flat."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Every paragraph serves the one repeatable point that \"Somebody knows which lock opens first, and has put in writing that they are not telling yet\", and that this is right."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object (\"There is one bicycle in our hallway and there are two locks on it\"), passes through the labs, the agencies, the cryptographer and the student, and ends on a turn, \"I have left both locks on. It cost nothing.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The counting student is unmistakable throughout, from \"eleven deposit bottles at the flea market\" to \"By that rule my flea-market lock is the most trusted object in the flat.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines such as \"This one has two signatures\" and \"The word \\\"never\\\" is in neither\" land flatly and serve the point, while \"by that standard nothing in my subject is news\" is a little forced and the dark stays faint."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The opposing view is given honestly as the author's own (\"An answer with the proof left out gets no marks\") and Goldwasser's commercial interest is disclosed, but her own case for open inquiry and peer review is left out and the lede settles the matter with \"cannot fault them\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns exactly what was disclosed and withheld and why withholding buys time (\"everybody else would have until tonight\"), though what is at stake stays thin because \"No algorithm is named\"."
+        }
+       },
+       "total": 31,
+       "one_change": "Give the case for openness in its strongest form from Goldwasser's own article (cryptography's strength comes from open inquiry and independent peer review), and correct the two shortened facts: the statement also excludes Anthropic's lattice papers, and critical systems migrate before the first half of 2027."
+      },
+      {
+       "post": "no-lock-named",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-05",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "The quoted phrases 'separately found weaknesses', 'aren't an immediate threat to the public' and 'not publishing our methods' appear on the two lab pages, the CISA quotes 'American SI companies have disclosed discoveries' and 'do not present an immediate and widespread threat' match, and the word 'never' is absent from all three texts."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article's point, that the labs' withholding is defensible and the author accepts it reluctantly, runs through nearly every paragraph, though the bicycle-lock framing and the Goldwasser aside add some diffusion."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on the concrete bicycle locks, sets out the statement, then the withholding, the government links, the defence, Goldwasser and the verdict, and ends on 'It cost nothing', which turns rather than summarises, but the 'Key facts' and 'On the timeline' blocks after it recap the body."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "'By that rule my flea-market lock is the most trusted object in the flat' and 'Where I study, a result without its statement is called a rumour' read as one specific student throughout, with varied sentence lengths."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "'The word \"immediate\" is in both texts. The word \"never\" is in neither.' is exactly the dry, flat kind of humour the criterion asks for, with the dark turn at the end."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives the labs' defence of testing and Goldwasser's view their due, but 'Two labs that know which lock is weak' overstates what the statement says, which the author's own 'I do not know which locks are meant' contradicts."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns real facts about the NIST standards, the 2027 migration and responsible disclosure, but nothing links the piece to humanity's journey to the singularity, so the learning is thin against that anchor."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the recap blocks (Key facts, One thing to remember, Terms explained, On the timeline) that repeat the body, so the piece ends on its turn and the 'which lock is weak' overstatement is either removed or marked as the author's reading."
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "Grounding: four named sentences reworded; the cryptographer's case for openness added; one line on the record of the year; the statement's link to a page that does not open no longer mentioned.",
+     "judges": [
+      {
+       "post": "no-lock-named",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-05",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, date, name and number matched its page word for word, but \"The migration is to post-quantum cryptography\" is stated as fact where source 1 never says what the labs' own systems are migrating to, only that they back the government's call to move to it."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The piece holds to one repeatable point, \"So I count it as the right call, and I do not enjoy it\", with one aside pulling away from it, the paragraph beginning \"One entry for the record of this year\"."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object, \"There is one bicycle in our hallway and there are two locks on it\", moves through the labs, the agencies, Goldwasser and the student's own instinct, and ends on a turn rather than a recap, \"I have left both locks on. It cost nothing.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The counting student is audible throughout in specific detail such as \"One cost eleven deposit bottles at the flea market\" and in the habit of tallying what the statement gives and withholds, with no stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines stated flatly serve the point, such as \"By that rule my flea-market lock is the most trusted object in the flat\" and \"This one has two signatures\", though the middle counting paragraphs run mostly straight."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The view against the author's first instinct is given in its holder's own words, her commercial interest is disclosed, and the limits of his knowledge are stated plainly, as in \"I do not know whether the two labs found the same weaknesses\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader comes away able to explain why withholding buys defenders time and that old mathematical weaknesses turned up \"while testing unreleased models\", though what was found necessarily stays thin because the source withholds it."
+        }
+       },
+       "total": 31,
+       "one_change": "Either quote the statement's own words for what the labs' systems are migrating to and mark the link to post-quantum cryptography as Token's reading, or open and cite the NSA release the statement links as the primary source for \"the government's call\"."
+      },
+      {
+       "post": "no-lock-named",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-05",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quoted phrase from the two lab statements, the agency release and the Fortune piece matched its page, but \"The statement cites one cryptographer, Shafi Goldwasser, who received the Turing Award in 2012.\" carries no citation to the statement and I did not confirm it there."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"So I count it as the right call, and I do not enjoy it.\" holds the single idea, though the migration and Goldwasser asides dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening on the two bicycle locks returns at the close: \"I have left both locks on. It cost nothing.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"Time is the word I had skipped.\" is a distinct, plainly personal turn, with few stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"By that rule my flea-market lock is the most trusted object in the flat.\" is dry and lands on the point."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"Goldwasser gives that side its due\" gives the strongest opposing view its full quotation, though \"Where I study, a result without its statement is called a rumour\" leans slightly against the labs."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "\"The statement says only what the findings are not\" teaches a real, checkable fact about the disclosure, but nothing about the singularity the rubric names."
+        }
+       },
+       "total": 27,
+       "one_change": "Cite the statement for its mention of Goldwasser, or drop that claim, since it is the one unsourced statement about the world."
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "Grounding: two named sentences sourced or reworded, one quotation and one paragraph cut; the agencies' sentence on what the models can do added where the article says who looked.",
+     "judges": [
+      {
+       "post": "no-lock-named",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-05",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, date and name I checked matches the four pages word for word, but \"Then she writes the sentence against it\" reverses the order and purpose of Goldwasser's two sentences, the lines \"everybody else would have until tonight\" and \"When the methods are published\" are the author's own forecasts, and the NSA release the statement links for its 2 December reference was never read."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One repeatable idea, that the labs withhold which cryptography is weak and that this is right because repair needs time, carries every paragraph to \"So I count it as the right call, and I do not enjoy it.\""
+        },
+        "structure": {
+         "score": 5,
+         "reason": "A concrete opening with two bicycle locks, three distinct perspectives (labs, agencies, cryptographer), and an ending that turns instead of recapping: \"I have left both locks on. It cost nothing.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The counting student is audible throughout in lines like \"One cost eleven deposit bottles at the flea market\", though the middle inventory (\"I counted what the statement gives.\") thins into a string of quotations where the character recedes."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land by stating facts flatly, such as \"By that rule my flea-market lock is the most trusted object in the flat\" and \"This one has two signatures\", but the humour is sparse across the long quoted middle."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The labs' and the agencies' cases are given in their own words and the author concedes against his own instinct, but \"She gives my side its due\" enlists Goldwasser's open-inquiry sentence for publishing the methods when she wrote it against slowing research, a framing she might not sign."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns exactly what the statement gives and withholds and why delay can be defensible (\"Time is the word I had skipped\"), though by the nature of the event not what was actually found."
+        }
+       },
+       "total": 30,
+       "one_change": "Present Goldwasser's two sentences in her own order and for her own purpose (disclosure with care first, then openness as her argument against slowing research), and cut or soften the \"until tonight\" forecast."
+      },
+      {
+       "post": "no-lock-named",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-05",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation I checked matches its page, but the Terms gloss \"telling those who can repair a flaw before telling everyone\" is not in the Goldwasser piece it cites."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The verdict \"So I count it as the right call, and I do not enjoy it\" carries the whole piece, and nearly every paragraph serves it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The bicycle-lock opening and the return to \"I have left both locks on. It cost nothing.\" turn the piece, but the Key facts, One thing to remember and On the timeline blocks then recap it."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "\"By that rule my flea-market lock is the most trusted object in the flat\" and \"I do not enjoy it\" are unmistakably one person's, with varied sentences and specific detail."
+        },
+        "wit": {
+         "score": 5,
+         "reason": "\"By my reckoning, if the working lay on the kitchen table tonight, everybody else would have until tonight\" is dry and lands on the dark flash the point needs."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Goldwasser's case is given in her own words (\"Responsible disclosure of discoveries... is essential\"), but the strongest critic of withholding, that outsiders cannot check the claims yet, gets only a brief mention."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns the facts of this one statement and the disclosure-timing trade-off, but little about AI and cryptography more broadly, so the learning is thin."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the Key facts, One thing to remember and On the timeline blocks, which repeat the body, so the piece ends on its turn and the reader gets a fuller explanation of why the disclosure window matters."
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "Grounding: the cryptographer's two sentences in her own order; two lines a judge read as forecasts cut or made conditional; the glossary line in her words only; her list of what cryptography protects added.",
+     "judges": [
+      {
+       "post": "no-lock-named",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-05",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, date, name and link I read matched its page word for word, but \"And nobody outside the two labs can check any of it yet\" carries no citation and sits against the statement's own report that the weaknesses went to the US government, which then gave an assessment."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "A reader can repeat it in one sentence, that the statement withholds the working and that withholding is time lent to defenders, as in \"I count the withheld working as that same time, lent to everyone else\", and every paragraph, including the bicycle, serves it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely on the hallway bicycle and ends on a turn, \"I have left both locks on. It cost nothing.\", but the middle is an inventory (\"I counted what the statement gives\") that walks through the labs, the agencies and Goldwasser in sequence more than it sets them against each other."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The counting student is recognisable throughout (\"One cost eleven deposit bottles at the flea market\"), but \"Where I study, a result without its statement is called a rumour\" stumbles, since a result is its statement and the thing missing here is the working."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines built on exact facts land, such as \"By that rule my flea-market lock is the most trusted object in the flat\" and \"The word \\\"never\\\" is in neither\", while \"This one has two signatures\" is flatter and the long stretches of quotation go without any."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It is calibrated about its own ignorance and discloses Goldwasser's commercial interest, but it shrinks the government's part to \"One government, to which they \\\"promptly reported these weaknesses\\\"\" and never gives due weight to the statement's \"close consultation on what to disclose and when\", which is the strongest case for the withholding it ends up defending."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns something real and repeatable, that \"Nothing got weaker on Saturday. Somebody looked.\", and what the statement does and does not say, though by the article's own admission (\"I do not know which locks are meant\") nothing about the mathematics itself."
+        }
+       },
+       "total": 29,
+       "one_change": "Replace \"And nobody outside the two labs can check any of it yet\" with the sourced fact that the labs decided with the US government \"what to disclose and when\" and that three agencies have given their own assessment, so that the withholding is judged as a joint decision and not as two labs keeping a secret."
+      },
+      {
+       "post": "no-lock-named",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-05",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quote checks out on its cited page, but the endorsement line cites [[1]] for \"the government's call to speed up the move to post-quantum cryptography\", which appears only on the Anthropic page, source [[2]]."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "The piece makes one point, that withholding the working is the right call and cannot yet be checked, and the bicycle, the timeline and the Goldwasser passages all serve it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely on \"There is one bicycle in our hallway\" and ends on the turn \"It cost nothing.\", but the 'Key facts' and 'One thing to remember' blocks recap what was already said."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The voice is consistent and specific, as in \"By that rule my flea-market lock is the most trusted object in the flat.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines such as \"By that rule my flea-market lock is the most trusted object in the flat.\" carry the flash of dark, though the appendix sections are flat."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Goldwasser's two sentences are quoted with their balance intact, and the labs' position is given, though the article does say \"I count it as the right call\" in its own voice."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what the statement says and withholds, and why the timing words matter, though not much about the wider path to the singularity."
+        }
+       },
+       "total": 30,
+       "one_change": "Cite [[2]] (the Anthropic page) for the 'government's call' endorsement sentence, since only that page contains the quote, and state the source's date when quoting it."
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "change": "Grounding: one unsourced sentence replaced by the consultation with the government; one quotation given both labs' pages; one line reworded.",
+     "judges": [
+      {
+       "post": "no-lock-named",
+       "round": 6,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-05",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, date and name matched the four pages word for word, but \"was settled with a government\" claims more than the statement's \"close consultation on what to disclose and when\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable (\"I count the withheld working as that same time, lent to everyone else\"), but asides such as \"SI is their abbreviation for \\\"Super Intelligence\\\"\" do not serve it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely on the bicycle and turns at the end with \"I have left both locks on. It cost nothing.\", but the middle sags into an inventory (\"Two labs. One government.\") and stacked quotation."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The counting student is distinct in \"One cost eleven deposit bottles at the flea market\", but the voice thins where paragraphs are mostly stitched quotation, as in \"Two sentences of hers. First:\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines that serve the point, like \"This one has two signatures.\" and \"By that rule my flea-market lock is the most trusted object in the flat.\", sit beside long stretches with no humour."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It discloses the cited expert's interest, lists what it does not know, and states the other view in a form its holder would sign: \"What would change my count is the working: published, and checked by somebody who was not in the consultation.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that \"Nothing got weaker on Saturday. Somebody looked.\" and why withholding buys migration time, though the link to the larger journey is left implicit."
+        }
+       },
+       "total": 29,
+       "one_change": "Replace \"was settled with a government\" with the statement's own \"close consultation\", and cut the count paragraph's stacked quotations to the two or three that carry the withholding-as-lent-time idea."
+      },
+      {
+       "post": "no-lock-named",
+       "round": 6,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-05",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Quotes checked against the pages hold word for word, but the article says \"what to disclose, and when, was settled with a government whose agencies gave their own assessment,\" where the statement only describes \"close consultation on what to disclose and when.\""
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article keeps to one idea, that the labs' withheld working is a reasonable but unwelcome choice, and nearly every paragraph serves it, e.g. \"So I count it as the right call, and I do not enjoy it.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"There is one bicycle in our hallway and there are two locks on it\" and ends on a turn, \"I have left both locks on. It cost nothing.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The first-person student voice is distinct throughout, with specific detail such as \"One cost eleven deposit bottles at the flea market\" and short sentences like \"Somebody looked.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry humour lands, as in \"By that rule my flea-market lock is the most trusted object in the flat.\""
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Goldwasser's argument is given in her own words, and the doubts are stated plainly, though \"The silence is not the labs' alone\" leans a little toward the author's view."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns the statement's specifics, such as the first-half-2027 migration deadline and that NIST standards are unaffected, but nothing about humanity's path to the singularity, so the takeaway is thin."
+        }
+       },
+       "total": 27,
+       "one_change": "Replace \"was settled with a government\" with the consultation the statement actually describes, and close with what the reader can now say about the singularity rather than only about the locks."
+      }
+     ]
+    },
+    {
+     "round": 7,
+     "change": "The consultation in the statement's own words; the middle rewritten with fewer quotations; two dry lines restored or added; the agencies' sentences on what the newest models can do and on the size of the change.",
+     "judges": [
+      {
+       "post": "no-lock-named",
+       "round": 7,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-05",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, date and name matches the four pages word for word, but \"The weaknesses are old; they were found while unreleased models were being tested, by two labs separately.\" states as fact what source 1 shows only that the labs say, and \"say what kind of somebody\" makes the agencies identify a finder they do not name."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea that the withheld working is \"that same time, lent to everyone else\" is repeatable in a sentence, but the Industrial Revolution paragraph (\"That is a large sentence.\") and the immediate/never paragraph are asides that only loosely serve it."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object (\"There is one bicycle in our hallway and there are two locks on it, both mine.\"), moves through the labs, the agencies, the student and Goldwasser, and ends on a turn rather than a recap: \"I have left both locks on. It cost nothing.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The counting student is audible throughout and sounds like a person, as in \"I have entered 30 June in the flat's calendar, under the bottle run.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines built on exact facts land (\"By that rule my flea-market lock is the most trusted object in the flat.\", \"This one has two signatures.\"), while \"I note that it arrived in a statement about locks.\" is flatter and the dark flash stays faint."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The author's own objection is answered by the opposing view in Goldwasser's own words and the verdict is calibrated (\"So I count it as the right call, and I do not enjoy it.\"), but \"The word \\\"never\\\" is in neither.\" insinuates more than either text supports."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that models under test now turn up old mathematical weaknesses and that the labs answer with silence and a deadline (\"Nothing got weaker on Saturday. Somebody looked.\"), though what this means for the wider journey is left thin because nothing specific is known."
+        }
+       },
+       "total": 30,
+       "one_change": "Mark the labs' account as their account wherever the article states it in its own voice, above all in \"One thing to remember\" (\"The weaknesses are old\" should be \"The labs say the weaknesses are old\"), and say that the agencies describe what models can do, not who found these weaknesses."
+      },
+      {
+       "post": "no-lock-named",
+       "round": 7,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-05",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quotation matches its page word for word, but the timeline line \"2 December 2026: three US agencies say AI companies have disclosed discoveries that affect some cryptography in use\" goes beyond what the CISA page says."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "\"So I count it as the right call, and I do not enjoy it\" carries one idea a reader could repeat: the labs' withholding is a loan of time to everyone else."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening on the two bicycle locks is concrete and the ending turns with \"I have left both locks on. It cost nothing.\", but the appended Key facts, Terms explained and On the timeline sections repeat the body."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "\"Somebody looked.\" and \"By that rule my flea-market lock is the most trusted object in the flat\" read as one specific, plainly human narrator throughout."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry closing line \"I have left both locks on. It cost nothing.\" lands, though the lock analogy is sometimes pushed a little far."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Goldwasser's view is given in her own two sentences, and the article says plainly \"I do not know whether the two labs found the same weaknesses\" rather than presenting a guess as fact."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the 2027 migration deadline and what the statement withholds, but nothing about the singularity beyond one agency quote."
+        }
+       },
+       "total": 31,
+       "one_change": "Cut the appended Key facts, Terms explained, Previously and On the timeline sections so the piece ends on its turn about the locks."
+      }
+     ]
+    },
+    {
+     "round": 8,
+     "change": "The labs' account marked as theirs; the agencies say what models can do, not who found the weaknesses; two asides cut; the timeline line in the page's own title.",
+     "judges": [
+      {
+       "post": "no-lock-named",
+       "round": 8,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-05",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, date and name matched the four pages word for word, but \"do not say who looked\" is looser than the agencies' text, which says \"American SI companies have disclosed discoveries that impact the security of some cryptography currently in use\"."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Every paragraph serves one repeatable point, that withholding the working is the right call and an uncomfortable one: \"So I count it as the right call, and I do not enjoy it.\""
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object (\"There is one bicycle in our hallway and there are two locks on it, both mine\"), moves through the labs, the agencies, the student and Goldwasser, and ends on a turn rather than a recap: \"I have left both locks on. It cost nothing.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The cent-counting student is audible throughout and sounds like a person, as in \"I have entered 30 June in the flat's calendar, under the bottle run.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines serve the point (\"By that rule my flea-market lock is the most trusted object in the flat\"), but \"It is the kind of word I circle\" sets up a beat that never pays off and the dark flash stays faint."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It is calibrated about its own limits (\"I do not know whether the two labs found the same weaknesses\"), but the case for openness appears only as the narrator's own reflex, \"show the working\", while Goldwasser's next sentence on open inquiry and peer review is left out."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader leaves able to explain what the statement gives and withholds and why (\"I count the withheld working as that same time, lent to everyone else\"), though the link to the larger journey is left implicit."
+        }
+       },
+       "total": 31,
+       "one_change": "Give the case for publishing in a holder's own words, by quoting Goldwasser's next sentence on \"decades of open scientific inquiry, independent peer review and rigorous adversarial scrutiny\", and correct the agencies sentence to say they name no company but do say American companies disclosed the discoveries."
+      },
+      {
+       "post": "no-lock-named",
+       "round": 8,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-05",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Most quotes match the pages, but \"Nor, by their account, was the silence theirs alone: they write of 'close consultation on what to disclose and when' with the US government\" attributes the government part to a sentence the fetched statement excerpt did not show that way."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "\"So I count it as the right call, and I do not enjoy it\" carries a single point: withholding the working is a defensible trade of time, and the author cannot yet check it."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on the bicycle locks and \"Somebody looked\", moves through the statement's counts, then the Goldwasser reply, and ends on \"It cost nothing\", which turns the earlier argument rather than summarising it."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "\"Where I study, an answer without its working is called a claim\" and \"It is the kind of word I circle\" read as one specific student throughout."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"By my flea-market lock is the most trusted object in the flat\" is dry and exact, though the bicycle conceit is worked hard enough to lose some flashes."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Goldwasser's two sentences are given in her own order with her company noted, and the author says \"I do not know whether the two labs found the same weaknesses\", which is calibrated."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the labs withhold their methods and timelines and that both bring migration forward to the first half of 2027, which is real and repeatable."
+        }
+       },
+       "total": 32,
+       "one_change": "Say in the text which quotations were checked word for word against the page and which were only confirmed in shortened form, for example the Goldwasser sentence cut at \"slowing down scientific\", so the grounding is visible to the reader."
+      }
+     ]
+    },
+    {
+     "round": 9,
+     "change": "The agencies' own sentence on the disclosed discoveries quoted; the consultation quoted at length from both labs' pages; the cryptographer's sentence on open inquiry added with what she wrote it against.",
+     "judges": [
+      {
+       "post": "no-lock-named",
+       "round": 9,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-05",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, date and name matched the four pages word for word, but \"She writes it against slowing research, not against holding a finding back for a while.\" is a reading stated as fact, and the terms list sources what \"the government calls for\" to the labs' own statement."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One repeatable idea, that the withheld working is \"that same time, lent to everyone else\", and every paragraph, the two locks included, counts towards it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening on the bicycle and an ending that turns (\"I have left both locks on. It cost nothing.\"), but the labs, the agencies and Goldwasser all end on the same side, so the only opposing perspective is Token's own \"show the working\"."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "Unmistakably the cent-counting student throughout, as in \"I have entered 30 June in the flat's calendar, under the bottle run.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact where it lands, as in \"By that rule my flea-market lock is the most trusted object in the flat\", though \"I have circled 'immediate' twice\" is a gesture that goes nowhere."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Calibrated and candid about what it does not know (\"I do not know which locks are meant\") and it discloses Goldwasser's company, but the case for publishing appears only as the author's reflex, \"an answer without its working is called a claim\", not in a form an outside holder would sign."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader leaves able to explain what the statement gives and withholds and why \"Nothing got weaker on Saturday. Somebody looked.\", though the link to the larger journey stays implicit."
+        }
+       },
+       "total": 30,
+       "one_change": "Give the case for publishing now to a named, cited holder in their own words (for instance the tradition of open peer review Goldwasser invokes, or an independent cryptographer asking for the working), so the right-call verdict is earned against a real opponent rather than Token's own reflex."
+      },
+      {
+       "post": "no-lock-named",
+       "round": 9,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-05",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "The article's quotes match the four sources it cites, e.g. \"The weaknesses are in the underlying mathematics and have always existed\" appears on the OpenAI page and the CISA quotations appear as written."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is that the labs' withholding is a defensible call that cannot yet be checked, stated in \"I count it as the right call, and I do not enjoy it.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"There is one bicycle in our hallway and there are two locks on it\") and the ending turns with \"It cost nothing,\" though the Goldwasser section sags in the middle."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The voice is specific and personal (\"I have entered 30 June in the flat's calendar, under the bottle run\"), with a few stock beats such as \"Somebody looked.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry line \"By that rule my flea-market lock is the most trusted object in the flat\" lands well, though some lines are less sharp."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Goldwasser's argument is given in her own words (\"we must distinguish between exercising caution in the disclosure of scientific discoveries and slowing down scientific discovery itself\"), but the \"two signatures\" framing leans slightly against the labs."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns the timeline and what the statement withholds, but the piece says little about the wider cryptography migration and nothing about the singularity the rubric names."
+        }
+       },
+       "total": 28,
+       "one_change": "State early in one plain sentence what the reader can check now and what cannot be checked until the working is published, so the piece's central judgment rests on a stated fact."
+      }
+     ]
+    },
+    {
+     "round": 10,
+     "change": "The last round: one sentence marked as the author's count, one glossary line sourced at the primary; nothing else touched.",
+     "judges": [
+      {
+       "post": "no-lock-named",
+       "round": 10,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-05",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation, date and name I checked matches its page word for word, including 'are not publishing our methods or exact discovery timelines' in both lab statements and 'do not present an immediate and widespread threat to that cryptography' on the agencies' page, and the author's views are marked as such ('By my count', 'Taken at its word')."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One repeatable idea, that the withheld working is time lent to defenders, is carried by 'I count the withheld working as that same time, lent to everyone else' and every paragraph counts toward it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The bicycle opening is concrete and the ending turns on 'I have left both locks on', but the middle from 'I counted what the statement gives' to 'I have circled' runs as a ledger of quotations before the argument starts to move."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The cent-counting student is unmistakable throughout, as in 'I have entered 30 June in the flat's calendar, under the bottle run', with varied sentences and no stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines such as 'By that rule my flea-market lock is the most trusted object in the flat' and 'This one has two signatures' land and serve the point, but the humour is uniformly light and the flash of the dark never quite arrives."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The author states the opposing reflex at full strength, lets Goldwasser answer it in her own words, discloses her commercial interest neutrally, and calibrates the verdict with 'I do not know which locks are meant' and a stated condition that would change it."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns exactly what the statement gives and withholds and why withholding buys time, but the larger lesson that machines now find flaws that 'have always existed' in human mathematics is left at 'Somebody looked' rather than drawn out."
+        }
+       },
+       "total": 32,
+       "one_change": "Compress the three ledger paragraphs of gives, withholds and the circled word into one, and spend the saved lines making explicit what it means for the road ahead that unreleased models found, twice and separately, weaknesses people had missed for as long as the locks existed."
+      },
+      {
+       "post": "no-lock-named",
+       "round": 10,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-05",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "The article quotes the statement word for word, e.g. \"separately found weaknesses in some of the cryptography that protects the internet\", and the CISA and Fortune quotations match their pages."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"I have left both locks on. It cost nothing.\" The one idea is that the labs withhold their working, but the \"Terms explained\" and \"On the timeline\" sections sit beside it as asides."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening on \"There is one bicycle in our hallway and there are two locks on it\" is concrete, and the close turns on \"Somebody knows which lock opens first, and has put in writing that they are not telling yet.\" The appended key-facts and timeline sections recap the piece."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I have circled 'immediate' twice.\" sounds like one student throughout, but the repeated \"I count\" and \"By my count\" become a tic."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Where I study, an answer without its working is called a claim. This one has two signatures.\" is dry and exact, and \"By that rule my flea-market lock is the most trusted object in the flat.\" lands the flash of dark."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Goldwasser's two sentences are given in her own words, but the article then adds \"Her page notes that she co-founded a company that sells encryption products\", which reads as a slant against her argument."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that the statement names no algorithm, gives no timing beyond \"in recent months\", and that the agencies chose \"immediate\" as the word on danger. The article never touches the singularity the rubric anchors name."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the key-facts, terms and timeline sections and end on the lock line, so the piece is one idea with no recap."
+      }
+     ]
+    }
+   ]
   }
  ],
  "drafts": [

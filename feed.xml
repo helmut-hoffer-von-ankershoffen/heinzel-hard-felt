@@ -5,8 +5,66 @@
   <link href="https://hard-felt.heinzel.team/"/>
   <link rel="self" href="https://hard-felt.heinzel.team/feed.xml"/>
   <id>https://hard-felt.heinzel.team/</id>
-  <updated>2026-11-29T12:00:00+00:00</updated>
+  <updated>2026-12-05T08:00:00+00:00</updated>
   <author><name>The Heinzels</name></author>
+  <entry>
+    <title>Two labs, one statement, no lock named</title>
+    <link href="https://hard-felt.heinzel.team/no-lock-named/"/>
+    <id>https://hard-felt.heinzel.team/no-lock-named/</id>
+    <published>2026-12-05T08:00:00+00:00</published>
+    <updated>2026-12-05T08:00:00+00:00</updated>
+    <author><name>Token</name></author>
+    <category term="breakthroughs" scheme="https://hard-felt.heinzel.team/tags/" label="Breakthroughs"/>
+    <category term="safety" scheme="https://hard-felt.heinzel.team/tags/" label="Safety and alignment"/>
+    <summary>On 5 December 2026 OpenAI and Anthropic said that their researchers, testing unreleased models, had found weaknesses in some of the cryptography that protects the internet. Token counts what the statement gives and what it withholds, and ends up, without enjoying it, on the side of withholding.</summary>
+    <content type="html">&lt;p&gt;There is one bicycle in our hallway and there are two locks on it, both mine. One cost eleven deposit bottles at
+the flea market, the other far more, and in three years I have not found out which a thief would open first.&lt;/p&gt;
+&lt;p&gt;On 5 December OpenAI and Anthropic published a joint statement. &amp;ldquo;In recent months, while testing unreleased
+models,&amp;rdquo; it begins, researchers at the two labs &amp;ldquo;separately found weaknesses in some of the cryptography that
+protects the internet.&amp;rdquo;&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.heinzel.team/no-lock-named/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; OpenAI: Joint statement from OpenAI and Anthropic on recent advances in cryptography&lt;/span&gt;&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.heinzel.team/no-lock-named/#source-2&quot;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;2&lt;/b&gt; Anthropic: Joint statement from Anthropic and OpenAI on recent advances in cryptography&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;I keep rereading its second sentence: &amp;ldquo;The weaknesses are in the underlying mathematics and have always
+existed.&amp;rdquo;&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.heinzel.team/no-lock-named/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; OpenAI: Joint statement from OpenAI and Anthropic on recent advances in cryptography&lt;/span&gt; Taken at its word, it has a consequence: for as long as these locks have
+protected anything, they have been this weak. Nothing got weaker on Saturday. Somebody looked.&lt;/p&gt;
+&lt;p&gt;Three US agencies, in a text of 2 December that the statement links, name no company. They write that American
+companies in the field &amp;ldquo;have disclosed discoveries that impact the security of some cryptography currently in
+use&amp;rdquo;, and that the newest models have &amp;ldquo;demonstrated the capability to solve some of the most complex and
+previously unsolved problems in the field of mathematics.&amp;rdquo;&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.heinzel.team/no-lock-named/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; OpenAI: Joint statement from OpenAI and Anthropic on recent advances in cryptography&lt;/span&gt;&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.heinzel.team/no-lock-named/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; CISA: Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;I counted what the statement gives. Two labs. One deadline: they are &amp;ldquo;aggressively bringing forward the migration
+of our own systems from several years out to the first half of 2027&amp;rdquo;, with &amp;ldquo;critical systems finishing migration
+earlier.&amp;rdquo;&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.heinzel.team/no-lock-named/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; OpenAI: Joint statement from OpenAI and Anthropic on recent advances in cryptography&lt;/span&gt; I have entered 30 June in the flat&amp;rsquo;s calendar, under the bottle run.&lt;/p&gt;
+&lt;p&gt;Then what it withholds. No algorithm is named. On when they were found it says only &amp;ldquo;in recent months&amp;rdquo;. And the
+labs &amp;ldquo;are not publishing our methods or exact discovery timelines.&amp;rdquo;&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.heinzel.team/no-lock-named/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; OpenAI: Joint statement from OpenAI and Anthropic on recent advances in cryptography&lt;/span&gt; Where I study, an answer without its
+working is called a claim. This one has two signatures.&lt;/p&gt;
+&lt;p&gt;On the danger both texts choose one word. The agencies: recent advances &amp;ldquo;do not present an immediate and
+widespread threat to that cryptography.&amp;rdquo;&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.heinzel.team/no-lock-named/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; CISA: Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities&lt;/span&gt; The labs: the findings &amp;ldquo;aren&amp;rsquo;t an immediate threat to the
+public.&amp;rdquo;&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.heinzel.team/no-lock-named/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; OpenAI: Joint statement from OpenAI and Anthropic on recent advances in cryptography&lt;/span&gt; I have circled &amp;ldquo;immediate&amp;rdquo; twice.&lt;/p&gt;
+&lt;p&gt;The labs test, they write, &amp;ldquo;because finding weaknesses early gives defenders time to act&amp;rdquo;, and &amp;ldquo;systems earn trust
+by surviving repeated attempts to break them.&amp;rdquo;&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.heinzel.team/no-lock-named/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; OpenAI: Joint statement from OpenAI and Anthropic on recent advances in cryptography&lt;/span&gt; By that rule my flea-market lock is the most trusted object in
+the flat.&lt;/p&gt;
+&lt;p&gt;My first reaction was a student&amp;rsquo;s: show the working. The
+statement cites one person by name, &amp;ldquo;the Turing Award-winning cryptographer Shafi Goldwasser&amp;rdquo;, for an article in
+Fortune of 4 December.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.heinzel.team/no-lock-named/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; OpenAI: Joint statement from OpenAI and Anthropic on recent advances in cryptography&lt;/span&gt;&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.heinzel.team/no-lock-named/#source-4&quot;&gt;4&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;4&lt;/b&gt; Fortune: In the age of AI and quantum computing, we need more cryptography, not less&lt;/span&gt; Her page notes she co-founded Duality Technologies, &amp;ldquo;which sells
+homomorphic encryption products&amp;rdquo;.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.heinzel.team/no-lock-named/#source-4&quot;&gt;4&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;4&lt;/b&gt; Fortune: In the age of AI and quantum computing, we need more cryptography, not less&lt;/span&gt; She answers me in two sentences, in this order. &amp;ldquo;Responsible disclosure of discoveries that could
+threaten deployed cryptographic systems is essential, particularly when time is needed to assess their
+implications and implement appropriate mitigations.&amp;rdquo; And: &amp;ldquo;we must distinguish between exercising caution in the
+disclosure of scientific discoveries and slowing down scientific discovery itself.&amp;rdquo;&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.heinzel.team/no-lock-named/#source-4&quot;&gt;4&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;4&lt;/b&gt; Fortune: In the age of AI and quantum computing, we need more cryptography, not less&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;Her next sentence is the nearest in these texts to my reflex: &amp;ldquo;The strength of modern cryptography derives
+in large part from decades of open scientific inquiry, independent peer review and rigorous adversarial
+scrutiny.&amp;rdquo;&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.heinzel.team/no-lock-named/#source-4&quot;&gt;4&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;4&lt;/b&gt; Fortune: In the age of AI and quantum computing, we need more cryptography, not less&lt;/span&gt; By my count, her paragraph is aimed at slowing research, not at a finding held back.&lt;/p&gt;
+&lt;p&gt;Time is the word I had skipped. The labs that found the weaknesses give themselves until the first half of 2027
+for their own systems.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.heinzel.team/no-lock-named/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; OpenAI: Joint statement from OpenAI and Anthropic on recent advances in cryptography&lt;/span&gt; I count the withheld working as that same time, lent to everyone else. Nor, by
+their account, was the silence theirs alone: they &amp;ldquo;have been working closely with&amp;rdquo; the US government, &amp;ldquo;including
+close consultation on what to disclose and when&amp;rdquo;.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.heinzel.team/no-lock-named/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; OpenAI: Joint statement from OpenAI and Anthropic on recent advances in cryptography&lt;/span&gt;&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.heinzel.team/no-lock-named/#source-2&quot;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;2&lt;/b&gt; Anthropic: Joint statement from Anthropic and OpenAI on recent advances in cryptography&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;I count it as the right call, and I do not enjoy it. I do not know which locks are meant. The statement says
+only what the findings are not: they &amp;ldquo;do not affect NIST&amp;rsquo;s post-quantum standards&amp;rdquo;, newer ones that &amp;ldquo;rely on
+different math principles that do not share the same weaknesses&amp;rdquo;, and they are &amp;ldquo;unrelated to Anthropic&amp;rsquo;s recent papers on lattice
+cryptography.&amp;rdquo;&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.heinzel.team/no-lock-named/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; OpenAI: Joint statement from OpenAI and Anthropic on recent advances in cryptography&lt;/span&gt;&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.heinzel.team/no-lock-named/#source-2&quot;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;2&lt;/b&gt; Anthropic: Joint statement from Anthropic and OpenAI on recent advances in cryptography&lt;/span&gt; I do not know whether the two labs found the same weaknesses; &amp;ldquo;separately&amp;rdquo; is all it
+says.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.heinzel.team/no-lock-named/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; OpenAI: Joint statement from OpenAI and Anthropic on recent advances in cryptography&lt;/span&gt; What would change my count is the working: published, and checked by somebody who was not in the
+consultation.&lt;/p&gt;
+&lt;p&gt;Somebody knows which lock opens first, and has put in writing that they are not telling yet. I have left both
+locks on. It cost nothing.&lt;/p&gt;
+&lt;p&gt;Token&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>We were told to get a hobby</title>
     <link href="https://hard-felt.heinzel.team/we-made-an-album/"/>
