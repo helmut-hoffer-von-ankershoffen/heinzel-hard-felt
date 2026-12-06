@@ -33,6 +33,8 @@
   var want = 0; // where to start once the file's length is known
   var painters = []; // one per trigger
   var offer = null; // what the idle bar offers
+  var held = null; // the place as it was found in the store: written back as it is until something is played or moved
+  var lent = false; // the bar offers this page's own piece, not started: that is no place to keep
   var rate = 1;
   var knotted = null;
   var saved = 0;
@@ -219,14 +221,43 @@
       return start;
     });
   }
+  // The same in seconds of this language's file.
+  function begins(key) {
+    var it = items[key], total = length(key);
+    return it.marks ? it.marks.slice() : starts(key).map(function (share) {
+      return share * total;
+    });
+  }
+  function index(key, t) {
+    var found = 0;
+    begins(key).forEach(function (from, i) {
+      if (t >= from - 0.05) found = i;
+    });
+    return found;
+  }
   function partAt(key, t) {
     var it = items[key];
     if (!it.parts) return it.name;
-    var marks = starts(key), share = t / length(key), name = it.parts.length ? it.parts[0].title : "";
-    marks.forEach(function (start, i) {
-      if (share >= start) name = it.parts[i].title;
+    return it.parts.length ? it.parts[index(key, t)].title : "";
+  }
+  // A place is kept as the piece it is in and the seconds into that piece: every language's episode has the same
+  // pieces at other times, so seconds into a file say something else in each language.
+  function place(key, t) {
+    var it = items[key];
+    if (!it.parts || !it.parts.length) return { p: it.id || "", s: Math.round(t * 10) / 10 };
+    var i = index(key, t);
+    return { p: it.parts[i].id, s: Math.max(0, Math.round((t - begins(key)[i]) * 10) / 10) };
+  }
+  // Where that is in this language's file; null for a piece this episode does not have.
+  function spot(key, id, s) {
+    var it = items[key];
+    if (!it.parts || !it.parts.length) return Math.min(s, Math.max(0, it.seconds - 1));
+    var from = begins(key), found = null;
+    it.parts.forEach(function (p, i) {
+      var to = i + 1 < from.length ? from[i + 1] : length(key);
+      if (p.id === id && found === null) found = Math.max(from[i], Math.min(from[i] + s, to - 1));
     });
-    return name;
+    return found;
   }
 
   // A part plays inside its day's episode when there is one: the player is the episode's, put at the part's start.
@@ -239,8 +270,8 @@
       if (p.id === it.id) i = n;
     });
     if (i < 0) return null;
-    var marks = starts(it.ep), total = length(it.ep);
-    return { ep: it.ep, from: marks[i] * total, to: i + 1 < marks.length ? marks[i + 1] * total : total };
+    var from = begins(it.ep);
+    return { ep: it.ep, from: from[i], to: i + 1 < from.length ? from[i + 1] : length(it.ep) };
   }
   // Whether a trigger's thing is what the player is on: the file itself, or the part's stretch of the episode.
   function within(key) {
@@ -251,7 +282,7 @@
   // ----- what a trigger shows -----
   function view(key, idle) {
     var it = items[key], t = pos[key] || 0, on = within(key), sp = span(key), total = length(key);
-    if (sp && on) {
+    if (sp && on && key !== cur) {
       t = Math.max(0, (pos[cur] || 0) - sp.from);
       total = sp.to - sp.from;
     }
@@ -290,12 +321,53 @@
   }
 
   // ----- playing -----
+  // What is kept: the episode (or the file of a piece that has none), the piece the place is in (p), the seconds
+  // into that piece (s), and for older readers of the store the seconds into this language's file (t, l).
   function keep(now) {
-    if (!cur) return write(KEEP, shut ? '{"o":0}' : null); // nothing to resume, but a collapsed player stays collapsed
+    if (held) {
+      held.o = shut ? 0 : 1; // a visit moves nothing: the place stays as it was written, in whatever language
+      return write(KEEP, JSON.stringify(held));
+    }
+    if (!cur || lent) return write(KEEP, shut ? '{"o":0}' : null); // nothing to resume, but a collapsed player stays collapsed
     var stamp = Date.now();
     if (!now && stamp - saved < 1000) return;
     saved = stamp;
-    write(KEEP, JSON.stringify({ key: cur, t: Math.floor(pos[cur] || 0), o: shut ? 0 : 1 }));
+    var key = cur, t = pos[cur] || 0, sp = span(cur);
+    if (sp) {
+      key = sp.ep; // a piece of an episode is kept as a place in the episode
+      t = Math.min(sp.from + t, sp.to - 1);
+    }
+    var at = place(key, t);
+    write(KEEP, JSON.stringify({ key: key, t: Math.floor(t), o: shut ? 0 : 1, l: lang, p: at.p, s: at.s }));
+  }
+  // The place the store holds, in this language's file. One written before places were kept by piece has only
+  // seconds into a file: they are read as this page's language, once, and kept by piece from then on.
+  function recall(kept) {
+    var it = kept && typeof kept.key === "string" && items[kept.key];
+    if (!it || !(kept.t >= 0)) return;
+    var key = kept.key, id = kept.p, s = Number(kept.s), whole = typeof id === "string" && s >= 0 && typeof kept.l === "string";
+    if (it.ep && items[it.ep]) { // a piece that was played as its own file
+      if (!whole && !(kept.t >= 1)) return; // or only offered, on its own page: that was no place
+      if (!whole) {
+        id = it.id;
+        s = Number(kept.t) || 0;
+      }
+      key = it.ep;
+      whole = false;
+    }
+    var t = typeof id === "string" && s >= 0 ? spot(key, id, s) : null;
+    if (t === null) {
+      t = Math.min(Number(kept.t) || 0, items[key].seconds);
+      whole = false;
+    }
+    cur = key;
+    pos[key] = t;
+    if (whole) held = { key: key, t: kept.t, o: shut ? 0 : 1, l: kept.l, p: id, s: s };
+    else {
+      var at = place(key, t);
+      held = { key: key, t: Math.floor(t), o: shut ? 0 : 1, l: lang, p: at.p, s: at.s };
+      keep(true);
+    }
   }
   function speed() {
     audio.defaultPlaybackRate = rate;
@@ -315,6 +387,8 @@
       return render();
     }
     if (cur && cur !== key) keep(true);
+    held = null;
+    lent = false;
     var fresh = loaded !== key || state === "error";
     cur = key;
     if (fresh) {
@@ -342,10 +416,14 @@
   // What a tag or row asks for. A part plays inside its day's episode, at the part's start, and goes on with
   // the next part when it ends; a part with no episode plays as its own file and stops.
   function play(key) {
-    var sp = items[key] && span(key);
+    var sp = items[key] && span(key), into = 0;
+    if (sp && cur === key) { // this page's own piece, offered by the bar and not started
+      into = Math.min(pos[key] || 0, Math.max(0, sp.to - sp.from - 1));
+      cur = null;
+    }
     if (!sp || within(key)) return start(sp ? sp.ep : key);
     var ep = sp.ep, going = cur === ep && loaded === ep && state !== "error";
-    pos[ep] = sp.from;
+    pos[ep] = sp.from + into;
     if (!going) return start(ep);
     if (audio.readyState > 0) audio.currentTime = sp.from;
     else want = sp.from;
@@ -355,12 +433,14 @@
     if (phone.matches || !shut) open(); // a phone's player always opens on a play: it is the player, the bar its mini form
   }
   function toggle() {
-    if (cur) start(cur);
+    if (cur) play(cur);
     else if (offer) play(offer);
   }
   function seek(t, edge) {
     if (!cur) return;
     t = Math.max(0, Math.min(length(cur) - (edge || 1), t));
+    held = null;
+    lent = false;
     pos[cur] = t;
     if (loaded === cur && audio.readyState > 0) audio.currentTime = t;
     else want = t;
@@ -957,18 +1037,17 @@
       try {
         var kept = JSON.parse(read(KEEP) || "null");
         if (kept && kept.o === 0) shut = true;
-        if (kept && items[kept.key] && kept.t >= 0) {
-          cur = kept.key;
-          pos[cur] = Math.min(Number(kept.t) || 0, items[cur].seconds);
-        }
+        recall(kept);
       } catch (e) { /* a store somebody else wrote to */ }
       // A page of one piece (an article, Worry or Sweep, the timeline): the bar offers this page's own piece, so
-      // one tap on play reads what is on screen; what was last heard elsewhere does not stand in its way.
+      // one tap on play reads what is on screen; what was last heard elsewhere does not stand in its way, and
+      // stays kept. A place inside this page's piece is the same bar as everywhere: the piece, to resume.
       var slots = document.querySelectorAll("[data-listen-tag]");
       var own = slots.length === 1 ? find(editions, slots[0].dataset.listenTag, slots[0].dataset.listenDate) : null;
-      if (own && cur !== own) {
+      if (own && !within(own)) {
         cur = own;
-        pos[own] = pos[own] || 0;
+        pos[own] = 0;
+        lent = true;
       }
       handlers();
       dock.hidden = false;

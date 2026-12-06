@@ -25,7 +25,9 @@ dialog, speed and place remembered across pages, a part stopping at its end, 48 
 no console errors under the site's CSP, and nothing to press with JavaScript off. On a wide screen the strip shows
 whenever something is in the player. The text as it is read runs against the caption fixtures in
 tools/fixtures/listen: the toggle, the panel keeping up with jumps and speed, a tap on a cue, Follow, the sheet's
-height, the bar's one line, an episode's parts, a missing file, and all of it in the four languages. On an iPhone
+height, the bar's one line, an episode's parts, a missing file, and all of it in the four languages. One kept
+place is walked through the four languages and the front and article pages (listen_same_place): the same piece,
+translated, the same seconds into it, every label in the page's language, and a visit moves nothing. On an iPhone
 in WebKit and a phone in Chromium nothing fixed to the foot reaches below what the browser draws, also when the
 visual viewport is shorter than the layout viewport.
 """
@@ -316,10 +318,10 @@ def own_piece_sweep(pw: Playwright, base: str) -> int:
     posts = sorted(p.stem[11:] for p in (ROOT / "posts").glob("*.md"))
     browser = pw.chromium.launch()
     page = browser.new_page()
+    # Before every page's scripts: a page that is left writes what it keeps, so a place set from a page would be lost.
+    page.add_init_script("try { localStorage.setItem('hardfelt-listen', JSON.stringify({key: '2026-11-29/worry-or-sweep', t: 30, o: 1})) } catch {}")
     problems = 0
     for number, post in enumerate(posts, start=1):  # the stand-in manifest titles each article by its place
-        page.goto(base + f"/{post}/", wait_until="domcontentloaded")
-        page.evaluate("localStorage.setItem('hardfelt-listen', JSON.stringify({key: '2026-11-29/worry-or-sweep', t: 30, o: 1}))")
         page.goto(base + f"/{post}/", wait_until="load")
         try:
             page.wait_for_selector(".dk-txt b", state="attached", timeout=5000)
@@ -402,6 +404,19 @@ def wav(seconds: int) -> bytes:
 
 
 FIXTURES = Path(__file__).resolve().parent / "fixtures" / "listen"
+# The older day of the stand-in manifest: how fast each language reads it, and its titles (invented).
+OLDER_PACE = {"en": 1.0, "de": 1.12, "fr": 1.04, "zh": 0.97}
+OLDER_TITLES = {
+    "opening": {"en": "Opening", "de": "Auftakt", "fr": "Ouverture", "zh": "开场"},
+    "closing": {"en": "Closing", "de": "Schluss", "fr": "Fin", "zh": "结尾"},
+    "timeline": {"en": "Timeline", "de": "Zeitleiste", "fr": "Chronologie", "zh": "时间线"},
+    "article": {
+        "en": "An article with a rather long title, number {n}",
+        "de": "Ein Artikel mit einem recht langen Titel, Nummer {n}",
+        "fr": "Un article au titre plutôt long, numéro {n}",
+        "zh": "一篇标题相当长的文章，第 {n} 篇",
+    },
+}
 
 
 def audio_manifest() -> dict[str, object]:
@@ -409,7 +424,9 @@ def audio_manifest() -> dict[str, object]:
 
     The newer day has captions (tools/fixtures/listen: invented lines, timed against the silence) for the episode,
     with the exact starts of its parts, and for both updates. The older day's episode names a caption file that
-    does not exist, and its parts have none.
+    does not exist, and its parts have none. The older day is read at another pace in each language, as the real
+    episodes are (OLDER_PACE), with every title in that language; English has no starts (they come from the parts'
+    lengths), the other languages have theirs.
     """
     posts = sorted(p.stem[11:] for p in (ROOT / "posts").glob("*.md"))
 
@@ -425,24 +442,41 @@ def audio_manifest() -> dict[str, object]:
 
     def edition(day: str, parts: list[dict[str, object]], extra: dict[str, object]) -> dict[str, object]:
         seconds = sum(int(p["seconds"]["en"]) for p in parts) + 2  # type: ignore[index]
-        return extra | {
+        return {
             "date": day,
             "src": per_lang(f"/audio/fixture/{seconds}.wav?episode={day}"),
             "seconds": per_lang(seconds),
             "parts": parts,
             "text": {p["id"]: per_lang("A line read aloud.\nAnother line.") for p in parts},
-        }
+        } | extra
 
     frame = [part("opening", "opening", "Opening", 2), part("closing", "closing", "Closing", 2)]
     updates = [part("worry-or-sweep", "wos", "Worry or Sweep", 140), part("timeline", "timeline", "Timeline", 58)]
     articles = [part(slug, "article", f"An article with a rather long title, number {i + 1}", 240) for i, slug in enumerate(posts)]
+
+    def paced(p: dict[str, object], number: int) -> dict[str, object]:
+        seconds = {lang: round(int(p["seconds"]["en"]) * pace) for lang, pace in OLDER_PACE.items()}  # type: ignore[index]
+        names = OLDER_TITLES.get(str(p["kind"]))
+        title = {lang: names[lang].format(n=number) for lang in LANG_CODES} if names else p["title"]
+        src = {lang: f"/audio/fixture/{seconds[lang]}.wav?part={p['id']}" for lang in LANG_CODES}
+        return p | {"title": title, "seconds": seconds, "src": src}
+
+    older = [paced(p, i - 2) for i, p in enumerate([frame[0], *updates, *articles, frame[1]])]
+    lengths = {lang: [int(p["seconds"][lang]) for p in older] for lang in LANG_CODES}  # type: ignore[index]
+    total = {lang: sum(lengths[lang]) + 2 for lang in LANG_CODES}
+    older_extra = {
+        "captions": captions("missing"),
+        "seconds": total,
+        "src": {lang: f"/audio/fixture/{total[lang]}.wav?episode=2026-11-29" for lang in LANG_CODES},
+        "starts": {lang: [sum(lengths[lang][:i]) for i in range(len(older))] for lang in LANG_CODES if lang != "en"},
+    }
     spoken = [p | {"captions": captions(str(p["id"]))} for p in updates]
     starts = [p["s"] for p in json.loads((FIXTURES / "episode.en.json").read_text(encoding="utf-8"))["parts"]]
     return {
         "voice": "AI-generated",
         "editions": [
             edition("2026-12-05", [frame[0], *spoken, frame[1]], {"captions": captions("episode"), "starts": per_lang(starts)}),
-            edition("2026-11-29", [frame[0], *updates, *articles, frame[1]], {"captions": captions("missing")}),
+            edition("2026-11-29", older, older_extra),
         ],
     }
 
@@ -1155,6 +1189,177 @@ def listen_defaults(pw: Playwright, base: str, problems: list[str]) -> None:  # 
         browser.close()
 
 
+def clock(seconds: float) -> str:
+    """Minutes and seconds as the player writes them."""
+    whole = max(0, int(seconds))
+    return f"{whole // 60}:{whole % 60:02d}"
+
+
+SAME_BAR = """() => ({
+  title: document.querySelector('.dk-txt b').textContent, sub: document.querySelector('.dk-txt span').textContent,
+  state: document.querySelector('.dock').dataset.state, play: document.querySelector('.dk-play').getAttribute('aria-label'),
+  open: document.querySelector('.dk-open').getAttribute('aria-label'),
+})"""
+SAME_SHEET = """() => {
+  const sheet = document.querySelector('dialog.sheet'), label = s => sheet.querySelector(s).getAttribute('aria-label');
+  return {
+    open: sheet.open, when: sheet.querySelector('.pl-when').textContent, part: sheet.querySelector('.pl-part b').textContent,
+    cur: sheet.querySelector('.pl-cur').textContent, knots: sheet.querySelectorAll('.knots i').length,
+    back: label('[data-skip="-15"]'), forward: label('[data-skip="30"]'), position: label('input[type=range]'),
+    close: label('.sheet-close'), cc: label('.cc-btn'), play: label('.pl-play'), speed: sheet.querySelector('select').value,
+  };
+}"""
+SAME_KEPT = "() => { const k = JSON.parse(localStorage.getItem('hardfelt-listen') || '{}'); delete k.o; return k; }"
+
+
+def listen_same_place(pw: Playwright, base: str, problems: list[str]) -> None:  # noqa: C901, PLR0915
+    """One kept place shows as the same thing in the four languages and on every kind of page.
+
+    The owner's case of 6 December 2026: a place kept as seconds into a file ({key, t: 742}) was "Corrections ·
+    Resume 12:22" on the English front page and another piece on a German article page, because every language's
+    episode has its pieces at other times. Here the same record is walked through /, /de/, /fr/ and /zh/ in one
+    browser (they share the store): the bar names the same piece, translated, with the state word of the page's
+    language and the time that piece's start in that language gives; the full player and the teaser's tag agree;
+    the article page of that piece shows the same bar as the front page; another article's page offers its own
+    piece in every language and leaves the kept place alone; and a place kept in German resumes in English.
+    """
+    i18n = json.loads((ROOT / "i18n.json").read_text(encoding="utf-8"))
+    edition = next(e for e in audio_manifest()["editions"] if e["date"] == "2026-11-29")  # type: ignore[union-attr, index]
+    parts: list[dict[str, dict[str, object]]] = edition["parts"]
+    ids = [str(p["id"]) for p in parts]
+
+    def begins(code: str) -> list[float]:
+        """Where each part starts in a language's file, as listen.js works it out."""
+        if code in edition.get("starts", {}):
+            return [float(x) for x in edition["starts"][code]]
+        lengths = [int(p["seconds"][code]) for p in parts]  # type: ignore[call-overload]
+        return [sum(lengths[:i]) / sum(lengths) * int(edition["seconds"][code]) for i in range(len(parts))]
+
+    for engine in ("chromium", "webkit"):
+        browser = getattr(pw, engine).launch()
+        ctx = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
+        page = ctx.new_page()
+        page.set_default_timeout(15000)
+
+        def say(text: str, engine: str = engine) -> None:
+            problems.append(f"same place {engine}: {text}")
+
+        def bar(url: str, page: Page = page) -> dict[str, str]:
+            page.goto(base + url, wait_until="load")
+            page.wait_for_selector(".dock:not([hidden])")
+            return page.evaluate(SAME_BAR)
+
+        page.on("console", lambda m, say=say: say(f"console: {m.text[:200]}") if console_error(m) else None)
+        page.on("pageerror", lambda e, say=say: say(f"script error: {str(e)[:200]}"))
+        try:
+            # The record as it was kept before places were kept by piece, first met on the English front page.
+            # Seeded before the first page's scripts: a page that is left writes what it keeps.
+            ctx.add_init_script(
+                "try { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1');"
+                " localStorage.setItem('hardfelt-listen', JSON.stringify({key: '2026-11-29/episode', t: 742, o: 0})) } } catch {}"
+            )
+            first = bar("/")
+            titles = [str(p["title"]["en"]) for p in parts]
+            at = titles.index(first["title"]) if first["title"] in titles else -1
+            kept = page.evaluate(SAME_KEPT)
+            if at < 0:
+                say(f"the English front page does not name a piece of the kept episode: {first['title']!r}")
+                continue
+            piece, other = ids[at], ids[at - 1]  # both are articles, each with a page of its own
+            into = kept.get("s")
+            if kept.get("p") != piece or kept.get("l") != "en" or not isinstance(into, (int, float)):
+                say(f"the place is not kept as a piece, the seconds into it and the language: {sorted(kept)}")
+                into = 742 - begins("en")[at]
+            tags, sheets = {}, {}
+            for lang, code in zip(LANGS, LANG_CODES, strict=True):
+                t = i18n[code]
+                want = {
+                    "title": str(parts[at]["title"][code]),
+                    "sub": f"{t['listen_resume']} · {clock(begins(code)[at] + into)}",
+                    "state": "paused",
+                    "play": f"{t['listen_resume']} · {clock(begins(code)[at] + into)}",
+                    "open": t["listen_open"],
+                }
+                front = bar(f"{lang}/")
+                if front != want:
+                    say(f"{lang}/: the bar shows {front}, not {want}")
+                # The teaser of that piece on the front page: the state word, and the time into the piece.
+                tag = page.locator(f"[data-listen-tag='{piece}'] .otto-tag")
+                tags[code] = (tag.locator("b").text_content() == t["listen_resume"], (tag.locator(".otto-meta").text_content() or "").strip())
+                # The full player: the same piece and time, every label in the page's language.
+                page.locator(".dk-main").tap()
+                page.wait_for_selector("dialog.sheet[open]")
+                sheet = page.evaluate(SAME_SHEET)
+                labels = {
+                    "part": want["title"], "cur": clock(begins(code)[at] + into), "back": t["listen_back"], "forward": t["listen_forward"],
+                    "position": t["listen_position"], "close": t["listen_close"], "cc": t["listen_cc_label"], "play": t["listen_play"],
+                }
+                wrong = {k: sheet[k] for k, v in labels.items() if sheet[k] != v}
+                if wrong or not sheet["when"].startswith(t["listen_episode_name"] + " · "):
+                    say(f"{lang}/: the full player shows {wrong or sheet['when']}, not {labels}")
+                sheets[code] = (sheet["knots"], sheet["speed"])
+                page.keyboard.press("Escape")
+                page.wait_for_selector("dialog.sheet:not([open])", state="attached")
+                # The page of that piece: the same bar as the front page. The page of another: its own piece, offered.
+                own = bar(f"{lang}/{piece}/")
+                if own != front:
+                    say(f"{lang}/{piece}/: the bar shows {own}, the front page {front}")
+                offered = bar(f"{lang}/{other}/")
+                idle = {"title": str(parts[at - 1]["title"][code]), "sub": t["listen_part"], "state": "idle"}
+                if {k: offered[k] for k in idle} != idle:
+                    say(f"{lang}/{other}/: the bar shows {offered}, not this page's piece offered ({idle})")
+                page.goto(base + f"{lang}/", wait_until="load")  # leaving the page writes what it keeps
+                if page.evaluate(SAME_KEPT) != kept:
+                    say(f"{lang}/: visiting pages changed the kept place from {kept} to {page.evaluate(SAME_KEPT)}")
+            if len(set(tags.values())) != 1 or not next(iter(tags.values()))[0]:
+                say(f"the teaser's tag differs between languages or does not say resume: {tags}")
+            if len(set(sheets.values())) != 1:
+                say(f"the full player's knots or speed differ between languages: {sheets}")
+            # Another article's page: one tap on the bar plays that piece inside the episode, the clock running.
+            page.goto(base + f"/fr/{other}/", wait_until="load")
+            page.wait_for_selector(".dock:not([hidden])")
+            page.locator(".dk-play").tap()
+            page.wait_for_function(PLAYING)
+            page.wait_for_function(f"() => {AUDIO}.currentTime > 1.2")
+            page.wait_for_selector("dialog.sheet[open]")  # a phone's player opens on a play
+            page.keyboard.press("Escape")
+            page.wait_for_selector("dialog.sheet:not([open])", state="attached")
+            page.locator(".dk-play").tap()
+            page.wait_for_function(f"() => {AUDIO}.paused")
+            src, now = page.evaluate(f"{AUDIO}.src"), page.evaluate(f"{AUDIO}.currentTime")
+            played = page.evaluate(SAME_BAR)
+            page.goto(base + "/fr/", wait_until="load")  # the page that is left writes the place once more
+            stored = page.evaluate(SAME_KEPT)
+            if "episode=2026-11-29" not in src or not begins("fr")[at - 1] <= now < begins("fr")[at]:
+                say(f"/fr/{other}/: the bar's play did not play this page's piece inside its episode ({src.rsplit('/', 1)[-1]} at {now:.0f} s)")
+            if played["title"] != parts[at - 1]["title"]["fr"] or played["sub"] != f"{i18n['fr']['listen_resume']} · {clock(now)}":
+                say(f"/fr/{other}/: paused after a tap on play, the bar shows {played}")
+            if stored.get("key") != "2026-11-29/episode" or stored.get("p") != other or stored.get("l") != "fr":
+                say(f"/fr/{other}/: the place kept after playing is {stored}")
+            # A place kept in French, resumed in each other language: the same piece, the same seconds into it.
+            for lang, code in zip(LANGS, LANG_CODES, strict=True):
+                there = bar(f"{lang}/")
+                want = {"title": str(parts[at - 1]["title"][code]), "sub": f"{i18n[code]['listen_resume']} · {clock(begins(code)[at - 1] + float(stored.get('s', 0)))}"}
+                if {k: there[k] for k in want} != want:
+                    say(f"{lang}/: a place kept in French shows as {there}, not {want}")
+            # What article pages wrote before: the piece's own file, at 0 when only visited (no place), else played.
+            for t, title, sub in ((0, None, None), (70, str(parts[at]["title"]["en"]), f"{i18n['en']['listen_resume']} · {clock(begins('en')[at] + 70)}")):
+                old = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
+                old.add_init_script(
+                    "try { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1');"
+                    f" localStorage.setItem('hardfelt-listen', JSON.stringify({{key: '2026-11-29/{piece}', t: {t}, o: 0}})) }} }} catch {{}}"
+                )
+                was = bar("/", old.new_page())
+                if (was["state"] != "idle" or i18n["en"]["listen_resume"] in was["sub"]) if title is None else (was["title"], was["sub"]) != (title, sub):
+                    say(f"/: a record of the piece's own file at {t} s shows as {was}")
+                old.close()
+        except PlaywrightError as error:
+            say(f"stuck at {stuck(error)}: {str(error).splitlines()[0][:200]}")
+        finally:
+            ctx.close()
+            browser.close()
+
+
 def listen_sweep(pw: Playwright, base: str) -> int:
     """The player in Chromium and WebKit on a phone, light and dark, in every language, then wide and without JS."""
     problems: list[str] = []
@@ -1239,6 +1444,7 @@ def listen_sweep(pw: Playwright, base: str) -> int:
     browser.close()
     listen_foot(pw, base, problems.append)
     listen_defaults(pw, base, problems)
+    listen_same_place(pw, base, problems)
     for problem in problems:
         sys.stdout.write(problem + "\n")
     sys.stdout.write(f"listen: the player's sweep, {len(problems)} problems\n")

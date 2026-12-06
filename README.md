@@ -268,10 +268,33 @@ the knots and the part's name at the exact starts. A file is fetched only once t
 the player, and kept for the page; without a file there is no toggle, and a file that fails is a small line
 ("Transcript unavailable") while the audio plays on. Those who asked for less motion get a jump, not a glide.
 
+One kept place shows as the same thing in the four languages and on every kind of page (the rule, owner,
+6 December 2026: the same record was "Corrections · Resume 12:22" on the English front page and an article's title
+on a German article page):
+
+- The place is kept by piece, not by file: `hardfelt-listen` is `{key, p, s, l, t, o}`, the episode (`key`, or the
+  file of a piece that has no episode), the piece the place is in (`p`, the part's id), the seconds into that piece
+  (`s`) and the language it was written in (`l`, with `t`, the seconds into that language's file, for older readers
+  of the store). Every language's episode has the same pieces at other times, so a page puts the place at its own
+  language's start of `p` plus `s` (the manifest's `starts`, else the parts' lengths), never past that piece's end.
+- The bar's title and the full player's are always the piece the place is in, in the page's language; the time is
+  the time within the episode in that language (so it differs between languages by what the piece's start
+  differs: 12:22 in English can be 13:31 in German), and a teaser's tag gives the time into its piece, the same
+  in every language. The state word is the page's (Resume, Weiter, Reprendre, 继续).
+- A page of one piece (an article, Worry or Sweep, the timeline) offers its own piece on the bar ("Listen", no
+  time) unless the place is inside that piece, and then it is the same bar as on the front page. The bar's play
+  there plays the piece inside its episode, like the tag does.
+- A visit moves nothing: the record is written back as it was found, in whatever language, until something is
+  played or moved. An offered piece that was not started is not a place.
+- A record from before this rule has only `t`: it is read once as seconds into the file of the language of the
+  page that meets it first, and kept by piece from then on (a piece's own file at 0, which article pages wrote on
+  a visit, is no place).
+
 `tools/check_links.py` checks the markup (one audio element per page, the credit, the tags on the front page).
 `tools/check_layout.py` stands in for `/audio/` with a small manifest, silence and the invented captions in
 `tools/fixtures/listen/`, and runs the player's sweep on a phone layout in Chromium and WebKit and on a wide screen
-(`--listen` runs only that).
+(`--listen` runs only that). Its last case walks one kept place through `/`, `/de/`, `/fr/` and `/zh/` and their
+article pages in Chromium and WebKit; the stand-in manifest's older day is read at another pace in each language.
 
 Hard Felt is read aloud by an AI voice. `build.py` only leaves hidden controls; `listen.js` shows them once
 `/audio/latest.json` has something for them (editions, each with its parts: id, kind, title, seconds, file and
