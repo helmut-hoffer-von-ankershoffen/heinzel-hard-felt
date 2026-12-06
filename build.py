@@ -81,6 +81,7 @@ MONTHS = {
 
 # As on the band site: Google's hosts are allowed only for Analytics, which loads only after a reader accepts.
 GOOGLE = "https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com"
+NEWSLETTER = "https://hardfelt.substack.com/subscribe"
 CSP = (
     "default-src 'none'; style-src 'self'; script-src 'self' https://www.googletagmanager.com; "
     f"img-src 'self' data: {GOOGLE}; connect-src 'self' {GOOGLE}; media-src 'self' {BAND}; base-uri 'none'; "
@@ -700,7 +701,8 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
       <a href="{prefix(ctx.lang)}/rubric/">{esc(t["rubric"])}</a>
       <a href="{prefix(ctx.lang)}/corrections/">{esc(t["corrections"])}</a>
       <a href="{prefix(ctx.lang)}/tags/">{esc(t["tags"])}</a>
-      <a href="{prefix(ctx.lang)}/feed.xml">{esc(t["feed"])}</a>
+      <span class="foot-pair"><a href="{prefix(ctx.lang)}/feed.xml">{esc(t["feed"])}</a>
+      <a class="foot-newsletter" href="{NEWSLETTER}" rel="noopener">{esc(t["newsletter_foot"])} ↗</a></span>
     </nav>
     <nav class="foot-group foot-small" aria-label="{esc(t["footer_small"])}">
       <a href="{prefix(ctx.lang)}/imprint/">{esc(t["imprint"])}</a>
@@ -721,6 +723,15 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
 </body>
 </html>
 """
+
+
+def newsletter_line(ctx: Ctx) -> str:
+    """One quiet line that leaves the site for the newsletter's subscribe page at Substack (no form, see the CSP)."""
+    t = ctx.t
+    return (
+        f'<p class="newsletter-line"><span>{esc(t["newsletter_intro"])}</span> '
+        f'<a href="{NEWSLETTER}" rel="noopener">{esc(t["newsletter_link"])} ↗</a></p>'
+    )
 
 
 def judges_means(slug: str) -> str:
@@ -876,6 +887,7 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
     body = f"""{masthead(ctx, "/", home=True)}
 <main id="main" class="front">
 {lead(ctx, posts[0]) if posts else ""}
+{newsletter_line(ctx)}
 {wos_band(ctx)}
 {earlier}
 {teaser}
@@ -1838,6 +1850,7 @@ def post_page(ctx: Ctx, p: Post) -> str:
   </footer>
   {scores.box(CARD, p.slug, labels(ctx), ctx.lang)}
   {meter_box(ctx, p)}
+  {newsletter_line(ctx)}
   <p class="back"><a href="{prefix(ctx.lang)}/">{esc(ctx.t["all_posts"])}</a></p>
 </article>
 </main>"""
@@ -2021,6 +2034,7 @@ def about_page(ctx: Ctx) -> str:
 {render(source, ctx.lang, [])}
 <p class="concept-line">{esc(ctx.t["concept_about"])}
 <a href="{prefix(ctx.lang)}/precision-and-recall/#concept">{esc(ctx.t["pr_title"])} →</a></p>
+{newsletter_line(ctx)}
   </div>
   <p class="back"><a href="{prefix(ctx.lang)}/">{esc(ctx.t["all_posts"])}</a></p>
 </article>

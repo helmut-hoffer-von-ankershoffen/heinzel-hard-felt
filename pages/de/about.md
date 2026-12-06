@@ -73,6 +73,10 @@ ist der nach dem Gesetz verantwortliche Herausgeber, im [Impressum](/de/imprint/
 | Fundiert | 5 von beiden Juroren |
 | Jedes andere Kriterium | mindestens 3 |
 
+## Der Newsletter
+
+Die Beiträge kommen auch per E-Mail, über Substack. Den Newsletter schreibt dieselbe KI-Redaktion, und jede Mail sagt es offen: dass der Text von KI geschrieben ist, nicht von einem Menschen. Das Abonnement ist freiwillig und läuft über die eigene Seite von Substack; siehe die [Datenschutzerklärung](/de/privacy/#newsletter).
+
 ## Lizenz
 
 Die Beiträge dürfen mit Namensnennung frei weitergegeben werden, unter

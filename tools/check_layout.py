@@ -1324,6 +1324,58 @@ BAR = """(mobile) => {
   return out;
 }"""
 
+# The newsletter link: a plain outbound link to Substack (no form, the CSP has form-action 'none') on the home page,
+# an article, About and in every footer, one line, a touch target on a phone, and it never scrolls the page sideways.
+NEWSLETTER_URL = "https://hardfelt.substack.com/subscribe"
+NEWSLETTER_PROBE = """(args) => {
+  const [url, phone, needLine] = args;
+  const out = [];
+  const links = [...document.querySelectorAll('a[href="' + url + '"]')].filter(a => a.closest('.colophon, .newsletter-line'));
+  const foot = links.filter(a => a.closest('.colophon'));
+  const line = links.filter(a => a.closest('.newsletter-line'));
+  if (foot.length !== 1) out.push('footer newsletter links: ' + foot.length);
+  if (needLine && line.length !== 1) out.push('newsletter line links: ' + line.length);
+  for (const a of links) {
+    if (!(a.getAttribute('rel') || '').split(' ').includes('noopener')) out.push('no rel noopener');
+    if (!/Substack/.test(a.textContent) || !a.textContent.includes('\u2197')) out.push('label does not say Substack and that it leaves the site');
+    const r = a.getBoundingClientRect();
+    if (r.width === 0) out.push('newsletter link not shown');
+    const lh = parseFloat(getComputedStyle(a).lineHeight) || 20;
+    if (a.closest('.newsletter-line') && phone && r.height < 44 - 0.5) out.push('small target ' + r.width + 'x' + r.height);
+    if (a.closest('.newsletter-line') && r.height > 2 * lh + 24) out.push('the newsletter link wraps: ' + r.height);
+  }
+  const row = line[0] && line[0].closest('.newsletter-line');
+  if (row && row.scrollWidth > row.clientWidth + 1) out.push('the newsletter line overflows');
+  if (document.documentElement.scrollWidth > innerWidth + 1) out.push('sideways scroll');
+  if (document.querySelector('form')) out.push('a form on the page');
+  return out;
+}"""
+
+
+def newsletter_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:
+    """The newsletter link on the home page, an article, About and every footer: phone 390 and desktop 1280."""
+    problems: list[str] = []
+    article = next(p for p in page_paths() if p.count("/") == 2 and p.strip("/") in {q.stem[11:] for q in (ROOT / "posts").glob("*.md")})
+    browser = pw.chromium.launch()
+    try:
+        for width, phone in ((390, True), (1280, False)):
+            ctx = browser.new_context(viewport={"width": width, "height": 900}, has_touch=phone)
+            page = ctx.new_page()
+            for lang in langs:
+                for path, needs_line in (("/", True), (article, True), ("/about/", True), ("/team/", False), ("/privacy/", False)):
+                    page.goto(f"{base}{lang}{path}", wait_until="load")
+                    for found in page.evaluate(NEWSLETTER_PROBE, [NEWSLETTER_URL, phone, needs_line]):
+                        problems.append(f"{lang}{path} {width}px: {found}")
+            ctx.close()
+    except PlaywrightError as error:
+        problems.append(f"newsletter sweep stuck: {str(error).splitlines()[0][:200]}")
+    browser.close()
+    for problem in problems:
+        sys.stdout.write(problem + "\n")
+    sys.stdout.write(f"newsletter: home, article, About, footer, {len(problems)} problems\n")
+    return len(problems)
+
+
 # The URLs on which anchors are checked: the target must land below the bar, not under it.
 ANCHORS = ("/timeline/#2026-07", "/#main", "/#changed-when")
 
@@ -1694,6 +1746,8 @@ def main() -> int:
                 errors += bar_sweep(pw, base, urls if not args.quick else urls[:12])
             if not args.listen:
                 errors += order_sweep(pw, base, langs)
+            if not args.listen:
+                errors += newsletter_sweep(pw, base, langs)
             if not (args.only or args.listen):
                 errors += usage_sweep(pw, base, langs, themes)[1]
             browser = pw.chromium.launch()

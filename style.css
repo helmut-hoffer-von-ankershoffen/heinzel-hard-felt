@@ -553,6 +553,10 @@ html { scroll-padding-top: calc(var(--topbar-h) + 8px); }
 
 .back { margin: 56px 0 0; text-align: center; }
 .back a { display: inline-block; padding: 12px 4px; }
+.newsletter-line { margin: 28px 0 0; text-align: center; font: 400 .86rem/1.4 var(--sans); color: var(--muted); }
+.newsletter-line a { display: inline-block; padding: 14px 4px; text-underline-offset: 3px; }
+.front > .newsletter-line { margin: 4px 0 8px; }
+.post .newsletter-line { margin-top: 40px; }
 
 /* Tag index */
 .page-head { text-align: center; margin-bottom: 40px; }
@@ -584,6 +588,7 @@ main > .entries, main > .contents-head { max-width: 52rem; margin-left: auto; ma
    instead of running into its neighbour. */
 .colophon nav.foot-group { display: block; text-align: center; text-wrap: balance; max-width: 46rem; }
 .colophon nav.foot-group a { white-space: nowrap; margin: 0 9px; }
+.colophon nav.foot-group .foot-pair { white-space: nowrap; }
 @media (max-width: 420px) { .colophon nav.foot-group a { margin: 0 5px; } .colophon nav a { font-size: .62rem; } }
 .foot-small { margin-top: 0 !important; }
 .elsewhere { margin-top: 26px; padding-top: 22px; position: relative; }
