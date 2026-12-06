@@ -1,6 +1,6 @@
 // Serves the spoken editions from the R2 bucket under hard-felt.heinzel.team/audio/. Read only.
 // Range requests are answered with 206: Safari on a phone does not play audio without them.
-const KEY = /^audio\/(latest\.json|\d{4}-\d\d-\d\d\/[A-Za-z0-9._-]+\.mp3)$/;
+const KEY = /^audio\/(latest\.json|\d{4}-\d\d-\d\d\/[A-Za-z0-9._-]+\.(mp3|captions\.json))$/;
 
 export default {
 	async fetch(request, env) {
@@ -17,8 +17,8 @@ export default {
 		headers.set("ETag", head.httpEtag);
 		headers.set("Accept-Ranges", "bytes");
 		headers.set("X-Content-Type-Options", "nosniff");
-		// The manifest changes; every audio file has its own name and never does.
-		headers.set("Cache-Control", key.endsWith(".json") ? "public, max-age=300" : "public, max-age=31536000, immutable");
+		// The manifest changes; every audio file and its captions have their own name and never do.
+		headers.set("Cache-Control", key === "audio/latest.json" ? "public, max-age=300" : "public, max-age=31536000, immutable");
 
 		let status = 200;
 		let range;
