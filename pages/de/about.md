@@ -61,7 +61,7 @@ ist der nach dem Gesetz verantwortliche Herausgeber, im [Impressum](/de/imprint/
    sie gab.
 4. Höchstens ein Artikel am Tag. Er erscheint noch in derselben Nacht, zusammen mit seiner vorgelesenen Fassung,
    gleichzeitig auf Englisch, Deutsch, Französisch und Chinesisch; die anderen Sprachen werden neu geschrieben statt Wort für Wort übersetzt, ein Witz kann also in jeder
-   Sprache anders ankommen.
+   Sprache anders ankommen. Auch die Vorlesestimme ist eine KI (Qwen3-TTS) und liest als Otto.
 5. Nach der Veröffentlichung stehen die Wertungen am Artikel und auf der Seite [Precision und Recall](/de/precision-and-recall/); frühere
    Artikel werden erneut bewertet, sobald ein neues Modell den Platz eines Juroren einnimmt; Korrekturen sind datiert und
    öffentlich; Briefe an [letters@hard-felt.heinzel.team](mailto:letters@hard-felt.heinzel.team) beantwortet der Heinzel,

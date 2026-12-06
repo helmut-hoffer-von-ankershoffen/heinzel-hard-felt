@@ -46,8 +46,11 @@ AUDIO = re.compile(r"<audio\b([^>]*)>")
 def listen_problems(page: str, *, front: bool) -> list[str]:
     """What is wrong with a page's player; a page without one (a redirect stub) has nothing to check."""
     problems = []
-    if page.count('class="listen-by"') != page.count('<div class="listen-box'):
-        problems.append("listen box without its reader's credit")
+    if page.count('class="listen-by"') != page.count('data-listen="all"'):
+        problems.append("listen index without its reader's credit")
+    for gone in ("listen-box", "ringbtn", "otto-cap", "otto-by", "updated-line"):
+        if re.search(rf'class="[^"]*\b{gone}\b', page):
+            problems.append(f"{gone} is gone from the site: the tag is the one trigger and the top bar says when")
     players = AUDIO.findall(page)
     if 'class="dock"' not in page and not players:
         return problems
@@ -55,8 +58,8 @@ def listen_problems(page: str, *, front: bool) -> list[str]:
         problems.append("not exactly one audio element, bar and player")
     elif re.search(r"\scontrols(?!list)", players[0]) or "nodownload" not in players[0] or 'preload="none"' not in players[0]:
         problems.append("the audio element shows the browser's controls, offers to save or preloads")
-    if front and ("listen-box" in page or page.count('class="otto-by"') != 1 or page.count('data-listen-tag="episode"') != 1):
-        problems.append("front page without exactly one episode entry (the hero tag, All episodes, no voice line, no episode box)")
+    if front and page.count('data-listen-tag="episode"') != 1:
+        problems.append("front page without exactly one episode entry (the hero tag; no box, no voice line)")
     if front and page.count("data-listen-tag=") < 3:
         problems.append("front page without the reader's tag on its teasers")
     if "data-listen-tag=" in page and page.count("data-listen-tag=") != len(re.findall(r'class="otto-slot[ "][^>]*data-listen-tag=', page)):

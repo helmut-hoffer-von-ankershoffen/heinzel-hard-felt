@@ -459,9 +459,9 @@ LISTEN_PROBE = r"""
     return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && !el.closest("[hidden], details:not([open]) > :not(summary)");
   };
   const name = (el) => el.tagName.toLowerCase() + "." + [...el.classList].join(".");
-  const scope = ".otto-slot, .listen-box, .dock, dialog.sheet[open], .eps";
+  const scope = ".otto-slot, .listen-index, .dock, dialog.sheet[open], .eps";
   for (const root of document.querySelectorAll(scope)) {
-    for (const el of root.querySelectorAll("button, select, input, summary, a.listen-more, a.otto-more, .sheet-foot > a")) {
+    for (const el of root.querySelectorAll("button, select, input, summary, .sheet-foot > a")) {
       if (!shown(el) || el.getAttribute("aria-hidden") === "true") continue;
       const r = el.getBoundingClientRect();
       if (r.height < 47.5 || r.width < 47.5) problems.push(`target ${Math.round(r.width)}x${Math.round(r.height)}: ${name(el)}`);
@@ -575,8 +575,7 @@ def listen_phone(page: Page, base: str, say: Callable[[str], None]) -> None:  # 
     # /listen/: the newest episode open, the older folded; what is inside; every part a trigger that plays the episode from there.
     folds = page.evaluate("[...document.querySelectorAll('.ep')].map(e => e.querySelector('details').open)")
     expect("listen: the newest episode open, the older folded", folds == [True, False])
-    chips = page.evaluate("[...document.querySelectorAll('.ep')].map(e => e.querySelectorAll('.ep-chip.none').length)")
-    expect("listen: a hollow chip only where there is no article", chips == [1, 0])
+    expect("listen: no chips, no Read along", not page.locator(".ep-chip, .ep-inside, .listen-fold:not(:has(.ep-toc))").count())
     row = page.locator(".ep-toc button").nth(1)
     row.tap()
     page.wait_for_function(f"() => {AUDIO}.currentSrc.includes('episode=2026-12-05') && !{AUDIO}.paused && {AUDIO}.currentTime > {TIMELINE_AT}")
@@ -614,8 +613,6 @@ def listen_wide(page: Page, base: str, say: Callable[[str], None]) -> None:
         say("wide: an idle bar")
     # The front page's one episode entry, the hero tag: the strip shows although the tag is in view, and covers none of it.
     ring = page.locator("[data-listen-tag='episode'] .otto-tag")
-    if page.locator(".listen-box").count():
-        say("wide: the front page still has an episode box")
     ring.click()
     page.wait_for_function(PLAYING)
     shown("play on the front page's hero tag", "playing")
@@ -642,14 +639,14 @@ def listen_wide(page: Page, base: str, say: Callable[[str], None]) -> None:
     page.keyboard.press("Escape")
     page.wait_for_selector("dialog.sheet:not([open])", state="attached")
     page.wait_for_function("() => document.activeElement.classList.contains('dk-main')")  # the focus is back
-    # Another page, whose own box is what was playing: the strip is back at once, paused with the place.
+    # Another page, whose own tag is what was playing: the strip is back at once, paused with the place.
     page.wait_for_function(f"() => {AUDIO}.currentTime > 2.3")
     page.goto(base + "/worry-or-sweep/", wait_until="load")
-    page.wait_for_selector(".listen-box:not([hidden])")
-    shown("a page change, beside the page's own listen box", "paused")
-    page.locator(".ringbtn").click()
+    page.wait_for_selector(".otto-slot:not([hidden])")
+    shown("a page change, beside the page's own tag", "paused")
+    page.locator("[data-listen-tag='worry-or-sweep']:not([hidden]) .otto-tag").first.click()
     page.wait_for_function(PLAYING)
-    shown("play on a page's own listen box", "playing")
+    shown("play on a page's own tag", "playing")
     # A part's row on /listen/, and the end of it: no strip when nothing is in the player.
     page.goto(base + "/listen/", wait_until="load")
     page.wait_for_selector(".ep-toc button")
@@ -1022,14 +1019,13 @@ def listen_defaults(pw: Playwright, base: str, problems: list[str]) -> None:  # 
         try:
             page.goto(f"{base}{lang}/", wait_until="load")
             page.wait_for_selector(".otto-slot:not([hidden])")
-            expect("the front page's hero has no update stamp and no voice line, only the jump", page.locator(".updated-line a").count() == 1 and "pdated" not in page.locator(".updated-line").inner_text() and not page.locator("main :text('Qwen3')").count())
+            expect("the front page's hero has no update line, no voice line and no jump", not page.locator(".updated-line, .otto-cap, .otto-by").count() and not page.locator("main :text('Qwen3')").count())
             nav = page.locator("nav.sitenav a").filter(has_text=CC_LISTEN[lang])
             expect("the main navigation links to the all-episodes page", nav.count() >= 1 and (nav.first.get_attribute("href") or "").endswith("/listen/"))
             press(page.locator("[data-listen-tag='worry-or-sweep'] .otto-tag"))
             page.wait_for_function(PLAYING)
             page.wait_for_selector("dialog.sheet[open]")
             page.wait_for_selector(".cue[aria-current]")
-            expect("the episode box's caption never names the part", not page.locator("[data-listen='episode'] .lb-time").count() or "Worry" not in page.locator("[data-listen='episode'] .lb-time").inner_text())
             page.wait_for_function(IN_STEP)
             toggle = page.locator(".cc-btn")
             box = toggle.bounding_box()
@@ -1148,9 +1144,9 @@ def listen_sweep(pw: Playwright, base: str) -> int:
     # Without JavaScript nothing offers to play: the triggers are in the page, hidden.
     ctx = browser.new_context(viewport={"width": 390, "height": 844}, java_script_enabled=False)
     page = ctx.new_page()
-    for url in ("/", "/listen/", "/worry-or-sweep/"):
+    for url in ("/", "/listen/", "/worry-or-sweep/", "/timeline/", "/no-lock-named/"):
         page.goto(base + url, wait_until="load")
-        if page.locator(".otto-tag:visible, .dock:visible, .ringbtn:visible, dialog.sheet:visible, .cc-btn:visible, .cue:visible").count():
+        if page.locator(".otto-tag:visible, .dock:visible, dialog.sheet:visible, .cc-btn:visible, .cue:visible").count():
             problems.append(f"listen without JavaScript: a control shows on {url}")
     ctx.close()
     browser.close()
@@ -1170,38 +1166,29 @@ FRONT_PROBE = r"""
   const out = [];
   const hero = document.querySelector(".masthead");
   const slot = hero && hero.querySelector(".otto-slot:not([hidden])");
-  const line = hero && hero.querySelector(".updated-line");
   if (!slot || !slot.querySelector(".otto-tag")) return ["no Listen tag in the hero"];
-  // One episode entry: the hero's tag, its caption and All episodes; no episode box on the page.
-  if (document.querySelector(".listen-box, [data-listen='episode']")) out.push("the front page still has an episode box");
+  // One episode entry: the hero's tag; no box, no caption, no voice line, no update line, no All episodes link.
+  if (document.querySelector(".listen-box, [data-listen='episode'], .otto-cap, .otto-by, .otto-more, .updated-line")) out.push("the front page still has an episode box, caption, voice line or update line");
   if (document.querySelectorAll("[data-listen-tag='episode']").length !== 1) out.push("not exactly one episode tag on the front page");
-  const cap = slot.querySelector(".otto-cap"), by = slot.querySelector(".otto-by"), more = slot.querySelector(".otto-more");
-  if (!cap || !cap.textContent.trim()) out.push("the hero tag has no episode caption");
-  if (!by || /Qwen|Otto/.test(by.textContent)) out.push("the hero repeats the voice line (the player and /listen/ say the voice is an AI)");
-  if (cap && /·.*·/.test(cap.textContent)) out.push("the hero caption names a part");
-  if (!more || !more.getAttribute("href").endsWith("/listen/")) out.push("the hero lacks the All episodes link");
-  for (const el of [slot.querySelector(".otto-tag"), more, cap, by]) {
-    if (!el) continue;
-    const q = el.getBoundingClientRect();
-    if (q.right > innerWidth + 0.5 || q.left < -0.5) out.push("the hero's episode entry runs off the screen: " + el.className);
-  }
-  if (cap && by && cap.getBoundingClientRect().bottom > by.getBoundingClientRect().top + 1) out.push("the caption crowds the All episodes link");
+  if (!/Latest|Neueste|Dernier|最新/.test(slot.textContent)) out.push("the hero tag does not say it plays the latest episode: " + slot.textContent.trim());
+  if (/Today|Heute|aujourd|今天/i.test(hero.querySelector(".mast-text").textContent)) out.push("the hero says 'today' (the hero tag is the episode line)");
   slot.scrollIntoView({block: "start"});
   const tagEl = slot.querySelector(".otto-tag");
   const t = tagEl.getBoundingClientRect(), topEl = document.elementFromPoint(t.left + t.width / 2, t.top + t.height / 2);
   if (!topEl || !tagEl.contains(topEl)) out.push("the hero's Listen tag button is covered");
-  const r = slot.getBoundingClientRect(), l = line.getBoundingClientRect();
+  if (t.right > innerWidth + 0.5 || t.left < -0.5) out.push("the hero's tag runs off the screen");
+  const r = slot.getBoundingClientRect(), purpose = hero.querySelector(".purpose").getBoundingClientRect();
   if (r.width < 40 || r.height < 36) out.push("the hero's Listen tag is too small");
-  const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-  if (!top || !slot.contains(top)) out.push("the hero's Listen tag is covered");
-  const overlap = r.left < l.right - 1 && r.right > l.left + 1 && r.top < l.bottom - 1 && r.bottom > l.top + 1;
-  if (overlap) out.push("the hero's Listen tag overlaps the update line");
-  if (phone && r.top < l.bottom - 1) out.push("on a phone the Listen tag is not under the hero text");
-  if (hero.querySelector("details, .updated-more")) out.push("the change list is still in the hero");
-  const foot = document.querySelector("main #changed-when details.updated-more");
-  if (!foot) out.push("no change list at the foot of the page");
-  else if (foot.open) out.push("the change list is open by default");
-  else if (!foot.querySelector("li")) out.push("the change list is empty");
+  if (r.top < purpose.bottom - 1) out.push("the hero's tag is not under the purpose");
+  if (hero.querySelector("details, .updated-more")) out.push("the change list is in the hero");
+  const foot = document.querySelector("main #changed-when");
+  const details = foot && foot.querySelector("details.updated-more");
+  if (!details) out.push("no change list at the foot of the page");
+  else if (details.open) out.push("the change list is open by default");
+  else if (!details.querySelector("li")) out.push("the change list is empty");
+  if (foot && document.querySelector("main").lastElementChild !== foot) out.push("the change list is not the last section of the front page");
+  const stamp = document.querySelector(".topbar-upd");
+  if (!stamp || stamp.tagName !== "A" || stamp.getAttribute("href") !== "#changed-when") out.push("the top bar's stamp is not the link to the change list");
   const box = document.querySelector(".panels .box-front");
   if (wide) {
     const b = box.getBoundingClientRect(), p = document.querySelector(".panels").getBoundingClientRect();
@@ -1269,7 +1256,7 @@ BAR = """(mobile) => {
   if (!bar || !tools) return ['no top bar'];
   if (langs.length !== 4) out.push('language links: ' + langs.length);
   if (langs.filter(a => a.getAttribute('aria-current') === 'page').length !== 1) out.push('aria-current on the language links');
-  const upd = [...document.querySelectorAll('.topbar-upd span')].find(e => getComputedStyle(e).display !== 'none');
+  const upd = [...document.querySelectorAll('.topbar-upd time span')].find(e => getComputedStyle(e).display !== 'none');
   if (!upd || !/\\d/.test(upd.textContent)) out.push('last updated missing');
   if (!toggle || getComputedStyle(toggle).display === 'none') out.push('theme switch missing');
   const short = innerHeight <= 520;
@@ -1285,7 +1272,7 @@ BAR = """(mobile) => {
   }
   const tops = new Set([...langs, toggle].filter(Boolean).map(el => Math.round(el.getBoundingClientRect().top)));
   if (tops.size > 1) out.push('the tools wrap');
-  if (document.querySelector('.topbar-upd') && document.querySelector('.topbar-upd').getBoundingClientRect().height > 20) out.push('the updated stamp wraps');
+  if (document.querySelector('.topbar-upd time') && document.querySelector('.topbar-upd time').getBoundingClientRect().height > 20) out.push('the updated stamp wraps');
   if (tools.getBoundingClientRect().right > innerWidth + 0.5) out.push('the tools run off the right edge');
   if (document.documentElement.scrollWidth > innerWidth) out.push('sideways scroll');
   const b = bar.getBoundingClientRect();
@@ -1299,7 +1286,7 @@ BAR = """(mobile) => {
 }"""
 
 # The URLs on which anchors are checked: the target must land below the bar, not under it.
-ANCHORS = ("/timeline/#2026-07", "/#main")
+ANCHORS = ("/timeline/#2026-07", "/#main", "/#changed-when")
 
 
 def bar_sweep(pw: Playwright, base: str, urls: list[str]) -> int:
@@ -1340,6 +1327,193 @@ def bar_sweep(pw: Playwright, base: str, urls: list[str]) -> int:
     return errors
 
 
+# Runs in the page: what the declutter design promises about one page, fresh from the load. `lang` is the page's.
+DECLUTTER_PROBE = r"""
+([path, lang, phone]) => {
+  const out = [];
+  const visible = (el) => {
+    const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && !el.closest("[hidden], dialog:not([open])");
+  };
+  const shown = (sel) => [...document.querySelectorAll(sel)].filter(visible);
+  // What was removed stays removed.
+  if (document.querySelector(".listen-box, .ringbtn, .otto-cap, .otto-by, .otto-more, .updated-line")) out.push("a retired element is back (listen box, ring button, caption, voice line, update line)");
+  // One trigger per audio key outside the bar and the player: a tag, nothing else.
+  const keys = {};
+  for (const slot of shown("[data-listen-tag]")) {
+    const k = slot.dataset.listenTag + "@" + (slot.dataset.listenDate || "");
+    keys[k] = (keys[k] || 0) + 1;
+  }
+  for (const [k, n] of Object.entries(keys)) if (n > 1) out.push("more than one visible trigger for " + k);
+  // The voice's model: in the player, on Listen and About, nowhere else.
+  const text = document.body.innerText;
+  const spoken = /\/(about|listen)\/$/.test(path);
+  if (/Qwen/.test(text) && !spoken) out.push("the voice's model is named outside the player, Listen and About");
+  if (/\/about\/$/.test(path) && !/Qwen/.test(text)) out.push("About does not name the voice's model");
+  // A chip is a link or a button: what is neither is text or a stamp.
+  for (const c of shown(".chip")) if (!["A", "BUTTON"].includes(c.tagName)) out.push("a chip that is not a link: " + c.textContent.trim().slice(0, 30));
+  // No date twice in the first screen, the top bar, the bar at the foot and the player aside.
+  const dates = lang === "zh" ? /\d{4}年\d{1,2}月\d{1,2}日/g : /\b\d{1,2}\.? [^\d\s,.]+\.? \d{4}\b/g;
+  const seen = {}, walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), range = document.createRange();
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    const el = n.parentElement;
+    if (!n.textContent.trim() || !visible(el) || el.closest(".topbar, .topbar-tools, .dock, dialog, script, style, .consent")) continue;
+    range.selectNodeContents(n);
+    const r = range.getBoundingClientRect();
+    if (r.bottom <= 0 || r.top >= innerHeight) continue;
+    for (const m of n.textContent.matchAll(dates)) seen[m[0]] = (seen[m[0]] || 0) + 1;
+  }
+  for (const [d, n] of Object.entries(seen)) if (n > 1) out.push("the date " + d + " is on the first screen " + n + " times");
+  // Author weight, where an author and Otto share a row (a teaser, an article's head).
+  for (const row of shown(".entry-by, .post-head")) {
+    const tag = row.querySelector(".otto-slot:not([hidden]) .otto-tag"), by = row.querySelector(".byline-link");
+    if (!tag || !by || !visible(tag) || !visible(by)) continue;
+    const face = by.querySelector(".by-face"), otto = tag.querySelector(".otto-face"), label = tag.querySelector(".otto-say b");
+    const fs = (el) => parseFloat(getComputedStyle(el).fontSize);
+    if (!face || face.getBoundingClientRect().width < otto.getBoundingClientRect().width) out.push("author portrait narrower than Otto's face");
+    if (fs(by.querySelector(".author")) < 1.2 * fs(label)) out.push("author name under 1.2 times the tag's label");
+    if (by.getBoundingClientRect().height < tag.getBoundingClientRect().height - 0.5) out.push("author row shorter than the tag");
+    const a = by.getBoundingClientRect(), t = tag.getBoundingClientRect();
+    if (!(a.bottom <= t.top + 1 || a.left < t.left)) out.push("the author does not come first");
+  }
+  // The tag's words stay on one line and on the screen.
+  for (const slot of shown(".otto-slot")) {
+    for (const part of slot.querySelectorAll(".otto-say b, .otto-meta")) {
+      if (part.textContent.trim() && part.getClientRects().length !== 1) out.push("the tag's text wraps: " + slot.textContent.trim());
+    }
+    const q = slot.querySelector(".otto-tag").getBoundingClientRect();
+    if (q.right > innerWidth + 0.5 || q.left < -0.5) out.push("the tag runs off the screen");
+  }
+  // The player's state on a fresh load: the bar offers on a phone and is not there on a wide screen; nothing is open.
+  const dock = document.querySelector(".dock");
+  const bar = dock && visible(dock);
+  if (phone && !(bar && dock.dataset.state === "idle")) out.push("a phone's fresh load has no idle bar");
+  if (!phone && bar) out.push("a wide screen's fresh load shows a bar");
+  if (document.querySelector("dialog.sheet[open]")) out.push("the player is open on a fresh load");
+  return out;
+}
+"""
+DECLUTTER_PAGES = ("/", "/no-lock-named/", "/worry-or-sweep/", "/timeline/", "/listen/", "/about/")
+
+
+def declutter_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:  # noqa: C901, PLR0915
+    """The declutter design: one trigger per audio, said once, author first.
+
+    Phone (Chromium, touch) and wide, fresh storage, every language: the probe above on each page type; the nav
+    and the tags at 320; the stamps on Worry or Sweep; the status line of the timeline; a part's tag.
+    """
+    problems: list[str] = []
+    i18n = json.loads((ROOT / "i18n.json").read_text(encoding="utf-8"))
+    browser = pw.chromium.launch()
+
+    def new(phone: bool, width: int = 390):  # noqa: ANN202
+        if phone:
+            return browser.new_context(viewport={"width": width, "height": 844}, has_touch=True, is_mobile=True)
+        return browser.new_context(viewport={"width": 1280, "height": 900})
+
+    try:
+        for lang in langs:
+            code = lang.strip("/") or "en"
+            for phone in (True, False):
+                ctx = new(phone)
+                page = ctx.new_page()
+                page.set_default_timeout(15000)
+                page.on("pageerror", lambda e, lang=lang: problems.append(f"{lang}/ declutter: script error: {str(e)[:200]}"))
+                for path in DECLUTTER_PAGES:
+                    page.goto(f"{base}{lang}{path}", wait_until="load")
+                    page.wait_for_selector(".dock:not([hidden])", state="attached")
+                    if path not in ("/about/",):
+                        page.wait_for_selector(".otto-slot:not([hidden]), .eps", state="attached")
+                    page.wait_for_timeout(150)
+                    where = f"{lang}{path} {'phone' if phone else 'wide'}"
+                    for p in page.evaluate(DECLUTTER_PROBE, [f"{lang}{path}", code, phone]):
+                        problems.append(f"{where}: {p}")
+                    if path == "/worry-or-sweep/":
+                        stamps = page.locator(".wos-verdict .stamp").count()
+                        dated = page.evaluate("[...document.querySelectorAll('.wos-edition')].map(e => [e.querySelector('.otto-slot').dataset.listenDate, e.querySelectorAll('.otto-slot:not([hidden])').length])")
+                        have = {x["date"] for x in audio_manifest()["editions"]}  # type: ignore[union-attr]
+                        if not stamps or page.locator(".wos-verdict .chip").count():
+                            problems.append(f"{where}: the verdicts are not stamps")
+                        if [(day in have) * 1 for day, _ in dated] != [n for _, n in dated]:
+                            problems.append(f"{where}: a tag per edition with audio and none without: {dated}")
+                    if path == "/timeline/":
+                        status = page.locator(".tl-scan p.meta").inner_text()
+                        found = re.findall(r"\d{4}年\d{1,2}月\d{1,2}日" if code == "zh" else r"\d{1,2}\.? [^\d\s,.]+\.? \d{4}", status)
+                        if len(found) != len(set(found)):
+                            problems.append(f"{where}: the status line says a date twice: {status[:80]}")
+                        if not page.locator(".tl-scan .otto-slot:not([hidden])").count():
+                            problems.append(f"{where}: no tag on the timeline's status row")
+                        elif not re.search(i18n[code]["listen_new_entries"], page.locator(".tl-scan .otto-slot").inner_text(), re.IGNORECASE):
+                            problems.append(f"{where}: the timeline's tag does not say new entries")
+                    if path == "/listen/":
+                        if page.locator(".ep-chip, .ep-inside, .listen-box").count() or page.get_by_text(i18n[code]["listen_parts"], exact=False).count() < 1:
+                            problems.append(f"{where}: Listen still has chips or lost its parts")
+                        if page.evaluate("document.querySelectorAll('.ep details').length") != page.evaluate("document.querySelectorAll('.ep').length"):
+                            problems.append(f"{where}: an episode has more than its parts to open")
+                        if not any(word in i18n[code]["listen_by"] for word in ("AI", "KI", "IA", "人工智能")):
+                            problems.append(f"{where}: the credit does not say AI")
+                        if page.locator(".listen-by").count() != 1:
+                            problems.append(f"{where}: the credit line is not there exactly once")
+                        if any(word in i18n[code]["listen_intro"] for word in ("AI", "KI", "IA", "人工智能")):
+                            problems.append(f"{where}: the intro says the voice is an AI again")
+                    if path == "/" and phone:
+                        stamp = page.locator(".topbar-upd")
+                        stamp.click()
+                        page.wait_for_function("() => document.querySelector('#changed-when details').open")
+                        page.wait_for_timeout(80)
+                        got = page.evaluate("() => [document.getElementById('changed-when').getBoundingClientRect().top, document.querySelector('.topbar-tools').getBoundingClientRect().bottom]")
+                        if got[0] < got[1] - 1:
+                            problems.append(f"{where}: the change list lands under the top bar {got}")
+                        page.goto(f"{base}{lang}/", wait_until="load")
+                ctx.close()
+            # The voice's model is named only in the player, on Listen and on About, whatever the page.
+            ctx = new(True)
+            page = ctx.new_page()
+            for path in ("/precision-and-recall/", "/team/", "/p-doom/", "/letters/", "/tags/"):
+                page.goto(f"{base}{lang}{path}", wait_until="load")
+                if page.evaluate("/Qwen/.test(document.body.innerText)"):
+                    problems.append(f"{lang}{path}: the voice's model is named outside the player, Listen and About")
+            ctx.close()
+            # A part's tag: the day's episode, near the part's start, the full player open, the captions on.
+            ctx = new(True)
+            page = ctx.new_page()
+            page.set_default_timeout(15000)
+            page.goto(f"{base}{lang}/", wait_until="load")
+            page.wait_for_selector("[data-listen-tag='timeline']:not([hidden])")
+            page.locator("[data-listen-tag='timeline'] .otto-tag").tap()
+            page.wait_for_function(PLAYING)
+            page.wait_for_selector("dialog.sheet[open]")
+            at = page.evaluate(f"[{AUDIO}.currentSrc, {AUDIO}.currentTime]")
+            if "episode=2026-12-05" not in at[0] or not TIMELINE_AT - 1 <= at[1] <= TIMELINE_AT + 12:
+                problems.append(f"{lang}/ part tag: not the episode near the part's start: {at}")
+            if page.locator(".cc-btn").get_attribute("aria-pressed") != "true":
+                problems.append(f"{lang}/ part tag: the captions are not on")
+            ctx.close()
+            # 320 wide: the nav in two rows with Listen in it, every tag's words on one line.
+            ctx = new(True, 320)
+            page = ctx.new_page()
+            page.set_default_timeout(15000)
+            for path in DECLUTTER_PAGES[:5]:
+                page.goto(f"{base}{lang}{path}", wait_until="load")
+                page.wait_for_selector(".dock:not([hidden])", state="attached")
+                page.wait_for_timeout(200)
+                rows = page.evaluate("[...new Set([...document.querySelectorAll('nav.sitenav a')].map(a => Math.round(a.getBoundingClientRect().top / 10)))].length")
+                names = page.evaluate("[...document.querySelectorAll('nav.sitenav a')].map(a => a.textContent.trim())")
+                if rows > 2 or i18n[code]["listen_title"] not in names:
+                    problems.append(f"{lang}{path} 320: the nav is {rows} rows or lacks {i18n[code]['listen_title']}: {names}")
+                for p in page.evaluate(DECLUTTER_PROBE, [f"{lang}{path}", code, True]):
+                    if "wraps" in p or "off the screen" in p:
+                        problems.append(f"{lang}{path} 320: {p}")
+            ctx.close()
+    except PlaywrightError as error:
+        problems.append(f"declutter sweep stuck: {str(error).splitlines()[0][:200]}")
+    browser.close()
+    for problem in problems:
+        sys.stdout.write(problem + "\n")
+    sys.stdout.write(f"declutter: one trigger per audio, said once, author first, {len(problems)} problems\n")
+    return len(problems)
+
+
 def serve() -> tuple[http.server.ThreadingHTTPServer, str]:
     """Serve the repository root on a free local port."""
     handler = functools.partial(Quiet, directory=str(ROOT))
@@ -1356,6 +1530,7 @@ def main() -> int:
     ap.add_argument("--only")
     ap.add_argument("--lang")
     ap.add_argument("--listen", action="store_true")
+    ap.add_argument("--declutter", action="store_true", help="only the declutter sweep (one trigger per audio)")
     args = ap.parse_args()
     widths = (375, 1280) if args.quick else WIDTHS
     themes = ("light",) if args.quick else THEMES
@@ -1366,6 +1541,11 @@ def main() -> int:
     errors = warnings = 0
     try:
         with sync_playwright() as pw:
+            if args.declutter:
+                errors += declutter_sweep(pw, base, langs)
+                return 1 if errors else 0
+            if not (args.only or args.listen or args.quick):
+                errors += declutter_sweep(pw, base, langs)
             if not (args.only or args.lang or args.quick):
                 errors += listen_sweep(pw, base)
             if not (args.only or args.listen or args.quick):

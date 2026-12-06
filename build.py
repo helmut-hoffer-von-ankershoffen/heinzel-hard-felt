@@ -511,7 +511,7 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
     return f"""<div class="topbar">
   <p class="greeting">{esc(t["signoff"])}</p>
   <div class="topbar-tools">
-    {topbar_updated(ctx)}
+    {topbar_updated(ctx, home=home)}
     {switch(ctx, rest)}
     <button class="theme-switch" type="button" aria-label="{esc(t["theme_switch"])}">{THEME_ICON}</button>
   </div>
@@ -526,7 +526,7 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
       <a class="experiment chip" href="{pre}/about/">{esc(t["experiment"])}</a>
       <{tag} class="masthead-title"><a href="{pre}/">{WORDMARK}</a></{tag}>
       {purpose}
-      {updated_line(ctx, home=home)}
+      {hero_listen(ctx) if home else ""}
     </div>
   </div>
   <div class="sitebar">
@@ -750,7 +750,7 @@ def lead(ctx: Ctx, p: Post) -> str:
     <time class="meta" datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time>{chips(ctx, p.tags)}
     {judges_means(p.slug)}</p>
   <h2 class="lead-title"><a href="{p.path(ctx.lang)}">{esc(v.title)}</a></h2>
-  <div class="entry-by lead-by"><p class="byline">{author_link(ctx, p, v.author, marks(p))}</p>{otto_tag(ctx, p.slug)}</div>
+  <div class="entry-by lead-by"><p class="byline">{author_link(ctx, p, v.author, marks(p), beside_otto=True)}</p>{otto_tag(ctx, p.slug)}</div>
   <a class="lead-picture" href="{p.path(ctx.lang)}" tabindex="-1" aria-hidden="true">
     {picture(p, v.hero_alt, "hero-picture", "(min-width: 1100px) 1040px, 100vw")}</a>
   <div class="lead-text">
@@ -783,7 +783,7 @@ def card(ctx: Ctx, p: Post) -> str:
     <time class="meta" datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time>
     <h3 class="card-title"><a href="{p.path(ctx.lang)}">{esc(v.title)}</a></h3>
     <p class="card-desc">{esc(v.description)}</p>
-    <div class="entry-by"><p class="entry-author">{author_link(ctx, p, v.author, marks(p))}</p>{otto_tag(ctx, p.slug)}</div>
+    <div class="entry-by"><p class="entry-author">{author_link(ctx, p, v.author, marks(p), beside_otto=True)}</p>{otto_tag(ctx, p.slug)}</div>
     <div class="entry-meta">{chips(ctx, p.tags)}{judges_means(p.slug)}</div>
   </li>"""
 
@@ -802,10 +802,10 @@ def wos_band(ctx: Ctx) -> str:
     {doom_block(ctx, large=False)}
   </div>
   <div class="wos-band-main">
-    <h2 class="frame-head wos-head" id="wos-band-head">{crab_avatar(ctx, 30)}
+    <div class="head-row"><h2 class="frame-head wos-head" id="wos-band-head">{crab_avatar(ctx, 30)}
       <a href="{pre}/worry-or-sweep/">{esc(t["worry_title"])}</a>
       <span class="meta">{long_date(date.fromisoformat(ed["date"]), ctx.lang)}</span></h2>
-    {otto_tag(ctx, "worry-or-sweep")}
+    {otto_tag(ctx, "worry-or-sweep")}</div>
     <p class="wos-intro">{esc(tr(ed["intro"], ctx.lang))}</p>
     {wos_rows(ctx, ed)}
     <p class="box-links"><a href="{team_href(ctx, "the-crab")}">{esc(t["wos_by"])}</a> ·
@@ -988,10 +988,13 @@ def team_href(ctx: Ctx, slug: str) -> str:
     return f"{prefix(ctx.lang)}/team/{slug}/"
 
 
-def author_link(ctx: Ctx, p: Post, text: str, mark: str = "") -> str:
-    """The byline: the author's felt mark and name, linked to the author's page when there is one."""
-    inner = f'{mark}<span class="author">{esc(text)}</span>'
-    if p.author_slug in AUTHORS:
+def author_link(ctx: Ctx, p: Post, text: str, mark: str = "", *, beside_otto: bool = False) -> str:
+    """The byline: the author's felt mark and name, linked to the author's page when there is one. Where Otto's tag
+    shares the row (`beside_otto`) the mark is the felt portrait, 40 px against his 36."""
+    a = AUTHORS.get(p.author_slug)
+    face = f'<span class="by-face">{portrait(a, 40)}</span>' if a and beside_otto else mark
+    inner = f'{face}<span class="author">{esc(text)}</span>'
+    if a:
         return f'<a class="byline-link" href="{team_href(ctx, p.author_slug)}">{inner}</a>'
     return inner
 
@@ -1199,7 +1202,7 @@ def wos_rows(ctx: Ctx, edition: dict[str, object], limit: int = 0) -> str:
             f"{long_date(date.fromisoformat(e['date']), ctx.lang)}</span>"
             f'<a class="wos-headline" href="{esc(e["url"])}" rel="noopener"'
             f"{' lang="en"' if ctx.lang == 'en' else ''}>{said(e['headline'], ctx)}</a>"
-            f'<span class="wos-verdict">{crab_avatar(ctx, 26)}<span class="chip">{esc(verdict)}</span></span>'
+            f'<span class="wos-verdict">{crab_avatar(ctx, 26)}<span class="stamp">{esc(verdict)}</span></span>'
             f'<span class="wos-line">{esc(tr(e["line"], ctx.lang))}</span></li>'
         )
     return f'<ol class="wos">{"".join(rows)}</ol>'
@@ -1209,14 +1212,14 @@ def wos_page(ctx: Ctx) -> str:
     """Every edition of Worry or Sweep, newest first."""
     t = ctx.t
     editions = "".join(
-        f'<section class="wos-edition"><h2>{long_date(date.fromisoformat(ed["date"]), ctx.lang)}</h2>'
+        f'<section class="wos-edition"><div class="head-row"><h2>{long_date(date.fromisoformat(ed["date"]), ctx.lang)}</h2>'
+        f'{otto_tag(ctx, "worry-or-sweep", date=ed["date"])}</div>'
         f'<p class="wos-intro">{esc(tr(ed["intro"], ctx.lang))}</p>{wos_rows(ctx, ed)}'
         f'<p class="meta"><a href="{team_href(ctx, "the-crab")}">{esc(t["wos_by"])}</a> · '
         f'<a href="{prefix(ctx.lang)}/sources/">{esc(t["sources_title"])}</a></p></section>'
         for ed in dated.newest_first(WOS, key=lambda e: e["date"])
     )
-    header = f"""{listen_box(ctx, "worry-or-sweep")}
-<figure class="hero crab-hero"><picture><source type="image/webp"
+    header = f"""<figure class="hero crab-hero"><picture><source type="image/webp"
   srcset="/images/crab-at-work-800.webp 800w, /images/crab-at-work-1360.webp 1360w"
   sizes="(min-width: 1100px) 1040px, 100vw">
   <img src="/images/crab-at-work-1360.jpg" width="1360" height="768" alt="{esc(t["crab_alt"])}"></picture>
@@ -1587,8 +1590,9 @@ def short_day(d: date, lang: str, *, year: bool) -> str:
     return f"{d.day}{dot} {month}" + (f" {d.year}" if year else "")
 
 
-def topbar_updated(ctx: Ctx) -> str:
-    """The top bar's short 'Updated 6 Dec 2026, 11:38' (the front page's value); on a phone without the label and year."""
+def topbar_updated(ctx: Ctx, *, home: bool) -> str:
+    """The top bar's short 'Updated 6 Dec 2026, 11:38' (the front page's value; on a phone without the label and year),
+    a link to the change list at the foot of the front page."""
     last = last_change()
     if not last:
         return ""
@@ -1597,9 +1601,10 @@ def topbar_updated(ctx: Ctx) -> str:
     comma = "" if ctx.lang == "zh" or not at else ","
     full = ctx.t["upd_short"].replace("{when}", f"{short_day(stamp.day, ctx.lang, year=True)}{comma}{at}")
     short = f"{short_day(stamp.day, ctx.lang, year=False)}{comma}{at}"
+    href = "" if home else prefix(ctx.lang) + "/"
     return (
-        f'<time class="topbar-upd" datetime="{stamp.iso()}"><span class="u-long">{esc(full)}</span>'
-        f'<span class="u-short">{esc(short)}</span></time>'
+        f'<a class="topbar-upd" href="{href}#changed-when"><time datetime="{stamp.iso()}"><span class="u-long">{esc(full)}'
+        f'</span><span class="u-short">{esc(short)}</span></time></a>'
     )
 
 
@@ -1616,20 +1621,6 @@ def site_part(ctx: Ctx, key: str) -> tuple[str, str]:
         "corrections": (t["corrections"], f"{pre}/corrections/"),
         "judging": (t["pr_title"], f"{pre}/precision-and-recall/"),
     }[key]
-
-
-def updated_line(ctx: Ctx, *, home: bool) -> str:
-    """The header's line: when the blog last changed and what. The front page's hero keeps only the jump to what
-    changed when, and Otto's tag: the fixed top bar says when."""
-    if home:
-        jump = f'<a href="#changed-when">{esc(ctx.t["upd_more"])} ↓</a>'
-        return f'<div class="updated"><p class="updated-line">{jump}</p>{hero_listen(ctx)}</div>'
-    last = last_change()
-    if not last:
-        return ""
-    name, href = site_part(ctx, last[0])
-    line = ctx.t["upd_line"].replace("{when}", when(ctx, last[1])).replace("{what}", f'<a href="{href}">{esc(name)}</a>')
-    return f'<div class="updated"><p class="updated-line">{line}</p></div>'
 
 
 def updated_more(ctx: Ctx) -> str:
@@ -1649,22 +1640,30 @@ def updated_more(ctx: Ctx) -> str:
 
 
 def scan_status(ctx: Ctx) -> str:
-    """'Last scanned: … · Latest event: … · n events', from data/timeline-meta.yaml, which the evening run writes."""
+    """'Last scanned / latest event / last changed: 6 December 2026 · 40 events', with the dates that are the same said
+    once, from data/timeline-meta.yaml, which the evening run writes; the reader's tag for the new entries is on its row."""
     t, pre = ctx.t, prefix(ctx.lang)
     if not TIMELINE.events:
         return ""
-    scanned = date.fromisoformat(TIMELINE_META["last_scanned"])
-    latest = TIMELINE.events[-1].date
-    line = t["tl_status"].format(
-        scan=long_date(scanned, ctx.lang), latest=long_date(latest, ctx.lang), n=len(TIMELINE.events)
-    )
-    nothing = f' <span class="tl-nothing">{esc(t["tl_scan_nothing"])}</span>' if TIMELINE_META.get("added") == 0 else ""
     changed = stamps().get("timeline_changed")
-    if changed:
-        line += " · " + t["tl_changed"].format(date=long_date(changed.day, ctx.lang))
+    found = [
+        (t["tl_lbl_scan"], date.fromisoformat(TIMELINE_META["last_scanned"])),
+        (t["tl_lbl_latest"], TIMELINE.events[-1].date),
+    ] + ([(t["tl_lbl_changed"], changed.day)] if changed else [])
+    groups: dict[date, list[str]] = {}
+    for label, day in found:
+        groups.setdefault(day, []).append(label)
+    parts = [
+        f"{' / '.join(x if i == 0 or ctx.lang == 'zh' else x[:1].lower() + x[1:] for i, x in enumerate(labels))}: "
+        f"{long_date(day, ctx.lang)}"
+        for day, labels in groups.items()
+    ]
+    parts.append(t["tl_events"].format(n=len(TIMELINE.events)))
+    nothing = f' <span class="tl-nothing">{esc(t["tl_scan_nothing"])}</span>' if TIMELINE_META.get("added") == 0 else ""
     return (
-        f'<p class="tl-scan meta">{keeper(ctx, 18, "cp-inline")} {esc(line)}{nothing} · {esc(t["cp_kept_by"])} · '
-        f'<a href="{pre}/sources/">{esc(t["tl_sources_link"])} →</a></p>'
+        f'<div class="tl-scan"><p class="meta">{keeper(ctx, 18, "cp-inline")} {esc(" · ".join(parts))}{nothing} · '
+        f'{esc(t["cp_kept_by"])} · <a href="{pre}/sources/">{esc(t["tl_sources_link"])} →</a></p>'
+        f'{otto_tag(ctx, "timeline")}</div>'
     )
 
 
@@ -1714,7 +1713,6 @@ def timeline_page(ctx: Ctx) -> str:
   <p class="standfirst">{esc(t["tl_intro"])}</p>
   <div class="stitch" aria-hidden="true"></div>
 </header>
-{listen_box(ctx, "timeline")}
 {inner}
 </main>
 <script src="/timeline.js?v={file_version("timeline.js")}" defer></script>"""
@@ -1783,12 +1781,12 @@ def post_page(ctx: Ctx, p: Post) -> str:
 <article class="post">
   <header class="post-head">
     <h1 class="post-title">{esc(v.title)}</h1>
-    <p class="byline">{author_link(ctx, p, v.author, marks(p))}</p>
+    <p class="byline">{author_link(ctx, p, v.author, marks(p), beside_otto=True)}</p>
     <p class="affiliation">{esc(v.byline)}</p>
+    {otto_tag(ctx, p.slug, cls=" post-tag")}
     <p class="post-meta"><time class="meta" datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time></p>
     {chips(ctx, p.tags)}
   </header>
-  {listen_box(ctx, p.slug)}
   <figure class="hero">
     {picture(p, v.hero_alt, "hero-picture", "(min-width: 1100px) 1040px, 100vw")}
     <figcaption>{esc(v.hero_caption)}</figcaption>
@@ -2093,48 +2091,30 @@ def listen_credit(ctx: Ctx) -> str:
     return line.replace("\0", name)
 
 
-def otto_tag(ctx: Ctx, what: str) -> str:
-    """Otto's speech tag on a teaser: plays that item where it stands. Hidden until listen.js finds its audio."""
+def otto_tag(ctx: Ctx, what: str, *, date: str = "", cls: str = "") -> str:
+    """Otto's speech tag: the one trigger of a page's audio. It plays that item where it stands (`what` is a part's id,
+    or "episode" for the newest episode; `date` pins an edition). Hidden until listen.js finds its audio, so a day
+    without audio has no tag and no placeholder."""
+    day = f' data-listen-date="{esc(date)}"' if date else ""
     return (
-        f'<p class="otto-slot" data-listen-tag="{esc(what)}" hidden><button class="otto-tag" type="button">'
+        f'<p class="otto-slot{cls}" data-listen-tag="{esc(what)}"{day} hidden><button class="otto-tag" type="button">'
         f'{reader_face(36)}<span class="otto-say">{PLAY_PAUSE}<b></b><span class="otto-meta"></span><i></i></span>'
         f"</button></p>"
     )
 
 
 def hero_listen(ctx: Ctx) -> str:
-    """The front page's one way to the newest episode: Otto's tag, which episode it plays, all episodes (the player says the voice is an AI).
+    """The front page's one way to the newest episode: Otto's tag, 'Latest episode · 9 min'. The voice credit and all
+    episodes are in the player and on Listen."""
+    return otto_tag(ctx, "episode", cls=" otto-hero")
 
-    Hidden until listen.js finds the audio; the tag is the same one the teasers carry, so it shows the playing state.
-    """
-    more = f'<a class="otto-more" href="{prefix(ctx.lang)}/listen/">{esc(ctx.t["listen_all"])} →</a>'
+
+def listen_index(ctx: Ctx) -> str:
+    """The Listen page's list of episodes, and the one credit line; listen.js fills in the episodes."""
+    face = f'<a class="listen-face" href="{team_href(ctx, READER)}">{portrait(AUTHORS[READER], 48)}</a>'
     return (
-        '<div class="otto-slot otto-hero" data-listen-tag="episode" hidden><div class="otto-row">'
-        f'<button class="otto-tag" type="button">{reader_face(36)}<span class="otto-say">{PLAY_PAUSE}<b></b>'
-        '<span class="otto-meta"></span><i></i></span></button><p class="otto-cap"></p></div>'
-        f'<p class="otto-by">{more}</p></div>'
-    )
-
-
-def listen_box(ctx: Ctx, what: str) -> str:
-    """A page's own audio: "episode" (the newest), a part's id, or "all". Hidden until listen.js finds the audio.
-
-    The box is a trigger that shows its state: Otto's face is the button, with the thread wound round it. Scrubbing,
-    skipping and speed live in the one player at the foot (listen_dock).
-    """
-    t = ctx.t
-    credit = f'<p>{listen_credit(ctx)}</p>'
-    if what == "all":
-        face = f'<a class="listen-face" href="{team_href(ctx, READER)}">{portrait(AUTHORS[READER], 48)}</a>'
-        return f'<div class="listen-box listen-all" data-listen="all" hidden><div class="listen-by">{face}{credit}</div></div>'
-    more = f'<a class="listen-more" href="{prefix(ctx.lang)}/listen/">{esc(t["listen_all"])} →</a>'
-    return (
-        f'<div class="listen-box" data-listen="{esc(what)}" hidden><div class="lb-row">'
-        f'<button class="ringbtn" type="button">{reader_face(60)}<span class="badge">{PLAY_PAUSE}</span></button>'
-        f'<div class="lb-txt"><span class="pl-tag"></span><p class="lb-verb"><b></b></p><p class="lb-time"></p></div>'
-        f'<button class="gb lb-open" type="button" aria-label="{esc(t["listen_open"])}" hidden>{icon("up", line=True)}'
-        f"</button></div>"
-        f'<div class="listen-by">{more}</div></div>'
+        f'<div class="listen-index" data-listen="all" hidden><div class="listen-by">{face}'
+        f"<p>{listen_credit(ctx)}</p></div></div>"
     )
 
 
@@ -2145,8 +2125,8 @@ def listen_dock(ctx: Ctx) -> str:
     """
     t = ctx.t
     keys = (
-        "episode part parts text min reader aria minute minutes pause resume play loading error today open inside "
-        "episode_name article article_one articles no_article playing"
+        "part parts min reader aria minute minutes pause resume play loading error today open "
+        "episode_name article playing latest new_entries"
     ).split()
     strings = {key: t["listen_" + key] for key in keys} | {"name": str(AUTHORS[READER]["name"]), "site": TITLE}
     speeds = "".join(f'<option value="{s}"{" selected" if s == "1" else ""}>{s}×</option>' for s in SPEEDS)
@@ -2176,10 +2156,10 @@ def listen_dock(ctx: Ctx) -> str:
 </section>
 <dialog class="sheet" aria-label="{esc(t["listen_player"])}">
   <div class="sheet-in">
-    <div class="sheet-top"><span class="meta">{esc(t["listen_now"])}</span><button class="gb sheet-close" type="button"
+    <div class="sheet-top"><span class="pl-when"></span><button class="gb sheet-close" type="button"
       aria-label="{esc(t["listen_close"])}">{icon("down", line=True)}</button></div>
     <div class="pl" role="group" aria-label="{esc(t["listen_player"])}">
-      <div class="pl-head"><a class="pl-face" href="{team_href(ctx, READER)}">{reader_face(48, named=True)}</a><div class="pl-ttl"><span class="pl-tag"></span>
+      <div class="pl-head"><a class="pl-face" href="{team_href(ctx, READER)}">{reader_face(48, named=True)}</a><div class="pl-ttl">
         <p class="pl-part" aria-live="polite"><b></b></p></div></div>
       {panel}
       <div class="thread"><div class="knots" aria-hidden="true"></div><input type="range" min="0" max="100" value="0"
@@ -2197,7 +2177,7 @@ def listen_page(ctx: Ctx) -> str:
     """Every spoken episode, newest first; filled in by listen.js from /audio/latest.json."""
     t = ctx.t
     head = Head(t["listen_title"], t["listen_intro"], "/listen/", meta=t["listen_meta"])
-    return simple_page(ctx, head, t["listen_intro"], listen_box(ctx, "all"))
+    return simple_page(ctx, head, t["listen_intro"], listen_index(ctx))
 
 
 def simple_page(ctx: Ctx, head: Head, intro: str, inner: str) -> str:

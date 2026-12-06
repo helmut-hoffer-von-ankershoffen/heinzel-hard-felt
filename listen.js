@@ -1,5 +1,5 @@
 // Otto reads: one hidden <audio> for the whole page, so only one thing plays at a time. What exists is read from
-// /audio/latest.json; every trigger (Otto's speech tag on a teaser, a page's listen box, a row on /listen/) stays
+// /audio/latest.json; every trigger (Otto's speech tag on a teaser or under a title, a row on /listen/) stays
 // hidden until there is something to play, and no audio is fetched before somebody presses play. Triggers only
 // play, pause and show state; scrubbing, skipping and speed live in the full player the felt bar opens.
 // Everything from the manifest is set as text; progress reaches the stylesheet through --p (the CSP allows
@@ -32,7 +32,6 @@
   var state = "paused"; // of cur: loading, playing, paused, error
   var want = 0; // where to start once the file's length is known
   var painters = []; // one per trigger
-  var boxes = []; // the page's own listen boxes: {key, open}
   var offer = null; // what the idle bar offers
   var rate = 1;
   var knotted = null;
@@ -188,9 +187,10 @@
       });
     });
   }
-  // The newest edition that has what a box or tag asks for: "episode", or a part's id.
-  function find(editions, what) {
+  // The newest edition that has what a tag asks for: "episode", or a part's id; on a given day, when it names one.
+  function find(editions, what, day) {
     for (var i = 0; i < editions.length; i++) {
+      if (day && editions[i].date !== day) continue;
       var key = editions[i].date + "/" + what;
       if (items[key]) return key;
     }
@@ -339,7 +339,7 @@
     render();
     if (!shut) open();
   }
-  // What a tag, row or box asks for. A part plays inside its day's episode, at the part's start, and goes on with
+  // What a tag or row asks for. A part plays inside its day's episode, at the part's start, and goes on with
   // the next part when it ends; a part with no episode plays as its own file and stops.
   function play(key) {
     var sp = items[key] && span(key);
@@ -419,7 +419,7 @@
     line: dock.querySelector(".dk-cc"),
   };
   var pl = {
-    tag: sheet.querySelector(".pl-tag"), part: sheet.querySelector(".pl-part b"), range: sheet.querySelector("input"),
+    tag: sheet.querySelector(".pl-when"), part: sheet.querySelector(".pl-part b"), range: sheet.querySelector("input"),
     knots: sheet.querySelector(".knots"), cur: sheet.querySelector(".pl-cur"), rem: sheet.querySelector(".pl-rem"),
     play: sheet.querySelector(".pl-play"), select: sheet.querySelector("select"), thread: sheet.querySelector(".thread"),
   };
@@ -453,7 +453,7 @@
     render();
     // Browsers that do not focus a button on a tap have nowhere to return the focus to: give it to the bar.
     var at = document.activeElement;
-    var back = window.getComputedStyle(dock).display !== "none" ? dk.main : document.querySelector(".lb-open:not([hidden])");
+    var back = window.getComputedStyle(dock).display !== "none" ? dk.main : null;
     if (back && (!at || at === document.body || sheet.contains(at))) back.focus();
   });
   sheet.addEventListener("click", function (event) {
@@ -824,9 +824,6 @@
       paint();
     });
     root.classList.toggle("listen-active", !!cur);
-    boxes.forEach(function (box) {
-      box.open.hidden = !within(box.key);
-    });
     var shown = cur || offer;
     if (!shown) return;
     var it = items[shown], v = view(shown);
@@ -837,7 +834,7 @@
       text(dk.title, v.part || it.title);
       var line = v.state === "paused" ? T.resume + " · " + clock(v.t) : v.state === "playing"
         ? clock(v.t) + " · −" + clock(length(cur) - v.t) + (rate === 1 ? "" : " · " + rate + "×") : v.verb;
-      text(dk.sub, line + " · " + it.label);
+      text(dk.sub, line);
       attr(dk.main, "aria-label", T.open);
       attr(dk.play, "aria-label", v.aria);
       attr(dk.play, "aria-hidden", null);
@@ -874,39 +871,14 @@
   function tag(slot, key) {
     var button = slot.querySelector("button");
     var verb = button.querySelector("b"), meta = button.querySelector(".otto-meta");
-    var cap = slot.querySelector(".otto-cap"), it = items[key];
+    // What the tag says while idle: the front page's names the newest episode, the timeline's the new entries.
+    var idle = slot.dataset.listenTag === "episode" ? T.latest : slot.dataset.listenTag === "timeline" ? T.new_entries : T.part;
     trigger(button, key, function (v) {
-      text(verb, v.verb);
-      text(meta, v.state === "idle" ? v.meta : v.state === "paused" ? "· " + v.meta : "");
-      // A tag with a caption says which episode it plays and, once started, where it is in it.
-      if (!cap) return;
-      var live = v.state === "playing" || v.state === "paused";
-      if (live) text(meta, "· " + clock(v.t) + " / " + clock(length(key)));
-      text(cap, it.label);
+      text(verb, v.state === "idle" ? idle : v.verb);
+      text(meta, v.state === "idle" ? v.meta : v.state === "playing" || v.state === "paused" ? "· " + v.meta : "");
     });
     plain(button);
     slot.hidden = false;
-  }
-  function box(node, key) {
-    var it = items[key], button = node.querySelector(".ringbtn");
-    var verb = node.querySelector(".lb-verb b"), time = node.querySelector(".lb-time");
-    var entry = { key: key, open: node.querySelector(".lb-open") };
-    text(node.querySelector(".pl-tag"), it.label);
-    trigger(button, key, function (v) {
-      text(verb, v.state === "idle" ? (it.parts ? T.episode : T.part) : v.state === "paused" ? T.resume + " · " + clock(v.t) : v.verb);
-      text(time, v.state === "idle" ? mins(it.seconds) : clock(v.t) + " / " + clock(v.total));
-    });
-    entry.open.addEventListener("click", open);
-    plain(node);
-    boxes.push(entry);
-    node.hidden = false;
-  }
-  function chip(list, icon, label, none) {
-    var item = el("li"), mark = el("span", "chip ep-chip" + (none ? " none" : ""));
-    mark.appendChild(ic(icon, true));
-    mark.appendChild(document.createTextNode(label));
-    item.appendChild(mark);
-    list.appendChild(item);
   }
   function row(list, key, kind) {
     var it = items[key], item = el("li"), button = el("button");
@@ -945,17 +917,6 @@
       var parts = edition.parts.filter(function (p) {
         return p.kind !== "opening" && p.kind !== "closing" && items[edition.date + "/" + p.id];
       });
-      var articles = parts.filter(function (p) {
-        return p.kind === "article";
-      });
-      var inside = el("ul", "ep-inside");
-      inside.setAttribute("aria-label", T.inside);
-      if (articles.length) chip(inside, "page", articles.length === 1 ? T.article_one : fill(T.articles, { n: articles.length }));
-      else chip(inside, "page", T.no_article, true);
-      parts.forEach(function (p) {
-        if (p.kind !== "article") chip(inside, p.kind === "wos" ? "broom" : p.kind === "timeline" ? "line" : "page", p.title[lang]);
-      });
-      card.appendChild(inside);
       card.appendChild(now);
       var fold = el("details", "listen-fold");
       fold.open = index === 0;
@@ -966,14 +927,6 @@
       });
       fold.appendChild(toc);
       card.appendChild(fold);
-      var along = el("details", "listen-fold");
-      along.appendChild(el("summary", "", T.text));
-      edition.parts.forEach(function (p) {
-        ((edition.text[p.id] || {})[lang] || "").split("\n").forEach(function (line) {
-          if (line) along.appendChild(el("p", "", line));
-        });
-      });
-      card.appendChild(along);
       cards.appendChild(card);
     });
     plain(cards);
@@ -993,15 +946,13 @@
       if (RATES.indexOf(rate) < 0) rate = 1;
       wanted = read(TEXT) !== "0";
       Array.prototype.forEach.call(document.querySelectorAll("[data-listen-tag]"), function (slot) {
-        var key = find(editions, slot.dataset.listenTag);
+        var key = find(editions, slot.dataset.listenTag, slot.dataset.listenDate);
         if (key) tag(slot, key);
       });
-      Array.prototype.forEach.call(document.querySelectorAll("[data-listen]"), function (node) {
-        if (node.dataset.listen === "all") return all(node, editions);
-        var key = find(editions, node.dataset.listen);
-        if (key) box(node, key);
+      Array.prototype.forEach.call(document.querySelectorAll("[data-listen='all']"), function (node) {
+        all(node, editions);
       });
-      offer = boxes.length ? boxes[0].key : newest;
+      offer = newest;
       // What was playing on the page before: back in the bar, paused, one tap from going on.
       try {
         var kept = JSON.parse(read(KEEP) || "null");

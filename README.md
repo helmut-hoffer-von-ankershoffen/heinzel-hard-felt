@@ -223,19 +223,20 @@ Then build, run the gate and the link check, commit, `git pull --rebase` (other 
 ## Listen
 
 Otto reads the episodes; the credit reads "Read by Otto, voiced by Qwen3-TTS 1.7B." (`listen_credit` in `build.py`),
-and that the voice is an AI's is said once, in the intro of `/listen/`.
+and that the voice is an AI's is said in that credit, on About and in the full player; the model is named nowhere else.
 
 One hidden `<audio>` per page plays everything (`listen_dock` in `build.py`, `listen.js`), so only one thing plays
 at a time; starting something pauses what played and keeps its place. Its faces:
 
-- Otto's speech tag on every teaser of the front page (`otto_tag`): a tap plays that item where it stands, then the
-  tag reads "Pause", then "Resume · 2:14".
-- A page's listen box (`listen_box`) on the front page, Worry or Sweep, the timeline and every article: Otto's face
-  is the button. On `/listen/` each episode says what is inside (articles, Worry or Sweep, timeline; a hollow chip
-  when there is no article) and lists its parts, each a line that plays; the newest episode is open.
-- The felt bar at the foot: on a phone always (idle, it offers the page's own audio, else the newest episode); on a
+- Otto's speech tag (`otto_tag`) is the one trigger of a page's audio, and says what it plays: "Latest episode" in the
+  front page's hero, "Listen" on a teaser or under an article's byline, "New entries" on the timeline's status row. A
+  tap plays that item where it stands, then the tag reads "Pause", then "Resume · 2:14". Worry or Sweep has one on
+  each edition's date row (none for a day without audio); the section teasers carry theirs on the heading row. The
+  author comes first where both share a row, and weighs at least as much (a 40 px portrait, a larger name).
+  On `/listen/` each episode lists its parts, each a line that plays; the newest episode is open.
+- The felt bar at the foot: on a phone always (idle, it offers the newest episode; playing, its line is the part's title and the time); on a
   wide screen a strip the width of the text, whenever something is in the player (playing, or paused with its place
-  kept), also while the page's own listen box is in view. It opens the full player (a `<dialog>`: a sheet on a phone): the stitched thread with its sewn
+  kept). It opens the full player (a `<dialog>`: a sheet on a phone): the stitched thread with its sewn
   button, back 15 s, forward 30 s, speed from 0.75× to 2×. K, J, L and the arrows work inside it; Space is never
   taken.
 
@@ -246,7 +247,7 @@ disagree) `listen.js` measures the difference with `visualViewport` and hands it
 
 A part, an article or an update plays inside its day's episode, at the part's start (the edition's `starts`, else the
 parts' lengths), and goes on with the next part; only a part with no episode in the manifest plays as its own file
-and stops at its end. "Play the episode" plays the episode's file and names the part it is in (worked out from the parts' lengths in the manifest). The page is static, so a page change stops the audio;
+and stops at its end. The full player names the part it is in (worked out from the manifest). The page is static, so a page change stops the audio;
 the bar comes back paused, one tap from going on (`localStorage`: `hardfelt-listen`, `hardfelt-listen-rate`). The
 player has no browser controls and offers no file. Nothing shows without JavaScript or before there is audio. The
 CSP allows no inline style: progress reaches the stylesheet through `--p`, set from `listen.js`.

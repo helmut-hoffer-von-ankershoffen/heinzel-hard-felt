@@ -23,6 +23,15 @@
     return root.dataset.theme === "dark" ? "dark" : "light";
   }
 
+  // The top bar's stamp links to the change list at the foot of the front page: open it when the link lands there.
+  function openChanges() {
+    if (location.hash !== "#changed-when") return;
+    const more = document.querySelector("#changed-when details");
+    if (more) more.open = true;
+  }
+  window.addEventListener("hashchange", openChanges);
+  document.addEventListener("DOMContentLoaded", openChanges);
+
   document.addEventListener("DOMContentLoaded", () => {
     const button = document.querySelector(".theme-switch");
     if (!button) return;

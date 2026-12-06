@@ -109,7 +109,7 @@ html { scroll-padding-top: calc(var(--topbar-h) + 8px); }
 .topbar-tools::after { display: none; }
 .greeting { margin: 0; padding: 7px 12px 8px; text-align: center; font: italic 400 .98rem/1.3 var(--serif); }
 .topbar-tools { display: flex; align-items: center; gap: 2px; }
-.topbar-upd { font: 500 .72rem/1.2 var(--sans); letter-spacing: .04em; color: var(--band-muted); margin-right: 10px; white-space: nowrap; }
+.topbar-upd { display: inline-flex; align-items: center; min-height: var(--tool); font: 500 .72rem/1.2 var(--sans); letter-spacing: .04em; color: var(--band-muted); margin-right: 10px; white-space: nowrap; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--band-muted) 60%, transparent); text-underline-offset: 3px; }
 .topbar-upd .u-short { display: none; }
 .topbar :focus-visible { outline-color: var(--band-ink); }
 @media (max-width: 640px) {
@@ -833,7 +833,6 @@ html.asking body { padding-bottom: calc(var(--consent-room, 0px) + 20px); }
 .src-note { color: var(--muted); font-size: .9rem; }
 
 .wos-verdict { display: inline-flex; align-items: center; gap: 6px; }
-.wos-worry .wos-verdict .chip { background: var(--ink); color: var(--paper); }
 .crab-avatar img { --av: 26px; }
 .wos-head { display: flex; align-items: center; gap: 8px; }
 .wos-head .crab-avatar img { --av: 30px; }
@@ -887,8 +886,9 @@ td.doom-calm { color: var(--doom-green); } td.doom-doom { color: var(--doom-red)
 .doom-ground { font-size: .95rem; margin: 0 0 1.6em; }
 .doom-ground p { margin: 0 0 .4em; }
 .doom-notes { font-size: .8rem; margin: 0; }
-.wos-worry .wos-verdict .chip { box-shadow: inset 3px 0 0 var(--doom-red); }
-.wos-sweep .wos-verdict .chip { box-shadow: inset 3px 0 0 var(--doom-green); }
+.stamp { display: inline-block; font: 700 .64rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; padding: 3px 7px 2px; border: 1.5px solid currentColor; border-radius: 2px; transform: rotate(-3deg); }
+.wos-worry .stamp { color: var(--doom-red); }
+.wos-sweep .stamp { color: var(--doom-green); }
 .doom-teaser { position: relative; display: grid; grid-template-columns: 72px auto; align-items: center; gap: 4px 10px; padding: 8px 12px 8px 8px; color: var(--label-ink); background: var(--fibre) 0 0 / 240px 240px, var(--label); border-radius: 4px; transform: rotate(1deg); justify-self: end; align-self: center; max-width: 19rem; --paper: var(--label); }
 .doom-teaser::after { content: ""; position: absolute; inset: 4px; border: 1px dashed color-mix(in srgb, var(--label-ink) 40%, transparent); border-radius: 3px; pointer-events: none; }
 .doom-teaser .dial { width: 72px; }
@@ -958,7 +958,9 @@ th .avatar img { --av: 32px; }
 .doom-trend .fig { max-width: 420px; }
 .doom .fig text { font-size: 11px; }
 .tl-row-order { gap: 6px; }
-.tl-scan { margin: 0 0 1.2em; }
+.tl-scan { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 16px; margin: 0 0 1.2em; }
+.tl-scan > p.meta { flex: 1 1 16rem; }
+.tl-scan .otto-slot { flex: none; margin: 0; }
 .tl-nothing { font-style: italic; text-transform: none; letter-spacing: 0; }
 .tt-sub { margin: -.2em 0 .8em; font-size: .9rem; font-style: italic; color: var(--muted); }
 
@@ -1120,10 +1122,7 @@ th .avatar img { --av: 32px; }
   .tt-keeper { left: -14px; top: 0; }
 }
 
-/* The header's line: when the blog last changed, and what. On the front page each part's moment folds out under it. */
-.updated { margin: 6px 0 0; }
-.updated-line { margin: 0; font: 500 .74rem/1.45 var(--sans); letter-spacing: .02em; color: var(--muted); text-wrap: balance; }
-.updated-line a { color: var(--ink); }
+/* The change list at the foot of the front page: the top bar's stamp links to it and opens it. */
 .updated-more { margin-top: 2px; font: 500 .72rem/1.5 var(--sans); color: var(--muted); }
 .updated-more summary { cursor: pointer; color: var(--ink); text-decoration: underline dotted; text-underline-offset: 3px; width: max-content; max-width: 100%; }
 .updated-more ul { list-style: none; margin: 4px 0 0; padding: 0; }
@@ -1132,7 +1131,7 @@ th .avatar img { --av: 32px; }
 
 /* --- Listen (listen.js) -----------------------------------------------------------------------------------------
    Otto reads. One hidden audio element plays everything; these are its faces: Otto's speech tag on a teaser, a
-   page's listen box (his face is the button), the contents of an episode on /listen/, the felt bar at the foot and
+   tag under a title (his face is the button), the contents of an episode on /listen/, the felt bar at the foot and
    the full player it opens. Otto's face says who is reading, a stitched thread says how far. Every control is 48 px
    to touch. Progress comes in through --p, set by listen.js. Nothing shows before the script has found audio. */
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -1144,7 +1143,7 @@ th .avatar img { --av: 32px; }
 .i-play { transform: translateX(1px); }
 .otto-face, .otto-face img { display: block; flex: none; margin: 0; border-radius: 50%; object-fit: cover; }
 .otto-face img { width: 100%; height: 100%; }
-.otto-tag, .ringbtn, .fb, .gb, .dk-main, .ep-toc button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+.otto-tag, .fb, .gb, .dk-main, .ep-toc button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
 
 /* Felt buttons */
 .fb { position: relative; display: inline-grid; place-items: center; flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--fibre-inv) 0 0 / 120px 120px, var(--felt); color: var(--paper); box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 30%, transparent), 0 2px 5px color-mix(in srgb, var(--ink) 16%, transparent); transition: transform .3s cubic-bezier(.3, 1.7, .5, 1); }
@@ -1156,8 +1155,8 @@ th .avatar img { --av: 32px; }
 .gb .ic { width: 30px; height: 30px; }
 @media (hover: hover) { .fb:hover { transform: rotate(-4deg) scale(1.04); } .gb:hover { background: var(--label); } }
 /* Loading: the stitched ring turns (and stands still for a reader who asked for less motion). */
-[data-state="loading"] > .ic, [data-state="loading"] > .badge > .ic, [data-state="loading"] > .pp > .ic, [data-state="loading"] > .otto-say > .ic { visibility: hidden; }
-.fb[data-state="loading"]::after, .ringbtn[data-state="loading"] .badge::after, .ep-toc button[data-state="loading"] .pp::after, .otto-tag[data-state="loading"] b::before { animation: listen-turn 1.6s linear infinite; }
+[data-state="loading"] > .ic, [data-state="loading"] > .pp > .ic, [data-state="loading"] > .otto-say > .ic { visibility: hidden; }
+.fb[data-state="loading"]::after, .ep-toc button[data-state="loading"] .pp::after, .otto-tag[data-state="loading"] b::before { animation: listen-turn 1.6s linear infinite; }
 @keyframes listen-turn { to { transform: rotate(360deg); } }
 
 /* Otto's speech tag on a teaser */
@@ -1189,26 +1188,13 @@ th .avatar img { --av: 32px; }
 .otto-tag:focus-visible .otto-say { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 /* A sewn label for what is playing */
+.pl-when { font: 600 .66rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .pl-tag { display: inline-block; max-width: 100%; padding: 6px 12px 5px; color: var(--label-ink); background: var(--fibre) 0 0 / 240px 240px, var(--label); border-radius: 3px 4px 3px 5px; outline: 1px dashed color-mix(in srgb, var(--label-ink) 45%, transparent); outline-offset: -4px; font: 600 .64rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 14%, transparent); transform: rotate(-.8deg); }
 :lang(zh-Hans) .pl-tag, :lang(zh-Hans) .otto-say b { letter-spacing: .06em; }
 
-/* A page's own audio: Otto is the button, the thread winds round him */
-.listen-box { max-width: var(--text); margin: 0 auto 28px; padding: 12px 14px 6px; border: 1px dashed color-mix(in srgb, var(--ink) 38%, transparent); text-align: left; -webkit-touch-callout: none; }
-.listen-box[hidden] { display: none; }
-.listen-all { padding: 0; border: 0; }
-.lb-row { display: flex; align-items: center; gap: 14px; }
-.ringbtn { position: relative; flex: none; width: 60px; height: 60px; padding: 4px; border: 0; border-radius: 50%; background: conic-gradient(var(--ink) var(--p, 0%), var(--rule) 0); }
-.ringbtn .otto-face { width: 100%; height: 100%; border: 2px solid var(--paper); }
-.badge { position: absolute; right: -4px; bottom: -3px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--fibre-inv) 0 0 / 120px 120px, var(--felt); color: var(--paper); border: 2px solid var(--paper); }
-.badge .ic { width: 13px; height: 13px; }
-.badge::after, .ep-toc .pp::after { content: none; }
-[data-state="loading"] > .badge::after, [data-state="loading"] > .pp::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; border: 1.5px dashed currentColor; }
-.lb-txt { min-width: 0; flex: 1; }
-.lb-verb { margin: 6px 0 0; line-height: 1.25; }
-.lb-verb b { font: 600 1.02rem/1.2 var(--serif); }
-.lb-time { margin: 2px 0 0; font: 500 .74rem var(--sans); font-variant-numeric: lining-nums tabular-nums; color: var(--muted); }
+
 .listen-by { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0 12px; margin: 6px 0 0; }
-.listen-all .listen-by { justify-content: flex-start; margin: 0 0 18px; }
+.listen-index .listen-by { justify-content: flex-start; margin: 0 0 18px; }
 .listen-by p { margin: 0; font: .8rem/1.5 var(--sans); color: var(--muted); }
 .listen-by p a { display: inline-block; padding: 4px 0; }
 .listen-face { flex: none; }
@@ -1222,12 +1208,6 @@ th .avatar img { --av: 32px; }
 .post-body .ep-top h2 { margin: 0; font: 600 1.25rem/1.15 var(--serif); letter-spacing: normal; text-transform: none; }
 .post-body .ep-top h2::before { content: none; }
 .ep-dur { margin-left: auto; font: 600 .74rem var(--sans); letter-spacing: .06em; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
-.post-body .ep-inside { display: flex; flex-wrap: wrap; gap: 6px 7px; margin: 12px 0 0; padding: 0; list-style: none; }
-.post-body .ep-inside li { margin: 0; }
-.ep-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 4px 8px; }
-.ep-chip:hover { transform: none; }
-.ep-chip .ic { width: 14px; height: 14px; }
-.ep-chip.none { background: none; box-shadow: none; color: var(--muted); outline-color: color-mix(in srgb, var(--muted) 50%, transparent); }
 .post-body .ep-now { margin: 10px 0 0; font: 500 .74rem var(--sans); font-variant-numeric: lining-nums tabular-nums; color: var(--muted); }
 .ep-now[hidden] { display: none; }
 .listen-fold summary { cursor: pointer; padding: 17px 0; font: 600 .68rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
@@ -1241,6 +1221,8 @@ th .avatar img { --av: 32px; }
 .ep-toc .nm small { display: block; font: 500 .62rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .ep-toc .dots { flex: 1; min-width: 12px; border-bottom: 2px dotted var(--rule); transform: translateY(-3px); }
 .ep-toc .d { font: 500 .74rem var(--sans); font-variant-numeric: lining-nums tabular-nums; color: var(--muted); white-space: nowrap; }
+.ep-toc .pp::after { content: none; }
+[data-state="loading"] > .pp::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; border: 1.5px dashed currentColor; }
 .ep-toc .pp { position: relative; flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--ink) 50%, transparent); }
 .ep-toc .pp .ic { width: 11px; height: 11px; color: var(--ink); }
 .ep-toc button:not([data-state="idle"]) .pp { background: var(--felt); border-color: transparent; color: var(--paper); }
@@ -1251,7 +1233,7 @@ th .avatar img { --av: 32px; }
    what the browser draws, 0 where the two agree. */
 /* The felt bar at the foot: the page's own hem. On a phone it is always there (idle, it offers this page's audio
    or today's episode); on a wide screen it is a strip the width of the text, there whenever something is in the
-   player (playing, or paused with its place kept), also beside the page's own listen box. Above the consent banner
+   player (playing, or paused with its place kept), also beside the page's own tag. Above the consent banner
    while that is up. */
 .vv-gauge { position: fixed; left: 0; bottom: 0; width: 0; height: 0; visibility: hidden; pointer-events: none; }
 .dock { position: fixed; z-index: 29; left: 0; right: 0; bottom: calc(var(--consent-room, 0px) + var(--vv-lift, 0px)); color: var(--band-ink); background: url(/fibre.svg) 0 0 / 240px 240px, var(--band); box-shadow: 0 -6px 16px color-mix(in srgb, #000 22%, transparent); padding: 0 max(12px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(14px, env(safe-area-inset-left, 0px)); -webkit-touch-callout: none; }
@@ -1358,22 +1340,13 @@ html.asking .dock { padding-bottom: 4px; }
 @media (prefers-reduced-motion: reduce) {
   .fb, .otto-say { transition: none; }
   .fb:hover, .otto-tag:hover .otto-say { transform: none; }
-  .fb[data-state="loading"]::after, .ringbtn[data-state="loading"] .badge::after, .ep-toc button[data-state="loading"] .pp::after, .otto-tag[data-state="loading"] b::before { animation: none; }
+  .fb[data-state="loading"]::after, .ep-toc button[data-state="loading"] .pp::after, .otto-tag[data-state="loading"] b::before { animation: none; }
 }
-@media print { .dock, .sheet, .otto-slot, .listen-box { display: none; } }
+@media print { .dock, .sheet, .otto-slot { display: none; } }
 
-/* The front page's hero: Otto's tag beside the update line (under it on a phone); the change list at the foot */
-.masthead-home .updated { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
-.masthead-home .updated-line { flex: 1 1 18rem; }
-.masthead-home .updated .otto-slot { flex: none; margin: 0; }
-.masthead-home .updated .otto-slot[hidden] { display: block; visibility: hidden; min-height: 48px; } /* room kept until the tag shows: nothing jumps */
-.masthead-home .updated .otto-hero { flex: 1 1 100%; }
-.otto-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
-.otto-cap { margin: 0; font: 500 .74rem/1.4 var(--sans); letter-spacing: .04em; color: var(--muted); text-transform: uppercase; text-wrap: balance; }
-.otto-cap:empty { display: none; }
-.otto-by { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin: 0; font: 500 .72rem/1.45 var(--sans); letter-spacing: .02em; color: var(--muted); }
-.otto-by a { color: var(--ink); }
-.otto-more { display: inline-flex; align-items: center; min-height: 48px; text-decoration: underline dotted; text-underline-offset: 3px; }
+/* The front page's hero tag, under the purpose; the change list at the foot */
+.masthead-home .otto-hero { margin: 10px 0 0; }
+.masthead-home .otto-hero[hidden] { display: block; visibility: hidden; min-height: 48px; } /* room kept until the tag shows: nothing jumps */
 .updated-foot { margin-top: 44px; padding-top: 18px; border-top: 1px dotted var(--rule); }
 .updated-foot .updated-more { font-size: .8rem; }
 .updated-foot .updated-more summary { padding: 12px 0; }
@@ -1396,3 +1369,21 @@ html.asking .dock { padding-bottom: 4px; }
   .box-front .exchange .line p { font-size: .98rem; }
   .box-front .exchange .line-recall { flex-direction: row; text-align: left; }
 }
+
+/* Otto's tag on a heading row: the heading left, the tag right */
+.head-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 16px; }
+.head-row > .otto-slot { flex: none; margin: 0 0 0 auto; }
+.head-row > h2 { margin: 0; }
+.tt .head-row > .tt-title { text-align: left; }
+.wos-band-main .head-row .wos-head { flex: 1 1 14rem; }
+.post-head .post-tag { margin: 4px 0 10px; }
+.tt .otto-slot { margin: 0; }
+
+/* Where an author and Otto share a row the author comes first and weighs at least as much: a 40 px portrait against
+   his 36 px face, a name larger than the tag's label, a row as tall as the tag. */
+.by-face, .by-face .portrait, .by-face .portrait img, .by-face .portrait-mark { display: block; flex: none; width: 40px; height: 40px; margin: 0; border-radius: 50%; }
+.by-face .portrait img { object-fit: cover; border: 1px solid var(--rule); }
+.by-face .portrait-mark { display: grid; place-items: center; overflow: hidden; border: 1px solid var(--rule); }
+.byline-link { min-height: 48px; gap: 10px; }
+.entry-by .entry-author, .entry-by .byline { font: 400 1.05rem/1.2 var(--serif); font-variant-caps: small-caps; letter-spacing: .04em; text-transform: none; }
+:lang(zh-Hans) .entry-by .entry-author, :lang(zh-Hans) .entry-by .byline { font-variant-caps: normal; }
