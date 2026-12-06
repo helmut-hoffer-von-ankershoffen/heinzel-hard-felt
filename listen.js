@@ -4,6 +4,8 @@
 // play, pause and show state; scrubbing, skipping and speed live in the full player the felt bar opens.
 // Everything from the manifest is set as text; progress reaches the stylesheet through --p (the CSP allows
 // style.setProperty, not style attributes).
+// The text as it is read (captions, "Text" in the full player) is fetched only once somebody wants it and the item
+// is in the player: a panel in the full player that follows the audio, and one line on the bar.
 (function () {
   "use strict";
   var dock = document.querySelector(".dock");
@@ -17,6 +19,8 @@
   var KEEP = "hardfelt-listen";
   var RATE = "hardfelt-listen-rate";
   var RATES = [0.75, 1, 1.25, 1.5, 1.75, 2];
+  var TEXT = "hardfelt-listen-text";
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)");
   var phone = window.matchMedia("(max-width: 760px)");
 
   var items = {}; // key ("2026-12-05/timeline") -> what can be played
@@ -32,6 +36,18 @@
   var rate = 1;
   var knotted = null;
   var saved = 0;
+  var wanted = false; // the text as it is read: asked for or not, kept on the device
+  var caps = {}; // key -> {state: "loading" | "ready" | "none", cues: [{s, e, t}], parts: [{id, s}]}
+  var listed = null; // the key whose cues are in the panel
+  var nodes = []; // the cues' buttons
+  var at = -1; // the cue being read
+  var stop = null; // the one cue Tab stops at: the arrows walk the rest
+  var follow = true; // the panel keeps the cue being read in the middle, until the reader scrolls it
+  var frame = 0;
+  var quiet = false; // a focus set from here, not by the reader
+  var cut = { key: null, i: -1, width: 0, lines: [], ends: [] }; // the cue on the bar, cut into lines that fit
+  var wide = 0; // the width of the bar's line, measured once per size
+  var pen = null;
 
   // ----- small tools -----
   function el(tag, cls, text) {
@@ -133,6 +149,18 @@
   }
 
   // ----- what there is to play -----
+  // A caption file of this site, in this language; anything else is no captions.
+  function file(captions) {
+    var url = captions && captions[lang];
+    return typeof url === "string" && url.charAt(0) === "/" && url.charAt(1) !== "/" ? url : null;
+  }
+  // Where each part of an episode starts, in seconds, when the manifest says so for every part.
+  function marks(list, count) {
+    if (!Array.isArray(list) || list.length !== count) return null;
+    return list.every(function (start, i) {
+      return typeof start === "number" && isFinite(start) && start >= 0 && (!i || start >= list[i - 1]);
+    }) ? list : null;
+  }
   function catalogue(editions) {
     editions.forEach(function (edition) {
       var when = day(edition.date);
@@ -140,10 +168,11 @@
       var key = edition.date + "/episode";
       items[key] = {
         key: key, date: edition.date, title: T.episode_name + " " + when, label: T.episode_name + " · " + when,
-        name: "", seconds: edition.seconds[lang], src: edition.src[lang],
+        name: "", seconds: edition.seconds[lang], src: edition.src[lang], captions: file(edition.captions),
         parts: edition.parts.map(function (p) {
-          return { title: p.title[lang], seconds: p.seconds[lang] };
+          return { id: p.id, title: p.title[lang], seconds: p.seconds[lang] };
         }),
+        marks: marks((edition.starts || {})[lang], edition.parts.length),
       };
       if (!newest) newest = key;
       edition.parts.forEach(function (p) {
@@ -152,7 +181,7 @@
         items[k] = {
           key: k, date: edition.date, title: p.title[lang], name: p.title[lang], kind: p.kind,
           label: p.kind === "article" ? T.article + " · " + when : when,
-          seconds: p.seconds[lang], src: p.src[lang], parts: null,
+          seconds: p.seconds[lang], src: p.src[lang], parts: null, captions: file(p.captions),
         };
       });
     });
@@ -169,16 +198,22 @@
     var it = items[key];
     return key === loaded && isFinite(audio.duration) && audio.duration > 0 ? audio.duration : it.seconds;
   }
-  // The part of an episode a moment falls in. The manifest gives each part's length, not its start, and the lengths
-  // leave out the pauses between parts, so they are scaled to the file's real length.
+  // The part of an episode a moment falls in, as shares of the file: from the manifest's starts, else from the
+  // parts' lengths, which leave out the pauses between parts and so are scaled to the file's real length.
   function starts(key) {
-    var it = items[key], total = 0, at = 0;
+    var it = items[key], total = 0, sum = 0;
+    if (it.marks) {
+      total = length(key);
+      return it.marks.map(function (start) {
+        return Math.min(1, start / total);
+      });
+    }
     it.parts.forEach(function (p) {
       total += p.seconds;
     });
     return it.parts.map(function (p) {
-      var start = total ? at / total : 0;
-      at += p.seconds;
+      var start = total ? sum / total : 0;
+      sum += p.seconds;
       return start;
     });
   }
@@ -282,9 +317,9 @@
     if (cur) start(cur);
     else if (offer) start(offer);
   }
-  function seek(t) {
+  function seek(t, edge) {
     if (!cur) return;
-    t = Math.max(0, Math.min(length(cur) - 1, t));
+    t = Math.max(0, Math.min(length(cur) - (edge || 1), t));
     pos[cur] = t;
     if (loaded === cur && audio.readyState > 0) audio.currentTime = t;
     else want = t;
@@ -340,18 +375,25 @@
   var dk = {
     main: dock.querySelector(".dk-main"), title: dock.querySelector(".dk-txt b"),
     sub: dock.querySelector(".dk-txt span"), play: dock.querySelector(".dk-play"), open: dock.querySelector(".dk-open"),
+    line: dock.querySelector(".dk-cc"),
   };
   var pl = {
     tag: sheet.querySelector(".pl-tag"), part: sheet.querySelector(".pl-part b"), range: sheet.querySelector("input"),
     knots: sheet.querySelector(".knots"), cur: sheet.querySelector(".pl-cur"), rem: sheet.querySelector(".pl-rem"),
     play: sheet.querySelector(".pl-play"), select: sheet.querySelector("select"), thread: sheet.querySelector(".thread"),
   };
+  var tx = {
+    button: sheet.querySelector(".cc-btn"), panel: sheet.querySelector(".cc"), scroll: sheet.querySelector(".cc-scroll"),
+    list: sheet.querySelector(".cc-list"), note: sheet.querySelector(".cc-note"), follow: sheet.querySelector(".cc-follow"),
+  };
   function open() {
     if (!cur || sheet.open) return;
     if (phone.matches) sheet.showModal();
     else sheet.show();
     root.classList.add("listen-open");
+    resume();
     render();
+    settle(true);
   }
   function close() {
     root.classList.remove("listen-open");
@@ -375,6 +417,7 @@
   });
   dk.play.addEventListener("click", toggle);
   dk.open.addEventListener("click", open);
+  dk.line.addEventListener("click", open);
   pl.play.addEventListener("click", toggle);
   pl.range.addEventListener("input", function () {
     seek(Number(pl.range.value));
@@ -412,6 +455,262 @@
   }
   plain(dock);
   plain(sheet);
+
+  // ----- the text as it is read -----
+  function load(key) {
+    var entry = caps[key] = { state: "loading", cues: [], parts: [] };
+    fetch(items[key].captions)
+      .then(function (response) {
+        if (!response.ok) throw new Error("no captions");
+        return response.json();
+      })
+      .then(function (doc) {
+        var cues = [];
+        (Array.isArray(doc.cues) ? doc.cues : []).forEach(function (cue) {
+          if (!cue || typeof cue.s !== "number" || !isFinite(cue.s) || typeof cue.t !== "string" || !cue.t.trim()) return;
+          cues.push({ s: cue.s, e: typeof cue.e === "number" && cue.e > cue.s ? cue.e : cue.s + 4, t: cue.t.trim() });
+        });
+        if (!cues.length) throw new Error("no captions");
+        cues.sort(function (a, b) {
+          return a.s - b.s;
+        });
+        entry.cues = cues;
+        entry.parts = (Array.isArray(doc.parts) ? doc.parts : []).filter(function (part) {
+          return part && typeof part.id === "string" && typeof part.s === "number" && isFinite(part.s);
+        });
+        entry.state = "ready";
+      })
+      .catch(function () {
+        entry.state = "none"; // said in the panel; the audio plays on
+      })
+      .then(render);
+  }
+  // The cues as a list of buttons, an episode's with a sewn label where each part begins.
+  function list(key) {
+    if (listed === key) return;
+    listed = key;
+    nodes = [];
+    at = -1;
+    stop = null;
+    tx.list.textContent = "";
+    var it = items[key], heads = it.parts ? caps[key].parts.slice() : [];
+    caps[key].cues.forEach(function (cue, i) {
+      while (heads.length && cue.s >= heads[0].s - 0.05) {
+        var id = heads.shift().id, title = "";
+        it.parts.forEach(function (p) {
+          if (p.id === id) title = p.title;
+        });
+        if (!title) continue;
+        var head = el("li", "cc-part");
+        head.appendChild(el("span", "pl-tag", title));
+        tx.list.appendChild(head);
+      }
+      var item = el("li"), button = el("button", "cue", cue.t);
+      button.type = "button";
+      button.dataset.i = String(i);
+      button.dataset.s = String(cue.s);
+      button.tabIndex = -1;
+      item.appendChild(button);
+      tx.list.appendChild(item);
+      nodes.push(button);
+    });
+  }
+  function moment() {
+    return cur === loaded && state === "playing" ? audio.currentTime : pos[cur] || 0;
+  }
+  // The last cue that has begun: a pause between two sentences keeps the one just read.
+  function cueAt(cues, t) {
+    var lo = 0, hi = cues.length - 1, found = -1;
+    while (lo <= hi) {
+      var mid = (lo + hi) >> 1;
+      if (cues[mid].s <= t) {
+        found = mid;
+        lo = mid + 1;
+      } else hi = mid - 1;
+    }
+    return found;
+  }
+  function mark(i) {
+    var from = Math.max(0, Math.min(at, i)), to = Math.min(nodes.length - 1, Math.max(at, i));
+    for (var n = from; n <= to; n++) {
+      nodes[n].classList.toggle("past", n < i);
+      attr(nodes[n], "aria-current", n === i ? "true" : null);
+    }
+    at = i;
+    if (!tx.list.contains(document.activeElement)) tab(nodes[Math.max(i, 0)]);
+  }
+  function tab(node) {
+    if (stop === node || !node) return;
+    if (stop) stop.tabIndex = -1;
+    stop = node;
+    node.tabIndex = 0;
+  }
+  // The cue being read to the middle of the panel. The panel is scrolled, never the page.
+  function settle(jump) {
+    var node = nodes[Math.max(at, 0)];
+    if (!node || !follow || !sheet.open || tx.panel.hidden || tx.scroll.hidden) return;
+    var top = Math.max(0, Math.round(node.offsetTop - (tx.scroll.clientHeight - node.offsetHeight) / 2));
+    if (Math.abs(tx.scroll.scrollTop - top) < 2) return;
+    if (!tx.scroll.scrollTo) tx.scroll.scrollTop = top;
+    else tx.scroll.scrollTo({ top: top, behavior: jump || still.matches ? "instant" : "smooth" });
+  }
+  function hold() {
+    if (!follow || quiet) return;
+    follow = false;
+    tx.follow.hidden = false;
+  }
+  function resume() {
+    follow = true;
+    tx.follow.hidden = true;
+  }
+  // A long sentence does not fit the bar's one line: it is cut into lines that do, each shown for its share of
+  // the sentence's time.
+  function fits(words, glue, width) {
+    var lines = [], line = "";
+    words.forEach(function (word) {
+      var longer = line ? line + glue + word : word;
+      if (line && pen.measureText(longer).width > width && !/^[，。、；：！？”’）》,.;:!?)]+$/.test(word)) {
+        lines.push(line);
+        line = word;
+      } else line = longer;
+    });
+    if (line) lines.push(line);
+    return lines;
+  }
+  function lines(textOf, width) {
+    var style = window.getComputedStyle(dk.line);
+    pen = pen || document.createElement("canvas").getContext("2d");
+    if (!pen || !pen.measureText) return [textOf];
+    pen.font = style.fontStyle + " " + style.fontWeight + " " + style.fontSize + " " + style.fontFamily;
+    var cjk = lang === "zh", glue = cjk ? "" : " ";
+    var words = cjk ? textOf.match(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[A-Za-z0-9.%-]+|[\s\S]/g) : textOf.split(/\s+/);
+    var greedy = fits(words, glue, width);
+    if (greedy.length < 2) return greedy;
+    // The same number of lines, of even length: no last line of one word.
+    var even = fits(words, glue, Math.min(width, (pen.measureText(textOf).width / greedy.length) * 1.12));
+    return even.length === greedy.length ? even : greedy;
+  }
+  function caption(entry, i) {
+    if (i < 0) {
+      dk.line.hidden = true;
+      return;
+    }
+    dk.line.hidden = false;
+    if (!wide) wide = dk.line.clientWidth;
+    if (wide < 60) return; // the bar is not laid out (behind the open player on a wide screen)
+    var cue = entry.cues[i];
+    if (cut.key !== cur || cut.i !== i || cut.width !== wide) {
+      var parts = lines(cue.t, wide - 4), total = 0, sum = 0;
+      parts.forEach(function (part) {
+        total += part.length;
+      });
+      cut = { key: cur, i: i, width: wide, lines: parts, ends: parts.map(function (part) {
+        sum += part.length;
+        return sum / total;
+      }) };
+    }
+    var share = (moment() - cue.s) / (cue.e - cue.s), n = 0;
+    while (n < cut.lines.length - 1 && share >= cut.ends[n]) n++;
+    text(dk.line, cut.lines[n]);
+  }
+  // The cue being read, in the panel and on the bar. Touches the page only when the cue or the bar's line changes.
+  function sync() {
+    var entry = caps[cur];
+    var i = cueAt(entry.cues, moment());
+    if (i !== at) {
+      mark(i);
+      settle(false);
+    }
+    caption(entry, i);
+  }
+  function tick() {
+    frame = 0;
+    if (!wanted || !cur || state !== "playing" || document.hidden || !caps[cur] || caps[cur].state !== "ready") return;
+    sync();
+    frame = window.requestAnimationFrame(tick);
+  }
+  function words() {
+    var has = !!(cur && items[cur].captions), on = has && wanted;
+    tx.button.hidden = !has;
+    attr(tx.button, "aria-pressed", wanted ? "true" : "false");
+    tx.panel.hidden = !on;
+    sheet.classList.toggle("cc-on", on);
+    // Fetched only for what is in the player, once it plays or the full player is open.
+    if (on && !caps[cur] && (state === "playing" || state === "loading" || sheet.open)) load(cur);
+    var entry = on ? caps[cur] : null, ready = !!entry && entry.state === "ready";
+    if (on) {
+      tx.scroll.hidden = !ready;
+      tx.note.hidden = ready;
+      text(tx.note, ready ? "" : entry && entry.state === "none" ? T.cc_none : T.loading);
+      if (!ready) resume();
+    }
+    if (!ready) {
+      dk.line.hidden = true;
+      return;
+    }
+    var fresh = listed !== cur;
+    list(cur);
+    sync();
+    if (fresh) settle(true);
+    if (!frame && state === "playing" && !document.hidden && window.requestAnimationFrame) frame = window.requestAnimationFrame(tick);
+  }
+  tx.button.addEventListener("click", function () {
+    wanted = !wanted;
+    write(TEXT, wanted ? "1" : null);
+    if (wanted) {
+      Object.keys(caps).forEach(function (key) {
+        if (caps[key].state === "none") delete caps[key]; // asked for again: tried again
+      });
+      resume();
+    }
+    render();
+    settle(true);
+  });
+  tx.list.addEventListener("click", function (event) {
+    var button = event.target.closest ? event.target.closest(".cue") : null;
+    if (!button || !cur || !caps[cur]) return;
+    resume();
+    seek(caps[cur].cues[Number(button.dataset.i)].s + 0.01, 0.25);
+    settle(false);
+  });
+  tx.follow.addEventListener("click", function () {
+    var focused = document.activeElement === tx.follow;
+    resume();
+    settle(false);
+    if (focused && nodes[Math.max(at, 0)]) {
+      quiet = true;
+      nodes[Math.max(at, 0)].focus({ preventScroll: true });
+      quiet = false;
+    }
+  });
+  // The reader scrolls the panel: it stops following until "Follow". Told from what the reader does, since a
+  // scroll event also comes from the panel following.
+  tx.scroll.addEventListener("wheel", hold, { passive: true });
+  tx.scroll.addEventListener("touchmove", hold, { passive: true });
+  tx.scroll.addEventListener("pointerdown", function (event) {
+    if (event.target === tx.scroll) hold(); // its scrollbar
+  });
+  tx.scroll.addEventListener("keydown", function (event) {
+    if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End)$/.test(event.key)) hold();
+  });
+  // One Tab stop for the whole text, at the cue being read; Up, Down, Home and End walk the cues.
+  tx.list.addEventListener("keydown", function (event) {
+    var i = nodes.indexOf(document.activeElement);
+    var to = { ArrowUp: i - 1, ArrowDown: i + 1, Home: 0, End: nodes.length - 1 }[event.key];
+    if (i < 0 || to === undefined || !nodes[to] || event.altKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    tab(nodes[to]);
+    nodes[to].focus();
+  });
+  tx.list.addEventListener("focusout", function (event) {
+    if (!tx.list.contains(event.relatedTarget)) tab(nodes[Math.max(at, 0)]);
+  });
+  tx.scroll.addEventListener("focusin", function (event) {
+    if (event.target.matches && event.target.matches(":focus-visible")) hold(); // walking the cues with Tab
+  });
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden && cur) render();
+  });
 
   function knots(key) {
     if (knotted === key) return;
@@ -466,6 +765,10 @@
     var shown = !dock.hidden && style.display !== "none" && style.visibility !== "hidden";
     set(root, "--dock-room", (shown ? dock.offsetHeight + (phone.matches ? 0 : 28) : 0) + "px");
   }
+  function resized() {
+    wide = 0;
+    room();
+  }
   function render() {
     painters.forEach(function (paint) {
       paint();
@@ -513,6 +816,7 @@
       if (pl.select.value !== String(rate)) pl.select.value = String(rate);
       session(v);
     }
+    words();
     room();
   }
 
@@ -631,6 +935,7 @@
       if (!newest) return;
       rate = Number(read(RATE));
       if (RATES.indexOf(rate) < 0) rate = 1;
+      wanted = read(TEXT) === "1";
       Array.prototype.forEach.call(document.querySelectorAll("[data-listen-tag]"), function (slot) {
         var key = find(editions, slot.dataset.listenTag);
         if (key) tag(slot, key);
@@ -653,8 +958,8 @@
       dock.hidden = false;
       root.classList.add("listen-on");
       render();
-      if (window.ResizeObserver) new window.ResizeObserver(room).observe(dock);
-      window.addEventListener("resize", room);
+      if (window.ResizeObserver) new window.ResizeObserver(resized).observe(dock);
+      window.addEventListener("resize", resized);
     })
     .catch(function () {});
 })();

@@ -393,7 +393,12 @@
     "listen_article_one": "1 article",
     "listen_articles": "{n} articles",
     "listen_no_article": "No article",
-    "listen_playing": "Playing: {title}"
+    "listen_playing": "Playing: {title}",
+    "listen_cc": "Text",
+    "listen_cc_label": "Text, following the audio",
+    "listen_cc_list": "Transcript",
+    "listen_cc_follow": "Follow",
+    "listen_cc_none": "Transcript unavailable"
   },
   "de": {
     "tagline": "Die Reise der Menschheit zur Singularität verstehen, mit Fußnoten und ernster Miene. Ein Experiment in selbstfahrenden Blogs: Die Heinzels, kleine Filzhelfer der Nachtschicht, recherchieren, schreiben und bewerten selbst. Jede Behauptung ist belegt. Die Witze sind trocken.",
@@ -789,7 +794,12 @@
     "listen_article_one": "1 Artikel",
     "listen_articles": "{n} Artikel",
     "listen_no_article": "Kein Artikel",
-    "listen_playing": "Läuft: {title}"
+    "listen_playing": "Läuft: {title}",
+    "listen_cc": "Text",
+    "listen_cc_label": "Text zum Mitlesen",
+    "listen_cc_list": "Transkript",
+    "listen_cc_follow": "Mitlaufen",
+    "listen_cc_none": "Transkript nicht verfügbar"
   },
   "fr": {
     "tagline": "Comprendre le voyage de l'humanité vers la singularité, avec des notes de bas de page et un visage impassible. Une expérience de blog autonome : les Heinzels, petits assistants de feutre de l'équipe de nuit, font eux-mêmes les recherches, l'écriture et le jugement. Chaque affirmation est sourcée. L'humour est pince-sans-rire.",
@@ -1185,7 +1195,12 @@
     "listen_article_one": "1 article",
     "listen_articles": "{n} articles",
     "listen_no_article": "Aucun article",
-    "listen_playing": "Lecture : {title}"
+    "listen_playing": "Lecture : {title}",
+    "listen_cc": "Texte",
+    "listen_cc_label": "Texte à suivre pendant la lecture",
+    "listen_cc_list": "Transcription",
+    "listen_cc_follow": "Suivre",
+    "listen_cc_none": "Transcription indisponible"
   },
   "zh": {
     "tagline": "弄清人类通往奇点的旅程，带着脚注，一本正经。一次自动驾驶式博客的试验：Heinzel 们，夜班上的毛毡小帮手，自己研究、自己写、自己评判。每个论断都有来源。笑话干巴巴的。",
@@ -1581,6 +1596,11 @@
     "listen_article_one": "1 篇文章",
     "listen_articles": "{n} 篇文章",
     "listen_no_article": "没有文章",
-    "listen_playing": "正在播放：{title}"
+    "listen_playing": "正在播放：{title}",
+    "listen_cc": "文字",
+    "listen_cc_label": "文字稿，随朗读滚动",
+    "listen_cc_list": "文字稿",
+    "listen_cc_follow": "跟随朗读",
+    "listen_cc_none": "暂无文字稿"
   }
 }

@@ -2018,6 +2018,7 @@ LISTEN_ICONS = (
     '15.5h7"/></symbol>'
     '<symbol id="i-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol>'
     '<symbol id="i-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>'
+    '<symbol id="i-text" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h9" stroke-dasharray="3.4 2.6"/></symbol>'
     "</svg>"
 )
 
@@ -2087,15 +2088,27 @@ def listen_dock(ctx: Ctx) -> str:
     t = ctx.t
     keys = (
         "episode part parts text min reader aria minute minutes pause resume play loading error today open inside "
-        "episode_name article article_one articles no_article playing"
+        "episode_name article article_one articles no_article playing cc_none"
     ).split()
     strings = {key: t["listen_" + key] for key in keys} | {"name": str(AUTHORS[READER]["name"]), "site": TITLE}
     speeds = "".join(f'<option value="{s}"{" selected" if s == "1" else ""}>{s}×</option>' for s in SPEEDS)
     back = f'<button class="gb pl-skip" type="button" data-skip="-15" aria-label="{esc(t["listen_back"])}">{icon("back", line=True)}</button>'
     fwd = f'<button class="gb pl-skip" type="button" data-skip="30" aria-label="{esc(t["listen_forward"])}">{icon("fwd", line=True)}</button>'
+    # The text as it is read: a toggle in the full player, a panel there and one line on the bar. Hidden until
+    # listen.js finds captions for what plays.
+    cc = (
+        f'<button class="cc-btn" type="button" aria-pressed="false" aria-label="{esc(t["listen_cc_label"])}" hidden>'
+        f'{icon("text", line=True)}<span>{esc(t["listen_cc"])}</span></button>'
+    )
+    panel = (
+        f'<div class="cc" hidden><div class="cc-scroll"><ol class="cc-list" aria-label="{esc(t["listen_cc_list"])}"></ol></div>'
+        f'<p class="cc-note" hidden></p><button class="cc-follow" type="button" hidden>{icon("down", line=True)}'
+        f'<span>{esc(t["listen_cc_follow"])}</span></button></div>'
+    )
     return f"""<section class="dock" aria-label="{esc(t["listen_player"])}" data-strings="{esc(json.dumps(strings, ensure_ascii=False))}" hidden>
   <audio preload="none" controlslist="nodownload noplaybackrate noremoteplayback"></audio>
   <div class="dk-thread" aria-hidden="true"></div>
+  <p class="dk-cc" aria-hidden="true" hidden></p>
   <div class="dk-row">
     <button class="dk-main" type="button">{reader_face(42)}<span class="dk-txt"><b></b><span></span></span></button>
     <button class="fb dk-play" type="button">{PLAY_PAUSE}</button>
@@ -2110,11 +2123,12 @@ def listen_dock(ctx: Ctx) -> str:
     <div class="pl" role="group" aria-label="{esc(t["listen_player"])}">
       <div class="pl-head"><a class="pl-face" href="{team_href(ctx, READER)}">{reader_face(48, named=True)}</a><div class="pl-ttl"><span class="pl-tag"></span>
         <p class="pl-part" aria-live="polite"><b></b></p></div></div>
+      {panel}
       <div class="thread"><div class="knots" aria-hidden="true"></div><input type="range" min="0" max="100" value="0"
         step="5" aria-label="{esc(t["listen_position"])}"></div>
       <div class="pl-times"><span class="pl-cur"></span><span class="pl-rem"></span></div>
       <div class="pl-ctl"><label class="spd-sel"><span class="vh">{esc(t["listen_speed"])}</span><select>{speeds}</select></label>
-        <div class="trio">{back}<button class="fb big pl-play" type="button">{PLAY_PAUSE}</button>{fwd}</div></div>
+        <div class="trio">{back}<button class="fb big pl-play" type="button">{PLAY_PAUSE}</button>{fwd}</div>{cc}</div>
     </div>
     <div class="sheet-foot"><a href="{prefix(ctx.lang)}/listen/">{esc(t["listen_all"])} →</a><span>{listen_credit(ctx)}</span></div>
   </div>

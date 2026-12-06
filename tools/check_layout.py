@@ -22,9 +22,12 @@ The audio is not in this repository, so the server here stands in for /audio/ wi
 With it the player's sweep runs on a phone layout (390 px, touch) in Chromium and WebKit, light and dark, and on a
 wide screen: every teaser's tag plays in place, one thing plays at a time, the bar's states, the full player as a
 dialog, speed and place remembered across pages, a part stopping at its end, 48 px targets, text contrast of 4.5,
-no console errors under the site's CSP, and nothing to press with JavaScript off. On an iPhone in WebKit and a
-phone in Chromium nothing fixed to the foot reaches below what the browser draws, also when the visual viewport is
-shorter than the layout viewport.
+no console errors under the site's CSP, and nothing to press with JavaScript off. On a wide screen the strip shows
+whenever something is in the player. The text as it is read runs against the caption fixtures in
+tools/fixtures/listen: the toggle, the panel keeping up with jumps and speed, a tap on a cue, Follow, the sheet's
+height, the bar's one line, an episode's parts, a missing file, and all of it in the four languages. On an iPhone
+in WebKit and a phone in Chromium nothing fixed to the foot reaches below what the browser draws, also when the
+visual viewport is shorter than the layout viewport.
 """
 
 from __future__ import annotations
@@ -42,7 +45,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from playwright.sync_api import Error as PlaywrightError
-from playwright.sync_api import Page, Playwright, sync_playwright
+from playwright.sync_api import ConsoleMessage, Page, Playwright, sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -130,7 +133,17 @@ PROBE = r"""
       if (!n.textContent.trim() || (own && n.parentElement !== el)) continue;
       if (placed(n, el) || hidden(n.parentElement)) continue;
       r.selectNodeContents(n);
-      rects.push(...[...r.getClientRects()].filter(x => x.width > 0 && x.height > 0));
+      // What a scrolling box inside the element has scrolled out of sight is not drawn.
+      let clip = null;
+      for (let e = n.parentElement; e && e !== el; e = e.parentElement) {
+        if (["auto", "scroll"].includes(getComputedStyle(e).overflowY)) { clip = e.getBoundingClientRect(); break; }
+      }
+      const cut = (x) => {
+        if (!clip) return x;
+        const top = Math.max(x.top, clip.top), bottom = Math.min(x.bottom, clip.bottom);
+        return {left: x.left, right: x.right, top, bottom, width: x.width, height: bottom - top};
+      };
+      rects.push(...[...r.getClientRects()].map(cut).filter(x => x.width > 0 && x.height > 0));
     }
     return rects;
   };
@@ -309,9 +322,20 @@ def wav(seconds: int) -> bytes:
     return head + b"data" + struct.pack("<I", n) + b"\x80" * n
 
 
+FIXTURES = Path(__file__).resolve().parent / "fixtures" / "listen"
+
+
 def audio_manifest() -> dict[str, object]:
-    """A stand-in for /audio/latest.json (the audio is not in this repository): two days, the older with articles."""
+    """A stand-in for /audio/latest.json (the audio is not in this repository): two days, the older with articles.
+
+    The newer day has captions (tools/fixtures/listen: invented lines, timed against the silence) for the episode,
+    with the exact starts of its parts, and for both updates. The older day's episode names a caption file that
+    does not exist, and its parts have none.
+    """
     posts = sorted(p.stem[11:] for p in (ROOT / "posts").glob("*.md"))
+
+    def captions(name: str) -> dict[str, object]:
+        return {lang: f"/audio/fixture/{name}.{lang}.captions.json" for lang in LANG_CODES}
 
     def per_lang(value: object) -> dict[str, object]:
         return dict.fromkeys(LANG_CODES, value)
@@ -320,9 +344,9 @@ def audio_manifest() -> dict[str, object]:
         src = f"/audio/fixture/{seconds}.wav?part={pid}"
         return {"id": pid, "kind": kind, "title": per_lang(title), "seconds": per_lang(seconds), "src": per_lang(src)}
 
-    def edition(day: str, parts: list[dict[str, object]]) -> dict[str, object]:
+    def edition(day: str, parts: list[dict[str, object]], extra: dict[str, object]) -> dict[str, object]:
         seconds = sum(int(p["seconds"]["en"]) for p in parts) + 2  # type: ignore[index]
-        return {
+        return extra | {
             "date": day,
             "src": per_lang(f"/audio/fixture/{seconds}.wav?episode={day}"),
             "seconds": per_lang(seconds),
@@ -333,11 +357,13 @@ def audio_manifest() -> dict[str, object]:
     frame = [part("opening", "opening", "Opening", 2), part("closing", "closing", "Closing", 2)]
     updates = [part("worry-or-sweep", "wos", "Worry or Sweep", 140), part("timeline", "timeline", "Timeline", 58)]
     articles = [part(slug, "article", f"An article with a rather long title, number {i + 1}", 240) for i, slug in enumerate(posts)]
+    spoken = [p | {"captions": captions(str(p["id"]))} for p in updates]
+    starts = [p["s"] for p in json.loads((FIXTURES / "episode.en.json").read_text(encoding="utf-8"))["parts"]]
     return {
         "voice": "AI-generated",
         "editions": [
-            edition("2026-12-05", [frame[0], *updates, frame[1]]),
-            edition("2026-11-29", [frame[0], *updates, *articles, frame[1]]),
+            edition("2026-12-05", [frame[0], *spoken, frame[1]], {"captions": captions("episode"), "starts": per_lang(starts)}),
+            edition("2026-11-29", [frame[0], *updates, *articles, frame[1]], {"captions": captions("missing")}),
         ],
     }
 
@@ -361,6 +387,12 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
             body, kind = json.dumps(audio_manifest()).encode(), "application/json"
         elif m := re.fullmatch(r"/audio/fixture/(\d{1,4})\.wav", path):
             body, kind = wav(int(m.group(1))), "audio/wav"
+        elif m := re.fullmatch(r"/audio/fixture/([a-z-]+\.[a-z]{2})\.captions\.json", path):
+            fixture = FIXTURES / f"{m.group(1)}.json"
+            if not fixture.is_file():
+                self.send_error(404)
+                return
+            body, kind = fixture.read_bytes(), "application/json"
         elif (page := self.page(path)) is not None:
             # WebKit applies upgrade-insecure-requests to a local http server too; the rest of the CSP stays in force.
             body, kind = page.read_bytes().replace(b"; upgrade-insecure-requests", b""), "text/html; charset=utf-8"
@@ -597,10 +629,224 @@ def listen_wide(page: Page, base: str, say: Callable[[str], None]) -> None:
         say("wide: a strip after the end, with nothing in the player")
 
 
+# The text as it is read. In the page: is the one cue marked the one the audio is in, with all before it dimmed?
+IN_STEP = f"""() => {{
+  const t = {AUDIO}.currentTime, cues = [...document.querySelectorAll('.cue')];
+  const now = document.querySelectorAll('.cue[aria-current]');
+  if (now.length !== 1) return false;
+  const i = cues.indexOf(now[0]), next = cues[i + 1] ? Number(cues[i + 1].dataset.s) : Infinity;
+  return Number(cues[i].dataset.s) <= t + 0.05 && t < next + 0.35 && cues.every((c, n) => c.classList.contains('past') === (n < i));
+}}"""
+# Is the cue being read in the middle of the panel (or the panel at an end of its list)?
+CENTRED = """() => {
+  const box = document.querySelector('.cc-scroll'), cue = document.querySelector('.cue[aria-current]');
+  if (!box || !cue) return false;
+  const middle = cue.offsetTop - (box.clientHeight - cue.offsetHeight) / 2;
+  const want = Math.max(0, Math.min(box.scrollHeight - box.clientHeight, middle));
+  return Math.abs(box.scrollTop - want) < 6;
+}"""
+# The bar's one line: shown, on one line, and a piece of the cue being read.
+BAR_LINE = f"""() => {{
+  const line = document.querySelector('.dk-cc'), cues = [...document.querySelectorAll('.cue')];
+  if (!line || line.hidden || !line.textContent.trim() || line.scrollWidth > line.clientWidth + 1) return false;
+  if (line.getBoundingClientRect().height > 2 * parseFloat(getComputedStyle(line).fontSize)) return false;
+  const t = {AUDIO}.currentTime, read = cues.filter(c => Number(c.dataset.s) <= t + 0.05).pop();
+  return !!read && read.textContent.includes(line.textContent.trim());
+}}"""
+SHEET = "(() => { const r = document.querySelector('dialog.sheet').getBoundingClientRect(); return [r.top, r.height, r.bottom]; })()"
+PAGE_HELD = "getComputedStyle(document.documentElement).overflowY === 'hidden'"
+
+
+def listen_text(page: Page, base: str, say: Callable[[str], None], *, phone: bool) -> None:  # noqa: C901, PLR0915
+    """The text as it is read: the toggle, the panel that follows the audio, a tap on a cue, Follow, the bar's line."""
+    press = (lambda target: target.tap()) if phone else (lambda target: target.click())
+    asked: list[str] = []
+    page.on("request", lambda r: asked.append(r.url) if "captions.json" in r.url else None)
+
+    def expect(what: str, ok: object) -> None:
+        if not ok:
+            say(f"text: {what}")
+
+    def soon(what: str, script: str) -> None:
+        try:
+            page.wait_for_function(script, timeout=6000)
+        except PlaywrightError:
+            say(f"text: {what}")
+
+    def seek(seconds: float) -> None:
+        page.evaluate(f"{AUDIO}.currentTime = {seconds}")
+
+    page.evaluate("localStorage.removeItem('hardfelt-listen'); localStorage.removeItem('hardfelt-listen-text'); localStorage.removeItem('hardfelt-listen-rate')")
+    page.goto(base + "/", wait_until="load")
+    page.wait_for_selector(".otto-slot:not([hidden])")
+    press(page.locator("[data-listen-tag='worry-or-sweep'] .otto-tag"))
+    page.wait_for_function(PLAYING)
+    height = page.viewport_size["height"]  # type: ignore[index]
+    # Off until asked for: nothing fetched, nothing on the bar.
+    expect("no line on the bar and no file fetched before it is asked for", not asked and not page.locator(".dk-cc").is_visible())
+    press(page.locator(".dk-main"))
+    page.wait_for_selector("dialog.sheet[open]")
+    toggle = page.locator(".cc-btn")
+    expect("the toggle shows for what has captions, not pressed", toggle.is_visible() and toggle.get_attribute("aria-pressed") == "false")
+    expect("no panel before it is asked for", not page.locator(".cc").is_visible())
+    plain = page.evaluate(SHEET)
+    press(toggle)
+    page.wait_for_selector(".cue[aria-current]")
+    expect("the toggle is pressed and remembered", toggle.get_attribute("aria-pressed") == "true" and page.evaluate("localStorage.getItem('hardfelt-listen-text')") == "1")
+    expect("one caption file fetched, of the part that plays", len(asked) == 1 and "worry-or-sweep.en" in asked[0])
+    tall = page.evaluate(SHEET)
+    expect("the player grows for the panel", tall[1] > plain[1] + 90)
+    expect("the player stays on the screen", tall[0] >= 0 and tall[2] <= height + 1)
+    if phone:
+        expect("the sheet takes at most 70% of a phone's screen", tall[1] <= max(0.7 * height, 540) + 1)
+        expect("the page behind the sheet does not scroll", page.evaluate(PAGE_HELD))
+    else:
+        expect("the panel takes at most 40% of a wide screen", page.evaluate("document.querySelector('.cc-scroll').clientHeight") <= 0.4 * height + 1)
+        expect("the page stays scrollable beside the player", not page.evaluate(PAGE_HELD))
+    expect("the panel scrolls, the player does not", page.evaluate("(() => { const b = document.querySelector('.cc-scroll'), s = document.querySelector('dialog.sheet'); return b.scrollHeight > b.clientHeight + 40 && s.scrollHeight <= s.clientHeight + 1; })()"))
+    expect("cues are buttons in a list, not announced one by one", page.evaluate("document.querySelectorAll('ol.cc-list > li > button.cue').length > 10 && !document.querySelector('.cc [aria-live], .dk-cc[aria-live]') && document.querySelector('.dk-cc').getAttribute('aria-hidden') === 'true'"))
+    for problem in page.evaluate(LISTEN_PROBE):
+        say(f"text: {problem}")
+    # The marked cue keeps up: playing, after a jump, at double speed, after J, and paused.
+    scrolled = page.evaluate("scrollY")
+    soon("the cue being read is marked", IN_STEP)
+    seek(70)
+    soon("the mark follows a jump", IN_STEP)
+    soon("the cue being read comes to the middle", CENTRED)
+    page.locator("dialog.sheet select").select_option("2")
+    page.wait_for_function(f"() => {AUDIO}.currentTime > 76")
+    soon("the mark keeps up at double speed", IN_STEP)
+    soon("the panel keeps up at double speed", CENTRED)
+    page.locator("dialog.sheet select").select_option("1")
+    page.keyboard.press("j")
+    soon("the mark follows J", IN_STEP)
+    expect("following the audio scrolls the panel, never the page", page.evaluate("scrollY") == scrolled)
+    # A tap on a cue plays from there.
+    target = page.evaluate("[...document.querySelectorAll('.cue')].indexOf(document.querySelector('.cue[aria-current]')) + 4")
+    cue = page.locator(".cue").nth(target)
+    at = float(cue.get_attribute("data-s") or 0)
+    press(cue)
+    soon("a tap on a cue plays from that cue", f"() => {{ const t = {AUDIO}.currentTime; return t >= {at} && t < {at + 2} && !{AUDIO}.paused && document.querySelectorAll('.cue')[{target}].getAttribute('aria-current') === 'true'; }}")
+    press(page.locator(".pl-play"))
+    page.wait_for_function(f"() => {AUDIO}.paused")
+    first = page.locator(".cue").nth(2)
+    press(first)
+    soon("a tap on a cue while paused moves the mark and stays paused", f"() => {AUDIO}.paused && document.querySelectorAll('.cue')[2].getAttribute('aria-current') === 'true' && document.querySelectorAll('.cue.past').length === 2")
+    press(page.locator(".pl-play"))
+    page.wait_for_function(f"() => !{AUDIO}.paused")
+    # The reader scrolls: the panel stops following and offers Follow; Follow takes it back.
+    pill = page.locator(".cc-follow")
+    expect("no Follow while the panel follows", not pill.is_visible())
+    # One Tab stop for the whole text, at the cue being read; the arrows walk the cues, Enter plays from one.
+    soon("one Tab stop in the text, at the cue being read", "() => { const all = document.querySelectorAll('.cue[tabindex=\"0\"]'); return all.length === 1 && all[0].getAttribute('aria-current') === 'true'; }")
+    if not phone:
+        page.locator(".cue[aria-current]").focus()
+        page.keyboard.press("ArrowDown")
+        page.keyboard.press("ArrowDown")
+        walked = page.evaluate("(() => { const cues = [...document.querySelectorAll('.cue')], a = document.activeElement; return [cues.indexOf(a), Number(a.dataset.s || -1), a.tabIndex]; })()")
+        expect("Down walks the cues and holds the panel", walked[0] >= 2 and walked[2] == 0 and pill.is_visible())
+        page.keyboard.press("Enter")
+        soon("Enter on a cue plays from it and follows again", f"() => {{ const t = {AUDIO}.currentTime; return t >= {walked[1]} && t < {walked[1] + 2} && document.querySelector('.cc-follow').hidden; }}")
+    seek(100)
+    soon("the mark follows a jump", IN_STEP)
+    soon("the cue being read comes to the middle", CENTRED)
+    page.evaluate("(() => { const b = document.querySelector('.cc-scroll'); b.dispatchEvent(new WheelEvent('wheel', {deltaY: -400, bubbles: true})); b.scrollTop = 0; })()")
+    expect("Follow shows once the reader scrolls the panel", pill.is_visible())
+    seek(120)
+    soon("the mark goes on while the panel is held", IN_STEP)
+    page.wait_for_timeout(500)
+    expect("a held panel stays where the reader put it", page.evaluate("document.querySelector('.cc-scroll').scrollTop") < 4)
+    for problem in page.evaluate(LISTEN_PROBE):
+        say(f"text, held: {problem}")
+    press(pill)
+    soon("Follow takes the panel back to the cue being read", CENTRED)
+    expect("Follow goes away once followed", not pill.is_visible())
+    # A reader who asked for less motion: the panel jumps, it does not glide.
+    page.emulate_media(reduced_motion="reduce")
+    seek(30)
+    page.wait_for_function(IN_STEP)
+    page.wait_for_timeout(60)
+    expect("less motion: the panel jumps to the cue", page.evaluate(CENTRED))
+    page.emulate_media(reduced_motion="no-preference")
+    # Closed: the page scrolls again, and the bar says the line being read.
+    page.keyboard.press("Escape")
+    page.wait_for_selector("dialog.sheet:not([open])", state="attached")
+    expect("the page scrolls again once the player is closed", not page.evaluate(PAGE_HELD))
+    soon("the bar shows one line of the cue being read", BAR_LINE)
+    seek(64)
+    soon("the bar's line follows a jump", BAR_LINE)
+    for problem in page.evaluate(LISTEN_PROBE):
+        say(f"text, bar: {problem}")
+    room = page.evaluate("[parseFloat(getComputedStyle(document.querySelector('.colophon')).paddingBottom), document.querySelector('.dock').offsetHeight]")
+    expect("the page ends with room for the taller bar", room[0] >= room[1] - 1)
+    # Another page: remembered, and fetched again only once it plays. An episode: its parts as sewn labels.
+    page.goto(base + "/listen/", wait_until="load")
+    page.wait_for_selector(".ep-toc button")
+    asked.clear()
+    expect("after a page change nothing is fetched while paused", not asked and not page.locator(".dk-cc").is_visible())
+    press(page.locator(".ep .ep-top .fb").first)
+    page.wait_for_function(f"() => {AUDIO}.currentSrc.includes('episode=2026-12-05') && !{AUDIO}.paused && {AUDIO}.currentTime > 0.2")
+    soon("remembered: the bar's line comes with the next thing played", BAR_LINE)
+    expect("the episode's own caption file", len(asked) == 1 and "episode.en" in asked[0])
+    press(page.locator(".dk-main"))
+    page.wait_for_selector("dialog.sheet[open]")
+    soon("an episode's text opens at the cue being read", IN_STEP)
+    labels = page.evaluate("[...document.querySelectorAll('.cc-part .pl-tag')].map(e => e.textContent)")
+    expect("an episode's text names its parts", labels == ["Opening", "Worry or Sweep", "Timeline", "Closing"])
+    seek(150)
+    soon("the mark follows into the next part", IN_STEP)
+    soon("the player names the part the cue is in", "() => document.querySelector('.pl-part b').textContent === 'Timeline' && document.querySelector('.cue[aria-current]').parentElement.previousElementSibling !== null")
+    knots = page.evaluate("[...document.querySelectorAll('.knots i')].map(i => parseFloat(i.style.getPropertyValue('--at')))")
+    expect("the knots sit at the parts' exact starts", len(knots) == 3 and abs(knots[1] - 143 / 204 * 100) < 0.2)
+    for problem in page.evaluate(LISTEN_PROBE):
+        say(f"text, episode: {problem}")
+    page.keyboard.press("Escape")
+    page.wait_for_selector("dialog.sheet:not([open])", state="attached")
+    # A caption file that is not there: a small line says so and the audio plays on.
+    press(page.locator(".ep .ep-top .fb").nth(1))
+    page.wait_for_function(f"() => {AUDIO}.currentSrc.includes('episode=2026-11-29') && !{AUDIO}.paused && {AUDIO}.currentTime > 0.2")
+    press(page.locator(".dk-main"))
+    page.wait_for_selector("dialog.sheet[open]")
+    soon("a missing file is said in a small line", "() => { const n = document.querySelector('.cc-note'); return !n.hidden && n.textContent === 'Transcript unavailable' && document.querySelector('.cc-scroll').hidden; }")
+    expect("a missing file leaves the audio playing and the bar without a line", not page.evaluate(f"{AUDIO}.paused") and not page.locator(".dk-cc").is_visible())
+    for problem in page.evaluate(LISTEN_PROBE):
+        say(f"text, missing: {problem}")
+    page.keyboard.press("Escape")
+    page.wait_for_selector("dialog.sheet:not([open])", state="attached")
+    # What has no captions has no toggle.
+    page.locator(".ep").nth(1).locator("details summary").first.click()
+    press(page.locator(".ep").nth(1).locator(".ep-toc button").last)
+    page.wait_for_function(f"() => {AUDIO}.currentSrc.includes('240.wav') && !{AUDIO}.paused && {AUDIO}.currentTime > 0.2")
+    press(page.locator(".dk-main"))
+    page.wait_for_selector("dialog.sheet[open]")
+    expect("no toggle, panel or line for what has no captions", not page.locator(".cc-btn, .cc, .dk-cc").filter(visible=True).count())
+    page.keyboard.press("Escape")
+    page.wait_for_selector("dialog.sheet:not([open])", state="attached")
+    # Off again: the panel and the bar's line go, the player is its old size.
+    press(page.locator(".ep-toc button").first)
+    page.wait_for_function(f"() => {AUDIO}.currentSrc.includes('part=worry-or-sweep') && !{AUDIO}.paused && {AUDIO}.currentTime > 0.2")
+    press(page.locator(".dk-main"))
+    page.wait_for_selector("dialog.sheet[open]")
+    page.wait_for_selector(".cue[aria-current]")
+    press(toggle)
+    small = page.evaluate(SHEET)
+    expect("off: no panel, the player its old size, nothing kept", not page.locator(".cc").is_visible() and abs(small[1] - plain[1]) < 2 and page.evaluate("localStorage.getItem('hardfelt-listen-text')") is None)
+    page.keyboard.press("Escape")
+    page.wait_for_selector("dialog.sheet:not([open])", state="attached")
+    expect("off: no line on the bar", not page.locator(".dk-cc").is_visible())
+    press(page.locator(".dk-play"))
+    page.wait_for_function(f"() => {AUDIO}.paused")
+
+
 def stuck(error: BaseException) -> str:
     """The line of this file a step of the sweep did not get past."""
     lines = [f.lineno for f in traceback.extract_tb(error.__traceback__) if f.filename == __file__]
-    return f"line {lines[-1]}" if lines else "an unknown line"
+    return "line " + ", from ".join(str(n) for n in reversed(lines[-2:])) if lines else "an unknown line"
+
+
+def console_error(message: ConsoleMessage) -> bool:
+    """An error in the console that is the site's: the browser's own line for the caption file left out on purpose is not."""
+    return message.type == "error" and "missing." not in str(message.location.get("url", ""))
 
 
 # In the page: what is fixed to the foot and shows, with its bottom edge and the bottom of what the browser draws.
@@ -710,10 +956,11 @@ def listen_sweep(pw: Playwright, base: str) -> int:
             ctx.add_init_script(f"try {{ localStorage.setItem('hardfelt-theme', {json.dumps(theme)}) }} catch {{}}")
             page = ctx.new_page()
             page.set_default_timeout(15000)
-            page.on("console", lambda m, say=say: say(f"console: {m.text[:200]}") if m.type == "error" else None)
+            page.on("console", lambda m, say=say: say(f"console: {m.text[:200]}") if console_error(m) else None)
             page.on("pageerror", lambda e, say=say: say(f"script error: {str(e)[:200]}"))
             try:
                 listen_phone(page, base, say)
+                listen_text(page, base, say, phone=True)
                 for lang in LANGS[1:]:
                     page.goto(f"{base}{lang}/", wait_until="load")
                     page.wait_for_selector(".dock:not([hidden])")
@@ -722,6 +969,24 @@ def listen_sweep(pw: Playwright, base: str) -> int:
                     for problem in page.evaluate(LISTEN_PROBE) + page.evaluate(PROBE):
                         say(f"{lang}/: {problem}")
                     page.locator(".dk-play").tap()
+                    # The text in this language: the panel in the sheet, then the bar's line.
+                    page.evaluate("localStorage.setItem('hardfelt-listen-text', '1')")
+                    page.reload(wait_until="load")
+                    page.wait_for_selector(".dock:not([hidden])")
+                    page.locator("[data-listen-tag='worry-or-sweep'] .otto-tag").tap()
+                    page.wait_for_function(PLAYING)
+                    page.evaluate(f"{AUDIO}.currentTime = 40")
+                    page.locator(".dk-main").tap()
+                    page.wait_for_selector(".cue[aria-current]")
+                    page.wait_for_function(IN_STEP)
+                    for problem in page.evaluate(LISTEN_PROBE) + page.evaluate(PROBE):
+                        say(f"{lang}/ text: {problem}")
+                    page.keyboard.press("Escape")
+                    page.wait_for_function(BAR_LINE)
+                    for problem in page.evaluate(LISTEN_PROBE) + page.evaluate(PROBE):
+                        say(f"{lang}/ text on the bar: {problem}")
+                    page.locator(".dk-play").tap()
+                    page.evaluate("localStorage.removeItem('hardfelt-listen-text')")
             except PlaywrightError as error:
                 say(f"stuck at {stuck(error)}: {str(error).splitlines()[0][:200]}")
             ctx.close()
@@ -734,9 +999,13 @@ def listen_sweep(pw: Playwright, base: str) -> int:
     ctx = browser.new_context(viewport={"width": 1280, "height": 900})
     page = ctx.new_page()
     page.set_default_timeout(15000)
-    page.on("console", lambda m: wide(f"console: {m.text[:200]}") if m.type == "error" else None)
+    page.on("console", lambda m: wide(f"console: {m.text[:200]}") if console_error(m) else None)
+    page.on("pageerror", lambda e: wide(f"script error: {str(e)[:200]}"))
     try:
         listen_wide(page, base, wide)
+        for theme in THEMES:
+            page.evaluate(f"localStorage.setItem('hardfelt-theme', {json.dumps(theme)})")
+            listen_text(page, base, wide, phone=False)
     except PlaywrightError as error:
         wide(f"stuck at {stuck(error)}: {str(error).splitlines()[0][:200]}")
     ctx.close()
@@ -745,7 +1014,7 @@ def listen_sweep(pw: Playwright, base: str) -> int:
     page = ctx.new_page()
     for url in ("/", "/listen/", "/worry-or-sweep/"):
         page.goto(base + url, wait_until="load")
-        if page.locator(".otto-tag:visible, .dock:visible, .ringbtn:visible, dialog.sheet:visible").count():
+        if page.locator(".otto-tag:visible, .dock:visible, .ringbtn:visible, dialog.sheet:visible, .cc-btn:visible, .cue:visible").count():
             problems.append(f"listen without JavaScript: a control shows on {url}")
     ctx.close()
     browser.close()
