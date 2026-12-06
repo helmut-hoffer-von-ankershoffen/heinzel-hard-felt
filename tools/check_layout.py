@@ -1660,6 +1660,14 @@ def bar_sweep(pw: Playwright, base: str, urls: list[str]) -> int:
                     for problem in page.evaluate(BAR, width < 700 or height < 600 and width < 700):
                         errors += 1
                         sys.stdout.write(f"{url} {width}x{height} {theme}: top bar: {problem}\n")
+                    if width < 600 and height > 520:  # on a phone the tools stay at the top over the masthead, the navigation takes over below it
+                        page.evaluate("window.scrollTo(0, 0)")
+                        page.evaluate("window.scrollTo(0, 80)")
+                        page.wait_for_timeout(30)
+                        seen = page.evaluate("() => { const t = document.querySelector('.topbar-tools').getBoundingClientRect(), n = document.querySelector('.sitebar').getBoundingClientRect(); return [Math.round(t.top), Math.round(n.top), innerHeight]; }")
+                        if page.evaluate("document.documentElement.scrollHeight") > height + 400 and (seen[0] != 0 or seen[1] <= 0):
+                            errors += 1
+                            sys.stdout.write(f"{url} {width}x{height} {theme}: at the top of the page the language and theme tools are not what stays (tools {seen[0]}, navigation {seen[1]})\n")
                 for url in ANCHORS:
                     for lang in LANGS:
                         if url.endswith('#main') and lang:

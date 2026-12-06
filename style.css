@@ -104,6 +104,7 @@ a:hover { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
    scrolls away. On a very short window nothing stays, so it never meets the player or the consent banner. */
 :root { --topbar-h: 40px; --tool: 40px; }
 html { scroll-padding-top: calc(var(--topbar-h) + 8px); }
+.top { display: contents; }
 .topbar { position: sticky; top: 0; z-index: 25; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; min-height: var(--tool); padding: 0 var(--gutter-r) 0 var(--gutter-l); color: var(--band-ink); background: url(/fibre.svg) 0 0 / 240px 240px, var(--band); box-shadow: 0 2px 8px color-mix(in srgb, #000 20%, transparent); }
 .topbar::after, .topbar-tools::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 3px; border-top: 1px dashed color-mix(in srgb, var(--band-ink) 30%, transparent); pointer-events: none; }
 .topbar-tools::after { display: none; }
@@ -1426,9 +1427,10 @@ html.asking .dock { padding-bottom: 4px; }
   .masthead-home .experiment { margin-bottom: 4px; }
   .purpose { margin-top: 2px; }
   .purpose strong { margin-bottom: .15em; }
-  /* The navigation is the one line that stays at the top of a phone once the reader has scrolled past it (the
-     language and the theme scroll away with the greeting); sticky on the real nav, no script. */
-  .topbar-tools { position: static; box-shadow: none; }
+  /* At the top of a phone the language and the theme stay (sticky inside .top, which ends where the navigation
+     begins); once the reader has scrolled past the masthead the navigation takes their place as the one line that
+     stays. Sticky only, no script. */
+  .top { display: block; }
   .sitebar { position: sticky; top: 0; z-index: 25; min-height: var(--tool); padding: 0 var(--gutter-r) 0 var(--gutter-l); background: var(--paper-tex) 0 0 / 300px 300px, var(--paper); box-shadow: 0 6px 10px -10px color-mix(in srgb, var(--ink) 40%, transparent); }
   .tl-scrub { top: var(--topbar-h); }
   /* Hard Felt's mark at the left of the line that stays: the front page's link, 44px to tap, the H 28px. */

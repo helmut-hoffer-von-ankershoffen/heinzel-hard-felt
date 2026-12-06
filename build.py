@@ -525,7 +525,8 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
         return f'{head} data-short="{esc(short[href])}">{mark if home else ""}<span>{esc(label)}</span></a>'
 
     nav = "".join(nav_link(href, label) for href, label in links)
-    return f"""<div class="topbar">
+    return f"""<div class="top">
+<div class="topbar">
   <p class="greeting">{esc(t["signoff"])}</p>
   <div class="topbar-tools">
     {topbar_updated(ctx, home=home)}
@@ -547,6 +548,7 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
     </div>
   </div>
 </header>
+</div>
 <div class="sitebar">
   <nav class="sitenav" aria-label="{esc(t["nav_label"])}">{nav}</nav>
 </div>
