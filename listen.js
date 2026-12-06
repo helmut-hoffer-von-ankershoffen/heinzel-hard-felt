@@ -27,7 +27,7 @@
   var state = "paused"; // of cur: loading, playing, paused, error
   var want = 0; // where to start once the file's length is known
   var painters = []; // one per trigger
-  var boxes = []; // the page's own listen boxes: {el, key, seen}
+  var boxes = []; // the page's own listen boxes: {key, open}
   var offer = null; // what the idle bar offers
   var rate = 1;
   var knotted = null;
@@ -441,11 +441,7 @@
     painters.forEach(function (paint) {
       paint();
     });
-    var inview = boxes.some(function (box) {
-      return box.key === cur && box.seen;
-    });
     root.classList.toggle("listen-active", !!cur);
-    root.classList.toggle("listen-inview", inview);
     boxes.forEach(function (box) {
       box.open.hidden = box.key !== cur;
     });
@@ -505,7 +501,7 @@
   function box(node, key) {
     var it = items[key], button = node.querySelector(".ringbtn");
     var verb = node.querySelector(".lb-verb b"), time = node.querySelector(".lb-time");
-    var entry = { el: node, key: key, seen: false, open: node.querySelector(".lb-open") };
+    var entry = { key: key, open: node.querySelector(".lb-open") };
     text(node.querySelector(".pl-tag"), it.label);
     trigger(button, key, function (v) {
       text(verb, v.state === "idle" ? (it.parts ? T.episode : T.part) : v.state === "paused" ? T.resume + " · " + clock(v.t) : v.verb);
@@ -514,12 +510,6 @@
     entry.open.addEventListener("click", open);
     plain(node);
     boxes.push(entry);
-    if (window.IntersectionObserver) {
-      new window.IntersectionObserver(function (seen) {
-        entry.seen = seen[seen.length - 1].isIntersecting;
-        render();
-      }).observe(node);
-    }
     node.hidden = false;
   }
   function chip(list, icon, label, none) {

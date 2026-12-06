@@ -232,8 +232,8 @@ at a time; starting something pauses what played and keeps its place. Its faces:
   is the button. On `/listen/` each episode says what is inside (articles, Worry or Sweep, timeline; a hollow chip
   when there is no article) and lists its parts, each a line that plays; the newest episode is open.
 - The felt bar at the foot: on a phone always (idle, it offers the page's own audio, else the newest episode); on a
-  wide screen a strip the width of the text, only while something is in the player and the page's own listen box is
-  out of sight. It opens the full player (a `<dialog>`: a sheet on a phone): the stitched thread with its sewn
+  wide screen a strip the width of the text, whenever something is in the player (playing, or paused with its place
+  kept), also while the page's own listen box is in view. It opens the full player (a `<dialog>`: a sheet on a phone): the stitched thread with its sewn
   button, back 15 s, forward 30 s, speed from 0.75× to 2×. K, J, L and the arrows work inside it; Space is never
   taken.
 

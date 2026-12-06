@@ -438,31 +438,66 @@ def listen_phone(page: Page, base: str, say: Callable[[str], None]) -> None:  # 
 
 
 def listen_wide(page: Page, base: str, say: Callable[[str], None]) -> None:
-    """The player on a wide screen: no idle bar, a strip while something plays, hidden while the page's box is seen."""
+    """The player on a wide screen: no idle bar; a strip whenever something plays or is paused with its place kept,
+    also beside the page's own listen box, whichever trigger started it; gone again at the end."""
+    strip = page.locator(".dock")
+
+    def shown(what: str, state: str) -> None:
+        page.wait_for_function(f"() => document.querySelector('.dock').dataset.state === {json.dumps(state)}")
+        box = strip.bounding_box() if strip.is_visible() else None
+        if not box or box["width"] > 640 or box["y"] + box["height"] > 900:
+            say(f"wide: no strip the width of the text after {what}")
+
     page.goto(base + "/", wait_until="load")
     page.wait_for_selector(".otto-slot:not([hidden])")
-    if page.locator(".dock").is_visible():
+    if strip.is_visible():
         say("wide: an idle bar")
-    page.locator("[data-listen-tag='worry-or-sweep'] .otto-tag").click()
+    # The episode box of the front page: the strip shows although the box is in view, and covers none of it.
+    ring = page.locator("[data-listen='episode'] .ringbtn")
+    ring.click()
     page.wait_for_function(PLAYING)
-    strip = page.locator(".dock").bounding_box()
-    if not strip or strip["width"] > 640:
-        say("wide: no strip the width of the text while playing")
+    shown("play on the front page's episode box", "playing")
+    apart = """() => {
+      const a = document.querySelector('.dock').getBoundingClientRect();
+      const b = document.querySelector("[data-listen='episode']").getBoundingClientRect();
+      return b.bottom > 0 && b.top < innerHeight && (a.top >= b.bottom || b.top >= a.bottom);
+    }"""
+    if not page.evaluate(apart):
+        say("wide: the strip covers the listen box that started it")
+    page.wait_for_function(f"() => {AUDIO}.currentTime > 1.3")
+    ring.click()
+    page.wait_for_function(f"() => {AUDIO}.paused")
+    shown("pausing on the episode box", "paused")
+    page.locator("[data-listen-tag='worry-or-sweep'] .otto-tag").click()
+    page.wait_for_function(f"() => {AUDIO}.currentSrc.includes('part=worry-or-sweep') && !{AUDIO}.paused && {AUDIO}.currentTime > 1.3")
+    shown("play on a teaser's tag", "playing")
     page.locator(".dk-main").click()
     page.wait_for_selector("dialog.sheet[open]")
+    if strip.is_visible():
+        say("wide: the strip under the open player")
     for problem in page.evaluate(LISTEN_PROBE):
         say(f"wide player: {problem}")
     page.keyboard.press("Escape")
     page.wait_for_selector("dialog.sheet:not([open])", state="attached")
     page.wait_for_function("() => document.activeElement.classList.contains('dk-main')")  # the focus is back
+    # Another page, whose own box is what was playing: the strip is back at once, paused with the place.
+    page.wait_for_function(f"() => {AUDIO}.currentTime > 2.3")
     page.goto(base + "/worry-or-sweep/", wait_until="load")
     page.wait_for_selector(".listen-box:not([hidden])")
+    shown("a page change, beside the page's own listen box", "paused")
     page.locator(".ringbtn").click()
     page.wait_for_function(PLAYING)
-    if page.locator(".dock").is_visible():
-        say("wide: the strip beside the page's own listen box")
-    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
-    page.wait_for_selector(".dock", state="visible")
+    shown("play on a page's own listen box", "playing")
+    # A part's row on /listen/, and the end of it: no strip when nothing is in the player.
+    page.goto(base + "/listen/", wait_until="load")
+    page.wait_for_selector(".ep-toc button")
+    page.locator(".ep-toc button").nth(1).click()
+    page.wait_for_function(f"() => {AUDIO}.currentSrc.includes('part=timeline') && !{AUDIO}.paused && {AUDIO}.currentTime > 0.2")
+    shown("play on a part's row", "playing")
+    page.evaluate(f"{AUDIO}.currentTime = {AUDIO}.duration - 0.6")
+    page.wait_for_function("() => document.querySelector('.dock').dataset.state === 'idle'")
+    if strip.is_visible():
+        say("wide: a strip after the end, with nothing in the player")
 
 
 def stuck(error: BaseException) -> str:

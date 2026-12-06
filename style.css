@@ -1210,8 +1210,9 @@ th .avatar img { --av: 32px; }
 .ep-toc button:not([data-state="idle"]) .d { color: var(--ink); }
 
 /* The felt bar at the foot: the page's own hem. On a phone it is always there (idle, it offers this page's audio
-   or today's episode); on a wide screen it is a strip the width of the text, there only while something is in the
-   player and the page's own listen box is out of sight. Above the consent banner while that is up. */
+   or today's episode); on a wide screen it is a strip the width of the text, there whenever something is in the
+   player (playing, or paused with its place kept), also beside the page's own listen box. Above the consent banner
+   while that is up. */
 .dock { position: fixed; z-index: 29; left: 0; right: 0; bottom: var(--consent-room, 0px); color: var(--band-ink); background: url(/fibre.svg) 0 0 / 240px 240px, var(--band); box-shadow: 0 -6px 16px color-mix(in srgb, #000 22%, transparent); padding: 0 max(12px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(14px, env(safe-area-inset-left, 0px)); -webkit-touch-callout: none; }
 .dock[hidden] { display: none; }
 html.asking .dock { padding-bottom: 4px; }
@@ -1232,7 +1233,7 @@ html.asking .dock { padding-bottom: 4px; }
 .colophon { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--dock-room, 0px)); }
 @media (min-width: 761px) {
   .dock { left: 50%; right: auto; bottom: calc(var(--consent-room, 0px) + 14px); width: min(var(--text), calc(100% - 40px)); margin-left: calc(min(var(--text), calc(100% - 40px)) / -2); padding: 0 10px 0 14px; border-radius: 6px; box-shadow: 0 6px 22px color-mix(in srgb, #000 30%, transparent); }
-  html:not(.listen-active) .dock, html.listen-inview .dock, html.listen-open .dock { display: none; }
+  html:not(.listen-active) .dock, html.listen-open .dock { display: none; }
 }
 
 /* The full player: a sheet from the foot on a phone, in the strip's place on a wide screen */
