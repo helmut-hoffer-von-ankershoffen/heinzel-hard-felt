@@ -1197,7 +1197,7 @@ def author_page(ctx: Ctx, a: dict[str, object], posts: list[Post]) -> str:
     else:
         if slug == READER:
             small = (
-                f'<p class="smallprint">{listen_credit(ctx)} '
+                f'<p class="smallprint">{listen_credit(ctx, model=True)} '
                 f'<a href="{prefix(ctx.lang)}/listen/">{esc(t["listen_all"])} →</a></p>'
             )
         heading = t["articles_by"]
@@ -2127,10 +2127,11 @@ def reader_face(size: int, *, named: bool = False) -> str:
     )
 
 
-def listen_credit(ctx: Ctx) -> str:
-    """'Read by Otto, voiced by ….', the name linked to the reader's page."""
+def listen_credit(ctx: Ctx, model: bool = False) -> str:
+    """'Read by Otto, an AI voice.', the name linked to the reader's page. The model's name is for the reader's
+    own page only (`model=True`): never in a player, a teaser or the list of episodes."""
     name = f'<a href="{team_href(ctx, READER)}">{esc(str(AUTHORS[READER]["name"]))}</a>'
-    line = esc(ctx.t["listen_by"].format(name="\0", model=READER_MODEL))
+    line = esc(ctx.t["listen_by_model" if model else "listen_by"].format(name="\0", model=READER_MODEL))
     return line.replace("\0", name)
 
 

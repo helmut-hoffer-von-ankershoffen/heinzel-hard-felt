@@ -333,6 +333,32 @@ def own_piece_sweep(pw: Playwright, base: str) -> int:
     return problems
 
 
+def voice_model_sweep() -> int:
+    """The voice's model (Qwen) is in the built pages of About and Otto only: the player sheets, the bar, the
+    teasers and the lists are in the HTML or in listen.js and i18n.json, so a text scan covers what no page shows
+    until a sheet is open."""
+    problems = 0
+    allowed = {"about", "team/otto"}
+    for path in ROOT.rglob("*.html"):
+        rel = path.relative_to(ROOT).as_posix()
+        if any(rel.startswith(x) for x in ("node_modules/", ".git/")):
+            continue
+        page = re.sub(r"^(de|fr|zh)/", "", rel).removesuffix("/index.html")
+        if page not in allowed and "Qwen" in path.read_text(encoding="utf-8"):
+            problems += 1
+            sys.stdout.write(f"{rel}: names the voice's model outside About and Otto's page\n")
+    for name in ("listen.js",):
+        if "Qwen" in (ROOT / name).read_text(encoding="utf-8"):
+            problems += 1
+            sys.stdout.write(f"{name}: names the voice's model\n")
+    strings = json.loads((ROOT / "i18n.json").read_text(encoding="utf-8"))
+    for lang, table in strings.items():
+        if "Qwen" in table.get("listen_by", ""):
+            problems += 1
+            sys.stdout.write(f"i18n.json {lang}: listen_by (the player's credit) names the model\n")
+    return problems
+
+
 def usage_sweep(pw: Playwright, base: str, langs: tuple[str, ...], themes: tuple[str, ...]) -> tuple[int, int]:
     """The usage box with four model ids in a cell, on an article in each language: the views checked, the problems."""
     posts = sorted(p.stem[11:] for p in (ROOT / "posts").glob("*.md"))
@@ -1459,10 +1485,10 @@ DECLUTTER_PROBE = r"""
     keys[k] = (keys[k] || 0) + 1;
   }
   for (const [k, n] of Object.entries(keys)) if (n > 1) out.push("more than one visible trigger for " + k);
-  // The voice's model: in the player, on Listen and About, nowhere else.
+  // The voice's model: on About and on Otto's own page, nowhere else (never in a player, a teaser or the Listen list).
   const text = document.body.innerText;
-  const spoken = /\/(about|listen)\/$/.test(path);
-  if (/Qwen/.test(text) && !spoken) out.push("the voice's model is named outside the player, Listen and About");
+  const spoken = /\/(about|team\/otto)\/$/.test(path);
+  if (/Qwen/.test(text) && !spoken) out.push("the voice's model is named outside About and Otto's page");
   if (/\/about\/$/.test(path) && !/Qwen/.test(text)) out.push("About does not name the voice's model");
   // A chip is a link or a button: what is neither is text or a stamp.
   for (const c of shown(".chip")) if (!["A", "BUTTON"].includes(c.tagName)) out.push("a chip that is not a link: " + c.textContent.trim().slice(0, 30));
@@ -1594,13 +1620,13 @@ def declutter_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:  
                     if "collapse" in p:
                         problems.append(f"{lang}/ player {width}px: {p}")
                 ctx.close()
-            # The voice's model is named only in the player, on Listen and on About, whatever the page.
+            # The voice's model is named only on About and on Otto's own page, whatever the page.
             ctx = new(True)
             page = ctx.new_page()
             for path in ("/precision-and-recall/", "/team/", "/p-doom/", "/letters/", "/tags/"):
                 page.goto(f"{base}{lang}{path}", wait_until="load")
                 if page.evaluate("/Qwen/.test(document.body.innerText)"):
-                    problems.append(f"{lang}{path}: the voice's model is named outside the player, Listen and About")
+                    problems.append(f"{lang}{path}: the voice's model is named outside About and Otto's page")
             ctx.close()
             # A part's tag: the day's episode, near the part's start, the full player open, the captions on.
             ctx = new(True)
@@ -1772,7 +1798,7 @@ def main() -> int:
             if not args.listen:
                 errors += newsletter_sweep(pw, base, langs)
             if not (args.only or args.listen):
-                errors += own_piece_sweep(pw, base)
+                errors += own_piece_sweep(pw, base) + voice_model_sweep()
             if not (args.only or args.listen):
                 errors += usage_sweep(pw, base, langs, themes)[1]
             browser = pw.chromium.launch()

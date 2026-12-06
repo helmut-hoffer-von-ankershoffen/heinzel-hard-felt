@@ -222,7 +222,7 @@ Then build, run the gate and the link check, commit, `git pull --rebase` (other 
 
 ## Listen
 
-Otto reads the episodes; the credit reads "Read by Otto, voiced by Qwen3-TTS 1.7B." (`listen_credit` in `build.py`),
+Otto reads the episodes; the credit reads "Read by Otto, an AI voice." (`listen_credit` in `build.py`); the model's name (Qwen3-TTS 1.7B) appears only on About and on Otto's own page, and `tools/check_layout.py` fails on any other page,
 and that the voice is an AI's is said in that credit, on About and in the full player; the model is named nowhere else.
 
 One hidden `<audio>` per page plays everything (`listen_dock` in `build.py`, `listen.js`), so only one thing plays
