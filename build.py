@@ -742,8 +742,7 @@ def lead(ctx: Ctx, p: Post) -> str:
     <time class="meta" datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time>{chips(ctx, p.tags)}
     {judges_means(p.slug)}</p>
   <h2 class="lead-title"><a href="{p.path(ctx.lang)}">{esc(v.title)}</a></h2>
-  <p class="byline">{author_link(ctx, p, v.author, marks(p))}</p>
-  {otto_tag(ctx, p.slug)}
+  <div class="entry-by lead-by"><p class="byline">{author_link(ctx, p, v.author, marks(p))}</p>{otto_tag(ctx, p.slug)}</div>
   <a class="lead-picture" href="{p.path(ctx.lang)}" tabindex="-1" aria-hidden="true">
     {picture(p, v.hero_alt, "hero-picture", "(min-width: 1100px) 1040px, 100vw")}</a>
   <div class="lead-text">
@@ -776,8 +775,7 @@ def card(ctx: Ctx, p: Post) -> str:
     <time class="meta" datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time>
     <h3 class="card-title"><a href="{p.path(ctx.lang)}">{esc(v.title)}</a></h3>
     <p class="card-desc">{esc(v.description)}</p>
-    {otto_tag(ctx, p.slug)}
-    <p class="entry-author">{author_link(ctx, p, v.author, marks(p))}</p>
+    <div class="entry-by"><p class="entry-author">{author_link(ctx, p, v.author, marks(p))}</p>{otto_tag(ctx, p.slug)}</div>
     <div class="entry-meta">{chips(ctx, p.tags)}{judges_means(p.slug)}</div>
   </li>"""
 

@@ -1125,7 +1125,11 @@ th .avatar img { --av: 32px; }
 /* Otto's speech tag on a teaser */
 .otto-slot { margin: 6px 0 10px; }
 .otto-slot[hidden] { display: none; }
-.lead .otto-slot, .tt .otto-slot { text-align: center; }
+.tt .otto-slot { text-align: center; margin: 22px 0 4px; }
+.entry-by { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; margin: 0 0 .5em; }
+.entry-by .otto-slot { margin: 0; }
+.entry-by .entry-author, .entry-by .byline { margin: 0; }
+.lead .entry-by.lead-by { margin-bottom: 18px; }
 .otto-tag { display: inline-flex; align-items: center; min-height: 48px; max-width: 100%; padding: 0; border: 0; background: none; text-align: left; color: var(--ink); }
 .otto-tag .otto-face { position: relative; z-index: 1; width: 36px; height: 36px; border: 1px solid var(--rule); }
 .otto-say { position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 36px; margin-left: 9px; padding: 6px 13px 6px 11px; background: var(--paper); border: 1.5px dashed color-mix(in srgb, var(--ink) 60%, transparent); border-radius: 14px 15px 14px 4px; transition: transform .3s cubic-bezier(.3, 1.7, .5, 1); transform-origin: 0 100%; }
