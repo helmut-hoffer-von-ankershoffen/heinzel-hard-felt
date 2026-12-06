@@ -1352,6 +1352,14 @@ BAR = """(mobile) => {
     if (short ? top >= 0 : top !== 0) out.push((short ? 'short window: the bar should scroll away, top ' : 'the bar left the top: ') + top);
   }
   if (innerWidth < 600 && innerHeight > 520 && bar.getBoundingClientRect().height < 43.5) out.push('the stuck navigation is under 44px: ' + bar.getBoundingClientRect().height);
+  if (innerWidth < 600 && innerHeight > 520) {
+    const home = document.querySelector('.nav-home'), nav = document.querySelector('.sitenav');
+    const hr = home && home.getBoundingClientRect();
+    if (!hr || hr.width < 43.5 || hr.height < 43.5) out.push('the mark at the left of the stuck navigation is not a 44px target');
+    if (home && !home.querySelector('.nav-mark')) out.push('no mark in the front-page link');
+    if (home && !home.getAttribute('aria-label')) out.push('the mark link has no name');
+    if (nav.scrollWidth > nav.clientWidth + 0.5) out.push('the navigation scrolls sideways beside the mark (a link is clipped)');
+  }
   const need = mobile ? 44 : 40;
   for (const el of [...langs, toggle]) {
     if (!el) continue;
@@ -1435,7 +1443,7 @@ def bar_sweep(pw: Playwright, base: str, urls: list[str]) -> int:
     browser = pw.chromium.launch()
     try:
         for theme in THEMES:
-            for width, height in ((390, 844), (430, 932), (1280, 800), (844, 390)):
+            for width, height in ((375, 812), (390, 844), (430, 932), (1280, 800), (844, 390)):
                 ctx = browser.new_context(viewport={"width": width, "height": height}, has_touch=width < 700)
                 ctx.add_init_script(f"try {{ localStorage.setItem('hardfelt-theme', {json.dumps(theme)}) }} catch {{}}")
                 page = ctx.new_page()

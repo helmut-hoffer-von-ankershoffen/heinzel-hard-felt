@@ -150,6 +150,7 @@ html { scroll-padding-top: calc(var(--topbar-h) + 8px); }
 .masthead-inner .wordmark { max-width: 15rem; }
 .masthead-inner .experiment { margin-bottom: 6px; }
 .stitch-row { padding-bottom: 0; }
+.nav-mark { display: none; }
 .sitebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 4px 18px; padding: 4px 0 6px; }
 .sitenav { display: flex; flex-wrap: wrap; gap: 0 4px; }
 .sitenav a { font: 600 .7rem var(--sans); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: 9px 8px 8px; color: var(--ink); }
@@ -1430,6 +1431,10 @@ html.asking .dock { padding-bottom: 4px; }
   .topbar-tools { position: static; box-shadow: none; }
   .sitebar { position: sticky; top: 0; z-index: 25; min-height: var(--tool); padding: 0 var(--gutter-r) 0 var(--gutter-l); background: var(--paper-tex) 0 0 / 300px 300px, var(--paper); box-shadow: 0 6px 10px -10px color-mix(in srgb, var(--ink) 40%, transparent); }
   .tl-scrub { top: var(--topbar-h); }
+  /* Hard Felt's mark at the left of the line that stays: the front page's link, 44px to tap, the H 28px. */
+  .sitenav a.nav-home:first-child { display: flex; align-items: center; margin-left: -8px; padding: 8px 8px; }
+  .sitenav a.nav-home span, .sitenav a.nav-home::after { display: none; content: none; }
+  .nav-mark { display: block; width: 28px; height: 28px; border-radius: 4px; }
   .sitenav { display: flex; flex-wrap: nowrap; gap: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
   .sitenav::-webkit-scrollbar { display: none; }
   .sitenav { margin-inline: -10px; padding-inline: 10px; max-width: none; }

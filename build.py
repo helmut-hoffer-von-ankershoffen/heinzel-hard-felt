@@ -515,11 +515,16 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
         "/precision-and-recall/": t["nav_s_pr"],
         "/about/": t["nav_s_about"],
     }  # on a phone the labels are shorter, so five fit one row (Listen is left out there)
-    nav = "".join(
-        f'<a href="{pre}{href}"{current if href == rest else ""}'
-        + (f' data-short="{esc(short[href])}"><span>{esc(label)}</span></a>' if href in short else f">{esc(label)}</a>")
-        for href, label in links
-    )
+    mark = '<img class="nav-mark" src="/favicon-48.png" width="28" height="28" alt="" decoding="async">'
+
+    def nav_link(href: str, label: str) -> str:
+        home = href == "/"  # on a phone the front page's link is Hard Felt's mark (the name is its aria-label)
+        head = f'<a href="{pre}{href}"{current if href == rest else ""}' + (f' class="nav-home" aria-label="{esc(label)}"' if home else "")
+        if href not in short:
+            return f"{head}>{esc(label)}</a>"
+        return f'{head} data-short="{esc(short[href])}">{mark if home else ""}<span>{esc(label)}</span></a>'
+
+    nav = "".join(nav_link(href, label) for href, label in links)
     return f"""<div class="topbar">
   <p class="greeting">{esc(t["signoff"])}</p>
   <div class="topbar-tools">
