@@ -1068,7 +1068,7 @@ th .avatar img { --av: 32px; }
 .meter-toggle input:nth-of-type(7):checked ~ .meter-figs .meter-fig:nth-of-type(7),
 .meter-toggle input:nth-of-type(8):checked ~ .meter-figs .meter-fig:nth-of-type(8),
 .meter-toggle input:nth-of-type(9):checked ~ .meter-figs .meter-fig:nth-of-type(9) { display: block; }
-.meter-box { margin: 22px 0; padding: 14px 16px; border: 1px dashed var(--rule); border-radius: 4px; }
+.meter-box { max-width: 46rem; margin: 2.5em auto 22px; padding: 14px 16px; border: 1px dashed var(--rule); border-radius: 4px; }
 .meter-box .frame-head { margin-top: 0; }
 .meter-none { font-style: italic; color: var(--muted); margin: .4em 0; }
 /* A model id is one token: it never breaks inside, a cell breaks only between ids, and on a phone the table scrolls
