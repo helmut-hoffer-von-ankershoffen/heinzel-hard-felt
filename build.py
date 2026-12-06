@@ -1378,38 +1378,9 @@ TAKES = json.loads((ROOT / "box.yaml").read_text(encoding="utf-8"))
 USAGE = meter.load(ROOT / "data" / "usage.yaml", fail)
 
 
-def phase_rows(ctx: Ctx, entries: list[meter.Entry]) -> list[tuple[str, str, int, int, int]]:
-    """Per phase, in the meter's order: name, models (HTML, each id a token of its own), tokens, cache reads, rounds."""
-    rows = []
-    for phase in meter.PHASES:
-        ps = [p for e in entries for p in e.phases if p.phase == phase]
-        if not ps:
-            continue
-        models = ", ".join(f'<span class="model-id">{esc(m)}</span>' for m in dict.fromkeys(p.model for p in ps))
-        rounds = max((p.rounds for p in ps), default=0)
-        rows.append(
-            (ctx.t["phase_" + phase], models, sum(p.tokens for p in ps), sum(p.cache_read_tokens for p in ps), rounds)
-        )
-    return rows
-
-
 def phase_table(ctx: Ctx, entries: list[meter.Entry]) -> str:
-    """A small table of one article's or one day's phases, with the total."""
-    t, n = ctx.t, lambda v: meter.number(v, ctx.lang)
-    rows = phase_rows(ctx, entries)
-    body = "".join(
-        f'<tr><th scope="row">{esc(name)}</th><td class="model-ids">{models}</td><td class="num">{n(tokens)}</td>'
-        f'<td class="num">{n(cache)}</td><td class="num">{rounds or ""}</td></tr>'
-        for name, models, tokens, cache, rounds in rows
-    )
-    total = (
-        f'<tr class="total"><th scope="row">{esc(t["col_total"])}</th><td></td>'
-        f'<td class="num">{n(sum(r[2] for r in rows))}</td>'
-        f'<td class="num">{n(sum(r[3] for r in rows))}</td><td></td></tr>'
-    )
-    return f"""<div class="table-wrap"><table class="scores-table meter-table"><thead><tr><th>{esc(t["col_phase"])}</th>
-<th>{esc(t["col_models"])}</th><th class="num">{esc(t["col_tokens"])}</th><th class="num">{esc(t["col_cache"])}</th>
-<th class="num">{esc(t["col_rounds"])}</th></tr></thead><tbody>{body}{total}</tbody></table></div>"""
+    """A small table of one article's or one day's phases, with the total (meter.py makes it)."""
+    return meter.phase_table(entries, ctx.t, ctx.lang)
 
 
 def meter_box(ctx: Ctx, p: Post) -> str:

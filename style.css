@@ -1042,6 +1042,7 @@ th .avatar img { --av: 32px; }
    in its .table-wrap rather than squeeze the column (tools/check_layout.py holds this with four ids at 375 px). */
 .meter-table .model-ids { font: 500 .78rem var(--sans); }
 .meter-table .model-id { white-space: nowrap; }
+:lang(zh-Hans) .meter-table th { word-break: keep-all; } /* a phase's name stays in one piece, not one character a line */
 .meter-table .total th, .meter-table .total td { font-weight: 700; border-top: 1px solid var(--ink); }
 .meter-article h3, .meter-day h3 { font-size: 1.05rem; margin: 1.2em 0 .4em; }
 .meter-article h3 .meta, .meter-day h3 .meta { margin-left: 6px; font-weight: 400; }

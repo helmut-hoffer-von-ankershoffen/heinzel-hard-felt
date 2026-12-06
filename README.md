@@ -67,7 +67,9 @@ The entries come from the team's researched event files. **The daily routine add
    Layout: `uv run --with playwright==1.65.2 python tools/check_layout.py` opens every page type in the four
    languages at 375, 768, 1024, 1280 and 1440 px, light and dark, in headless Chromium, and fails on a page that
    scrolls sideways, text wider than its box or hanging out of its list item, overlapping items in a row, or a word
-   broken over two lines without hyphenation; it warns on one item left alone in a wrapped row (`--quick` for the
+   broken over two lines without hyphenation, or a model id of the usage box broken inside; it also renders the
+   usage box with four model ids in every phase (`meter.phase_table`, the build's own) into an article in each
+   language at 320 to 1280 px and fails the same way; it warns on one item left alone in a wrapped row (`--quick` for the
    edit loop, `--shots DIR` for screenshots, never of the imprint). A full run also sweeps the player in Chromium
    and WebKit (see Listen; `playwright install webkit` once).
 3. Commit the sources and the built files together and push to `main`; GitHub Pages serves the root.
