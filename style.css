@@ -154,6 +154,7 @@ html { scroll-padding-top: calc(var(--topbar-h) + 8px); }
 .sitenav a { font: 600 .7rem var(--sans); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: 9px 8px 8px; color: var(--ink); }
 .sitenav a:first-child { padding-left: 0; }
 @media (max-width: 860px) { .sitenav a { letter-spacing: .07em; padding-inline: 6px; } }
+@media (max-width: 560px) { .sitenav { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 6px; } .sitenav a { font-size: .66rem; letter-spacing: .05em; padding-inline: 0 6px; text-wrap: balance; } }
 .sitenav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--ink); }
 /* Hover only where a pointer can hover: on touch screens a tapped link keeps :hover and would look like a second current page. */
 @media (hover: hover) { .sitenav a:hover { box-shadow: inset 0 -2px 0 var(--ink); } }
@@ -1366,6 +1367,13 @@ html.asking .dock { padding-bottom: 4px; }
 .masthead-home .updated-line { flex: 1 1 18rem; }
 .masthead-home .updated .otto-slot { flex: none; margin: 0; }
 .masthead-home .updated .otto-slot[hidden] { display: block; visibility: hidden; min-height: 48px; } /* room kept until the tag shows: nothing jumps */
+.masthead-home .updated .otto-hero { flex: 1 1 100%; }
+.otto-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
+.otto-cap { margin: 0; font: 500 .74rem/1.4 var(--sans); letter-spacing: .04em; color: var(--muted); text-transform: uppercase; text-wrap: balance; }
+.otto-cap:empty { display: none; }
+.otto-by { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin: 0; font: 500 .72rem/1.45 var(--sans); letter-spacing: .02em; color: var(--muted); }
+.otto-by a { color: var(--ink); }
+.otto-more { display: inline-flex; align-items: center; min-height: 48px; text-decoration: underline dotted; text-underline-offset: 3px; }
 .updated-foot { margin-top: 44px; padding-top: 18px; border-top: 1px dotted var(--rule); }
 .updated-foot .updated-more { font-size: .8rem; }
 .updated-foot .updated-more summary { padding: 12px 0; }

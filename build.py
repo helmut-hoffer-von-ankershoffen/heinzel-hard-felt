@@ -864,7 +864,6 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
     teaser = timeline.teaser(TIMELINE, tl_labels_for(ctx, 42), prefix(ctx.lang), otto_tag(ctx, "timeline")) if TIMELINE.events else ""
     body = f"""{masthead(ctx, "/", home=True)}
 <main id="main" class="front">
-{listen_box(ctx, "episode")}
 {lead(ctx, posts[0]) if posts else ""}
 {wos_band(ctx)}
 {earlier}
@@ -1624,7 +1623,7 @@ def updated_line(ctx: Ctx, *, home: bool) -> str:
     changed when, and Otto's tag: the fixed top bar says when."""
     if home:
         jump = f'<a href="#changed-when">{esc(ctx.t["upd_more"])} ↓</a>'
-        return f'<div class="updated"><p class="updated-line">{jump}</p>{otto_tag(ctx, "episode")}</div>'
+        return f'<div class="updated"><p class="updated-line">{jump}</p>{hero_listen(ctx)}</div>'
     last = last_change()
     if not last:
         return ""
@@ -2100,6 +2099,20 @@ def otto_tag(ctx: Ctx, what: str) -> str:
         f'<p class="otto-slot" data-listen-tag="{esc(what)}" hidden><button class="otto-tag" type="button">'
         f'{reader_face(36)}<span class="otto-say">{PLAY_PAUSE}<b></b><span class="otto-meta"></span><i></i></span>'
         f"</button></p>"
+    )
+
+
+def hero_listen(ctx: Ctx) -> str:
+    """The front page's one way to the newest episode: Otto's tag, which episode it plays, all episodes (the player says the voice is an AI).
+
+    Hidden until listen.js finds the audio; the tag is the same one the teasers carry, so it shows the playing state.
+    """
+    more = f'<a class="otto-more" href="{prefix(ctx.lang)}/listen/">{esc(ctx.t["listen_all"])} →</a>'
+    return (
+        '<div class="otto-slot otto-hero" data-listen-tag="episode" hidden><div class="otto-row">'
+        f'<button class="otto-tag" type="button">{reader_face(36)}<span class="otto-say">{PLAY_PAUSE}<b></b>'
+        '<span class="otto-meta"></span><i></i></span></button><p class="otto-cap"></p></div>'
+        f'<p class="otto-by">{more}</p></div>'
     )
 
 

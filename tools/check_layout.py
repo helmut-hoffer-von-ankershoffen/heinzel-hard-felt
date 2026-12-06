@@ -434,7 +434,7 @@ LISTEN_PROBE = r"""
   const name = (el) => el.tagName.toLowerCase() + "." + [...el.classList].join(".");
   const scope = ".otto-slot, .listen-box, .dock, dialog.sheet[open], .eps";
   for (const root of document.querySelectorAll(scope)) {
-    for (const el of root.querySelectorAll("button, select, input, summary, a.listen-more, .sheet-foot > a")) {
+    for (const el of root.querySelectorAll("button, select, input, summary, a.listen-more, a.otto-more, .sheet-foot > a")) {
       if (!shown(el) || el.getAttribute("aria-hidden") === "true") continue;
       const r = el.getBoundingClientRect();
       if (r.height < 47.5 || r.width < 47.5) problems.push(`target ${Math.round(r.width)}x${Math.round(r.height)}: ${name(el)}`);
@@ -585,22 +585,24 @@ def listen_wide(page: Page, base: str, say: Callable[[str], None]) -> None:
     page.wait_for_selector(".otto-slot:not([hidden])")
     if strip.is_visible():
         say("wide: an idle bar")
-    # The episode box of the front page: the strip shows although the box is in view, and covers none of it.
-    ring = page.locator("[data-listen='episode'] .ringbtn")
+    # The front page's one episode entry, the hero tag: the strip shows although the tag is in view, and covers none of it.
+    ring = page.locator("[data-listen-tag='episode'] .otto-tag")
+    if page.locator(".listen-box").count():
+        say("wide: the front page still has an episode box")
     ring.click()
     page.wait_for_function(PLAYING)
-    shown("play on the front page's episode box", "playing")
+    shown("play on the front page's hero tag", "playing")
     apart = """() => {
       const a = document.querySelector('.dock').getBoundingClientRect();
-      const b = document.querySelector("[data-listen='episode']").getBoundingClientRect();
+      const b = document.querySelector("[data-listen-tag='episode']").getBoundingClientRect();
       return b.bottom > 0 && b.top < innerHeight && (a.top >= b.bottom || b.top >= a.bottom);
     }"""
     if not page.evaluate(apart):
-        say("wide: the strip covers the listen box that started it")
+        say("wide: the strip covers the hero tag that started it")
     page.wait_for_function(f"() => {AUDIO}.currentTime > 1.3")
     ring.click()
     page.wait_for_function(f"() => {AUDIO}.paused")
-    shown("pausing on the episode box", "paused")
+    shown("pausing on the hero tag", "paused")
     page.locator("[data-listen-tag='worry-or-sweep'] .otto-tag").click()
     page.wait_for_function(f"() => {AUDIO}.currentSrc.includes('episode=2026-12-05') && !{AUDIO}.paused && {AUDIO}.currentTime > 2.5")
     shown("play on a teaser's tag", "playing")
@@ -1143,7 +1145,24 @@ FRONT_PROBE = r"""
   const slot = hero && hero.querySelector(".otto-slot:not([hidden])");
   const line = hero && hero.querySelector(".updated-line");
   if (!slot || !slot.querySelector(".otto-tag")) return ["no Listen tag in the hero"];
+  // One episode entry: the hero's tag, its caption and All episodes; no episode box on the page.
+  if (document.querySelector(".listen-box, [data-listen='episode']")) out.push("the front page still has an episode box");
+  if (document.querySelectorAll("[data-listen-tag='episode']").length !== 1) out.push("not exactly one episode tag on the front page");
+  const cap = slot.querySelector(".otto-cap"), by = slot.querySelector(".otto-by"), more = slot.querySelector(".otto-more");
+  if (!cap || !cap.textContent.trim()) out.push("the hero tag has no episode caption");
+  if (!by || /Qwen|Otto/.test(by.textContent)) out.push("the hero repeats the voice line (the player and /listen/ say the voice is an AI)");
+  if (cap && /·.*·/.test(cap.textContent)) out.push("the hero caption names a part");
+  if (!more || !more.getAttribute("href").endsWith("/listen/")) out.push("the hero lacks the All episodes link");
+  for (const el of [slot.querySelector(".otto-tag"), more, cap, by]) {
+    if (!el) continue;
+    const q = el.getBoundingClientRect();
+    if (q.right > innerWidth + 0.5 || q.left < -0.5) out.push("the hero's episode entry runs off the screen: " + el.className);
+  }
+  if (cap && by && cap.getBoundingClientRect().bottom > by.getBoundingClientRect().top + 1) out.push("the caption crowds the All episodes link");
   slot.scrollIntoView({block: "start"});
+  const tagEl = slot.querySelector(".otto-tag");
+  const t = tagEl.getBoundingClientRect(), topEl = document.elementFromPoint(t.left + t.width / 2, t.top + t.height / 2);
+  if (!topEl || !tagEl.contains(topEl)) out.push("the hero's Listen tag button is covered");
   const r = slot.getBoundingClientRect(), l = line.getBoundingClientRect();
   if (r.width < 40 || r.height < 36) out.push("the hero's Listen tag is too small");
   const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
