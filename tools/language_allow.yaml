@@ -1,0 +1,149 @@
+{
+ "about": "What may differ between the English, German, French and Chinese versions of a page, for tools/check_languages.py. JSON, which is valid YAML. Every entry needs a reason; an entry that matches nothing fails the check, so remove what is no longer needed. The navigation that stays at the top and the language switch cannot be allowed here.",
+ "english_only_pages": [
+  {
+   "path": "404\\.html",
+   "reason": "GitHub Pages serves one 404.html for every address; it cannot know the reader's language"
+  }
+ ],
+ "text_meta": [
+  {
+   "name": "description",
+   "reason": "a reader's words, not structure: present and filled in every language, never equal"
+  },
+  {
+   "name": "og:title",
+   "reason": "a reader's words, not structure: present and filled in every language, never equal"
+  },
+  {
+   "name": "og:description",
+   "reason": "a reader's words, not structure: present and filled in every language, never equal"
+  },
+  {
+   "name": "og:image:alt",
+   "reason": "a reader's words, not structure: present and filled in every language, never equal"
+  },
+  {
+   "name": "twitter:title",
+   "reason": "a reader's words, not structure: present and filled in every language, never equal"
+  },
+  {
+   "name": "twitter:description",
+   "reason": "a reader's words, not structure: present and filled in every language, never equal"
+  },
+  {
+   "name": "twitter:image:alt",
+   "reason": "a reader's words, not structure: present and filled in every language, never equal"
+  },
+  {
+   "name": "article:tag",
+   "reason": "the tag's name in the page's language"
+  },
+  {
+   "name": "og:locale",
+   "reason": "names the page's own language"
+  },
+  {
+   "name": "og:locale:alternate",
+   "reason": "names the other three languages"
+  }
+ ],
+ "text_attributes": [
+  {
+   "attribute": "data-short",
+   "reason": "a label that timeline.js or the stylesheet shows, translated"
+  },
+  {
+   "attribute": "data-collapse",
+   "reason": "a label that timeline.js or the stylesheet shows, translated"
+  },
+  {
+   "attribute": "data-expand",
+   "reason": "a label that timeline.js or the stylesheet shows, translated"
+  },
+  {
+   "attribute": "data-perma",
+   "reason": "a label that timeline.js or the stylesheet shows, translated"
+  },
+  {
+   "attribute": "data-showing",
+   "reason": "a label that timeline.js or the stylesheet shows, translated"
+  },
+  {
+   "attribute": "data-showing-all",
+   "reason": "a label that timeline.js or the stylesheet shows, translated"
+  }
+ ],
+ "drop_subtrees": [
+  {
+   "selector": "span.tr-orig",
+   "langs": [
+    "de",
+    "fr",
+    "zh"
+   ],
+   "reason": "what exists only in English is shown translated with the English original under it; the English page has only the original (README, Translations)"
+  },
+  {
+   "selector": "p.tl-lang-note",
+   "langs": [
+    "de",
+    "fr",
+    "zh"
+   ],
+   "reason": "the timeline's note that its entries are our translations; nothing is translated on the English page"
+  }
+ ],
+ "extra_last_item": [
+  {
+   "selector": "details.how-made",
+   "item": "li",
+   "langs": [
+    "de",
+    "fr",
+    "zh"
+   ],
+   "reason": "a translated post ends How this was made with the note that it is translated from the English version, and must"
+  }
+ ],
+ "prose": [
+  {
+   "selector": "article.post",
+   "without": "page",
+   "reason": "an article, About and the rubric are running text: a translation may write thirty-seven as 37; the elements, links, footnotes and dates in datetime are still compared. The pages of figures (article.post.page) are not excepted"
+  },
+  {
+   "selector": "div.post-body",
+   "page": "(privacy|imprint)/index\\.html",
+   "reason": "the legal pages are written per language (pages/legal); their elements and links are still compared"
+  },
+  {
+   "selector": "div.exchange",
+   "reason": "the critics' exchange, written per language (box.yaml): five in one, 5 in another"
+  },
+  {
+   "selector": "li.tl-tag-item",
+   "reason": "a timeline entry's headline in a tag's list: 100 billion is 1000 亿 in Chinese"
+  },
+  {
+   "selector": "p.tl-text",
+   "reason": "a timeline entry's text: 100 billion is 1000 亿 in Chinese"
+  },
+  {
+   "selector": "h4.tl-headline",
+   "reason": "a timeline entry's headline, as above"
+  },
+  {
+   "selector": "title",
+   "reason": "a dot's tooltip on the timeline's overview repeats headlines"
+  },
+  {
+   "selector": "span.wos-line",
+   "reason": "the crab's line, written per language"
+  },
+  {
+   "selector": "text.sc-label",
+   "reason": "months on the small chart: initials in three languages, numerals in Chinese"
+  }
+ ]
+}

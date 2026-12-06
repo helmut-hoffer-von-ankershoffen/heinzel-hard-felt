@@ -21,6 +21,11 @@ events: [riemann-proof-announced]    # optional: timeline events the post covers
 ---
 ```
 
+A translation keeps the date, the tags, the source numbers and the sections of the English post, and ends
+`## How this was made` with one more line, last and labelled, that says it is a translation (`- **Übersetzung.** Aus der
+englischen Fassung vom 5. Dezember 2026 übersetzt.`, `- **Traduction.** ...`, `- **翻译。** ...`);
+`tools/check_languages.py` fails without it.
+
 The text has no standard headings of its own; each author shapes it. A statement about the real world ends with its
 source number, `[[1]]`. The frame follows as headed sections, recognised by name: `## Key facts`,
 `## One thing to remember`, `## Terms explained`, `## Previously`, `## On the timeline`, `## Sources` (a list of
@@ -72,7 +77,19 @@ The entries come from the team's researched event files. **The daily routine add
    language at 320 to 1280 px and fails the same way; it warns on one item left alone in a wrapped row (`--quick` for the
    edit loop, `--shots DIR` for screenshots, never of the imprint). A full run also sweeps the player in Chromium
    and WebKit (see Listen; `playwright install webkit` once).
+   Languages: `python3 tools/check_languages.py` fails (`file: [class] problem`, exit 1) when English, German,
+   French and Chinese do not show the same structure, elements, state and information. Sources: the same keys in
+   `i18n.json`, none empty, no sentence left in English; every per-language text in the data files, tags, `pages/`
+   and `posts/` in all four. Built site: the same pages under `/`, `/de`, `/fr` and `/zh`, in the sitemap, the
+   alternates and the feeds; the navigation that stays at the top (`.sitebar` with the `.nav-home` mark) with the
+   same items on every page; and each page's skeleton (elements, classes, ids, link targets without the language
+   prefix, pictures, dates, numbers, footnotes, lists) equal in the four. What may differ is listed with its reason
+   in `tools/language_allow.yaml`; an entry that matches nothing fails too. `--only REGEX` compares some pages,
+   `--dump PAGE` prints a page's skeleton. `python3 -m unittest tools/test_check_languages.py` breaks copies of the
+   tree on purpose and proves that the check fails.
 3. Commit the sources and the built files together and push to `main`; GitHub Pages serves the root.
+   `.github/workflows/languages.yml` then builds again and fails when the built files are not the committed ones,
+   a link is broken or the languages differ. A change to anything a reader sees is made in all four languages.
 
 The rubric the judges score by is `rubric.md`. No cookies, no trackers, no external fonts; the only scripts are our own (`theme.js`, `timeline.js` and the
 analytics that loads only after consent).

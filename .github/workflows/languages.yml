@@ -1,0 +1,41 @@
+# English, German, French and Chinese stay in step: the built files are the committed ones, every internal link
+# resolves, and tools/check_languages.py finds the same structure, elements, state and information in the four.
+name: Languages
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: languages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  languages:
+    name: Four languages, one site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # build.py dates the sitemap from each source's last commit: the whole history, and on a pull request
+          # the branch's own commit, not the merge commit made for the run
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - name: Build
+        run: uv run --with markdown python build.py
+      - name: The built files are committed
+        run: |
+          git diff --exit-code
+          test -z "$(git status --porcelain)" || { git status --porcelain; exit 1; }
+      - name: Links
+        run: python3 tools/check_links.py
+      - name: Languages
+        run: python3 tools/check_languages.py
+      - name: The language check fails when it should
+        run: python3 -m unittest tools/test_check_languages.py
