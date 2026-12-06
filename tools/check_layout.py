@@ -502,7 +502,7 @@ LISTEN_PROBE = r"""
     const s = sheet.getBoundingClientRect(), b = close.getBoundingClientRect();
     if (b.top - s.top < 10) problems.push(`the collapse button is ${Math.round(b.top - s.top)} px under the sheet's top edge`);
     if (s.right - b.right < 10) problems.push(`the collapse button is ${Math.round(s.right - b.right)} px from the sheet's right edge`);
-    if (b.width < 44 || b.height < 44) problems.push("the collapse button is under 44 px");
+    if (b.width < 47.5 || b.height < 47.5) problems.push("the collapse button is under 48 px");
   }
   return [...new Set(problems)];
 }
@@ -534,19 +534,29 @@ def listen_phone(page: Page, base: str, say: Callable[[str], None]) -> None:  # 
     probe("home idle")
     wos, line = page.locator("[data-listen-tag='worry-or-sweep'] .otto-tag"), page.locator("[data-listen-tag='timeline'] .otto-tag")
     start = page.url
+
+    def fold() -> None:
+        """A phone's play opens the full player; put it away to reach the page again."""
+        page.wait_for_selector("dialog.sheet[open]")
+        page.keyboard.press("Escape")
+        page.wait_for_selector("dialog.sheet:not([open])", state="attached")
+
     wos.tap()
     page.wait_for_function(PLAYING)
-    expect("tag: a tap plays in place, no navigation", page.url == start and not page.evaluate("document.querySelector('dialog.sheet').open"))
+    expect("tag: a tap plays in place, no navigation, and opens the full player", page.url == start and page.evaluate("document.querySelector('dialog.sheet').open"))
+    fold()
     page.wait_for_function("() => document.querySelector('.dock').dataset.state === 'playing'")
     expect("tag: Pause while playing", wos.get_attribute("data-state") == "playing" and wos.get_attribute("aria-label"))
     expect("bar: the mini-player while playing", page.locator(".dock").get_attribute("data-state") == "playing")
     probe("home playing")
     page.wait_for_function(f"() => {AUDIO}.currentTime > 1.3")
     line.tap()
+    fold()
     page.wait_for_function(f"() => {AUDIO}.currentSrc.includes('episode=2026-12-05') && !{AUDIO}.paused && {AUDIO}.currentTime > {TIMELINE_AT}")
     expect("one at a time: the second tag plays its part of the same episode, the first is idle", line.get_attribute("data-state") == "playing" and wos.get_attribute("data-state") == "idle")
     expect("one at a time: one audio element, without controls", page.evaluate("document.querySelectorAll('audio').length === 1 && !document.querySelector('audio').controls"))
     wos.tap()
+    fold()
     page.wait_for_function(f"() => {AUDIO}.currentSrc.includes('episode=2026-12-05') && !{AUDIO}.paused && {AUDIO}.currentTime < {TIMELINE_AT}")
     expect("one at a time: the first tag plays from its part's start, the second stopped in turn", line.get_attribute("data-state") != "playing" and wos.get_attribute("data-state") == "playing")
     # The full player: a dialog from the foot.
@@ -584,6 +594,7 @@ def listen_phone(page: Page, base: str, say: Callable[[str], None]) -> None:  # 
     page.wait_for_function(PLAYING)
     now = page.evaluate(f"[{AUDIO}.currentTime, {AUDIO}.playbackRate]")
     expect("page change: it goes on where it was, at the kept speed", abs(now[0] - place) < 4 and now[1] == 1.5)
+    fold()
     # /listen/: the newest episode open, the older folded; what is inside; every part a trigger that plays the episode from there.
     folds = page.evaluate("[...document.querySelectorAll('.ep')].map(e => e.querySelector('details').open)")
     expect("listen: the newest episode open, the older folded", folds == [True, False])
@@ -592,6 +603,7 @@ def listen_phone(page: Page, base: str, say: Callable[[str], None]) -> None:  # 
     row.tap()
     page.wait_for_function(f"() => {AUDIO}.currentSrc.includes('episode=2026-12-05') && !{AUDIO}.paused && {AUDIO}.currentTime > {TIMELINE_AT}")
     expect("a part's row plays the episode from the part's start", row.get_attribute("data-state") == "playing")
+    fold()
     page.evaluate(f"{AUDIO}.currentTime = {TIMELINE_AT + 40}")
     page.wait_for_function("() => document.querySelector('.dk-txt b').textContent !== ''")
     page.evaluate(f"{AUDIO}.currentTime = {AUDIO}.duration - 0.6")
@@ -600,6 +612,7 @@ def listen_phone(page: Page, base: str, say: Callable[[str], None]) -> None:  # 
     episode = page.locator(".ep .ep-top .fb").first
     episode.tap()
     page.wait_for_function(f"() => {AUDIO}.currentSrc.includes('episode=') && !{AUDIO}.paused && {AUDIO}.currentTime > 0.2")
+    fold()
     first = page.locator(".dk-txt b").inner_text()
     page.evaluate(f"{AUDIO}.currentTime = {AUDIO}.duration / 2")
     page.wait_for_function(f"() => document.querySelector('.dk-txt b').textContent !== {json.dumps(first)}")
@@ -721,6 +734,12 @@ def listen_text(page: Page, base: str, say: Callable[[str], None], *, phone: boo
         except PlaywrightError:
             say(f"text: {what}")
 
+    def show() -> None:
+        """The full player: open already when a phone's play opened it, else from the bar."""
+        if not page.locator("dialog.sheet[open]").count():
+            press(page.locator(".dk-main"))
+        page.wait_for_selector("dialog.sheet[open]")
+
     def seek(seconds: float) -> None:
         page.evaluate(f"{AUDIO}.currentTime = {seconds}")
 
@@ -732,10 +751,13 @@ def listen_text(page: Page, base: str, say: Callable[[str], None], *, phone: boo
     press(page.locator("[data-listen-tag='worry-or-sweep'] .otto-tag"))
     page.wait_for_function(PLAYING)
     height = page.viewport_size["height"]  # type: ignore[index]
+    if phone:  # a phone's play opens the player; fold it to see the bar on its own
+        page.wait_for_selector("dialog.sheet[open]")
+        page.keyboard.press("Escape")
+        page.wait_for_selector("dialog.sheet:not([open])", state="attached")
     # Off until asked for: nothing fetched, nothing on the bar.
     expect("no line on the bar and no file fetched before it is asked for", not asked and not page.locator(".dk-cc").is_visible())
-    press(page.locator(".dk-main"))
-    page.wait_for_selector("dialog.sheet[open]")
+    show()
     toggle = page.locator(".cc-btn")
     expect("the toggle shows for what has captions, not pressed", toggle.is_visible() and toggle.get_attribute("aria-pressed") == "false")
     expect("no panel before it is asked for", not page.locator(".cc").is_visible())
@@ -745,10 +767,10 @@ def listen_text(page: Page, base: str, say: Callable[[str], None], *, phone: boo
     expect("the toggle is pressed and remembered", toggle.get_attribute("aria-pressed") == "true" and page.evaluate("localStorage.getItem('hardfelt-listen-text')") is None)
     expect("one caption file fetched, of the episode that plays", len(asked) == 1 and "episode.en" in asked[0])
     tall = page.evaluate(SHEET)
-    expect("the player grows for the panel", tall[1] > plain[1] + 90)
+    expect("the player grows for the panel", phone or tall[1] > plain[1] + 90)
     expect("the player stays on the screen", tall[0] >= 0 and tall[2] <= height + 1)
     if phone:
-        expect("the sheet takes at most 70% of a phone's screen", tall[1] <= max(0.7 * height, 540) + 1)
+        expect("the sheet takes 90% of a phone's screen at least", tall[1] >= 0.9 * height)
         expect("the page behind the sheet does not scroll", page.evaluate(PAGE_HELD))
     else:
         expect("the panel takes at most 40% of a wide screen", page.evaluate("document.querySelector('.cc-scroll').clientHeight") <= 0.4 * height + 1)
@@ -838,8 +860,7 @@ def listen_text(page: Page, base: str, say: Callable[[str], None], *, phone: boo
     page.wait_for_function(f"() => {AUDIO}.currentSrc.includes('episode=2026-12-05') && !{AUDIO}.paused && {AUDIO}.currentTime > 0.2")
     soon("remembered: the bar's line comes with the next thing played", BAR_LINE)
     expect("the episode's own caption file", len(asked) == 1 and "episode.en" in asked[0])
-    press(page.locator(".dk-main"))
-    page.wait_for_selector("dialog.sheet[open]")
+    show()
     soon("an episode's text opens at the cue being read", IN_STEP)
     labels = page.evaluate("[...document.querySelectorAll('.cc-part .pl-tag')].map(e => e.textContent)")
     expect("an episode's text names its parts", labels == ["Opening", "Worry or Sweep", "Timeline", "Closing"])
@@ -855,8 +876,7 @@ def listen_text(page: Page, base: str, say: Callable[[str], None], *, phone: boo
     # A caption file that is not there: nothing shows, no error, and the audio plays on.
     press(page.locator(".ep .ep-top .fb").nth(1))
     page.wait_for_function(f"() => {AUDIO}.currentSrc.includes('episode=2026-11-29') && !{AUDIO}.paused && {AUDIO}.currentTime > 0.2")
-    press(page.locator(".dk-main"))
-    page.wait_for_selector("dialog.sheet[open]")
+    show()
     soon("a missing file is said nowhere: no toggle, panel or note", "() => document.querySelectorAll('.cc-btn:not([hidden]), .cc:not([hidden])').length === 0")
     expect("a missing file leaves the audio playing and the bar without a line", not page.evaluate(f"{AUDIO}.paused") and not page.locator(".dk-cc").is_visible())
     for problem in page.evaluate(LISTEN_PROBE):
@@ -867,16 +887,14 @@ def listen_text(page: Page, base: str, say: Callable[[str], None], *, phone: boo
     page.locator(".ep").nth(1).locator("details summary").first.click()
     press(page.locator(".ep").nth(1).locator(".ep-toc button").last)
     page.wait_for_function(f"() => {AUDIO}.currentSrc.includes('episode=2026-11-29') && !{AUDIO}.paused && {AUDIO}.currentTime > 0.2")
-    press(page.locator(".dk-main"))
-    page.wait_for_selector("dialog.sheet[open]")
+    show()
     expect("no toggle, panel or line for what has no captions", not page.locator(".cc-btn, .cc, .dk-cc").filter(visible=True).count())
     page.keyboard.press("Escape")
     page.wait_for_selector("dialog.sheet:not([open])", state="attached")
     # Off again: the panel and the bar's line go, the player is its old size.
     press(page.locator(".ep-toc button").first)
     page.wait_for_function(f"() => {AUDIO}.currentSrc.includes('episode=2026-12-05') && !{AUDIO}.paused && {AUDIO}.currentTime > 0.2")
-    press(page.locator(".dk-main"))
-    page.wait_for_selector("dialog.sheet[open]")
+    show()
     page.wait_for_selector(".cue[aria-current]")
     press(toggle)
     small = page.evaluate(SHEET)
@@ -1065,7 +1083,13 @@ def listen_defaults(pw: Playwright, base: str, problems: list[str]) -> None:  # 
             expect("another page: the bar comes back paused", page.locator(".dock").get_attribute("data-state") == "paused" and not page.locator("dialog.sheet[open]").count())
             press(page.locator(".dk-play"))
             page.wait_for_function(PLAYING)
-            expect("a collapsed player stays collapsed", not page.locator("dialog.sheet[open]").count())
+            if touch:
+                page.wait_for_selector("dialog.sheet[open]")
+                expect("a phone's play opens the player, also after a collapse", True)
+                page.keyboard.press("Escape")
+                page.wait_for_selector("dialog.sheet:not([open])", state="attached")
+            else:
+                expect("a collapsed player stays collapsed", not page.locator("dialog.sheet[open]").count())
             press(page.locator(".dk-main"))
             page.wait_for_selector("dialog.sheet[open]")
             expect("opened again: kept", '"o":1' in page.evaluate("localStorage.getItem('hardfelt-listen')"))
@@ -1111,6 +1135,9 @@ def listen_sweep(pw: Playwright, base: str) -> int:
                     page.wait_for_function(PLAYING)
                     for problem in page.evaluate(LISTEN_PROBE) + page.evaluate(PROBE):
                         say(f"{lang}/: {problem}")
+                    page.wait_for_selector("dialog.sheet[open]")
+                    page.keyboard.press("Escape")
+                    page.wait_for_selector("dialog.sheet:not([open])", state="attached")
                     page.locator(".dk-play").tap()
                     # The text in this language: the panel in the sheet, then the bar's line.
                     page.evaluate("localStorage.setItem('hardfelt-listen-text', '1')")
@@ -1119,7 +1146,7 @@ def listen_sweep(pw: Playwright, base: str) -> int:
                     page.locator("[data-listen-tag='worry-or-sweep'] .otto-tag").tap()
                     page.wait_for_function(PLAYING)
                     page.evaluate(f"{AUDIO}.currentTime = 40")
-                    page.locator(".dk-main").tap()
+                    page.wait_for_selector("dialog.sheet[open]")
                     page.wait_for_selector(".cue[aria-current]")
                     page.wait_for_function(IN_STEP)
                     for problem in page.evaluate(LISTEN_PROBE) + page.evaluate(PROBE):
@@ -1540,6 +1567,76 @@ def declutter_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:  
     return len(problems)
 
 
+def player_open(pw: Playwright, base: str) -> int:
+    """A phone's play opens the full player all the way: from a tag, a row and the bar's play button, on a fresh
+    load and after an earlier collapse, in WebKit (iPhone 15 Pro) and Chromium at 390x844 and 375x667: the sheet fills
+    90% of the height at least, the text is in view and scrolls inside it, the controls are pinned at the foot."""
+    problems: list[str] = []
+    seeded = "try { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('hardfelt-listen', '{\"key\":\"-\",\"t\":0,\"o\":0}') } } catch {}"
+    configs = [
+        ("webkit", pw.devices["iPhone 15 Pro"], "iPhone 15 Pro"),
+        ("chromium", {"viewport": {"width": 390, "height": 844}, "has_touch": True, "is_mobile": True}, "390x844"),
+        ("chromium", {"viewport": {"width": 375, "height": 667}, "has_touch": True, "is_mobile": True}, "375x667"),
+    ]
+    measure = """() => {
+      const s = document.querySelector('dialog.sheet'), r = s.getBoundingClientRect(), vh = innerHeight;
+      const q = (sel) => { const e = s.querySelector(sel); return e && e.getBoundingClientRect(); };
+      const cc = q('.cc-scroll'), play = q('.pl-play'), close = q('.sheet-close');
+      return {open: s.open, share: r.height / vh, bottom: r.bottom, vh, cc: cc && [cc.height, cc.top], play: play && [play.top, play.bottom],
+        close: close && [close.top - r.top, r.right - close.right], scroll: cc ? s.querySelector('.cc-scroll').scrollHeight >= 0 : false};
+    }"""
+    for engine, device, name in configs:
+        browser = getattr(pw, engine).launch()
+        for how in ("hero tag", "bar play", "listen row"):
+            ctx = browser.new_context(**device)
+            ctx.add_init_script(seeded)  # an earlier collapse left 'o':0 behind
+            page = ctx.new_page()
+            page.set_default_timeout(15000)
+            where = f"player {engine} {name} {how}"
+            try:
+                page.goto(base + ("/listen/" if how == "listen row" else "/"), wait_until="load")
+                page.wait_for_selector(".dock:not([hidden])")
+                if how == "hero tag":
+                    page.locator(".otto-hero .otto-tag").tap()
+                elif how == "listen row":
+                    page.wait_for_selector(".ep-toc button")
+                    page.locator(".ep-toc button").first.tap()
+                else:
+                    page.locator(".dk-play").tap()
+                page.wait_for_selector("dialog.sheet[open]")
+                page.wait_for_function(f"() => {AUDIO}.currentTime > 0.3")
+                page.wait_for_timeout(300)
+                m = page.evaluate(measure)
+                vh = m["vh"]
+                if m["share"] < 0.9:
+                    problems.append(f"{where}: the player fills {m['share']:.0%} of the height")
+                if m["bottom"] < vh - 1.5:
+                    problems.append(f"{where}: the player does not reach the bottom ({m['bottom']} of {vh})")
+                if m["play"] and m["play"][1] < vh - 170:
+                    problems.append(f"{where}: the controls are not pinned at the foot {m['play']} of {vh}")
+                if not m["cc"] or m["cc"][0] < 90:
+                    problems.append(f"{where}: no room for the text {m['cc']}")
+                if not m["play"] or m["play"][1] > vh + 0.5 or m["play"][0] < 0:
+                    problems.append(f"{where}: the play button is out of reach {m['play']}")
+                if m["close"][0] < 10 or m["close"][1] < 10:
+                    problems.append(f"{where}: the collapse button is cramped {m['close']}")
+                # Collapsed, the bar's chevron or play opens it again.
+                page.locator(".sheet-close").tap()
+                page.wait_for_selector("dialog.sheet:not([open])", state="attached")
+                page.locator(".dk-play").tap()  # pauses
+                page.wait_for_function(f"() => {AUDIO}.paused")
+                page.locator(".dk-play").tap()  # plays again: open again
+                page.wait_for_selector("dialog.sheet[open]")
+            except PlaywrightError as error:
+                problems.append(f"{where}: stuck at {stuck(error)}: {str(error).splitlines()[0][:160]}")
+            ctx.close()
+        browser.close()
+    for problem in problems:
+        sys.stdout.write(problem + "\n")
+    sys.stdout.write(f"player: opens all the way, {len(problems)} problems\n")
+    return len(problems)
+
+
 def serve() -> tuple[http.server.ThreadingHTTPServer, str]:
     """Serve the repository root on a free local port."""
     handler = functools.partial(Quiet, directory=str(ROOT))
@@ -1568,10 +1665,10 @@ def main() -> int:
     try:
         with sync_playwright() as pw:
             if args.declutter:
-                errors += declutter_sweep(pw, base, langs)
+                errors += declutter_sweep(pw, base, langs) + player_open(pw, base)
                 return 1 if errors else 0
             if not (args.only or args.listen or args.quick):
-                errors += declutter_sweep(pw, base, langs)
+                errors += declutter_sweep(pw, base, langs) + player_open(pw, base)
             if not (args.only or args.lang or args.quick):
                 errors += listen_sweep(pw, base)
             if not (args.only or args.listen or args.quick):

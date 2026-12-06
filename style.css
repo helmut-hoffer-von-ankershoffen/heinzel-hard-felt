@@ -1268,7 +1268,7 @@ html.asking .dock { padding-bottom: 4px; }
 .sheet::backdrop { background: color-mix(in srgb, var(--band) 45%, transparent); }
 .sheet-in { max-width: var(--text); margin: 0 auto; }
 .sheet-top { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding-top: 10px; }
-.sheet-top .gb { width: 44px; height: 44px; margin-right: 0; }
+.sheet-top .gb { width: 48px; height: 48px; margin-right: -2px; }
 .sheet-top .gb .ic { width: 22px; height: 22px; }
 .pl { position: relative; padding: 0 2px; text-align: left; }
 .pl-head { display: flex; align-items: center; gap: 12px; }
@@ -1322,17 +1322,28 @@ html.asking .dock { padding-bottom: 4px; }
 /* With the text on, the player is a column whose only part that gives is the panel: on a phone it takes up to 70%
    of the screen (540 px on a small one) and never more than the screen less the notch; the page behind a phone's
    sheet does not scroll. */
-.sheet.cc-on[open] { display: flex; flex-direction: column; max-height: min(max(70dvh, 540px), calc(100dvh - env(safe-area-inset-top, 0px) - var(--vv-lift, 0px) - 8px)); overscroll-behavior: contain; }
-.sheet.cc-on .sheet-in, .sheet.cc-on .pl { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; width: 100%; }
-.sheet.cc-on .sheet-in > *, .sheet.cc-on .pl > * { flex: none; }
-.sheet.cc-on .pl > .cc { flex: 0 1 auto; }
-.sheet.cc-on .sheet-in > .pl { flex: 0 1 auto; }
+/* On a phone the player is open all the way: from just under the top safe area to the bottom, the text scrolling
+   inside it and the controls pinned at the foot (a wide screen's panel keeps its own rules below). */
+@media (max-width: 760px) {
+  .sheet[open] { display: flex; flex-direction: column; height: calc(100dvh - var(--vv-lift, 0px) - env(safe-area-inset-top, 0px) - 10px); max-height: none; overflow: hidden; overscroll-behavior: contain; }
+  .sheet .sheet-in, .sheet .pl { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; width: 100%; }
+  .sheet .sheet-in > *, .sheet .pl > * { flex: none; }
+  .sheet .sheet-in > .pl { flex: 1 1 auto; }
+  .sheet .pl > .cc { flex: 1 1 0; }
+  .sheet .cc-scroll { flex: 1 1 0; height: auto; }
+  .sheet .pl > .thread { margin-top: auto; }
+}
 @media (max-width: 760px) { html.listen-open { overflow: hidden; } }
 .sheet-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; border-top: 1px solid var(--rule); }
 .sheet-foot span { font: .72rem/1.35 var(--sans); color: var(--muted); text-align: right; }
 .sheet-foot > a { display: inline-flex; align-items: center; min-height: 48px; white-space: nowrap; font: 600 .66rem var(--sans); letter-spacing: .12em; text-transform: uppercase; }
 .sheet-foot span a { display: inline-block; padding: 14px 0; }
 @media (min-width: 761px) {
+  .sheet.cc-on[open] { display: flex; flex-direction: column; max-height: min(max(70dvh, 540px), calc(100dvh - env(safe-area-inset-top, 0px) - var(--vv-lift, 0px) - 8px)); overscroll-behavior: contain; }
+  .sheet.cc-on .sheet-in, .sheet.cc-on .pl { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; width: 100%; }
+  .sheet.cc-on .sheet-in > *, .sheet.cc-on .pl > * { flex: none; }
+  .sheet.cc-on .pl > .cc { flex: 0 1 auto; }
+  .sheet.cc-on .sheet-in > .pl { flex: 0 1 auto; }
   .sheet.cc-on[open] { max-height: calc(100dvh - var(--consent-room, 0px) - var(--vv-lift, 0px) - 28px); }
   .cc-scroll { height: auto; max-height: 40vh; }
   .cue { font-size: 1.06rem; }

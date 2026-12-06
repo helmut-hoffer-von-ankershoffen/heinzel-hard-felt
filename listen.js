@@ -337,7 +337,7 @@
     }
     keep(true);
     render();
-    if (!shut) open();
+    if (phone.matches || !shut) open(); // a phone's player always opens on a play: it is the player, the bar its mini form
   }
   // What a tag or row asks for. A part plays inside its day's episode, at the part's start, and goes on with
   // the next part when it ends; a part with no episode plays as its own file and stops.
@@ -352,7 +352,7 @@
     if (audio.paused && state !== "loading") return start(ep);
     keep(true);
     render();
-    if (!shut) open();
+    if (phone.matches || !shut) open(); // a phone's player always opens on a play: it is the player, the bar its mini form
   }
   function toggle() {
     if (cur) start(cur);
