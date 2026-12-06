@@ -835,8 +835,8 @@ def wos_band(ctx: Ctx) -> str:
     {otto_tag(ctx, "worry-or-sweep")}</div>
     <p class="wos-intro">{esc(tr(ed["intro"], ctx.lang))}</p>
     {wos_rows(ctx, ed)}
-    <p class="box-links"><a href="{team_href(ctx, "the-crab")}">{esc(t["wos_by"])}</a> ·
-      <a href="{pre}/worry-or-sweep/">{esc(t["worry_title"])} →</a> ·
+    <p class="box-links"><a href="{team_href(ctx, "the-crab")}">{esc(t["wos_by"])}</a>
+      <a href="{pre}/worry-or-sweep/">{esc(t["worry_title"])} →</a>
       <a href="{pre}/p-doom/">{esc(t["doom_more"])} →</a></p>
   </div>
 </section>"""

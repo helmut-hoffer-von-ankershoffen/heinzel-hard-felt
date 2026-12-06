@@ -491,7 +491,7 @@ html { scroll-padding-top: calc(var(--topbar-h) + 8px); }
 .reasons .num { font: 600 .95rem var(--serif); margin-right: 4px; }
 .why p { font: 400 .8rem/1.45 var(--sans); margin: 0 0 .5em; }
 .dateline { font: italic .8rem var(--serif); color: var(--muted); margin: 0 0 12px; }
-.box-links { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 600 .7rem var(--sans); letter-spacing: .06em; margin: 8px 0 0; }
+.box-links { display: flex; flex-wrap: wrap; gap: 12px 24px; font: 600 .7rem var(--sans); letter-spacing: .06em; margin: 8px 0 0; }
 .box-links a { text-decoration: none; border-bottom: 1px solid currentColor; }
 /* The front page's box */
 .box-front { position: relative; padding: 18px 18px 16px; background: var(--fibre) 0 0 / 240px 240px, var(--label); color: var(--label-ink); border: 0; border-radius: 4px; margin-top: 40px; }
