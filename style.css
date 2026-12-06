@@ -1435,6 +1435,8 @@ html.asking .dock { padding-bottom: 4px; }
   .sitenav a[data-short] span { display: none; }
   .sitenav a[data-short]::after { content: attr(data-short); }
 }
+/* wide phones (Pro Max, 430 wide) have room the compact row leaves empty: spread it */
+@media (min-width: 420px) and (max-width: 560px) { .sitenav { justify-content: space-between; } .sitenav a { font-size: .64rem; letter-spacing: .04em; } }
 @media (max-width: 390px) { .sitenav a { letter-spacing: 0; padding-inline: 2px; } .sitenav a:first-child { padding-left: 0; } .sitenav a:nth-last-child(2) { padding-right: 0; } }
 @media (max-width: 340px) {
   .sitenav { -webkit-mask: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
