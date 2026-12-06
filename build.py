@@ -494,7 +494,7 @@ def switch(ctx: Ctx, rest: str) -> str:
 
 
 def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
-    """The masthead: the greeting, the felt cover and wordmark, the purpose on the front page, the sections."""
+    """The top bar (greeting, languages, theme; fixed) and the masthead: the felt cover and wordmark, the purpose on the front page, the sections."""
     t, pre = ctx.t, prefix(ctx.lang)
     tag = "h1" if home else "p"
     purpose = f'<p class="purpose"><strong>{esc(t["purpose_1"])}</strong> {esc(t["purpose_2"])}</p>' if home else ""
@@ -503,12 +503,18 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
         ("/worry-or-sweep/", t["worry_title"]),
         ("/timeline/", t["timeline"]),
         ("/precision-and-recall/", t["pr_title"]),
-        ("/letters/", t["letters"]),
         ("/about/", t["about"]),
     ]
     current = ' aria-current="page"'
     nav = "".join(f'<a href="{pre}{href}"{current if href == rest else ""}>{esc(label)}</a>' for href, label in links)
-    return f"""<p class="greeting">{esc(t["signoff"])}</p>
+    return f"""<div class="topbar">
+  <p class="greeting">{esc(t["signoff"])}</p>
+  <div class="topbar-tools">
+    {topbar_updated(ctx)}
+    {switch(ctx, rest)}
+    <button class="theme-switch" type="button" aria-label="{esc(t["theme_switch"])}">{THEME_ICON}</button>
+  </div>
+</div>
 <header class="masthead {"masthead-home" if home else "masthead-inner"}">
   <div class="mast">
     <a class="cover" href="{pre}/" tabindex="-1" aria-hidden="true"><picture>
@@ -524,10 +530,6 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
   </div>
   <div class="sitebar">
     <nav class="sitenav" aria-label="{esc(t["nav_label"])}">{nav}</nav>
-    <div class="masthead-tools">
-      {switch(ctx, rest)}
-      <button class="theme-switch" type="button" aria-label="{esc(t["theme_switch"])}">{THEME_ICON}</button>
-    </div>
   </div>
   <div class="stitch" aria-hidden="true"></div>
 </header>"""
@@ -861,7 +863,6 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
     teaser = timeline.teaser(TIMELINE, tl_labels_for(ctx, 42), prefix(ctx.lang), otto_tag(ctx, "timeline")) if TIMELINE.events else ""
     body = f"""{masthead(ctx, "/", home=True)}
 <main id="main" class="front">
-{listen_box(ctx, "episode")}
 {lead(ctx, posts[0]) if posts else ""}
 {wos_band(ctx)}
 {earlier}
@@ -871,6 +872,7 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
   {rolling(ctx, "letters", "/letters/", "letters_empty")}
   {rolling_corrections(ctx)}
 </div>
+{updated_more(ctx)}
 </main>"""
     head = Head(
         TITLE,
@@ -1568,6 +1570,38 @@ def when(ctx: Ctx, stamp: updated.Stamp) -> str:
     return f'<time datetime="{stamp.iso()}">{esc(text)}</time>'
 
 
+SHORT_MONTHS = {
+    "en": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec",
+    "de": "Jan. Feb. März Apr. Mai Juni Juli Aug. Sep. Okt. Nov. Dez.",
+    "fr": "janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.",
+}
+
+
+def short_day(d: date, lang: str, *, year: bool) -> str:
+    """6 Dec 2026, 6. Dez. 2026, 6 déc. 2026, 2026年12月6日; without the year: 6 Dec, 12月6日."""
+    if lang == "zh":
+        return f"{d.year}年{d.month}月{d.day}日" if year else f"{d.month}月{d.day}日"
+    dot = "." if lang == "de" else ""
+    month = SHORT_MONTHS[lang].split()[d.month - 1]
+    return f"{d.day}{dot} {month}" + (f" {d.year}" if year else "")
+
+
+def topbar_updated(ctx: Ctx) -> str:
+    """The top bar's short 'Updated 6 Dec 2026, 11:38' (the front page's value); on a phone without the label and year."""
+    last = last_change()
+    if not last:
+        return ""
+    stamp = last[1]
+    at = f" {stamp.at:%H:%M}" if stamp.at else ""
+    comma = "" if ctx.lang == "zh" or not at else ","
+    full = ctx.t["upd_short"].replace("{when}", f"{short_day(stamp.day, ctx.lang, year=True)}{comma}{at}")
+    short = f"{short_day(stamp.day, ctx.lang, year=False)}{comma}{at}"
+    return (
+        f'<time class="topbar-upd" datetime="{stamp.iso()}"><span class="u-long">{esc(full)}</span>'
+        f'<span class="u-short">{esc(short)}</span></time>'
+    )
+
+
 def site_part(ctx: Ctx, key: str) -> tuple[str, str]:
     """A part of the blog: its name in the page's language and its page."""
     t, pre = ctx.t, prefix(ctx.lang)
@@ -1592,16 +1626,28 @@ def updated_line(ctx: Ctx, *, home: bool) -> str:
     line = (
         ctx.t["upd_line"].replace("{when}", when(ctx, last[1])).replace("{what}", f'<a href="{href}">{esc(name)}</a>')
     )
-    more = ""
+    jump = ""
+    tag = ""
     if home:
-        order = dated.newest_first(stamps(), key=lambda k: (stamps()[k].key, -updated.KEYS.index(k)))
-        items = "".join(
-            f'<li><a href="{site_part(ctx, k)[1]}">{esc(site_part(ctx, k)[0])}</a> {when(ctx, stamps()[k])}</li>'
-            for k in order
-            if k in stamps()
-        )
-        more = f'<details class="updated-more"><summary>{esc(ctx.t["upd_more"])}</summary><ul>{items}</ul></details>'
-    return f'<div class="updated"><p class="updated-line">{line}</p>{more}</div>'
+        jump = f' · <a href="#changed-when">{esc(ctx.t["upd_more"])} ↓</a>'
+        tag = hero_listen(ctx)
+    return f'<div class="updated"><p class="updated-line">{line}{jump}</p>{tag}</div>'
+
+
+def updated_more(ctx: Ctx) -> str:
+    """The front page's 'What changed when' disclosure, closed, at the foot of the page."""
+    order = dated.newest_first(stamps(), key=lambda k: (stamps()[k].key, -updated.KEYS.index(k)))
+    items = "".join(
+        f'<li><a href="{site_part(ctx, k)[1]}">{esc(site_part(ctx, k)[0])}</a> {when(ctx, stamps()[k])}</li>'
+        for k in order
+        if k in stamps()
+    )
+    if not items:
+        return ""
+    return (
+        f'<section class="updated-foot" id="changed-when"><details class="updated-more">'
+        f'<summary>{esc(ctx.t["upd_more"])}</summary><ul>{items}</ul></details></section>'
+    )
 
 
 def scan_status(ctx: Ctx) -> str:
@@ -2018,6 +2064,7 @@ LISTEN_ICONS = (
     '15.5h7"/></symbol>'
     '<symbol id="i-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol>'
     '<symbol id="i-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>'
+    '<symbol id="i-text" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h9" stroke-dasharray="3.4 2.6"/></symbol>'
     "</svg>"
 )
 
@@ -2057,6 +2104,20 @@ def otto_tag(ctx: Ctx, what: str) -> str:
     )
 
 
+def hero_listen(ctx: Ctx) -> str:
+    """The front page's one way to the newest episode: Otto's tag, which episode it plays, the AI voice, all episodes.
+
+    Hidden until listen.js finds the audio; the tag is the same one the teasers carry, so it shows the playing state.
+    """
+    more = f'<a class="otto-more" href="{prefix(ctx.lang)}/listen/">{esc(ctx.t["listen_all"])} →</a>'
+    return (
+        '<div class="otto-slot otto-hero" data-listen-tag="episode" hidden><div class="otto-row">'
+        f'<button class="otto-tag" type="button">{reader_face(36)}<span class="otto-say">{PLAY_PAUSE}<b></b>'
+        '<span class="otto-meta"></span><i></i></span></button><p class="otto-cap"></p></div>'
+        f'<p class="otto-by"><span>{listen_credit(ctx)}</span> {more}</p></div>'
+    )
+
+
 def listen_box(ctx: Ctx, what: str) -> str:
     """A page's own audio: "episode" (the newest), a part's id, or "all". Hidden until listen.js finds the audio.
 
@@ -2087,15 +2148,27 @@ def listen_dock(ctx: Ctx) -> str:
     t = ctx.t
     keys = (
         "episode part parts text min reader aria minute minutes pause resume play loading error today open inside "
-        "episode_name article article_one articles no_article playing"
+        "episode_name article article_one articles no_article playing cc_none"
     ).split()
     strings = {key: t["listen_" + key] for key in keys} | {"name": str(AUTHORS[READER]["name"]), "site": TITLE}
     speeds = "".join(f'<option value="{s}"{" selected" if s == "1" else ""}>{s}×</option>' for s in SPEEDS)
     back = f'<button class="gb pl-skip" type="button" data-skip="-15" aria-label="{esc(t["listen_back"])}">{icon("back", line=True)}</button>'
     fwd = f'<button class="gb pl-skip" type="button" data-skip="30" aria-label="{esc(t["listen_forward"])}">{icon("fwd", line=True)}</button>'
+    # The text as it is read: a toggle in the full player, a panel there and one line on the bar. Hidden until
+    # listen.js finds captions for what plays.
+    cc = (
+        f'<button class="cc-btn" type="button" aria-pressed="false" aria-label="{esc(t["listen_cc_label"])}" hidden>'
+        f'{icon("text", line=True)}<span>{esc(t["listen_cc"])}</span></button>'
+    )
+    panel = (
+        f'<div class="cc" hidden><div class="cc-scroll"><ol class="cc-list" aria-label="{esc(t["listen_cc_list"])}"></ol></div>'
+        f'<p class="cc-note" hidden></p><button class="cc-follow" type="button" hidden>{icon("down", line=True)}'
+        f'<span>{esc(t["listen_cc_follow"])}</span></button></div>'
+    )
     return f"""<section class="dock" aria-label="{esc(t["listen_player"])}" data-strings="{esc(json.dumps(strings, ensure_ascii=False))}" hidden>
   <audio preload="none" controlslist="nodownload noplaybackrate noremoteplayback"></audio>
   <div class="dk-thread" aria-hidden="true"></div>
+  <p class="dk-cc" aria-hidden="true" hidden></p>
   <div class="dk-row">
     <button class="dk-main" type="button">{reader_face(42)}<span class="dk-txt"><b></b><span></span></span></button>
     <button class="fb dk-play" type="button">{PLAY_PAUSE}</button>
@@ -2110,11 +2183,12 @@ def listen_dock(ctx: Ctx) -> str:
     <div class="pl" role="group" aria-label="{esc(t["listen_player"])}">
       <div class="pl-head"><a class="pl-face" href="{team_href(ctx, READER)}">{reader_face(48, named=True)}</a><div class="pl-ttl"><span class="pl-tag"></span>
         <p class="pl-part" aria-live="polite"><b></b></p></div></div>
+      {panel}
       <div class="thread"><div class="knots" aria-hidden="true"></div><input type="range" min="0" max="100" value="0"
         step="5" aria-label="{esc(t["listen_position"])}"></div>
       <div class="pl-times"><span class="pl-cur"></span><span class="pl-rem"></span></div>
       <div class="pl-ctl"><label class="spd-sel"><span class="vh">{esc(t["listen_speed"])}</span><select>{speeds}</select></label>
-        <div class="trio">{back}<button class="fb big pl-play" type="button">{PLAY_PAUSE}</button>{fwd}</div></div>
+        <div class="trio">{back}<button class="fb big pl-play" type="button">{PLAY_PAUSE}</button>{fwd}</div>{cc}</div>
     </div>
     <div class="sheet-foot"><a href="{prefix(ctx.lang)}/listen/">{esc(t["listen_all"])} →</a><span>{listen_credit(ctx)}</span></div>
   </div>

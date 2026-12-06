@@ -250,13 +250,28 @@ the bar comes back paused, one tap from going on (`localStorage`: `hardfelt-list
 player has no browser controls and offers no file. Nothing shows without JavaScript or before there is audio. The
 CSP allows no inline style: progress reaches the stylesheet through `--p`, set from `listen.js`.
 
+The text as it is read ("Text" in the full player, a sewn label that stays pressed; `localStorage`:
+`hardfelt-listen-text`): the full player grows a panel between two seams with every sentence as a button in a list.
+The sentence being read sits on a label in the middle (`aria-current`, no live region: the audio says it), what was
+read is muted, what comes is below; a tap on a sentence plays from there. Scrolling the panel stops it following
+until "Follow". On a phone the sheet takes up to 70% of the screen and the page behind does not scroll; on a wide
+screen the panel takes up to 40% of the height and the page stays free. The bar shows the sentence being read as one
+line, a long sentence cut into lines that fit, each for its share of the sentence's time. An episode's text names
+its parts on sewn labels. The captions are one file per part and language and one per episode
+(`{"v":1,"lang":"en","cues":[{"s":0.0,"e":3.4,"t":"..."}]}`, the episode's with `parts: [{id, s, e}]`), named by
+`captions: {lang: url}` on a part and on an edition of the manifest; an edition's `starts: {lang: [seconds]}` puts
+the knots and the part's name at the exact starts. A file is fetched only once the text is on and its item is in
+the player, and kept for the page; without a file there is no toggle, and a file that fails is a small line
+("Transcript unavailable") while the audio plays on. Those who asked for less motion get a jump, not a glide.
+
 `tools/check_links.py` checks the markup (one audio element per page, the credit, the tags on the front page).
-`tools/check_layout.py` stands in for `/audio/` with a small manifest and silence and runs the player's sweep on a
-phone layout in Chromium and WebKit and on a wide screen (`--listen` runs only that).
+`tools/check_layout.py` stands in for `/audio/` with a small manifest, silence and the invented captions in
+`tools/fixtures/listen/`, and runs the player's sweep on a phone layout in Chromium and WebKit and on a wide screen
+(`--listen` runs only that).
 
 Hard Felt is read aloud by an AI voice. `build.py` only leaves hidden controls; `listen.js` shows them once
-`/audio/latest.json` has something for them (editions, each with its parts: id, kind, title, seconds and file per
-language). Nothing about audio is committed here: a job on the editor's Mac composes each day's episode from this site's own
+`/audio/latest.json` has something for them (editions, each with its parts: id, kind, title, seconds, file and
+captions per language). Nothing about audio is committed here: a job on the editor's Mac composes each day's episode from this site's own
 published data, checks every sentence by transcribing it and uploads it to the private R2 bucket `hard-felt-audio`
 (the job and its rules are in the private media repository). `infra/audio/` is the Worker that serves the bucket
 under `/audio/`, with Range requests (Safari needs them); deploy with `npm ci && npx cf deploy` there.

@@ -98,7 +98,37 @@ a:hover { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
 
 /* Masthead: the greeting, the felt cover beside the wordmark, the purpose, the sections */
 .masthead { position: relative; padding-top: 0; }
-.greeting { margin: 0; padding: 7px 20px 8px; text-align: center; font: italic 400 .98rem/1.3 var(--serif); color: var(--band-ink); background: url(/fibre.svg) 0 0 / 240px 240px, var(--band); }
+/* The top bar: the greeting at the middle, the languages and the theme switch at the right end. It stays at the top
+   while the page scrolls (sticky keeps its place in the flow, so nothing jumps). --topbar-h is what it covers; the
+   page's scroll-padding keeps anchors and focused things below it. On a phone only the tools row stays: the greeting
+   scrolls away. On a very short window nothing stays, so it never meets the player or the consent banner. */
+:root { --topbar-h: 40px; --tool: 40px; }
+html { scroll-padding-top: calc(var(--topbar-h) + 8px); }
+.topbar { position: sticky; top: 0; z-index: 25; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; min-height: var(--tool); padding: 0 var(--gutter-r) 0 var(--gutter-l); color: var(--band-ink); background: url(/fibre.svg) 0 0 / 240px 240px, var(--band); box-shadow: 0 2px 8px color-mix(in srgb, #000 20%, transparent); }
+.topbar::after, .topbar-tools::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 3px; border-top: 1px dashed color-mix(in srgb, var(--band-ink) 30%, transparent); pointer-events: none; }
+.topbar-tools::after { display: none; }
+.greeting { margin: 0; padding: 7px 12px 8px; text-align: center; font: italic 400 .98rem/1.3 var(--serif); }
+.topbar-tools { display: flex; align-items: center; gap: 2px; }
+.topbar-upd { font: 500 .72rem/1.2 var(--sans); letter-spacing: .04em; color: var(--band-muted); margin-right: 10px; white-space: nowrap; }
+.topbar-upd .u-short { display: none; }
+.topbar :focus-visible { outline-color: var(--band-ink); }
+@media (max-width: 640px) {
+  :root { --topbar-h: 44px; --tool: 44px; }
+  .topbar { display: contents; }
+  .topbar::after { display: none; }
+  .greeting { padding: 7px 20px 8px; background: url(/fibre.svg) 0 0 / 240px 240px, var(--band); color: var(--band-ink); }
+  .topbar-tools { position: sticky; top: 0; z-index: 25; justify-content: flex-end; min-height: var(--tool); padding: 0 var(--gutter-r) 0 var(--gutter-l); color: var(--band-ink); background: url(/fibre.svg) 0 0 / 240px 240px, var(--band); box-shadow: 0 2px 8px color-mix(in srgb, #000 20%, transparent); }
+  .topbar-tools::after { display: block; }
+  .topbar-tools { justify-content: space-between; }
+  .topbar-upd { margin-right: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .topbar-upd .u-long { display: none; }
+  .topbar-upd .u-short { display: inline; }
+}
+@media (max-height: 520px) {
+  :root { --topbar-h: 0px; }
+  html { scroll-padding-top: 0; }
+  .topbar, .topbar-tools { position: static; box-shadow: none; }
+}
 :lang(zh-Hans) .greeting { font-style: normal; }
 .mast { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 30px; align-items: center; padding: 30px 0 22px; }
 .cover { display: block; position: relative; padding: 6px; border: 1px solid var(--rule); background: var(--paper); transform: rotate(-1.2deg); transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
@@ -119,20 +149,20 @@ a:hover { text-decoration-color: var(--ink); text-decoration-thickness: 2px; }
 .masthead-inner .cover::after { inset: 1px; }
 .masthead-inner .wordmark { max-width: 15rem; }
 .masthead-inner .experiment { margin-bottom: 6px; }
-.sitebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 18px; padding: 4px 0 6px; }
+.sitebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 4px 18px; padding: 4px 0 6px; }
 .sitenav { display: flex; flex-wrap: wrap; gap: 0 4px; }
 .sitenav a { font: 600 .7rem var(--sans); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: 9px 8px 8px; color: var(--ink); }
 .sitenav a:first-child { padding-left: 0; }
 .sitenav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--ink); }
 /* Hover only where a pointer can hover: on touch screens a tapped link keeps :hover and would look like a second current page. */
 @media (hover: hover) { .sitenav a:hover { box-shadow: inset 0 -2px 0 var(--ink); } }
-.masthead-tools { display: flex; align-items: center; gap: 6px; }
 .langs { display: flex; gap: 2px; font-family: var(--sans); }
-.langs a { display: inline-block; padding: 8px 7px; text-decoration: none; color: var(--muted); }
-.langs a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -1px 0 var(--ink); }
-.theme-switch { display: none; width: 40px; height: 40px; padding: 8px; border: 0; background: none; color: var(--felt); cursor: pointer; border-radius: 50%; }
+.langs a { display: inline-flex; align-items: center; justify-content: center; min-width: var(--tool); min-height: var(--tool); padding: 0 6px; text-decoration: none; color: var(--band-muted); }
+.langs a[aria-current="page"] { color: var(--band-ink); box-shadow: inset 0 -2px 0 var(--band-ink); }
+@media (hover: hover) { .langs a:hover { color: var(--band-ink); box-shadow: inset 0 -2px 0 var(--band-ink); } }
+.theme-switch { display: none; width: var(--tool); height: var(--tool); padding: 8px; border: 0; background: none; color: var(--band-ink); cursor: pointer; border-radius: 50%; }
 .js .theme-switch { display: inline-block; }
-@media (hover: hover) { .theme-switch:hover { background: var(--label); } }
+@media (hover: hover) { .theme-switch:hover { background: color-mix(in srgb, var(--band-ink) 16%, transparent); } }
 .theme-icon { width: 24px; height: 24px; display: block; fill: currentColor; stroke: currentColor; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
 .theme-switch:hover .theme-icon { transform: rotate(-20deg); }
 .theme-icon .rays { fill: none; stroke-width: 2; stroke-linecap: round; }
@@ -591,6 +621,7 @@ html.asking body { padding-bottom: calc(var(--consent-room, 0px) + 20px); }
 }
 @media print {
   .colophon nav, .back, .skip, .langs, .consent, .theme-switch { display: none; }
+  .topbar, .topbar-tools { position: static; box-shadow: none; }
   .colophon { background: none; color: var(--ink); }
 }
 
@@ -1225,6 +1256,9 @@ th .avatar img { --av: 32px; }
 .dock[hidden] { display: none; }
 html.asking .dock { padding-bottom: 4px; }
 .dk-thread { height: 8px; margin: 7px 0 0; background: linear-gradient(to right, var(--band-ink) var(--p, 0%), color-mix(in srgb, var(--band-ink) 38%, transparent) 0); -webkit-mask: url(/stitch.svg) 0 0 / 96px 8px repeat-x; mask: url(/stitch.svg) 0 0 / 96px 8px repeat-x; }
+.dk-cc { margin: 7px 2px 0; min-height: 1.5em; font: 400 1rem/1.5 var(--serif); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.dk-cc[hidden] { display: none; }
+:lang(zh-Hans) .dk-cc { letter-spacing: .02em; }
 .dk-row { display: flex; align-items: center; gap: 4px; min-height: 62px; }
 .dk-main { display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0; min-height: 56px; padding: 0; border: 0; background: none; color: inherit; text-align: left; }
 .dk-main .otto-face { width: 42px; height: 42px; border: 1px solid color-mix(in srgb, var(--band-ink) 40%, transparent); }
@@ -1275,11 +1309,48 @@ html.asking .dock { padding-bottom: 4px; }
 .spd-sel select { -webkit-appearance: none; appearance: none; min-height: 48px; min-width: 76px; padding: 0 26px 0 14px; border: 0; color: var(--label-ink); background: var(--fibre) 0 0 / 240px 240px, var(--label); border-radius: 3px 4px 3px 5px; outline: 1px dashed color-mix(in srgb, var(--label-ink) 45%, transparent); outline-offset: -5px; font: 600 .8rem var(--sans); font-variant-numeric: lining-nums tabular-nums; cursor: pointer; }
 .spd-sel select:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .spd-sel::after { content: ""; position: absolute; right: 12px; top: 50%; width: 6px; height: 6px; margin-top: -5px; border-right: 1.6px solid var(--label-ink); border-bottom: 1.6px solid var(--label-ink); transform: rotate(45deg); pointer-events: none; }
+/* The text as it is read: a sewn label turns it on; the panel follows the audio between two seams, the sentence being
+   read on a label, what was read in the muted ink; one line of it on the bar (.dk-cc). Filled by listen.js. */
+.cc-btn { justify-self: end; display: inline-flex; align-items: center; gap: 6px; min-width: 48px; min-height: 48px; padding: 0 13px 0 11px; border: 0; color: var(--label-ink); background: var(--fibre) 0 0 / 240px 240px, var(--label); border-radius: 3px 4px 3px 5px; outline: 1px dashed color-mix(in srgb, var(--label-ink) 45%, transparent); outline-offset: -5px; font: 600 .66rem var(--sans); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.cc-btn[hidden], .cc[hidden], .cc-scroll[hidden], .cc-note[hidden], .cc-follow[hidden] { display: none; }
+.cc-btn .ic { width: 16px; height: 16px; }
+.cc-btn[aria-pressed="true"] { color: var(--paper); background: var(--fibre-inv) 0 0 / 240px 240px, var(--felt); outline-color: color-mix(in srgb, var(--paper) 60%, transparent); }
+.cc-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+:lang(zh-Hans) .cc-btn, :lang(zh-Hans) .cc-follow { letter-spacing: .06em; font-size: .74rem; }
+.cc { position: relative; display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; margin: 10px 0 0; }
+.cc::before, .cc::after { content: ""; flex: none; height: 8px; background: color-mix(in srgb, var(--ink) 45%, transparent); -webkit-mask: url(/stitch.svg) 0 0 / 96px 8px repeat-x; mask: url(/stitch.svg) 0 0 / 96px 8px repeat-x; }
+.cc-scroll { position: relative; flex: 0 1 auto; height: 70dvh; min-height: 96px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.cc-list { list-style: none; margin: 0; padding: 6px 0 64px; }
+.cc-list li { margin: 0; }
+.cc-part { padding: 16px 10px 6px; }
+.cc-part:first-child { padding-top: 8px; }
+.cue { display: block; width: 100%; min-height: 48px; margin: 0; padding: 9px 12px; border: 0; border-radius: 3px 4px 3px 5px; background: none; color: var(--ink); text-align: left; font: 400 1.16rem/1.45 var(--serif); hyphens: auto; overflow-wrap: break-word; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.cue.past { color: var(--muted); }
+.cue[aria-current] { color: var(--label-ink); background: var(--fibre) 0 0 / 240px 240px, var(--label); outline: 1px dashed color-mix(in srgb, var(--label-ink) 45%, transparent); outline-offset: -4px; }
+.cue:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+:lang(zh-Hans) .cue { hyphens: none; line-height: 1.7; letter-spacing: .02em; }
+.cc-note { margin: 0; padding: 14px 12px; font: .8rem/1.5 var(--sans); color: var(--muted); }
+.cc-follow { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 18px 0 13px; border: 0; border-radius: 24px; color: var(--paper); background: var(--fibre-inv) 0 0 / 120px 120px, var(--felt); box-shadow: 0 2px 8px color-mix(in srgb, #000 30%, transparent); font: 600 .66rem var(--sans); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.cc-follow::after { content: ""; position: absolute; inset: 4px; border-radius: 20px; border: 1px dashed color-mix(in srgb, var(--paper) 60%, transparent); pointer-events: none; }
+.cc-follow .ic { width: 16px; height: 16px; }
+.cc-follow:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* With the text on, the player is a column whose only part that gives is the panel: on a phone it takes up to 70%
+   of the screen (540 px on a small one) and never more than the screen less the notch; the page behind a phone's
+   sheet does not scroll. */
+.sheet.cc-on[open] { display: flex; flex-direction: column; max-height: min(max(70dvh, 540px), calc(100dvh - env(safe-area-inset-top, 0px) - var(--vv-lift, 0px) - 8px)); overscroll-behavior: contain; }
+.sheet.cc-on .sheet-in, .sheet.cc-on .pl { display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; width: 100%; }
+.sheet.cc-on .sheet-in > *, .sheet.cc-on .pl > * { flex: none; }
+.sheet.cc-on .pl > .cc { flex: 0 1 auto; }
+.sheet.cc-on .sheet-in > .pl { flex: 0 1 auto; }
+@media (max-width: 760px) { html.listen-open { overflow: hidden; } }
 .sheet-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; border-top: 1px solid var(--rule); }
 .sheet-foot span { font: .72rem/1.35 var(--sans); color: var(--muted); text-align: right; }
 .sheet-foot > a { display: inline-flex; align-items: center; min-height: 48px; white-space: nowrap; font: 600 .66rem var(--sans); letter-spacing: .12em; text-transform: uppercase; }
 .sheet-foot span a { display: inline-block; padding: 14px 0; }
 @media (min-width: 761px) {
+  .sheet.cc-on[open] { max-height: calc(100dvh - var(--consent-room, 0px) - var(--vv-lift, 0px) - 28px); }
+  .cc-scroll { height: auto; max-height: 40vh; }
+  .cue { font-size: 1.06rem; }
   .sheet { inset: auto auto calc(var(--consent-room, 0px) + var(--vv-lift, 0px) + 14px) 50%; width: min(calc(var(--text) + 32px), calc(100% - 40px)); margin-left: calc(min(calc(var(--text) + 32px), calc(100% - 40px)) / -2); padding: 4px 16px 6px; border: 1px solid var(--ink); border-radius: 6px; box-shadow: 0 8px 30px color-mix(in srgb, #000 35%, transparent); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1288,3 +1359,37 @@ html.asking .dock { padding-bottom: 4px; }
   .fb[data-state="loading"]::after, .ringbtn[data-state="loading"] .badge::after, .ep-toc button[data-state="loading"] .pp::after, .otto-tag[data-state="loading"] b::before { animation: none; }
 }
 @media print { .dock, .sheet, .otto-slot, .listen-box { display: none; } }
+
+/* The front page's hero: Otto's tag beside the update line (under it on a phone); the change list at the foot */
+.masthead-home .updated { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
+.masthead-home .updated-line { flex: 1 1 18rem; }
+.masthead-home .updated .otto-slot { flex: none; margin: 0; }
+.masthead-home .updated .otto-hero { flex: 1 1 100%; }
+.otto-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
+.otto-cap { margin: 0; font: 500 .74rem/1.4 var(--sans); letter-spacing: .04em; color: var(--muted); text-transform: uppercase; text-wrap: balance; }
+.otto-cap:empty { display: none; }
+.otto-by { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin: 0; font: 500 .72rem/1.45 var(--sans); letter-spacing: .02em; color: var(--muted); }
+.otto-by a { color: var(--ink); }
+.otto-more { display: inline-flex; align-items: center; min-height: 48px; text-decoration: underline dotted; text-underline-offset: 3px; }
+.updated-foot { margin-top: 44px; padding-top: 18px; border-top: 1px dotted var(--rule); }
+.updated-foot .updated-more { font-size: .8rem; }
+.updated-foot .updated-more summary { padding: 12px 0; }
+
+/* The front page's panels on a wide screen: the box as a band (picture, numbers and chart, the critics' words),
+   Letters and Corrections side by side under it. Below 1000px the single narrow column stays as it was. */
+@media (min-width: 1000px) {
+  .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .panels .box-front { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(16rem, 1fr) minmax(0, 2.2fr); grid-template-rows: auto auto 1fr auto auto auto auto; column-gap: 40px; align-items: start; padding: 22px 26px 18px; }
+  .box-front > * { min-width: 0; }
+  .box-front .box-picture { grid-column: 1; grid-row: 1 / span 2; margin: -50px 0 14px -6px; }
+  .box-front .frame-head { grid-column: 2; grid-row: 1; margin: 0 0 12px; }
+  .box-front .headlines { grid-column: 1; grid-row: 3; margin: 0; }
+  .box-front > .figure { grid-column: 2; grid-row: 2 / span 2; margin: 0; }
+  .box-front .exchange { grid-column: 1 / -1; grid-row: 4; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 34px; margin: 22px 0 0; padding-top: 16px; border-top: 1px solid color-mix(in srgb, var(--label-ink) 25%, transparent); }
+  .box-front .exchange .line { margin: 0; }
+  .box-front .dateline { grid-column: 1 / -1; grid-row: 5; margin: 10px 0 0; }
+  .box-front .box-links { grid-column: 1 / -1; grid-row: 6; margin-top: 8px; }
+  .box-front .sub-scores { grid-column: 1 / -1; grid-row: 7; }
+  .box-front .exchange .line p { font-size: .98rem; }
+  .box-front .exchange .line-recall { flex-direction: row; text-align: left; }
+}
