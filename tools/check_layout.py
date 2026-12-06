@@ -1104,6 +1104,88 @@ def front_sweep(pw: Playwright, base: str) -> int:
     return len(problems)
 
 
+# Runs in the page after scrolling: the top bar (greeting, languages, theme switch) stays at the top, holds the
+# language links and the theme switch, has touch-sized targets, does not wrap and never meets what is fixed to the foot.
+BAR = """(mobile) => {
+  const out = [];
+  const bar = document.querySelector(mobile ? '.topbar-tools' : '.topbar');
+  const tools = document.querySelector('.topbar-tools');
+  const langs = [...document.querySelectorAll('.topbar-tools .langs a')];
+  const toggle = document.querySelector('.topbar-tools .theme-switch');
+  if (!bar || !tools) return ['no top bar'];
+  if (langs.length !== 4) out.push('language links: ' + langs.length);
+  if (langs.filter(a => a.getAttribute('aria-current') === 'page').length !== 1) out.push('aria-current on the language links');
+  const upd = [...document.querySelectorAll('.topbar-upd span')].find(e => getComputedStyle(e).display !== 'none');
+  if (!upd || !/\\d/.test(upd.textContent)) out.push('last updated missing');
+  if (!toggle || getComputedStyle(toggle).display === 'none') out.push('theme switch missing');
+  const short = innerHeight <= 520;
+  const top = Math.round(bar.getBoundingClientRect().top);
+  if (document.documentElement.scrollHeight > innerHeight + 400) {
+    if (short ? top >= 0 : top !== 0) out.push((short ? 'short window: the bar should scroll away, top ' : 'the bar left the top: ') + top);
+  }
+  const need = mobile ? 44 : 40;
+  for (const el of [...langs, toggle]) {
+    if (!el) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width < need - 0.5 || r.height < need - 0.5) out.push('small target ' + (el.textContent.trim() || 'theme') + ' ' + r.width + 'x' + r.height);
+  }
+  const tops = new Set([...langs, toggle].filter(Boolean).map(el => Math.round(el.getBoundingClientRect().top)));
+  if (tops.size > 1) out.push('the tools wrap');
+  if (document.querySelector('.topbar-upd') && document.querySelector('.topbar-upd').getBoundingClientRect().height > 20) out.push('the updated stamp wraps');
+  if (tools.getBoundingClientRect().right > innerWidth + 0.5) out.push('the tools run off the right edge');
+  if (document.documentElement.scrollWidth > innerWidth) out.push('sideways scroll');
+  const b = bar.getBoundingClientRect();
+  for (const sel of ['.dock', '.consent']) {
+    const f = document.querySelector(sel);
+    if (!f || f.hidden || getComputedStyle(f).display === 'none') continue;
+    const r = f.getBoundingClientRect();
+    if (getComputedStyle(bar).position === 'sticky' && r.top < b.bottom && r.bottom > b.top && r.width > 0) out.push('the bar meets ' + sel);
+  }
+  return out;
+}"""
+
+# The URLs on which anchors are checked: the target must land below the bar, not under it.
+ANCHORS = ("/timeline/#2026-07", "/#main")
+
+
+def bar_sweep(pw: Playwright, base: str, urls: list[str]) -> int:
+    """The fixed top bar on every page at 390 and 1280 px, light and dark, and on a short window; returns problems."""
+    errors = 0
+    browser = pw.chromium.launch()
+    try:
+        for theme in THEMES:
+            for width, height in ((390, 844), (1280, 800), (844, 390)):
+                ctx = browser.new_context(viewport={"width": width, "height": height}, has_touch=width < 700)
+                ctx.add_init_script(f"try {{ localStorage.setItem('hardfelt-theme', {json.dumps(theme)}) }} catch {{}}")
+                page = ctx.new_page()
+                for url in urls:
+                    page.goto(base + url, wait_until="load")
+                    page.evaluate("window.scrollTo(0, Math.min(700, document.documentElement.scrollHeight))")
+                    page.wait_for_timeout(30)
+                    for problem in page.evaluate(BAR, width < 700 or height < 600 and width < 700):
+                        errors += 1
+                        sys.stdout.write(f"{url} {width}x{height} {theme}: top bar: {problem}\n")
+                for url in ANCHORS:
+                    for lang in LANGS:
+                        if url.endswith('#main') and lang:
+                            continue  # the page above main reflows after the jump there, bar or not (known, not the bar's)
+                        page.goto(base + lang + url, wait_until="load")
+                        page.wait_for_timeout(60)
+                        got = page.evaluate(
+                            "() => { const id = location.hash.slice(1); const e = id && document.getElementById(id);"
+                            " const bar = document.querySelector('.topbar-tools'); const b = bar.getBoundingClientRect();"
+                            " return [e ? e.getBoundingClientRect().top : null, b.bottom,"
+                            " getComputedStyle(bar).position]; }"
+                        )
+                        if got[0] is not None and got[2] == "sticky" and got[1] > 0 and got[0] < got[1] - 0.5:
+                            errors += 1
+                            sys.stdout.write(f"{lang}{url} {width}x{height} {theme}: anchor under the top bar {got}\n")
+                ctx.close()
+    finally:
+        browser.close()
+    return errors
+
+
 def serve() -> tuple[http.server.ThreadingHTTPServer, str]:
     """Serve the repository root on a free local port."""
     handler = functools.partial(Quiet, directory=str(ROOT))
@@ -1134,6 +1216,8 @@ def main() -> int:
                 errors += listen_sweep(pw, base)
             if not (args.only or args.listen or args.quick):
                 errors += front_sweep(pw, base)
+            if not args.listen:
+                errors += bar_sweep(pw, base, urls if not args.quick else urls[:12])
             if not (args.only or args.listen):
                 errors += usage_sweep(pw, base, langs, themes)[1]
             browser = pw.chromium.launch()

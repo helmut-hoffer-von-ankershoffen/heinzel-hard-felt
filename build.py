@@ -494,7 +494,7 @@ def switch(ctx: Ctx, rest: str) -> str:
 
 
 def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
-    """The masthead: the greeting, the felt cover and wordmark, the purpose on the front page, the sections."""
+    """The top bar (greeting, languages, theme; fixed) and the masthead: the felt cover and wordmark, the purpose on the front page, the sections."""
     t, pre = ctx.t, prefix(ctx.lang)
     tag = "h1" if home else "p"
     purpose = f'<p class="purpose"><strong>{esc(t["purpose_1"])}</strong> {esc(t["purpose_2"])}</p>' if home else ""
@@ -503,12 +503,18 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
         ("/worry-or-sweep/", t["worry_title"]),
         ("/timeline/", t["timeline"]),
         ("/precision-and-recall/", t["pr_title"]),
-        ("/letters/", t["letters"]),
         ("/about/", t["about"]),
     ]
     current = ' aria-current="page"'
     nav = "".join(f'<a href="{pre}{href}"{current if href == rest else ""}>{esc(label)}</a>' for href, label in links)
-    return f"""<p class="greeting">{esc(t["signoff"])}</p>
+    return f"""<div class="topbar">
+  <p class="greeting">{esc(t["signoff"])}</p>
+  <div class="topbar-tools">
+    {topbar_updated(ctx)}
+    {switch(ctx, rest)}
+    <button class="theme-switch" type="button" aria-label="{esc(t["theme_switch"])}">{THEME_ICON}</button>
+  </div>
+</div>
 <header class="masthead {"masthead-home" if home else "masthead-inner"}">
   <div class="mast">
     <a class="cover" href="{pre}/" tabindex="-1" aria-hidden="true"><picture>
@@ -524,10 +530,6 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
   </div>
   <div class="sitebar">
     <nav class="sitenav" aria-label="{esc(t["nav_label"])}">{nav}</nav>
-    <div class="masthead-tools">
-      {switch(ctx, rest)}
-      <button class="theme-switch" type="button" aria-label="{esc(t["theme_switch"])}">{THEME_ICON}</button>
-    </div>
   </div>
   <div class="stitch" aria-hidden="true"></div>
 </header>"""
@@ -1567,6 +1569,38 @@ def when(ctx: Ctx, stamp: updated.Stamp) -> str:
     if stamp.at:
         text += f"{'' if ctx.lang == 'zh' else ','} {stamp.at:%H:%M} ({ctx.t['upd_tz']})"
     return f'<time datetime="{stamp.iso()}">{esc(text)}</time>'
+
+
+SHORT_MONTHS = {
+    "en": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec",
+    "de": "Jan. Feb. März Apr. Mai Juni Juli Aug. Sep. Okt. Nov. Dez.",
+    "fr": "janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.",
+}
+
+
+def short_day(d: date, lang: str, *, year: bool) -> str:
+    """6 Dec 2026, 6. Dez. 2026, 6 déc. 2026, 2026年12月6日; without the year: 6 Dec, 12月6日."""
+    if lang == "zh":
+        return f"{d.year}年{d.month}月{d.day}日" if year else f"{d.month}月{d.day}日"
+    dot = "." if lang == "de" else ""
+    month = SHORT_MONTHS[lang].split()[d.month - 1]
+    return f"{d.day}{dot} {month}" + (f" {d.year}" if year else "")
+
+
+def topbar_updated(ctx: Ctx) -> str:
+    """The top bar's short 'Updated 6 Dec 2026, 11:38' (the front page's value); on a phone without the label and year."""
+    last = last_change()
+    if not last:
+        return ""
+    stamp = last[1]
+    at = f" {stamp.at:%H:%M}" if stamp.at else ""
+    comma = "" if ctx.lang == "zh" or not at else ","
+    full = ctx.t["upd_short"].replace("{when}", f"{short_day(stamp.day, ctx.lang, year=True)}{comma}{at}")
+    short = f"{short_day(stamp.day, ctx.lang, year=False)}{comma}{at}"
+    return (
+        f'<time class="topbar-upd" datetime="{stamp.iso()}"><span class="u-long">{esc(full)}</span>'
+        f'<span class="u-short">{esc(short)}</span></time>'
+    )
 
 
 def site_part(ctx: Ctx, key: str) -> tuple[str, str]:
