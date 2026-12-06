@@ -1037,7 +1037,10 @@ th .avatar img { --av: 32px; }
 .meter-box { margin: 22px 0; padding: 14px 16px; border: 1px dashed var(--rule); border-radius: 4px; }
 .meter-box .frame-head { margin-top: 0; }
 .meter-none { font-style: italic; color: var(--muted); margin: .4em 0; }
-.meter-table .model-ids { font: 500 .78rem var(--sans); overflow-wrap: anywhere; }
+/* A model id is one token: it never breaks inside, a cell breaks only between ids, and on a phone the table scrolls
+   in its .table-wrap rather than squeeze the column (tools/check_layout.py holds this with four ids at 375 px). */
+.meter-table .model-ids { font: 500 .78rem var(--sans); }
+.meter-table .model-id { white-space: nowrap; }
 .meter-table .total th, .meter-table .total td { font-weight: 700; border-top: 1px solid var(--ink); }
 .meter-article h3, .meter-day h3 { font-size: 1.05rem; margin: 1.2em 0 .4em; }
 .meter-article h3 .meta, .meter-day h3 .meta { margin-left: 6px; font-weight: 400; }

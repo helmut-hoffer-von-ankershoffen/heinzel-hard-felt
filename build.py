@@ -1379,13 +1379,13 @@ USAGE = meter.load(ROOT / "data" / "usage.yaml", fail)
 
 
 def phase_rows(ctx: Ctx, entries: list[meter.Entry]) -> list[tuple[str, str, int, int, int]]:
-    """Per phase, in the meter's order: name, models, tokens, cache reads, judging rounds."""
+    """Per phase, in the meter's order: name, models (HTML, each id a token of its own), tokens, cache reads, rounds."""
     rows = []
     for phase in meter.PHASES:
         ps = [p for e in entries for p in e.phases if p.phase == phase]
         if not ps:
             continue
-        models = ", ".join(dict.fromkeys(p.model for p in ps))
+        models = ", ".join(f'<span class="model-id">{esc(m)}</span>' for m in dict.fromkeys(p.model for p in ps))
         rounds = max((p.rounds for p in ps), default=0)
         rows.append(
             (ctx.t["phase_" + phase], models, sum(p.tokens for p in ps), sum(p.cache_read_tokens for p in ps), rounds)
@@ -1398,7 +1398,7 @@ def phase_table(ctx: Ctx, entries: list[meter.Entry]) -> str:
     t, n = ctx.t, lambda v: meter.number(v, ctx.lang)
     rows = phase_rows(ctx, entries)
     body = "".join(
-        f'<tr><th scope="row">{esc(name)}</th><td class="model-ids">{esc(models)}</td><td class="num">{n(tokens)}</td>'
+        f'<tr><th scope="row">{esc(name)}</th><td class="model-ids">{models}</td><td class="num">{n(tokens)}</td>'
         f'<td class="num">{n(cache)}</td><td class="num">{rounds or ""}</td></tr>'
         for name, models, tokens, cache, rounds in rows
     )
