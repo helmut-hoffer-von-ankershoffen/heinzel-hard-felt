@@ -4,8 +4,9 @@
 // play, pause and show state; scrubbing, skipping and speed live in the full player the felt bar opens.
 // Everything from the manifest is set as text; progress reaches the stylesheet through --p (the CSP allows
 // style.setProperty, not style attributes).
-// The text as it is read (captions, "Text" in the full player) is fetched only once somebody wants it and the item
-// is in the player: a panel in the full player that follows the audio, and one line on the bar.
+// The captions ("CC" in the full player) are on unless the reader switched them off, and are fetched once an item
+// plays: a panel in the full player that follows the audio, and one line on the bar. The full player opens
+// whenever playback starts, unless the reader collapsed it; both choices are kept on the device.
 (function () {
   "use strict";
   var dock = document.querySelector(".dock");
@@ -36,7 +37,8 @@
   var rate = 1;
   var knotted = null;
   var saved = 0;
-  var wanted = false; // the text as it is read: asked for or not, kept on the device
+  var wanted = true; // the captions: on unless switched off, kept on the device
+  var shut = false; // the full player collapsed by the reader: kept on the device (in KEEP)
   var caps = {}; // key -> {state: "loading" | "ready" | "none", cues: [{s, e, t}], parts: [{id, s}]}
   var listed = null; // the key whose cues are in the panel
   var nodes = []; // the cues' buttons
@@ -181,7 +183,7 @@
         items[k] = {
           key: k, date: edition.date, title: p.title[lang], name: p.title[lang], kind: p.kind,
           label: p.kind === "article" ? T.article + " · " + when : when,
-          seconds: p.seconds[lang], src: p.src[lang], parts: null, captions: file(p.captions),
+          seconds: p.seconds[lang], src: p.src[lang], parts: null, captions: file(p.captions), ep: key, id: p.id,
         };
       });
     });
@@ -227,11 +229,34 @@
     return name;
   }
 
+  // A part plays inside its day's episode when there is one: the player is the episode's, put at the part's start.
+  // Where the part is in the episode, in seconds; null for what is its own file.
+  function span(key) {
+    var it = items[key], ep = it.ep && items[it.ep];
+    if (!ep) return null;
+    var i = -1;
+    ep.parts.forEach(function (p, n) {
+      if (p.id === it.id) i = n;
+    });
+    if (i < 0) return null;
+    var marks = starts(it.ep), total = length(it.ep);
+    return { ep: it.ep, from: marks[i] * total, to: i + 1 < marks.length ? marks[i + 1] * total : total };
+  }
+  // Whether a trigger's thing is what the player is on: the file itself, or the part's stretch of the episode.
+  function within(key) {
+    if (key === cur) return true;
+    var sp = cur && span(key);
+    return !!sp && sp.ep === cur && (pos[cur] || 0) >= sp.from - 0.5 && (pos[cur] || 0) < sp.to;
+  }
   // ----- what a trigger shows -----
   function view(key, idle) {
-    var it = items[key], t = pos[key] || 0, on = key === cur;
+    var it = items[key], t = pos[key] || 0, on = within(key), sp = span(key), total = length(key);
+    if (sp && on) {
+      t = Math.max(0, (pos[cur] || 0) - sp.from);
+      total = sp.to - sp.from;
+    }
     var st = on && state !== "paused" ? state : t > 1 ? "paused" : "idle";
-    var out = { state: st, p: Math.min(100, (t / length(key)) * 100), t: t, part: partAt(key, t) };
+    var out = { state: st, p: Math.min(100, (t / total) * 100), t: t, total: total, part: partAt(key, t) };
     if (st === "idle") {
       out.verb = idle || T.part;
       out.meta = mins(it.seconds);
@@ -253,7 +278,7 @@
   }
   function trigger(button, key, paint) {
     button.addEventListener("click", function () {
-      start(key);
+      play(key);
     });
     painters.push(function () {
       var v = view(key);
@@ -266,11 +291,11 @@
 
   // ----- playing -----
   function keep(now) {
-    if (!cur) return write(KEEP, null);
+    if (!cur) return write(KEEP, shut ? '{"o":0}' : null); // nothing to resume, but a collapsed player stays collapsed
     var stamp = Date.now();
     if (!now && stamp - saved < 1000) return;
     saved = stamp;
-    write(KEEP, JSON.stringify({ key: cur, t: Math.floor(pos[cur] || 0) }));
+    write(KEEP, JSON.stringify({ key: cur, t: Math.floor(pos[cur] || 0), o: shut ? 0 : 1 }));
   }
   function speed() {
     audio.defaultPlaybackRate = rate;
@@ -312,10 +337,26 @@
     }
     keep(true);
     render();
+    if (!shut) open();
+  }
+  // What a tag, row or box asks for. A part plays inside its day's episode, at the part's start, and goes on with
+  // the next part when it ends; a part with no episode plays as its own file and stops.
+  function play(key) {
+    var sp = items[key] && span(key);
+    if (!sp || within(key)) return start(sp ? sp.ep : key);
+    var ep = sp.ep, going = cur === ep && loaded === ep && state !== "error";
+    pos[ep] = sp.from;
+    if (!going) return start(ep);
+    if (audio.readyState > 0) audio.currentTime = sp.from;
+    else want = sp.from;
+    if (audio.paused && state !== "loading") return start(ep);
+    keep(true);
+    render();
+    if (!shut) open();
   }
   function toggle() {
     if (cur) start(cur);
-    else if (offer) start(offer);
+    else if (offer) play(offer);
   }
   function seek(t, edge) {
     if (!cur) return;
@@ -388,6 +429,10 @@
   };
   function open() {
     if (!cur || sheet.open) return;
+    if (shut) {
+      shut = false;
+      keep(true);
+    }
     if (phone.matches) sheet.showModal();
     else sheet.show();
     root.classList.add("listen-open");
@@ -401,6 +446,10 @@
   }
   sheet.addEventListener("close", function () {
     root.classList.remove("listen-open");
+    if (cur && !shut) {
+      shut = true; // collapsed by the reader (the end of an episode closes it with nothing in the player)
+      keep(true);
+    }
     render();
     // Browsers that do not focus a button on a tap have nowhere to return the focus to: give it to the bar.
     var at = document.activeElement;
@@ -481,7 +530,7 @@
         entry.state = "ready";
       })
       .catch(function () {
-        entry.state = "none"; // said in the panel; the audio plays on
+        entry.state = "none"; // said nowhere; the audio plays on
       })
       .then(render);
   }
@@ -630,7 +679,8 @@
     frame = window.requestAnimationFrame(tick);
   }
   function words() {
-    var has = !!(cur && items[cur].captions), on = has && wanted;
+    // Captions that are not there (no file named, or it fails): no toggle, no panel, no line, no message.
+    var has = !!(cur && items[cur].captions && !(caps[cur] && caps[cur].state === "none")), on = has && wanted;
     tx.button.hidden = !has;
     attr(tx.button, "aria-pressed", wanted ? "true" : "false");
     tx.panel.hidden = !on;
@@ -641,7 +691,7 @@
     if (on) {
       tx.scroll.hidden = !ready;
       tx.note.hidden = ready;
-      text(tx.note, ready ? "" : entry && entry.state === "none" ? T.cc_none : T.loading);
+      text(tx.note, ready ? "" : T.loading);
       if (!ready) resume();
     }
     if (!ready) {
@@ -656,7 +706,7 @@
   }
   tx.button.addEventListener("click", function () {
     wanted = !wanted;
-    write(TEXT, wanted ? "1" : null);
+    write(TEXT, wanted ? null : "0");
     if (wanted) {
       Object.keys(caps).forEach(function (key) {
         if (caps[key].state === "none") delete caps[key]; // asked for again: tried again
@@ -775,7 +825,7 @@
     });
     root.classList.toggle("listen-active", !!cur);
     boxes.forEach(function (box) {
-      box.open.hidden = box.key !== cur;
+      box.open.hidden = !within(box.key);
     });
     var shown = cur || offer;
     if (!shown) return;
@@ -838,7 +888,7 @@
     text(node.querySelector(".pl-tag"), it.label);
     trigger(button, key, function (v) {
       text(verb, v.state === "idle" ? (it.parts ? T.episode : T.part) : v.state === "paused" ? T.resume + " · " + clock(v.t) : v.verb);
-      text(time, v.state === "idle" ? mins(it.seconds) : (it.parts && v.part ? v.part + " · " : "") + clock(v.t) + " / " + clock(length(key)));
+      text(time, v.state === "idle" ? mins(it.seconds) : clock(v.t) + " / " + clock(v.total));
     });
     entry.open.addEventListener("click", open);
     plain(node);
@@ -935,7 +985,7 @@
       if (!newest) return;
       rate = Number(read(RATE));
       if (RATES.indexOf(rate) < 0) rate = 1;
-      wanted = read(TEXT) === "1";
+      wanted = read(TEXT) !== "0";
       Array.prototype.forEach.call(document.querySelectorAll("[data-listen-tag]"), function (slot) {
         var key = find(editions, slot.dataset.listenTag);
         if (key) tag(slot, key);
@@ -949,6 +999,7 @@
       // What was playing on the page before: back in the bar, paused, one tap from going on.
       try {
         var kept = JSON.parse(read(KEEP) || "null");
+        if (kept && kept.o === 0) shut = true;
         if (kept && items[kept.key] && kept.t >= 0) {
           cur = kept.key;
           pos[cur] = Math.min(Number(kept.t) || 0, items[cur].seconds);

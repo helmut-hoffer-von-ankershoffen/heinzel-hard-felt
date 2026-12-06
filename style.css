@@ -153,6 +153,7 @@ html { scroll-padding-top: calc(var(--topbar-h) + 8px); }
 .sitenav { display: flex; flex-wrap: wrap; gap: 0 4px; }
 .sitenav a { font: 600 .7rem var(--sans); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: 9px 8px 8px; color: var(--ink); }
 .sitenav a:first-child { padding-left: 0; }
+@media (max-width: 860px) { .sitenav a { letter-spacing: .07em; padding-inline: 6px; } }
 .sitenav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--ink); }
 /* Hover only where a pointer can hover: on touch screens a tapped link keeps :hover and would look like a second current page. */
 @media (hover: hover) { .sitenav a:hover { box-shadow: inset 0 -2px 0 var(--ink); } }
@@ -1205,7 +1206,7 @@ th .avatar img { --av: 32px; }
 .lb-verb { margin: 6px 0 0; line-height: 1.25; }
 .lb-verb b { font: 600 1.02rem/1.2 var(--serif); }
 .lb-time { margin: 2px 0 0; font: 500 .74rem var(--sans); font-variant-numeric: lining-nums tabular-nums; color: var(--muted); }
-.listen-by { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin: 6px 0 0; }
+.listen-by { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0 12px; margin: 6px 0 0; }
 .listen-all .listen-by { justify-content: flex-start; margin: 0 0 18px; }
 .listen-by p { margin: 0; font: .8rem/1.5 var(--sans); color: var(--muted); }
 .listen-by p a { display: inline-block; padding: 4px 0; }
@@ -1311,12 +1312,12 @@ html.asking .dock { padding-bottom: 4px; }
 .spd-sel::after { content: ""; position: absolute; right: 12px; top: 50%; width: 6px; height: 6px; margin-top: -5px; border-right: 1.6px solid var(--label-ink); border-bottom: 1.6px solid var(--label-ink); transform: rotate(45deg); pointer-events: none; }
 /* The text as it is read: a sewn label turns it on; the panel follows the audio between two seams, the sentence being
    read on a label, what was read in the muted ink; one line of it on the bar (.dk-cc). Filled by listen.js. */
-.cc-btn { justify-self: end; display: inline-flex; align-items: center; gap: 6px; min-width: 48px; min-height: 48px; padding: 0 13px 0 11px; border: 0; color: var(--label-ink); background: var(--fibre) 0 0 / 240px 240px, var(--label); border-radius: 3px 4px 3px 5px; outline: 1px dashed color-mix(in srgb, var(--label-ink) 45%, transparent); outline-offset: -5px; font: 600 .66rem var(--sans); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.cc-btn { justify-self: end; display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; padding: 0 12px; border: 0; color: var(--label-ink); background: var(--fibre) 0 0 / 240px 240px, var(--label); border-radius: 3px 4px 3px 5px; outline: 1px dashed color-mix(in srgb, var(--label-ink) 45%, transparent); outline-offset: -5px; font: 600 .66rem var(--sans); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .cc-btn[hidden], .cc[hidden], .cc-scroll[hidden], .cc-note[hidden], .cc-follow[hidden] { display: none; }
-.cc-btn .ic { width: 16px; height: 16px; }
+.cc-badge { display: inline-block; padding: 1px 5px 0; border: 1.5px solid currentColor; border-radius: 4px; font: 700 .72rem/1.35 var(--sans); letter-spacing: .06em; }
 .cc-btn[aria-pressed="true"] { color: var(--paper); background: var(--fibre-inv) 0 0 / 240px 240px, var(--felt); outline-color: color-mix(in srgb, var(--paper) 60%, transparent); }
 .cc-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-:lang(zh-Hans) .cc-btn, :lang(zh-Hans) .cc-follow { letter-spacing: .06em; font-size: .74rem; }
+:lang(zh-Hans) .cc-follow { letter-spacing: .06em; font-size: .74rem; }
 .cc { position: relative; display: flex; flex-direction: column; flex: 0 1 auto; min-height: 0; margin: 10px 0 0; }
 .cc::before, .cc::after { content: ""; flex: none; height: 8px; background: color-mix(in srgb, var(--ink) 45%, transparent); -webkit-mask: url(/stitch.svg) 0 0 / 96px 8px repeat-x; mask: url(/stitch.svg) 0 0 / 96px 8px repeat-x; }
 .cc-scroll { position: relative; flex: 0 1 auto; height: 70dvh; min-height: 96px; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
@@ -1364,6 +1365,7 @@ html.asking .dock { padding-bottom: 4px; }
 .masthead-home .updated { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
 .masthead-home .updated-line { flex: 1 1 18rem; }
 .masthead-home .updated .otto-slot { flex: none; margin: 0; }
+.masthead-home .updated .otto-slot[hidden] { display: block; visibility: hidden; min-height: 48px; } /* room kept until the tag shows: nothing jumps */
 .updated-foot { margin-top: 44px; padding-top: 18px; border-top: 1px dotted var(--rule); }
 .updated-foot .updated-more { font-size: .8rem; }
 .updated-foot .updated-more summary { padding: 12px 0; }

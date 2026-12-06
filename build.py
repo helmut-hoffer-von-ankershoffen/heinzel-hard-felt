@@ -502,6 +502,7 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
         ("/", t["latest"]),
         ("/worry-or-sweep/", t["worry_title"]),
         ("/timeline/", t["timeline"]),
+        ("/listen/", t["listen_title"]),
         ("/precision-and-recall/", t["pr_title"]),
         ("/about/", t["about"]),
     ]
@@ -1619,20 +1620,17 @@ def site_part(ctx: Ctx, key: str) -> tuple[str, str]:
 
 
 def updated_line(ctx: Ctx, *, home: bool) -> str:
-    """The header's line: when the blog last changed and what; on the front page, also each part's moment."""
+    """The header's line: when the blog last changed and what. The front page's hero keeps only the jump to what
+    changed when, and Otto's tag: the fixed top bar says when."""
+    if home:
+        jump = f'<a href="#changed-when">{esc(ctx.t["upd_more"])} ↓</a>'
+        return f'<div class="updated"><p class="updated-line">{jump}</p>{otto_tag(ctx, "episode")}</div>'
     last = last_change()
     if not last:
         return ""
     name, href = site_part(ctx, last[0])
-    line = (
-        ctx.t["upd_line"].replace("{when}", when(ctx, last[1])).replace("{what}", f'<a href="{href}">{esc(name)}</a>')
-    )
-    jump = ""
-    tag = ""
-    if home:
-        jump = f' · <a href="#changed-when">{esc(ctx.t["upd_more"])} ↓</a>'
-        tag = otto_tag(ctx, "episode")
-    return f'<div class="updated"><p class="updated-line">{line}{jump}</p>{tag}</div>'
+    line = ctx.t["upd_line"].replace("{when}", when(ctx, last[1])).replace("{what}", f'<a href="{href}">{esc(name)}</a>')
+    return f'<div class="updated"><p class="updated-line">{line}</p></div>'
 
 
 def updated_more(ctx: Ctx) -> str:
@@ -2123,7 +2121,7 @@ def listen_box(ctx: Ctx, what: str) -> str:
         f'<div class="lb-txt"><span class="pl-tag"></span><p class="lb-verb"><b></b></p><p class="lb-time"></p></div>'
         f'<button class="gb lb-open" type="button" aria-label="{esc(t["listen_open"])}" hidden>{icon("up", line=True)}'
         f"</button></div>"
-        f'<div class="listen-by">{credit}{more}</div></div>'
+        f'<div class="listen-by">{more}</div></div>'
     )
 
 
@@ -2135,7 +2133,7 @@ def listen_dock(ctx: Ctx) -> str:
     t = ctx.t
     keys = (
         "episode part parts text min reader aria minute minutes pause resume play loading error today open inside "
-        "episode_name article article_one articles no_article playing cc_none"
+        "episode_name article article_one articles no_article playing"
     ).split()
     strings = {key: t["listen_" + key] for key in keys} | {"name": str(AUTHORS[READER]["name"]), "site": TITLE}
     speeds = "".join(f'<option value="{s}"{" selected" if s == "1" else ""}>{s}×</option>' for s in SPEEDS)
@@ -2144,8 +2142,8 @@ def listen_dock(ctx: Ctx) -> str:
     # The text as it is read: a toggle in the full player, a panel there and one line on the bar. Hidden until
     # listen.js finds captions for what plays.
     cc = (
-        f'<button class="cc-btn" type="button" aria-pressed="false" aria-label="{esc(t["listen_cc_label"])}" hidden>'
-        f'{icon("text", line=True)}<span>{esc(t["listen_cc"])}</span></button>'
+        f'<button class="cc-btn" type="button" aria-pressed="false" aria-label="{esc(t["listen_cc_label"])}" title="{esc(t["listen_cc_label"])}" hidden>'
+        f'<span class="cc-badge" aria-hidden="true">{esc(t["listen_cc"])}</span></button>'
     )
     panel = (
         f'<div class="cc" hidden><div class="cc-scroll"><ol class="cc-list" aria-label="{esc(t["listen_cc_list"])}"></ol></div>'

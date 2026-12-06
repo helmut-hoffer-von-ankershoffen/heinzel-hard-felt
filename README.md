@@ -244,14 +244,17 @@ page is laid out with `viewport-fit=cover` and padded with the safe-area insets,
 less than it lays out (Safari on iOS 26 cuts fixed content off at its bottom toolbar when its two viewports
 disagree) `listen.js` measures the difference with `visualViewport` and hands it to the stylesheet as `--vv-lift`.
 
-A part, an article or an update stops at its end; "Play the episode" plays the episode's file and names the part
-it is in (worked out from the parts' lengths in the manifest). The page is static, so a page change stops the audio;
+A part, an article or an update plays inside its day's episode, at the part's start (the edition's `starts`, else the
+parts' lengths), and goes on with the next part; only a part with no episode in the manifest plays as its own file
+and stops at its end. "Play the episode" plays the episode's file and names the part it is in (worked out from the parts' lengths in the manifest). The page is static, so a page change stops the audio;
 the bar comes back paused, one tap from going on (`localStorage`: `hardfelt-listen`, `hardfelt-listen-rate`). The
 player has no browser controls and offers no file. Nothing shows without JavaScript or before there is audio. The
 CSP allows no inline style: progress reaches the stylesheet through `--p`, set from `listen.js`.
 
-The text as it is read ("Text" in the full player, a sewn label that stays pressed; `localStorage`:
-`hardfelt-listen-text`): the full player grows a panel between two seams with every sentence as a button in a list.
+The full player opens whenever playback starts (a sheet on a phone, in place on a wide screen) unless the reader
+collapsed it; that choice is the `o` field of `hardfelt-listen`. The captions ("CC" badge in the full player, named
+Captions, Untertitel, Sous-titres, 字幕; on unless switched off, which is kept as `0` in `localStorage`
+`hardfelt-listen-text`; an edition without captions shows nothing and no error): the full player grows a panel between two seams with every sentence as a button in a list.
 The sentence being read sits on a label in the middle (`aria-current`, no live region: the audio says it), what was
 read is muted, what comes is below; a tap on a sentence plays from there. Scrolling the panel stops it following
 until "Follow". On a phone the sheet takes up to 70% of the screen and the page behind does not scroll; on a wide

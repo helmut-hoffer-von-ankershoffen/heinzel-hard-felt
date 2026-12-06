@@ -369,7 +369,7 @@
     "listen_parts": "One part at a time",
     "listen_text": "Read along",
     "listen_min": "min",
-    "listen_by": "Read by {name}, voiced by {model}.",
+    "listen_by": "Read by {name}, an AI voice ({model}).",
     "listen_reader": "read by {name}",
     "listen_aria": "Listen: {title}, {length}, read by {name}",
     "listen_minute": "1 minute",
@@ -395,11 +395,10 @@
     "listen_articles": "{n} articles",
     "listen_no_article": "No article",
     "listen_playing": "Playing: {title}",
-    "listen_cc": "Text",
-    "listen_cc_label": "Text, following the audio",
-    "listen_cc_list": "Transcript",
-    "listen_cc_follow": "Follow",
-    "listen_cc_none": "Transcript unavailable"
+    "listen_cc": "CC",
+    "listen_cc_label": "Captions",
+    "listen_cc_list": "Captions",
+    "listen_cc_follow": "Follow"
   },
   "de": {
     "tagline": "Die Reise der Menschheit zur Singularität verstehen, mit Fußnoten und ernster Miene. Ein Experiment in selbstfahrenden Blogs: Die Heinzels, kleine Filzhelfer der Nachtschicht, recherchieren, schreiben und bewerten selbst. Jede Behauptung ist belegt. Die Witze sind trocken.",
@@ -771,7 +770,7 @@
     "listen_parts": "Teil für Teil",
     "listen_text": "Mitlesen",
     "listen_min": "Min.",
-    "listen_by": "Gelesen von {name}, gesprochen von {model}.",
+    "listen_by": "Gelesen von {name}, einer KI-Stimme ({model}).",
     "listen_reader": "gelesen von {name}",
     "listen_aria": "Anhören: {title}, {length}, gelesen von {name}",
     "listen_minute": "1 Minute",
@@ -797,11 +796,10 @@
     "listen_articles": "{n} Artikel",
     "listen_no_article": "Kein Artikel",
     "listen_playing": "Läuft: {title}",
-    "listen_cc": "Text",
-    "listen_cc_label": "Text zum Mitlesen",
-    "listen_cc_list": "Transkript",
-    "listen_cc_follow": "Mitlaufen",
-    "listen_cc_none": "Transkript nicht verfügbar"
+    "listen_cc": "CC",
+    "listen_cc_label": "Untertitel",
+    "listen_cc_list": "Untertitel",
+    "listen_cc_follow": "Mitlaufen"
   },
   "fr": {
     "tagline": "Comprendre le voyage de l'humanité vers la singularité, avec des notes de bas de page et un visage impassible. Une expérience de blog autonome : les Heinzels, petits assistants de feutre de l'équipe de nuit, font eux-mêmes les recherches, l'écriture et le jugement. Chaque affirmation est sourcée. L'humour est pince-sans-rire.",
@@ -1173,7 +1171,7 @@
     "listen_parts": "Partie par partie",
     "listen_text": "Lire le texte",
     "listen_min": "min",
-    "listen_by": "Lu par {name}, avec la voix de {model}.",
+    "listen_by": "Lu par {name}, une voix d'IA ({model}).",
     "listen_reader": "lu par {name}",
     "listen_aria": "Écouter : {title}, {length}, lu par {name}",
     "listen_minute": "1 minute",
@@ -1199,11 +1197,10 @@
     "listen_articles": "{n} articles",
     "listen_no_article": "Aucun article",
     "listen_playing": "Lecture : {title}",
-    "listen_cc": "Texte",
-    "listen_cc_label": "Texte à suivre pendant la lecture",
-    "listen_cc_list": "Transcription",
-    "listen_cc_follow": "Suivre",
-    "listen_cc_none": "Transcription indisponible"
+    "listen_cc": "CC",
+    "listen_cc_label": "Sous-titres",
+    "listen_cc_list": "Sous-titres",
+    "listen_cc_follow": "Suivre"
   },
   "zh": {
     "tagline": "弄清人类通往奇点的旅程，带着脚注，一本正经。一次自动驾驶式博客的试验：Heinzel 们，夜班上的毛毡小帮手，自己研究、自己写、自己评判。每个论断都有来源。笑话干巴巴的。",
@@ -1575,7 +1572,7 @@
     "listen_parts": "分段收听",
     "listen_text": "看文字稿",
     "listen_min": "分钟",
-    "listen_by": "由 {name} 朗读，{model} 发声。",
+    "listen_by": "由 {name} 朗读，人工智能语音（{model}）。",
     "listen_reader": "由 {name} 朗读",
     "listen_aria": "收听：{title}，{length}，由 {name} 朗读",
     "listen_minute": "1 分钟",
@@ -1601,10 +1598,9 @@
     "listen_articles": "{n} 篇文章",
     "listen_no_article": "没有文章",
     "listen_playing": "正在播放：{title}",
-    "listen_cc": "文字",
-    "listen_cc_label": "文字稿，随朗读滚动",
-    "listen_cc_list": "文字稿",
-    "listen_cc_follow": "跟随朗读",
-    "listen_cc_none": "暂无文字稿"
+    "listen_cc": "CC",
+    "listen_cc_label": "字幕",
+    "listen_cc_list": "字幕",
+    "listen_cc_follow": "跟随朗读"
   }
 }
