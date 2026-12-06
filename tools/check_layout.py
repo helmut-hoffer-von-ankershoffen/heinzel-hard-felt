@@ -2,7 +2,7 @@
 
 Run after the build:  uv run --with playwright==1.65.2 python tools/check_layout.py
 Options: --quick (375 and 1280 px, light only), --shots DIR (a screenshot of each page, never of the imprint),
---only PATH (one page, e.g. /de/), --lang de.
+--only PATH (one page, e.g. /de/), --lang de, --listen (only the player's sweep, below).
 
 It serves the repository root itself and fails (exit 1) on:
 - overflow: the page scrolls sideways, or a box with text in it is wider inside than outside (text spilling out);
@@ -10,6 +10,12 @@ It serves the repository root itself and fails (exit 1) on:
 - a broken word: a word of a Latin script split over two lines where the browser is not hyphenating it.
 It warns (no failure) on a wrapped row of three or more that leaves one item alone in its last line.
 Results name the page, width, theme and a CSS path; they never print a page's text.
+
+The audio is not in this repository, so the server here stands in for /audio/ with a small manifest and silence.
+With it the player's sweep runs on a phone layout (390 px, touch) in Chromium and WebKit, light and dark, and on a
+wide screen: every teaser's tag plays in place, one thing plays at a time, the bar's states, the full player as a
+dialog, speed and place remembered across pages, a part stopping at its end, 48 px targets, text contrast of 4.5,
+no console errors under the site's CSP, and nothing to press with JavaScript off.
 """
 
 from __future__ import annotations
@@ -18,11 +24,16 @@ import argparse
 import functools
 import http.server
 import json
+import re
+import struct
 import sys
 import threading
+import traceback
+from collections.abc import Callable
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error as PlaywrightError
+from playwright.sync_api import Page, Playwright, sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 LANGS = ("", "/de", "/fr", "/zh")
@@ -191,11 +202,89 @@ PROBE = r"""
 """
 
 
+LANG_CODES = ("en", "de", "fr", "zh")
+
+
+def wav(seconds: int) -> bytes:
+    """Silence of a given length: 8 kHz, 8 bit, mono."""
+    n = seconds * 8000
+    head = b"RIFF" + struct.pack("<I", 36 + n) + b"WAVEfmt " + struct.pack("<IHHIIHH", 16, 1, 1, 8000, 8000, 1, 8)
+    return head + b"data" + struct.pack("<I", n) + b"\x80" * n
+
+
+def audio_manifest() -> dict[str, object]:
+    """A stand-in for /audio/latest.json (the audio is not in this repository): two days, the older with articles."""
+    posts = sorted(p.stem[11:] for p in (ROOT / "posts").glob("*.md"))
+
+    def per_lang(value: object) -> dict[str, object]:
+        return dict.fromkeys(LANG_CODES, value)
+
+    def part(pid: str, kind: str, title: str, seconds: int) -> dict[str, object]:
+        src = f"/audio/fixture/{seconds}.wav?part={pid}"
+        return {"id": pid, "kind": kind, "title": per_lang(title), "seconds": per_lang(seconds), "src": per_lang(src)}
+
+    def edition(day: str, parts: list[dict[str, object]]) -> dict[str, object]:
+        seconds = sum(int(p["seconds"]["en"]) for p in parts) + 2  # type: ignore[index]
+        return {
+            "date": day,
+            "src": per_lang(f"/audio/fixture/{seconds}.wav?episode={day}"),
+            "seconds": per_lang(seconds),
+            "parts": parts,
+            "text": {p["id"]: per_lang("A line read aloud.\nAnother line.") for p in parts},
+        }
+
+    frame = [part("opening", "opening", "Opening", 2), part("closing", "closing", "Closing", 2)]
+    updates = [part("worry-or-sweep", "wos", "Worry or Sweep", 140), part("timeline", "timeline", "Timeline", 58)]
+    articles = [part(slug, "article", f"An article with a rather long title, number {i + 1}", 240) for i, slug in enumerate(posts)]
+    return {
+        "voice": "AI-generated",
+        "editions": [
+            edition("2026-12-05", [frame[0], *updates, frame[1]]),
+            edition("2026-11-29", [frame[0], *updates, *articles, frame[1]]),
+        ],
+    }
+
+
 class Quiet(http.server.SimpleHTTPRequestHandler):
-    """A static server that does not log every request."""
+    """A static server that does not log every request, and that stands in for the audio Worker under /audio/."""
 
     def log_message(self, *_: object) -> None:
         """Say nothing."""
+
+    def page(self, path: str) -> Path | None:
+        """The built page a path names, if it names one."""
+        target = Path(self.translate_path(path))
+        target = target / "index.html" if target.is_dir() else target
+        return target if target.suffix == ".html" and target.is_file() else None
+
+    def do_GET(self) -> None:
+        """Serve the stand-in manifest and silent audio with Range requests (WebKit needs them); else the files."""
+        path = self.path.split("?", maxsplit=1)[0]
+        if path == "/audio/latest.json":
+            body, kind = json.dumps(audio_manifest()).encode(), "application/json"
+        elif m := re.fullmatch(r"/audio/fixture/(\d{1,4})\.wav", path):
+            body, kind = wav(int(m.group(1))), "audio/wav"
+        elif (page := self.page(path)) is not None:
+            # WebKit applies upgrade-insecure-requests to a local http server too; the rest of the CSP stays in force.
+            body, kind = page.read_bytes().replace(b"; upgrade-insecure-requests", b""), "text/html; charset=utf-8"
+        else:
+            super().do_GET()
+            return
+        start, end = 0, len(body) - 1
+        if span := re.fullmatch(r"bytes=(\d*)-(\d*)", self.headers.get("Range", "")):
+            if span.group(1):
+                start, end = int(span.group(1)), min(int(span.group(2) or end), end)
+            elif span.group(2):
+                start = max(0, len(body) - int(span.group(2)))
+            self.send_response(206)
+            self.send_header("Content-Range", f"bytes {start}-{end}/{len(body)}")
+        else:
+            self.send_response(200)
+        self.send_header("Content-Type", kind)
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Length", str(end - start + 1))
+        self.end_headers()
+        self.wfile.write(body[start : end + 1])
 
 
 class Server(http.server.ThreadingHTTPServer):
@@ -203,6 +292,243 @@ class Server(http.server.ThreadingHTTPServer):
 
     def handle_error(self, *_: object) -> None:
         """Say nothing: an aborted image download is not a layout problem."""
+
+
+# Runs in the page: the player's controls that are too small to touch, and its text that is too faint to read.
+LISTEN_PROBE = r"""
+() => {
+  const problems = [];
+  const shown = (el) => {
+    const r = el.getBoundingClientRect(), cs = getComputedStyle(el);
+    return r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && !el.closest("[hidden], details:not([open]) > :not(summary)");
+  };
+  const name = (el) => el.tagName.toLowerCase() + "." + [...el.classList].join(".");
+  const scope = ".otto-slot, .listen-box, .dock, dialog.sheet[open], .eps";
+  for (const root of document.querySelectorAll(scope)) {
+    for (const el of root.querySelectorAll("button, select, input, summary, a.listen-more, .sheet-foot > a")) {
+      if (!shown(el) || el.getAttribute("aria-hidden") === "true") continue;
+      const r = el.getBoundingClientRect();
+      if (r.height < 47.5 || r.width < 47.5) problems.push(`target ${Math.round(r.width)}x${Math.round(r.height)}: ${name(el)}`);
+      if (el.tagName === "BUTTON" && !(el.getAttribute("aria-label") || el.textContent.trim())) problems.push(`no name: ${name(el)}`);
+    }
+    const lum = (c) => {
+      const [r, g, b] = c.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const rgb = (text) => {
+      const probe = document.createElement("canvas").getContext("2d");
+      probe.fillStyle = "#000"; probe.fillStyle = text; probe.fillRect(0, 0, 1, 1);
+      return [...probe.getImageData(0, 0, 1, 1).data];
+    };
+    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+      const el = n.parentElement;
+      if (!n.textContent.trim() || !shown(el) || el.closest(".vh, option")) continue;
+      const ink = rgb(getComputedStyle(el).color);
+      let under = null;
+      for (let e = el; e && !under; e = e.parentElement) {
+        const c = rgb(getComputedStyle(e).backgroundColor);
+        if (c[3] === 255) under = c;
+      }
+      under = under || rgb(getComputedStyle(document.documentElement).backgroundColor);
+      const a = lum(ink), b = lum(under);
+      const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+      if (ratio < 4.5) problems.push(`contrast ${ratio.toFixed(2)}: ${name(el)}`);
+    }
+  }
+  return [...new Set(problems)];
+}
+"""
+AUDIO = "document.querySelector('.dock audio')"
+PLAYING = f"() => !{AUDIO}.paused && {AUDIO}.currentTime > 0.2"
+
+
+def listen_phone(page: Page, base: str, say: Callable[[str], None]) -> None:  # noqa: C901, PLR0915
+    """The player on a phone: the tags, the bar, the sheet, one thing at a time, the place and speed remembered."""
+
+    def expect(what: str, ok: object) -> None:
+        if not ok:
+            say(what)
+
+    def probe(where: str) -> None:
+        for problem in page.evaluate(LISTEN_PROBE):
+            say(f"{where}: {problem}")
+
+    page.goto(base + "/", wait_until="load")
+    page.wait_for_selector(".dock:not([hidden])")
+    tags = page.locator(".otto-slot:not([hidden]) .otto-tag")
+    expect("home: a tag on the lead, a card, Worry or Sweep and the timeline", tags.count() >= 4)
+    expect("home: the idle bar offers today's episode", page.locator(".dock").get_attribute("data-state") == "idle")
+    banner, bar = page.locator(".consent").bounding_box(), page.locator(".dock").bounding_box()
+    expect("home: the bar sits on the consent banner", banner and bar and abs(bar["y"] + bar["height"] - banner["y"]) < 1.5)
+    room = page.evaluate("parseFloat(getComputedStyle(document.querySelector('.colophon')).paddingBottom)")
+    expect("home: the page ends with room for the bar", bar and room >= bar["height"] - 1)
+    probe("home idle")
+    wos, line = page.locator("[data-listen-tag='worry-or-sweep'] .otto-tag"), page.locator("[data-listen-tag='timeline'] .otto-tag")
+    start = page.url
+    wos.tap()
+    page.wait_for_function(PLAYING)
+    expect("tag: a tap plays in place, no navigation", page.url == start and not page.evaluate("document.querySelector('dialog.sheet').open"))
+    expect("tag: Pause while playing", wos.get_attribute("data-state") == "playing" and wos.get_attribute("aria-label"))
+    expect("bar: the mini-player while playing", page.locator(".dock").get_attribute("data-state") == "playing")
+    probe("home playing")
+    page.wait_for_function(f"() => {AUDIO}.currentTime > 1.3")
+    line.tap()
+    page.wait_for_function(f"() => {AUDIO}.currentSrc.includes('part=timeline') && !{AUDIO}.paused && {AUDIO}.currentTime > 0.2")
+    expect("one at a time: the first tag kept its place", wos.get_attribute("data-state") == "paused" and ":" in wos.inner_text())
+    expect("one at a time: one audio element, without controls", page.evaluate("document.querySelectorAll('audio').length === 1 && !document.querySelector('audio').controls"))
+    wos.tap()
+    page.wait_for_function(f"() => {AUDIO}.currentSrc.includes('part=worry-or-sweep') && !{AUDIO}.paused && {AUDIO}.currentTime > 1.2")
+    expect("one at a time: the second tag stopped in turn", line.get_attribute("data-state") != "playing")
+    # The full player: a dialog from the foot.
+    page.locator(".dk-main").tap()
+    page.wait_for_selector("dialog.sheet[open]")
+    expect("sheet: the focus moves in", page.evaluate("document.querySelector('dialog.sheet').contains(document.activeElement)"))
+    probe("sheet")
+    before = page.evaluate(f"{AUDIO}.currentTime")
+    page.keyboard.press("l")
+    page.wait_for_function(f"() => {AUDIO}.currentTime > {before + 25}")
+    page.keyboard.press("j")
+    page.wait_for_function(f"() => {AUDIO}.currentTime < {before + 25}")
+    page.keyboard.press("k")
+    page.wait_for_function(f"() => {AUDIO}.paused")
+    page.keyboard.press("k")
+    page.wait_for_function(f"() => !{AUDIO}.paused")
+    page.locator("dialog.sheet select").select_option("1.5")
+    expect("sheet: the speed is set", page.evaluate(f"{AUDIO}.playbackRate") == 1.5)
+    page.locator("dialog.sheet input").focus()
+    page.keyboard.press("ArrowRight")
+    page.keyboard.press("Escape")
+    page.wait_for_selector("dialog.sheet:not([open])", state="attached")
+    page.wait_for_function("() => document.activeElement.classList.contains('dk-main')")  # the focus is back
+    expect("sheet: closing leaves the audio alone", not page.evaluate(f"{AUDIO}.paused"))
+    page.keyboard.press("k")
+    page.wait_for_function(f"() => {AUDIO}.paused")
+    place = page.evaluate(f"{AUDIO}.currentTime")
+    expect("bar: Resume with the place when paused", page.locator(".dk-play").get_attribute("data-state") == "paused")
+    # Another page: stopped, back in the bar, one tap from going on, at the same speed.
+    page.goto(base + "/listen/", wait_until="load")
+    page.wait_for_selector(".dock:not([hidden])")
+    expect("page change: the bar comes back paused", page.locator(".dock").get_attribute("data-state") == "paused" and page.evaluate(f"{AUDIO}.paused"))
+    probe("listen page")
+    page.locator(".dk-play").tap()
+    page.wait_for_function(PLAYING)
+    now = page.evaluate(f"[{AUDIO}.currentTime, {AUDIO}.playbackRate]")
+    expect("page change: it goes on where it was, at the kept speed", abs(now[0] - place) < 4 and now[1] == 1.5)
+    # /listen/: the newest episode open, the older folded; what is inside; every part a trigger that stops at its end.
+    folds = page.evaluate("[...document.querySelectorAll('.ep')].map(e => e.querySelector('details').open)")
+    expect("listen: the newest episode open, the older folded", folds == [True, False])
+    chips = page.evaluate("[...document.querySelectorAll('.ep')].map(e => e.querySelectorAll('.ep-chip.none').length)")
+    expect("listen: a hollow chip only where there is no article", chips == [1, 0])
+    row = page.locator(".ep-toc button").nth(1)
+    row.tap()
+    page.wait_for_function(f"() => {AUDIO}.currentSrc.includes('part=timeline') && !{AUDIO}.paused && {AUDIO}.currentTime > 0.2")
+    page.evaluate(f"{AUDIO}.currentTime = {AUDIO}.duration - 0.6")
+    page.wait_for_function("() => document.querySelector('.dock').dataset.state === 'idle'")
+    expect("a part stops at its end and its row is idle again", page.evaluate(f"{AUDIO}.ended") and row.get_attribute("data-state") == "idle")
+    episode = page.locator(".ep .ep-top .fb").first
+    episode.tap()
+    page.wait_for_function(f"() => {AUDIO}.currentSrc.includes('episode=') && !{AUDIO}.paused && {AUDIO}.currentTime > 0.2")
+    first = page.locator(".dk-txt b").inner_text()
+    page.evaluate(f"{AUDIO}.currentTime = {AUDIO}.duration / 2")
+    page.wait_for_function(f"() => document.querySelector('.dk-txt b').textContent !== {json.dumps(first)}")
+    probe("listen page playing")
+    episode.tap()
+    page.wait_for_function(f"() => {AUDIO}.paused")
+
+
+def listen_wide(page: Page, base: str, say: Callable[[str], None]) -> None:
+    """The player on a wide screen: no idle bar, a strip while something plays, hidden while the page's box is seen."""
+    page.goto(base + "/", wait_until="load")
+    page.wait_for_selector(".otto-slot:not([hidden])")
+    if page.locator(".dock").is_visible():
+        say("wide: an idle bar")
+    page.locator("[data-listen-tag='worry-or-sweep'] .otto-tag").click()
+    page.wait_for_function(PLAYING)
+    strip = page.locator(".dock").bounding_box()
+    if not strip or strip["width"] > 640:
+        say("wide: no strip the width of the text while playing")
+    page.locator(".dk-main").click()
+    page.wait_for_selector("dialog.sheet[open]")
+    for problem in page.evaluate(LISTEN_PROBE):
+        say(f"wide player: {problem}")
+    page.keyboard.press("Escape")
+    page.wait_for_selector("dialog.sheet:not([open])", state="attached")
+    page.wait_for_function("() => document.activeElement.classList.contains('dk-main')")  # the focus is back
+    page.goto(base + "/worry-or-sweep/", wait_until="load")
+    page.wait_for_selector(".listen-box:not([hidden])")
+    page.locator(".ringbtn").click()
+    page.wait_for_function(PLAYING)
+    if page.locator(".dock").is_visible():
+        say("wide: the strip beside the page's own listen box")
+    page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+    page.wait_for_selector(".dock", state="visible")
+
+
+def stuck(error: BaseException) -> str:
+    """The line of this file a step of the sweep did not get past."""
+    lines = [f.lineno for f in traceback.extract_tb(error.__traceback__) if f.filename == __file__]
+    return f"line {lines[-1]}" if lines else "an unknown line"
+
+
+def listen_sweep(pw: Playwright, base: str) -> int:
+    """The player in Chromium and WebKit on a phone, light and dark, in every language, then wide and without JS."""
+    problems: list[str] = []
+    for engine in ("chromium", "webkit"):
+        browser = getattr(pw, engine).launch()
+        for theme in THEMES:
+            where = f"listen {engine} {theme}"
+
+            def say(text: str, where: str = where) -> None:
+                problems.append(f"{where}: {text}")
+
+            ctx = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
+            ctx.add_init_script(f"try {{ localStorage.setItem('hardfelt-theme', {json.dumps(theme)}) }} catch {{}}")
+            page = ctx.new_page()
+            page.set_default_timeout(15000)
+            page.on("console", lambda m, say=say: say(f"console: {m.text[:200]}") if m.type == "error" else None)
+            page.on("pageerror", lambda e, say=say: say(f"script error: {str(e)[:200]}"))
+            try:
+                listen_phone(page, base, say)
+                for lang in LANGS[1:]:
+                    page.goto(f"{base}{lang}/", wait_until="load")
+                    page.wait_for_selector(".dock:not([hidden])")
+                    page.locator(".otto-slot:not([hidden]) .otto-tag").first.tap()
+                    page.wait_for_function(PLAYING)
+                    for problem in page.evaluate(LISTEN_PROBE) + page.evaluate(PROBE):
+                        say(f"{lang}/: {problem}")
+                    page.locator(".dk-play").tap()
+            except PlaywrightError as error:
+                say(f"stuck at {stuck(error)}: {str(error).splitlines()[0][:200]}")
+            ctx.close()
+        browser.close()
+    browser = pw.chromium.launch()
+
+    def wide(text: str) -> None:
+        problems.append(f"listen chromium 1280px: {text}")
+
+    ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+    page = ctx.new_page()
+    page.set_default_timeout(15000)
+    page.on("console", lambda m: wide(f"console: {m.text[:200]}") if m.type == "error" else None)
+    try:
+        listen_wide(page, base, wide)
+    except PlaywrightError as error:
+        wide(f"stuck at {stuck(error)}: {str(error).splitlines()[0][:200]}")
+    ctx.close()
+    # Without JavaScript nothing offers to play: the triggers are in the page, hidden.
+    ctx = browser.new_context(viewport={"width": 390, "height": 844}, java_script_enabled=False)
+    page = ctx.new_page()
+    for url in ("/", "/listen/", "/worry-or-sweep/"):
+        page.goto(base + url, wait_until="load")
+        if page.locator(".otto-tag:visible, .dock:visible, .ringbtn:visible, dialog.sheet:visible").count():
+            problems.append(f"listen without JavaScript: a control shows on {url}")
+    ctx.close()
+    browser.close()
+    for problem in problems:
+        sys.stdout.write(problem + "\n")
+    sys.stdout.write(f"listen: the player's sweep, {len(problems)} problems\n")
+    return len(problems)
 
 
 def serve() -> tuple[http.server.ThreadingHTTPServer, str]:
@@ -220,6 +546,7 @@ def main() -> int:
     ap.add_argument("--shots", type=Path)
     ap.add_argument("--only")
     ap.add_argument("--lang")
+    ap.add_argument("--listen", action="store_true")
     args = ap.parse_args()
     widths = (375, 1280) if args.quick else WIDTHS
     themes = ("light",) if args.quick else THEMES
@@ -230,8 +557,10 @@ def main() -> int:
     errors = warnings = 0
     try:
         with sync_playwright() as pw:
+            if not (args.only or args.lang or args.quick):
+                errors += listen_sweep(pw, base)
             browser = pw.chromium.launch()
-            for theme in themes:
+            for theme in themes if not args.listen else ():
                 ctx = browser.new_context(viewport={"width": 1280, "height": 900})
                 keep = f"localStorage.setItem('hardfelt-theme', {json.dumps(theme)})"
                 ctx.add_init_script(f"try {{ {keep} }} catch {{}}")
@@ -253,7 +582,7 @@ def main() -> int:
             browser.close()
     finally:
         server.shutdown()
-    checked = len(urls) * len(widths) * len(themes)
+    checked = 0 if args.listen else len(urls) * len(widths) * len(themes)
     sys.stdout.write(f"layout: {checked} page views, {errors} problems, {warnings} warnings\n")
     return 1 if errors else 0
 

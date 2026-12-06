@@ -15,6 +15,7 @@
   --band-ink: #ece8de;
   --band-muted: #bab6ab;
   --fibre: url(/fibre-dark.svg);
+  --fibre-inv: url(/fibre.svg);
   --doom-green: #264a30;
   --doom-red: #9c3f2c;
   --doom-grey: #8b877d;
@@ -42,6 +43,7 @@
   --band-ink: #e6e1d5;
   --band-muted: #a29e94;
   --fibre: url(/fibre.svg);
+  --fibre-inv: url(/fibre-dark.svg);
   --doom-green: #a6d4ae;
   --doom-red: #e2836f;
   --doom-grey: #7c786f;
@@ -1090,20 +1092,186 @@ th .avatar img { --av: 32px; }
 .updated-more li { margin: 2px 0; }
 .updated-more li a { color: var(--ink); margin-right: 4px; }
 
-/* Listen: a stitched label with the browser's own player, filled in by listen.js. 48 px to touch. */
-.listen-box { max-width: var(--text); margin: 0 auto 28px; padding: 14px 16px; border: 1px dashed var(--rule); text-align: left; }
+/* --- Listen (listen.js) -----------------------------------------------------------------------------------------
+   Otto reads. One hidden audio element plays everything; these are its faces: Otto's speech tag on a teaser, a
+   page's listen box (his face is the button), the contents of an episode on /listen/, the felt bar at the foot and
+   the full player it opens. Otto's face says who is reading, a stitched thread says how far. Every control is 48 px
+   to touch. Progress comes in through --p, set by listen.js. Nothing shows before the script has found audio. */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ic { width: 20px; height: 20px; fill: currentColor; flex: none; display: block; }
+.ic.ln { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+[data-state="playing"] > .i-play, [data-state="playing"] > * > .i-play,
+:not([data-state="playing"]) > .i-pause:not(:only-child) { display: none; }
+[data-state="playing"] > .i-pause, [data-state="playing"] > * > .i-pause { display: block; }
+.i-play { transform: translateX(1px); }
+.otto-face, .otto-face img { display: block; flex: none; margin: 0; border-radius: 50%; object-fit: cover; }
+.otto-face img { width: 100%; height: 100%; }
+.otto-tag, .ringbtn, .fb, .gb, .dk-main, .ep-toc button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; }
+
+/* Felt buttons */
+.fb { position: relative; display: inline-grid; place-items: center; flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--fibre-inv) 0 0 / 120px 120px, var(--felt); color: var(--paper); box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 30%, transparent), 0 2px 5px color-mix(in srgb, var(--ink) 16%, transparent); transition: transform .3s cubic-bezier(.3, 1.7, .5, 1); }
+.fb::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--paper) 60%, transparent); pointer-events: none; }
+.fb.big { width: 60px; height: 60px; }
+.fb.big .ic { width: 26px; height: 26px; }
+.gb { display: inline-grid; place-items: center; flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); }
+.gb[hidden] { display: none; }
+.gb .ic { width: 30px; height: 30px; }
+@media (hover: hover) { .fb:hover { transform: rotate(-4deg) scale(1.04); } .gb:hover { background: var(--label); } }
+/* Loading: the stitched ring turns (and stands still for a reader who asked for less motion). */
+[data-state="loading"] > .ic, [data-state="loading"] > .badge > .ic, [data-state="loading"] > .pp > .ic, [data-state="loading"] > .otto-say > .ic { visibility: hidden; }
+.fb[data-state="loading"]::after, .ringbtn[data-state="loading"] .badge::after, .ep-toc button[data-state="loading"] .pp::after, .otto-tag[data-state="loading"] b::before { animation: listen-turn 1.6s linear infinite; }
+@keyframes listen-turn { to { transform: rotate(360deg); } }
+
+/* Otto's speech tag on a teaser */
+.otto-slot { margin: 6px 0 10px; }
+.otto-slot[hidden] { display: none; }
+.lead .otto-slot, .tt .otto-slot { text-align: center; }
+.otto-tag { display: inline-flex; align-items: center; min-height: 48px; max-width: 100%; padding: 0; border: 0; background: none; text-align: left; color: var(--ink); }
+.otto-tag .otto-face { position: relative; z-index: 1; width: 36px; height: 36px; border: 1px solid var(--rule); }
+.otto-say { position: relative; display: inline-flex; align-items: center; gap: 7px; min-height: 36px; margin-left: 9px; padding: 6px 13px 6px 11px; background: var(--paper); border: 1.5px dashed color-mix(in srgb, var(--ink) 60%, transparent); border-radius: 14px 15px 14px 4px; transition: transform .3s cubic-bezier(.3, 1.7, .5, 1); transform-origin: 0 100%; }
+.otto-say::before { content: ""; position: absolute; left: -7px; bottom: 6px; width: 10px; height: 10px; background: inherit; border-left: 1.5px dashed color-mix(in srgb, var(--ink) 60%, transparent); border-bottom: 1.5px dashed color-mix(in srgb, var(--ink) 60%, transparent); transform: rotate(45deg) skew(8deg, 8deg); }
+@media (hover: hover) { .otto-tag:hover .otto-say { transform: rotate(-2deg); } }
+.otto-say .ic { width: 13px; height: 13px; }
+.otto-say b { font: 600 .7rem var(--sans); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+.otto-meta { font: 500 .72rem var(--sans); letter-spacing: .04em; color: var(--muted); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.otto-meta:empty { display: none; }
+.otto-tag:not([data-state="idle"]) .otto-say { background: var(--fibre-inv) 0 0 / 240px 240px, var(--felt); color: var(--paper); border-color: color-mix(in srgb, var(--paper) 55%, transparent); box-shadow: 0 0 0 1.5px var(--felt); }
+.otto-tag:not([data-state="idle"]) .otto-say::before { background: var(--felt); border-color: transparent; }
+.otto-tag:not([data-state="idle"]) .otto-meta { color: inherit; }
+.otto-say > i { position: absolute; left: 12px; right: 12px; bottom: 3px; height: 2px; background: linear-gradient(to right, currentColor var(--p, 0%), transparent 0); opacity: .8; }
+.otto-tag[data-state="idle"] .otto-say > i { display: none; }
+.otto-tag[data-state="error"] .otto-say b { white-space: normal; }
+.otto-tag[data-state="loading"] .ic { display: none; }
+.otto-tag[data-state="loading"] b::before { content: ""; display: inline-block; width: 11px; height: 11px; margin-right: 7px; vertical-align: -2px; border-radius: 50%; border: 1.5px dashed currentColor; }
+.otto-tag:focus-visible { outline: none; }
+.otto-tag:focus-visible .otto-say { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* A sewn label for what is playing */
+.pl-tag { display: inline-block; max-width: 100%; padding: 6px 12px 5px; color: var(--label-ink); background: var(--fibre) 0 0 / 240px 240px, var(--label); border-radius: 3px 4px 3px 5px; outline: 1px dashed color-mix(in srgb, var(--label-ink) 45%, transparent); outline-offset: -4px; font: 600 .64rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 14%, transparent); transform: rotate(-.8deg); }
+:lang(zh-Hans) .pl-tag, :lang(zh-Hans) .otto-say b { letter-spacing: .06em; }
+
+/* A page's own audio: Otto is the button, the thread winds round him */
+.listen-box { max-width: var(--text); margin: 0 auto 28px; padding: 12px 14px 6px; border: 1px dashed color-mix(in srgb, var(--ink) 38%, transparent); text-align: left; -webkit-touch-callout: none; }
 .listen-box[hidden] { display: none; }
-.listen-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin: 0 0 8px; }
-.listen-label strong { font: 600 .72rem var(--sans); letter-spacing: .12em; text-transform: uppercase; }
-.listen-row + .listen-row { margin-top: 14px; }
-.listen-row audio { display: block; width: 100%; min-height: 48px; }
-.listen-more { display: inline-block; margin-top: 6px; padding: 12px 0; font: 600 .68rem var(--sans); letter-spacing: .12em; text-transform: uppercase; }
-.listen-edition + .listen-edition { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--rule); }
-.listen-edition h2 { margin-top: 0; }
-.listen-fold summary { cursor: pointer; padding: 14px 0; font: 600 .68rem var(--sans); letter-spacing: .12em; text-transform: uppercase; }
-.listen-fold .listen-row { margin: 14px 0; }
-.listen-by { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+.listen-all { padding: 0; border: 0; }
+.lb-row { display: flex; align-items: center; gap: 14px; }
+.ringbtn { position: relative; flex: none; width: 60px; height: 60px; padding: 4px; border: 0; border-radius: 50%; background: conic-gradient(var(--ink) var(--p, 0%), var(--rule) 0); }
+.ringbtn .otto-face { width: 100%; height: 100%; border: 2px solid var(--paper); }
+.badge { position: absolute; right: -4px; bottom: -3px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--fibre-inv) 0 0 / 120px 120px, var(--felt); color: var(--paper); border: 2px solid var(--paper); }
+.badge .ic { width: 13px; height: 13px; }
+.badge::after, .ep-toc .pp::after { content: none; }
+[data-state="loading"] > .badge::after, [data-state="loading"] > .pp::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; border: 1.5px dashed currentColor; }
+.lb-txt { min-width: 0; flex: 1; }
+.lb-verb { margin: 6px 0 0; line-height: 1.25; }
+.lb-verb b { font: 600 1.02rem/1.2 var(--serif); }
+.lb-time { margin: 2px 0 0; font: 500 .74rem var(--sans); font-variant-numeric: lining-nums tabular-nums; color: var(--muted); }
+.listen-by { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; margin: 6px 0 0; }
+.listen-all .listen-by { justify-content: flex-start; margin: 0 0 18px; }
 .listen-by p { margin: 0; font: .8rem/1.5 var(--sans); color: var(--muted); }
 .listen-by p a { display: inline-block; padding: 4px 0; }
 .listen-face { flex: none; }
 .listen-face picture, .listen-face img { display: block; width: 48px; height: 48px; margin: 0; border-radius: 50%; object-fit: cover; }
+.listen-more { display: inline-flex; align-items: center; min-height: 48px; font: 600 .66rem var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+
+/* /listen/: every episode, what is inside at a glance, each part a line of its contents */
+.eps { display: grid; gap: 14px; }
+.ep { padding: 14px 14px 4px; border: 1px dashed color-mix(in srgb, var(--ink) 38%, transparent); }
+.ep-top { display: flex; align-items: center; gap: 12px; }
+.post-body .ep-top h2 { margin: 0; font: 600 1.25rem/1.15 var(--serif); letter-spacing: normal; text-transform: none; }
+.post-body .ep-top h2::before { content: none; }
+.ep-dur { margin-left: auto; font: 600 .74rem var(--sans); letter-spacing: .06em; font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.post-body .ep-inside { display: flex; flex-wrap: wrap; gap: 6px 7px; margin: 12px 0 0; padding: 0; list-style: none; }
+.post-body .ep-inside li { margin: 0; }
+.ep-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 4px 8px; }
+.ep-chip:hover { transform: none; }
+.ep-chip .ic { width: 14px; height: 14px; }
+.ep-chip.none { background: none; box-shadow: none; color: var(--muted); outline-color: color-mix(in srgb, var(--muted) 50%, transparent); }
+.post-body .ep-now { margin: 10px 0 0; font: 500 .74rem var(--sans); font-variant-numeric: lining-nums tabular-nums; color: var(--muted); }
+.ep-now[hidden] { display: none; }
+.listen-fold summary { cursor: pointer; padding: 17px 0; font: 600 .68rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.listen-fold + .listen-fold { border-top: 1px solid var(--rule); }
+.post-body .listen-fold > p { font-size: 1rem; line-height: 1.55; }
+.post-body .ep-toc { list-style: none; margin: 0 0 8px; padding: 0; border-top: 1px solid var(--rule); }
+.post-body .ep-toc li { margin: 0; }
+.ep-toc button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 4px 0; border: 0; border-bottom: 1px solid var(--rule); background: none; text-align: left; }
+.ep-toc li:last-child button { border-bottom: 0; }
+.ep-toc .nm { min-width: 0; font: 600 1rem/1.25 var(--serif); }
+.ep-toc .nm small { display: block; font: 500 .62rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.ep-toc .dots { flex: 1; min-width: 12px; border-bottom: 2px dotted var(--rule); transform: translateY(-3px); }
+.ep-toc .d { font: 500 .74rem var(--sans); font-variant-numeric: lining-nums tabular-nums; color: var(--muted); white-space: nowrap; }
+.ep-toc .pp { position: relative; flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--ink) 50%, transparent); }
+.ep-toc .pp .ic { width: 11px; height: 11px; color: var(--ink); }
+.ep-toc button:not([data-state="idle"]) .pp { background: var(--felt); border-color: transparent; color: var(--paper); }
+.ep-toc button:not([data-state="idle"]) .pp .ic { color: var(--paper); }
+.ep-toc button:not([data-state="idle"]) .d { color: var(--ink); }
+
+/* The felt bar at the foot: the page's own hem. On a phone it is always there (idle, it offers this page's audio
+   or today's episode); on a wide screen it is a strip the width of the text, there only while something is in the
+   player and the page's own listen box is out of sight. Above the consent banner while that is up. */
+.dock { position: fixed; z-index: 29; left: 0; right: 0; bottom: var(--consent-room, 0px); color: var(--band-ink); background: url(/fibre.svg) 0 0 / 240px 240px, var(--band); box-shadow: 0 -6px 16px color-mix(in srgb, #000 22%, transparent); padding: 0 max(12px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(14px, env(safe-area-inset-left, 0px)); -webkit-touch-callout: none; }
+.dock[hidden] { display: none; }
+html.asking .dock { padding-bottom: 4px; }
+.dk-thread { height: 8px; margin: 7px 0 0; background: linear-gradient(to right, var(--band-ink) var(--p, 0%), color-mix(in srgb, var(--band-ink) 38%, transparent) 0); -webkit-mask: url(/stitch.svg) 0 0 / 96px 8px repeat-x; mask: url(/stitch.svg) 0 0 / 96px 8px repeat-x; }
+.dk-row { display: flex; align-items: center; gap: 4px; min-height: 62px; }
+.dk-main { display: flex; align-items: center; gap: 11px; flex: 1; min-width: 0; min-height: 56px; padding: 0; border: 0; background: none; color: inherit; text-align: left; }
+.dk-main .otto-face { width: 42px; height: 42px; border: 1px solid color-mix(in srgb, var(--band-ink) 40%, transparent); }
+.dk-txt { display: grid; min-width: 0; line-height: 1.25; }
+.dk-txt b { font: 600 1rem/1.2 var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dk-txt span { font: 500 .68rem var(--sans); letter-spacing: .06em; color: var(--band-muted); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dock .fb { background: url(/fibre-dark.svg) 0 0 / 120px 120px, var(--band-ink); color: var(--band); box-shadow: none; }
+.dock .fb::after { border-color: color-mix(in srgb, var(--band) 55%, transparent); }
+.dock .gb { color: var(--band-ink); }
+.dock .gb .ic { width: 22px; height: 22px; }
+.dock[data-state="idle"] .dk-open { display: none; }
+.dock :focus-visible { outline-color: var(--band-ink); }
+@media (hover: hover) { .dock .gb:hover { background: color-mix(in srgb, var(--band-ink) 16%, transparent); } }
+.colophon { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--dock-room, 0px)); }
+@media (min-width: 761px) {
+  .dock { left: 50%; right: auto; bottom: calc(var(--consent-room, 0px) + 14px); width: min(var(--text), calc(100% - 40px)); margin-left: calc(min(var(--text), calc(100% - 40px)) / -2); padding: 0 10px 0 14px; border-radius: 6px; box-shadow: 0 6px 22px color-mix(in srgb, #000 30%, transparent); }
+  html:not(.listen-active) .dock, html.listen-inview .dock, html.listen-open .dock { display: none; }
+}
+
+/* The full player: a sheet from the foot on a phone, in the strip's place on a wide screen */
+.sheet { position: fixed; z-index: 31; inset: auto 0 0 0; width: 100%; max-width: none; max-height: 100dvh; margin: 0; padding: 4px max(14px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px)); overflow: auto; color: var(--ink); background: var(--paper-tex) 0 0 / 300px 300px, var(--paper); border: 0; border-top: 2px solid var(--ink); border-radius: 16px 16px 0 0; box-shadow: 0 -10px 30px color-mix(in srgb, #000 30%, transparent); -webkit-touch-callout: none; }
+.sheet:not([open]) { display: none; }
+.sheet::backdrop { background: color-mix(in srgb, var(--band) 45%, transparent); }
+.sheet-in { max-width: var(--text); margin: 0 auto; }
+.sheet-top { display: flex; align-items: center; justify-content: space-between; }
+.sheet-top .gb .ic { width: 22px; height: 22px; }
+.pl { position: relative; padding: 0 2px; text-align: left; }
+.pl-head { display: flex; align-items: center; gap: 12px; }
+.pl-face { flex: none; border-radius: 50%; }
+.pl-head .otto-face { width: 48px; height: 48px; border: 1px solid var(--rule); }
+.pl-ttl { min-width: 0; flex: 1; }
+.pl-part { margin: 7px 0 0; line-height: 1.25; }
+.pl-part b { font: 600 1.12rem/1.2 var(--serif); }
+.thread { position: relative; height: 48px; }
+.thread::before { content: ""; position: absolute; left: 12px; right: 12px; top: 50%; height: 8px; margin-top: -4px; background: linear-gradient(to right, var(--ink) var(--p, 0%), color-mix(in srgb, var(--ink) 28%, transparent) 0); -webkit-mask: url(/stitch.svg) 0 0 / 96px 8px repeat-x; mask: url(/stitch.svg) 0 0 / 96px 8px repeat-x; }
+.knots { position: absolute; left: 12px; right: 12px; top: 0; bottom: 0; pointer-events: none; }
+.knots i { position: absolute; left: var(--at, 0%); top: 8px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--muted); }
+.thread input { position: relative; -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 48px; margin: 0; padding: 0; background: none; cursor: pointer; touch-action: pan-y; }
+.thread input::-webkit-slider-runnable-track { height: 48px; background: none; }
+.thread input::-moz-range-track { height: 48px; background: none; }
+.thread input::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: 12px; border-radius: 50%; border: 2px solid var(--paper); box-shadow: 0 0 0 1px var(--felt), 0 2px 4px color-mix(in srgb, var(--ink) 30%, transparent); background: radial-gradient(circle at 36% 50%, var(--paper) 0 1.7px, transparent 2.2px), radial-gradient(circle at 64% 50%, var(--paper) 0 1.7px, transparent 2.2px), var(--felt); }
+.thread input::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--paper); box-shadow: 0 0 0 1px var(--felt); background: radial-gradient(circle at 36% 50%, var(--paper) 0 1.7px, transparent 2.2px), radial-gradient(circle at 64% 50%, var(--paper) 0 1.7px, transparent 2.2px), var(--felt); }
+.thread input:focus-visible { outline-offset: -6px; }
+.pl-times { display: flex; justify-content: space-between; margin: -8px 2px 6px; font: 500 .74rem var(--sans); font-variant-numeric: lining-nums tabular-nums; color: var(--muted); }
+.pl-ctl { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 6px; }
+.trio { display: flex; align-items: center; gap: 6px; }
+.spd-sel { position: relative; display: inline-flex; justify-self: start; }
+.spd-sel select { -webkit-appearance: none; appearance: none; min-height: 48px; min-width: 76px; padding: 0 26px 0 14px; border: 0; color: var(--label-ink); background: var(--fibre) 0 0 / 240px 240px, var(--label); border-radius: 3px 4px 3px 5px; outline: 1px dashed color-mix(in srgb, var(--label-ink) 45%, transparent); outline-offset: -5px; font: 600 .8rem var(--sans); font-variant-numeric: lining-nums tabular-nums; cursor: pointer; }
+.spd-sel select:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.spd-sel::after { content: ""; position: absolute; right: 12px; top: 50%; width: 6px; height: 6px; margin-top: -5px; border-right: 1.6px solid var(--label-ink); border-bottom: 1.6px solid var(--label-ink); transform: rotate(45deg); pointer-events: none; }
+.sheet-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; border-top: 1px solid var(--rule); }
+.sheet-foot span { font: .72rem/1.35 var(--sans); color: var(--muted); text-align: right; }
+.sheet-foot > a { display: inline-flex; align-items: center; min-height: 48px; white-space: nowrap; font: 600 .66rem var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.sheet-foot span a { display: inline-block; padding: 14px 0; }
+@media (min-width: 761px) {
+  .sheet { inset: auto auto calc(var(--consent-room, 0px) + 14px) 50%; width: min(calc(var(--text) + 32px), calc(100% - 40px)); margin-left: calc(min(calc(var(--text) + 32px), calc(100% - 40px)) / -2); padding: 4px 16px 6px; border: 1px solid var(--ink); border-radius: 6px; box-shadow: 0 8px 30px color-mix(in srgb, #000 35%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fb, .otto-say { transition: none; }
+  .fb:hover, .otto-tag:hover .otto-say { transform: none; }
+  .fb[data-state="loading"]::after, .ringbtn[data-state="loading"] .badge::after, .ep-toc button[data-state="loading"] .pp::after, .otto-tag[data-state="loading"] b::before { animation: none; }
+}
+@media print { .dock, .sheet, .otto-slot, .listen-box { display: none; } }

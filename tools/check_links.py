@@ -4,6 +4,10 @@ Run after the build:  python3 tools/check_links.py
 It reads every built page under the repository root and follows each href, src and srcset that starts with "/"
 (query and fragment dropped; a path ending in "/" means its index.html). It prints each broken link as
 "page -> link" and exits 1 when there is one; external links are not fetched.
+
+It also checks the player every page carries (README, "Listen"): a listen box names its reader, a page has exactly
+one audio element, without the browser's controls and with the save menu off, and the front page has the reader's
+tag on its teasers.
 """
 
 from __future__ import annotations
@@ -35,6 +39,29 @@ def resolves(url: str) -> bool:
     return (target / "index.html").exists() if path.endswith("/") else target.exists()
 
 
+FRONTS = {ROOT, ROOT / "de", ROOT / "fr", ROOT / "zh"}
+AUDIO = re.compile(r"<audio\b([^>]*)>")
+
+
+def listen_problems(page: str, *, front: bool) -> list[str]:
+    """What is wrong with a page's player; a page without one (a redirect stub) has nothing to check."""
+    problems = []
+    if page.count('class="listen-by"') != page.count('<div class="listen-box'):
+        problems.append("listen box without its reader's credit")
+    players = AUDIO.findall(page)
+    if 'class="dock"' not in page and not players:
+        return problems
+    if len(players) != 1 or page.count('class="dock"') != 1 or page.count('<dialog class="sheet"') != 1:
+        problems.append("not exactly one audio element, bar and player")
+    elif re.search(r"\scontrols(?!list)", players[0]) or "nodownload" not in players[0] or 'preload="none"' not in players[0]:
+        problems.append("the audio element shows the browser's controls, offers to save or preloads")
+    if front and page.count("data-listen-tag=") < 3:
+        problems.append("front page without the reader's tag on its teasers")
+    if "data-listen-tag=" in page and page.count("data-listen-tag=") != page.count('class="otto-slot" data-listen-tag='):
+        problems.append("a reader's tag that is not hidden until there is audio")
+    return problems
+
+
 def main() -> int:
     """Check every page; print the broken links and how many were checked."""
     checked = broken = 0
@@ -47,15 +74,12 @@ def main() -> int:
                 if not resolves(url):
                     broken += 1
                     sys.stdout.write(f"{page.relative_to(ROOT)} -> {url}\n")
-    unread = [
-        page
-        for page in ROOT.rglob("index.html")
-        if 'class="listen-box"' in (html := page.read_text(encoding="utf-8"))
-        and html.count('class="listen-by"') != html.count('class="listen-box"')
-    ]
-    for page in unread:
-        sys.stdout.write(f"listen box without its reader's credit: {page.relative_to(ROOT)}\n")
-    broken += len(unread)
+    for page in sorted(ROOT.rglob("index.html")):
+        if SKIP & set(page.relative_to(ROOT).parts):
+            continue
+        for problem in listen_problems(page.read_text(encoding="utf-8"), front=page.parent in FRONTS):
+            broken += 1
+            sys.stdout.write(f"{problem}: {page.relative_to(ROOT)}\n")
     sys.stdout.write(f"links: {checked} internal links, {broken} broken\n")
     return 1 if broken else 0
 

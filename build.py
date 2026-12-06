@@ -655,6 +655,7 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
 </head>
 <body>
 {FELT_DEFS}
+{LISTEN_ICONS}
 <a class="skip" href="#main">{esc(t["skip"])}</a>
 <section class="consent" aria-label="{esc(t["consent_label"])}" hidden>
   <p>{esc(t["consent_text"])} <a href="{prefix(ctx.lang)}/privacy/">{esc(t["consent_link"])}</a></p>
@@ -697,6 +698,7 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
     </div>
   </div>
 </footer>
+{listen_dock(ctx)}
 </body>
 </html>
 """
@@ -741,6 +743,7 @@ def lead(ctx: Ctx, p: Post) -> str:
     {judges_means(p.slug)}</p>
   <h2 class="lead-title"><a href="{p.path(ctx.lang)}">{esc(v.title)}</a></h2>
   <p class="byline">{author_link(ctx, p, v.author, marks(p))}</p>
+  {otto_tag(ctx, p.slug)}
   <a class="lead-picture" href="{p.path(ctx.lang)}" tabindex="-1" aria-hidden="true">
     {picture(p, v.hero_alt, "hero-picture", "(min-width: 1100px) 1040px, 100vw")}</a>
   <div class="lead-text">
@@ -773,6 +776,7 @@ def card(ctx: Ctx, p: Post) -> str:
     <time class="meta" datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time>
     <h3 class="card-title"><a href="{p.path(ctx.lang)}">{esc(v.title)}</a></h3>
     <p class="card-desc">{esc(v.description)}</p>
+    {otto_tag(ctx, p.slug)}
     <p class="entry-author">{author_link(ctx, p, v.author, marks(p))}</p>
     <div class="entry-meta">{chips(ctx, p.tags)}{judges_means(p.slug)}</div>
   </li>"""
@@ -795,6 +799,7 @@ def wos_band(ctx: Ctx) -> str:
     <h2 class="frame-head wos-head" id="wos-band-head">{crab_avatar(ctx, 30)}
       <a href="{pre}/worry-or-sweep/">{esc(t["worry_title"])}</a>
       <span class="meta">{long_date(date.fromisoformat(ed["date"]), ctx.lang)}</span></h2>
+    {otto_tag(ctx, "worry-or-sweep")}
     <p class="wos-intro">{esc(tr(ed["intro"], ctx.lang))}</p>
     {wos_rows(ctx, ed)}
     <p class="box-links"><a href="{team_href(ctx, "the-crab")}">{esc(t["wos_by"])}</a> ·
@@ -850,7 +855,7 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
 {cards}
   </ol>
 </section>"""
-    teaser = timeline.teaser(TIMELINE, tl_labels_for(ctx, 42), prefix(ctx.lang)) if TIMELINE.events else ""
+    teaser = timeline.teaser(TIMELINE, tl_labels_for(ctx, 42), prefix(ctx.lang), otto_tag(ctx, "timeline")) if TIMELINE.events else ""
     body = f"""{masthead(ctx, "/", home=True)}
 <main id="main" class="front">
 {listen_box(ctx, "episode")}
@@ -2015,29 +2020,131 @@ def rubric_page(ctx: Ctx) -> str:
     return page(ctx, Head(title, description, "/rubric/"), body)
 
 
-# Who reads the episodes, which model gives the voice, and since when. Named like the referees' voices.
-READER, READER_MODEL, READER_SINCE = "otto", "Qwen3-TTS 1.7B", "2026-12-05"
+# Who reads the episodes and which model gives the voice. Named like the referees' voices.
+READER, READER_MODEL = "otto", "Qwen3-TTS 1.7B"
+SPEEDS = ("0.75", "1", "1.25", "1.5", "1.75", "2")
+# The player's icons, drawn once per page and used by reference (the CSP allows no inline style).
+LISTEN_ICONS = (
+    '<svg class="felt-defs" aria-hidden="true" focusable="false" width="0" height="0">'
+    '<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.9c0-1.1 1.2-1.8 2.1-1.2l11 7.1c.9.6.9 1.8 0 2.4l-11 '
+    '7.1c-.9.6-2.1-.1-2.1-1.2z"/></symbol>'
+    '<symbol id="i-pause" viewBox="0 0 24 24"><rect x="5.5" y="4" width="4.6" height="16" rx="1.4"/>'
+    '<rect x="13.9" y="4" width="4.6" height="16" rx="1.4"/></symbol>'
+    '<symbol id="i-back" viewBox="0 0 24 24"><path d="M12 5.2a7.6 7.6 0 1 1-7.2 5.2"/><path d="M12.4 1.9 8.9 5.2l3.5 '
+    '3.3"/><text x="12" y="15.4" font-family="ui-sans-serif,system-ui,Helvetica,Arial,sans-serif" font-size="7.2" '
+    'font-weight="700" text-anchor="middle" fill="currentColor" stroke="none">15</text></symbol>'
+    '<symbol id="i-fwd" viewBox="0 0 24 24"><path d="M12 5.2a7.6 7.6 0 1 0 7.2 5.2"/><path d="M11.6 1.9l3.5 3.3-3.5 '
+    '3.3"/><text x="12" y="15.4" font-family="ui-sans-serif,system-ui,Helvetica,Arial,sans-serif" font-size="7.2" '
+    'font-weight="700" text-anchor="middle" fill="currentColor" stroke="none">30</text></symbol>'
+    '<symbol id="i-broom" viewBox="0 0 24 24"><path d="M19.5 3 12 12.5"/><path d="M8.3 10.8l6 4.6-3.4 5.6-8.4-5.4z"/>'
+    '<path d="M6.2 17.2l2.2-3.2M9.4 19.3l2.2-3.4"/></symbol>'
+    '<symbol id="i-line" viewBox="0 0 24 24"><path d="M3 12h18" stroke-dasharray="2.6 3"/>'
+    '<circle cx="6" cy="12" r="2.6" fill="currentColor"/><circle cx="17" cy="12" r="2.6" fill="currentColor"/></symbol>'
+    '<symbol id="i-page" viewBox="0 0 24 24"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14.5 3v4.5H19M9 12h7M9 '
+    '15.5h7"/></symbol>'
+    '<symbol id="i-up" viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></symbol>'
+    '<symbol id="i-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>'
+    "</svg>"
+)
+
+
+def icon(name: str, line: bool = False) -> str:
+    """One of the player's icons, by reference."""
+    cls = f"ic i-{name} ln" if line else f"ic i-{name}"
+    return f'<svg class="{cls}" aria-hidden="true" focusable="false"><use href="#i-{name}"/></svg>'
+
+
+PLAY_PAUSE = icon("play") + icon("pause")
+
+
+def reader_face(size: int, *, named: bool = False) -> str:
+    """Otto's portrait: decoration inside a control that carries its own name, named where it is the link."""
+    name = str(AUTHORS[READER]["portrait"])
+    alt = esc(str(AUTHORS[READER]["name"])) if named else ""
+    return (
+        f'<picture class="otto-face"><source type="image/webp" srcset="/images/authors/{name}.webp">'
+        f'<img src="/images/authors/{name}.jpg" width="{size}" height="{size}" alt="{alt}" loading="lazy"></picture>'
+    )
 
 
 def listen_credit(ctx: Ctx) -> str:
-    """'Read by Otto, voiced by … since ….', the name linked to the reader's page."""
+    """'Read by Otto, voiced by ….', the name linked to the reader's page."""
     name = f'<a href="{team_href(ctx, READER)}">{esc(str(AUTHORS[READER]["name"]))}</a>'
-    when = long_date(date.fromisoformat(READER_SINCE), ctx.lang)
-    line = esc(ctx.t["listen_by"].format(name="\0", model=READER_MODEL, date=when))
+    line = esc(ctx.t["listen_by"].format(name="\0", model=READER_MODEL))
     return line.replace("\0", name)
 
 
-def listen_box(ctx: Ctx, what: str) -> str:
-    """Where listen.js puts a player: "episode" (the newest), a part's id, or "all". Hidden until there is audio."""
-    t = ctx.t
-    data = " ".join(
-        f'data-{key}="{esc(t["listen_" + key])}"' for key in ("episode", "part", "all", "parts", "text", "ai", "min")
-    )
-    face = f'<a class="listen-face" href="{team_href(ctx, READER)}">{portrait(AUTHORS[READER], 48)}</a>'
+def otto_tag(ctx: Ctx, what: str) -> str:
+    """Otto's speech tag on a teaser: plays that item where it stands. Hidden until listen.js finds its audio."""
     return (
-        f'<div class="listen-box" data-listen="{esc(what)}" data-href="{prefix(ctx.lang)}/listen/" {data} hidden>'
-        f'<div class="listen-by">{face}<p>{listen_credit(ctx)}</p></div></div>'
+        f'<p class="otto-slot" data-listen-tag="{esc(what)}" hidden><button class="otto-tag" type="button">'
+        f'{reader_face(36)}<span class="otto-say">{PLAY_PAUSE}<b></b><span class="otto-meta"></span><i></i></span>'
+        f"</button></p>"
     )
+
+
+def listen_box(ctx: Ctx, what: str) -> str:
+    """A page's own audio: "episode" (the newest), a part's id, or "all". Hidden until listen.js finds the audio.
+
+    The box is a trigger that shows its state: Otto's face is the button, with the thread wound round it. Scrubbing,
+    skipping and speed live in the one player at the foot (listen_dock).
+    """
+    t = ctx.t
+    credit = f'<p>{listen_credit(ctx)}</p>'
+    if what == "all":
+        face = f'<a class="listen-face" href="{team_href(ctx, READER)}">{portrait(AUTHORS[READER], 48)}</a>'
+        return f'<div class="listen-box listen-all" data-listen="all" hidden><div class="listen-by">{face}{credit}</div></div>'
+    more = f'<a class="listen-more" href="{prefix(ctx.lang)}/listen/">{esc(t["listen_all"])} →</a>'
+    return (
+        f'<div class="listen-box" data-listen="{esc(what)}" hidden><div class="lb-row">'
+        f'<button class="ringbtn" type="button">{reader_face(60)}<span class="badge">{PLAY_PAUSE}</span></button>'
+        f'<div class="lb-txt"><span class="pl-tag"></span><p class="lb-verb"><b></b></p><p class="lb-time"></p></div>'
+        f'<button class="gb lb-open" type="button" aria-label="{esc(t["listen_open"])}" hidden>{icon("up", line=True)}'
+        f"</button></div>"
+        f'<div class="listen-by">{credit}{more}</div></div>'
+    )
+
+
+def listen_dock(ctx: Ctx) -> str:
+    """The one player of every page: the hidden audio, the felt bar at the foot and the full player it opens.
+
+    Hidden until listen.js has read /audio/latest.json. Every label listen.js sets comes from data-strings.
+    """
+    t = ctx.t
+    keys = (
+        "episode part parts text min reader aria minute minutes pause resume play loading error today open inside "
+        "episode_name article article_one articles no_article playing"
+    ).split()
+    strings = {key: t["listen_" + key] for key in keys} | {"name": str(AUTHORS[READER]["name"]), "site": TITLE}
+    speeds = "".join(f'<option value="{s}"{" selected" if s == "1" else ""}>{s}×</option>' for s in SPEEDS)
+    back = f'<button class="gb pl-skip" type="button" data-skip="-15" aria-label="{esc(t["listen_back"])}">{icon("back", line=True)}</button>'
+    fwd = f'<button class="gb pl-skip" type="button" data-skip="30" aria-label="{esc(t["listen_forward"])}">{icon("fwd", line=True)}</button>'
+    return f"""<section class="dock" aria-label="{esc(t["listen_player"])}" data-strings="{esc(json.dumps(strings, ensure_ascii=False))}" hidden>
+  <audio preload="none" controlslist="nodownload noplaybackrate noremoteplayback"></audio>
+  <div class="dk-thread" aria-hidden="true"></div>
+  <div class="dk-row">
+    <button class="dk-main" type="button">{reader_face(42)}<span class="dk-txt"><b></b><span></span></span></button>
+    <button class="fb dk-play" type="button">{PLAY_PAUSE}</button>
+    <button class="gb dk-open" type="button" aria-label="{esc(t["listen_open"])}">{icon("up", line=True)}</button>
+  </div>
+  <p class="vh" role="status" aria-live="polite"></p>
+</section>
+<dialog class="sheet" aria-label="{esc(t["listen_player"])}">
+  <div class="sheet-in">
+    <div class="sheet-top"><span class="meta">{esc(t["listen_now"])}</span><button class="gb sheet-close" type="button"
+      aria-label="{esc(t["listen_close"])}">{icon("down", line=True)}</button></div>
+    <div class="pl" role="group" aria-label="{esc(t["listen_player"])}">
+      <div class="pl-head"><a class="pl-face" href="{team_href(ctx, READER)}">{reader_face(48, named=True)}</a><div class="pl-ttl"><span class="pl-tag"></span>
+        <p class="pl-part" aria-live="polite"><b></b></p></div></div>
+      <div class="thread"><div class="knots" aria-hidden="true"></div><input type="range" min="0" max="100" value="0"
+        step="5" aria-label="{esc(t["listen_position"])}"></div>
+      <div class="pl-times"><span class="pl-cur"></span><span class="pl-rem"></span></div>
+      <div class="pl-ctl"><label class="spd-sel"><span class="vh">{esc(t["listen_speed"])}</span><select>{speeds}</select></label>
+        <div class="trio">{back}<button class="fb big pl-play" type="button">{PLAY_PAUSE}</button>{fwd}</div></div>
+    </div>
+    <div class="sheet-foot"><a href="{prefix(ctx.lang)}/listen/">{esc(t["listen_all"])} →</a><span>{listen_credit(ctx)}</span></div>
+  </div>
+</dialog>"""
 
 
 def listen_page(ctx: Ctx) -> str:
@@ -2319,13 +2426,17 @@ CHARACTER_IMG = re.compile(
 
 
 def check_avatars(rel: str, text: str) -> None:
-    """Fail when a character's portrait is rendered without a link, except on that character's own page."""
+    """Fail when a character's portrait is rendered without a link, except on that character's own page.
+
+    A portrait that is itself a control counts as well: the reader's face inside a play button (a link cannot sit
+    in a button).
+    """
     depth, pos = 0, 0
-    for m in re.finditer(r"<a[\s>]|</a>|" + CHARACTER_IMG.pattern, text):
+    for m in re.finditer(r"<a[\s>]|</a>|<button[\s>]|</button>|" + CHARACTER_IMG.pattern, text):
         token = m.group(0)
-        if token.startswith("</a"):
+        if token.startswith(("</a", "</button")):
             depth -= 1
-        elif token.startswith("<a"):
+        elif token.startswith(("<a", "<button")):
             depth += 1
         elif depth <= 0:
             slug = m.group(1) or {"crab": "the-crab", "cp": "checkpoint"}.get(m.group(2) or m.group(3), m.group(2))

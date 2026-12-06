@@ -68,7 +68,8 @@ The entries come from the team's researched event files. **The daily routine add
    languages at 375, 768, 1024, 1280 and 1440 px, light and dark, in headless Chromium, and fails on a page that
    scrolls sideways, text wider than its box or hanging out of its list item, overlapping items in a row, or a word
    broken over two lines without hyphenation; it warns on one item left alone in a wrapped row (`--quick` for the
-   edit loop, `--shots DIR` for screenshots, never of the imprint).
+   edit loop, `--shots DIR` for screenshots, never of the imprint). A full run also sweeps the player in Chromium
+   and WebKit (see Listen; `playwright install webkit` once).
 3. Commit the sources and the built files together and push to `main`; GitHub Pages serves the root.
 
 The rubric the judges score by is `rubric.md`. No cookies, no trackers, no external fonts; the only scripts are our own (`theme.js`, `timeline.js` and the
@@ -219,12 +220,36 @@ Then build, run the gate and the link check, commit, `git pull --rebase` (other 
 
 ## Listen
 
-Otto reads the episodes; every listen box carries his portrait, the credit and the voice model (`listen_credit` in
-`build.py`, checked by `tools/check_links.py`).
+Otto reads the episodes; the credit reads "Read by Otto, voiced by Qwen3-TTS 1.7B." (`listen_credit` in `build.py`),
+and that the voice is an AI's is said once, in the intro of `/listen/`.
 
-Hard Felt is read aloud by an AI voice. `build.py` only leaves an empty, hidden box (`listen_box`) on the front
-page, Worry or Sweep, the timeline, every article and `/listen/`; `listen.js` fills it from `/audio/latest.json`.
-Nothing about audio is committed here: a job on the editor's Mac composes each day's episode from this site's own
+One hidden `<audio>` per page plays everything (`listen_dock` in `build.py`, `listen.js`), so only one thing plays
+at a time; starting something pauses what played and keeps its place. Its faces:
+
+- Otto's speech tag on every teaser of the front page (`otto_tag`): a tap plays that item where it stands, then the
+  tag reads "Pause", then "Resume · 2:14".
+- A page's listen box (`listen_box`) on the front page, Worry or Sweep, the timeline and every article: Otto's face
+  is the button. On `/listen/` each episode says what is inside (articles, Worry or Sweep, timeline; a hollow chip
+  when there is no article) and lists its parts, each a line that plays; the newest episode is open.
+- The felt bar at the foot: on a phone always (idle, it offers the page's own audio, else the newest episode); on a
+  wide screen a strip the width of the text, only while something is in the player and the page's own listen box is
+  out of sight. It opens the full player (a `<dialog>`: a sheet on a phone): the stitched thread with its sewn
+  button, back 15 s, forward 30 s, speed from 0.75× to 2×. K, J, L and the arrows work inside it; Space is never
+  taken.
+
+A part, an article or an update stops at its end; "Play the episode" plays the episode's file and names the part
+it is in (worked out from the parts' lengths in the manifest). The page is static, so a page change stops the audio;
+the bar comes back paused, one tap from going on (`localStorage`: `hardfelt-listen`, `hardfelt-listen-rate`). The
+player has no browser controls and offers no file. Nothing shows without JavaScript or before there is audio. The
+CSP allows no inline style: progress reaches the stylesheet through `--p`, set from `listen.js`.
+
+`tools/check_links.py` checks the markup (one audio element per page, the credit, the tags on the front page).
+`tools/check_layout.py` stands in for `/audio/` with a small manifest and silence and runs the player's sweep on a
+phone layout in Chromium and WebKit and on a wide screen (`--listen` runs only that).
+
+Hard Felt is read aloud by an AI voice. `build.py` only leaves hidden controls; `listen.js` shows them once
+`/audio/latest.json` has something for them (editions, each with its parts: id, kind, title, seconds and file per
+language). Nothing about audio is committed here: a job on the editor's Mac composes each day's episode from this site's own
 published data, checks every sentence by transcribing it and uploads it to the private R2 bucket `hard-felt-audio`
 (the job and its rules are in the private media repository). `infra/audio/` is the Worker that serves the bucket
 under `/audio/`, with Range requests (Safari needs them); deploy with `npm ci && npx cf deploy` there.

@@ -485,8 +485,11 @@ def body(tl: Timeline, lab: Labels, lang: str, english_note: bool, status: str =
 </div>"""
 
 
-def teaser(tl: Timeline, lab: Labels, pre: str) -> str:
-    """The front page's strip: the last few events on a stitched line, Checkpoint at its head, the way on."""
+def teaser(tl: Timeline, lab: Labels, pre: str, listen: str = "") -> str:
+    """The front page's strip: the last few events on a stitched line, Checkpoint at its head, the way on.
+
+    listen is the reader's speech tag for the timeline update, set under the sub-heading.
+    """
     t, lang, tag_name = lab.t, lab.lang, lab.tag_name
     head = f'<li class="tt-keeper">{lab.keeper}</li>' if lab.keeper else ""
     last = newest_first(tl.events, key=lambda e: (e.date, e.id))[:TEASER]
@@ -505,6 +508,7 @@ def teaser(tl: Timeline, lab: Labels, pre: str) -> str:
     return f"""<section class="tt" aria-labelledby="tt-head">
   <h2 class="frame-head tt-title" id="tt-head"><a href="{pre}/timeline/">{esc(t["tl_teaser_head"])}</a></h2>
   <p class="tt-sub">{esc(t["tl_teaser_sub"])}</p>
+  {listen}
   <ol class="tt-list{" has-keeper" if lab.keeper else ""}">{head}{items}</ol>
   <p class="read-on tt-all"><a href="{pre}/timeline/">{esc(t["tl_teaser_all"].format(n=len(tl.events)))}</a></p>
 </section>"""
