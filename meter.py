@@ -209,6 +209,41 @@ def number(n: int, lang: str) -> str:
     return {"de": text.replace(",", "."), "fr": text.replace(",", NARROW_SPACE)}.get(lang, text)
 
 
+def phase_rows(entries: list[Entry], t: dict[str, str]) -> list[tuple[str, str, int, int, int]]:
+    """Per phase, in the meter's order: name, models (HTML, each id a token of its own), tokens, cache reads, rounds."""
+    rows = []
+    for phase in PHASES:
+        ps = [p for e in entries for p in e.phases if p.phase == phase]
+        if not ps:
+            continue
+        models = ", ".join(f'<span class="model-id">{esc(m)}</span>' for m in dict.fromkeys(p.model for p in ps))
+        rounds = max((p.rounds for p in ps), default=0)
+        rows.append((t["phase_" + phase], models, sum(p.tokens for p in ps), sum(p.cache_read_tokens for p in ps), rounds))
+    return rows
+
+
+def phase_table(entries: list[Entry], t: dict[str, str], lang: str) -> str:
+    """A small table of one article's or one day's phases, with the total.
+
+    A model id is one token (`.model-id`, never broken); a cell breaks only between ids and the table scrolls in its
+    `.table-wrap` on a phone. tools/check_layout.py renders this very table with four ids in every language.
+    """
+    rows = phase_rows(entries, t)
+    body = "".join(
+        f'<tr><th scope="row">{esc(name)}</th><td class="model-ids">{models}</td><td class="num">{number(tokens, lang)}</td>'
+        f'<td class="num">{number(cache, lang)}</td><td class="num">{rounds or ""}</td></tr>'
+        for name, models, tokens, cache, rounds in rows
+    )
+    total = (
+        f'<tr class="total"><th scope="row">{esc(t["col_total"])}</th><td></td>'
+        f'<td class="num">{number(sum(r[2] for r in rows), lang)}</td>'
+        f'<td class="num">{number(sum(r[3] for r in rows), lang)}</td><td></td></tr>'
+    )
+    return f"""<div class="table-wrap"><table class="scores-table meter-table"><thead><tr><th>{esc(t["col_phase"])}</th>
+<th>{esc(t["col_models"])}</th><th class="num">{esc(t["col_tokens"])}</th><th class="num">{esc(t["col_cache"])}</th>
+<th class="num">{esc(t["col_rounds"])}</th></tr></thead><tbody>{body}{total}</tbody></table></div>"""
+
+
 def compact(n: float, lang: str) -> str:
     """1.2M, 340k: for the chart's axis."""
     if n >= MILLION:

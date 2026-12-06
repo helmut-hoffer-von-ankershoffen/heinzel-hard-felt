@@ -8,7 +8,14 @@ It serves the repository root itself and fails (exit 1) on:
 - overflow: the page scrolls sideways, or a box with text in it is wider inside than outside (text spilling out);
 - overlap: two items of a list, a navigation, a flex or grid row whose contents intersect;
 - a broken word: a word of a Latin script split over two lines where the browser is not hyphenating it.
+- a model id of the usage box broken inside, or one that is not a token of its own (`.model-id`).
 It warns (no failure) on a wrapped row of three or more that leaves one item alone in its last line.
+
+The usage box under an article lists the model ids of each phase, and how many there are depends on the day's runs.
+So every run also renders that table (meter.phase_table, the build's own) with four ids in every phase, puts it into
+an article's usage box in each language at 320, 375, 768 and 1280 px, light and dark, and fails when an id breaks,
+when the page scrolls sideways or when the table leaves its box (on 6 December 2026 three ids in a cell broke
+inside a word on the Chinese page at 375 px and stopped the morning press).
 Results name the page, width, theme and a CSS path; they never print a page's text.
 
 The audio is not in this repository, so the server here stands in for /audio/ with a small manifest and silence.
@@ -36,6 +43,10 @@ from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import Page, Playwright, sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+import meter  # noqa: E402  (the site's own module, beside build.py)
+
 LANGS = ("", "/de", "/fr", "/zh")
 WIDTHS = (375, 768, 1024, 1280, 1440)
 THEMES = ("light", "dark")
@@ -197,9 +208,93 @@ PROBE = r"""
       if (lines.size > 1) { problems.push({kind: "word broken over two lines", where: path(el)}); break; }
     }
   }
+  // The usage box: a model id is one token and never breaks inside, whatever the hyphenation of its surroundings.
+  for (const cell of document.body.querySelectorAll(".model-ids")) {
+    if (hidden(cell) || !visible(cell) || !cell.textContent.trim()) continue;
+    if (!cell.querySelector(".model-id") || [...cell.childNodes].some(n => n.nodeType === 3 && /[A-Za-z0-9]/.test(n.textContent))) {
+      problems.push({kind: "model ids not marked as tokens", where: path(cell)});
+    }
+    for (const id of cell.querySelectorAll(".model-id")) {
+      const lines = new Set([...id.getClientRects()].filter(r => r.width > 0).map(r => Math.round(r.top)));
+      if (lines.size > 1) { problems.push({kind: "model id broken over two lines", where: path(cell)}); break; }
+    }
+  }
   return problems;
 }
 """
+
+# The usage box with more model ids than any day has had: four in every phase an article can have.
+FIXTURE_MODELS = ("claude-fable-5-2", "claude-sonnet-5-5", "claude-haiku-5-5", "claude-sonnet-5-5-20261101")
+FIXTURE_PHASES = ("writing", "judging", "desk", "translation", "publishing")
+FIXTURE_WIDTHS = (320, 375, 768, 1280)
+# Runs in the page: puts the table into the article's usage box and says what is wrong with it there.
+USAGE_PROBE = r"""
+(table) => {
+  const problems = [];
+  const box = document.querySelector("section.meter-box");
+  if (!box) return ["no usage box on the article page"];
+  for (const old of box.querySelectorAll(".table-wrap, .meter-none")) old.remove();
+  box.querySelector(".frame-head").insertAdjacentHTML("afterend", table);
+  const wrap = box.querySelector(".table-wrap");
+  const cells = [...box.querySelectorAll("td.model-ids")].filter(c => c.textContent.trim());
+  const ids = box.querySelectorAll("td.model-ids .model-id");
+  if (!wrap || !cells.length || !ids.length) return ["the usage table has no model ids to check"];
+  for (const id of ids) {
+    const lines = new Set([...id.getClientRects()].filter(r => r.width > 0).map(r => Math.round(r.top)));
+    if (lines.size !== 1) { problems.push("a model id is not on one line"); break; }
+  }
+  const outer = box.getBoundingClientRect(), inner = wrap.getBoundingClientRect();
+  if (inner.right > outer.right + 1 || inner.left < outer.left - 1) problems.push("the table leaves its box");
+  if (wrap.scrollWidth > wrap.clientWidth + 1 && !["auto", "scroll"].includes(getComputedStyle(wrap).overflowX)) {
+    problems.push("the table is wider than its frame and cannot be scrolled");
+  }
+  return problems;
+}
+"""
+
+
+def usage_fixture(lang: str) -> tuple[str, int]:
+    """The build's own usage table for an invented article with four models in every phase, and its number of ids."""
+    strings = json.loads((ROOT / "i18n.json").read_text(encoding="utf-8"))[lang]
+    phases = [
+        meter.Phase(phase, model, 1_234_567, 89_012, 60_041_726, 345_678, rounds=12 if phase == "judging" else 0)
+        for phase in FIXTURE_PHASES
+        for model in FIXTURE_MODELS
+    ]
+    entry = meter.Entry(date=meter.date(2026, 12, 6), run="evening-desk", article="a-fixture", recorded=True, phases=phases)
+    return meter.phase_table([entry], strings, lang), len(phases)
+
+
+def usage_sweep(pw: Playwright, base: str, langs: tuple[str, ...], themes: tuple[str, ...]) -> tuple[int, int]:
+    """The usage box with four model ids in a cell, on an article in each language: the views checked, the problems."""
+    posts = sorted(p.stem[11:] for p in (ROOT / "posts").glob("*.md"))
+    if not posts:
+        sys.stdout.write("usage box: no article to check it on\n")
+        return 0, 1
+    views = problems = 0
+    browser = pw.chromium.launch()
+    for theme in themes:
+        ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+        ctx.add_init_script(f"try {{ localStorage.setItem('hardfelt-theme', {json.dumps(theme)}) }} catch {{}}")
+        page = ctx.new_page()
+        for lang in langs:
+            table, count = usage_fixture(lang[1:] or "en")
+            url = f"{lang}/{posts[-1]}/"
+            for width in FIXTURE_WIDTHS:
+                page.set_viewport_size({"width": width, "height": 900})
+                page.goto(base + url, wait_until="load")
+                found = list(page.evaluate(USAGE_PROBE, table))
+                if page.locator("section.meter-box td.model-ids .model-id").count() != count:
+                    found.append(f"expected {count} model ids in the table")
+                found += [f"{p['kind']}: {p['where']}" for p in page.evaluate(PROBE) if not p["kind"].startswith("warn")]
+                views += 1
+                problems += len(found)
+                for problem in found:
+                    sys.stdout.write(f"usage box with {len(FIXTURE_MODELS)} model ids, {url} {width}px {theme}: {problem}\n")
+        ctx.close()
+    browser.close()
+    sys.stdout.write(f"usage box: {len(FIXTURE_MODELS)} model ids in a cell, {views} page views, {problems} problems\n")
+    return views, problems
 
 
 LANG_CODES = ("en", "de", "fr", "zh")
@@ -594,6 +689,8 @@ def main() -> int:
         with sync_playwright() as pw:
             if not (args.only or args.lang or args.quick):
                 errors += listen_sweep(pw, base)
+            if not (args.only or args.listen):
+                errors += usage_sweep(pw, base, langs, themes)[1]
             browser = pw.chromium.launch()
             for theme in themes if not args.listen else ():
                 ctx = browser.new_context(viewport={"width": 1280, "height": 900})
