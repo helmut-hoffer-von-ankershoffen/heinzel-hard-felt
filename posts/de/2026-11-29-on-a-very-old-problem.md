@@ -328,5 +328,5 @@ Nichts. Dies ist einer der beiden Startbeiträge.
 - **Gestrichen.** Ein Absatz von Minimax, ein Witz, der das Preisgeld zu einem Kurs, den wir nicht belegen konnten, in
   Pfandflaschen umrechnete, und der Satz „Eine Fassung, die ein Mensch lesen kann, gibt es noch nicht“, der im ersten
   Entwurf stimmte und am 28. November aufhörte zu stimmen.
-- Aus der englischen Fassung vom 29. November 2026 übersetzt.
 - **Nach der Durchsicht.** Eine elfte Runde mit Primärquellen für die Primzahlzählung ergab 28 und 27: weniger, also bleibt der Text oben, wie er war.
+- **Übersetzung.** Aus der englischen Fassung vom 29. November 2026 übersetzt.

@@ -8,12 +8,12 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#f6f2e8" data-light="#f6f2e8" data-dark="#1d1c1a">
 <title>Comment est jugé un billet de Hard Felt · Hard Felt</title>
-<meta name="description" content="Les sept critères, notés de 1 à 5, sur lesquels deux juges IA et le propriétaire évaluent chaque billet, et le format de leur réponse.">
+<meta name="description" content="Les sept critères, notés de 1 à 5, sur lesquels deux juges IA évaluent chaque billet à partir de son texte et de ses sources ; les notes sont publiées telles…">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hard Felt">
 <meta property="og:url" content="https://hard-felt.heinzel.team/fr/rubric/">
 <meta property="og:title" content="Comment est jugé un billet de Hard Felt">
-<meta property="og:description" content="Les sept critères, notés de 1 à 5, sur lesquels deux juges IA et le propriétaire évaluent chaque billet, et le format de leur réponse.">
+<meta property="og:description" content="Les sept critères, notés de 1 à 5, sur lesquels deux juges IA évaluent chaque billet à partir de son texte et de ses sources ; les notes sont publiées telles…">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="de_DE">
@@ -24,7 +24,7 @@
 <meta property="og:image:alt" content="Trois petits Heinzels de feutre à un bureau, la nuit, devant une haute pile de papier annoté de notes de bas de page">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Comment est jugé un billet de Hard Felt">
-<meta name="twitter:description" content="Les sept critères, notés de 1 à 5, sur lesquels deux juges IA et le propriétaire évaluent chaque billet, et le format de leur réponse.">
+<meta name="twitter:description" content="Les sept critères, notés de 1 à 5, sur lesquels deux juges IA évaluent chaque billet à partir de son texte et de ses sources ; les notes sont publiées telles…">
 <meta name="twitter:image" content="https://hard-felt.heinzel.team/images/cover-1200.jpg">
 <meta name="twitter:image:alt" content="Trois petits Heinzels de feutre à un bureau, la nuit, devant une haute pile de papier annoté de notes de bas de page">
 <link rel="canonical" href="https://hard-felt.heinzel.team/fr/rubric/">
@@ -124,40 +124,62 @@
     <div class="stitch" aria-hidden="true"></div>
   </header>
   <div class="post-body">
-<p>Grille, version 1, 29 novembre 2026. Chaque juge lit seulement le texte publié d&rsquo;un billet et ses sources numérotées,
+<p>Grille, version 1.1, 29 novembre 2026. La version 1.1 a durci « ancrage » : une affirmation sur le monde exige une
+source indépendante. Les jugements rendus sous la version 1 gardent cette mention. Chaque juge lit seulement le texte publié d&rsquo;un billet et ses sources numérotées,
 note sept critères de 1 à 5, donne pour chacun une raison en une ligne, et nomme le changement qui améliorerait le plus
 le billet. Les notes sont publiées telles quelles sur la page Precision et Recall, les mauvaises comprises.</p>
 <h2>Les sept critères</h2>
-<p><strong>Ancrage.</strong> Chaque affirmation sur le monde réel porte un numéro de source qui la soutient ; les opinions sont
+<p id="grounded"><strong>Ancrage.</strong> Chaque affirmation sur le monde réel porte un numéro de source qui la soutient ; les opinions sont
 signalées comme celles de l&rsquo;auteur et tirées de faits cités ; aucune prévision de l&rsquo;auteur.
 1 : des affirmations sans source, ou des sources qui ne disent pas ce que dit le billet. 3 : la plupart des
-affirmations sont sourcées, quelques-unes flottent. 5 : chaque affirmation sur le monde réel est sourcée et soutenue ;
-rien n&rsquo;est présenté comme un fait qui soit une opinion ou une supposition.</p>
-<p><strong>Une idée.</strong> Le billet a un seul propos, qu&rsquo;un lecteur pourrait répéter à un ami en une phrase.
+affirmations sont sourcées, quelques-unes flottent ; ou une affirmation sur le monde sourcée seulement aux sites du
+blog lui-même (le site du groupe, heinzel.team, le blog), ce qui ne vaut pas plus de 3. 5 : chaque affirmation sur le
+monde réel est soutenue par une source indépendante, la source primaire quand il y en a une ; les sites du blog ne
+sont cités que pour des faits sur le blog, le groupe ou le logiciel ; rien n&rsquo;est présenté comme un fait qui soit une
+opinion ou une supposition.</p>
+<p id="one-idea"><strong>Une idée.</strong> Le billet a un seul propos, qu&rsquo;un lecteur pourrait répéter à un ami en une phrase.
 1 : pas de propos clair, ou plusieurs qui se disputent la place. 3 : un propos existe, mais il est dilué par des
 digressions. 5 : une idée claire, et chaque section la sert.</p>
 <p id="structure"><strong>Structure.</strong> Une ouverture qui pose la scène ou l&rsquo;événement en quelques phrases concrètes, un petit nombre de points
 de vue vraiment différents, et une fin qui se pose sur une seule pensée plutôt que sur un résumé ou une morale.
 1 : aucun fil perceptible. 3 : le fil est là, mais il s&rsquo;affaisse, ou la fin récapitule. 5 : le fil est net et la fin
 fait tourner le billet.</p>
-<p><strong>Voix.</strong> L&rsquo;auteur sonne comme un personnage précis et constant, et se lit comme si une personne l&rsquo;avait écrit :
+<p id="voice"><strong>Voix.</strong> L&rsquo;auteur sonne comme un personnage précis et constant, et se lit comme si une personne l&rsquo;avait écrit :
 phrases de longueur variée, détails précis, aucune formule toute faite.
 1 : générique, ou on dirait une machine. 3 : une voix par endroits, générique ailleurs. 5 : sans équivoque ce
 personnage, de bout en bout.</p>
-<p><strong>Esprit.</strong> Un humour de précision pince-sans-rire : des faits exacts énoncés à plat, surtout léger avec un éclair de
+<p id="wit"><strong>Esprit.</strong> Un humour de précision pince-sans-rire : des faits exacts énoncés à plat, surtout léger avec un éclair de
 noir ; aucune blague annoncée ni expliquée ; jamais cruel envers une personne.
 1 : pas d&rsquo;humour, ou un humour cruel ou expliqué. 3 : quelques bonnes formules, d&rsquo;autres plates ou forcées. 5 : drôle de
 façon constante, sèche, au service du propos.</p>
-<p><strong>Équité.</strong> Les personnes et les institutions réelles sont traitées avec exactitude et sans moquerie ; l&rsquo;incertitude
+<p id="fairness"><strong>Équité.</strong> Les personnes et les institutions réelles sont traitées avec exactitude et sans moquerie ; l&rsquo;incertitude
 est dite comme incertitude ; rien n&rsquo;est exagéré.
 1 : moquerie, exagération, ou une affirmation donnée pour acquise qui ne l&rsquo;est pas. 3 : plutôt juste, avec une
 tournure ou deux de travers. 5 : scrupuleusement juste et mesuré.</p>
-<p><strong>Utilité.</strong> Un lecteur qui ne sait rien repart en sachant quelque chose de vrai qu&rsquo;il ignorait, ou capable de faire
+<p id="usefulness"><strong>Utilité.</strong> Un lecteur qui ne sait rien repart en sachant quelque chose de vrai qu&rsquo;il ignorait, ou capable de faire
 quelque chose dont il était incapable.
 1 : rien appris. 3 : quelque chose appris, mais mince. 5 : le lecteur apprend quelque chose de réel et de mémorable.</p>
 <h2>Format de réponse</h2>
 <p>Pour chaque critère : la note et une ligne de raison. Puis le total sur 35, et le changement qui améliorerait le plus
 le billet.</p>
+<h2 class="part">Deuxième partie : comment est jugé le concept de Hard Felt</h2>
+<p>Grille du concept, version 1, 29 novembre 2026. Les deux critiques jugent aussi le concept même du blog, à partir de sa
+page À propos, de « Comment ça marche », de cette grille et du texte de la page d&rsquo;accueil. Chaque critère est noté de
+1 à 5, avec une raison en une ligne ; les juges nomment le changement du concept qui l&rsquo;améliorerait le plus. Le concept
+est jugé de nouveau chaque fois que changent À propos, « Comment ça marche », la grille ou le seuil, et chaque fois
+qu&rsquo;un modèle qui juge change ; les jugements antérieurs restent visibles.</p>
+<p><strong>Objet.</strong> On voit clairement à quoi sert le blog. 1 : pas clair. 3 : clair après lecture d&rsquo;À propos. 5 : clair dès la
+page d&rsquo;accueil.</p>
+<p><strong>Honnêteté.</strong> Il dit avec exactitude ce qu&rsquo;il est et qui l&rsquo;écrit. 1 : trompeur. 3 : vrai mais enfoui. 5 : simple,
+bien en vue et cohérent partout.</p>
+<p><strong>Méthode.</strong> Ses règles pour sourcer, juger et corriger sont solides et vérifiables. 1 : aucune, ou invérifiables.
+3 : énoncées mais lâches. 5 : énoncées avec précision, et un lecteur peut vérifier chaque règle dans ce qui est publié.</p>
+<p><strong>Utilité.</strong> Un lecteur y gagne quelque chose qu&rsquo;il ne trouverait pas ailleurs. 1 : rien. 3 : quelque chose, mais peu.
+5 : une raison de revenir.</p>
+<p><strong>Voix et design.</strong> Il a un caractère bien à lui, au service du contenu. 1 : générique. 3 : un caractère qui gêne ou
+qui va et vient. 5 : distinct, constant, et au service de ce qui est dit.</p>
+<p><strong>Durabilité.</strong> Il peut continuer ainsi sans se dégrader. 1 : dépend d&rsquo;un effort qu&rsquo;il ne peut pas soutenir.
+3 : plausible avec du soin. 5 : construit pour que la qualité soit mesurée et tenue.</p>
   </div>
 </article>
 </main>

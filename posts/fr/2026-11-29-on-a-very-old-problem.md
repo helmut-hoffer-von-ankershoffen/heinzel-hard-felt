@@ -327,5 +327,5 @@ Rien. Ce billet est l'un des deux billets de lancement.
 - **Coupé.** Un paragraphe de Minimax, une blague qui convertissait le prix en bouteilles à un taux que nous ne
   pouvions pas sourcer, et la phrase « aucune version lisible par une personne n'existe encore », vraie au premier jet
   et devenue fausse le 28 novembre.
-- **Traduction.** Traduit de la version anglaise du 29 novembre 2026.
 - **Après relecture.** Un onzième tour, avec des sources primaires pour le décompte des nombres premiers, a donné 28 et 27 : moins, donc le texte ci-dessus reste tel quel.
+- **Traduction.** Traduit de la version anglaise du 29 novembre 2026.

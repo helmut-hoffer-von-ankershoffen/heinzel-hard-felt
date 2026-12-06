@@ -117,7 +117,6 @@ Nothing. This is one of the two launch posts.
 - [Wikipedia: Heinzelmännchen](https://en.wikipedia.org/wiki/Heinzelm%C3%A4nnchen): the Cologne tale, first written
   down by Ernst Weyden in 1826: the helpers did all the citizens' work at night until somebody scattered peas
   on the floor to make them slip, and they disappeared and never returned. Read on 29 November 2026.
-
 - [The band site](https://latent-heinzels.heinzel.team): the album, its date, its tracks and their lengths, the parts of
   the day and the interludes, its channels, its own words "music for deep work". Cited only for facts about the album.
 - [Heinzelmännchen](https://heinzel.team): the Heinzel software, open source.

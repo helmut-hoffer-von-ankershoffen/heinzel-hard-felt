@@ -177,4 +177,4 @@ getrennt gefunden.[[1]] Tokens Lesart, und nur Tokens: Noch nicht zu sagen, wo, 
   Zeitleiste“ zu streichen; jeder Beitrag trägt sie. Ein Prüfer verlangte in der letzten Runde eine zweite Stimme von
   außen, um sofort zu veröffentlichen; die eine Seite, die dafür gefunden wurde, ließ sich für die Prüfer nicht
   öffnen.
-- Aus der englischen Fassung vom 5. Dezember 2026 übersetzt.
+- **Übersetzung.** Aus der englischen Fassung vom 5. Dezember 2026 übersetzt.

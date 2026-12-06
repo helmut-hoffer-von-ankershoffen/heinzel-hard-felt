@@ -120,7 +120,6 @@ Nichts. Dies ist einer der beiden Startbeiträge.
 - [Wikipedia: Heinzelmännchen](https://en.wikipedia.org/wiki/Heinzelm%C3%A4nnchen): die Kölner Sage, 1826 von Ernst
   Weyden erstmals aufgeschrieben: Die Helfer erledigten nachts die ganze Arbeit der Bürger, bis jemand Erbsen auf den
   Boden streute, damit sie ausrutschten, und sie verschwanden und kehrten nie zurück. Abgerufen am 29. November 2026.
-
 - [Die Band-Seite](https://latent-heinzels.heinzel.team): das Album, sein Datum, die Titel und ihre Längen, die Teile des
   Tages und die Zwischenspiele, die Kanäle, ihre eigenen Worte „Musik für konzentriertes Arbeiten“. Nur für Fakten über
   das Album angeführt.
@@ -150,5 +149,5 @@ Nichts. Dies ist einer der beiden Startbeiträge.
 - **Gestrichen.** Helmis Abschnitt, weil Helmi in diesem Blog nicht schreibt; die Titel der fünf Teile des Tages; die
   genaue Gesamtlaufzeit des Albums, die die Band-Seite nicht als Summe nennt; und die Behauptung, ein Hobby verlängere
   das Leben, die wir nicht belegen konnten und deshalb einem Kühlschrankmagnet überlassen haben.
-- Aus der englischen Fassung vom 29. November 2026 übersetzt.
 - **Nach der Durchsicht.** Eine neunte Runde, mit dem Harness belegt durch die Seite der Software, ergab 28 und 26: weniger, also bleibt der Text oben, wie er war.
+- **Übersetzung.** Aus der englischen Fassung vom 29. November 2026 übersetzt.

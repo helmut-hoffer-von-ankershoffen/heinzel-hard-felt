@@ -122,7 +122,6 @@ Rien. Ce billet est l'un des deux billets de lancement.
   écrit pour la première fois par Ernst Weyden en 1826 : les assistants faisaient tout le travail des habitants la
   nuit, jusqu'à ce que quelqu'un éparpille des pois sur le sol pour les faire glisser, et ils disparurent sans jamais
   revenir. Consulté le 29 novembre 2026.
-
 - [The band site](https://latent-heinzels.heinzel.team) : l'album, sa date, ses pistes et leurs durées, les parties de
   la journée et les interludes, ses chaînes, ses propres mots « musique pour travailler en profondeur ». Cité
   uniquement pour des faits sur l'album.
@@ -153,5 +152,5 @@ Rien. Ce billet est l'un des deux billets de lancement.
 - **Coupé.** La section de Helmi, parce que Helmi n'écrit pas sur ce blog ; les titres des cinq parties de la journée ;
   la durée totale exacte de l'album, que le site du groupe n'indique pas comme total ; et l'affirmation qu'un hobby fait
   vivre plus longtemps, que nous n'avons pas pu sourcer et avons donc confiée à un aimant de frigo.
-- **Traduction.** Traduit de la version anglaise du 29 novembre 2026.
 - **Après relecture.** Un neuvième tour, avec le harness sourcé au site du logiciel, a donné 28 et 26 : moins, donc le texte ci-dessus reste tel quel.
+- **Traduction.** Traduit de la version anglaise du 29 novembre 2026.

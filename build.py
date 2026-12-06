@@ -1723,6 +1723,7 @@ def tl_labels_for(ctx: Ctx, keeper_size: int = 42) -> timeline.Labels:
         filter_href=lambda s: f"{pre}/timeline/tag/{s}/" if s else f"{pre}/timeline/",
         lang=ctx.lang,
         keeper=keeper(ctx, keeper_size),
+        site=SITE,
     )
 
 
@@ -2058,17 +2059,14 @@ def rubric_page(ctx: Ctx) -> str:
         title, description = meta["title"], meta["description"]
     # The page's title is its one <h1>; a part heading in the text is set as an <h2> that looks the same.
     html_body = re.sub(r"<h1>(.*?)</h1>", r'<h2 class="part">\1</h2>', render(source, ctx.lang, []))
-    names = {
-        "Grounded": "grounded",
-        "One idea": "one-idea",
-        "Structure": "structure",
-        "Voice": "voice",
-        "Wit": "wit",
-        "Fairness": "fairness",
-        "Usefulness": "usefulness",
-    }
-    for name, anchor in names.items():
-        html_body = html_body.replace(f"<p><strong>{name}.</strong>", f'<p id="{anchor}"><strong>{name}.</strong>', 1)
+    # The seven criteria are the first seven paragraphs that open with a bold name, in every language; the scores
+    # link to them by these anchors.
+    anchors = iter(("grounded", "one-idea", "structure", "voice", "wit", "fairness", "usefulness"))
+    html_body = re.sub(
+        r"<p><strong>",
+        lambda m: f'<p id="{anchor}"><strong>' if (anchor := next(anchors, "")) else m.group(0),
+        html_body,
+    )
     body = f"""{masthead(ctx, "/rubric/", home=False)}
 <main id="main">
 <article class="post">
@@ -2519,15 +2517,15 @@ def check_avatars(rel: str, text: str) -> None:
                 fail(rel, f"the portrait of {slug} is not a link (near character {m.start() - pos})")
 
 
-def redirect(rel: str, to: str) -> None:
-    """A stub at an old address that sends the reader to the new one."""
+def redirect(rel: str, to: str, ctx: Ctx) -> None:
+    """A stub at an old address that sends the reader to the new one, in the language of the page it stood for."""
     write(
         rel,
         f"""<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Moved</title>
+<html lang="{HTML_LANG[ctx.lang]}"><head><meta charset="utf-8"><title>{esc(ctx.t["moved_title"])}</title>
 <meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{SITE}{to}">
 <meta name="robots" content="noindex"></head>
-<body><p>This page has moved: <a href="{to}">{to}</a></p></body></html>
+<body><p>{esc(ctx.t["moved"])} <a href="{to}">{to}</a></p></body></html>
 """,
     )
 
@@ -2774,7 +2772,7 @@ def main() -> None:
         for a in AUTHORS.values():
             write(f"{pre}/team/{a['slug']}/index.html", author_page(ctx, a, posts))
         for old, new in MOVED:
-            redirect(f"{pre}{old}index.html", f"{pre}{new}")
+            redirect(f"{pre}{old}index.html", f"{pre}{new}", ctx)
         for name in ("privacy", "imprint"):
             write(f"{pre}/{name}/index.html", legal_page(ctx, name))
         write_tag_pages(ctx, vocabulary, posts)

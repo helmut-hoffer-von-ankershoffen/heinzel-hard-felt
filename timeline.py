@@ -316,6 +316,13 @@ class Labels:
     filter_href: Callable[[str], str] = lambda s: f"/timeline/tag/{s}/"
     lang: str = "en"
     keeper: str = ""  # the small Checkpoint, linked to the bio, at the head of the line
+    site: str = ""  # the site's address: a source that is one of our own pages is linked in the page's language
+
+    def source_href(self, url: str) -> str:
+        """A source's address: our own page in this page's language, anything else as it is."""
+        if self.lang != "en" and self.site and url.startswith(f"{self.site}/"):
+            return f"{self.site}/{self.lang}{url[len(self.site) :]}"
+        return url
 
     def keeper_item(self, css: str) -> str:
         """Checkpoint at the head of a list of events, with the line that says who keeps it."""
@@ -336,7 +343,9 @@ def event_html(e: Event, lab: Labels) -> str:
         f'<li><a class="chip tl-chip" href="{lab.filter_href(s)}" data-tag="{s}">{esc(lab.tag_name(s))}</a></li>'
         for s in e.tags
     )
-    sources = "".join(f'<li><a rel="noopener" href="{esc(s["url"])}">{esc(s["title"])}</a></li>' for s in e.sources)
+    sources = "".join(
+        f'<li><a rel="noopener" href="{esc(lab.source_href(s["url"]))}">{esc(s["title"])}</a></li>' for s in e.sources
+    )
     posts = ""
     if e.posts:
         links = "".join(f'<li><a href="{p}">{esc(title)}</a></li>' for p, title in e.posts)
@@ -446,7 +455,11 @@ def body(tl: Timeline, lab: Labels, lang: str, english_note: bool, status: str =
     t = lab.t
     count = lambda n: t["tl_events_one"] if n == 1 else t["tl_events_many"].replace("{n}", str(n))  # noqa: E731
     note = f'<p class="tl-lang-note">{esc(t["tl_translated_note"])}</p>' if english_note else ""
-    method = "".join(f"<p>{t[k]}</p>" for k in ("tl_method_1", "tl_method_2", "tl_method_3"))
+    pre = "" if lang == "en" else f"/{lang}"  # the corrections page in the reader's language
+    method = "".join(
+        f"<p>{t[k].replace('href="/corrections/"', f'href="{pre}/corrections/"')}</p>"
+        for k in ("tl_method_1", "tl_method_2", "tl_method_3")
+    )
     first, last = tl.events[0].date, tl.events[-1].date
     span = t["tl_span"].format(
         n=len(tl.events),
