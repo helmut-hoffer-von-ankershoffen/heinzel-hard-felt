@@ -237,6 +237,11 @@ at a time; starting something pauses what played and keeps its place. Its faces:
   button, back 15 s, forward 30 s, speed from 0.75× to 2×. K, J, L and the arrows work inside it; Space is never
   taken.
 
+What is fixed to the foot (the bar, the full player, the consent banner) stays above the browser's own bars: the
+page is laid out with `viewport-fit=cover` and padded with the safe-area insets, and where a phone's browser draws
+less than it lays out (Safari on iOS 26 cuts fixed content off at its bottom toolbar when its two viewports
+disagree) `listen.js` measures the difference with `visualViewport` and hands it to the stylesheet as `--vv-lift`.
+
 A part, an article or an update stops at its end; "Play the episode" plays the episode's file and names the part
 it is in (worked out from the parts' lengths in the manifest). The page is static, so a page change stops the audio;
 the bar comes back paused, one tap from going on (`localStorage`: `hardfelt-listen`, `hardfelt-listen-rate`). The

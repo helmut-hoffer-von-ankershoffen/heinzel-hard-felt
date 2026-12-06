@@ -62,6 +62,7 @@ body {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
+  min-height: 100svh;
 }
 @media (min-width: 720px) { body { font-size: 1.25rem; } }
 :lang(zh-Hans) body, body:lang(zh-Hans) { font-family: var(--serif), var(--cjk); }
@@ -562,7 +563,7 @@ main > .entries, main > .contents-head { max-width: 52rem; margin-left: auto; ma
 .colophon .fine { font-size: .64rem; letter-spacing: .1em; }
 
 /* The Analytics question, as on the band site: nothing from Google before Accept */
-.consent { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 20px; padding: 12px max(14px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left)); background: var(--paper); border-top: 1px solid var(--ink); font: 400 .86rem/1.45 var(--sans); }
+.consent { position: fixed; z-index: 30; left: 0; right: 0; bottom: var(--vv-lift, 0px); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 20px; padding: 12px max(14px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left)); background: var(--paper); border-top: 1px solid var(--ink); font: 400 .86rem/1.45 var(--sans); }
 .consent[hidden] { display: none; }
 .consent p { flex: 0 1 60ch; margin: 0; }
 .consent-choices { flex: 0 1 320px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
@@ -1212,11 +1213,14 @@ th .avatar img { --av: 32px; }
 .ep-toc button:not([data-state="idle"]) .pp .ic { color: var(--paper); }
 .ep-toc button:not([data-state="idle"]) .d { color: var(--ink); }
 
+/* Fixed to the foot, above the browser's own bars: --vv-lift (listen.js) is what the layout viewport reaches below
+   what the browser draws, 0 where the two agree. */
 /* The felt bar at the foot: the page's own hem. On a phone it is always there (idle, it offers this page's audio
    or today's episode); on a wide screen it is a strip the width of the text, there whenever something is in the
    player (playing, or paused with its place kept), also beside the page's own listen box. Above the consent banner
    while that is up. */
-.dock { position: fixed; z-index: 29; left: 0; right: 0; bottom: var(--consent-room, 0px); color: var(--band-ink); background: url(/fibre.svg) 0 0 / 240px 240px, var(--band); box-shadow: 0 -6px 16px color-mix(in srgb, #000 22%, transparent); padding: 0 max(12px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(14px, env(safe-area-inset-left, 0px)); -webkit-touch-callout: none; }
+.vv-gauge { position: fixed; left: 0; bottom: 0; width: 0; height: 0; visibility: hidden; pointer-events: none; }
+.dock { position: fixed; z-index: 29; left: 0; right: 0; bottom: calc(var(--consent-room, 0px) + var(--vv-lift, 0px)); color: var(--band-ink); background: url(/fibre.svg) 0 0 / 240px 240px, var(--band); box-shadow: 0 -6px 16px color-mix(in srgb, #000 22%, transparent); padding: 0 max(12px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(14px, env(safe-area-inset-left, 0px)); -webkit-touch-callout: none; }
 .dock[hidden] { display: none; }
 html.asking .dock { padding-bottom: 4px; }
 .dk-thread { height: 8px; margin: 7px 0 0; background: linear-gradient(to right, var(--band-ink) var(--p, 0%), color-mix(in srgb, var(--band-ink) 38%, transparent) 0); -webkit-mask: url(/stitch.svg) 0 0 / 96px 8px repeat-x; mask: url(/stitch.svg) 0 0 / 96px 8px repeat-x; }
@@ -1235,12 +1239,12 @@ html.asking .dock { padding-bottom: 4px; }
 @media (hover: hover) { .dock .gb:hover { background: color-mix(in srgb, var(--band-ink) 16%, transparent); } }
 .colophon { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + var(--dock-room, 0px)); }
 @media (min-width: 761px) {
-  .dock { left: 50%; right: auto; bottom: calc(var(--consent-room, 0px) + 14px); width: min(var(--text), calc(100% - 40px)); margin-left: calc(min(var(--text), calc(100% - 40px)) / -2); padding: 0 10px 0 14px; border-radius: 6px; box-shadow: 0 6px 22px color-mix(in srgb, #000 30%, transparent); }
+  .dock { left: 50%; right: auto; bottom: calc(var(--consent-room, 0px) + var(--vv-lift, 0px) + 14px); width: min(var(--text), calc(100% - 40px)); margin-left: calc(min(var(--text), calc(100% - 40px)) / -2); padding: 0 10px 0 14px; border-radius: 6px; box-shadow: 0 6px 22px color-mix(in srgb, #000 30%, transparent); }
   html:not(.listen-active) .dock, html.listen-open .dock { display: none; }
 }
 
 /* The full player: a sheet from the foot on a phone, in the strip's place on a wide screen */
-.sheet { position: fixed; z-index: 31; inset: auto 0 0 0; width: 100%; max-width: none; max-height: 100dvh; margin: 0; padding: 4px max(14px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px)); overflow: auto; color: var(--ink); background: var(--paper-tex) 0 0 / 300px 300px, var(--paper); border: 0; border-top: 2px solid var(--ink); border-radius: 16px 16px 0 0; box-shadow: 0 -10px 30px color-mix(in srgb, #000 30%, transparent); -webkit-touch-callout: none; }
+.sheet { position: fixed; z-index: 31; inset: auto 0 var(--vv-lift, 0px) 0; width: 100%; max-width: none; max-height: calc(100dvh - var(--vv-lift, 0px)); margin: 0; padding: 4px max(14px, env(safe-area-inset-right, 0px)) calc(12px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px)); overflow: auto; color: var(--ink); background: var(--paper-tex) 0 0 / 300px 300px, var(--paper); border: 0; border-top: 2px solid var(--ink); border-radius: 16px 16px 0 0; box-shadow: 0 -10px 30px color-mix(in srgb, #000 30%, transparent); -webkit-touch-callout: none; }
 .sheet:not([open]) { display: none; }
 .sheet::backdrop { background: color-mix(in srgb, var(--band) 45%, transparent); }
 .sheet-in { max-width: var(--text); margin: 0 auto; }
@@ -1275,7 +1279,7 @@ html.asking .dock { padding-bottom: 4px; }
 .sheet-foot > a { display: inline-flex; align-items: center; min-height: 48px; white-space: nowrap; font: 600 .66rem var(--sans); letter-spacing: .12em; text-transform: uppercase; }
 .sheet-foot span a { display: inline-block; padding: 14px 0; }
 @media (min-width: 761px) {
-  .sheet { inset: auto auto calc(var(--consent-room, 0px) + 14px) 50%; width: min(calc(var(--text) + 32px), calc(100% - 40px)); margin-left: calc(min(calc(var(--text) + 32px), calc(100% - 40px)) / -2); padding: 4px 16px 6px; border: 1px solid var(--ink); border-radius: 6px; box-shadow: 0 8px 30px color-mix(in srgb, #000 35%, transparent); }
+  .sheet { inset: auto auto calc(var(--consent-room, 0px) + var(--vv-lift, 0px) + 14px) 50%; width: min(calc(var(--text) + 32px), calc(100% - 40px)); margin-left: calc(min(calc(var(--text) + 32px), calc(100% - 40px)) / -2); padding: 4px 16px 6px; border: 1px solid var(--ink); border-radius: 6px; box-shadow: 0 8px 30px color-mix(in srgb, #000 35%, transparent); }
 }
 @media (prefers-reduced-motion: reduce) {
   .fb, .otto-say { transition: none; }

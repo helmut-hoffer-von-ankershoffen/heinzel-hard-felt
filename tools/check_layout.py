@@ -15,7 +15,9 @@ The audio is not in this repository, so the server here stands in for /audio/ wi
 With it the player's sweep runs on a phone layout (390 px, touch) in Chromium and WebKit, light and dark, and on a
 wide screen: every teaser's tag plays in place, one thing plays at a time, the bar's states, the full player as a
 dialog, speed and place remembered across pages, a part stopping at its end, 48 px targets, text contrast of 4.5,
-no console errors under the site's CSP, and nothing to press with JavaScript off.
+no console errors under the site's CSP, and nothing to press with JavaScript off. On an iPhone in WebKit and a
+phone in Chromium nothing fixed to the foot reaches below what the browser draws, also when the visual viewport is
+shorter than the layout viewport.
 """
 
 from __future__ import annotations
@@ -506,6 +508,98 @@ def stuck(error: BaseException) -> str:
     return f"line {lines[-1]}" if lines else "an unknown line"
 
 
+# In the page: what is fixed to the foot and shows, with its bottom edge and the bottom of what the browser draws.
+FOOT = """() => {
+  const view = window.visualViewport, drawn = view.offsetTop + view.height;
+  const out = {drawn, lift: getComputedStyle(document.documentElement).getPropertyValue('--vv-lift').trim(), low: [], odd: []};
+  for (const el of document.querySelectorAll('.dock, .consent, dialog.sheet[open], .dk-play, .dk-main, .pl-play')) {
+    const r = el.getBoundingClientRect();
+    if (r.width > 0 && r.height > 0 && r.bottom > drawn + 0.5) out.low.push(el.className + ' ' + Math.round(r.bottom - drawn));
+  }
+  // Fixed means fixed to the viewport only while no ancestor makes itself the containing block.
+  const dock = document.querySelector('.dock');
+  if (dock.parentElement !== document.body) out.odd.push('the bar is not a child of body');
+  for (const el of [document.body, document.documentElement]) {
+    const cs = getComputedStyle(el);
+    for (const name of ['transform', 'filter', 'backdropFilter', 'perspective', 'contain', 'willChange', 'containerType']) {
+      if (cs[name] && !['none', 'auto', 'normal'].includes(cs[name])) out.odd.push(el.tagName + ' ' + name + ' ' + cs[name]);
+    }
+  }
+  return out;
+}"""
+# Before the page's scripts: a visual viewport the test can make shorter than the layout viewport, as a phone's
+# browser does when it draws less than it lays out (window.__short pixels less), zoomed (__scale) or not.
+SHORT_VIEW = """(() => {
+  const real = window.visualViewport, fake = new EventTarget();
+  window.__short = 0; window.__scale = 1;
+  for (const name of ['offsetLeft', 'offsetTop', 'pageLeft', 'pageTop', 'width']) Object.defineProperty(fake, name, {get: () => real[name]});
+  Object.defineProperty(fake, 'height', {get: () => real.height - window.__short});
+  Object.defineProperty(fake, 'scale', {get: () => window.__scale});
+  Object.defineProperty(window, 'visualViewport', {get: () => fake, configurable: true});
+  window.__view = (short, scale) => { window.__short = short; window.__scale = scale || 1; fake.dispatchEvent(new Event('resize')); };
+})()"""
+LIFT = "() => getComputedStyle(document.documentElement).getPropertyValue('--vv-lift').trim()"
+
+
+def listen_foot(pw: Playwright, base: str, say: Callable[[str], None]) -> None:
+    """The bar, the full player and the consent banner stay above the browser's own bars.
+
+    On an iPhone in WebKit and a phone in Chromium: nothing fixed to the foot reaches below what the browser draws,
+    idle, playing and with the full player open, and nothing makes the bar's "fixed" mean anything but the viewport.
+    Then with a visual viewport 37 px shorter than the layout viewport (Safari on iOS 26 cutting fixed content off
+    at its bottom toolbar): everything is raised by those 37 px, and not while zoomed in or with a keyboard up.
+    """
+    for engine, device in (("webkit", "iPhone 15 Pro"), ("chromium", "Pixel 7")):
+        browser = getattr(pw, engine).launch()
+        for short in (False, True):
+            where = f"foot {engine} {device}{', a short visual viewport' if short else ''}"
+            ctx = browser.new_context(**pw.devices[device])
+            if short:
+                ctx.add_init_script(SHORT_VIEW)
+            page = ctx.new_page()
+            page.set_default_timeout(15000)
+            page.on("pageerror", lambda e, where=where: say(f"{where}: script error: {str(e)[:200]}"))
+
+            def check(when: str, lift: str, page: Page = page, where: str = where, *, left: bool = False) -> None:
+                page.wait_for_function(f"() => ({LIFT})() === {json.dumps(lift)}")
+                page.wait_for_timeout(100)
+                foot = page.evaluate(FOOT)
+                for low in [] if left else foot["low"]:
+                    say(f"{where}, {when}: below what the browser draws: {low}")
+                for odd in foot["odd"]:
+                    say(f"{where}, {when}: {odd}")
+
+            try:
+                page.goto(base + "/", wait_until="load")
+                page.wait_for_selector(".dock:not([hidden])")
+                if short:
+                    page.evaluate("window.__view(37)")
+                lift = "37px" if short else "0px"
+                check("idle, with the consent banner", lift)
+                page.locator(".consent button").last.tap()
+                page.wait_for_selector(".consent", state="hidden")
+                check("idle", lift)
+                page.locator("[data-listen-tag='worry-or-sweep'] .otto-tag").tap()
+                page.wait_for_function(PLAYING)
+                page.evaluate("window.scrollTo(0, 600)")
+                check("playing, scrolled", lift)
+                page.locator(".dk-main").tap()
+                page.wait_for_selector("dialog.sheet[open]")
+                check("the full player", lift)
+                page.keyboard.press("Escape")
+                if short:
+                    page.evaluate("window.__view(37, 2)")
+                    check("zoomed in", "0px", left=True)  # the visual viewport is then a part of the page: left alone
+                    page.evaluate("window.__view(300)")
+                    check("a keyboard up", "0px", left=True)
+                    page.evaluate("window.__view(0)")
+                    check("the viewports agree again", "0px")
+            except PlaywrightError as error:
+                say(f"{where}: stuck at {stuck(error)}: {str(error).splitlines()[0][:200]}")
+            ctx.close()
+        browser.close()
+
+
 def listen_sweep(pw: Playwright, base: str) -> int:
     """The player in Chromium and WebKit on a phone, light and dark, in every language, then wide and without JS."""
     problems: list[str] = []
@@ -560,6 +654,7 @@ def listen_sweep(pw: Playwright, base: str) -> int:
             problems.append(f"listen without JavaScript: a control shows on {url}")
     ctx.close()
     browser.close()
+    listen_foot(pw, base, problems.append)
     for problem in problems:
         sys.stdout.write(problem + "\n")
     sys.stdout.write(f"listen: the player's sweep, {len(problems)} problems\n")

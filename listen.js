@@ -98,6 +98,35 @@
   function text(node, value) {
     if (node.textContent !== value) node.textContent = value;
   }
+  // ----- above the browser's own bars -----
+  // What is fixed to the foot is laid out against the layout viewport. A phone's browser can draw less than that
+  // (Safari on iOS 26 cuts fixed content off at its bottom toolbar when the two disagree), and then the bar's
+  // controls are out of sight. The visual viewport says what is drawn: whatever the layout viewport reaches below
+  // it is handed to the stylesheet as --vv-lift, which raises the bar, the full player and the consent banner.
+  // Nothing while zoomed in (the visual viewport is then a part of the page) or while a keyboard is up.
+  var gauge = document.body.appendChild(el("i", "vv-gauge"));
+  var lifting = 0;
+  function lift() {
+    lifting = 0;
+    var view = window.visualViewport, gap = 0;
+    if (view && Math.abs(view.scale - 1) < 0.01) {
+      gap = Math.round(gauge.getBoundingClientRect().bottom - (view.offsetTop + view.height));
+      if (gap < 2 || gap > 160) gap = 0;
+    }
+    set(root, "--vv-lift", gap + "px");
+  }
+  function relift() {
+    if (!lifting) lifting = window.requestAnimationFrame ? window.requestAnimationFrame(lift) : window.setTimeout(lift, 50);
+  }
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", relift);
+    window.visualViewport.addEventListener("scroll", relift);
+  }
+  window.addEventListener("resize", relift);
+  window.addEventListener("orientationchange", relift);
+  window.addEventListener("pageshow", relift);
+  lift();
+
   function attr(node, name, value) {
     if (value === null) node.removeAttribute(name);
     else if (node.getAttribute(name) !== value) node.setAttribute(name, value);
