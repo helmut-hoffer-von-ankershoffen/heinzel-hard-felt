@@ -1310,7 +1310,7 @@ def front_sweep(pw: Playwright, base: str) -> int:
 # language links and the theme switch, has touch-sized targets, does not wrap and never meets what is fixed to the foot.
 BAR = """(mobile) => {
   const out = [];
-  const bar = document.querySelector(mobile ? '.topbar-tools' : '.topbar');
+  const bar = document.querySelector(innerWidth < 600 ? '.sitebar' : mobile ? '.topbar-tools' : '.topbar'); // a phone's stuck line is the navigation
   const tools = document.querySelector('.topbar-tools');
   const langs = [...document.querySelectorAll('.topbar-tools .langs a')];
   const toggle = document.querySelector('.topbar-tools .theme-switch');
@@ -1325,6 +1325,7 @@ BAR = """(mobile) => {
   if (document.documentElement.scrollHeight > innerHeight + 400) {
     if (short ? top >= 0 : top !== 0) out.push((short ? 'short window: the bar should scroll away, top ' : 'the bar left the top: ') + top);
   }
+  if (innerWidth < 600 && innerHeight > 520 && bar.getBoundingClientRect().height < 43.5) out.push('the stuck navigation is under 44px: ' + bar.getBoundingClientRect().height);
   const need = mobile ? 44 : 40;
   for (const el of [...langs, toggle]) {
     if (!el) continue;
@@ -1408,7 +1409,7 @@ def bar_sweep(pw: Playwright, base: str, urls: list[str]) -> int:
     browser = pw.chromium.launch()
     try:
         for theme in THEMES:
-            for width, height in ((390, 844), (1280, 800), (844, 390)):
+            for width, height in ((390, 844), (430, 932), (1280, 800), (844, 390)):
                 ctx = browser.new_context(viewport={"width": width, "height": height}, has_touch=width < 700)
                 ctx.add_init_script(f"try {{ localStorage.setItem('hardfelt-theme', {json.dumps(theme)}) }} catch {{}}")
                 page = ctx.new_page()
@@ -1427,7 +1428,7 @@ def bar_sweep(pw: Playwright, base: str, urls: list[str]) -> int:
                         page.wait_for_timeout(60)
                         got = page.evaluate(
                             "() => { const id = location.hash.slice(1); const e = id && document.getElementById(id);"
-                            " const bar = document.querySelector('.topbar-tools'); const b = bar.getBoundingClientRect();"
+                            " const bar = document.querySelector(innerWidth < 600 ? '.sitebar' : '.topbar-tools'); const b = bar.getBoundingClientRect();"
                             " return [e ? e.getBoundingClientRect().top : null, b.bottom,"
                             " getComputedStyle(bar).position]; }"
                         )

@@ -541,11 +541,11 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
       {f'<div class="hero-row">{hero_listen(ctx)}{doom_chip(ctx)}</div>' if home else ""}
     </div>
   </div>
-  <div class="sitebar">
-    <nav class="sitenav" aria-label="{esc(t["nav_label"])}">{nav}</nav>
-  </div>
-  <div class="stitch" aria-hidden="true"></div>
-</header>"""
+</header>
+<div class="sitebar">
+  <nav class="sitenav" aria-label="{esc(t["nav_label"])}">{nav}</nav>
+</div>
+<div class="stitch-row"><div class="stitch" aria-hidden="true"></div></div>"""
 
 
 @dataclass

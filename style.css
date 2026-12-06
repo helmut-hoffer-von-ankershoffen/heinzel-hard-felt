@@ -66,7 +66,7 @@ body {
 }
 @media (min-width: 720px) { body { font-size: 1.25rem; } }
 :lang(zh-Hans) body, body:lang(zh-Hans) { font-family: var(--serif), var(--cjk); }
-.masthead, main { width: 100%; max-width: calc(var(--stage) + 40px); margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+.masthead, .sitebar, .stitch-row, main { width: 100%; max-width: calc(var(--stage) + 40px); margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
 main { flex: 1 0 auto; padding-top: 36px; padding-bottom: 80px; }
 .felt-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
@@ -127,7 +127,7 @@ html { scroll-padding-top: calc(var(--topbar-h) + 8px); }
 @media (max-height: 520px) {
   :root { --topbar-h: 0px; }
   html { scroll-padding-top: 0; }
-  .topbar, .topbar-tools { position: static; box-shadow: none; }
+  .topbar, .topbar-tools, .sitebar { position: static; box-shadow: none; }
 }
 :lang(zh-Hans) .greeting { font-style: normal; }
 .mast { display: grid; grid-template-columns: 11.5rem minmax(0, 1fr); gap: 30px; align-items: center; padding: 30px 0 22px; }
@@ -149,6 +149,7 @@ html { scroll-padding-top: calc(var(--topbar-h) + 8px); }
 .masthead-inner .cover::after { inset: 1px; }
 .masthead-inner .wordmark { max-width: 15rem; }
 .masthead-inner .experiment { margin-bottom: 6px; }
+.stitch-row { padding-bottom: 0; }
 .sitebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 4px 18px; padding: 4px 0 6px; }
 .sitenav { display: flex; flex-wrap: wrap; gap: 0 4px; }
 .sitenav a { font: 600 .7rem var(--sans); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: 9px 8px 8px; color: var(--ink); }
@@ -725,7 +726,7 @@ html.asking body { padding-bottom: calc(var(--consent-room, 0px) + 20px); }
 .is-filtered .tl-count { display: none; }
 .tl-events { list-style: none; margin: 0; padding: 0 0 0 30px; position: relative; }
 .tl-events::before { content: ""; position: absolute; left: 9px; top: 4px; bottom: 4px; border-left: 2px dashed color-mix(in srgb, var(--felt) 70%, transparent); }
-.tl-event { position: relative; display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: 2px 18px; padding: 10px 30px 10px 0; border-radius: 3px; scroll-margin-top: 90px; }
+.tl-event { position: relative; display: grid; grid-template-columns: 6.2rem minmax(0, 1fr); gap: 2px 18px; padding: 10px 30px 10px 0; border-radius: 3px; scroll-margin-top: 140px; }
 .tl-event::before {
   content: ""; position: absolute; left: -27px; top: 17px; width: 14px; height: 14px; border-radius: 50%;
   background: var(--fibre) 0 0 / 120px 120px, var(--felt); box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 25%, transparent);
@@ -1424,7 +1425,11 @@ html.asking .dock { padding-bottom: 4px; }
   .masthead-home .experiment { margin-bottom: 4px; }
   .purpose { margin-top: 2px; }
   .purpose strong { margin-bottom: .15em; }
-  .sitebar { padding: 0 0 2px; }
+  /* The navigation is the one line that stays at the top of a phone once the reader has scrolled past it (the
+     language and the theme scroll away with the greeting); sticky on the real nav, no script. */
+  .topbar-tools { position: static; box-shadow: none; }
+  .sitebar { position: sticky; top: 0; z-index: 25; min-height: var(--tool); padding: 0 var(--gutter-r) 0 var(--gutter-l); background: var(--paper-tex) 0 0 / 300px 300px, var(--paper); box-shadow: 0 6px 10px -10px color-mix(in srgb, var(--ink) 40%, transparent); }
+  .tl-scrub { top: var(--topbar-h); }
   .sitenav { display: flex; flex-wrap: nowrap; gap: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
   .sitenav::-webkit-scrollbar { display: none; }
   .sitenav { margin-inline: -10px; padding-inline: 10px; max-width: none; }
