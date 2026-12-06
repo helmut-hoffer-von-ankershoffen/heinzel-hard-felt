@@ -1758,8 +1758,6 @@ def post_page(ctx: Ctx, p: Post) -> str:
   </div>
   {frame_box(ctx, v, "k_remember", "frame remember")}
   {author_card(ctx, p)}
-  {scores.box(CARD, p.slug, labels(ctx), ctx.lang)}
-  {meter_box(ctx, p)}
   <footer class="endmatter">
     {frame_box(ctx, v, "k_terms", "frame terms")}
     {frame_box(ctx, v, "k_previously", "frame previously")}
@@ -1767,6 +1765,8 @@ def post_page(ctx: Ctx, p: Post) -> str:
     {sources}
     {made}
   </footer>
+  {scores.box(CARD, p.slug, labels(ctx), ctx.lang)}
+  {meter_box(ctx, p)}
   <p class="back"><a href="{prefix(ctx.lang)}/">{esc(ctx.t["all_posts"])}</a></p>
 </article>
 </main>"""

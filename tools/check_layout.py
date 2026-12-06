@@ -267,6 +267,33 @@ def usage_fixture(lang: str) -> tuple[str, int]:
     return meter.phase_table([entry], strings, lang), len(phases)
 
 
+ORDER = (".post-body", ".endmatter .terms", ".endmatter .previously", ".endmatter .timeline", ".endmatter .sources", ".post > .box", ".post > .meter-box")
+
+
+def order_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:
+    """On every article, in every language: the body, terms, previously, timeline entries, sources, the box, the meter, in that order."""
+    posts = sorted(p.stem[11:] for p in (ROOT / "posts").glob("*.md"))
+    browser = pw.chromium.launch()
+    page = browser.new_page()
+    problems = 0
+    script = (
+        "sels => sels.map(s => { const e = document.querySelector(s); "
+        "return e ? e.getBoundingClientRect().top + scrollY : null; })"
+    )
+    for lang in langs:
+        for post in posts:
+            url = f"{lang}/{post}/"
+            page.goto(base + url, wait_until="domcontentloaded")
+            tops = page.evaluate(script, list(ORDER))
+            missing = [s for s, t in zip(ORDER, tops, strict=True) if t is None and s != ".endmatter .previously"]
+            seen = [t for t in tops if t is not None]
+            if missing or seen != sorted(seen):
+                problems += 1
+                sys.stdout.write(f"{url}: block order wrong or block missing: {missing or tops}\n")
+    browser.close()
+    return problems
+
+
 def usage_sweep(pw: Playwright, base: str, langs: tuple[str, ...], themes: tuple[str, ...]) -> tuple[int, int]:
     """The usage box with four model ids in a cell, on an article in each language: the views checked, the problems."""
     posts = sorted(p.stem[11:] for p in (ROOT / "posts").glob("*.md"))
@@ -784,6 +811,8 @@ def main() -> int:
         with sync_playwright() as pw:
             if not (args.only or args.lang or args.quick):
                 errors += listen_sweep(pw, base)
+            if not args.listen:
+                errors += order_sweep(pw, base, langs)
             if not (args.only or args.listen):
                 errors += usage_sweep(pw, base, langs, themes)[1]
             browser = pw.chromium.launch()
