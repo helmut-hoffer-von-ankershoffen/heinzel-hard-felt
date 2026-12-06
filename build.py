@@ -507,7 +507,18 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
         ("/about/", t["about"]),
     ]
     current = ' aria-current="page"'
-    nav = "".join(f'<a href="{pre}{href}"{current if href == rest else ""}>{esc(label)}</a>' for href, label in links)
+    short = {
+        "/": t["nav_s_latest"],
+        "/worry-or-sweep/": t["nav_s_worry"],
+        "/timeline/": t["nav_s_timeline"],
+        "/precision-and-recall/": t["nav_s_pr"],
+        "/about/": t["nav_s_about"],
+    }  # on a phone the labels are shorter, so five fit one row (Listen is left out there)
+    nav = "".join(
+        f'<a href="{pre}{href}"{current if href == rest else ""}'
+        + (f' data-short="{esc(short[href])}"><span>{esc(label)}</span></a>' if href in short else f">{esc(label)}</a>")
+        for href, label in links
+    )
     return f"""<div class="topbar">
   <p class="greeting">{esc(t["signoff"])}</p>
   <div class="topbar-tools">
@@ -526,7 +537,7 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
       <a class="experiment chip" href="{pre}/about/">{esc(t["experiment"])}</a>
       <{tag} class="masthead-title"><a href="{pre}/">{WORDMARK}</a></{tag}>
       {purpose}
-      {hero_listen(ctx) if home else ""}
+      {f'<div class="hero-row">{hero_listen(ctx)}{doom_chip(ctx)}</div>' if home else ""}
     </div>
   </div>
   <div class="sitebar">
@@ -1294,6 +1305,24 @@ def doom_teaser(ctx: Ctx) -> str:
   <span class="teaser-line">{esc(doom_reading(ctx, ed))}</span>
   <a class="teaser-what" href="{pre}/p-doom/">{esc(ctx.t["doom_what"])}</a></p>
 </div>"""
+
+
+def doom_chip(ctx: Ctx) -> str:
+    """The p(doom) label for a phone, slim: the crab, the number and a tiny dial on one line; the whole chip links to
+    the explanation, and the sentence under the big label is its title. Hidden above 600 px."""
+    if not WOS:
+        return ""
+    ed = max(WOS, key=lambda e: e["date"])
+    v = doom.value(ed)
+    reading = doom_reading(ctx, ed)
+    label = f"p(doom) {round(v * 100)}%: {reading}"
+    return (
+        f'<a class="doom-chip doom-{doom.band(v)}" href="{prefix(ctx.lang)}/p-doom/" title="{esc(reading)}" '
+        f'aria-label="{esc(label)}"><picture class="avatar crab-avatar"><source type="image/webp" '
+        f'srcset="/images/crab-240.webp"><img src="/images/crab-240.jpg" width="24" height="24" alt="" '
+        f'loading="lazy"></picture><span class="doom-name">p(doom)</span> <span class="doom-num">{round(v * 100)}%</span>'
+        f'{doom.dial(ed, "", mini=True, gid="doom-arc-chip")}</a>'
+    )
 
 
 def doom_page(ctx: Ctx) -> str:

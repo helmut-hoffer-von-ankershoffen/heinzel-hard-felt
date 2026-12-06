@@ -65,15 +65,15 @@ GRADIENT = (
 )
 
 
-def dial(edition: dict[str, object], label: str, *, mini: bool = False) -> str:
+def dial(edition: dict[str, object], label: str, *, mini: bool = False, gid: str = "") -> str:
     """The felt dial: a dyed half circle, ticks at 0, 25, 50, 75 and 100, a sun and a skull, one needle."""
     w, h = (120, 70) if mini else (320, 190)
     cx, cy, r = w / 2, h - (10 if mini else 26), (w / 2) - (14 if mini else 34)
     p = value(edition)
-    gid = "doom-arc-mini" if mini else "doom-arc"
+    gid = gid or ("doom-arc-mini" if mini else "doom-arc")
     svg = (
-        f'<svg class="dial dial-{band(p)}{" dial-mini" if mini else ""}" viewBox="0 0 {w} {h}" role="img" '
-        f'aria-label="{esc(label)}">'
+        f'<svg class="dial dial-{band(p)}{" dial-mini" if mini else ""}" viewBox="0 0 {w} {h}" '
+        + (f'role="img" aria-label="{esc(label)}">' if label else 'aria-hidden="true">')
     )
     out = [svg, GRADIENT.format(gid=gid)]
     x0, y0 = _point(cx, cy, r, 0)

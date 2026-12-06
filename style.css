@@ -1399,3 +1399,38 @@ html.asking .dock { padding-bottom: 4px; }
 .byline-link { min-height: 48px; gap: 10px; }
 .entry-by .entry-author, .entry-by .byline { font: 400 1.05rem/1.2 var(--serif); font-variant-caps: small-caps; letter-spacing: .04em; text-transform: none; }
 :lang(zh-Hans) .entry-by .entry-author, :lang(zh-Hans) .entry-by .byline { font-variant-caps: normal; }
+
+/* A phone's front page, above the fold: p(doom) as a slim chip beside Otto's tag, the title tucked under the top bar,
+   the navigation in one row (Listen is the bar's and the hero tag's on a phone, the nav's from 600 px). */
+.doom-chip { display: none; }
+@media (max-width: 599px) {
+  .masthead-home .mast .doom-teaser { display: none; }
+  .hero-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 6px; }
+  .masthead-home .hero-row .otto-hero { margin: 0; }
+  .doom-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-left: auto; padding: 0 10px 0 6px; color: var(--label-ink); text-decoration: none; background: var(--fibre) 0 0 / 240px 240px, var(--label); border: 1px dashed color-mix(in srgb, var(--label-ink) 45%, transparent); border-radius: 4px; }
+  .doom-chip { position: relative; gap: 4px; padding: 0 8px 0 5px; }
+  .doom-chip .crab-avatar img { display: block; width: 24px; height: 24px; border-radius: 50%; }
+  .hero-row .otto-say { gap: 5px; margin-left: 7px; padding: 6px 10px 6px 9px; }
+  .hero-row .otto-say b { letter-spacing: .04em; }
+  .doom-chip .doom-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* in the label and the title: the dial and the crab say what it is */
+  .doom-chip .doom-num { font: 700 .86rem var(--sans); }
+  .doom-chip .dial { width: 26px; height: auto; }
+  .mast, .masthead-home .mast { padding: 8px 0 4px; gap: 6px 14px; }
+  .masthead-home .experiment { margin-bottom: 4px; }
+  .purpose { margin-top: 2px; }
+  .purpose strong { margin-bottom: .15em; }
+  .sitebar { padding: 0 0 2px; }
+  .sitenav { display: flex; flex-wrap: nowrap; gap: 0; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .sitenav::-webkit-scrollbar { display: none; }
+  .sitenav { margin-inline: -10px; padding-inline: 10px; max-width: none; }
+  .sitenav a { flex: none; font-size: .6rem; letter-spacing: .01em; padding: 17px 3px 16px; white-space: nowrap; }
+  .sitenav a:first-child { padding-left: 0; }
+  .sitenav a:nth-last-child(2) { padding-right: 0; }
+  .sitenav a[href$="/listen/"] { display: none; }
+  .sitenav a[data-short] span { display: none; }
+  .sitenav a[data-short]::after { content: attr(data-short); }
+}
+@media (max-width: 390px) { .sitenav a { letter-spacing: 0; padding-inline: 2px; } .sitenav a:first-child { padding-left: 0; } .sitenav a:nth-last-child(2) { padding-right: 0; } }
+@media (max-width: 340px) {
+  .sitenav { -webkit-mask: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+}

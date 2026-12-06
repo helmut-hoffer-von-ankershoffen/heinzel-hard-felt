@@ -1542,22 +1542,39 @@ def declutter_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:  
             if page.locator(".cc-btn").get_attribute("aria-pressed") != "true":
                 problems.append(f"{lang}/ part tag: the captions are not on")
             ctx.close()
-            # 320 wide: the nav in two rows with Listen in it, every tag's words on one line.
-            ctx = new(True, 320)
-            page = ctx.new_page()
-            page.set_default_timeout(15000)
-            for path in DECLUTTER_PAGES[:5]:
-                page.goto(f"{base}{lang}{path}", wait_until="load")
-                page.wait_for_selector(".dock:not([hidden])", state="attached")
-                page.wait_for_timeout(200)
-                rows = page.evaluate("[...new Set([...document.querySelectorAll('nav.sitenav a')].map(a => Math.round(a.getBoundingClientRect().top / 10)))].length")
-                names = page.evaluate("[...document.querySelectorAll('nav.sitenav a')].map(a => a.textContent.trim())")
-                if rows > 2 or i18n[code]["listen_title"] not in names:
-                    problems.append(f"{lang}{path} 320: the nav is {rows} rows or lacks {i18n[code]['listen_title']}: {names}")
-                for p in page.evaluate(DECLUTTER_PROBE, [f"{lang}{path}", code, True]):
-                    if "wraps" in p or "off the screen" in p:
-                        problems.append(f"{lang}{path} 320: {p}")
-            ctx.close()
+            # Phone nav: one row at 375 and 390 without Listen; 320 scrolls sideways; 600 and up has Listen; on
+            # the phone home the tag and the p(doom) chip share a row at 390.
+            for width in (320, 375, 390, 600):
+                ctx = new(True, width)
+                page = ctx.new_page()
+                page.set_default_timeout(15000)
+                for path in DECLUTTER_PAGES[:5] if width == 320 else ("/",):
+                    page.goto(f"{base}{lang}{path}", wait_until="load")
+                    page.wait_for_selector(".dock:not([hidden])", state="attached")
+                    page.wait_for_timeout(200)
+                    info = page.evaluate("""() => { const as = [...document.querySelectorAll('nav.sitenav a')];
+                        const vis = as.filter(a => a.getBoundingClientRect().width > 0);
+                        const nav = document.querySelector('nav.sitenav');
+                        return {rows: new Set(vis.map(a => Math.round(a.getBoundingClientRect().top / 10))).size,
+                                listen: vis.some(a => (a.getAttribute('href') || '').endsWith('/listen/')),
+                                scrolls: Math.max(...vis.map(a => a.getBoundingClientRect().right)) > nav.getBoundingClientRect().right}; }""")
+                    where = f"{lang}{path} {width}"
+                    if width < 600 and (info["rows"] != 1 or info["listen"]):
+                        problems.append(f"{where}: the phone nav is {info['rows']} rows or shows Listen")
+                    if width == 600 and not info["listen"]:
+                        problems.append(f"{where}: the nav lacks Listen")
+                    if width in (375, 390) and info["scrolls"]:
+                        problems.append(f"{where}: the nav needs sideways scroll")
+                    if width == 390 and path == "/":
+                        same = page.evaluate("""() => { const t = document.querySelector('.hero-row .otto-tag'), c = document.querySelector('.hero-row > :not(.otto-slot)');
+                            if (!t || !c) return null; const a = t.getBoundingClientRect(), b = c.getBoundingClientRect();
+                            return Math.abs(a.top + a.height / 2 - (b.top + b.height / 2)) < 12; }""")
+                        if not same:
+                            problems.append(f"{where}: the tag and the p(doom) chip are not on one row ({same})")
+                    for p in page.evaluate(DECLUTTER_PROBE, [f"{lang}{path}", code, True]):
+                        if width == 320 and ("wraps" in p or "off the screen" in p):
+                            problems.append(f"{where}: {p}")
+                ctx.close()
     except PlaywrightError as error:
         problems.append(f"declutter sweep stuck: {str(error).splitlines()[0][:200]}")
     browser.close()
