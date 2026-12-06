@@ -9,6 +9,9 @@ on:
 permissions:
   contents: read
 
+env:
+  PYTHONDONTWRITEBYTECODE: "1" # the build must leave nothing behind but the built files
+
 concurrency:
   group: languages-${{ github.ref }}
   cancel-in-progress: true
