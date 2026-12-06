@@ -1044,7 +1044,7 @@
       // stays kept. A place inside this page's piece is the same bar as everywhere: the piece, to resume.
       var slots = document.querySelectorAll("[data-listen-tag]");
       var own = slots.length === 1 ? find(editions, slots[0].dataset.listenTag, slots[0].dataset.listenDate) : null;
-      if (own && !within(own)) {
+      if (own && phone.matches && !within(own)) { // a wide screen has no bar to offer it on a fresh load
         cur = own;
         pos[own] = 0;
         lent = true;

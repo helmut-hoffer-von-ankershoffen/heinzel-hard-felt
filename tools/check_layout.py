@@ -317,7 +317,7 @@ def own_piece_sweep(pw: Playwright, base: str) -> int:
     """On an article page the bar offers that article, whatever was heard last elsewhere (one tap on play)."""
     posts = sorted(p.stem[11:] for p in (ROOT / "posts").glob("*.md"))
     browser = pw.chromium.launch()
-    page = browser.new_page()
+    page = browser.new_page(viewport={"width": 390, "height": 800})  # a phone: a wide screen's fresh load shows no bar
     # Before every page's scripts: a page that is left writes what it keeps, so a place set from a page would be lost.
     page.add_init_script("try { localStorage.setItem('hardfelt-listen', JSON.stringify({key: '2026-11-29/worry-or-sweep', t: 30, o: 1})) } catch {}")
     problems = 0
