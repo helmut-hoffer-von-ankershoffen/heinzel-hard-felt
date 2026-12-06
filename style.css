@@ -1328,3 +1328,30 @@ html.asking .dock { padding-bottom: 4px; }
   .fb[data-state="loading"]::after, .ringbtn[data-state="loading"] .badge::after, .ep-toc button[data-state="loading"] .pp::after, .otto-tag[data-state="loading"] b::before { animation: none; }
 }
 @media print { .dock, .sheet, .otto-slot, .listen-box { display: none; } }
+
+/* The front page's hero: Otto's tag beside the update line (under it on a phone); the change list at the foot */
+.masthead-home .updated { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
+.masthead-home .updated-line { flex: 1 1 18rem; }
+.masthead-home .updated .otto-slot { flex: none; margin: 0; }
+.updated-foot { margin-top: 44px; padding-top: 18px; border-top: 1px dotted var(--rule); }
+.updated-foot .updated-more { font-size: .8rem; }
+.updated-foot .updated-more summary { padding: 12px 0; }
+
+/* The front page's panels on a wide screen: the box as a band (picture, numbers and chart, the critics' words),
+   Letters and Corrections side by side under it. Below 1000px the single narrow column stays as it was. */
+@media (min-width: 1000px) {
+  .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .panels .box-front { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(16rem, 1fr) minmax(0, 2.2fr); grid-template-rows: auto auto 1fr auto auto auto auto; column-gap: 40px; align-items: start; padding: 22px 26px 18px; }
+  .box-front > * { min-width: 0; }
+  .box-front .box-picture { grid-column: 1; grid-row: 1 / span 2; margin: -50px 0 14px -6px; }
+  .box-front .frame-head { grid-column: 2; grid-row: 1; margin: 0 0 12px; }
+  .box-front .headlines { grid-column: 1; grid-row: 3; margin: 0; }
+  .box-front > .figure { grid-column: 2; grid-row: 2 / span 2; margin: 0; }
+  .box-front .exchange { grid-column: 1 / -1; grid-row: 4; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 34px; margin: 22px 0 0; padding-top: 16px; border-top: 1px solid color-mix(in srgb, var(--label-ink) 25%, transparent); }
+  .box-front .exchange .line { margin: 0; }
+  .box-front .dateline { grid-column: 1 / -1; grid-row: 5; margin: 10px 0 0; }
+  .box-front .box-links { grid-column: 1 / -1; grid-row: 6; margin-top: 8px; }
+  .box-front .sub-scores { grid-column: 1 / -1; grid-row: 7; }
+  .box-front .exchange .line p { font-size: .98rem; }
+  .box-front .exchange .line-recall { flex-direction: row; text-align: left; }
+}

@@ -1025,6 +1025,85 @@ def listen_sweep(pw: Playwright, base: str) -> int:
     return len(problems)
 
 
+AI_WORD = {"": "AI", "/de": "KI", "/fr": "IA", "/zh": "AI"}
+SWEEP_WIDTHS = (320, 375, 768, 1280, 1600)
+# Runs in the page: the front page's hero, the change list and the box band (wide).
+FRONT_PROBE = r"""
+([wide, phone]) => {
+  const out = [];
+  const hero = document.querySelector(".masthead");
+  const slot = hero && hero.querySelector(".otto-slot:not([hidden])");
+  const line = hero && hero.querySelector(".updated-line");
+  if (!slot || !slot.querySelector(".otto-tag")) return ["no Listen tag in the hero"];
+  slot.scrollIntoView({block: "start"});
+  const r = slot.getBoundingClientRect(), l = line.getBoundingClientRect();
+  if (r.width < 40 || r.height < 36) out.push("the hero's Listen tag is too small");
+  const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+  if (!top || !slot.contains(top)) out.push("the hero's Listen tag is covered");
+  const overlap = r.left < l.right - 1 && r.right > l.left + 1 && r.top < l.bottom - 1 && r.bottom > l.top + 1;
+  if (overlap) out.push("the hero's Listen tag overlaps the update line");
+  if (phone && r.top < l.bottom - 1) out.push("on a phone the Listen tag is not under the hero text");
+  if (hero.querySelector("details, .updated-more")) out.push("the change list is still in the hero");
+  const foot = document.querySelector("main #changed-when details.updated-more");
+  if (!foot) out.push("no change list at the foot of the page");
+  else if (foot.open) out.push("the change list is open by default");
+  else if (!foot.querySelector("li")) out.push("the change list is empty");
+  const box = document.querySelector(".panels .box-front");
+  if (wide) {
+    const b = box.getBoundingClientRect(), p = document.querySelector(".panels").getBoundingClientRect();
+    if (b.width < p.width - 2) out.push("the box is not a band across the page");
+    const cols = [...document.querySelectorAll(".panels > .rolling")].map(e => e.getBoundingClientRect());
+    if (cols.length !== 2 || Math.abs(cols[0].top - cols[1].top) > 2 || cols[1].right < p.right - 40) {
+      out.push("Letters and Corrections do not fill the row under the box");
+    }
+    const fig = box.querySelector(".figure").getBoundingClientRect();
+    if (fig.width < 480) out.push("the box's chart is narrow");
+  }
+  return out;
+}
+"""
+
+
+def front_sweep(pw: Playwright, base: str) -> int:
+    """The front page's hero Listen tag and change list, the box band, the letters sentence, widths 320 to 1600."""
+    problems: list[str] = []
+    i18n = json.loads((ROOT / "i18n.json").read_text(encoding="utf-8"))
+    for lang, word in AI_WORD.items():
+        table = i18n[lang.strip("/") or "en"]
+        for key in ("letters_empty", "letters_intro"):
+            if word not in table[key]:
+                problems.append(f"{lang or '/'}: {key} does not say the answering Heinzel is an AI")
+    browser = pw.chromium.launch()
+    ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+    page = ctx.new_page()
+    page.set_default_timeout(15000)
+    try:
+        for lang, word in AI_WORD.items():
+            for width in SWEEP_WIDTHS:
+                page.set_viewport_size({"width": width, "height": 900})
+                for path in ("/", "/precision-and-recall/"):
+                    page.goto(f"{base}{lang}{path}", wait_until="load")
+                    if page.evaluate("() => document.documentElement.scrollWidth > innerWidth + 1"):
+                        problems.append(f"{lang}{path} {width}px: the page scrolls sideways")
+                    if path == "/":
+                        page.wait_for_selector(".masthead .otto-slot:not([hidden])")
+                        for p in page.evaluate(FRONT_PROBE, [width >= 1000, width <= 640]):
+                            problems.append(f"{lang}/ {width}px: {p}")
+                        if word not in page.locator(".panels .rolling").first.inner_text():
+                            problems.append(f"{lang}/ {width}px: the Letters block does not say AI")
+            page.goto(f"{base}{lang}/letters/", wait_until="load")
+            if word not in page.locator("main").inner_text():
+                problems.append(f"{lang}/letters/: the page does not say the answering Heinzel is an AI")
+    except PlaywrightError as error:
+        problems.append(f"front sweep stuck: {str(error).splitlines()[0][:200]}")
+    ctx.close()
+    browser.close()
+    for problem in problems:
+        sys.stdout.write(problem + "\n")
+    sys.stdout.write(f"front: hero Listen, change list, box band, letters, {len(problems)} problems\n")
+    return len(problems)
+
+
 def serve() -> tuple[http.server.ThreadingHTTPServer, str]:
     """Serve the repository root on a free local port."""
     handler = functools.partial(Quiet, directory=str(ROOT))
@@ -1053,6 +1132,8 @@ def main() -> int:
         with sync_playwright() as pw:
             if not (args.only or args.lang or args.quick):
                 errors += listen_sweep(pw, base)
+            if not (args.only or args.listen or args.quick):
+                errors += front_sweep(pw, base)
             if not (args.only or args.listen):
                 errors += usage_sweep(pw, base, langs, themes)[1]
             browser = pw.chromium.launch()

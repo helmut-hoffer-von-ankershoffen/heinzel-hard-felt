@@ -871,6 +871,7 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
   {rolling(ctx, "letters", "/letters/", "letters_empty")}
   {rolling_corrections(ctx)}
 </div>
+{updated_more(ctx)}
 </main>"""
     head = Head(
         TITLE,
@@ -1592,16 +1593,28 @@ def updated_line(ctx: Ctx, *, home: bool) -> str:
     line = (
         ctx.t["upd_line"].replace("{when}", when(ctx, last[1])).replace("{what}", f'<a href="{href}">{esc(name)}</a>')
     )
-    more = ""
+    jump = ""
+    tag = ""
     if home:
-        order = dated.newest_first(stamps(), key=lambda k: (stamps()[k].key, -updated.KEYS.index(k)))
-        items = "".join(
-            f'<li><a href="{site_part(ctx, k)[1]}">{esc(site_part(ctx, k)[0])}</a> {when(ctx, stamps()[k])}</li>'
-            for k in order
-            if k in stamps()
-        )
-        more = f'<details class="updated-more"><summary>{esc(ctx.t["upd_more"])}</summary><ul>{items}</ul></details>'
-    return f'<div class="updated"><p class="updated-line">{line}</p>{more}</div>'
+        jump = f' · <a href="#changed-when">{esc(ctx.t["upd_more"])} ↓</a>'
+        tag = otto_tag(ctx, "episode")
+    return f'<div class="updated"><p class="updated-line">{line}{jump}</p>{tag}</div>'
+
+
+def updated_more(ctx: Ctx) -> str:
+    """The front page's 'What changed when' disclosure, closed, at the foot of the page."""
+    order = dated.newest_first(stamps(), key=lambda k: (stamps()[k].key, -updated.KEYS.index(k)))
+    items = "".join(
+        f'<li><a href="{site_part(ctx, k)[1]}">{esc(site_part(ctx, k)[0])}</a> {when(ctx, stamps()[k])}</li>'
+        for k in order
+        if k in stamps()
+    )
+    if not items:
+        return ""
+    return (
+        f'<section class="updated-foot" id="changed-when"><details class="updated-more">'
+        f'<summary>{esc(ctx.t["upd_more"])}</summary><ul>{items}</ul></details></section>'
+    )
 
 
 def scan_status(ctx: Ctx) -> str:
