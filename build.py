@@ -863,7 +863,6 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
     teaser = timeline.teaser(TIMELINE, tl_labels_for(ctx, 42), prefix(ctx.lang), otto_tag(ctx, "timeline")) if TIMELINE.events else ""
     body = f"""{masthead(ctx, "/", home=True)}
 <main id="main" class="front">
-{listen_box(ctx, "episode")}
 {lead(ctx, posts[0]) if posts else ""}
 {wos_band(ctx)}
 {earlier}
@@ -1631,7 +1630,7 @@ def updated_line(ctx: Ctx, *, home: bool) -> str:
     tag = ""
     if home:
         jump = f' · <a href="#changed-when">{esc(ctx.t["upd_more"])} ↓</a>'
-        tag = otto_tag(ctx, "episode")
+        tag = hero_listen(ctx)
     return f'<div class="updated"><p class="updated-line">{line}{jump}</p>{tag}</div>'
 
 
@@ -2102,6 +2101,20 @@ def otto_tag(ctx: Ctx, what: str) -> str:
         f'<p class="otto-slot" data-listen-tag="{esc(what)}" hidden><button class="otto-tag" type="button">'
         f'{reader_face(36)}<span class="otto-say">{PLAY_PAUSE}<b></b><span class="otto-meta"></span><i></i></span>'
         f"</button></p>"
+    )
+
+
+def hero_listen(ctx: Ctx) -> str:
+    """The front page's one way to the newest episode: Otto's tag, which episode it plays, the AI voice, all episodes.
+
+    Hidden until listen.js finds the audio; the tag is the same one the teasers carry, so it shows the playing state.
+    """
+    more = f'<a class="otto-more" href="{prefix(ctx.lang)}/listen/">{esc(ctx.t["listen_all"])} →</a>'
+    return (
+        '<div class="otto-slot otto-hero" data-listen-tag="episode" hidden><div class="otto-row">'
+        f'<button class="otto-tag" type="button">{reader_face(36)}<span class="otto-say">{PLAY_PAUSE}<b></b>'
+        '<span class="otto-meta"></span><i></i></span></button><p class="otto-cap"></p></div>'
+        f'<p class="otto-by"><span>{listen_credit(ctx)}</span> {more}</p></div>'
     )
 
 

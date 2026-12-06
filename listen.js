@@ -824,9 +824,15 @@
   function tag(slot, key) {
     var button = slot.querySelector("button");
     var verb = button.querySelector("b"), meta = button.querySelector(".otto-meta");
+    var cap = slot.querySelector(".otto-cap"), it = items[key];
     trigger(button, key, function (v) {
       text(verb, v.verb);
       text(meta, v.state === "idle" ? v.meta : v.state === "paused" ? "· " + v.meta : "");
+      // A tag with a caption says which episode it plays and, once started, where it is in it.
+      if (!cap) return;
+      var live = v.state === "playing" || v.state === "paused";
+      if (live) text(meta, "· " + clock(v.t) + " / " + clock(length(key)));
+      text(cap, it.label + (live && v.part ? " · " + v.part : ""));
     });
     plain(button);
     slot.hidden = false;

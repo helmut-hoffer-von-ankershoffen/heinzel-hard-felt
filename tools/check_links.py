@@ -55,9 +55,11 @@ def listen_problems(page: str, *, front: bool) -> list[str]:
         problems.append("not exactly one audio element, bar and player")
     elif re.search(r"\scontrols(?!list)", players[0]) or "nodownload" not in players[0] or 'preload="none"' not in players[0]:
         problems.append("the audio element shows the browser's controls, offers to save or preloads")
+    if front and ("listen-box" in page or page.count('class="otto-by"') != 1 or page.count('data-listen-tag="episode"') != 1):
+        problems.append("front page without exactly one episode entry (the hero tag, its AI voice line, no episode box)")
     if front and page.count("data-listen-tag=") < 3:
         problems.append("front page without the reader's tag on its teasers")
-    if "data-listen-tag=" in page and page.count("data-listen-tag=") != page.count('class="otto-slot" data-listen-tag='):
+    if "data-listen-tag=" in page and page.count("data-listen-tag=") != len(re.findall(r'class="otto-slot[ "][^>]*data-listen-tag=', page)):
         problems.append("a reader's tag that is not hidden until there is audio")
     return problems
 

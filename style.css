@@ -1364,6 +1364,13 @@ html.asking .dock { padding-bottom: 4px; }
 .masthead-home .updated { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
 .masthead-home .updated-line { flex: 1 1 18rem; }
 .masthead-home .updated .otto-slot { flex: none; margin: 0; }
+.masthead-home .updated .otto-hero { flex: 1 1 100%; }
+.otto-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; }
+.otto-cap { margin: 0; font: 500 .74rem/1.4 var(--sans); letter-spacing: .04em; color: var(--muted); text-transform: uppercase; text-wrap: balance; }
+.otto-cap:empty { display: none; }
+.otto-by { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; margin: 0; font: 500 .72rem/1.45 var(--sans); letter-spacing: .02em; color: var(--muted); }
+.otto-by a { color: var(--ink); }
+.otto-more { display: inline-flex; align-items: center; min-height: 48px; text-decoration: underline dotted; text-underline-offset: 3px; }
 .updated-foot { margin-top: 44px; padding-top: 18px; border-top: 1px dotted var(--rule); }
 .updated-foot .updated-more { font-size: .8rem; }
 .updated-foot .updated-more summary { padding: 12px 0; }
