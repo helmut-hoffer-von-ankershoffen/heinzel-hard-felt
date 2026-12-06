@@ -1131,7 +1131,7 @@ th .avatar img { --av: 32px; }
 .otto-slot { margin: 6px 0 10px; }
 .otto-slot[hidden] { display: none; }
 .tt .otto-slot { text-align: center; margin: 22px 0 4px; }
-.entry-by { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; margin: 0 0 .5em; }
+.entry-by { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 16px; margin: 0 0 .9em; }
 .entry-by .otto-slot { margin: 0; }
 .entry-by .entry-author, .entry-by .byline { margin: 0; }
 .lead .entry-by.lead-by { margin-bottom: 18px; }
