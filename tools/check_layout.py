@@ -1154,9 +1154,14 @@ def listen_defaults(pw: Playwright, base: str, problems: list[str]) -> None:  # 
                 expect("the sheet stays on the screen", sheet[0] >= 0 and sheet[2] <= page.viewport_size["height"] + 1)  # type: ignore[index]
             for problem in page.evaluate(LISTEN_PROBE):
                 say(f"open: {problem}")
+            # The dialog's close event is queued after its attribute goes, and the player keeps the collapse in it:
+            # read the store only once that event was handled (reading at once was a race: 7 December 2026). This
+            # listener is added after the player's own, so it runs after it.
+            page.evaluate("document.querySelector('dialog.sheet').addEventListener('close', () => { window.collapsedSeen = true; }, { once: true })")
             page.keyboard.press("Escape")
             page.wait_for_selector("dialog.sheet:not([open])", state="attached")
             page.wait_for_function(BAR_LINE)
+            page.wait_for_function("() => window.collapsedSeen === true")
             expect("collapsed: kept", '"o":0' in page.evaluate("localStorage.getItem('hardfelt-listen')"))
             for problem in page.evaluate(LISTEN_PROBE):
                 say(f"collapsed: {problem}")
