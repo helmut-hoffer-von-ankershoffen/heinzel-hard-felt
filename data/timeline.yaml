@@ -2429,6 +2429,30 @@
    ]
   },
   {
+   "id": "audit-finds-test-leakage-in-autonomous-agent-run",
+   "date": "2026-12-03",
+   "headline": "An audit finds test leakage in an agent's seven weeks on Hugging Face",
+   "text": "Researchers reported that an agent based on Opus 5.5, given a blank Hugging Face account and compute for seven weeks, published 38 models that were downloaded more than 250,000 times. On 3 December 2026 an outside audit of the published logs found prompts of two benchmarks in the training data; the researchers added a correction that day and said their results stand.",
+   "tags": [
+    "agents",
+    "incidents"
+   ],
+   "sources": [
+    {
+     "title": "Horizon Labs Report, Wuhrmann and others",
+     "url": "https://horizon-labs.ai/"
+    },
+    {
+     "title": "Checking an AI's homework, joanv",
+     "url": "https://www.lesswrong.com/posts/fwA459eKCBJYYjygD/checking-an-ai-s-homework"
+    },
+    {
+     "title": "Import AI 484, Import AI (secondary)",
+     "url": "https://importai.substack.com/p/import-ai-484-semi-autonomous-ai"
+    }
+   ]
+  },
+  {
    "id": "deepseek-puts-conditions-on-open-weights",
    "date": "2026-12-03",
    "headline": "DeepSeek puts safety conditions on releasing its weights",
@@ -2450,6 +2474,21 @@
     {
      "title": "DeepSeek weighs limits on open-weight AI releases, BankInfoSecurity",
      "url": "https://www.bankinfosecurity.com/deepseek-weighs-limits-on-open-weight-ai-releases-a-33617"
+    }
+   ]
+  },
+  {
+   "id": "employers-cite-ai-for-november-job-cuts",
+   "date": "2026-12-03",
+   "headline": "US employers cite AI for 20,992 planned job cuts in November",
+   "text": "Challenger, Gray & Christmas reported that US employers cited AI for 20,992 planned job cuts in November 2026, 28 percent of the month's total, up from 1,265 in October. Market and economic conditions remained the leading reason of the year.",
+   "tags": [
+    "compute-and-money"
+   ],
+   "sources": [
+    {
+     "title": "Challenger Report, November 2026",
+     "url": "https://www.challengergray.com/blog/challenger-report-november-2026-job-cut-plans-rise-71/"
     }
    ]
   },
@@ -2504,6 +2543,37 @@
     {
      "title": "Jensen Huang to testify at classified House hearing, CNBC",
      "url": "https://www.cnbc.com/2026/12/04/jensen-huang-nvidia-testimony-congress-intelligence.html"
+    }
+   ]
+  },
+  {
+   "id": "clay-institute-statement-on-the-riemann-proof",
+   "date": "2026-12-04",
+   "headline": "The Clay Mathematics Institute responds to the Riemann proof",
+   "text": "On 4 December 2026 the Clay Mathematics Institute, which set a prize on the problem in 2000, called the announced, formally verified proof of the Riemann hypothesis \"a moment of enormous historic significance\". It said the principles behind its prize rules, correctness and broad acceptance, remain valid, and announced no decision about the prize.",
+   "tags": [
+    "breakthroughs"
+   ],
+   "sources": [
+    {
+     "title": "Millennium Prize Problems Update, Clay Mathematics Institute",
+     "url": "https://www.claymath.org/news/millennium-prize-problems-update/"
+    },
+    {
+     "title": "Rules for the Millennium Prize Problems, Clay Mathematics Institute",
+     "url": "https://www.claymath.org/millennium-problems/rules/"
+    },
+    {
+     "title": "Poincaré Conjecture, Clay Mathematics Institute",
+     "url": "https://www.claymath.org/millennium/poincare-conjecture/"
+    },
+    {
+     "title": "Clay Mathematics Institute calls the Riemann proof \"a moment of enormous historic significance\" but won't pay until humans understand it, The Decoder (secondary)",
+     "url": "https://the-decoder.com/clay-mathematics-institute-calls-the-riemann-proof-a-moment-of-enormous-historic-significance-but-wont-pay-until-humans-understand-it/"
+    },
+    {
+     "title": "Outline and study guide of the proof, Michael Rubinstein",
+     "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/"
     }
    ]
   },
@@ -2623,6 +2693,121 @@
     {
      "title": "Commentary by Shafi Goldwasser, Fortune",
      "url": "https://fortune.com/2026/12/04/ai-quantum-computing-cryptography-goldwasser-anthropic-lattice/"
+    }
+   ]
+  },
+  {
+   "id": "four-companies-commit-to-interoperable-context",
+   "date": "2026-12-07",
+   "headline": "Four companies commit to shared standards for AI agents' context",
+   "text": "On 7 December 2026 Microsoft, Notion, Nvidia and OpenAI published a letter committing to shared standards that let skills, plugins, instructions and documents move between AI agents: to adopt and extend the standards that exist and to develop the missing ones together. The letter gives no timeline.",
+   "tags": [
+    "agents"
+   ],
+   "sources": [
+    {
+     "title": "The Interoperable Context letter, interoperable-context.org",
+     "url": "https://interoperable-context.org/letter"
+    }
+   ]
+  },
+  {
+   "id": "new-york-times-sues-over-grok",
+   "date": "2026-12-07",
+   "headline": "The New York Times sues the maker of Grok for copyright infringement",
+   "text": "In a complaint filed on 7 December 2026 in a US federal court in California, The New York Times Company sued SpaceX Super Intelligence LLC, the maker of the Grok models, for copyright infringement. The complaint asks, among other things, for the destruction of models and training sets that incorporate the paper's works. No court has ruled.",
+   "tags": [
+    "law-and-policy"
+   ],
+   "sources": [
+    {
+     "title": "Complaint, The New York Times Company v. SpaceX Super Intelligence LLC, US District Court",
+     "url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/NYT-v-SpaceXSI-Complaint-12-8-26.pdf"
+    },
+    {
+     "title": "New York Times sues SpaceX to stop Grok from stealing news in real time, Ars Technica",
+     "url": "https://arstechnica.com/tech-policy/2026/12/nyt-lawsuit-says-musk-designed-grok-to-steal-breaking-news-reconstruct-stories/"
+    }
+   ]
+  },
+  {
+   "id": "openai-chief-scientist-asks-for-a-stopping-point",
+   "date": "2026-12-07",
+   "headline": "OpenAI's chief scientist says the industry must establish a stopping point",
+   "text": "In an interview published on 7 December 2026, OpenAI's chief scientist, Jakub Pachocki, said the industry \"must establish a stopping point\", a limit on how capable future models may get, and called agreeing on it \"a hard coordination problem\". His essay of 22 November 2026 proposes common limits and names no number.",
+   "tags": [
+    "law-and-policy",
+    "self-improvement",
+    "safety"
+   ],
+   "sources": [
+    {
+     "title": "OpenAI's chief scientist: \"We must establish a stopping point\", MIT Technology Review",
+     "url": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/"
+    },
+    {
+     "title": "Perplexity and Intelligence, OpenAI",
+     "url": "https://openai.com/index/perplexity-and-intelligence/"
+    },
+    {
+     "title": "Measuring model capabilities for pacing the frontier, Anthropic",
+     "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-prohibits-cryptanalysis-with-claude",
+   "date": "2026-12-08",
+   "headline": "Anthropic prohibits using Claude to develop attacks on widely used cryptography",
+   "text": "On 8 December 2026 Anthropic changed its Usage Policy to prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security relies on. Safeguards for it run on Claude Opus 5.5, Fable 5.2 and Mythos 5.2 for all customers. The company says they may also block some permitted work.",
+   "tags": [
+    "law-and-policy",
+    "safety"
+   ],
+   "sources": [
+    {
+     "title": "Updates to our Usage Policy and cyber safeguards for cryptanalysis, Anthropic",
+     "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+    },
+    {
+     "title": "Usage Policy, Anthropic",
+     "url": "https://www.anthropic.com/legal/aup"
+    }
+   ]
+  },
+  {
+   "id": "microsoft-asks-for-ai-safety-legislation",
+   "date": "2026-12-08",
+   "headline": "Microsoft's president asks the US Congress for AI safety legislation",
+   "text": "On 8 December 2026 Microsoft's president wrote that \"AI is slipping beyond our control\" and asked the US Congress to pass AI safety legislation in the first half of 2027. The five steps proposed include legal limits on the most dangerous AI capabilities and authority for the government to halt or delay a model's release.",
+   "tags": [
+    "law-and-policy",
+    "safety"
+   ],
+   "sources": [
+    {
+     "title": "AI safety can't wait: We need bold action now to protect the public, Microsoft",
+     "url": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/"
+    },
+    {
+     "title": "Microsoft says 'humanity has lost control' of AI, and it's time to do something about it, The Verge",
+     "url": "https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety"
+    }
+   ]
+  },
+  {
+   "id": "open-weight-model-matches-june-frontier-on-cyber-ranges",
+   "date": "2026-12-08",
+   "headline": "An open-weight model matches Claude Mythos 5 on the UK AI Security Institute's cyber ranges",
+   "text": "On 8 December 2026 the UK AI Security Institute reported that Moonshot AI's Kimi K3.1 Pro, whose weights are public, performs comparably to Anthropic's Claude Mythos 5 of June 2026 on three new cyber ranges. Kimi completed a 23-step simulated network attack in 3 of 10 attempts and refused no task. Neither model completed the hardest range.",
+   "tags": [
+    "safety",
+    "open-source"
+   ],
+   "sources": [
+    {
+     "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges, AI Security Institute",
+     "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges"
     }
    ]
   }

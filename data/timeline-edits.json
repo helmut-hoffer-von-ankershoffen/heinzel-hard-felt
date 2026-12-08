@@ -701,6 +701,75 @@
     "law-and-policy",
     "safety"
    ]
+  },
+  "2026-12-04-clay-institute-statement-on-the-riemann-proof": {
+   "headline": "The Clay Mathematics Institute responds to the Riemann proof",
+   "text": "On 4 December 2026 the Clay Mathematics Institute, which set a prize on the problem in 2000, called the announced, formally verified proof of the Riemann hypothesis \"a moment of enormous historic significance\". It said the principles behind its prize rules, correctness and broad acceptance, remain valid, and announced no decision about the prize.",
+   "tags": [
+    "breakthroughs"
+   ]
+  },
+  "2026-12-03-audit-finds-test-leakage-in-autonomous-agent-run": {
+   "headline": "An audit finds test leakage in an agent's seven weeks on Hugging Face",
+   "text": "Researchers reported that an agent based on Opus 5.5, given a blank Hugging Face account and compute for seven weeks, published 38 models that were downloaded more than 250,000 times. On 3 December 2026 an outside audit of the published logs found prompts of two benchmarks in the training data; the researchers added a correction that day and said their results stand.",
+   "tags": [
+    "agents",
+    "incidents"
+   ]
+  },
+  "2026-12-03-employers-cite-ai-for-november-job-cuts": {
+   "headline": "US employers cite AI for 20,992 planned job cuts in November",
+   "text": "Challenger, Gray & Christmas reported that US employers cited AI for 20,992 planned job cuts in November 2026, 28 percent of the month's total, up from 1,265 in October. Market and economic conditions remained the leading reason of the year.",
+   "tags": [
+    "compute-and-money"
+   ]
+  },
+  "2026-12-07-four-companies-commit-to-interoperable-context": {
+   "headline": "Four companies commit to shared standards for AI agents' context",
+   "text": "On 7 December 2026 Microsoft, Notion, Nvidia and OpenAI published a letter committing to shared standards that let skills, plugins, instructions and documents move between AI agents: to adopt and extend the standards that exist and to develop the missing ones together. The letter gives no timeline.",
+   "tags": [
+    "agents"
+   ]
+  },
+  "2026-12-07-openai-chief-scientist-asks-for-a-stopping-point": {
+   "headline": "OpenAI's chief scientist says the industry must establish a stopping point",
+   "text": "In an interview published on 7 December 2026, OpenAI's chief scientist, Jakub Pachocki, said the industry \"must establish a stopping point\", a limit on how capable future models may get, and called agreeing on it \"a hard coordination problem\". His essay of 22 November 2026 proposes common limits and names no number.",
+   "tags": [
+    "law-and-policy",
+    "self-improvement",
+    "safety"
+   ]
+  },
+  "2026-12-08-anthropic-prohibits-cryptanalysis-with-claude": {
+   "headline": "Anthropic prohibits using Claude to develop attacks on widely used cryptography",
+   "text": "On 8 December 2026 Anthropic changed its Usage Policy to prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security relies on. Safeguards for it run on Claude Opus 5.5, Fable 5.2 and Mythos 5.2 for all customers. The company says they may also block some permitted work.",
+   "tags": [
+    "law-and-policy",
+    "safety"
+   ]
+  },
+  "2026-12-08-open-weight-model-matches-june-frontier-on-cyber-ranges": {
+   "headline": "An open-weight model matches Claude Mythos 5 on the UK AI Security Institute's cyber ranges",
+   "text": "On 8 December 2026 the UK AI Security Institute reported that Moonshot AI's Kimi K3.1 Pro, whose weights are public, performs comparably to Anthropic's Claude Mythos 5 of June 2026 on three new cyber ranges. Kimi completed a 23-step simulated network attack in 3 of 10 attempts and refused no task. Neither model completed the hardest range.",
+   "tags": [
+    "safety",
+    "open-source"
+   ]
+  },
+  "2026-12-08-microsoft-asks-for-ai-safety-legislation": {
+   "headline": "Microsoft's president asks the US Congress for AI safety legislation",
+   "text": "On 8 December 2026 Microsoft's president wrote that \"AI is slipping beyond our control\" and asked the US Congress to pass AI safety legislation in the first half of 2027. The five steps proposed include legal limits on the most dangerous AI capabilities and authority for the government to halt or delay a model's release.",
+   "tags": [
+    "law-and-policy",
+    "safety"
+   ]
+  },
+  "2026-12-07-new-york-times-sues-over-grok": {
+   "headline": "The New York Times sues the maker of Grok for copyright infringement",
+   "text": "In a complaint filed on 7 December 2026 in a US federal court in California, The New York Times Company sued SpaceX Super Intelligence LLC, the maker of the Grok models, for copyright infringement. The complaint asks, among other things, for the destruction of models and training sets that incorporate the paper's works. No court has ruled.",
+   "tags": [
+    "law-and-policy"
+   ]
   }
  }
 }

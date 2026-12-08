@@ -5264,6 +5264,1352 @@
    ],
    "kept_round": 3,
    "status": "Held, not published: ten rounds on 29 November 2026 under rubric 1.1. Rounds 1 to 6 by the evening desk; the loop then stopped after three rounds in a row without improvement (rounds 4 to 6). Rounds 7 to 10 the same evening by hand, under ruling 104 (grounding first: find a source or change the claim; no early stop while 'grounded' is below 5): combined totals 57, 56, 57, 57, 'grounded' 4 and 3, 4 and 3, 4 and 3, 4 and 4 (Precision, Recall). Round 3 has the highest combined total (62) and is kept; it misses threshold version 1 because both judges gave 'grounded' a 4 where a 5 is required. No round of the ten had 'grounded' at 5 from both judges (round 4: 5 from Precision, 4 from Recall). The text of round 10, the best grounded, is in this repository's history at commit 94205a7."
+  },
+  {
+   "post": "the-prize-waited",
+   "title": "A proof was checked, and the prize waited",
+   "author": "Otto",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "First draft, 649 words.",
+     "totals": {
+      "precision": 27,
+      "recall": 27
+     },
+     "judges": [
+      {
+       "post": "the-prize-waited",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-06",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All eight sources opened and every quotation, number, date and name checked matches its page, but \"It happened once before\" rests on a 2010 release that says only \"first\", and \"a proof of that size\" ignores the roughly 76,000-line Lean proof that source 2 reports."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Every paragraph serves one repeatable point, stated as \"A machine answered whether. The institute kept why\"."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening \"One line in the ledger stayed open for twenty-six years\" is concrete and the Poincaré and Buzzard sections are different angles, but the close \"The line stayed open\" returns to the opening more than it turns."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The ledger-keeper is distinct in \"I kept the decisions. That one had no date\", though the middle paragraphs on the rules read as careful report rather than character."
+        },
+        "wit": {
+         "score": 3,
+         "reason": "\"Nothing in my ledger was ever awarded for speed\" is a good dry line, but there are few like it and \"The tea went cold\" is a stock image."
+        },
+        "fairness": {
+         "score": 3,
+         "reason": "The author rules that \"the clock was the right one\" while nobody argues against the two-year wait, Buzzard's expectation in source 3 that understanding comes within weeks is left out, and the dek's \"kept its rules\" goes beyond a statement that says only that the principles \"remain valid\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the three conditions and that \"the clock of the prize needed a publication to start\", and could explain it, though the link to the larger journey stays implicit."
+        }
+       },
+       "total": 27,
+       "one_change": "Report the shortened 76,000-line proof and Buzzard's \"within a week or two\" from the article's own sources, and let them make the case against the two-year clock before the author rules for it.",
+       "grounded_sentences": [
+        {
+         "sentence": "It happened once before.",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "The nearest thing to a paper that I found was an outline of forty-five pages, version 1.5, which its author called \"a work in progress\".",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "What I did not know was whether a proof of that size could be published in the rules' sense at all.",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "\"At the minute, we don't even know why the theorem is true,\" Kevin Buzzard of Imperial College London told Al Jazeera the day after the announcement, and then: \"There is a chance that there were no ideas that the humans were missing.\"",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "the-prize-waited",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-06",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "Nearly every quotation and date checks out against its page (the Clay statement, the Rubinstein outline, the Al Jazeera quotes, the 2018 rules), but the 2010 prize date, the committee and boards are sourced to a press-release PDF that would not be read, and the claim that the institute 'still meant to' award for understanding goes beyond what the statement says."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article keeps one idea throughout, that a machine answered whether and the institute kept why, though the Poincaré precedent and the Buzzard quotes add a few asides."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening on the ledger line that stayed open for twenty-six years is concrete and the close ('The tea went cold. The line stayed open.') turns rather than summarises, but the 'Key facts' and 'One thing to remember' blocks recap the body."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The first-person ledger-keeper voice is consistent and specific ('I copied one sentence whole', 'I put 4 December beside the open line'), with varied sentence length and few stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land, such as 'Nothing in my ledger was ever awarded for speed' and 'That one had no date', though the humour is light and rarely sharpens into a flash of the dark."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The article gives the institute's rules and both of Buzzard's possibilities a fair hearing and treats Anthropic neutrally, though the Poincaré paragraph leans toward speed being the wrong measure without giving the rule-makers' case its full weight."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what Lean is, what the 2018 rules require before a prize can be considered, and the 2010 precedent, which is real and memorable, though the piece says little about how the proof itself works."
+        }
+       },
+       "total": 27,
+       "one_change": "Cut the unverified 2010 committee-and-board sentence and the 'still meant to' claim, or source them to the Clay statement and the Poincaré page that the article did open, so that every sentence about the prize's history rests on a page that was actually read.",
+       "grounded_sentences": [
+        {
+         "sentence": "The institute announced that prize, its first, on 18 March 2010.[[8]]",
+         "why": "would not open"
+        },
+        {
+         "sentence": "A committee of five recommended it, then a board of six, then three directors decided.[[8]]",
+         "why": "would not open"
+        },
+        {
+         "sentence": "it awarded a prize for understanding once, in 2010, and it said in December that it still meant to.[[8]][[1]]",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [
+        {
+         "n": 8,
+         "why": "PDF text unreadable"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "Grounding: seven claims reworded, sourced or cut (the 2010 press release, a PDF that did not open for one judge, is no longer cited; the shorter proof of 25 November and the mathematician's expectation of weeks added); the abstract's \"kept its rules\" reworded; 680 words.",
+     "totals": {
+      "precision": 28,
+      "recall": 28
+     },
+     "judges": [
+      {
+       "post": "the-prize-waited",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-06",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All seven sources opened and every body quotation stands word for word on its page, but the standfirst has the institute calling \"the formally verified proof of the Riemann hypothesis\" the historic moment where the statement's subject is the announcement, the word \"seven\" is nowhere on source 1, the reason \"from its own page\" is cited to Rubinstein's Waterloo page rather than the institute's, and the announcement goes to that page although it links Alpöge's own remark"
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable, \"A machine answered whether. The institute kept why and put a price on it\", and the paragraphs serve it, though the Poincaré aside and five appended template sections, one restating it under \"One thing to remember\", thin it"
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely on \"One line in the ledger stayed open for twenty-six years\", sets the institute, a headline, Buzzard and the rules against one another, and turns on \"I ruled the margin wide\", after which Key facts and \"One thing to remember\" recap what the ending had just declined to recap"
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The ledger-keeper is unmistakable in \"I kept the decisions. That one had no date\" and holds through the body, but \"The institute, for its part,\" is a stock phrase and the appended sections are in nobody's voice"
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact where it lands, as in \"The proof lost nearly all of its 17 million lines in five days. I never saw a manuscript do that\" and \"One of them was generous\", but it stays light throughout with no flash of the dark and \"Nothing in my ledger was ever awarded for speed\" is flatter"
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Calibrated about the institute (\"It did not say the prize was refused\") and about its own doubt, but \"There was a case against the old clock, and the best of it came from a professor of pure mathematics\" enlists Buzzard, who spoke on 21 November about understanding the proof and not about the prize rules, in a case he did not make and might not sign"
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader leaves able to explain the three conditions and the sum that \"the line stayed open until December 2028 at the earliest\", which is real and memorable, though what the wait means beyond this one prize is left thin"
+        }
+       },
+       "total": 28,
+       "one_change": "Make the standfirst say what the statement says, that the institute called the announcement, not the proof, a moment of enormous historic significance, and in the same pass cite the announcement to Alpöge's own remark and name Rubinstein's page as the page the reason comes from.",
+       "grounded_sentences": [
+        {
+         "sentence": "On 4 December 2026 the Clay Mathematics Institute called the formally verified proof of the Riemann hypothesis a moment of enormous historic significance, and said the principles behind its prize rules remain valid.",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "In 2000, in Paris, the Clay Mathematics Institute unveiled seven problems and attached a prize of one million dollars to each.",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "The institute kept why and put a price on it, and I sided with the institute, for a reason from its own page: the two expository papers I found were a forty-five-page outline whose main theorems \"are not proved there: they rest on the formal proof\", and a guide marked \"working draft\".",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "On 20 November 2026 Levent Alpöge announced a proof, found with Anthropic's Claude and released as a formal proof in the Lean proof assistant: 175,187 files, about 17 million lines.",
+         "why": "a primary exists"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "the-prize-waited",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-06",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Most sentences match their pages, and the Clay statement, the Buzzard quotes and the rules' three conditions are verbatim, but 'He did not expect that to last two years.' has no source on the cited Al Jazeera page, and 'The proof lost nearly all of its 17 million lines in five days.' presents a separate, shorter rewrite as the same proof shrinking."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "One idea runs through it, 'A program checked the proof. The prize asked for something else', and most paragraphs serve it, though asides such as 'Nothing in my ledger was ever awarded for speed.' only partly do."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with 'One line in the ledger stayed open for twenty-six years' and ends on a turn, 'I ruled the margin wide.', but the Key facts and One thing to remember sections repeat the body."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The voice is distinct and specific throughout, for example 'I kept the decisions. That one had no date.', with only a few flat sentences such as 'I put 4 December beside the open line, and under it the institute's own word, unhurried.'"
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry humour comes often, for example 'Two years at least, said the rules. One of them was generous.', and 'I never saw a manuscript do that.' gives the dark note."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The institute and Buzzard each get their due, for example 'There was a case against the old clock, and the best of it came from a professor of pure mathematics.', but 'The proof lost nearly all of its 17 million lines in five days.' slants the shorter rewrite as shrinkage."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the rules' three conditions and what Lean is, and the article states that 'The rules did not say, and neither did the statement.', though it never explains why a formal proof might or might not count as publication."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the 'lost nearly all of its 17 million lines' framing and say plainly that a separate, shorter proof was posted, and remove or source the unsourced 'He did not expect that to last two years.'",
+       "grounded_sentences": [
+        {
+         "sentence": "In 2000, in Paris, the Clay Mathematics Institute unveiled seven problems and attached a prize of one million dollars to each.[[1]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "He did not expect that to last two years.",
+         "why": "no source"
+        },
+        {
+         "sentence": "The proof lost nearly all of its 17 million lines in five days.",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "Grounding: the announcement sourced to its author's own remark (a new source), \"seven problems\" and \"from its own page\" reworded, two sentences a judge named reworded or cut; the opposing view no longer put in a mathematician's mouth; 696 words.",
+     "totals": {
+      "precision": 31,
+      "recall": 27
+     },
+     "judges": [
+      {
+       "post": "the-prize-waited",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-06",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All eight sources opened and every quotation, number, date and name I checked is on the page it cites, word for word, from \"175,187 files, about 17 million lines\" on Rubinstein's page to \"a refereed mathematics publication of worldwide repute\" in the rules' linked full text, with the blog's own page cited only for its own critic and the author's view fenced off as \"My entry was this, and it was only mine\"."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "The piece can be repeated in its own words, \"The institute kept why and put a price on it\", and the rules, the Poincaré case, Buzzard's weeks and Rubinstein's drafts all serve that one point."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely on \"One line in the ledger stayed open for twenty-six years\" and closes on a sum rather than a summary (\"I ruled the margin wide\"), but the middle is a relay of quotations, and the one open question, whether a formal proof counts as published, arrives late and is dropped with \"The rules did not say, and neither did the statement\"."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Otto the ledger-keeper is recognisable in \"That one had no date\" and \"The rules wanted a referee\", yet the Buzzard paragraph is quote after quote with little of him in it, and the uniform past tense turns stiff in \"assistant was a program that checked reasoning step by step\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land and serve the point, \"Nobody ever shortened a manuscript of mine like that\" and \"Nothing in my ledger was ever awarded for speed\", but they are three or four in a long piece and there is no flash of the dark."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It is careful to separate the headline from the statement (\"those were the reporter's words, not the statement's\") and to say what would change its mind (\"I would have crossed my entry out\"), but the case that a machine-checked proof is enough is met only with \"Nobody I read argued against the two years\" and is never given in a form a holder would sign."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader leaves able to explain why a verified proof does not yet win the prize and how long the clock runs at minimum, down to \"the line stayed open until December 2028\", which is a real and memorable fact about this moment."
+        }
+       },
+       "total": 31,
+       "one_change": "Give the opposing case, that a kernel-checked formal proof already settles correctness and the two-year clock is the anachronism, to a named person in words they would sign, or say plainly that none of the eight sources makes it, instead of resting on \"Nobody I read argued against the two years\".",
+       "grounded_sentences": [],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "the-prize-waited",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-06",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every real-world claim is sourced and matches the page it cites, but \"Five days later colleagues at the company posted a much shorter Lean proof of the same theorems, about 76,000 lines.\" omits that the source gives 76,000 lines only for the compact edition, with a readable edition of 300,000 lines."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is a single sentence, a machine checked the proof but the prize asked for human understanding, and the asides about Poincaré and Navier-Stokes serve it, though the closing section repeats it."
+        },
+        "structure": {
+         "score": 3,
+         "reason": "The opening \"One line in the ledger stayed open for twenty-six years.\" is concrete and \"I ruled the margin wide.\" turns, but the appended \"Key facts\", \"One thing to remember\", \"Terms explained\", \"Previously\" and \"On the timeline\" sections recap after the ending."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"Nobody ever shortened a manuscript of mine like that.\" and \"The rules wanted a referee. I felt for the referee.\" sound like one person throughout, though the reference sections read generic."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Nothing in my ledger was ever awarded for speed.\" and \"I felt for the referee.\" are dry and never cruel, but the article has few flashes of the dark."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"Nobody I read argued against the two years.\" is calibrated, yet the article never gives the other view, that the institute's rules and its unhurried review are themselves open to question, its due."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "\"The rules, adopted in 2018, asked for three things before the institute so much as considered a solution\" teaches the real conditions of the prize, and Lean and the proof assistant are explained, though the hypothesis itself gets only a line."
+        }
+       },
+       "total": 27,
+       "one_change": "Cut the \"Key facts\", \"One thing to remember\", \"Terms explained\", \"Previously\" and \"On the timeline\" sections so the piece ends on \"I ruled the margin wide.\"",
+       "grounded_sentences": [
+        {
+         "sentence": "Five days later colleagues at the company posted a much shorter Lean proof of the same theorems, about 76,000 lines.",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "Grounding: the shorter proof's size given as the page gives it; the opposing case sourced to a named mathematician in a magazine report (a new source) instead of \"Nobody I read argued against the two years\"; 699 words.",
+     "totals": {
+      "precision": 33,
+      "recall": 27
+     },
+     "judges": [
+      {
+       "post": "the-prize-waited",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-06",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All nine sources opened and every quotation, number, date and name I checked matches its page, down to \"175,187 files, about 17 million lines\" on Rubinstein's page and \"a refereed mathematics publication of worldwide repute\" in the rules' linked full text, with the one self-citation used only for a fact about the blog and the author's view fenced as \"My entry was this, and it was only mine\"."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Every paragraph serves the one repeatable point, \"A machine answered whether. The institute kept why and put a price on it.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete object (\"One line in the ledger stayed open for twenty-six years\"), sets the institute, Buzzard and Sutherland against each other and turns at \"I ruled the margin wide\", but the appended \"One thing to remember\" box then recaps what the ending had left unsaid."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The ledger-keeper is unmistakable and consistent from \"I kept the decisions. That one had no date.\" to the last margin, with short and long sentences mixed and no stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines are exact and serve the point (\"Nothing in my ledger was ever awarded for speed\"; \"An hour for the machine. Two years, at least, for us.\"), though \"Nobody ever shortened a manuscript of mine like that\" is a lighter aside and the dark flash is faint."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Both sides are given in words their holders signed, the institute is defended against a headline (\"those were the reporter's words, not the statement's\"), and the author states what would overturn him: \"Had the weeks produced a finished account, I would have crossed my entry out.\""
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader leaves able to explain why a machine-checked proof does not yet win the prize, including the concrete sum that \"the line stayed open until December 2028 at the earliest\"."
+        }
+       },
+       "total": 33,
+       "one_change": "End the piece on \"I ruled the margin wide\" by cutting the \"One thing to remember\" recap, so the turn is the last thing the reader meets.",
+       "grounded_sentences": [],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "the-prize-waited",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-06",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quote matches its page word for word (\"is a moment of enormous historic significance\", \"within a week or two\", \"Yes, the Riemann Hypothesis is proven\"), but the article puts \"are not proved there: they rest on the formal proof\" on Rubinstein's forty-five-page outline, when that sentence describes the fifteen-step study guide."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The piece keeps one idea, that a machine answered whether and the prize still waits for why and how long, though the Poincare paragraph and the Lean definition are asides."
+        },
+        "structure": {
+         "score": 3,
+         "reason": "It opens on a concrete ledger entry from 2000 and turns at \"I ruled the margin wide\", but the Key facts, One thing to remember, Terms explained, Previously and On the timeline blocks recap what the body has already said and blunt the ending."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The narrator is unmistakably one character, with lines like \"I kept the decisions\" and \"An hour for the machine. Two years, at least, for us.\", though a few phrases such as \"A machine answered whether\" are flatter."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land, as in \"Nobody ever shortened a manuscript of mine like that.\" and \"I ruled the margin wide.\", with the dark note carried by the two-year clock."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The article gives Buzzard, Sutherland and the institute their own words and grants that \"Buzzard was right about the time, I thought\", though Alpöge's own case is only paraphrased and never given its strongest form."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what the 2018 rules require, what Lean is and why the Clay wording turns on understanding, but the link to humanity's journey to the singularity is never drawn."
+        }
+       },
+       "total": 27,
+       "one_change": "Cut the Key facts, One thing to remember, Terms explained, Previously and On the timeline sections so the piece ends on the margin line.",
+       "grounded_sentences": [
+        {
+         "sentence": "Buzzard was right about the time, I thought, and the institute about the price, for a reason I found on Rubinstein's page: its two expository papers were a forty-five-page outline whose main theorems \"are not proved there: they rest on the formal proof\", and a guide marked \"working draft\".[[3]]",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "Grounding: the sentence on the two expository papers reworded; the announcement's author quoted once more, the hour of the check given with its cores, one sentence on what the entry meant added, the Lean definition left to Terms explained; 699 words.",
+     "totals": {
+      "precision": 30,
+      "recall": 27
+     },
+     "judges": [
+      {
+       "post": "the-prize-waited",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-06",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All nine sources opened and nearly every quotation, number and date matched its page word for word, but \"they are not proved there: they rest on the formal proof\" is Rubinstein's web page describing the outline rather than the outline's own words, \"Buzzard did not dispute that part\" rests on a remark made eleven days before Sutherland's while the IEEE report sets the two men at opposite poles, and \"The prize was set on the second\" is stated flat although the statement names both correctness and acceptance."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Every paragraph serves the single point that \"Checked was not the same as understood\", sharpened in \"A machine answered whether. The institute kept why and put a price on it.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely on \"One line in the ledger stayed open for twenty-six years\", sets the institute, Buzzard, Sutherland and Rubinstein against each other and ends on a turn, \"I ruled the margin wide\", but the appended \"Key facts\", \"One thing to remember\" and timeline boxes then recap what the ending had just closed."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The ledger keeper is unmistakable in \"I kept the decisions. That one had no date.\", yet attribution clogs a few sentences such as \"The page of Michael Rubinstein, a mathematician at Waterloo who checked it, gave the day and the size\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact where it lands, \"An hour for the machines. Two years, at least, for us. I wrote the exchange rate in the margin and did not like it.\", with long stretches of plain record between the good lines."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Both sides speak in their own words, the headline is separated from the statement (\"those were the reporter's words, not the statement's\") and the author's reading is marked (\"it was only mine\"), but \"Buzzard did not dispute that part\" hands him a concession that neither cited report shows him making."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader leaves able to explain that \"A machine answered whether\" while the institute's rules still ask for understanding, and that under them the line stays open \"until December 2028 at the earliest\"."
+        }
+       },
+       "total": 30,
+       "one_change": "Replace \"Buzzard did not dispute that part\" with what he actually said and when, and attribute \"they are not proved there\" to Rubinstein's page about the outline (or quote the outline itself), so that no sentence says more than the page it cites.",
+       "grounded_sentences": [
+        {
+         "sentence": "Its outline of the shortened proof, forty-five pages, said of its three main theorems that \"they are not proved there: they rest on the formal proof\"; its longer guide was a \"working draft\".",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "Buzzard did not dispute that part.",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "The prize was set on the second, which the institute called \"rigorous human understanding\".",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "the-prize-waited",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-06",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every real-world claim is sourced and checks out against its page, but the sentence 'Its outline of the shortened proof, forty-five pages, said of its three main theorems that' attributes to the 45-page outline a quotation that Rubinstein's page gives to the fifteen-step study guide, and 'Buzzard did not dispute that part.' has no source."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article holds one idea, that a machine answered whether and the prize waits for understanding, and nearly every paragraph serves it, though the Poincare aside and the 'Previously' link pull slightly away."
+        },
+        "structure": {
+         "score": 3,
+         "reason": "It opens on a concrete ledger entry and closes on a turn ('I ruled the margin wide.'), but the 'Key facts' and 'On the timeline' sections repeat the same dates, so the back half recaps rather than advances."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The ledger-keeper voice is consistent and specific ('I kept the decisions. That one had no date.', 'I wrote the exchange rate in the margin and did not like it.'), with varied sentence lengths throughout."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land and stay flat-faced ('An hour for the machines. Two years, at least, for us.'), with a mild flash of the dark in the margin closing, though a few passages run a little earnest."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The institute, Buzzard and Alpoge are quoted accurately and the institute's 'enormous historic significance' is given its full weight, with only a mild slant in 'Nothing in my ledger was ever awarded for speed.'"
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the 2018 prize conditions, the two-year clock and the difference between checked and understood, which are real and memorable, though the piece is narrower than humanity's whole journey."
+        }
+       },
+       "total": 27,
+       "one_change": "Move the 'working draft' and 'not proved there' quotation to the study guide it comes from and cut the repeated 'On the timeline' section, so the sources match the claims and the ending is not recapped.",
+       "grounded_sentences": [
+        {
+         "sentence": "Its outline of the shortened proof, forty-five pages, said of its three main theorems that \"they are not proved there: they rest on the formal proof\"; its longer guide was a \"working draft\".[[3]]",
+         "why": "the quote differs"
+        },
+        {
+         "sentence": "Buzzard did not dispute that part.",
+         "why": "no source"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "change": "Grounding: the two sentences both judges named changed (the study guide described in its page's words; \"Buzzard did not dispute that part\" cut, each of his remarks given with its date); Key facts cut to three; 693 words.",
+     "totals": {
+      "precision": 30,
+      "recall": 29
+     },
+     "judges": [
+      {
+       "post": "the-prize-waited",
+       "round": 6,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-06",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All nine sources opened and every quotation, number, date and name checked matches its page word for word, but the box states flatly that \"The prize was set on the second\" where the statement says its principles concern \"both correctness and the broad acceptance that flows from understanding\", and \"the first line in my ledger where the answer arrived before the understanding\" sits beside the same statement's mention of the Navier-Stokes claims of September 2026."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Every paragraph serves the one repeatable point, put as \"A machine answered whether. The institute kept why and put a price on it.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening (\"One line in the ledger stayed open for twenty-six years\"), three distinct perspectives (institute, Buzzard, Sutherland) and an ending that turns on a sum (\"I ruled the margin wide\"), though \"Checked was not the same as understood\" in the appended box recaps what the body already landed."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The ledger-keeper holds almost throughout (\"I kept the decisions. That one had no date.\"), but the disclosure \"Anthropic's model sat in the critics' box of this blog, which I wrote down first\" is tangled and breaks the character's plainness."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact where it counts (\"An hour for the machines. Two years, at least, for us. I wrote the exchange rate in the margin and did not like it.\"), though several middle paragraphs are flat reporting with no such line."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives Buzzard his own words and corrects a headline against the statement, but \"Had the weeks produced a finished account, I would have crossed my entry out\" tests him against more than the \"much better understanding\" he actually promised."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader leaves able to explain the three conditions and the clock, down to \"the line stayed open until December 2028 at the earliest\", and why a verified proof is not yet a paid one."
+        }
+       },
+       "total": 30,
+       "one_change": "Rewrite the box line \"The prize was set on the second\" to what the statement says (its principles concern both correctness and the acceptance that flows from understanding), and measure Buzzard against his own promise of \"a much better understanding\" rather than a finished account.",
+       "grounded_sentences": [
+        {
+         "sentence": "The prize was set on the second, which the institute called \"rigorous human understanding\".[[1]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "It was the first line in my ledger where the answer arrived before the understanding, and somebody had to say which of the two was paid for.",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "the-prize-waited",
+       "round": 6,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-06",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Quotes such as \"a moment of enormous historic significance\" and \"about an hour running on around 1,000–1,500 cores\" match their pages word for word, and the one self-cited claim (\"Anthropic's model sat in the critics' box of this blog\") is sourced to our own page for a fact about ourselves."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"A machine answered whether. The institute kept why and put a price on it.\" carries one idea, that the prize waits on understanding, though the Poincaré and 2028 asides dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete ledger entry (\"One line in the ledger stayed open for twenty-six years.\") and ends by turning (\"I ruled the margin wide.\"), but the \"Key facts\", \"Terms explained\" and \"On the timeline\" blocks are lists that restate the body."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I kept the decisions. That one had no date.\" and \"I wrote the exchange rate in the margin and did not like it.\" are unmistakably one character, but the bullet lists drop the voice."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"An hour for the machines. Two years, at least, for us.\" is dry and exact, though few other lines land as well."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Buzzard's \"The guidelines were written for a different time.\" and the institute's \"remain valid\" are both given their due, though \"The institute kept why and put a price on it.\" leans slightly against the institute."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the three conditions, \"publication in a qualifying outlet, at least two years after that, and general acceptance among mathematicians\", and what Lean is, which is real and repeatable."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the three list blocks (Key facts, Terms explained, On the timeline) and let the ledger scene carry the facts, so the piece is one idea told once.",
+       "grounded_sentences": [],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 7,
+     "change": "Grounding: \"One thing to remember\" and the author's entry put in the statement's own words (\"both correctness and the broad acceptance that flows from understanding\"), \"first line in my ledger\" cut, the mathematician measured against his own promise; 696 words.",
+     "totals": {
+      "precision": 30,
+      "recall": 30
+     },
+     "judges": [
+      {
+       "post": "the-prize-waited",
+       "round": 7,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-06",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All nine sources opened and every quotation, number, date and name matched its page word for word, but the takeaway line \"The institute's rules, in its own words, concern\" puts the institute's words about \"the principles that underpin the rules\" onto the rules themselves, which the standfirst gets right and this line does not."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Every paragraph serves the one repeatable point that \"The answer came before the understanding, and the prize waited for the slower of the two.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely on \"One line in the ledger stayed open for twenty-six years\" and turns at \"I ruled the margin wide\", but the Key facts and One thing to remember blocks that follow recap what the ending had already closed."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The ledger-keeper is distinct in lines like \"I kept the decisions. That one had no date.\", yet the conceit strains the grammar in \"Had a qualifying outlet printed the proof that same month, the line stayed open until December 2028\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact in \"An hour for the machines. Two years, at least, for us.\" and \"Nothing in my ledger was ever awarded for speed\", though several middle paragraphs are flat record-keeping with no line at all and the dark never quite flashes."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Buzzard's case is given in his own words and both sides get their due in \"Buzzard was right about the time, I thought, and the institute about what the prize was for\", with the headline corrected without mocking the reporter and the author's ignorance admitted."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns precisely what the institute did and did not say and why the clock asks two years, and the open question \"whether a formal proof, at 17 million lines or at 76,000, counted as published in the rules' sense at all\" is real, but the larger meaning for the human journey is left mostly to the margin."
+        }
+       },
+       "total": 30,
+       "one_change": "In 'One thing to remember' say that the principles behind the rules, not the rules, concern \"both correctness and the broad acceptance that flows from understanding\", as the statement and the article's own standfirst do.",
+       "grounded_sentences": [
+        {
+         "sentence": "The institute's rules, in its own words, concern \"both correctness and the broad acceptance that flows from understanding\".[[1]]",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "the-prize-waited",
+       "round": 7,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-06",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quotation matches its page word for word (the Clay statement, the Buzzard and Sutherland quotes, the Poincare press-release date), but \"In November 2026 Levent Alpöge wrote\" cites [[2]], a PDF that carries no date; the month appears only on the Rubinstein page [[3]]."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "The piece keeps to one point, stated early and returned to at the end: \"A machine answered whether. The rules asked for more than whether.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete event, the open line in the ledger, and builds through the statement, the rules and the Poincare precedent to a turn at the end (\"I ruled the margin wide.\"), though the \"Key facts\" and \"Terms explained\" sections sag into a recap."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The narrator is unmistakably one character throughout, with a clipped, ledger-keeping manner, as in \"I kept the decisions. That one had no date.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and mostly restrained, with a flash of the dark in \"An hour for the machines. Two years, at least, for us.\", though a few lines (\"I ruled the margin wide.\") are flat rather than funny."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The institute, Alpoge and the critics are quoted in their own words and the article concedes \"Buzzard was right about the time\", but Buzzard's \"Yes, the Riemann Hypothesis is proven\" view is never given its full weight against the institute's caution."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the three pre-conditions of the 2018 rules and the two-year clock, as in \"publication in a qualifying outlet, at least two years after that, and general acceptance among mathematicians\", but the article leaves out the fourth prize criterion, that the solution must answer the problem's questions."
+        }
+       },
+       "total": 30,
+       "one_change": "State the rules' fourth prize criterion (that the solution must satisfactorily answer the problem's questions, Rules section 4(d)) beside the three pre-conditions, so the reader sees what the prize still asks after publication.",
+       "grounded_sentences": [
+        {
+         "sentence": "In November 2026 Levent Alpöge wrote that he believed he had, \"working with Claude, discovered a proof\" of it, and that the two \"formalized the arguments without assumptions\".[[2]]",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 8,
+     "change": "Grounding: two sentences changed and nothing added: \"One thing to remember\" and the author's entry now say the principles behind the rules, as the statement does, and the announcement's date is left to the page that gives it; the abstract put in the past tense; 698 words.",
+     "totals": {
+      "precision": 31,
+      "recall": 30
+     },
+     "judges": [
+      {
+       "post": "the-prize-waited",
+       "round": 8,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-06",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All nine sources opened and every quotation, number, date and name I checked matched its page, from \"175,187 files, about 17 million lines\" on Rubinstein's page to \"both correctness and the broad acceptance that flows from understanding\" in the institute's statement, with the author's own readings marked as such (\"My entry was this, and it was only mine\")."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "A reader can repeat the point in one sentence, \"The answer came before the understanding, and the prize waited for the slower of the two\", and the Poincaré case, the rules and the study guide all serve it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely (\"One line in the ledger stayed open for twenty-six years\") and ends on a turn (\"I ruled the margin wide\"), but the middle is a dense run of quotations and the appended boxes restate the close."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The ledger-keeper is distinct and human in lines like \"I kept the decisions. That one had no date\", yet stretches such as \"The statement did speak of its rules\" read as quotation stitched to attribution rather than Otto."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry humour lands where exact facts are laid side by side, \"An hour for the machines. Two years, at least, for us. I wrote the exchange rate in the margin and did not like it\", but such lines are few among long reported passages."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Both sides are given in their holders' own words and the verdict is split and marked as opinion, \"Buzzard was right about the time, I thought, and the institute about what the prize was for\", while the report's headline is corrected without mocking the reporter."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns something real and explainable, that the rules ask for \"publication in a qualifying outlet, at least two years after that, and general acceptance among mathematicians\" and so a machine-checked proof does not by itself win the prize, though what understanding would consist of is left thin."
+        }
+       },
+       "total": 31,
+       "one_change": "Thin the run of stitched quotations in the third to sixth paragraphs so that Otto's own dry voice, not attribution, carries the reader from the institute's statement to the exchange-rate line.",
+       "grounded_sentences": [],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "the-prize-waited",
+       "round": 8,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-06",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quoted phrase matches its page word for word (for example 'a moment of enormous historic significance' and 'a refereed mathematics publication of worldwide repute', the latter found in the PDF that the rules page links), but 'the line stayed open until December 2028 at the earliest' is the author's own arithmetic on the two-year rule, stated as a finding."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article keeps one idea, that the prize waited for understanding: 'The answer came before the understanding, and the prize waited for the slower of the two.', though the Poincare aside and the Key facts block dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with 'One line in the ledger stayed open for twenty-six years' and ends by turning with 'I ruled the margin wide', but the 'Key facts' and 'One thing to remember' sections recap the body."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "Lines such as 'An hour for the machines. Two years, at least, for us.' sound like one specific columnist throughout, with varied sentence lengths and concrete detail."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry touches land, as in 'I wrote the exchange rate in the margin and did not like it', though a few lines are flatter than the rest."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives each side its strongest words, Buzzard's 'The guidelines were written for a different time.' and the institute's 'both correctness and the broad acceptance that flows from understanding', and it says 'Buzzard was right about the time, I thought, and the institute about what the prize was for.'"
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the three conditions of the 2018 rules, the Poincare precedent and what Lean is, which they could repeat, though the reason a formal proof might or might not count as published is left open."
+        }
+       },
+       "total": 30,
+       "one_change": "Label the 'December 2028' date as the author's own calculation from the two-year rule, or drop it, since the rules page does not state it.",
+       "grounded_sentences": [
+        {
+         "sentence": "Even with a qualifying outlet printing the proof that same month, the line stayed open until December 2028 at the earliest.[[7]]",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 9,
+     "change": "Grounding: one sentence changed and nothing added: the date December 2028 is now marked as the author's own sum from the rules' two years; 699 words.",
+     "totals": {
+      "precision": 31,
+      "recall": 27
+     },
+     "judges": [
+      {
+       "post": "the-prize-waited",
+       "round": 9,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-06",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All nine sources opened and every quotation, figure, date and name checked matched its page, but \"made December 2028 at the\" earliest is a date of the author's own that the rules, which reserve to the institute the power to modify or interpret them, do not give."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Every paragraph serves the single repeatable point that \"the prize waited for the slower of the two\", the answer having arrived before the understanding."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete ledger opening, the institute, the rules, Poincaré, Buzzard and Sutherland as distinct perspectives, and an ending that turns on \"I ruled the margin wide.\", after which the Key facts and One thing to remember blocks recap what the essay had already closed."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The ledger-keeper is unmistakable and human from \"I kept the decisions.\" to the margin, with short flat sentences set against long sourced ones and no stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry exact facts do the work, best in \"An hour for the machines. Two years, at least, for us.\", though a line such as \"Nothing in my ledger was ever awarded for speed.\" is flatter and the dark flash is faint."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Both sides appear in their own words and are each granted their due in \"the institute about what the prize was for.\", and the piece even corrects a headline that overstated the statement while marking its own verdict as \"only mine\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader leaves able to explain that the rules asked for \"at least two years after that, and general acceptance among mathematicians\" and why a machine-checked proof does not yet meet them, though what the proof means for the wider journey stays thin."
+        }
+       },
+       "total": 31,
+       "one_change": "Cut the closing sum that names December 2028, or restate it strictly as what rule 4(b) says with the institute's discretion to modify its rules noted, and let the piece end on the institute's word \"unhurried\".",
+       "grounded_sentences": [
+        {
+         "sentence": "The sum under it was my own: a qualifying outlet printing the proof that same month, plus the rules' two years, made December 2028 at the earliest.[[7]]",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "the-prize-waited",
+       "round": 9,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-06",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Quotations I checked match their pages word for word (for example \"a moment of enormous historic significance\"), but \"announced in preprints posted on ArXiv.org in 2002 and 2003\" is sourced to the institute's page when the Perelman preprints are the primary and were not opened."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "One idea runs through the piece, as the article says: \"A machine answered whether.\""
+        },
+        "structure": {
+         "score": 3,
+         "reason": "The opening is concrete with the ledger line, but the \"Key facts\", \"One thing to remember\" and \"On the timeline\" sections restate the body before the ending."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The piece sounds like a person with specific details, such as \"I kept the decisions. That one had no date.\" and \"I ruled the margin wide.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The humour is dry and exact, as in \"An hour for the machines. Two years, at least, for us.\""
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The other side gets its due in its own words, and the article concedes: \"Buzzard was right about the time, I thought, and the institute about what the prize was for.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what the prize rules require and that no decision was made, since \"The statement did not say the prize was won. It did not say the prize was refused.\""
+        }
+       },
+       "total": 27,
+       "one_change": "Cut the \"Key facts\", \"One thing to remember\" and \"On the timeline\" sections, which repeat the body, so the piece ends on the margin, and source the Poincaré sentence to the arXiv preprints.",
+       "grounded_sentences": [
+        {
+         "sentence": "The ledger held an earlier case. The solution of the Poincaré conjecture was \"announced in preprints posted on ArXiv.org in 2002 and 2003\", and the institute's page on it pointed to \"the press release of March 18, 2010\".[[8]]",
+         "why": "a primary exists"
+        },
+        {
+         "sentence": "**The Riemann hypothesis**: a conjecture of 1859 about the Riemann zeta function, in which, as a mathematician told Al Jazeera, \"the patterns of the primes are encoded\".[[4]] Token's article, linked below, explained it at the kitchen table.",
+         "why": "a primary exists"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 10,
+     "change": "Grounding: the closing sum that named December 2028 cut (named by both judges in turn), so the article ends on the institute's word; the Riemann hypothesis in Terms explained re-sourced to the institute's own page (a new source); nothing added to the body; 672 words.",
+     "totals": {
+      "precision": 30,
+      "recall": 28
+     },
+     "judges": [
+      {
+       "post": "the-prize-waited",
+       "round": 10,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-06",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All ten sources opened and every quotation, number, date and name I read against them holds, from \"175,187 files, about 17 million lines\" on Rubinstein's page to \"about an hour running on around 1,000–1,500 cores\" in IEEE Spectrum, with the one own-site citation used only for a fact about the blog and the author's view marked as such (\"My entry was this, and it was only mine\")."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable in a sentence, \"The answer came before the understanding, and the prize waited for the slower of the two\", but the late question of whether a formal proof \"counted as published in the rules' sense at all\" opens a second thread the piece does not close."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely on \"One line in the ledger stayed open for twenty-six years\", sets the institute, the rules, Buzzard and Sutherland against each other, and ends on a turn (\"I ruled the margin wide\"), though the long penultimate paragraph sags under the study guide's version, page and step counts."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The ledger-keeper is distinct and human in lines like \"I kept the decisions. That one had no date.\", but the middle paragraphs become a relay of quotations in which the character recedes."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land and serve the point, above all \"An hour for the machines. Two years, at least, for us. I wrote the exchange rate in the margin and did not like it.\", but they are few and several paragraphs carry none."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Both sides are given in words their holders signed and the piece even corrects a harsher headline against the primary text (\"those were the reporter's words, not the statement's\"), before splitting its verdict: \"Buzzard was right about the time, I thought, and the institute about what the prize was for.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader comes away able to explain that a machine-checked proof settles \"whether\" while the prize's principles ask for \"both correctness and the broad acceptance that flows from understanding\", though the wider meaning for the road to the singularity is left for the reader to draw."
+        }
+       },
+       "total": 30,
+       "one_change": "Cut the study guide's version, page and step counts and the trailing question about what counts as published down to one sentence, so the last full paragraph drives straight from \"A machine answered whether\" to the prize waiting for the slower of the two.",
+       "grounded_sentences": [],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "the-prize-waited",
+       "round": 10,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-06",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quotation checks word for word against its source, but \"He gave the readers weeks\" glosses Buzzard's remark about humans reading the Lean code, and \"So was the model in the critics' box of this blog\" is cited to a page that does not name its maker; the refereed-outlet quote sits in the rules PDF that the cited page links, not on the page itself."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea that \"A machine answered whether\" while the prize asks for understanding is clear, but the Poincaré case, the rules recap and the Terms sections dilute it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"One line in the ledger stayed open for twenty-six years\" and ends by turning to \"I put 4 December beside the open line\", but the rules and Poincaré paragraphs sag into recap."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I wrote the exchange rate in the margin and did not like it\" is unmistakably this writer, though \"I kept the decisions\" and \"A machine answered whether\" lean on familiar patterns."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"An hour for the machines. Two years, at least, for us.\" is dry and exact, though \"I ruled the margin wide\" reads as a closing reflex rather than a joke."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"Buzzard was right about the time, I thought, and the institute about what the prize was for\" gives both sides their due, with Buzzard's \"Yes, the Riemann Hypothesis is proven\" quoted in full."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the rule of \"publication in a qualifying outlet, at least two years after that, and general acceptance\" and what a formal proof is, though the article never ties the case to the singularity the rubric names."
+        }
+       },
+       "total": 28,
+       "one_change": "Attribute \"He gave the readers weeks\" accurately to Buzzard's remark that humans given the Lean code would understand it within a week or two, and cite the refereed-outlet quote to the rules PDF the page links.",
+       "grounded_sentences": [
+        {
+         "sentence": "He gave the readers weeks: \"within a week or two, they have a much better understanding\".[[4]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "Claude was Anthropic's. So was the model in the critics' box of this blog, and I wrote that down first.[[3]][[5]]",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+       ],
+       "sources_failed": []
+      }
+     ]
+    }
+   ],
+   "kept_round": 8,
+   "status": "Held, not published: ten rounds on 6 December 2026 under rubric 1.1. Ten rounds, the most the rules allow. No round has \"grounded\" 5 from both judges: Precision gave 5 in rounds 3, 4, 8 and 10, Recall in round 6. Round 8 has the highest combined total (61: Precision 31, Recall 30) and is kept; it does not clear threshold version 1 (Recall \"grounded\" 4), so the draft is held. A slip, recorded and not mended: in round 2 the Recall judge listed the run's scratch folder and saw file names that carried two rounds' copies of the text; it reported opening none. In rounds 3 to 5 the Precision judge rewrote its answer file after the run had first read it; the recorded answers are the final files."
   }
  ]
 }

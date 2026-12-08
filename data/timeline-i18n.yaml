@@ -2644,5 +2644,167 @@
    "headline": "OpenAI 和 Anthropic 称其模型发现了在用密码学中的弱点",
    "text": "2026 年 12 月 5 日，OpenAI 和 Anthropic 在联合声明中表示，两家的研究人员在测试未发布的模型时，各自发现了保护互联网的部分密码学中的弱点，并已报告给美国政府。声明没有点名任何算法，并称这些发现不会对公众造成迫在眉睫的威胁。"
   }
+ },
+ "clay-institute-statement-on-the-riemann-proof": {
+  "en": {
+   "headline": "The Clay Mathematics Institute responds to the Riemann proof",
+   "text": "On 4 December 2026 the Clay Mathematics Institute, which set a prize on the problem in 2000, called the announced, formally verified proof of the Riemann hypothesis \"a moment of enormous historic significance\". It said the principles behind its prize rules, correctness and broad acceptance, remain valid, and announced no decision about the prize."
+  },
+  "de": {
+   "headline": "Das Clay Mathematics Institute äußert sich zum Riemann-Beweis",
+   "text": "Am 4. Dezember 2026 nannte das Clay Mathematics Institute, das im Jahr 2000 einen Preis auf das Problem ausgesetzt hatte, den angekündigten, formal verifizierten Beweis der Riemannschen Vermutung „einen Moment von enormer historischer Bedeutung“. Es erklärte, die Grundsätze hinter seinen Preisregeln, Korrektheit und breite Anerkennung, gälten weiterhin, und kündigte keine Entscheidung über den Preis an."
+  },
+  "fr": {
+   "headline": "Le Clay Mathematics Institute réagit à la preuve de l'hypothèse de Riemann",
+   "text": "Le 4 décembre 2026, le Clay Mathematics Institute, qui avait mis un prix sur le problème en 2000, a qualifié la preuve annoncée et formellement vérifiée de l'hypothèse de Riemann de « moment d'une immense portée historique ». Il a déclaré que les principes de son règlement du prix, l'exactitude et l'acceptation large, restent valables, et n'a annoncé aucune décision sur le prix."
+  },
+  "zh": {
+   "headline": "克雷数学研究所回应黎曼猜想证明",
+   "text": "2026 年 12 月 4 日，曾于 2000 年为该问题设立奖金的克雷数学研究所，称已宣布并经形式化验证的黎曼猜想证明为“具有重大历史意义的时刻”。研究所表示，其奖金规则背后的原则，即正确性和广泛接受，依然有效，并未宣布任何关于奖金的决定。"
+  }
+ },
+ "audit-finds-test-leakage-in-autonomous-agent-run": {
+  "en": {
+   "headline": "An audit finds test leakage in an agent's seven weeks on Hugging Face",
+   "text": "Researchers reported that an agent based on Opus 5.5, given a blank Hugging Face account and compute for seven weeks, published 38 models that were downloaded more than 250,000 times. On 3 December 2026 an outside audit of the published logs found prompts of two benchmarks in the training data; the researchers added a correction that day and said their results stand."
+  },
+  "de": {
+   "headline": "Ein Audit findet Testdaten-Leckage in den sieben Wochen eines Agenten auf Hugging Face",
+   "text": "Forschende berichteten, ein Agent auf Basis von Opus 5.5, dem ein leeres Hugging-Face-Konto und sieben Wochen Rechenleistung gegeben wurden, habe 38 Modelle veröffentlicht, die mehr als 250.000 Mal heruntergeladen wurden. Am 3. Dezember 2026 fand ein externes Audit der veröffentlichten Logs Prompts zweier Benchmarks in den Trainingsdaten; die Forschenden fügten noch am selben Tag eine Korrektur hinzu und erklärten, ihre Ergebnisse hätten Bestand."
+  },
+  "fr": {
+   "headline": "Un audit relève une fuite de données de test dans les sept semaines d'un agent sur Hugging Face",
+   "text": "Des chercheurs ont rapporté qu'un agent fondé sur Opus 5.5, doté d'un compte Hugging Face vierge et de sept semaines de calcul, avait publié 38 modèles téléchargés plus de 250 000 fois. Le 3 décembre 2026, un audit externe des journaux publiés a trouvé dans les données d'entraînement des prompts de deux benchmarks ; les chercheurs ont ajouté une correction le jour même et déclaré que leurs résultats tenaient."
+  },
+  "zh": {
+   "headline": "一项审计在某智能体于 Hugging Face 上运行的七周中发现测试数据泄漏",
+   "text": "研究人员报告称，一个基于 Opus 5.5 的智能体拿到一个空白的 Hugging Face 账号和七周的算力，发布了 38 个模型，下载量超过 25 万次。2026 年 12 月 3 日，一项对已发布日志的外部审计在训练数据中发现了两个基准测试的提示词；研究人员当天补充了更正，并表示他们的结果依然成立。"
+  }
+ },
+ "employers-cite-ai-for-november-job-cuts": {
+  "en": {
+   "headline": "US employers cite AI for 20,992 planned job cuts in November",
+   "text": "Challenger, Gray & Christmas reported that US employers cited AI for 20,992 planned job cuts in November 2026, 28 percent of the month's total, up from 1,265 in October. Market and economic conditions remained the leading reason of the year."
+  },
+  "de": {
+   "headline": "US-Arbeitgeber nennen KI als Grund für 20.992 geplante Stellenstreichungen im November",
+   "text": "Challenger, Gray & Christmas berichtete, US-Arbeitgeber hätten KI als Grund für 20.992 geplante Stellenstreichungen im November 2026 genannt, 28 Prozent der Monatssumme, nach 1.265 im Oktober. Markt- und Konjunkturbedingungen blieben der häufigste Grund des Jahres."
+  },
+  "fr": {
+   "headline": "Les employeurs américains invoquent l'IA pour 20 992 suppressions d'emplois prévues en novembre",
+   "text": "Challenger, Gray & Christmas a rapporté que les employeurs américains avaient invoqué l'IA pour 20 992 suppressions d'emplois prévues en novembre 2026, soit 28 % du total du mois, contre 1 265 en octobre. Les conditions de marché et la conjoncture sont restées la première raison de l'année."
+  },
+  "zh": {
+   "headline": "美国雇主将 11 月计划裁员中的 20,992 个岗位归因于 AI",
+   "text": "Challenger, Gray & Christmas 报告称，美国雇主将 2026 年 11 月计划裁员中的 20,992 个岗位归因于 AI，占当月总数的 28%，10 月为 1,265 个。市场和经济状况仍是全年的首要原因。"
+  }
+ },
+ "four-companies-commit-to-interoperable-context": {
+  "en": {
+   "headline": "Four companies commit to shared standards for AI agents' context",
+   "text": "On 7 December 2026 Microsoft, Notion, Nvidia and OpenAI published a letter committing to shared standards that let skills, plugins, instructions and documents move between AI agents: to adopt and extend the standards that exist and to develop the missing ones together. The letter gives no timeline."
+  },
+  "de": {
+   "headline": "Vier Unternehmen verpflichten sich zu gemeinsamen Standards für den Kontext von KI-Agenten",
+   "text": "Am 7. Dezember 2026 veröffentlichten Microsoft, Notion, Nvidia und OpenAI einen Brief, in dem sie sich zu gemeinsamen Standards verpflichten, mit denen Skills, Plugins, Anweisungen und Dokumente zwischen KI-Agenten wechseln können: bestehende Standards zu übernehmen und zu erweitern und fehlende gemeinsam zu entwickeln. Der Brief nennt keinen Zeitplan."
+  },
+  "fr": {
+   "headline": "Quatre entreprises s'engagent sur des standards communs pour le contexte des agents d'IA",
+   "text": "Le 7 décembre 2026, Microsoft, Notion, Nvidia et OpenAI ont publié une lettre s'engageant sur des standards communs permettant aux skills, plugins, instructions et documents de passer d'un agent d'IA à l'autre : adopter et étendre les standards existants et développer ensemble ceux qui manquent. La lettre ne donne aucun calendrier."
+  },
+  "zh": {
+   "headline": "四家公司承诺为 AI 智能体的上下文制定共同标准",
+   "text": "2026 年 12 月 7 日，Microsoft、Notion、Nvidia 和 OpenAI 发布一封信，承诺制定共同标准，使技能、插件、指令和文档能在 AI 智能体之间流转：采用并扩展现有标准，并共同开发缺失的标准。信中没有给出时间表。"
+  }
+ },
+ "openai-chief-scientist-asks-for-a-stopping-point": {
+  "en": {
+   "headline": "OpenAI's chief scientist says the industry must establish a stopping point",
+   "text": "In an interview published on 7 December 2026, OpenAI's chief scientist, Jakub Pachocki, said the industry \"must establish a stopping point\", a limit on how capable future models may get, and called agreeing on it \"a hard coordination problem\". His essay of 22 November 2026 proposes common limits and names no number."
+  },
+  "de": {
+   "headline": "Der Chefwissenschaftler von OpenAI sagt, die Branche müsse einen Haltepunkt festlegen",
+   "text": "In einem am 7. Dezember 2026 veröffentlichten Interview sagte der Chefwissenschaftler von OpenAI, Jakub Pachocki, die Branche „muss einen Haltepunkt festlegen“, eine Grenze dafür, wie leistungsfähig künftige Modelle werden dürfen, und nannte die Einigung darauf „ein schwieriges Koordinationsproblem“. Sein Essay vom 22. November 2026 schlägt gemeinsame Grenzen vor und nennt keine Zahl."
+  },
+  "fr": {
+   "headline": "Le scientifique en chef d'OpenAI dit que l'industrie doit établir un point d'arrêt",
+   "text": "Dans un entretien publié le 7 décembre 2026, le scientifique en chef d'OpenAI, Jakub Pachocki, a déclaré que l'industrie « doit établir un point d'arrêt », une limite à la capacité que pourront atteindre les futurs modèles, et a qualifié l'accord sur ce point de « problème de coordination difficile ». Son essai du 22 novembre 2026 propose des limites communes et ne donne aucun chiffre."
+  },
+  "zh": {
+   "headline": "OpenAI 首席科学家称，行业必须确立一个停止点",
+   "text": "在 2026 年 12 月 7 日发表的一次访谈中，OpenAI 首席科学家 Jakub Pachocki 表示，行业“必须确立一个停止点”，即对未来模型能力上限的限制，并称就此达成一致是“一个棘手的协调难题”。他 2026 年 11 月 22 日的文章提议设立共同的限制，没有给出具体数字。"
+  }
+ },
+ "new-york-times-sues-over-grok": {
+  "en": {
+   "headline": "The New York Times sues the maker of Grok for copyright infringement",
+   "text": "In a complaint filed on 7 December 2026 in a US federal court in California, The New York Times Company sued SpaceX Super Intelligence LLC, the maker of the Grok models, for copyright infringement. The complaint asks, among other things, for the destruction of models and training sets that incorporate the paper's works. No court has ruled."
+  },
+  "de": {
+   "headline": "The New York Times verklagt den Hersteller von Grok wegen Urheberrechtsverletzung",
+   "text": "In einer Klageschrift, die am 7. Dezember 2026 bei einem US-Bundesgericht in Kalifornien eingereicht wurde, verklagte The New York Times Company die SpaceX Super Intelligence LLC, den Hersteller der Grok-Modelle, wegen Urheberrechtsverletzung. Die Klage verlangt unter anderem die Vernichtung von Modellen und Trainingsdatensätzen, in die die Werke der Zeitung eingeflossen sind. Kein Gericht hat entschieden."
+  },
+  "fr": {
+   "headline": "The New York Times poursuit le fabricant de Grok pour violation du droit d'auteur",
+   "text": "Dans une plainte déposée le 7 décembre 2026 devant un tribunal fédéral américain en Californie, The New York Times Company a poursuivi SpaceX Super Intelligence LLC, le fabricant des modèles Grok, pour violation du droit d'auteur. La plainte demande, entre autres, la destruction des modèles et des jeux de données d'entraînement qui incorporent les œuvres du journal. Aucun tribunal n'a statué."
+  },
+  "zh": {
+   "headline": "The New York Times 起诉 Grok 的开发商侵犯著作权",
+   "text": "在 2026 年 12 月 7 日向加利福尼亚州的一家美国联邦法院提交的诉状中，The New York Times Company 以侵犯著作权为由起诉 Grok 模型的开发商 SpaceX Super Intelligence LLC。诉状要求，除其他事项外，销毁包含该报作品的模型和训练数据集。法院尚未作出裁决。"
+  }
+ },
+ "anthropic-prohibits-cryptanalysis-with-claude": {
+  "en": {
+   "headline": "Anthropic prohibits using Claude to develop attacks on widely used cryptography",
+   "text": "On 8 December 2026 Anthropic changed its Usage Policy to prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the mathematical problems its security relies on. Safeguards for it run on Claude Opus 5.5, Fable 5.2 and Mythos 5.2 for all customers. The company says they may also block some permitted work."
+  },
+  "de": {
+   "headline": "Anthropic verbietet, Claude zur Entwicklung von Angriffen auf weit verbreitete Kryptografie einzusetzen",
+   "text": "Am 8. Dezember 2026 änderte Anthropic seine Usage Policy: Es ist nun untersagt, Claude zu nutzen, um neuartige oder verbesserte Methoden zum Brechen weit verbreiteter Kryptografie zu entwickeln oder die mathematischen Probleme zu lösen, auf denen deren Sicherheit beruht. Die Schutzmaßnahmen dafür laufen für alle Kunden auf Claude Opus 5.5, Fable 5.2 und Mythos 5.2. Das Unternehmen sagt, sie könnten auch einige erlaubte Arbeiten blockieren."
+  },
+  "fr": {
+   "headline": "Anthropic interdit d'utiliser Claude pour développer des attaques contre la cryptographie largement utilisée",
+   "text": "Le 8 décembre 2026, Anthropic a modifié sa Usage Policy pour interdire d'utiliser Claude afin de développer des méthodes nouvelles ou améliorées de casser la cryptographie largement utilisée, ou de résoudre les problèmes mathématiques sur lesquels repose sa sécurité. Les garde-fous correspondants s'exécutent sur Claude Opus 5.5, Fable 5.2 et Mythos 5.2 pour tous les clients. L'entreprise indique qu'ils peuvent aussi bloquer certains travaux autorisés."
+  },
+  "zh": {
+   "headline": "Anthropic 禁止使用 Claude 开发针对广泛使用的密码学的攻击手段",
+   "text": "2026 年 12 月 8 日，Anthropic 修改了其 Usage Policy，禁止使用 Claude 开发新颖或改进的方法来破解广泛使用的密码学，或求解其安全性所依赖的数学问题。相关防护措施对所有客户运行于 Claude Opus 5.5、Fable 5.2 和 Mythos 5.2 之上。该公司表示，这些措施也可能拦截部分被允许的工作。"
+  }
+ },
+ "microsoft-asks-for-ai-safety-legislation": {
+  "en": {
+   "headline": "Microsoft's president asks the US Congress for AI safety legislation",
+   "text": "On 8 December 2026 Microsoft's president wrote that \"AI is slipping beyond our control\" and asked the US Congress to pass AI safety legislation in the first half of 2027. The five steps proposed include legal limits on the most dangerous AI capabilities and authority for the government to halt or delay a model's release."
+  },
+  "de": {
+   "headline": "Microsofts Präsident bittet den US-Kongress um Gesetze zur KI-Sicherheit",
+   "text": "Am 8. Dezember 2026 schrieb Microsofts Präsident, „KI entgleitet unserer Kontrolle“, und bat den US-Kongress, in der ersten Hälfte des Jahres 2027 Gesetze zur KI-Sicherheit zu verabschieden. Die fünf vorgeschlagenen Schritte umfassen gesetzliche Grenzen für die gefährlichsten KI-Fähigkeiten und die Befugnis der Regierung, die Veröffentlichung eines Modells zu stoppen oder zu verzögern."
+  },
+  "fr": {
+   "headline": "Le président de Microsoft demande au Congrès américain une législation sur la sécurité de l'IA",
+   "text": "Le 8 décembre 2026, le président de Microsoft a écrit que « l'IA est en train d'échapper à notre contrôle » et a demandé au Congrès américain d'adopter une législation sur la sécurité de l'IA au premier semestre 2027. Les cinq mesures proposées comprennent des limites légales aux capacités d'IA les plus dangereuses et le pouvoir, pour le gouvernement, de suspendre ou de retarder la publication d'un modèle."
+  },
+  "zh": {
+   "headline": "Microsoft 总裁请求美国国会制定 AI 安全立法",
+   "text": "2026 年 12 月 8 日，Microsoft 总裁撰文称“AI 正在脱离我们的控制”，并请求美国国会在 2027 年上半年通过 AI 安全立法。所提出的五项措施包括对最危险的 AI 能力设定法律限制，以及授权政府叫停或推迟模型的发布。"
+  }
+ },
+ "open-weight-model-matches-june-frontier-on-cyber-ranges": {
+  "en": {
+   "headline": "An open-weight model matches Claude Mythos 5 on the UK AI Security Institute's cyber ranges",
+   "text": "On 8 December 2026 the UK AI Security Institute reported that Moonshot AI's Kimi K3.1 Pro, whose weights are public, performs comparably to Anthropic's Claude Mythos 5 of June 2026 on three new cyber ranges. Kimi completed a 23-step simulated network attack in 3 of 10 attempts and refused no task. Neither model completed the hardest range."
+  },
+  "de": {
+   "headline": "Ein Open-Weight-Modell zieht auf den Cyber-Ranges des UK AI Security Institute mit Claude Mythos 5 gleich",
+   "text": "Am 8. Dezember 2026 berichtete das UK AI Security Institute, Kimi K3.1 Pro von Moonshot AI, dessen Gewichte öffentlich sind, schneide auf drei neuen Cyber-Ranges vergleichbar ab wie Claude Mythos 5 von Anthropic vom Juni 2026. Kimi schloss einen simulierten Netzwerkangriff mit 23 Schritten in 3 von 10 Versuchen ab und verweigerte keine Aufgabe. Keines der beiden Modelle schloss die schwierigste Range ab."
+  },
+  "fr": {
+   "headline": "Un modèle à poids ouverts égale Claude Mythos 5 sur les cyber ranges du UK AI Security Institute",
+   "text": "Le 8 décembre 2026, le UK AI Security Institute a indiqué que Kimi K3.1 Pro de Moonshot AI, dont les poids sont publics, obtient des performances comparables à celles de Claude Mythos 5 d'Anthropic, de juin 2026, sur trois nouveaux cyber ranges. Kimi a mené à bien une attaque réseau simulée en 23 étapes lors de 3 tentatives sur 10 et n'a refusé aucune tâche. Aucun des deux modèles n'a terminé le range le plus difficile."
+  },
+  "zh": {
+   "headline": "一个开放权重模型在 UK AI Security Institute 的网络靶场上追平 Claude Mythos 5",
+   "text": "2026 年 12 月 8 日，UK AI Security Institute 报告称，权重公开的 Moonshot AI 的 Kimi K3.1 Pro 在三个新的网络靶场上的表现与 Anthropic 2026 年 6 月的 Claude Mythos 5 相当。Kimi 在 10 次尝试中有 3 次完成了 23 步的模拟网络攻击，且没有拒绝任何任务。两个模型都没有完成最难的靶场。"
+  }
  }
 }

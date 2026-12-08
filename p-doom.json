@@ -173,6 +173,135 @@
      "verdict": "worry"
     }
    ]
+  },
+  {
+   "date": "2026-12-06",
+   "p_doom": 0.4,
+   "worried": 2,
+   "sorted": 5,
+   "headlines": [
+    {
+     "source": "The Decoder",
+     "date": "2026-12-06",
+     "headline": "Why you shouldn't blindly trust AI predictions from Silicon Valley",
+     "url": "https://the-decoder.com/why-you-shouldnt-blindly-trust-ai-predictions-from-silicon-valley/",
+     "verdict": "sweep"
+    },
+    {
+     "source": "WIRED",
+     "date": "2026-12-06",
+     "headline": "Tidal Is Building a Safe Haven From AI Music Slop",
+     "url": "https://www.wired.com/story/tidal-is-building-a-safe-haven-from-ai-music-slop/",
+     "verdict": "sweep"
+    },
+    {
+     "source": "Astral Codex Ten",
+     "date": "2026-12-05",
+     "headline": "How Could AI Kill All Humans?",
+     "url": "https://www.astralcodexten.com/p/how-could-ai-kill-all-humans",
+     "verdict": "worry"
+    },
+    {
+     "source": "TechCrunch",
+     "date": "2026-12-06",
+     "headline": "Pangram CEO says we should ‘not pretend’ its AI detector is ‘infallible’",
+     "url": "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/",
+     "verdict": "sweep"
+    },
+    {
+     "source": "80,000 Hours Podcast",
+     "date": "2026-12-04",
+     "headline": "California has a solid plan to stop rogue AI. It needs people to fight for it.",
+     "url": "https://80000hours.org/podcast/episodes/california-state-ai-governance-plan/",
+     "verdict": "worry"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "p_doom": 0.4,
+   "worried": 2,
+   "sorted": 5,
+   "headlines": [
+    {
+     "source": "MIT Technology Review",
+     "date": "2026-12-07",
+     "headline": "OpenAI’s chief scientist: “We must establish a stopping point”",
+     "url": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/",
+     "verdict": "worry"
+    },
+    {
+     "source": "Transformer",
+     "date": "2026-12-07",
+     "headline": "How to govern self-improving AI",
+     "url": "https://www.transformernews.ai/p/how-to-govern-self-improving-ai",
+     "verdict": "worry"
+    },
+    {
+     "source": "The Verge",
+     "date": "2026-12-07",
+     "headline": "Nvidia, Microsoft, and OpenAI team up to connect AI agents",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1051371/nvidia-microsoft-openai-ai-agents-connect",
+     "verdict": "sweep"
+    },
+    {
+     "source": "Ars Technica",
+     "date": "2026-12-07",
+     "headline": "Paradox admits to AI-assisted writing after Crusader Kings 3 fans get suspicious",
+     "url": "https://arstechnica.com/ai/2026/12/crusader-kings-3-director-admits-undisclosed-ai-use-led-to-low-quality-writing/",
+     "verdict": "sweep"
+    },
+    {
+     "source": "Simon Willison’s Weblog",
+     "date": "2026-12-07",
+     "headline": "LLM UI Smells & How to Avoid Them",
+     "url": "https://simonwillison.net/2026/Dec/7/llm-ui-smells/",
+     "verdict": "sweep"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "p_doom": 0.4,
+   "worried": 2,
+   "sorted": 5,
+   "headlines": [
+    {
+     "source": "AI Security Institute",
+     "date": "2026-12-08",
+     "headline": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges",
+     "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges",
+     "verdict": "worry"
+    },
+    {
+     "source": "TechCrunch",
+     "date": "2026-12-08",
+     "headline": "Anthropic bans use of Claude to research vulnerabilities in widely used encryption",
+     "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/",
+     "verdict": "sweep"
+    },
+    {
+     "source": "The Verge",
+     "date": "2026-12-08",
+     "headline": "Microsoft says ‘humanity has lost control’ of AI, and it’s time to do something about it",
+     "url": "https://www.theverge.com/policy/1052098/microsoft-president-brad-smith-ai-safety",
+     "verdict": "worry"
+    },
+    {
+     "source": "Hugging Face",
+     "date": "2026-12-08",
+     "headline": "Post-quantum SSH on the Hub",
+     "url": "https://huggingface.co/blog/ssh-post-quantum",
+     "verdict": "sweep"
+    },
+    {
+     "source": "Understanding AI",
+     "date": "2026-12-08",
+     "headline": "Robotaxis could be revolutionary for blind people",
+     "url": "https://www.understandingai.org/p/robotaxis-could-be-revolutionary",
+     "verdict": "sweep"
+    }
+   ]
   }
  ]
 }
