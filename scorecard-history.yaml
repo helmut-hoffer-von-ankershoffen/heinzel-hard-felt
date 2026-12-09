@@ -8064,6 +8064,1164 @@
    ],
    "kept_round": 8,
    "status": "Held, not published: ten rounds on 6 December 2026 under rubric 1.1. Ten rounds, the most the rules allow. No round has \"grounded\" 5 from both judges: Precision gave 5 in rounds 3, 4, 8 and 10, Recall in round 6. Round 8 has the highest combined total (61: Precision 31, Recall 30) and is kept; it does not clear threshold version 1 (Recall \"grounded\" 4), so the draft is held. A slip, recorded and not mended: in round 2 the Recall judge listed the run's scratch folder and saw file names that carried two rounds' copies of the text; it reported opening none. In rounds 3 to 5 the Precision judge rewrote its answer file after the run had first read it; the recorded answers are the final files."
+  },
+  {
+   "post": "a-million-lines-and-a-gap",
+   "kept_round": 9,
+   "note": "Ten rounds, the most the rules allow. No round has \"grounded\" 5 from both judges: Precision gave 5 in rounds 4, 5, 6, 9 and 10, Recall in round 8. Round 9 has the highest combined total (61: Precision 32, Recall 29) and is kept; it does not clear threshold version 1 (Recall \"grounded\" 4), so the draft is held. The Precision seat ran on Claude Opus 5.5 (claude-opus-5-5) tonight instead of Claude Fable 5.2, by the owner's word of 9 December (the Fable limit was used up). In round 8 the Recall judge first gave \"grounded\" 4 with no sentence named and listed claims as unchecked; it was asked once to open source 3 and answer again, and its second answer is recorded. A slip of the judge, recorded and not mended: in round 10 Recall named the Lean date of 16 October as unsupported, but OpenAI's page says \"We finished our formalization of Yang–Mills' existence on October 16th, 2026\"; without that point round 10 would have had \"grounded\" 5 from both. The judges' reasons per criterion are kept in the run's transcript; this record keeps the scores, totals, one change and the sentences named.",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "First draft, 830 words, after the writer's audit.",
+     "by": "the night run, 2026-12-09",
+     "judges": [
+      {
+       "post": "a-million-lines-and-a-gap",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-09",
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 5
+        }
+       },
+       "total": 29,
+       "one_change": "Replace the dek's \"half of a Millennium Prize problem\" with what the sources actually say (existence over short distances, with infinite-volume uniqueness and the mass gap open), and cite the Clay Institute's own problem page and the Sussman and Alpöge posting directly instead of through Quanta.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "In November two groups, one using OpenAI's models and one using Anthropic's Claude, announced constructions of the Yang-Mills field, half of a Millennium Prize problem.",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "In 2000 the Clay Mathematics Institute put the theory of one field, the one that holds the proton together, on its list of seven Millennium Prize Problems.[[1]]",
+         "why": "a primary exists"
+        },
+        {
+         "sentence": "The second construction is Ethan Sussman's and Levent Alpöge's, made with Claude: a 1,400-page proof posted on 9 November, a Lean version on 20 November.[[1]]",
+         "why": "a primary exists"
+        }
+       ]
+      },
+      {
+       "post": "a-million-lines-and-a-gap",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-09",
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 3
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       },
+       "total": 27,
+       "one_change": "Cut the appended Key facts, timeline and Sources recap, and either source the Armstrong claim (\"Armstrong wrote that mathematicians did not need shepherds\") or drop it, since no fetched page supports it.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "If B cream is the Cream's original attainment price,\" and one asked: \"Is this real or satire?\"",
+         "why": "the quote differs"
+        },
+        {
+         "sentence": "With AI agents his project wrote a 278-page English draft; it calls its outline \"a rough draft written by machines,\" there \"to be checked, corrected and rewritten by people.\"",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "On who holds the key: when OpenAI gave its result to a committee instead of posting it, Armstrong wrote that mathematicians did not need shepherds; by Quanta's account, an OpenAI spokesperson said the company is trying different ways of releasing such results.",
+         "why": "no source"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "grounding: Clay's two pages added as primary sources; the abstract narrowed; four quotations made exact; the second construction's listing by the shepherding group added",
+     "by": "the night run, 2026-12-09",
+     "judges": [
+      {
+       "post": "a-million-lines-and-a-gap",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-09",
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 5
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       },
+       "total": 29,
+       "one_change": "Update the reading section and Key facts to say that the shepherds released OpenAI's informal (slop) proof on November 25, as Quanta reports, so that \"No informal proof accompanies it\" reads as true at release rather than now.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "OpenAI's Lean source runs to about a million lines in 9,477 files, with no informal proof; mathematicians are turning it into English with AI agents.",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "Scott Armstrong, a mathematician, puts OpenAI's Lean source at \"about one million lines of Lean in 9,477 files,\" and adds: \"No informal proof accompanies it.\"",
+         "why": "the source says less"
+        }
+       ]
+      },
+      {
+       "post": "a-million-lines-and-a-gap",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-09",
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       },
+       "total": 28,
+       "one_change": "Re-cite or drop the Sussman and Alpöge posting dates, which the Quanta page does not give, and quote Hairer's warning in full, since the source continues \"; that correspondence requires review\" where the article ends with a period.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Its own warning: \"Passing Lean checks does not establish that an English argument accurately describes the formal theorem.\"[[7]]",
+         "why": "the quote differs"
+        },
+        {
+         "sentence": "The second construction is Ethan Sussman's and Levent Alpöge's, made with Claude: a 1,400-page proof posted on 9 November, a Lean version on 20 November.[[3]]",
+         "why": "the source says less"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "grounding: Armstrong's 'no informal proof' dated to the release, OpenAI's slop proof of 25 November added; Quanta's sentence on the second construction's dates quoted; Hairer's warning quoted to where the page's sentence goes on",
+     "by": "the night run, 2026-12-09",
+     "judges": [
+      {
+       "post": "a-million-lines-and-a-gap",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-09",
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 5
+        }
+       },
+       "total": 29,
+       "one_change": "Say plainly that the prize needs both a complete construction (including the unique long-distance limit) and the mass gap, instead of calling the gap \"the half with the prize\", and cite Sussman and Alpöge's own posting next to Quanta.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Their proof \"swelled to 1,400 pages\", and Quanta reports they \"posted this slop proof on November 9 and added a Lean version certifying its correctness on November 20.\"[[3]]",
+         "why": "a primary exists"
+        },
+        {
+         "sentence": "The group's assessment, dated 10 November, says the submission proves the theory \"can be constructed as a scaling limit of four-dimensional Wilson lattice gauge theory for any simple compact gauge group.\"[[5]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "The Yang-Mills field has been built twice by AI-assisted work, over short distances; the mass gap, the half with the prize, is untouched, and a person-checked reading of the proof is still in progress.[[3]][[5]][[7]]",
+         "why": "the source says less"
+        }
+       ]
+      },
+      {
+       "post": "a-million-lines-and-a-gap",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-09",
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       },
+       "total": 28,
+       "one_change": "Qualify \"built twice\" in the closing section to match the sources (the second construction is an unfinished, unaudited work in progress), and move the Imbrie quote's citation to [3] alone.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "John Imbrie, a mathematician who worked with Tadeusz Balaban, on whose 1980s programme the constructions build, calls the short-distance result a \"huge accomplishment\"; of the long-distance part he says, \"It's a bit of a cop-out.\"[[3]][[4]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "The Yang-Mills field has been built twice by AI-assisted work, over short distances; the mass gap, the half with the prize, is untouched, and a person-checked reading of the proof is still in progress.[[3]][[5]][[7]]",
+         "why": "the source says less"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "grounding: the second construction's own repository opened and cited (its disclaimer, 'unfinished', 'tentative'); the count changed to one construction assessed and one in pencil; the assessment's 'In our opinion' kept; Imbrie cited to Quanta alone; One thing to remember rewritten",
+     "by": "the night run, 2026-12-09",
+     "judges": [
+      {
+       "post": "a-million-lines-and-a-gap",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-09",
+       "scores": {
+        "grounded": {
+         "score": 5
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 5
+        },
+        "usefulness": {
+         "score": 4
+        }
+       },
+       "total": 30,
+       "one_change": "Replace the elliptical summary \"So: shrinking the bricks, done once, and once in pencil. Growing the patch, kept within a range in OpenAI's version, not settled.\" with two plain sentences, and cut the third-group digression so that the built/not-built/read tally stays the only thread.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "a-million-lines-and-a-gap",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-09",
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the appended Key facts, Terms explained, Previously and On the timeline blocks, which repeat the body, so the closing third-column turn lands unsupported by reference furniture.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Martin Hairer's project, which builds a monograph on that map, still lists \"A full build, axiom audit, and line-by-line mathematical audit\" as \"still outstanding.\"[[8]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "The shepherding group lists it as \"work in progress\" too.[[5]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "The group's assessment, dated 10 November: \"In our opinion, this submission proves\" that the theory \"can be constructed as a scaling limit of four-dimensional Wilson lattice gauge theory for any simple compact gauge group.\"[[5]]",
+         "why": "a primary exists"
+        },
+        {
+         "sentence": "With AI agents his project wrote a 278-page draft in natural language; it calls its outline \"a rough draft written by machines,\" there \"to be checked, corrected and rewritten by people.\"[[7]]",
+         "why": "the source says less"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "grounding: Hairer's project, the group's table and Armstrong's draft quoted in the repositories' own words; the summary of what was built made two plain sentences",
+     "by": "the night run, 2026-12-09",
+     "judges": [
+      {
+       "post": "a-million-lines-and-a-gap",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-09",
+       "scores": {
+        "grounded": {
+         "score": 5
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 5
+        },
+        "usefulness": {
+         "score": 4
+        }
+       },
+       "total": 30,
+       "one_change": "Cut the reading paragraph to one concrete image, such as the nicknames \"Treasury, Jewel, Sheet, sails\" set against Fermat's 130 pages, so the third column grows out of the tally instead of arriving as a second thesis.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "a-million-lines-and-a-gap",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-09",
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 3
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       },
+       "total": 27,
+       "one_change": "Cut the citation-dense middle section (the lines on the Armstrong, Hairer and third-group repositories) to the two or three facts the tally needs, so the reading column lands as the turn.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "OpenAI writes that its models produced a proof of Yang-Mills existence in ordinary language on 9 September 2026 and finished a formal version in the proof language Lean on 16 October.[[4]]",
+         "why": "the quote differs"
+        },
+        {
+         "sentence": "On 9 December Quanta reported that in November two groups, \"using internal models from the AI companies OpenAI and Anthropic, announced rigorous constructions\" of it, and that \"neither construction solves the full problem.\"[[3]] I spent the evening counting which half each one did.",
+         "why": "the quote differs"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "change": "grounding: OpenAI's and Quanta's sentences quoted word for word; the reading paragraph trimmed to the size, the nicknames and Fermat's 130 pages",
+     "by": "the night run, 2026-12-09",
+     "judges": [
+      {
+       "post": "a-million-lines-and-a-gap",
+       "round": 6,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-09",
+       "scores": {
+        "grounded": {
+         "score": 5
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 5
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       },
+       "total": 30,
+       "one_change": "Add one sentence noting that English drafts of OpenAI's proof already exist (Armstrong's 278-page manuscript, Hairer's monograph), so that \"the new work is reading\" is about checking those drafts rather than a raw million lines, which would make the third column fairer and sharper.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "a-million-lines-and-a-gap",
+       "round": 6,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-09",
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 3
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       },
+       "total": 27,
+       "one_change": "Cut the appended Key facts, Terms explained, Previously and On the timeline blocks, which repeat the body, so the piece ends on the third column.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "John Imbrie, a mathematician who worked with Tadeusz Balaban, calls the short-distance result a \"huge accomplishment\"; of the long-distance part he says, \"It's a bit of a cop-out.\"[[3]]",
+         "why": "no source"
+        },
+        {
+         "sentence": "The long distances: in OpenAI's version the averages stay within a range but are not shown to settle.[[3]]",
+         "why": "no source"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 7,
+     "change": "grounding: Imbrie and the long-distance result in Quanta's own sentences; fairness: the English drafts named, the reading turned into checking them",
+     "by": "the night run, 2026-12-09",
+     "judges": [
+      {
+       "post": "a-million-lines-and-a-gap",
+       "round": 7,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-09",
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 5
+        },
+        "usefulness": {
+         "score": 5
+        }
+       },
+       "total": 30,
+       "one_change": "Fix the Hairer sentence so it says what the sources say (his project builds on Armstrong's source map and glossary, with the draft's page count taken from one named source), and cut one or two stacked quotations in the middle so the reading column gets more room.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Martin Hairer's project, whose \"intended result is a research monograph\", builds on Armstrong's 278-page draft in natural language, and still lists \"A full build, axiom audit, and line-by-line mathematical audit\" as \"still outstanding.\"",
+         "why": "the source says less"
+        }
+       ]
+      },
+      {
+       "post": "a-million-lines-and-a-gap",
+       "round": 7,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-09",
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 3
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       },
+       "total": 27,
+       "one_change": "Cut the Key facts, One thing to remember and Terms explained sections, which repeat the body, so the piece ends on \"I have added a third column: read.\"",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Martin Hairer's project, whose \"intended result is a research monograph\", builds on Armstrong's 278-page draft in natural language, and still lists \"A full build, axiom audit, and line-by-line mathematical audit\" as \"still outstanding.\"[[7]][[8]]",
+         "why": "the source says less"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 8,
+     "change": "grounding: Hairer's project described in its own words (the navigation data taken from Armstrong's project)",
+     "by": "the night run, 2026-12-09",
+     "judges": [
+      {
+       "post": "a-million-lines-and-a-gap",
+       "round": 8,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-09",
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 5
+        },
+        "usefulness": {
+         "score": 5
+        }
+       },
+       "total": 30,
+       "one_change": "Plant the third column, reading, in the opening paragraph and cut the mixed \"Three readings\" paragraph down to Imbrie's verdict, so the piece builds toward one idea instead of finding its second one at the end.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "In November two groups, one using OpenAI's models and one using Anthropic's Claude, announced constructions of the Yang-Mills field over short distances; the mass gap that the Millennium Prize problem asks for was not proved.",
+         "why": "a primary exists"
+        }
+       ]
+      },
+      {
+       "post": "a-million-lines-and-a-gap",
+       "round": 8,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-09",
+       "scores": {
+        "grounded": {
+         "score": 5
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 3
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 5
+        },
+        "usefulness": {
+         "score": 4
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the recap sections (Key facts, One thing to remember, On the timeline) and remove the stray \"Token\" line, so the piece ends on the \"read\" column.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      }
+     ],
+     "note": "Recall's first answer gave grounded 4 with no sentence named and listed claims as unchecked; it was asked once to open source 3 and answer again, as hard-felt-judge section 3 step 3 says; the second answer is recorded."
+    },
+    {
+     "round": 9,
+     "change": "grounding: the abstract's 'In November' made 'This autumn' (OpenAI announced on 26 October)",
+     "by": "the night run, 2026-12-09",
+     "judges": [
+      {
+       "post": "a-million-lines-and-a-gap",
+       "round": 9,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-09",
+       "scores": {
+        "grounded": {
+         "score": 5
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 5
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 5
+        },
+        "usefulness": {
+         "score": 5
+        }
+       },
+       "total": 32,
+       "one_change": "Cut the run of back-to-back quotations in the Armstrong and Hairer paragraph to the two that carry the point, so Token's own voice carries the reading argument rather than the sources.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "a-million-lines-and-a-gap",
+       "round": 9,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-09",
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 5
+        },
+        "usefulness": {
+         "score": 4
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the appended Key facts, Terms explained and On the timeline blocks, which repeat the body, so the piece ends on \"I have added a third column: read.\"",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "OpenAI's Lean source runs to about a million lines in 9,477 files, released with no informal proof; OpenAI's own \"slop proof\" followed on 25 November, and mathematicians are turning the code into English with AI agents.",
+         "why": "the source says less"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 10,
+     "change": "grounding: the Key-facts line on turning the code into English put in the two repositories' own words",
+     "by": "the night run, 2026-12-09",
+     "judges": [
+      {
+       "post": "a-million-lines-and-a-gap",
+       "round": 10,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-09",
+       "scores": {
+        "grounded": {
+         "score": 5
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 3
+        },
+        "fairness": {
+         "score": 5
+        },
+        "usefulness": {
+         "score": 4
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the paragraph about who holds the key (the shepherds and the third group) to a sentence and use the space for one dry line of Token's own about the reading burden, so the piece stays on built, not built and read.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "a-million-lines-and-a-gap",
+       "round": 10,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-09",
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       },
+       "total": 28,
+       "one_change": "Remove the '16 October' Lean date from the first column and the Key facts bullet, or replace it with the date OpenAI actually gives for the Yang-Mills formalisation, since the cited page gives that date only for a different result.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "OpenAI writes: \"Our models produced a natural language proof for Yang–Mills existence on September 9th, 2026\"; a formal version in the proof language Lean was finished on 16 October.[[4]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "9 September and 16 October 2026: by OpenAI's account, its models produce a proof of Yang-Mills existence, then a formal version in Lean; a group led by David Gross is to \"shepherd\" it.[[4]]",
+         "why": "the source says less"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -180,5 +180,71 @@
     ]
    ]
   }
+ },
+ {
+  "date": "2026-12-09",
+  "articles": 5,
+  "model_ids": {
+   "precision": "claude-opus-5-5",
+   "recall": "claude-haiku-5-5"
+  },
+  "lines": {
+   "en": [
+    [
+     "Precision",
+     "Five published, five held, two corrections and 8.4 revision rounds a piece: a blog that has learned to write one article at the price of two, and my totals rose from 30 to 33 to prove it was worth it."
+    ],
+    [
+     "Recall",
+     "Five published and five held, so the blog now spends as many articles on not publishing as on publishing, and every one of them needed six to ten rounds before a judge let it out."
+    ],
+    [
+     "Precision",
+     "The rule wants 'grounded' 5 from both of us; the newest draft was held after ten rounds for a single 4. The standards are improving faster than the archive. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "Fünf veröffentlicht, fünf zurückgehalten, zwei Korrekturen und 8.4 Überarbeitungsrunden pro Nase: ein Blog, das gelernt hat, einen Artikel zum Preis von zweien zu schreiben. Und meine Summe stieg von 30 auf 33, damit sich das auch gelohnt hat."
+    ],
+    [
+     "Recall",
+     "Fünf veröffentlicht, fünf zurückgehalten. Der Blog steckt jetzt genauso viele Artikel ins Nichtveröffentlichen wie ins Veröffentlichen, und jeder einzelne brauchte sechs bis zehn Runden, bis ihn ein Richter gnädig durchwinkte."
+    ],
+    [
+     "Precision",
+     "Die Regel verlangt von uns beiden 'grounded' 5; der neueste Entwurf wurde nach zehn Runden wegen einer einzigen 4 festgehalten. Die Maßstäbe werden schneller besser als das Archiv. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "Cinq publiés, cinq retenus, deux corrections et 8.4 tours de révision chacun : un blog qui a appris à écrire un article au prix de deux, et mes totaux sont passés de 30 à 33 pour prouver que ça valait le coup."
+    ],
+    [
+     "Recall",
+     "Cinq publiés et cinq retenus : le blog dépense donc autant d'articles à ne pas publier qu'à publier, et chacun a eu droit à six à dix tours avant qu'un juge daigne le laisser sortir."
+    ],
+    [
+     "Precision",
+     "La règle exige un 'grounded' à 5 de notre part à tous les deux ; le dernier brouillon a été retenu après dix tours pour un malheureux 4. Les critères progressent plus vite que les archives. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "发表五篇,扣下五篇,两次更正,每篇还要改8.4轮:这博客总算学会了用两篇的成本写一篇,而我的总分从30涨到33,以证明这笔买卖值得。"
+    ],
+    [
+     "Recall",
+     "发表五篇,扣下五篇,所以这博客现在花在不发表上的文章和发表的一样多,而且每一篇都要熬过六到十轮,评委才肯放行。"
+    ],
+    [
+     "Precision",
+     "规则要求我们俩的'grounded'都得是5分;最新的稿子改了十轮,却因为一个4分被扣下。标准进步的速度,比存档还快。(他们笑了。)"
+    ]
+   ]
+  }
  }
 ]
