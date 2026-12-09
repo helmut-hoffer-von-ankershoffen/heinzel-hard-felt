@@ -43,6 +43,8 @@ OG_LOCALE = {"en": "en_US", "de": "de_DE", "fr": "fr_FR", "zh": "zh_CN"}
 SWITCH = {"en": "EN", "de": "DE", "fr": "FR", "zh": "中文"}
 # The languages built and published now; the others are built once their texts are final.
 LIVE = ("en", "de", "fr", "zh")
+SWITCH_ORDER = ("en", "zh", "fr", "de")  # the switch's order, the owner's choice; every language in LIVE
+assert sorted(SWITCH_ORDER) == sorted(LIVE)
 REQUIRED = frozenset({"title", "description", "date", "author", "byline", "tags"})
 RESERVED = frozenset(
     {*LANGS, "tags", "posts", "pages", "parts", "images", "about", "rubric", "scorecard", "feed.xml"}
@@ -485,7 +487,7 @@ def switch(ctx: Ctx, rest: str) -> str:
     if len(LIVE) < 2:  # noqa: PLR2004
         return ""
     links = []
-    for lang in LIVE:
+    for lang in SWITCH_ORDER:
         href = f"{prefix(lang)}{rest}" or "/"
         current = ' aria-current="page"' if lang == ctx.lang else ""
         links.append(
@@ -1656,7 +1658,10 @@ def topbar_updated(ctx: Ctx, *, home: bool) -> str:
     stamp = last[1]
     at = f" {stamp.at:%H:%M}" if stamp.at else ""
     comma = "" if ctx.lang == "zh" or not at else ","
-    full = ctx.t["upd_short"].replace("{when}", f"{short_day(stamp.day, ctx.lang, year=True)}{comma}{at}")
+    day = short_day(stamp.day, ctx.lang, year=True)
+    yy, year = f"{stamp.day:%y}", stamp.day.year  # two digits: the bar is one line
+    day = day.replace(f"{year}年", f"{yy}年") if ctx.lang == "zh" else day.replace(f" {year}", f" ’{yy}")
+    full = ctx.t["upd_short"].replace("{when}", f"{day}{comma}{at}")
     short = f"{short_day(stamp.day, ctx.lang, year=False)}{comma}{at}"
     href = "" if home else prefix(ctx.lang) + "/"
     return (

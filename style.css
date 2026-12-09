@@ -113,6 +113,28 @@ html { scroll-padding-top: calc(var(--topbar-h) + 8px); }
 .topbar-upd { display: inline-flex; align-items: center; min-height: var(--tool); font: 500 .72rem/1.2 var(--sans); letter-spacing: .04em; color: var(--band-muted); margin-right: 10px; white-space: nowrap; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--band-muted) 60%, transparent); text-underline-offset: 3px; }
 .topbar-upd .u-short { display: none; }
 .topbar :focus-visible { outline-color: var(--band-ink); }
+/* A wide screen: when the page was updated is information, so it stands by the greeting on the left; the languages
+   and the theme switch, the controls, keep the right end to themselves. */
+@media (min-width: 641px) {
+  .topbar { display: flex; gap: 0 12px; }
+  .greeting { min-width: 0; padding-left: 0; padding-right: 0; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .greeting::after { content: "\00b7"; margin-left: 12px; font-style: normal; color: var(--band-muted); }
+  .topbar-tools { flex: 1 0 auto; justify-content: flex-end; }
+  .topbar-upd { margin-right: auto; }
+}
+@media (max-width: 400px) {
+  .greeting { font-size: .86rem; padding-left: 8px; padding-right: 8px; }
+}
+@media (min-width: 641px) and (max-width: 720px) {
+  .topbar { column-gap: 6px; }
+  .topbar .greeting { font-size: .8rem; }
+  .greeting::after { display: none; }
+}
+@media (min-width: 641px) and (max-width: 980px) {
+  .greeting { font-size: .88rem; }
+  .topbar-upd .u-long { display: none; }
+  .topbar-upd .u-short { display: inline; }
+}
 @media (max-width: 640px) {
   :root { --topbar-h: 44px; --tool: 44px; }
   .topbar { display: contents; }

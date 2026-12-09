@@ -1579,6 +1579,10 @@ BAR = """(mobile) => {
   }
   const tops = new Set([...langs, toggle].filter(Boolean).map(el => Math.round(el.getBoundingClientRect().top)));
   if (tops.size > 1) out.push('the tools wrap');
+  const hello = document.querySelector('.greeting');
+  if (hello && hello.getBoundingClientRect().height > 40) out.push('the greeting is not one line: ' + hello.getBoundingClientRect().height);
+  if (hello && hello.scrollWidth > hello.clientWidth + 1) out.push('the greeting is cut off');
+  if (langs.map(a => a.getAttribute('hreflang')).join() !== 'en,zh-Hans,fr,de') out.push('the languages are not in the order en, zh, fr, de');
   if (document.querySelector('.topbar-upd time') && document.querySelector('.topbar-upd time').getBoundingClientRect().height > 20) out.push('the updated stamp wraps');
   if (tools.getBoundingClientRect().right > innerWidth + 0.5) out.push('the tools run off the right edge');
   if (document.documentElement.scrollWidth > innerWidth) out.push('sideways scroll');
