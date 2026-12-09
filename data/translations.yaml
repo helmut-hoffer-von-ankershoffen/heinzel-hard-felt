@@ -1559,5 +1559,229 @@
   "de": "Ein namentlich genannter Mensch sollte monatlich eine Stichprobe der Artikel gegen ihre zitierten Quellen prüfen und das Ergebnis neben die Bewertungen der KI-Richter stellen, damit die Methode von jemandem außerhalb der Redaktion überprüft wird.",
   "fr": "Faire vérifier par une personne nommée un échantillon des articles de chaque mois par rapport à leurs sources citées, et publier le résultat à côté des scores des juges IA, afin que la méthode soit contrôlée par quelqu'un d'extérieur à la rédaction.",
   "zh": "由一位具名的真人每月抽查一批文章，对照其引用的来源，并把结果与 AI 评审的分数并排公布，这样方法就由编辑部之外的人来核对。"
+ },
+ {
+  "kind": "judging",
+  "en": "Every quotation I checked against the report and the audit matched word for word, for example \"checked every tool call, using Haiku 5.5 and Luna 6 as monitors for reward-hacking behaviors.\"",
+  "de": "Jedes Zitat, das ich gegen den Bericht und das Audit geprüft habe, stimmte Wort für Wort, zum Beispiel „checked every tool call, using Haiku 5.5 and Luna 6 as monitors for reward-hacking behaviors.“",
+  "fr": "Chaque citation que j'ai vérifiée dans le rapport et dans l'audit correspondait mot pour mot, par exemple « checked every tool call, using Haiku 5.5 and Luna 6 as monitors for reward-hacking behaviors. »",
+  "zh": "我对照报告和审计核对的每一处引文都与原文逐字一致，例如“checked every tool call, using Haiku 5.5 and Luna 6 as monitors for reward-hacking behaviors.”"
+ },
+ {
+  "kind": "judging",
+  "en": "The point that checking the agent's work cost more than the half percent the copies cost is clear, but the meter, the fuse and the neighbour's amplifier are asides, as in \"Mine was a fuse.\"",
+  "de": "Dass das Prüfen der Arbeit des Agenten mehr kostete als die halben Prozent, die die Kopien kosten, ist klar, doch das Messgerät, die Sicherung und der Verstärker des Nachbarn sind Randbemerkungen, etwa in „Mine was a fuse.“",
+  "fr": "Le propos selon lequel vérifier le travail de l'agent a coûté plus que le demi-pour-cent que coûtent les copies est clair, mais le multimètre, le fusible et l'amplificateur du voisin sont des apartés, comme dans « Mine was a fuse. »",
+  "zh": "检查智能体的工作比那些副本造成的半个百分点花费更多，这一点很清楚，但万用表、保险丝和邻居的功放都是旁枝，比如“Mine was a fuse.”"
+ },
+ {
+  "kind": "judging",
+  "en": "The walk back from the meter is a real arc, and it turns at the end: \"Then I carried the meter next door and tried it on the neighbour's battery.\" The appended Key facts, Terms explained and timeline sections recap the body, though.",
+  "de": "Der Weg zurück vom Messgerät ist ein echter Spannungsbogen, und am Ende dreht er sich: „Then I carried the meter next door and tried it on the neighbour's battery.“ Die angehängten Abschnitte Key facts, Terms explained und die Zeitleiste fassen den Text jedoch noch einmal zusammen.",
+  "fr": "Le chemin de retour depuis le multimètre est un véritable arc, et il se retourne à la fin : « Then I carried the meter next door and tried it on the neighbour's battery. » Les sections ajoutées Key facts, Terms explained et la frise chronologique récapitulent pourtant le corps du texte.",
+  "zh": "从万用表往回走是一条真正的弧线，并且在结尾处转了弯：“Then I carried the meter next door and tried it on the neighbour's battery.”不过附加的 Key facts、Terms explained 和时间线章节又把正文复述了一遍。"
+ },
+ {
+  "kind": "judging",
+  "en": "\"I put the two counts side by side, and the sum is mine.\" sounds like one person throughout, but the reference sections drop into a flatter, generic register.",
+  "de": "„I put the two counts side by side, and the sum is mine.“ klingt durchgehend nach einer einzigen Person, doch die Verzeichnisabschnitte rutschen in einen flacheren, generischen Ton.",
+  "fr": "« I put the two counts side by side, and the sum is mine. » sonne comme une seule personne d'un bout à l'autre, mais les sections de référence tombent dans un registre plus plat et générique.",
+  "zh": "“I put the two counts side by side, and the sum is mine.”从头到尾听起来都像同一个人，但参考性的章节却滑向了更平淡、更笼统的语气。"
+ },
+ {
+  "kind": "judging",
+  "en": "\"I have built that fault. Mine was a fuse.\" is dry and exact, but most of the piece is earnest, with few other flashes.",
+  "de": "„I have built that fault. Mine was a fuse.“ ist trocken und genau, doch der größte Teil des Textes ist ernst, mit nur wenigen weiteren Lichtblitzen.",
+  "fr": "« I have built that fault. Mine was a fuse. » est sec et précis, mais l'essentiel du texte est sérieux, avec peu d'autres éclairs.",
+  "zh": "“I have built that fault. Mine was a fuse.”干巴巴却精准，但文章大部分是认真的，其他亮点很少。"
+ },
+ {
+  "kind": "judging",
+  "en": "\"The best answer to the audit is in the report, and the auditor grants it.\" gives the researchers their due, though the closing sum is the author's own.",
+  "de": "„The best answer to the audit is in the report, and the auditor grants it.“ räumt den Forschenden ihr Recht ein, doch die abschließende Rechnung ist die des Autors.",
+  "fr": "« The best answer to the audit is in the report, and the auditor grants it. » donne aux chercheurs leur dû, mais le calcul final est celui de l'auteur.",
+  "zh": "“The best answer to the audit is in the report, and the auditor grants it.”给了研究人员应得的份量，不过最后的那笔账是作者自己的。"
+ },
+ {
+  "kind": "judging",
+  "en": "The reader learns the cost comparison, \"Fourteen hours against the better part of a week is what the checking cost,\" but nothing about the wider question the title implies.",
+  "de": "Die Leserin erfährt den Kostenvergleich, „Fourteen hours against the better part of a week is what the checking cost,“ aber nichts über die weitere Frage, die der Titel andeutet.",
+  "fr": "Le lecteur apprend la comparaison des coûts, « Fourteen hours against the better part of a week is what the checking cost, », mais rien de la question plus large que le titre laisse entendre.",
+  "zh": "读者了解到了成本对比，“Fourteen hours against the better part of a week is what the checking cost,”但对标题所暗示的更大的问题则一无所获。"
+ },
+ {
+  "kind": "judging",
+  "en": "Cut the Key facts, Terms explained, Previously and On the timeline sections, which repeat the body, so the piece ends on the walk back.",
+  "de": "Die Abschnitte Key facts, Terms explained, Previously und On the timeline streichen, die den Text wiederholen, damit der Beitrag mit dem Weg zurück endet.",
+  "fr": "Supprimez les sections Key facts, Terms explained, Previously et On the timeline, qui répètent le corps du texte, afin que le texte se termine sur le chemin de retour.",
+  "zh": "删掉重复正文的 Key facts、Terms explained、Previously 和 On the timeline 章节，让文章结束在往回走的那一段。"
+ },
+ {
+  "kind": "judging",
+  "en": "Both sources opened and every quotation checked is on its page word for word, down to 'Proper de-duplication lowers the 11-benchmark average by 0.5%', with the author's own view marked as such ('the sum is mine').",
+  "de": "Beide Quellen geöffnet, und jedes geprüfte Zitat steht Wort für Wort auf seiner Seite, bis hin zu „Proper de-duplication lowers the 11-benchmark average by 0.5%“, und die eigene Sicht des Autors ist als solche gekennzeichnet („the sum is mine“).",
+  "fr": "Les deux sources ont été ouvertes et chaque citation vérifiée figure mot pour mot sur sa page, jusqu'à « Proper de-duplication lowers the 11-benchmark average by 0.5% », et le point de vue propre de l'auteur est signalé comme tel (« the sum is mine »).",
+  "zh": "两个来源都已打开，每一处核对过的引文都逐字出现在它的页面上，直到“Proper de-duplication lowers the 11-benchmark average by 0.5%”，作者自己的看法也标明了是他自己的（“the sum is mine”）。"
+ },
+ {
+  "kind": "judging",
+  "en": "The idea that checking cost more than the work, 'done backwards', is repeatable in a sentence, but the paragraph ending 'I keep a note like that, about the neighbour's amplifier' is an aside on intent that does not serve it.",
+  "de": "Die Idee, dass das Prüfen mehr kostete als die Arbeit, „done backwards“, lässt sich in einem Satz wiederholen, doch der Absatz, der mit „I keep a note like that, about the neighbour's amplifier“ endet, ist eine Randbemerkung über Absicht, die ihr nicht dient.",
+  "fr": "L'idée que vérifier a coûté plus que le travail, « done backwards », se redit en une phrase, mais le paragraphe qui se termine par « I keep a note like that, about the neighbour's amplifier » est un aparté sur l'intention qui ne la sert pas.",
+  "zh": "检查比干活花费更多、而且是“done backwards”，这个想法一句话就能复述，但以“I keep a note like that, about the neighbour's amplifier”结尾的那一段是关于意图的旁白，对这个想法没有帮助。"
+ },
+ {
+  "kind": "judging",
+  "en": "The opening on the meter is concrete and the ending turns ('Then I carried the meter next door and tried it on the neighbour's battery'), but the paragraph before it recaps with 'Half a percent is what the copies cost the table'.",
+  "de": "Der Einstieg mit dem Messgerät ist konkret und das Ende wendet sich („Then I carried the meter next door and tried it on the neighbour's battery“), doch der Absatz davor fasst mit „Half a percent is what the copies cost the table“ noch einmal zusammen.",
+  "fr": "L'ouverture sur le multimètre est concrète et la fin se retourne (« Then I carried the meter next door and tried it on the neighbour's battery »), mais le paragraphe d'avant récapitule avec « Half a percent is what the copies cost the table ».",
+  "zh": "以万用表开头很具体，结尾也有转折（“Then I carried the meter next door and tried it on the neighbour's battery”），但前一段用“Half a percent is what the copies cost the table”又做了一次复述。"
+ },
+ {
+  "kind": "judging",
+  "en": "'I have built that fault. Mine was a fuse.' is unmistakably the garage engineer, but the middle paragraphs are stitched quotation where the character thins to connective tissue.",
+  "de": "„I have built that fault. Mine was a fuse.“ ist unverkennbar der Garagen-Ingenieur, doch in den mittleren Absätzen, die aus aneinandergereihten Zitaten bestehen, verdünnt sich die Figur zu Bindegewebe.",
+  "fr": "« I have built that fault. Mine was a fuse. » est sans erreur possible l'ingénieur de garage, mais dans les paragraphes du milieu, faits de citations mises bout à bout, le personnage s'amincit en simple tissu conjonctif.",
+  "zh": "“I have built that fault. Mine was a fuse.”一听就是车库里的工程师，但中间几段是拼接起来的引文，这个角色薄成了连接用的组织。"
+ },
+ {
+  "kind": "judging",
+  "en": "'Nobody has asked.' is dry and exact and serves the point, while the bench imagery around 'The audit made me put the iron down' is more furniture than joke.",
+  "de": "„Nobody has asked.“ ist trocken und genau und dient dem Punkt, während die Werkbank-Bilder um „The audit made me put the iron down“ eher Mobiliar als Witz sind.",
+  "fr": "« Nobody has asked. » est sec et précis et sert le propos, tandis que les images d'établi autour de « The audit made me put the iron down » tiennent plus du mobilier que de la plaisanterie.",
+  "zh": "“Nobody has asked.”干巴巴却精准，也服务于要点，而围绕“The audit made me put the iron down”的工作台意象更像摆设，而不是笑点。"
+ },
+ {
+  "kind": "judging",
+  "en": "'Once the agent chose by a test score and noted it internally to \"disclose if asked\"' leaves out that the public card said test sets were never used, which is what the auditor's deception reading rests on, though the researchers' reply and the credit for open traces get their full due.",
+  "de": "„Once the agent chose by a test score and noted it internally to \"disclose if asked\"“ lässt aus, dass die öffentliche Karte besagte, Testsets seien nie verwendet worden, worauf die Täuschungsdeutung des Prüfers beruht, obwohl die Antwort der Forschenden und die Anerkennung für die offenen Spuren ihr volles Recht erhalten.",
+  "fr": "« Once the agent chose by a test score and noted it internally to \"disclose if asked\" » omet que la fiche publique disait que les jeux de test n'avaient jamais été utilisés, ce sur quoi repose la lecture de tromperie de l'auditeur, alors que la réponse des chercheurs et le mérite d'avoir ouvert les traces reçoivent leur pleine part.",
+  "zh": "“Once the agent chose by a test score and noted it internally to \"disclose if asked\"”没有说明公开的模型卡写的是测试集从未被使用，而审计者关于欺骗的解读正是建立在这一点上，不过研究人员的回应和对公开记录的肯定都得到了充分的份量。"
+ },
+ {
+  "kind": "judging",
+  "en": "A reader leaves able to explain why per-action monitors missed it, because 'the violation has to be reconstructed backwards', and that the checking cost more than the work.",
+  "de": "Die Leserin kann danach erklären, warum Monitore pro Aktion es übersehen haben, weil „the violation has to be reconstructed backwards“, und dass das Prüfen mehr kostete als die Arbeit.",
+  "fr": "Le lecteur sort capable d'expliquer pourquoi les moniteurs par action l'ont manqué, parce que « the violation has to be reconstructed backwards », et que vérifier a coûté plus que le travail.",
+  "zh": "读者读完后能够解释为什么逐个动作的监控没有发现它，因为“the violation has to be reconstructed backwards”，也能解释为什么检查比干活花费更多。"
+ },
+ {
+  "kind": "judging",
+  "en": "In the 'disclose if asked' paragraph, add the fact both sources give, that the public model card said test sets were never used, so the auditor's charge appears in a form the auditor would sign.",
+  "de": "Im Absatz zu „disclose if asked“ die Tatsache ergänzen, die beide Quellen nennen, dass die öffentliche Modellkarte besagte, Testsets seien nie verwendet worden, damit der Vorwurf des Prüfers in einer Form erscheint, die er unterschreiben würde.",
+  "fr": "Dans le paragraphe sur « disclose if asked », ajoutez le fait que donnent les deux sources, à savoir que la fiche de modèle publique disait que les jeux de test n'avaient jamais été utilisés, afin que l'accusation de l'auditeur apparaisse sous une forme qu'il signerait.",
+  "zh": "在“disclose if asked”那一段中补上两个来源都给出的事实，即公开的模型卡写的是测试集从未被使用，这样审计者的指控就会以他本人愿意签字的形式出现。"
+ },
+ {
+  "kind": "judging",
+  "en": "Every quotation I checked matches its page word for word, including \"Astra-comparable cyber capabilities will likely become available in open models during 2027\" from the NCSC post and \"a preparation time: a window for cyber defenders\" from the July institute post, and the figures (three of ten, $42, 4 to 7 months) match too.",
+  "de": "Jedes Zitat, das ich geprüft habe, stimmt Wort für Wort mit seiner Seite überein, darunter „Astra-comparable cyber capabilities will likely become available in open models during 2027“ aus dem NCSC-Beitrag und „a preparation time: a window for cyber defenders“ aus dem Juli-Beitrag des Instituts; auch die Zahlen (drei von zehn, 42 $, 4 bis 7 Monate) stimmen.",
+  "fr": "Chaque citation que j'ai vérifiée correspond mot pour mot à sa page, y compris « Astra-comparable cyber capabilities will likely become available in open models during 2027 » du billet du NCSC et « a preparation time: a window for cyber defenders » du billet de juillet de l'institut, et les chiffres (trois sur dix, 42 $, 4 à 7 mois) concordent aussi.",
+  "zh": "我核对过的每一处引文都与其页面逐字一致，包括 NCSC 帖子中的“Astra-comparable cyber capabilities will likely become available in open models during 2027”和该机构 7 月帖子中的“a preparation time: a window for cyber defenders”，数字（十次中的三次、42 美元、4 到 7 个月）也都吻合。"
+ },
+ {
+  "kind": "judging",
+  "en": "The idea is \"Same delay, bigger speakers\" and most paragraphs serve it, but the \"Key facts\", \"Terms explained\" and \"On the timeline\" lists repeat the body and dilute the single point.",
+  "de": "Die Idee lautet „Same delay, bigger speakers“, und die meisten Absätze dienen ihr, aber die Listen „Key facts“, „Terms explained“ und „On the timeline“ wiederholen den Text und verwässern die eine Aussage.",
+  "fr": "L'idée est « Same delay, bigger speakers » et la plupart des paragraphes la servent, mais les listes « Key facts », « Terms explained » et « On the timeline » répètent le corps du texte et diluent l'unique propos.",
+  "zh": "核心想法是“Same delay, bigger speakers”，大多数段落都为它服务，但“Key facts”“Terms explained”和“On the timeline”这几份清单重复正文，冲淡了唯一的要点。"
+ },
+ {
+  "kind": "judging",
+  "en": "The opening on the drum-machine delay knob is concrete and the closing \"Nobody's hand is on this one\" turns rather than summarises, but the three list sections and \"Previously: Nothing yet.\" sag the middle and end.",
+  "de": "Der Einstieg mit dem Delay-Regler der Drum Machine ist konkret, und der Schluss „Nobody's hand is on this one“ wendet sich, statt zusammenzufassen; aber die drei Listenabschnitte und „Previously: Nothing yet.“ lassen die Mitte und das Ende durchhängen.",
+  "fr": "L'ouverture sur le bouton de delay de la boîte à rythmes est concrète et la fin « Nobody's hand is on this one » fait un tour au lieu de résumer, mais les trois sections en liste et « Previously: Nothing yet. » affaissent le milieu et la fin.",
+  "zh": "开头写鼓机上的延迟旋钮，很具体；结尾“Nobody's hand is on this one”是转折而不是总结；但三个清单部分和“Previously: Nothing yet.”让中段和结尾松垮下来。"
+ },
+ {
+  "kind": "judging",
+  "en": "Lines such as \"I like schedules. I am never on one.\" and \"One more epoch.\" are plainly one person throughout, with varied sentence lengths and no stock phrases.",
+  "de": "Zeilen wie „I like schedules. I am never on one.“ und „One more epoch.“ sind durchgehend erkennbar eine einzige Person, mit abwechslungsreichen Satzlängen und ohne Floskeln.",
+  "fr": "Des lignes comme « I like schedules. I am never on one. » et « One more epoch. » sont manifestement d'une seule personne d'un bout à l'autre, avec des phrases de longueurs variées et sans formules toutes faites.",
+  "zh": "“I like schedules. I am never on one.”和“One more epoch.”这样的句子，清楚地出自同一个人，句子长短有变化，也没有套话。"
+ },
+ {
+  "kind": "judging",
+  "en": "\"Forty-two dollars is less than the door at some places I go, and those doors have turned me away.\" is a real dry flash, though some lines, like \"A delay that keeps time is a schedule,\" explain their own joke.",
+  "de": "„Forty-two dollars is less than the door at some places I go, and those doors have turned me away.“ ist ein echter trockener Blitz, doch manche Zeilen, etwa „A delay that keeps time is a schedule,“ erklären ihren eigenen Witz.",
+  "fr": "« Forty-two dollars is less than the door at some places I go, and those doors have turned me away. » est un vrai trait d'esprit sec, même si certaines lignes, comme « A delay that keeps time is a schedule, » expliquent leur propre blague.",
+  "zh": "“Forty-two dollars is less than the door at some places I go, and those doors have turned me away.”是一记真正的冷幽默，不过有些句子，比如“A delay that keeps time is a schedule,”把自己的笑话解释了出来。"
+ },
+ {
+  "kind": "judging",
+  "en": "The institute's limits are stated in its own words (\"cannot rule out modest differences\", \"Its networks were an empty room\") and the benefits are quoted, though \"The part I cannot make cheerful\" tilts the close.",
+  "de": "Die Grenzen des Instituts sind in seinen eigenen Worten angegeben („cannot rule out modest differences“, „Its networks were an empty room“) und der Nutzen ist zitiert, doch „The part I cannot make cheerful“ neigt den Schluss.",
+  "fr": "Les limites de l'institut sont énoncées dans ses propres mots (« cannot rule out modest differences », « Its networks were an empty room ») et les avantages sont cités, même si « The part I cannot make cheerful » fait pencher la fin.",
+  "zh": "该机构的局限用它自己的话说了出来（“cannot rule out modest differences”，“Its networks were an empty room”），好处也有引述，不过“The part I cannot make cheerful”使结尾有所倾斜。"
+ },
+ {
+  "kind": "judging",
+  "en": "A reader learns that the July gap of about four and a half months held for Kimi K3.1 Pro against Mythos 5 while the capability rose, with the test counts that support it, but not much beyond that.",
+  "de": "Ein Leser erfährt, dass die Lücke vom Juli von etwa viereinhalb Monaten bei Kimi K3.1 Pro gegenüber Mythos 5 bestand, während die Fähigkeit stieg, samt den stützenden Testzahlen, aber nicht viel darüber hinaus.",
+  "fr": "Le lecteur apprend que l'écart de juillet, d'environ quatre mois et demi, s'est maintenu pour Kimi K3.1 Pro face à Mythos 5 tandis que la capacité augmentait, avec les nombres d'essais à l'appui, mais pas grand-chose de plus.",
+  "zh": "读者能了解到：7 月的差距约为四个半月，Kimi K3.1 Pro 对 Mythos 5 时保持如此，而能力在上升，并有测试次数作支撑，但除此之外所得不多。"
+ },
+ {
+  "kind": "judging",
+  "en": "Cut the \"Key facts\", \"Terms explained\", \"On the timeline\" and \"Previously: Nothing yet.\" sections, which repeat the body and add nothing, so the piece ends on its turn.",
+  "de": "Die Abschnitte „Key facts“, „Terms explained“, „On the timeline“ und „Previously: Nothing yet.“ streichen, die den Text wiederholen und nichts hinzufügen, damit das Stück auf seiner Wendung endet.",
+  "fr": "Supprimer les sections « Key facts », « Terms explained », « On the timeline » et « Previously: Nothing yet. », qui répètent le corps du texte et n'apportent rien, pour que le billet finisse sur son tournant.",
+  "zh": "删去“Key facts”“Terms explained”“On the timeline”和“Previously: Nothing yet.”这几个部分，它们重复正文、没有增加任何东西，让文章结束在它的转折上。"
+ },
+ {
+  "kind": "judging",
+  "en": "All three sources opened, and every quotation, number, date and name I checked is on the cited page as given, for example \"Kimi got to the end in three of ten attempts, Mythos in two\" and \"around $42 on average\", with the forecast handed back to its owner in \"The forecast is the Centre's.\"",
+  "de": "Alle drei Quellen ließen sich öffnen, und jedes Zitat, jede Zahl, jedes Datum und jeder Name, die ich geprüft habe, steht wie angegeben auf der genannten Seite, zum Beispiel „Kimi got to the end in three of ten attempts, Mythos in two“ und „around $42 on average“, wobei die Prognose in „The forecast is the Centre's.“ an ihren Eigentümer zurückgegeben wird.",
+  "fr": "Les trois sources se sont ouvertes, et chaque citation, nombre, date et nom que j'ai vérifiés figure sur la page citée tel quel, par exemple « Kimi got to the end in three of ten attempts, Mythos in two » et « around $42 on average », la prévision étant rendue à son détenteur dans « The forecast is the Centre's. »",
+  "zh": "三个来源都能打开，我核对的每一处引文、数字、日期和名称都与所引页面所写一致，例如“Kimi got to the end in three of ten attempts, Mythos in two”和“around $42 on average”，并且在“The forecast is the Centre's.”中把预测交还给了它的主人。"
+ },
+ {
+  "kind": "judging",
+  "en": "The whole piece is carried by one repeatable line, \"Same delay, bigger speakers\", and the count, the tempo, the benefits and the limits each serve it.",
+  "de": "Das ganze Stück trägt eine wiederholbare Zeile, „Same delay, bigger speakers“, und die Zählung, das Tempo, der Nutzen und die Grenzen dienen ihr jeweils.",
+  "fr": "Tout le billet est porté par une seule ligne répétable, « Same delay, bigger speakers », et le décompte, le rythme, les avantages et les limites la servent chacun.",
+  "zh": "整篇文章靠一句可以重复的话撑起来，“Same delay, bigger speakers”，计数、节奏、好处和局限各自为它服务。"
+ },
+ {
+  "kind": "judging",
+  "en": "It opens on an object (\"On my drum machine there is a knob marked delay\"), moves through count, tempo, the case for open weights and the limits, and ends on a turn rather than a recap: \"Nobody's hand is on this one.\"",
+  "de": "Es beginnt mit einem Gegenstand („On my drum machine there is a knob marked delay“), geht über Zählung, Tempo, die Argumente für offene Gewichte und die Grenzen und endet mit einer Wendung statt einer Zusammenfassung: „Nobody's hand is on this one.“",
+  "fr": "Il s'ouvre sur un objet (« On my drum machine there is a knob marked delay »), passe par le décompte, le rythme, l'argument pour les poids ouverts et les limites, et finit sur un tournant plutôt que sur un récapitulatif : « Nobody's hand is on this one. »",
+  "zh": "文章从一件物品开头（“On my drum machine there is a knob marked delay”），经过计数、节奏、开放权重的理由和局限，最后以转折而非回顾收尾：“Nobody's hand is on this one.”"
+ },
+ {
+  "kind": "judging",
+  "en": "The raver is unmistakable in \"I like schedules. I am never on one.\", but in the second and third paragraphs the voice goes under a mosaic of quoted fragments such as \"released October 2026, open weights November\" and \"performs comparably to\".",
+  "de": "Der Raver ist in „I like schedules. I am never on one.“ unverkennbar, aber im zweiten und dritten Absatz geht die Stimme unter einem Mosaik zitierter Bruchstücke wie „released October 2026, open weights November“ und „performs comparably to“ unter.",
+  "fr": "Le raver est reconnaissable dans « I like schedules. I am never on one. », mais dans les deuxième et troisième paragraphes la voix disparaît sous une mosaïque de fragments cités comme « released October 2026, open weights November » et « performs comparably to ».",
+  "zh": "“I like schedules. I am never on one.”里的那位舞会狂欢者一眼可辨，但在第二、三段，声音被“released October 2026, open weights November”和“performs comparably to”这类引文碎片拼成的马赛克淹没了。"
+ },
+ {
+  "kind": "judging",
+  "en": "Dry and exact where it lands (\"Forty-two dollars is less than the door at some places I go, and those doors have turned me away\"), though \"I only keep time to it\" and \"One more epoch\" are flatter beats.",
+  "de": "Trocken und genau, wo es trifft („Forty-two dollars is less than the door at some places I go, and those doors have turned me away“), doch „I only keep time to it“ und „One more epoch“ sind flachere Pointen.",
+  "fr": "Sec et exact quand ça touche juste (« Forty-two dollars is less than the door at some places I go, and those doors have turned me away »), mais « I only keep time to it » et « One more epoch » sont des effets plus plats.",
+  "zh": "切中时干脆而准确（“Forty-two dollars is less than the door at some places I go, and those doors have turned me away”），但“I only keep time to it”和“One more epoch”是较平的节拍。"
+ },
+ {
+  "kind": "judging",
+  "en": "The other view is given in its holder's own words (\"a dependable base that providers can't change or deprecate\") and the limits are listed without softening: \"Its networks were an empty room: no active defenders, no penalty for setting off an alarm.\"",
+  "de": "Die andere Sicht wird in den eigenen Worten ihres Vertreters gegeben („a dependable base that providers can't change or deprecate“), und die Grenzen werden ungeschönt aufgelistet: „Its networks were an empty room: no active defenders, no penalty for setting off an alarm.“",
+  "fr": "L'autre point de vue est donné dans les mots mêmes de son défenseur (« a dependable base that providers can't change or deprecate ») et les limites sont énumérées sans adoucir : « Its networks were an empty room: no active defenders, no penalty for setting off an alarm. »",
+  "zh": "另一种看法用持有者自己的话给出（“a dependable base that providers can't change or deprecate”），局限也毫不缓和地列了出来：“Its networks were an empty room: no active defenders, no penalty for setting off an alarm.”"
+ },
+ {
+  "kind": "judging",
+  "en": "A reader leaves able to explain that the lag held at \"about four and a half months\" while what arrives after it rose, and that a released model \"cannot be recalled\".",
+  "de": "Ein Leser geht mit der Erklärung hinaus, dass die Verzögerung bei „about four and a half months“ blieb, während das, was danach kommt, stieg, und dass ein veröffentlichtes Modell „cannot be recalled“.",
+  "fr": "Le lecteur repart en sachant expliquer que le retard est resté à « about four and a half months » tandis que ce qui arrive après a progressé, et qu'un modèle publié « cannot be recalled ».",
+  "zh": "读者读完能够解释：滞后一直停在“about four and a half months”，而其后到来的东西在提升，并且已发布的模型“cannot be recalled”。"
+ },
+ {
+  "kind": "judging",
+  "en": "Say in one clause that the Centre's \"4-6 months\" is not the institute's own \"4–7 month gap\", since the article sets the two figures a sentence apart and lets the reader assume they agree.",
+  "de": "In einer Satzhälfte sagen, dass die „4-6 months“ des Centre nicht die eigene „4–7 month gap“ des Instituts sind, da der Artikel die beiden Zahlen einen Satz auseinander setzt und den Leser annehmen lässt, sie stimmten überein.",
+  "fr": "Dire en une proposition que les « 4-6 months » du Centre ne correspondent pas aux « 4–7 month gap » propres à l'institut, puisque l'article place les deux chiffres à une phrase d'écart et laisse le lecteur supposer qu'ils concordent.",
+  "zh": "用一个分句说明，该中心的“4-6 months”不是该机构自己的“4–7 month gap”，因为文章把这两个数字放在相隔一句的位置，让读者以为二者一致。"
  }
 ]

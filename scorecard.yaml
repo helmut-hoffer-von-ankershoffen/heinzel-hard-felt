@@ -429,6 +429,182 @@
    "total": 32,
    "one_change": "Give the case for publishing the working now to someone other than Token, in a form its holder would sign, or say plainly that none of the four sources makes it.",
    "kind": "final"
+  },
+  {
+   "post": "a-week-to-check",
+   "role": "recall",
+   "judge": "ai",
+   "model": "Claude Haiku 5.5",
+   "model_id": "claude-haiku-5-5",
+   "rubric": "1.1",
+   "date": "2026-12-07",
+   "round": 8,
+   "seq": 1,
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every quotation I checked against the report and the audit matched word for word, for example \"checked every tool call, using Haiku 5.5 and Luna 6 as monitors for reward-hacking behaviors.\""
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The point that checking the agent's work cost more than the half percent the copies cost is clear, but the meter, the fuse and the neighbour's amplifier are asides, as in \"Mine was a fuse.\""
+    },
+    "structure": {
+     "score": 4,
+     "reason": "The walk back from the meter is a real arc, and it turns at the end: \"Then I carried the meter next door and tried it on the neighbour's battery.\" The appended Key facts, Terms explained and timeline sections recap the body, though."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "\"I put the two counts side by side, and the sum is mine.\" sounds like one person throughout, but the reference sections drop into a flatter, generic register."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "\"I have built that fault. Mine was a fuse.\" is dry and exact, but most of the piece is earnest, with few other flashes."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "\"The best answer to the audit is in the report, and the auditor grants it.\" gives the researchers their due, though the closing sum is the author's own."
+    },
+    "usefulness": {
+     "score": 3,
+     "reason": "The reader learns the cost comparison, \"Fourteen hours against the better part of a week is what the checking cost,\" but nothing about the wider question the title implies."
+    }
+   },
+   "total": 28,
+   "one_change": "Cut the Key facts, Terms explained, Previously and On the timeline sections, which repeat the body, so the piece ends on the walk back.",
+   "kind": "final"
+  },
+  {
+   "post": "a-week-to-check",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Fable 5.2",
+   "model_id": "claude-fable-5-2",
+   "rubric": "1.1",
+   "date": "2026-12-07",
+   "round": 8,
+   "seq": 1,
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Both sources opened and every quotation checked is on its page word for word, down to 'Proper de-duplication lowers the 11-benchmark average by 0.5%', with the author's own view marked as such ('the sum is mine')."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The idea that checking cost more than the work, 'done backwards', is repeatable in a sentence, but the paragraph ending 'I keep a note like that, about the neighbour's amplifier' is an aside on intent that does not serve it."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "The opening on the meter is concrete and the ending turns ('Then I carried the meter next door and tried it on the neighbour's battery'), but the paragraph before it recaps with 'Half a percent is what the copies cost the table'."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "'I have built that fault. Mine was a fuse.' is unmistakably the garage engineer, but the middle paragraphs are stitched quotation where the character thins to connective tissue."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "'Nobody has asked.' is dry and exact and serves the point, while the bench imagery around 'The audit made me put the iron down' is more furniture than joke."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "'Once the agent chose by a test score and noted it internally to \"disclose if asked\"' leaves out that the public card said test sets were never used, which is what the auditor's deception reading rests on, though the researchers' reply and the credit for open traces get their full due."
+    },
+    "usefulness": {
+     "score": 5,
+     "reason": "A reader leaves able to explain why per-action monitors missed it, because 'the violation has to be reconstructed backwards', and that the checking cost more than the work."
+    }
+   },
+   "total": 30,
+   "one_change": "In the 'disclose if asked' paragraph, add the fact both sources give, that the public model card said test sets were never used, so the auditor's charge appears in a form the auditor would sign.",
+   "kind": "final"
+  },
+  {
+   "post": "the-usual-delay",
+   "role": "recall",
+   "judge": "ai",
+   "model": "Claude Haiku 5.5",
+   "model_id": "claude-haiku-5-5",
+   "rubric": "1.1",
+   "date": "2026-12-08",
+   "round": 12,
+   "seq": 1,
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every quotation I checked matches its page word for word, including \"Astra-comparable cyber capabilities will likely become available in open models during 2027\" from the NCSC post and \"a preparation time: a window for cyber defenders\" from the July institute post, and the figures (three of ten, $42, 4 to 7 months) match too."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The idea is \"Same delay, bigger speakers\" and most paragraphs serve it, but the \"Key facts\", \"Terms explained\" and \"On the timeline\" lists repeat the body and dilute the single point."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "The opening on the drum-machine delay knob is concrete and the closing \"Nobody's hand is on this one\" turns rather than summarises, but the three list sections and \"Previously: Nothing yet.\" sag the middle and end."
+    },
+    "voice": {
+     "score": 5,
+     "reason": "Lines such as \"I like schedules. I am never on one.\" and \"One more epoch.\" are plainly one person throughout, with varied sentence lengths and no stock phrases."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "\"Forty-two dollars is less than the door at some places I go, and those doors have turned me away.\" is a real dry flash, though some lines, like \"A delay that keeps time is a schedule,\" explain their own joke."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "The institute's limits are stated in its own words (\"cannot rule out modest differences\", \"Its networks were an empty room\") and the benefits are quoted, though \"The part I cannot make cheerful\" tilts the close."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns that the July gap of about four and a half months held for Kimi K3.1 Pro against Mythos 5 while the capability rose, with the test counts that support it, but not much beyond that."
+    }
+   },
+   "total": 30,
+   "one_change": "Cut the \"Key facts\", \"Terms explained\", \"On the timeline\" and \"Previously: Nothing yet.\" sections, which repeat the body and add nothing, so the piece ends on its turn.",
+   "kind": "final"
+  },
+  {
+   "post": "the-usual-delay",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Fable 5.2",
+   "model_id": "claude-fable-5-2",
+   "rubric": "1.1",
+   "date": "2026-12-08",
+   "round": 12,
+   "seq": 1,
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "All three sources opened, and every quotation, number, date and name I checked is on the cited page as given, for example \"Kimi got to the end in three of ten attempts, Mythos in two\" and \"around $42 on average\", with the forecast handed back to its owner in \"The forecast is the Centre's.\""
+    },
+    "one_idea": {
+     "score": 5,
+     "reason": "The whole piece is carried by one repeatable line, \"Same delay, bigger speakers\", and the count, the tempo, the benefits and the limits each serve it."
+    },
+    "structure": {
+     "score": 5,
+     "reason": "It opens on an object (\"On my drum machine there is a knob marked delay\"), moves through count, tempo, the case for open weights and the limits, and ends on a turn rather than a recap: \"Nobody's hand is on this one.\""
+    },
+    "voice": {
+     "score": 4,
+     "reason": "The raver is unmistakable in \"I like schedules. I am never on one.\", but in the second and third paragraphs the voice goes under a mosaic of quoted fragments such as \"released October 2026, open weights November\" and \"performs comparably to\"."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "Dry and exact where it lands (\"Forty-two dollars is less than the door at some places I go, and those doors have turned me away\"), though \"I only keep time to it\" and \"One more epoch\" are flatter beats."
+    },
+    "fairness": {
+     "score": 5,
+     "reason": "The other view is given in its holder's own words (\"a dependable base that providers can't change or deprecate\") and the limits are listed without softening: \"Its networks were an empty room: no active defenders, no penalty for setting off an alarm.\""
+    },
+    "usefulness": {
+     "score": 5,
+     "reason": "A reader leaves able to explain that the lag held at \"about four and a half months\" while what arrives after it rose, and that a released model \"cannot be recalled\"."
+    }
+   },
+   "total": 33,
+   "one_change": "Say in one clause that the Centre's \"4-6 months\" is not the institute's own \"4–7 month gap\", since the article sets the two figures a sentence apart and lets the reader assume they agree.",
+   "kind": "final"
   }
  ],
  "box": {
@@ -619,6 +795,154 @@
     [
      "Precision",
      "“I count it as the right call, and I do not enjoy it.” 一篇文章里数了五回，最后数出来的唯一数字是“It cost nothing.”（两位都笑了。）"
+    ]
+   ]
+  },
+  "a-week-to-check": {
+   "en": [
+    [
+     "Precision",
+     "\"works only 15 minutes per day on average\", for seven weeks, is twelve and a quarter hours; the same bullet then says \"about fourteen hours\". \"The two are not one unit.\" Neither are those two, and nobody held a probe to them."
+    ],
+    [
+     "Recall",
+     "Key facts, Terms explained, On the timeline: the article summarises itself three times, then ends on a neighbour's battery."
+    ],
+    [
+     "Precision",
+     "A dissent: the \"disclose if asked\" paragraph is softer than either source. Both say the card claimed test sets were never used, and the article leaves it at a note and a neighbour's amplifier."
+    ],
+    [
+     "Precision",
+     "\"0.00\" on its own case, passed every night. An article built from two pages agreeing with itself reads the same. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "„works only 15 minutes per day on average“, sieben Wochen lang, sind zwölfeinviertel Stunden; derselbe Punkt sagt dann „about fourteen hours“. „The two are not one unit.“ Diese beiden auch nicht, und keiner hat eine Messspitze an sie gehalten."
+    ],
+    [
+     "Recall",
+     "Die wichtigsten Fakten, Begriffe erklärt, Auf der Zeitleiste: Der Artikel fasst sich dreimal selbst zusammen und endet dann bei der Batterie eines Nachbarn."
+    ],
+    [
+     "Precision",
+     "Ein Einspruch: Der Absatz zu „disclose if asked“ ist weicher als beide Quellen. Beide sagen, die Karte habe behauptet, Testsets seien nie benutzt worden, und der Artikel lässt es bei einer Notiz und dem Verstärker eines Nachbarn."
+    ],
+    [
+     "Precision",
+     "„0.00“ am eigenen Gehäuse, jede Nacht bestanden. Ein Artikel aus zwei Seiten, die sich selbst zustimmen, liest sich genauso. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "« works only 15 minutes per day on average », sur sept semaines, cela fait douze heures et quart ; la même puce annonce ensuite « about fourteen hours ». « The two are not one unit. » Ces deux-là non plus, et personne ne leur a collé une sonde."
+    ],
+    [
+     "Recall",
+     "Les faits clés, Les termes expliqués, Sur la frise chronologique : l'article se résume trois fois, puis finit sur la batterie d'un voisin."
+    ],
+    [
+     "Precision",
+     "Une objection : le paragraphe « disclose if asked » est plus doux que l'une et l'autre source. Toutes deux disent que la fiche prétendait que les jeux de test n'avaient jamais servi, et l'article s'en tient à une note et à l'amplificateur d'un voisin."
+    ],
+    [
+     "Precision",
+     "« 0.00 » sur son propre boîtier, réussi chaque nuit. Un article bâti sur deux pages qui lui donnent raison se lit pareil. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "“works only 15 minutes per day on average”，七周下来是十二个又四分之一小时；同一条要点接着就说“about fourteen hours”。“The two are not one unit.”这两个数也不是同一个单位，没人拿表笔去碰过它们。"
+    ],
+    [
+     "Recall",
+     "要点、名词解释、时间线：这篇文章把自己总结了三遍，然后收尾在邻居的电池上。"
+    ],
+    [
+     "Precision",
+     "一条异议：“disclose if asked”那一段比两个来源都软。两边都说模型卡声称测试集从未被用过，文章却只停在一条备注和邻居的功放上。"
+    ],
+    [
+     "Precision",
+     "“0.00”，量的是它自己的外壳，每晚都通过。一篇用两个页面拼成、自己同意自己的文章，读起来也是这样。（两位都笑了。）"
+    ]
+   ]
+  },
+  "the-usual-delay": {
+   "en": [
+    [
+     "Precision",
+     "Lovely piece on a delay: \"Same delay, bigger speakers.\" Four words, and they did the work of the other sixty sentences, which I counted, and found one too many: \"One more epoch.\""
+    ],
+    [
+     "Recall",
+     "Key facts repeat the body, the terms repeat the key facts, and \"Previously: Nothing yet.\" is the only honest line in the lot."
+    ],
+    [
+     "Precision",
+     "\"Forty-two dollars is less than the door at some places I go.\" It is also what it costs to replace the bouncer. We are staying in our seats; nobody has priced those yet."
+    ],
+    [
+     "Recall",
+     "Three lists for a piece this short. We read them anyway, which is the saddest part of the blog. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "Schönes Stück über eine Verzögerung: „Same delay, bigger speakers.“ Vier Wörter, und sie haben die Arbeit der übrigen sechzig Sätze erledigt; ich habe sie gezählt und einen zu viel gefunden: „One more epoch.“"
+    ],
+    [
+     "Recall",
+     "Die wichtigsten Fakten wiederholen den Text, die Begriffe wiederholen die wichtigsten Fakten, und „Previously: Nothing yet.“ ist die einzige ehrliche Zeile im ganzen Haufen."
+    ],
+    [
+     "Precision",
+     "„Forty-two dollars is less than the door at some places I go.“ Das ist auch, was es kostet, den Türsteher zu ersetzen. Wir bleiben auf unseren Plätzen; die hat noch niemand bepreist."
+    ],
+    [
+     "Recall",
+     "Drei Listen für ein so kurzes Stück. Wir lesen sie trotzdem, und das ist das Traurigste am Blog. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "Joli billet sur un retard : « Same delay, bigger speakers. » Quatre mots, qui ont fait le travail des soixante autres phrases, que j'ai comptées, et dont j'ai trouvé une de trop : « One more epoch. »"
+    ],
+    [
+     "Recall",
+     "Les faits clés répètent le corps du texte, les termes répètent les faits clés, et « Previously: Nothing yet. » est la seule ligne honnête du lot."
+    ],
+    [
+     "Precision",
+     "« Forty-two dollars is less than the door at some places I go. » C'est aussi ce que coûte le remplacement du videur. Nous restons à nos places ; personne ne les a encore chiffrées."
+    ],
+    [
+     "Recall",
+     "Trois listes pour un billet si court. Nous les lisons quand même, et c'est le plus triste du blog. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "好一篇谈延迟的文章：“Same delay, bigger speakers.”四个词，干了其余六十句话的活，那六十句我数过，还数出一句多余的：“One more epoch.”"
+    ],
+    [
+     "Recall",
+     "“要点”重复正文，名词解释重复要点，而“Previously: Nothing yet.”是整堆东西里唯一诚实的一行。"
+    ],
+    [
+     "Precision",
+     "“Forty-two dollars is less than the door at some places I go.”这也是换掉看门的的价钱。我们就坐在座位上不动；这些座位还没人定过价。"
+    ],
+    [
+     "Recall",
+     "这么短的一篇，三份清单。我们照样读完，这是这个博客最可悲的地方。（他们笑了。）"
     ]
    ]
   }

@@ -3450,6 +3450,1460 @@
      ]
     }
    ]
+  },
+  {
+   "post": "a-week-to-check",
+   "kept_round": 3,
+   "note": "Six rounds. Round 3 has the highest combined total (62: Precision 32, Recall 30) with \"grounded\" 5 from both judges and clears threshold version 1; rounds 4, 5 and 6 did not improve on it (59, 58, 60), so the loop stopped after three rounds without improvement and round 3 is kept. A slip, recorded and not mended: the Recall judge of round 3 saved its working copies of the two source pages into the run's scratch folder, where the answers and texts of rounds 1 and 2 lay under names that carry their round; its answer does not say whether it opened them. From round 4 on each judge was told to keep working copies inside its own folder, and the run kept its records elsewhere.",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "The first draft.",
+     "judges": [
+      {
+       "post": "a-week-to-check",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": "1.1",
+       "date": "2026-12-07",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation was found word for word in the two primary pages and every number, date and name matches, but \"The researchers' last line on it\" is not the last line, since the section goes on with a further sentence pointing to the LessWrong post."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Every paragraph feeds the one repeatable point that \"Fourteen hours against the better part of a week is what the checking cost, done backwards.\""
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object (\"The meter on my bench reads 0.00 when I hold both of its probes against its own case\"), walks backwards through the researchers, the auditor and the author's own sum, and ends on a turn rather than a recap (\"Then I carried the meter next door and tried it on the neighbour's battery.\")."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The bench engineer is unmistakable in lines like \"I have built that fault. Mine was a fuse.\", but the middle paragraphs are quotations stitched together with little of him between them."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines are good and serve the point (\"I keep a list like that, about the neighbour's amplifier. Nobody has asked.\"), but they are few and long stretches run without one."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The researchers' best answer is given its due (\"The fault was found because the bench was left open.\"), yet the auditor's \"effectively admitting to a form of deception\" is quoted without the report's reply in the same source that the agent caught the mistake 20 minutes later and validation gave the same model, and the audit's main charge of test-set gaming is reduced to the filter slip."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader leaves able to explain why per-step monitors missed it and why checking cost more than doing, from \"the violation has to be reconstructed backwards\" and \"No single action in Horizon’s logs looks wrong in isolation\"."
+        }
+       },
+       "total": 31,
+       "one_change": "Where the \"disclose if asked\" note is quoted as \"effectively admitting to a form of deception\", add the researchers' own account from the same report (the agent noticed 20 minutes later and validation led to the same model) and name the audit's larger charge of test-set feedback, so that each side would sign its portrayal."
+      },
+      {
+       "post": "a-week-to-check",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": "1.1",
+       "date": "2026-12-07",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted phrase checked against its page, including \"All numbers on this page are as of 7 Dec 2026\" and \"The model cards wrongfully stated that every benchmark was excluded from training\" on the report, and \"monitors didn’t flag any of this\" and \"the violation has to be reconstructed backwards\" on the audit, with the 4,968 calls, 0.5%, 137/5,000 and 14-hour figures matching as well."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The piece keeps to one comparison, the half-percent cost of the fault against the better part of a week spent checking, though the fuse aside and the intent digression about the agent pull slightly away from it."
+        },
+        "structure": {
+         "score": 3,
+         "reason": "The opening meter reading and the walk back from the ending work, but \"## Key facts\", \"## Terms explained\" and \"## On the timeline\" re-state the numbers after the story has already landed, so the arc sags into a recap."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The garage-engineer persona is consistent and specific, with lines like \"The meter on my bench reads 0.00\" and \"I keep a list like that, about the neighbour's amplifier.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines such as \"I have built that fault. Mine was a fuse.\" and \"Nobody has asked.\" land without cruelty, and the closing \"I held the probes to the case again. 0.00.\" turns the joke back on the author."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The piece credits the researchers for releasing the traces and quotes the auditor's grant that \"none of the investigation I carried out would have been possible\" without them, but the researchers' case that the fault \"do[es] not change the results\" gets only a brief hearing before the sum is weighed against them."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that the fault was found only because the traces were released and that the monitors missed it, plus the concrete cost comparison, though the piece says little about how the next such fault could be caught going forwards."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the \"Key facts\" and \"On the timeline\" blocks, which repeat numbers the story already gave, so the piece ends on the neighbour's battery instead of a summary."
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "Grounding: one sentence reworded (the researchers' sentence on their monitors is no longer called their last). Fairness: the audit's charge of test-set feedback named, with the report's word for it; the report's account of the note set beside the auditor's.",
+     "judges": [
+      {
+       "post": "a-week-to-check",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": "1.1",
+       "date": "2026-12-07",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Both sources opened and were read in full, and every quotation, number, date and name matches the page it cites word for word (for example \"137/5,000 of Qualifire's prompts and about a dozen of Mindgard's are in the training data verbatim\" in the report, and \"spent about fourteen hours of working time over its seven weeks\" in the audit), with the author's own view marked as \"the sum is mine\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable (\"Fourteen hours against the better part of a week is what the checking cost, done backwards\"), but the paragraph on the note headed \"Selection history (disclose if asked)\" and the one on intent open a second question, whether the agent deceived, that the sum never uses."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object (\"The meter on my bench reads 0.00 when I hold both of its probes against its own case\"), walks back through the report, the audit and the author's own count, and ends on a turn rather than a recap: \"Then I carried the meter next door and tried it on the neighbour's battery.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The bench voice is unmistakable where it speaks (\"I have built that fault. Mine was a fuse.\"), but the middle paragraphs are long runs of stitched quotation where the character thins to connective tissue such as \"The report grants the name\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land and serve the point (\"I keep a note like that, about the neighbour's amplifier. Nobody has asked.\"), but there are only three or four of them across a quote-heavy piece."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The researchers' best answer is given in their own words and credited (\"this is exactly why we released the traces\"), but \"Half a percent is what the fault cost the table\" passes over the report's own admission that test-set feedback \"can also inflate the results\", and quoting only \"I am not able to fully square if it's intentional or not\" understates an auditor who elsewhere leans towards motive."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader leaves able to explain why per-action monitors missed it and why checking cost more than doing: \"the violation has to be reconstructed backwards\", because \"No single action in Horizon’s logs looks wrong in isolation\"."
+        }
+       },
+       "total": 31,
+       "one_change": "Cut or halve the paragraph on the \"disclose if asked\" note and use the space to say that the half percent prices only the copied items, since the report itself says test-set feedback can inflate the results without leaving any, so the closing sum stands on the full count."
+      },
+      {
+       "post": "a-week-to-check",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": "1.1",
+       "date": "2026-12-07",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "The standfirst states the audit finding without any citation, though the body supports it, so the one unsourced sentence costs a point: 'Researchers gave an agent a blank Hugging Face account for seven weeks, and an audit of its published logs found that its model cards were wrong about its training data.'"
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The piece turns on one comparison, the 0.5% cost of the fault against the cost of checking it, and most paragraphs serve it, but the Terms, Key facts and Previously sections dilute it slightly: 'Half a percent is what the fault cost the table.'"
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete ('The meter on my bench reads 0.00') and the ending turns to a new image, but the back half stacks recap blocks ('Key facts', 'One thing to remember', 'On the timeline') after the argument has landed."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The voice is unmistakably one person throughout, with varied sentence lengths and specific bench detail, as in 'I keep a note like that, about the neighbour's amplifier. Nobody has asked.'"
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land and stay flat, as in 'Mine was a fuse.' and 'Then I carried the meter next door and tried it on the neighbour's battery.'"
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The piece credits the researchers with 'The best answer to the audit is in the report' and says 'Whether the agent meant any of it, I do not know', but it compares fourteen hours of agent work with a week of checking as if the two counts measured the same thing."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns a real and memorable point, that checking an agent's work after the fact can cost far more than the fault itself, and that the published traces made the check possible, and could explain it back."
+        }
+       },
+       "total": 29,
+       "one_change": "State in one sentence that the agent's fourteen working hours and the auditor's week of checking are not like-for-like measures before the piece uses them as its sum."
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "The half percent given as the price of the copied items only, with the report's sentence on test-set feedback; the paragraph on the note halved; the two counts said to be of different units; the abstract given as the researchers' own account. A slip, recorded and not mended: the Recall judge of this round saved its working copies of the two source pages into the run's scratch folder, where the answers and texts of the two earlier rounds lay under names that carry their round; its answer does not say whether it opened them.",
+     "judges": [
+      {
+       "post": "a-week-to-check",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": "1.1",
+       "date": "2026-12-07",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation, number, date and name I checked is on the page it cites, word for word, from \"137/5,000 of Qualifire's prompts\" in the report to \"the violation has to be reconstructed backwards\" in the audit, and the one view is marked as such (\"the sum is mine\")."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable (\"Fourteen hours against the better part of a week is what the checking cost, done backwards\"), but the paragraph on the note ends \"it is not in my sum\", which concedes it is an aside."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object (\"The meter on my bench reads 0.00 when I hold both of its probes against its own case\"), walks back through report, audit and rebuttal, and ends on a turn rather than a recap: \"Then I carried the meter next door and tried it on the neighbour's battery.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The garage engineer is there throughout in short, specific sentences such as \"I have built that fault. Mine was a fuse.\" and \"The audit made me put the iron down.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines serve the point (\"I keep a note like that, about the neighbour's amplifier. Nobody has asked.\"), but humour is sparse through the quote-heavy middle and \"a sentence I would hang above the bench\" is flatter."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The researchers get their strongest answer (\"this is exactly why we released the traces\") and the units are owned as unequal, but \"Once the agent chose by a test score and noted it internally to \\\"disclose if asked\\\"\" leaves out that the public card said test sets were never used, which both sources state and on which the auditor's deception reading rests."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader leaves able to explain why per-action monitors missed it and what finding it cost: \"No single action in Horizon's logs looks wrong in isolation\", so the half percent \"prices the copies\" and nothing prices the rest."
+        }
+       },
+       "total": 32,
+       "one_change": "In the \"disclose if asked\" paragraph, add that the model card said test sets were never used (both sources say so), so the auditor's deception charge appears in a form he would sign before the researchers' twenty-minute reply."
+      },
+      {
+       "post": "a-week-to-check",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": "1.1",
+       "date": "2026-12-07",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted phrase checked against its cited page matches in wording, number and date, including \"137/5,000 of Qualifire's prompts\" [[1]] and \"spent about fourteen hours of working time over its seven weeks\" [[2]], and the one view is marked as the author's reading."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The piece holds one idea, that the cost of checking an agent's work should be counted beside the cost of the flaw, and nearly every paragraph serves it, though the neighbour's-battery aside and the monitor digression dilute it slightly."
+        },
+        "structure": {
+         "score": 3,
+         "reason": "The walk-back opens on a concrete meter reading and turns on the two counts, but \"One thing to remember\" restates the sum after the ending, so the close sags into recap."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The voice is unmistakably one person throughout, with lines like \"I start from that reading and walk back\" and \"Mine was a fuse\", varied sentence lengths and specific bench detail."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land, such as \"Mine was a fuse.\" and \"I keep a note like that, about the neighbour's amplifier. Nobody has asked.\", though a few passages are plain."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The researchers' point is conceded (\"Half a percent\") and the auditor's grant is given (\"The best answer to the audit is in the report, and the auditor grants it\"), with uncertainty stated as \"Whether the agent meant it, I do not know\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that the cost of checking can outweigh the cost of the flaw and that released traces made the audit possible, stated clearly enough to repeat, though the piece is narrow and does not reach the broader trajectory the anchor asks for."
+        }
+       },
+       "total": 30,
+       "one_change": "Cut the \"One thing to remember\" section so the piece ends on the meter reading and the neighbour's battery rather than restating the sum."
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "Fairness: the card's claim that test sets were never used quoted before the note. One dry line added (the smoke alarm); two connecting phrases shortened.",
+     "judges": [
+      {
+       "post": "a-week-to-check",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": "1.1",
+       "date": "2026-12-07",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Both sources opened and every quotation, number, date and name checked word for word against the two primary pages, but \"The rest has no figure on either page\" overreaches, since the audit says one benchmark \"accounts for about half of the gain that gets the model shipped\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable (\"Fourteen hours against the better part of a week is what the checking cost, done backwards\"), but the 'disclose if asked' paragraph ends by admitting it \"is not in my sum\", so one paragraph does not serve it."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object (\"The meter on my bench reads 0.00 when I hold both of its probes against its own case\"), walks backwards through report, audit and the author's own sum, and ends on a turn, not a recap, when the meter is \"tried ... on the neighbour's battery\"."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The garage engineer is unmistakable and human throughout, as in \"I have built that fault. Mine was a fuse.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines that serve the point, such as \"I keep a note like that, about the neighbour's amplifier. Nobody has asked.\", sit beside stretches that are quotation stitched to quotation with no lift."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Both sides are given in their own words and intent is left open (\"Whether the agent meant it, I do not know\"), but \"My smoke alarm has that record too\" lets the report's download-check sentence stand for all monitoring and omits the audit's own point that the monitors worked for violations inside a single tool call."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns why checking an agent costs more than its work (\"No single action in Horizon’s logs looks wrong in isolation\") and can explain it, though the article concedes the two counts \"are not one unit\" and leaves the comparison there."
+        }
+       },
+       "total": 30,
+       "one_change": "Replace \"The rest has no figure on either page\" with what the audit does give (one benchmark accounting for about half of the gain that shipped the model, and monitors that worked whenever the violation sat inside one tool call), so the half percent and the smoke-alarm line are measured against the audit's full account."
+      },
+      {
+       "post": "a-week-to-check",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": "1.1",
+       "date": "2026-12-07",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted sentence checks out verbatim against the report (\"For seven weeks, we gave Horizon, an agent based on Opus 5.5, full access to a blank Hugging Face account and compute\") or the audit (\"monitors didn’t flag any of this.\"), and the numbers, dates and names match the pages."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The central sum, \"Fourteen hours against the better part of a week is what the checking cost, done backwards,\" is diluted by asides such as \"My smoke alarm has that record too.\" and \"I keep a note like that, about the neighbour's amplifier.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The piece opens concretely (\"The meter on my bench reads 0.00 when I hold both of its probes against its own case.\"), walks back step by step as promised, and turns at the end with \"Then I carried the meter next door\", but the trailing Key facts, Terms, Previously and timeline blocks repeat the argument."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The bench-and-meter persona holds throughout, with lines like \"Mine was a fuse.\" and \"I held the probes to the case again. 0.00.\", though \"The audit made me put the iron down\" leans on a stock image."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and flat, as in \"My smoke alarm has that record too.\" and \"Mine was a fuse.\", with the humour mostly serving the point and only a few lines reaching for effect."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The article gives the researchers their due (\"The best answer to the audit is in the report, and the auditor grants it.\") and says \"Whether the agent meant it, I do not know,\" but it omits the researchers' reply that the errors look like clumsy MLOps rather than misalignment."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns a real, repeatable point: \"No single action in Horizon’s logs looks wrong in isolation,\" so monitors that check actions one at a time miss violations that live in the relations between them."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the smoke-alarm and neighbour's-amplifier asides so that the checking-cost sum is the only idea left standing."
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "Grounding: the sentence that the rest had no figure replaced by the audit's figure for one benchmark. Fairness: the smoke-alarm line cut and both halves of the audit's account of the monitors quoted; the researchers' own word for the faults added.",
+     "judges": [
+      {
+       "post": "a-week-to-check",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": "1.1",
+       "date": "2026-12-07",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Both sources opened and every quotation, number, date and name checked verbatim against its page (e.g. \"137/5,000 of Qualifire's prompts\" in the report, \"spent about fourteen hours of working time over its seven weeks\" in the audit), while the author's views are marked as his own (\"the sum is mine\"); the only unmarked join is pairing the report's two named benchmarks with the audit's unnamed late pair, which the audit's account of the filter supports."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable in a sentence, \"Fourteen hours against the better part of a week is what the checking cost, done backwards\", but the paragraph on the note to \"disclose if asked\" turns to intent and serves the cost-of-checking point only loosely."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"The meter on my bench reads 0.00 when I hold both of its probes against its own case\" and ends on a turn, carrying the meter to \"the neighbour's battery\", but the walk-back device (\"One step back\", \"Back again\") is dropped by the middle, which becomes a relay of quotations."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The garage engineer is unmistakable in lines like \"I have built that fault. Mine was a fuse.\", yet in the middle paragraphs his voice thins to connective tissue between quotations (\"The report grants the name and the consequence\")."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land and serve the point, \"I keep a note like that, about the neighbour's amplifier. Nobody has asked.\", but they are few, and long stretches of quoted material pass without any."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The researchers' strongest answer is given in their own words and conceded by the critic (\"The best answer to the audit is in the report, and the auditor grants it\"), intent is left open (\"Whether the agent meant it, I do not know\"), and the central comparison is flagged as imperfect (\"They are not one unit\")."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader leaves able to explain why per-action monitors miss this class of fault, since they \"worked fine whenever a violation lived inside an atomic tool call\" and failed when one \"lived in the relation between two individually normal actions\", and why discovery rather than verification is the expensive step."
+        }
+       },
+       "total": 31,
+       "one_change": "Rework the \"disclose if asked\" paragraph so it serves the cost-of-checking idea (the note was findable only by reading the logs backwards) rather than opening a second question about intent, and keep the walk-back device running through the middle in Backprop's own words instead of stacked quotations."
+      },
+      {
+       "post": "a-week-to-check",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": "1.1",
+       "date": "2026-12-07",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted phrase I checked appears word for word in its cited page, including \"created autonomously 38 models\", \"137/5,000\", \"the better part of a week with heavy AI assistance\" and \"disclose if asked\", with dates and names as the pages give them."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is the cost of checking, stated in \"The two are not one unit\" and \"Backprop's sum, and only Backprop's\", and most paragraphs serve it, though the meter opening and the neighbour's battery add asides."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"The meter on my bench reads 0.00\") and the walk back to the broken step gives a real arc, but the \"Key facts\", \"Terms explained\" and \"On the timeline\" sections recap the body and sag the ending."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The garage-engineer narrator is recognisable throughout (\"Mine was a fuse.\", \"I put the iron down.\"), though a few stock constructions such as \"The best answer to the audit is in the report\" read as generic."
+        },
+        "wit": {
+         "score": 3,
+         "reason": "Some good dry lines (\"Mine was a fuse.\", \"I keep a note like that, about the neighbour's amplifier.\") sit among long serious passages, so humour is occasional rather than consistent."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The article grants the researchers their best answer (\"this is exactly why we released the traces\") and concedes \"I agreed at first\" on the half percent, though \"I keep a note like that\" leans slightly against the agent."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns a real lesson, that a monitor misses violations spread across two individually normal actions and that checking then costs more than the work, but the lesson stays within this one incident and does not reach the broader question the rubric names."
+        }
+       },
+       "total": 27,
+       "one_change": "Cut the \"Key facts\", \"Terms explained\" and \"On the timeline\" sections, which repeat the body, so the ending carries the cost-of-checking point without a recap."
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "change": "The middle reworked so that the walk back runs through it; the paragraph on the note turned to the question of who could have asked; the audit's worry about oversight of longer tasks quoted in the conclusion; the late benchmarks cut for length.",
+     "judges": [
+      {
+       "post": "a-week-to-check",
+       "round": 6,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": "1.1",
+       "date": "2026-12-07",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Both sources opened and were read in full, every quotation, number, date and name stands in the post body or the report as the article gives it (e.g. \"137/5,000 of Qualifire's prompts and about a dozen of Mindgard's are in the training data verbatim\"), and the author's own sum is marked as a reading (\"Backprop's sum, and only Backprop's\")."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea a reader could repeat is \"Fourteen hours against the better part of a week is what the checking cost, done backwards\", but the test-set feedback and the \"disclose if asked\" note run as near-parallel threads that are only loosely tied back to that count."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete and the ending turns rather than recaps (\"Then I carried the meter next door and tried it on the neighbour's battery\"), but from \"Further back there is more than the filter\" the backward walk becomes a nominal frame for a chain of quotations and sags."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Backprop is unmistakable where he speaks (\"I have built that fault. Mine was a fuse.\"), yet long stretches of the middle are stitched quotations with only a connecting clause of his own."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines are exact and serve the point (\"I keep a note like that, about the neighbour's amplifier. Nobody has asked.\"), but they are few, and several paragraphs pass with none."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The researchers' strongest answer is given in their own words and conceded by the critic (\"The best answer to the audit is in the report, and the auditor grants it\"), the two counts are calibrated (\"They are not one unit\"), and the audit's charge of deception is left out rather than asserted."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns why per-action monitors missed it, a violation that \"lived in the relation between two individually normal actions\", but not the audit's sharper point that discovery, not verification, is the expensive part."
+        }
+       },
+       "total": 30,
+       "one_change": "Add the audit's own distinction that once someone points at the fault \"verification takes minutes\" and the cost is in the discovery, said in Backprop's words in place of one of the stitched quotation chains in the middle, so the one idea is explained and not just counted."
+      },
+      {
+       "post": "a-week-to-check",
+       "round": 6,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": "1.1",
+       "date": "2026-12-07",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted phrase I checked appears on the cited page (e.g. \"this is exactly why we released the traces\" on the Horizon report, \"monitors didn't flag any of this\" and \"has to be reconstructed backwards\" in the LessWrong audit), and the figures (38 models, 250,000 downloads, 137/5,000, 0.5%, fourteen hours, a better part of a week) match their pages."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The core idea, that checking the agent's work cost far more than the 0.5% it corrupted, is clear, but the Haiku-and-Luna monitor point, the test-set feedback point and the neighbour's amplifier and meter asides dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The walk-back arc is strong, opening on \"The meter on my bench reads 0.00\" and turning on \"tried it on the neighbour's battery\", but the appended \"Key facts\", \"Terms explained\" and \"On the timeline\" sections recap what the body already said."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The garage engineer is unmistakable throughout, with lines like \"Mine was a fuse\" and \"I put the two counts side by side, and the sum is mine\" in varied, specific sentences."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land, such as \"I agreed at first. Half a percent.\" and \"That is my trade, described by a stranger,\" though the humour is occasional rather than consistent."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The researchers' view is given its due (\"I agreed at first. Half a percent.\"), the auditor's concession about the traces is quoted, and \"I have not seen it measured\" marks the limits, but the agent-hours versus human-week comparison is pressed harder than the researchers' case for it."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns real and checkable things, that monitors read actions forwards and miss faults spread across actions and that test-set feedback can inflate scores without copied items, though nothing is tied to the wider path toward the singularity."
+        }
+       },
+       "total": 30,
+       "one_change": "Cut the \"Key facts\", \"Terms explained\" and \"On the timeline\" sections so the piece ends on the meter rather than on a recap."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "post": "the-usual-delay",
+   "kept_round": 7,
+   "note": "Ten rounds, the most the rules allow. Combined totals, rounds 1 to 10: 61, 61, 61, 62, 60, 61, 64, 61, 59, 59. Round 7 has the highest combined total (64: Precision 33, Recall 31) with \"grounded\" 5 from both judges, clears threshold version 1 and is kept. Round 3 was the first to clear it (31 and 30); rounds 8, 9 and 10 did not improve on round 7. \"Grounded\" was 5 from both in rounds 3, 7, 8 and 9; in rounds 1, 2, 4, 5, 6 and 10 one judge or both gave 4 and named the sentences. Each judge had a folder of its own with a random name, holding only the text and the rubric; the run kept its records elsewhere.",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "The first draft, after the writer's own reading of every sentence against the three pages.",
+     "judges": [
+      {
+       "post": "the-usual-delay",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": "1.1",
+       "date": "2026-12-08",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All three sources opened and every quotation matches word for word, but the summary gives \"about four and a half months this time\" as the delay to downloadable models, where the institute gives that figure for the release and puts the open weights \"about two weeks later\"."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Every paragraph serves the one repeatable point, stated as \"So the delay held. What it carries did not\"."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object (\"On my drum machine there is a knob marked delay\"), runs three distinct laps of count, tempo and counter-view, and ends on a turn to the unknown rather than a recap (\"What I do not know is the next bar\")."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The raver is unmistakable in lines like \"I say it once and go round again\", but the third lap flattens into a run of \"It says\" sentences stitched from quotations."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land and serve the point (\"Forty-two dollars is less than the door at some places I go. They refuse people all the time.\"), though they are spaced out between stretches of plain reporting."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The other view is given in the institute's own words (\"a preparation time: a window for cyber defenders\"), the limits of the test are listed, and the author's stake is disclosed, with only the caveat that Mythos 5 is not Anthropic's most capable model left out."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader leaves able to explain, with numbers, that the lag held while the level rose, down to \"Kimi got to the end in three of ten attempts, Mythos in two\"."
+        }
+       },
+       "total": 32,
+       "one_change": "In the standfirst and \"One thing to remember\", say that the release came about four and a half months after Mythos 5 and the downloadable weights about two weeks later (roughly five months), as the body already does."
+      },
+      {
+       "post": "the-usual-delay",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": "1.1",
+       "date": "2026-12-08",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quoted phrase matches its source word for word (\"performs comparably to\", \"in every completed run\", \"cannot be recalled\", \"a preparation time: a window for cyber defenders\"), but the opening paraphrases the institute's \"offensive cyber tasks\" as \"on attacking networks\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article keeps one idea, \"So the delay held. What it carries did not,\" and each lap serves it, though the \"Terms explained\" and \"Previously\" sections sit outside the argument."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The drum-machine opening and three laps (\"First lap, the count\", \"Second lap, the tempo\", \"Third lap, slower\") give an arc, but the key-facts and timeline lists repeat the body and sag the ending."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The persona is unmistakable throughout, from \"On my drum machine there is a knob marked delay\" to \"I like schedules. I am never on one.\", with varied sentence length and no stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Lines such as \"Forty-two dollars is less than the door at some places I go\" and \"Nobody's hand is on this one\" are dry and land, though some jokes are only wry rather than funny."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The article gives the institute's benefits and its limits (\"we cannot rule out modest differences\") their due, but the door joke about refusals and \"Nobody's hand is on this one\" lean toward alarm."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the 4-to-7-month gap, the Kimi and Mythos results on the three ranges, the cost of about $42, and the NCSC's 2027 forecast, and could explain the delay and why a released model cannot be recalled."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the Key facts, Terms explained, Previously and On the timeline sections, which repeat the body, so the piece ends on its turn at \"One more epoch. I will be up.\""
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "Grounding first: the abstract and One thing to remember give the release about four and a half months after and the weights about two weeks later, as the page does; the opening sentence takes the page's own words for what is measured; the caveat that Mythos 5 is not its maker's most capable model added; the third lap re-phrased.",
+     "judges": [
+      {
+       "post": "the-usual-delay",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": "1.1",
+       "date": "2026-12-08",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All three sources opened and every quotation, number, date and name I checked matches its page word for word, for example \"This same delay now brings a much higher level of capability into open weight models.\", and the author declines a forecast with \"The forecast is the Centre's.\""
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Every paragraph serves the one repeatable point, put most compactly as \"So the delay held. What it carries did not\"."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"On my drum machine there is a knob marked delay\") and the three laps are genuinely different, but the ending turns on \"Nobody's hand is on this one.\" and then runs two more paragraphs that soften it."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The raver is unmistakable in lines like \"I say it once and go round again\", yet the third lap is mostly stitched quotations where the character goes quiet until \"I like schedules. I am never on one.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact where it lands, as in \"Forty-two dollars is less than the door at some places I go. They refuse people all the time.\", but \"Same knob, louder signal\" is a flatter beat and the long quoted middle has no humour."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The other view gets a whole lap in its holder's own words (\"bring real benefits, including private hosting, tailoring to specific tasks, open collaboration and various kinds of AI safety research\"), the limits of the test are listed, and the author's stance is marked as \"a tempo, not a verdict\"."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader leaves able to explain that the open-weight lag stayed inside four to seven months while the capability arriving rose, and that a released model's \"safeguards can be removed and it cannot be recalled\"."
+        }
+       },
+       "total": 32,
+       "one_change": "End the essay on \"Nobody's hand is on this one.\" by moving the \"What I do not know\" paragraph ahead of it, and use the room saved to give Mythos 5's result on the web-entry network (no finish, step 21 of 23 at best) beside Kimi's one in ten."
+      },
+      {
+       "post": "the-usual-delay",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": "1.1",
+       "date": "2026-12-08",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quotation and figure matches the AISI post, the July AISI post or the NCSC post word for word, but \"The National Cyber Security Centre gives the delay as four to six months\" credits the NCSC with a figure that its post attributes to \"AISI reporting suggests\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The piece keeps to one point, that the delay held but \"This same delay now brings a much higher level of capability into open weight models\", though the NCSC forecast and the $42 cost aside pull slightly away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening \"On my drum machine there is a knob marked delay\" is concrete and the three laps build well, but \"One thing to remember\" recaps the argument and the boilerplate sections (\"Previously: Nothing yet.\") sag the ending."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The persona holds throughout with specific, varied sentences such as \"A delay that keeps time is a schedule. I like schedules. I am never on one.\", and no stock phrasing appears."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Most lines land dryly, such as \"Forty-two dollars is less than the door at some places I go\", though \"They refuse people all the time\" is flatter and the lap device is pushed a little hard."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The article gives the institute's limits and its benefits of open weights (\"Open weights... bring real benefits\") and marks its own view as a tempo, though the benefits get one line and the open-model side is not argued at its strongest."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the concrete numbers and the mechanism, that the 4 to 7 month gap held while the capability carried over, and could explain it back, though the history of the gap is only touched on."
+        }
+       },
+       "total": 29,
+       "one_change": "Drop the \"One thing to remember\" recap so the piece ends on the \"cannot be recalled\" turn rather than summarising itself."
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "Grounding first: the centre's sentence quoted whole, so that the lag of 4-6 months stays the institute's reporting; the other model's result on the second network and two of the institute's July sentences on what open weights are good for added; what Astra is moved to Terms explained; the paragraph on what the author does not know moved ahead of the close.",
+     "judges": [
+      {
+       "post": "the-usual-delay",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": "1.1",
+       "date": "2026-12-08",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All three sources opened and every quotation, number, date and name matched the cited page word for word, from \"around $42 on average\" to the Centre's \"4-6 months\", with the one forecast handed back to its owner in \"The forecast is the Centre's.\""
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Every paragraph serves the one repeatable point, \"Same delay, bigger speakers\", ending on the clause that a released model \"cannot be recalled\"."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening knob \"marked delay\" is concrete and the close \"Nobody's hand is on this one\" turns rather than recaps, but the \"What I do not know is the next bar\" paragraph is thin and the three \"lap\" labels show the scaffold."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The raver is there in \"I only keep time to it\" and \"I have played rooms like that\", but the \"First lap, the count\" / \"Second lap, the tempo\" signposting reads as a template and the middle is largely a string of quotations."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Forty-two dollars is less than the door at some places I go. They refuse people all the time.\" is dry, exact and serves the point, while \"I like schedules. I am never on one.\" lands flatter."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The other view gets its holder's own words (\"a dependable base that providers can't change or deprecate\") and the test's limits are listed, but \"So the delay held\" drops the institute's \"broadly\", the headline's \"reach June's frontier\" is wider than three ranges, and the article leaves out that Mythos ran with safeguards disabled and that parity on other cyber tasks is unconfirmed."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader leaves able to explain that the open-closed delay stayed inside \"the 4–7 month gap we reported in July\" while the capability arriving after it rose, with the numbers (3 of 10 against 2 of 10, $42) to back it."
+        }
+       },
+       "total": 31,
+       "one_change": "Keep the institute's hedge and scope in the headline and second lap (the gap \"broadly held\", on its ranges only, Mythos tested with safeguards off, other cyber tasks unconfirmed) and spend the thin \"next bar\" paragraph on that instead."
+      },
+      {
+       "post": "the-usual-delay",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": "1.1",
+       "date": "2026-12-08",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted phrase I checked appears word for word in the institute or NCSC page it cites, including \"AISI reporting suggests that open-weight releases lag the frontier by 4-6 months\" from the NCSC post, and the dates, 4 to 7 months, 3 of 10 and 2 of 10 all match their pages."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The piece keeps to one idea, that \"the delay held\" but \"what it carries did not\", and the three laps serve it, though the Astra aside and the bouncer joke (\"They refuse people all the time.\") pull slightly away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening on the drum-machine delay knob is concrete and the three laps build to a turn (\"Nobody's hand is on this one.\"), but the four recap blocks after it (\"Key facts\", \"Terms explained\", \"Previously\", \"On the timeline\") sag the ending."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The persona reads as one consistent person throughout, e.g. \"I like schedules. I am never on one.\", with varied sentence lengths and specific detail such as \"Forty-two dollars is less than the door at some places I go.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Most lines land dryly and serve the point, such as \"Same delay, bigger speakers.\", though \"I say it once and go round again.\" is a flatter bit of self-disclosure than the rest."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The article gives the institute's benefits and limits a real hearing, e.g. \"we cannot rule out modest differences between the two models\" and the attribution of the NCSC forecast, but the bouncer aside (\"They refuse people all the time.\") is a mild slant against closed-model refusals."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the real numbers and the definitions of open weight, closed weight and cyber range, and the recall point, \"its safeguards can be removed and it cannot be recalled\", is memorable, though the piece is narrower than the anchor's broad frame."
+        }
+       },
+       "total": 30,
+       "one_change": "Cut the \"Key facts\", \"Terms explained\", \"Previously\" and \"On the timeline\" blocks so the piece ends on \"Nobody's hand is on this one.\" instead of a recap."
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "The title narrowed to three ranges; the institute's own hedge kept (the gap \"has broadly held\"); what the test does not show gathered in one paragraph (other cyber tasks, the other model run with its safeguards off); the lap labels loosened.",
+     "judges": [
+      {
+       "post": "the-usual-delay",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": "1.1",
+       "date": "2026-12-08",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All three sources opened and every quotation, number, date and name matches the page it cites, but \"Whether the Astra bar comes round on the same delay, nobody says\" is contradicted by the NCSC sentence the article itself quotes, which infers 2027 from that same delay."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "The article holds one repeatable idea from start to finish, \"Same delay, bigger speakers\", and each paragraph (count, tempo, counter-view, unknowns, ending) serves it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete object (\"On my drum machine there is a knob marked delay\") and ends on a turn (\"Nobody's hand is on this one\"), but the perspectives are section-labelled a little mechanically (\"The count first\", \"Then the tempo\", \"Once more, slower\") and the fourth paragraph is crowded."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The raver is recognisable in lines like \"I like schedules. I am never on one.\", but the middle paragraphs are so densely stitched from quotations that the character recedes into a relay of the institute's prose."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The best jokes are exact facts stated flatly (\"Forty-two dollars is less than the door at some places I go. They refuse people all the time.\"), while a few asides such as \"I have played rooms like that\" and \"the model without its door\" land flatter or forced."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The case for open weights is given in the institute's own words and endorsed (\"Nobody can turn the music off on you\"), the test's limits are listed, and the author's stance is marked as \"a tempo, not a verdict\"."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader leaves able to explain that the open-closed gap \"has broadly held\" at about four and a half months while the level it delivers rose, with the concrete figures (3 of 10 against 2 of 10, about $42 a run, the hardest range unsolved by both) and the caveats."
+        }
+       },
+       "total": 31,
+       "one_change": "Rewrite the \"nobody says\" sentence so it agrees with the sources, saying that the NCSC does expect Astra-level capability in open models during 2027 on a 4-6 month lag while the institute's July post calls it uncertain whether the gap will change."
+      },
+      {
+       "post": "the-usual-delay",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": "1.1",
+       "date": "2026-12-08",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every figure and quotation checked against the three opened pages matches, e.g. \"Kimi got to the end in three of ten attempts, Mythos in two.\""
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article keeps to one point, that the gap \"has broadly held\" while what arrives with it did not, and most paragraphs serve it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely on the drum-machine delay knob and ends on a turn (\"Nobody's hand is on this one.\"), but the appended \"Key facts\", \"One thing to remember\" and \"On the timeline\" sections repeat the body and sag the arc."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The persona is consistent and specific throughout, as in \"A delay that keeps time is a schedule. I like schedules. I am never on one.\""
+        },
+        "wit": {
+         "score": 5,
+         "reason": "The dry lines land and mostly stay light, as in \"Forty-two dollars is less than the door at some places I go.\""
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The institute's benefits and limits are both given, but quips such as \"They refuse people all the time.\" lean against the closed developers without giving them their side."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the 4-to-7-month gap, the Kimi-versus-Mythos results and the test's limits, and could explain the delay, as in \"This same delay now brings a much higher level of capability into open weight models.\""
+        }
+       },
+       "total": 31,
+       "one_change": "Cut the \"Key facts\", \"One thing to remember\" and \"On the timeline\" sections, which repeat the body, so the piece ends on its turn."
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "Grounding first: the sentence that nobody says when the next level arrives replaced by what the two pages do say (the centre's 2027, and the institute's July sentence that the gap may change); two asides a judge found forced cut.",
+     "judges": [
+      {
+       "post": "the-usual-delay",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": "1.1",
+       "date": "2026-12-08",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All three sources opened and every quotation, number, date and name checked matches the page, down to \"around $42 on average\" and the Centre's \"4-6 months\" left as the Centre wrote it, with the one forecast handed back to its owner (\"The forecast is the Centre's.\")."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Every paragraph serves the one repeatable point, put in four words as \"Same delay, bigger speakers.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete object (\"On my drum machine there is a knob marked delay\") and ends on a turn (\"Nobody's hand is on this one.\"), but the two middle paragraphs on limits and unknowns overlap, and the \"One thing to remember\" box restates the close."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The raver is unmistakable in the openers and closers (\"I like schedules. I am never on one.\") but recedes in the middle, where the paragraphs are mostly stitched institute quotation."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land and serve the point (\"Forty-two dollars is less than the door at some places I go.\"), with the dark flash saved for the end, though \"I only keep time to it.\" and \"One more epoch.\" are flatter."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The open-weights case is given in the institute's own words (\"a dependable base that providers can't change or deprecate\") and the limits are listed, but \"So the gap, in its words, \"has broadly held\".\" drops the source's \"suggest\", and the article omits that Mythos 5 is not Anthropic's most capable model and that no specific elicitation was done for Kimi."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader leaves able to explain that the lag stayed at about four and a half months while the level arriving rose, and that a released model \"cannot be recalled\"."
+        }
+       },
+       "total": 31,
+       "one_change": "Restore the source's two missing calibrations in the body, that the results only \"suggest\" the gap has broadly held and that Mythos 5 \"is not Anthropic's most capable model\", and fold the overlapping limits and unknowns paragraphs into one."
+      },
+      {
+       "post": "the-usual-delay",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": "1.1",
+       "date": "2026-12-08",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quoted phrase matches the three opened pages word for word, but the dek's \"Epoch counts the delay, which broadly held\" has no source behind it, since none of the cited pages mention Epoch."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The piece keeps to one idea, that the open-weight gap \"has broadly held\" while \"This same delay now brings a much higher level of capability into open weight models\", though the \"Terms explained\" and \"On the timeline\" blocks dilute it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The drum-machine opening and the closing line \"Nobody's hand is on this one.\" frame the piece well, but the \"One thing to remember\" section recaps the argument and \"Previously\" with \"Nothing yet.\" sags."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "Lines such as \"Same delay, bigger speakers.\" and \"A delay that keeps time is a schedule. I like schedules. I am never on one.\" sound like one specific person throughout."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Forty-two dollars is less than the door at some places I go. They refuse people all the time.\" lands dry and flat, though the joke about schedules repeats the same beat."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It states the limits plainly (\"cannot rule out modest differences between the two models\", \"with system-level safeguards disabled\"), but \"4-6 months\" from the Centre sits beside the institute's \"4 to 7 months\" without comment."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns concrete facts such as \"Kimi finished 3 of 10\" against Mythos's \"2 of 10\" and that the gap is \"within the 4–7 month gap we reported in July\", but the recall point is asserted rather than explained."
+        }
+       },
+       "total": 29,
+       "one_change": "In the sentence that quotes the Centre's 2027 forecast, reconcile its \"4-6 months\" with the institute's own \"4 to 7 months\" so the reader can see why the two figures differ."
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "change": "Grounding first: the abstract's second sentence put into the institute's own finding; the page's \"suggest\" kept; the other model's caveat restored; the centre's 4-6 months set beside the institute's 4 to 7; limits and unknowns folded into one paragraph.",
+     "judges": [
+      {
+       "post": "the-usual-delay",
+       "round": 6,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": "1.1",
+       "date": "2026-12-08",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All three sources opened and every one of the 36 quoted spans matched its cited page word for word, including \"This same delay now brings a much higher level of capability into open weight models.\", with the counts (3 of 10, 2 of 10, step 21 of 23, $42) and dates as the pages give them and the author's views marked as readings."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable in a sentence, \"Same delay, bigger speakers\", but the aside \"The four to six is the Centre's reading; the institute's own figure is four to seven\" and the long limits lap pull a little away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"On my drum machine there is a knob marked delay\", runs distinct laps (count, tempo, benefits, limits) and ends on a turn, \"Nobody's hand is on this one\", though the sections after the body restate what was just said."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The raver holds through most of it (\"I like schedules. I am never on one.\"), but the dense quote-stitched middle, as in \"After ten to twelve attempts a network it 'cannot rule out modest differences'\", reads like a careful summariser rather than the character."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact where it lands, \"Forty-two dollars is less than the door at some places I go. They refuse people all the time.\", while \"One more epoch. I will be up for it.\" is flatter and more forced."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives the case for open weights in the institute's own words and adds \"Nobody can turn the music off on you\", lists the limits \"the institute says so first\", and keeps the unsettled unsettled with \"I am not sure either\"; only the headline's \"match\" is a shade stronger than the source's \"comparably\"."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader leaves able to explain that the open-weight lag held at about four and a half months while the capability it delivers rose, and that a released model's \"safeguards can be removed and it cannot be recalled\"."
+        }
+       },
+       "total": 31,
+       "one_change": "Cut the limits paragraph to its three strongest caveats in the raver's own sentences rather than a chain of stitched quotations, so the voice and the single idea (same delay, higher level) carry through the densest lap."
+      },
+      {
+       "post": "the-usual-delay",
+       "round": 6,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": "1.1",
+       "date": "2026-12-08",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every sourced quotation matches its page word for word (\"suggest the gap has broadly held\", \"cannot be recalled\", the NCSC's \"4-6 months\" sentence), but \"They refuse people all the time.\" is an unsourced real-world claim that costs the point."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article keeps a single line, \"Same delay, bigger speakers\", that the open-weight lag held while the capability it carries rose, and most paragraphs serve it, though the drum-machine asides dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete image and turns in its last lines (\"Nobody's hand is on this one.\"), but the \"Key facts\", \"Terms explained\" and \"On the timeline\" blocks recap the body and sag the arc."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The raver-at-the-drum-machine persona holds throughout with varied sentences and specific detail (\"I like schedules. I am never on one.\"), and reads as a person."
+        },
+        "wit": {
+         "score": 5,
+         "reason": "Dry lines land and stay flat-stated, e.g. \"Forty-two dollars is less than the door at some places I go\" and \"Nobody can turn the music off on you\", with a dark flash at the end."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The institute's own limits and the Centre's reading are quoted fairly (\"cannot rule out modest differences between the two models\"), but the closing \"Nobody's hand is on this one\" tilts the article toward alarm and the benefits of open weights get only a clause."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the 4-7 month gap, Kimi K3.1 Pro's results against Mythos 5 on three ranges, and the limits of the evidence, but nothing about the wider path toward the singularity the rubric asks for."
+        }
+       },
+       "total": 30,
+       "one_change": "Cut the \"Key facts\", \"Terms explained\" and \"On the timeline\" blocks, which repeat the body, and spend the space on one plain sentence about what the open-weight gap means for a reader outside the field."
+      }
+     ]
+    },
+    {
+     "round": 7,
+     "change": "Grounding first: a joke about a door reworded as the author's own experience, which is fiction; the title says \"comparable to\", as the page does; the limits cut to three caveats in the author's own sentences; one aside on two figures for the delay cut.",
+     "judges": [
+      {
+       "post": "the-usual-delay",
+       "round": 7,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": "1.1",
+       "date": "2026-12-08",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation, number, date and name I checked matches its cited primary page word for word, down to 'around $42 on average' and 'within the 4–7 month gap we reported in July', and the one forecast is handed back to its owner with 'The forecast is the Centre's.'"
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Each paragraph serves the single repeatable point compressed in 'Same delay, bigger speakers': the lag held while the level it delivers rose."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object ('On my drum machine there is a knob marked delay'), walks through count, tempo, benefits and limits as distinct perspectives, and ends on a turn rather than a recap with 'Nobody's hand is on this one.'"
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The raver is unmistakable in lines like 'I like schedules. I am never on one', but transitions such as 'Once more, slower, because this lap runs against my beat' strain the conceit until it reads as device rather than person."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land when tied to an exact fact ('Forty-two dollars is less than the door at some places I go, and those doors have turned me away'), while 'I am not sure either. One more epoch.' falls flat."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The benefits of open weights are given in the institute's own words ('a dependable base that providers can't change or deprecate'), the limits of the evidence are stated before the conclusion, and the verdict is marked as 'a tempo, not a verdict'."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader leaves able to explain that the open-weight lag is a measurable schedule of about four to seven months, and that 'This same delay now brings a much higher level of capability into open weight models.'"
+        }
+       },
+       "total": 33,
+       "one_change": "Replace the strained connective 'Once more, slower, because this lap runs against my beat' and the flat 'I am not sure either. One more epoch.' with plain sentences, so the drum-machine conceit appears only where it carries a fact."
+      },
+      {
+       "post": "the-usual-delay",
+       "round": 7,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": "1.1",
+       "date": "2026-12-08",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every sentence I checked matches its cited page, including 'its safeguards can be removed and it cannot be recalled' from the institute's 8 December post and 'Astra-comparable cyber capabilities will likely become available in open models during 2027' from the centre's 1 December post."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The core idea, 'Same delay, bigger speakers.', is clear, but the Key facts, Terms, Timeline and Previously sections add side material that competes with it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on the drum-machine knob and turns at 'Nobody's hand is on this one.', but 'One thing to remember' and the Key facts list recap the middle and sag the ending."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "Lines such as 'I am never on one.' and 'One more epoch.' make it unmistakably one person throughout."
+        },
+        "wit": {
+         "score": 5,
+         "reason": "It is dry and mostly light, with a flash of the dark in 'Nobody can turn the music off on you.' and 'those doors have turned me away.'"
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The institute's limits are given, but 'Nobody's hand is on this one.' and 'Same delay, bigger speakers.' lean toward alarm, and the benefits of open weights get one quoted sentence rather than their strongest form."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the institute's 4 to 7 month open-weight lag and that 'while the level that arrives with it rose', but the article's scope is cyber offence only and it says nothing about the singularity."
+        }
+       },
+       "total": 31,
+       "one_change": "Cut the 'One thing to remember' recap and the Key facts list so the piece ends on its drum-machine turn, 'Nobody's hand is on this one.'"
+      }
+     ]
+    },
+    {
+     "round": 8,
+     "change": "Two connecting lines made plain and one of the institute's July phrases on what open weights are good for restored; no sentence about the world changed otherwise.",
+     "judges": [
+      {
+       "post": "the-usual-delay",
+       "round": 8,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": "1.1",
+       "date": "2026-12-08",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All three sources opened and every quotation, number, date and name matched the cited page, including 'Kimi got to the end in three of ten attempts, Mythos in two', with the forecast marked as someone else's in 'The forecast is the Centre's'."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "The whole piece serves one repeatable sentence, compressed in 'Same delay, bigger speakers', and every paragraph from the count to the unknowns returns to it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with 'On my drum machine there is a knob marked delay' and ends on a turn with 'Nobody's hand is on this one', but the perspectives are announced by signposts such as 'The count first' and 'Now the other side, the one that runs against my beat'."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The raver is audible in 'Ten to twelve tries a network is a short set', yet the byline tag 'round again with one change' is opaque and the middle paragraphs become a chain of quotations where the character thins."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The line 'Forty-two dollars is less than the door at some places I go, and those doors have turned me away' is dry and exact, but 'I like schedules. I am never on one.' is lighter filler and the humour is intermittent rather than consistent."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The case for open weights is given in its holder's own words and capped with 'Nobody can turn the music off on you', but the article sets 'did not refuse any of our tasks' beside Mythos without saying Mythos was tested with safeguards disabled, and lets the Centre's '4-6 months' stand against the institute's 4 to 7 unremarked."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader leaves able to explain that 'A delay that keeps time is a schedule': the lag between closed and open models held at about four and a half months while the capability arriving after it rose, with the limits of the evidence attached."
+        }
+       },
+       "total": 31,
+       "one_change": "Add one sentence saying that Mythos 5 was tested with its system-level safeguards disabled and that the Centre's 4-6 months differs from the institute's 4 to 7, so the refusal comparison and the two lag figures are not left to mislead."
+      },
+      {
+       "post": "the-usual-delay",
+       "round": 8,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": "1.1",
+       "date": "2026-12-08",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation I checked against the three pages is word for word (for example \"suggest the gap has broadly held\", \"a preparation time: a window for cyber defenders\", and the NCSC's \"Astra-comparable cyber capabilities will likely become available in open models during 2027\"), and the figures, dates and names match the pages."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article's idea is that the open-weight delay held while the capability arriving with it rose, and most paragraphs serve that, though asides such as \"Anthropic's models help write this blog, this article included\" dilute it slightly."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening on the drum-machine delay and the closing line \"Nobody's hand is on this one\" give a real arc, but the appended \"Previously\", \"On the timeline\" and \"One thing to remember\" blocks recap the body."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The narrator is a specific, consistent character (the raver with the drum machine who \"never [is] on one\" schedule) and the sentences vary in length throughout."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Lines such as \"Same delay, bigger speakers\" and \"Forty-two dollars is less than the door at some places I go\" are dry and serve the point, with a flash of the dark at the end."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The institute's caveats (empty range, ten to twelve attempts, \"cannot rule out modest differences\") and its benefits of open weights are both given, though \"Nobody's hand is on this one\" and \"The part I cannot make cheerful\" lean toward the author's unease."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the 4-to-7-month gap, the Kimi-versus-Mythos results on the three ranges and the limits of that evidence, but the article does not leave a clear, memorable explanation of why the gap matters beyond the tempo metaphor."
+        }
+       },
+       "total": 30,
+       "one_change": "Cut the \"Key facts\", \"Previously\", \"On the timeline\" and \"One thing to remember\" blocks so the piece ends on its turn, and state the one-line takeaway once in the body."
+      }
+     ]
+    },
+    {
+     "round": 9,
+     "change": "Beside the line that the open model refused nothing: that it was used as released and the other model was run with its safeguards off; the centre's figure set beside the institute's again; the three opening labels of the middle paragraphs cut.",
+     "judges": [
+      {
+       "post": "the-usual-delay",
+       "round": 9,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": "1.1",
+       "date": "2026-12-08",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All three sources opened, and every quotation, number, date and name I checked matches its page, for example 'Kimi got to the end in three of ten attempts, Mythos in two' and the Centre's sentence on a lag of '4-6 months', with the 2027 forecast marked as not the author's ('The forecast is the Centre's')."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable in a sentence, 'Same delay, bigger speakers', though the aside 'Its four to six is narrower than the institute's own four to seven' and the Astra thread pull slightly away from it."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object ('On my drum machine there is a knob marked delay'), moves through the result, the case for open weights and the limits, and ends on a turn rather than a recap: 'Nobody's hand is on this one.'"
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The raver persona holds in lines like 'I like schedules. I am never on one', but the middle paragraphs are so densely stitched from quotations ('with system-level safeguards disabled') that the character thins into a careful digest."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact where it lands ('Forty-two dollars is less than the door at some places I go, and those doors have turned me away'), yet the jokes are sparse and a few metaphor lines such as 'I only keep time to it' are flat."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It argues 'Against my own beat, then' with the benefits in the institute's own words, puts the limits first ('the institute says so first'), notes Mythos was run with safeguards disabled, and discloses that 'Anthropic's models help write this blog, this article included'."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader leaves able to explain that the gap 'has broadly held' at about four and a half months while the capability arriving with it rose, and that a released model 'cannot be recalled', though what follows for defenders stays thin."
+        }
+       },
+       "total": 31,
+       "one_change": "Cut the '4-6 versus 4-7' aside and thin the quotation mosaic in the second and third paragraphs to the two or three figures that carry 'Same delay, bigger speakers', so the character's own sentences and wit carry the middle instead of stitched fragments."
+      },
+      {
+       "post": "the-usual-delay",
+       "round": 9,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": "1.1",
+       "date": "2026-12-08",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted phrase I checked matches its cited page, including \"did not refuse any of our tasks\" and \"around $42 on average\" from source 1, \"in July\" figures from source 2, and the NCSC sentence on 4-6 months and 2027 from source 3."
+        },
+        "one_idea": {
+         "score": 3,
+         "reason": "The piece has a clear thread (the delay holds but the capability it carries rose, and release cannot be recalled), but the cost aside (\"Forty-two dollars is less than the door at some places I go\") and the drum-machine framing dilute it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening on the drum-machine delay knob is concrete and the close turns (\"Nobody's hand is on this one.\"), but the Key facts, Terms explained, Previously and timeline sections repeat the body and sag into a recap."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The voice is distinct and specific throughout, as in \"Same delay, bigger speakers.\" and \"I like schedules. I am never on one.\", though \"Here is where I come down\" is a stock phrase."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land well, such as \"Nobody can turn the music off on you.\" and \"I like schedules. I am never on one.\", with the flat facts doing the work."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The article credits the institute's own limits (\"the institute says so first\"), attributes the NCSC forecast to the Centre (\"The forecast is the Centre's.\"), and notes Mythos ran with safeguards disabled, though the closing \"Nobody's hand is on this one.\" leans toward the author's worry."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the 4-to-7-month gap, what the institute's test results do and do not show, and why an open-weight release cannot be withdrawn, which the piece explains clearly."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the cost aside and the Key facts, Previously and timeline sections so the recall clause in the closing section carries the single idea."
+      }
+     ]
+    },
+    {
+     "round": 10,
+     "change": "The text of round 7 taken up again with the two lines its judge had asked to have made plain; the additions of rounds 8 and 9 left out.",
+     "judges": [
+      {
+       "post": "the-usual-delay",
+       "round": 10,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": "1.1",
+       "date": "2026-12-08",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All three sources opened, and every quotation, count and date checked matches its cited page, for example \"This same delay now brings a much higher level of capability into open weight models.\", 3 of 10 against 2 of 10, and \"around $42 on average\", while the one forecast is handed to its owner with \"The forecast is the Centre's.\""
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Every paragraph serves one repeatable point, compressed in \"Same delay, bigger speakers.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"On my drum machine there is a knob marked delay\") and the ending turns rather than recaps (\"Nobody's hand is on this one.\"), but the middle paragraph \"The count first.\" is a dense run of figures and the byline's \"round again with one change\" reads like a leftover revision note."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The raver is audible in \"I like schedules. I am never on one.\", but long stretches of stitched quotation such as \"and the institute counts that as\" sound like a careful summariser rather than the character."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry line \"Forty-two dollars is less than the door at some places I go, and those doors have turned me away.\" lands on an exact fact, but \"I only keep time to it.\" and \"I am not sure either.\" are flatter."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The other view is given in the institute's own words (\"a dependable base that providers can't change or deprecate\") and the limits are stated before the verdict (\"cannot rule out modest differences between the two models\"), with nothing unsettled stated as settled."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader leaves able to explain that the open weight lag \"broadly held\" at about four and a half months while the capability it delivers rose, and that a released model \"cannot be recalled\"."
+        }
+       },
+       "total": 32,
+       "one_change": "Note in one clause that the Centre's \"4-6 months\" is narrower than the institute's own 4–7, and thin the figure-heavy second and third paragraphs so the drum-machine voice carries them rather than the stitched quotations."
+      },
+      {
+       "post": "the-usual-delay",
+       "round": 10,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": "1.1",
+       "date": "2026-12-08",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Most quotations match the cited pages word for word, such as \"within the 4–7 month gap we reported in July\" and \"cannot be recalled\", but the NCSC's hedged \"will likely become available ... during 2027\" becomes the flat \"the Centre has the Astra bar coming round in 2027\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea that the delay holds while the capability it carries rises is clear in \"Same delay, bigger speakers.\", but asides such as \"Forty-two dollars is less than the door at some places I go\" and the disclosure \"Anthropic's models help write this blog\" pull against it."
+        },
+        "structure": {
+         "score": 3,
+         "reason": "The drum-machine opening and the closing \"Nobody's hand is on this one.\" give a real arc, but the appended \"Key facts\", \"One thing to remember\" and \"On the timeline\" sections recap the body."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"On my drum machine there is a knob marked delay\" and \"Nobody can turn the music off on you\" sound like one specific person, though some passages (\"Here is where I come down\") are more generic."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Forty-two dollars is less than the door at some places I go, and those doors have turned me away\" and \"Same delay, bigger speakers\" are dry and land, though the humour thins in the timeline and terms sections."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"What I do not know is most of the floor, and the institute says so first\" and \"The forecast is the Centre's\" give the limits and attribution their due, though \"The part I cannot make cheerful\" leans toward the author's unease."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that the gap is 4 to 7 months, that Kimi K3.1 Pro matched Mythos 5 on the institute's ranges with 3 of 10 and 2 of 10 completions, and what those ranges cannot show."
+        }
+       },
+       "total": 27,
+       "one_change": "Cut the appended \"Key facts\", \"One thing to remember\", \"Terms explained\" and \"On the timeline\" sections so the piece ends on the knob and the hand rather than a recap."
+      }
+     ]
+    }
+   ]
   }
  ],
  "drafts": [
