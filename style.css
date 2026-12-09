@@ -174,7 +174,7 @@ html { scroll-padding-top: calc(var(--topbar-h) + 8px); }
 .masthead-inner .experiment { margin-bottom: 6px; }
 .stitch-row { padding-bottom: 0; }
 .nav-mark { display: none; }
-.sitebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 4px 18px; padding: 4px 0 6px; }
+.sitebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 4px 18px; padding-top: 4px; padding-bottom: 6px; }
 .sitenav { display: flex; flex-wrap: wrap; gap: 0 4px; }
 .sitenav a { font: 600 .7rem var(--sans); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: 9px 8px 8px; color: var(--ink); }
 .sitenav a:first-child { padding-left: 0; }

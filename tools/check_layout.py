@@ -1579,6 +1579,9 @@ BAR = """(mobile) => {
   }
   const tops = new Set([...langs, toggle].filter(Boolean).map(el => Math.round(el.getBoundingClientRect().top)));
   if (tops.size > 1) out.push('the tools wrap');
+  const link = [...document.querySelectorAll('.sitenav a')].find(a => a.offsetWidth);
+  const text = link ? link.getBoundingClientRect().left + parseFloat(getComputedStyle(link).paddingLeft) : 99;
+  if (document.querySelector('.sitenav').scrollLeft === 0 && text < 12) out.push('the navigation is flush with the left edge: ' + Math.round(text));
   const hello = document.querySelector('.greeting');
   if (hello && hello.getBoundingClientRect().height > 40) out.push('the greeting is not one line: ' + hello.getBoundingClientRect().height);
   if (hello && hello.scrollWidth > hello.clientWidth + 1) out.push('the greeting is cut off');
