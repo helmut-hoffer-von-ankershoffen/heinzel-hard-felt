@@ -694,23 +694,32 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
   <div class="colophon-inner">
     <p class="signoff">{esc(t["signoff"])}</p>
     <p>{TITLE}. {esc(t["tagline"])}</p>
-    <nav class="foot-group" aria-label="{esc(t["footer_blog"])}">
-      <a href="{prefix(ctx.lang)}/">{esc(t["latest"])}</a>
-      <a href="{prefix(ctx.lang)}/worry-or-sweep/">{esc(t["worry_title"])}</a>
-      <a href="{prefix(ctx.lang)}/timeline/">{esc(t["timeline"])}</a>
-      <a href="{prefix(ctx.lang)}/listen/">{esc(t["listen_title"])}</a>
-      <a href="{prefix(ctx.lang)}/precision-and-recall/">{esc(t["pr_title"])}</a>
-      <a href="{prefix(ctx.lang)}/letters/">{esc(t["letters"])}</a>
-      <a href="{prefix(ctx.lang)}/about/">{esc(t["about"])}</a>
-      <a href="{prefix(ctx.lang)}/team/">{esc(t["team_title"])}</a>
-      <a href="{prefix(ctx.lang)}/sources/">{esc(t["sources_title"])}</a>
-      <a href="{prefix(ctx.lang)}/the-meter/">{esc(t["meter_title"])}</a>
-      <a href="{prefix(ctx.lang)}/rubric/">{esc(t["rubric"])}</a>
-      <a href="{prefix(ctx.lang)}/corrections/">{esc(t["corrections"])}</a>
-      <a href="{prefix(ctx.lang)}/tags/">{esc(t["tags"])}</a>
-      <span class="foot-pair"><a href="{prefix(ctx.lang)}/feed.xml">{esc(t["feed"])}</a>
-      <a class="foot-newsletter" href="{NEWSLETTER}" rel="noopener">{esc(t["newsletter_foot"])} ↗</a></span>
-    </nav>
+    <div class="foot-cols">
+      <nav class="foot-col" aria-label="{esc(t["footer_read"])}">
+        <p class="foot-head">{esc(t["footer_read"])}</p>
+        <a href="{prefix(ctx.lang)}/">{esc(t["latest"])}</a>
+        <a href="{prefix(ctx.lang)}/worry-or-sweep/">{esc(t["worry_title"])}</a>
+        <a href="{prefix(ctx.lang)}/timeline/">{esc(t["timeline"])}</a>
+        <a href="{prefix(ctx.lang)}/listen/">{esc(t["listen_title"])}</a>
+        <a href="{prefix(ctx.lang)}/precision-and-recall/">{esc(t["pr_title"])}</a>
+        <a href="{prefix(ctx.lang)}/letters/">{esc(t["letters"])}</a>
+        <a href="{prefix(ctx.lang)}/tags/">{esc(t["tags"])}</a>
+      </nav>
+      <nav class="foot-col" aria-label="{esc(t["footer_house"])}">
+        <p class="foot-head">{esc(t["footer_house"])}</p>
+        <a href="{prefix(ctx.lang)}/about/">{esc(t["about"])}</a>
+        <a href="{prefix(ctx.lang)}/team/">{esc(t["team_title"])}</a>
+        <a href="{prefix(ctx.lang)}/sources/">{esc(t["sources_title"])}</a>
+        <a href="{prefix(ctx.lang)}/the-meter/">{esc(t["meter_title"])}</a>
+        <a href="{prefix(ctx.lang)}/rubric/">{esc(t["rubric"])}</a>
+        <a href="{prefix(ctx.lang)}/corrections/">{esc(t["corrections"])}</a>
+      </nav>
+      <nav class="foot-col foot-follow" aria-label="{esc(t["footer_follow"])}">
+        <p class="foot-head">{esc(t["footer_follow"])}</p>
+        <a class="foot-newsletter" href="{NEWSLETTER}" rel="noopener">{esc(t["newsletter_foot"])} ↗</a>
+        <a href="{prefix(ctx.lang)}/feed.xml">{esc(t["feed"])}</a>
+      </nav>
+    </div>
     <nav class="foot-group foot-small" aria-label="{esc(t["footer_small"])}">
       <a href="{prefix(ctx.lang)}/imprint/">{esc(t["imprint"])}</a>
       <a href="{prefix(ctx.lang)}/privacy/">{esc(t["privacy"])}</a>

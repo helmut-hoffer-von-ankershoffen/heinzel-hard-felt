@@ -593,6 +593,16 @@ main > .entries, main > .contents-head { max-width: 52rem; margin-left: auto; ma
 .colophon nav.foot-group a { white-space: nowrap; margin: 0 9px; }
 .colophon nav.foot-group .foot-pair { white-space: nowrap; }
 @media (max-width: 420px) { .colophon nav.foot-group a { margin: 0 5px; } .colophon nav a { font-size: .62rem; } }
+/* The footer's links in three labelled columns, one link a line: what to read, the blog itself, how to follow it. */
+.foot-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 24px; max-width: 40rem; margin: 26px auto 20px; padding-top: 22px; border-top: 1px dotted color-mix(in srgb, var(--band-ink) 30%, transparent); }
+.colophon nav.foot-col { display: flex; flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; align-items: center; gap: 0; margin: 0; max-width: none; }
+.colophon .foot-head { font: 600 .62rem var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--band-muted); margin-bottom: 8px; }
+.colophon nav.foot-col a { display: inline-block; padding: 5px 0; text-wrap: balance; line-height: 1.5; }
+@media (max-width: 600px) {
+  .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; }
+  .colophon nav.foot-col a { padding: 9px 0; }
+  .colophon nav.foot-follow { grid-column: 1 / -1; }
+}
 .foot-small { margin-top: 0 !important; }
 .elsewhere { margin-top: 26px; padding-top: 22px; position: relative; }
 .elsewhere::before { content: ""; position: absolute; left: 20%; right: 20%; top: 0; height: 8px; background: var(--band-ink); opacity: .45;
