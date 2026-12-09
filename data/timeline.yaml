@@ -2049,6 +2049,33 @@
    ]
   },
   {
+   "id": "yang-mills-existence-assessed-mass-gap-open",
+   "date": "2026-11-10",
+   "headline": "Experts assess an AI-made construction of Yang-Mills theory; the mass gap stays open",
+   "text": "On 10 November 2026 a group of physicists led by David Gross released its assessment of OpenAI's construction of four-dimensional Yang-Mills theory: the theory can be constructed as a scaling limit of lattice gauge theory, but the proof does not show that the infinite-volume limit is unique or that there is a mass gap. A second construction, made with Claude by Ethan Sussman and Levent Alpöge, was posted in November.",
+   "tags": [
+    "breakthroughs"
+   ],
+   "sources": [
+    {
+     "title": "Working with academic communities to build scientific understanding, OpenAI",
+     "url": "https://openai.com/index/building-scientific-understanding-with-academic-communities/"
+    },
+    {
+     "title": "YM: Pure Yang–Mills results and verification, the shepherding group",
+     "url": "https://github.com/yang-mills-group/YM"
+    },
+    {
+     "title": "Yang–Mills informalization, Scott Armstrong",
+     "url": "https://github.com/scottnarmstrong/yang-mills-informalization"
+    },
+    {
+     "title": "AI Comes for Quantum Field Theory, Partially Solving Yang-Mills Millennium Problem, Quanta Magazine",
+     "url": "https://www.quantamagazine.org/ai-comes-for-quantum-field-theory-partially-solving-yang-mills-millennium-problem-20261209/"
+    }
+   ]
+  },
+  {
    "id": "nvidia-chief-resigns-and-returns",
    "date": "2026-11-12",
    "headline": "Nvidia's chief executive resigns; reinstated on 23 November",
@@ -2808,6 +2835,37 @@
     {
      "title": "Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges, AI Security Institute",
      "url": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges"
+    }
+   ]
+  },
+  {
+   "id": "cma-investigates-meta-over-ai-agents-on-whatsapp",
+   "date": "2026-12-09",
+   "headline": "The UK competition authority investigates Meta over rival AI agents on WhatsApp",
+   "text": "On 9 December 2026 the UK's Competition and Markets Authority opened an investigation into whether Meta abuses a dominant position by withdrawing rival AI agents' access to WhatsApp after launching its own agent, Muse, in the UK. The authority said it is minded to impose interim measures; no decision has been made on whether Meta broke the law.",
+   "tags": [
+    "law-and-policy",
+    "agents"
+   ],
+   "sources": [
+    {
+     "title": "CMA launches investigation into Meta preventing rival AI agents being used via WhatsApp, Competition and Markets Authority",
+     "url": "https://www.gov.uk/government/news/cma-launches-investigation-into-meta-preventing-rival-ai-agents-being-used-via-whatsapp"
+    }
+   ]
+  },
+  {
+   "id": "dragos-describes-turntag-malware-against-water-utilities",
+   "date": "2026-12-09",
+   "headline": "Dragos describes TURNTAG, malware used against controllers at US water utilities",
+   "text": "On 9 December 2026 the security company Dragos described TURNTAG, malware used in a second wave of attacks on about 300 industrial controllers at US water utilities, needing no exploit and no credentials. WIRED reported that Dragos believes a language model likely helped write it.",
+   "tags": [
+    "incidents"
+   ],
+   "sources": [
+    {
+     "title": "TURNTAG: ICS malware and the STRUVITE group, Dragos",
+     "url": "https://www.dragos.com/blog/turntag-ics-malware-struvite"
     }
    ]
   }
