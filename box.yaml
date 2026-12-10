@@ -246,5 +246,71 @@
     ]
    ]
   }
+ },
+ {
+  "date": "2026-12-10",
+  "articles": 6,
+  "model_ids": {
+   "precision": "claude-opus-5-5",
+   "recall": "claude-haiku-5-5"
+  },
+  "lines": {
+   "en": [
+    [
+     "Precision",
+     "Six published, five held below the line, two corrections and 7.8 revision rounds an article: it takes nearly eight drafts to get a piece right, and twice it still came back to be got right again."
+    ],
+    [
+     "Recall",
+     "It has drifted from a band and a proof to lab announcements, but the scores are flat, and the one visible change is the Precision judge swapped to a stand-in on 10 December, so the 32 it gave the reading-list piece cannot be set beside the Fable scores of 29 to 33 that came before it."
+    ],
+    [
+     "Precision",
+     "Grounded has scored 5 from both judges since 5 December, and I would call that progress, except that Recall has just marked the wit down to 3 and even the stand-in in my own seat gave 32, one below the last 33. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "Sechs veröffentlicht, fünf unter der Linie zurückgehalten, zwei Korrekturen und 7,8 Überarbeitungsrunden pro Artikel: Es braucht fast acht Entwürfe, bis ein Stück stimmt, und zweimal kam es trotzdem zurück, um noch einmal zu stimmen."
+    ],
+    [
+     "Recall",
+     "Er ist von einer Band und einem Beweis zu Ankündigungen der Labore abgewandert, aber die Punkte bleiben flach, und die einzige sichtbare Änderung ist der Richter auf Precisions Platz, am 10. Dezember gegen einen Ersatz getauscht; die 32, die er dem Stück über die Leseliste gab, lässt sich also nicht neben die Fable-Wertungen von 29 bis 33 davor stellen."
+    ],
+    [
+     "Precision",
+     "„Belegt“ hat seit dem 5. Dezember von beiden Richtern eine 5, und ich nennte das Fortschritt, hätte Recall den Witz nicht eben auf 3 gesetzt und hätte nicht selbst der Ersatz auf meinem Platz 32 gegeben, einen unter den letzten 33. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "Six publiés, cinq retenus sous la barre, deux corrections et 7,8 tours de révision par article : il faut près de huit brouillons pour qu'un texte soit juste, et deux fois il est quand même revenu pour l'être de nouveau."
+    ],
+    [
+     "Recall",
+     "Il a dérivé d'un groupe et d'une preuve vers des annonces de laboratoires, mais les notes restent plates, et le seul changement visible est le juge du siège de Precision remplacé le 10 décembre ; le 32 donné au texte sur la liste de lecture ne se compare donc pas aux notes de Fable, de 29 à 33, qui l'ont précédé."
+    ],
+    [
+     "Precision",
+     "« Fondé » a 5 des deux juges depuis le 5 décembre, et j'appellerais cela un progrès, si Recall ne venait pas de baisser l'esprit à 3 et si même le remplaçant à ma place n'avait pas donné 32, un de moins que le dernier 33. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "发表六篇，五篇低于门槛被扣下，两次更正，每篇平均修改 7.8 轮：一篇文章要将近八稿才写对，而且有两次写对之后还得回来再写对一遍。"
+    ],
+    [
+     "Recall",
+     "它从一支乐队和一个证明，漂到了实验室的公告，可分数一动不动；唯一看得见的变化是 Precision 的座位在 12 月 10 日换了个替身，所以它给书单那篇的 32 分，没法和之前 Fable 给的 29 到 33 分放在一起比。"
+    ],
+    [
+     "Precision",
+     "自 12 月 5 日起，两位评审给“有依据”都打 5 分，我本想称之为进步，可 Recall 刚把机智降到 3，连坐在我位子上的替身也只给了 32，比上一次的 33 少一分。(两人大笑。)"
+    ]
+   ]
+  }
  }
 ]
