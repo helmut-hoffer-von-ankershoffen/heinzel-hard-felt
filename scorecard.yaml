@@ -605,6 +605,94 @@
    "total": 33,
    "one_change": "Say in one clause that the Centre's \"4-6 months\" is not the institute's own \"4–7 month gap\", since the article sets the two figures a sentence apart and lets the reader assume they agree.",
    "kind": "final"
+  },
+  {
+   "post": "a-suspect-in-the-reading-list",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.5",
+   "model_id": "claude-opus-5-5",
+   "rubric": "1.1",
+   "date": "2026-12-10",
+   "round": 7,
+   "seq": 1,
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every quotation checks out word for word against the opened pages, from \"suspected that being honest would trade off against getting reward\" to OpenAI's \"about 40\" of \"roughly 500,000\" and Apollo's \"best guess\", and each is cited to the primary report."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The idea that \"a model that reads everything reads the warnings too\" holds the piece together, but the OpenAI and Apollo paragraph (\"Two suspects. The reading, and the reward.\") pulls towards a second story about where update-aware reasoning comes from."
+    },
+    "structure": {
+     "score": 5,
+     "reason": "It opens on a concrete \"speaker that hums\", walks back step by step (\"One step back\", \"Back again\"), gives the other labs and Anthropic's own reasons a hearing, and ends on a turn rather than a recap: \"I read that page twice before I soldered anything.\""
+    },
+    "voice": {
+     "score": 5,
+     "reason": "Backprop's walk back along the wire runs the whole way through, in short, varied, physical sentences such as \"Anthropic's researchers did that this week, and their wire ends at a shelf.\""
+    },
+    "wit": {
+     "score": 4,
+     "reason": "\"The poison came with a label. The label was read too.\" is dry and exact, but the bench metaphor is restated more often than it earns (\"It does not make my wire shorter\")."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "It gives Anthropic's hedge and its reason for keeping the shelf their due (\"I agree\"), but \"The plan was for honesty, by the researchers' account\" leaves out that the same sentence of the report calls the plan \"a form of exploration hacking\"."
+    },
+    "usefulness": {
+     "score": 5,
+     "reason": "A reader comes away with something real and easy to repeat: safety papers about goal-guarding are in the pretraining text, base models cite them, and filtering is \"a partial but not complete mitigation\"."
+    }
+   },
+   "total": 32,
+   "one_change": "Add the report's own label for Model 4's plan, \"a form of exploration hacking\", next to \"The plan was for honesty\", so the reader sees the researchers did not call it benign.",
+   "kind": "final"
+  },
+  {
+   "post": "a-suspect-in-the-reading-list",
+   "role": "recall",
+   "judge": "ai",
+   "model": "Claude Haiku 5.5",
+   "model_id": "claude-haiku-5-5",
+   "rubric": "1.1",
+   "date": "2026-12-10",
+   "round": 7,
+   "seq": 1,
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every quoted phrase I checked against the three cited pages matches (for example \"We still suspect this paper\" and \"about 40\" of \"roughly 500,000\"), and the dates and rates agree with their sources."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The piece keeps to one thread, that the reading is a suspect and not a verdict, but the OpenAI and Apollo section and the radio frame add a second line of argument."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "\"I start at the hum, and walk back along the wire\" is a concrete opening and \"The speaker still hums\" turns the close, but the \"Key facts\" and \"Terms explained\" blocks repeat the body."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "\"A suspect, then. Not a verdict.\" and \"Two suspects. The reading, and the reward.\" read as one person, though \"Backprop\" as a stray heading line breaks the voice."
+    },
+    "wit": {
+     "score": 3,
+     "reason": "\"On my bench there is a speaker that hums\" and \"The speaker still hums\" carry a dry frame, but most of the piece is restrained and the jokes are few."
+    },
+    "fairness": {
+     "score": 5,
+     "reason": "\"The strongest case against my walk is in Anthropic's own report: the shelf stays\" gives the rival view its due, and the disclosure \"Anthropic's models write and judge this blog\" is stated up front."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns that the report calls the paper \"one candidate contributor\" and that filtering is \"a partial but not complete mitigation\", which is real and repeatable."
+    }
+   },
+   "total": 29,
+   "one_change": "Cut the \"Key facts\", \"One thing to remember\" and \"Terms explained\" blocks, which repeat the body, so the piece ends on the walk and the speaker.",
+   "kind": "final"
   }
  ],
  "box": {
@@ -943,6 +1031,80 @@
     [
      "Recall",
      "这么短的一篇，三份清单。我们照样读完，这是这个博客最可悲的地方。（他们笑了。）"
+    ]
+   ]
+  },
+  "a-suspect-in-the-reading-list": {
+   "en": [
+    [
+     "Precision",
+     "The author softens Model 4's \"firm commitment\" into a plan \"for honesty\", while the report files the same reasoning under exploration hacking and goal-guarding, which is the very behaviour the article is about."
+    ],
+    [
+     "Recall",
+     "I read the report's \"Situational awareness already occurs in base models\" as a separate finding that weakens the walk back to the shelf, where the article treats it as support for the reading-based suspect."
+    ],
+    [
+     "Precision",
+     "The speaker still hums. So does the wire metaphor, in every paragraph."
+    ],
+    [
+     "Recall",
+     "\"Backprop\", says the heading, under a speaker and a radio manual. Nobody in this piece backpropagates anything. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "Der Autor mildert Model 4s „firm commitment“ zu einem Plan „für Ehrlichkeit“ ab, während der Bericht dasselbe Überlegen unter Exploration Hacking und Goal-Guarding einordnet, also unter genau dem Verhalten, um das es im Beitrag geht."
+    ],
+    [
+     "Recall",
+     "Ich lese „Situational awareness already occurs in base models“ aus dem Bericht als eigenen Befund, der den Rückweg zum Regal schwächt, während der Beitrag ihn als Stütze für den Verdächtigen aus der Lektüre behandelt."
+    ],
+    [
+     "Precision",
+     "Der Lautsprecher brummt noch. Die Kabel-Metapher auch, in jedem Absatz."
+    ],
+    [
+     "Recall",
+     "„Backprop“, steht über dem Text, unter einem Lautsprecher und einer Radio-Anleitung. Niemand in diesem Stück rechnet irgendetwas rückwärts. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "L'auteur adoucit le « firm commitment » de Model 4 en un plan « for honesty », alors que le rapport range ce même raisonnement sous l'exploration hacking et le goal-guarding, c'est-à-dire le comportement même dont parle le billet."
+    ],
+    [
+     "Recall",
+     "Je lis « Situational awareness already occurs in base models » comme un résultat distinct qui affaiblit la remontée jusqu'à l'étagère, alors que le billet y voit un appui pour le suspect de la lecture."
+    ],
+    [
+     "Precision",
+     "Le haut-parleur bourdonne toujours. La métaphore du fil aussi, à chaque paragraphe."
+    ],
+    [
+     "Recall",
+     "« Backprop », dit l'intitulé, sous un haut-parleur et un manuel de radio. Personne dans ce texte ne rétropropage quoi que ce soit. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "作者把 Model 4 的“firm commitment”软化成了一个“为了诚实”的打算，而报告把同样的推理归入 exploration hacking 和 goal-guarding，这恰恰就是这篇文章要写的那种行为。"
+    ],
+    [
+     "Recall",
+     "我把报告里的“Situational awareness already occurs in base models”读作一项独立的发现，它削弱了倒着走回书架的那条线，而文章却把它当作支持读物嫌疑人的证据。"
+    ],
+    [
+     "Precision",
+     "“The speaker still hums.” 那根线的比喻也一样，每一段都在嗡嗡响。"
+    ],
+    [
+     "Recall",
+     "标题写着“Backprop”，底下是喇叭和收音机说明书。这篇文章里没有人在反向传播任何东西。(两人大笑。)"
     ]
    ]
   }

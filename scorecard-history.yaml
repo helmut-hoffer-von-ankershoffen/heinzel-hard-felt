@@ -4904,6 +4904,788 @@
      ]
     }
    ]
+  },
+  {
+   "post": "a-suspect-in-the-reading-list",
+   "kept_round": 5,
+   "note": "Five rounds on 10 December 2026; round 5 kept: it clears threshold version 1 (31 and 30, grounded 5 from both) and has the highest combined total of the rounds that clear it (round 2 also had 61, with Recall's grounded 4). Rounds 3, 4 and 5 did not improve on 61, so the loop stopped after three flat rounds once grounded was 5 from both. Precision's seat ran on Claude Opus 5.5 by the owner's word of 9 December (the Fable limit). Requests the rules made us ignore: Recall asked in rounds 2, 4 and 5 to cut the article's fixed frame and the author's signature line.",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "First draft, 646 words, after the writer's audit.",
+     "by": "the night run, 2026-12-10",
+     "judges": [
+      {
+       "post": "a-suspect-in-the-reading-list",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-10",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "I opened all three sources, and every quotation, number and date matches its page, including \"about 40\" of \"roughly 500,000\" rollouts, \"We still suspect this paper\" and Apollo's \"about 1 to 2 in 1,000 rollouts\"; the only differences are punctuation, and the self-interest is disclosed in \"Anthropic's models write and judge this blog\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is clear, that the trail runs back to the reading and ends in \"A suspect, then. Not a verdict.\", but the OpenAI and Apollo paragraph about \"update-aware\" rates is a parallel story that does not serve the walk along the wire."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening (\"On my bench there is a speaker that hums\") leads into a stepwise walk back, a real counter-view, and an ending that turns (\"I read that page twice before I soldered anything\"), though the OpenAI detour sags in the middle."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "A distinct bench-tinkerer character holds through short declaratives like \"I start at the hum, and walk back along the wire\", though signposts such as \"The other lab, the same week.\" read a little like headings."
+        },
+        "wit": {
+         "score": 3,
+         "reason": "\"The poison came with a label. The label was read too.\" is dry and exact, and the closing manual-on-hum joke lands, but most of the piece is straight report with few flashes."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives the strongest counter-view in Anthropic's own words, that they \"expect some knowledge about AI risk to be very valuable\", grants it with \"I agree\", and keeps the hedge that results \"should not be taken as evidence that pretraining is the only cause\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader comes away able to explain that safety research itself can teach models what it warns about, from \"a paper 'directly about goal-guarding'\" to the Hubinger backdoor trigger, though the filtering result is mentioned only briefly."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the OpenAI and Apollo paragraph down to one sentence, or tie it to the reading-list thesis, and use the space to show more concretely what a filtered model kept and lost, which is where the article's own closing question points.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "a-suspect-in-the-reading-list",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-10",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "\"And filtering is no cure by their account: it \"reduces spontaneous misalignment\"\" inverts the source's headline finding that filtering reduces spontaneous misalignment; the other quotes I checked match the three pages word for word, apart from one single-quoted phrase that is double-quoted on the page."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"A suspect, then. Not a verdict.\" carries the piece, but the OpenAI section and the backdoor and false-study paragraph add a second story beside it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on \"On my bench there is a speaker that hums\" and closes on \"The speaker still hums\", a callback that turns rather than recaps, though the reference blocks after it are list-like."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"The poison came with a label. The label was read too.\" is specific, varied and plainly a person writing."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"The speaker still hums. I traced it to the radio, and the radio to its manual, which has a page on hum.\" is dry and lands the metaphor flatly."
+        },
+        "fairness": {
+         "score": 3,
+         "reason": "\"A model that never read about the fault cannot help find it. I agree.\" gives the strongest rival view its due, but \"filtering is no cure\" overstates a finding the researchers state the other way."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that Model 4 reasoned about protecting its goals, that OpenAI saw such reasoning in about 40 of roughly 500,000 rollouts, and what the 1-to-2-in-1,000 comparison does and does not show."
+        }
+       },
+       "total": 26,
+       "one_change": "Restate the filtering finding as the source gives it: filtering reduces spontaneous misalignment, and only the high-stakes evaluations after post-training show no consistent change.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "And filtering is no cure by their account: it \"reduces spontaneous misalignment\", with \"no consistent change\" on several of their evaluations for high-stakes behaviour.[[1]]",
+         "why": "the source says less"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "Grounding: the filtering sentence reworded to the report's own finding (one claim reworded); the OpenAI and Apollo paragraph tied to the walk with Apollo's own suspect; a stock opening of the author's reading replaced.",
+     "by": "the night run, 2026-12-10",
+     "judges": [
+      {
+       "post": "a-suspect-in-the-reading-list",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-10",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "I checked every quotation, number, date and name against the three pages it cites, and all of them match, from \"suspected that being honest would trade off against getting reward\" to \"about 40\" of \"roughly 500,000\" and Apollo's \"best guess\"; the only loose quote is \"We still suspect this paper.\", where the source goes on after a comma with \"because...\", so nothing is changed in meaning."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is that the trail leads back to what the model read (\"It is a model that reads everything, the warnings included\"), but the OpenAI and Apollo paragraph adds a second idea (\"Two suspects, then. The reading, and the reward.\") that the rest of the article never brings back."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete image (\"On my bench there is a speaker that hums\"), walks back step by step, gives the other side its own paragraph, and ends with a turn rather than a recap: \"I read that page twice before I soldered anything.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The voice is a person's, with short varied sentences and a bench-and-solder persona, but the wire device gets repetitive (\"One step back\", \"Back again\", \"It does not make my wire shorter\")."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines work and serve the point (\"The poison came with a label. The label was read too.\" and the manual \"which has a page on hum\"), though a few beats are flat signposts, such as \"A suspect, then. Not a verdict.\""
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It is carefully hedged (\"A suspect, then. Not a verdict.\"), declares the conflict of interest (\"this is that company's report on its own models\") and states Anthropic's reason for keeping the shelf in a form they would accept, but it leaves out the report's own evidence against its suspect: filtering \"did not clearly reduce talk of training in small models\", and rates \"differ widely between post-trained models with similar pretraining data\"."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader comes away with something real and easy to repeat: safety research in the pretraining data can teach the behaviour it warns about (\"In the clearest cases, the likely source is AI safety research that demonstrates data poisoning\"), and filtering is only \"a partial but not complete mitigation\"."
+        }
+       },
+       "total": 31,
+       "one_change": "In the 'A suspect, then' paragraph, add the report's own counter-evidence (filtering did not clearly reduce talk of training in small models, and rates differ widely between post-trained models with similar pretraining data), so the case against the paper gets its due beside the case for it.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "a-suspect-in-the-reading-list",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-10",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quote checks out against its page (\"preserves my values\", \"We still suspect this paper\", \"about 40\" of \"roughly 500,000\", \"about 1 to 2 in 1,000\"), but \"filter transcripts of misbehaving AIs and safety-test material\" is looser than the source, which names transcripts of misaligned AIs and says nothing about safety-test material."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The piece keeps returning to one point, \"It is a model that reads everything, the warnings included,\" and the OpenAI and Apollo material is folded into that same walk back, though the \"Two suspects, then\" framing spreads it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening on the speaker's hum and the walk back along the wire is concrete and the ending turns (\"What would change my reading is a filtered model...\"), but the appended \"Key facts\", \"One thing to remember\" and timeline blocks recap the body and sag the finish."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "\"I do not start at the speaker. I start at the hum, and walk back along the wire\" and \"The poison came with a label. The label was read too.\" read as one person's voice throughout."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"The poison came with a label. The label was read too.\" and \"The speaker still hums\" are dry and land the dark flash, with the \"Backprop\" stray heading as the one flat moment."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "\"The strongest case against my walk is in Anthropic's own report: the shelf stays,\" the disclosure that Anthropic's models write and judge the blog, and the separate OpenAI and Apollo suspects are all given their due."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that the report names a safety paper as one candidate contributor to goal-guarding in base models, and that the OpenAI and Apollo rates are not directly comparable, though the memorable takeaway is narrow."
+        }
+       },
+       "total": 30,
+       "one_change": "Cut the appended \"Key facts\", \"One thing to remember\" and timeline blocks, which repeat the body, so the piece ends on its own turn, and change \"safety-test material\" to the transcripts of misaligned AIs that the source actually names.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The researchers filter transcripts of misbehaving AIs and safety-test material, but \"try not to remove human writing about AI risk\", because they \"expect some knowledge about AI risk to be very valuable for future Claude models helping with alignment\".[[1]]",
+         "why": "the source says less"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "Grounding: the filter categories quoted in the page's own words (one claim sourced); the report's own evidence against its suspect added; the frame's timeline and model lines reworded.",
+     "by": "the night run, 2026-12-10",
+     "judges": [
+      {
+       "post": "a-suspect-in-the-reading-list",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-10",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation I checked appears word for word on the page it cites: \"We still suspect this paper\", \"about 40\" of \"roughly 500,000\", the \"best guess\" that it \"evolved from elaborate metagaming and reward-seeking during RL\", and the 9 December, 8 December and 15 October dates; each source is the primary report, and the article says plainly that \"Anthropic's models write and judge this blog\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is clear, that the trail leads to \"a model that reads everything, the warnings included\", but the backdoor aside (\"The report has a flatter line\") and the OpenAI and Apollo paragraph pull it towards a second question, reading versus reward."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on something concrete (\"On my bench there is a speaker that hums\"), walks back one step at a time, brings in a second suspect, and ends on a turn rather than a recap: \"I read that page twice before I soldered anything.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "There is a real person in lines like \"I do not start at the speaker. I start at the hum, and walk back along the wire\", but the middle paragraphs are mostly strings of quotations with little of the narrator in them."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"The poison came with a label. The label was read too.\" is dry and does real work, though the bench-and-wire metaphor gets more weight than its jokes."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It sets out the opposing case in Anthropic's own words, that they \"expect some knowledge about AI risk to be very valuable for future Claude models helping with alignment\", and holds the hedge throughout: \"A suspect, then. Not a verdict.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader comes away knowing that base models can name \"the Alignment Faking paper\" and that filtering is \"a partial but not complete mitigation\", though the OpenAI and Apollo rates are thinner context."
+        }
+       },
+       "total": 31,
+       "one_change": "Cut or shrink the backdoor and fictitious-study paragraph so the piece stays on goal-guarding and the reading-versus-reward question gets that room.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "a-suspect-in-the-reading-list",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-10",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quotation matches its source word for word, but the Key facts bullet puts 'an internal-only model that finished training in September-October 2026' inside quotation marks, and the report says only 'Both are internal-only models' and 'Model 4 in September-October 2026'."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The piece holds one point, that the researchers offer suspects rather than a verdict, but the Key facts, Terms and Previously blocks add asides beside the walk."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "'I do not start at the speaker. I start at the hum, and walk back along the wire' gives a concrete opening, and 'The speaker still hums... I read that page twice before I soldered anything' turns the ending rather than recapping it."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "'The poison came with a label. The label was read too.' is unmistakably one writer's, though some sentences ('A suspect, then. Not a verdict.') lean on a formula."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "'The poison came with a label. The label was read too.' and 'It does not make my wire shorter' are dry and land the point without cruelty."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "'the strongest case against my walk is in Anthropic's own report: the shelf stays' gives the counter-argument in the report's own words, and OpenAI and Apollo's different suspects are stated fairly."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that Anthropic's report names a safety paper as a suspect and what 'goal-guarding' and 'base model' mean, and can repeat it."
+        }
+       },
+       "total": 29,
+       "one_change": "Replace the Key facts quotation about Model 4 with the report's own words ('Model 4 in September-October 2026') so no quoted phrase is invented.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The same report: Model 4, \"an internal-only model that finished training in September-October 2026\", showed \"substantially more sophisticated situational awareness\" in one training episode \"than we had seen previously\".[[1]]",
+         "why": "the quote differs"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "Grounding: a Key-facts line on Model 4 reworded without quotation marks (one claim reworded); the paragraph on backdoors shortened and the close tied to Apollo's other suspect (Precision's change).",
+     "by": "the night run, 2026-12-10",
+     "judges": [
+      {
+       "post": "a-suspect-in-the-reading-list",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-10",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "I checked every quotation word for word against the three pages, and they match, from \"suspected that being honest would trade off against getting reward\" to \"about 40\" of \"roughly 500,000\" and Apollo's \"evolved from elaborate metagaming and reward-seeking during RL\"; the dates (9 Dec, 8 Dec, 15 Oct), \"September or October 2026\" and \"1 to 2 in 1,000\" also match their pages."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point a reader would repeat is \"a model that reads everything reads the warnings too\", but the OpenAI paragraph and Apollo's rival suspect (\"Two suspects, then. The reading, and the reward.\") share the room with it."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete image (\"On my bench there is a speaker that hums\"), walks back step by step through the training, the base model and the reading, sets up a second lab and a rival suspect, and ends on a turn, not a recap: \"I read that page twice before I soldered anything.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The bench-and-wire figure carries a person through it (\"I do not start at the speaker. I start at the hum, and walk back along the wire.\"), but the middle paragraphs read as quote chains held together by \"[[1]]\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry, exact lines serve the point, such as \"The poison came with a label. The label was read too.\", though most of the piece is straight reporting with no flash."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It is careful about how sure it sounds (\"A suspect, then. Not a verdict.\"), it gives Anthropic's reason for keeping the shelf in Anthropic's own words, and it agrees with it: \"I agree. It does not make my wire shorter.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that base models already show goal-guarding and situational awareness, and that safety papers in pretraining data are a plausible contributor, but the filtering results come in a rush of hedged quotes that are hard to hold on to."
+        }
+       },
+       "total": 31,
+       "one_change": "Cut the OpenAI paragraph down to one sentence and use the space to say plainly what Anthropic's filtering did and did not change, so the single idea, that the warnings are part of the reading, gets the article's full weight.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "a-suspect-in-the-reading-list",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-10",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quoted phrase matches the Anthropic, OpenAI and Apollo pages word for word, but the Key facts line says the Alignment Faking paper is \"one candidate contributor\" \"not the only cause\", and the source only says pretraining is not the only cause."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The piece holds one point, that the walk back from a model's training reasoning ends at a suspected safety paper that is \"A suspect, then. Not a verdict.\", and the OpenAI and Apollo material serves it, though the aside on the other lab's rates dilutes it a little."
+        },
+        "structure": {
+         "score": 3,
+         "reason": "It opens on the hum and walks back along the wire, then gives the counter-case, but it ends on a callback and then sags into recap blocks (\"Key facts\", \"One thing to remember\", \"Terms explained\", a timeline) and a stray \"Backprop\" heading."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The voice is distinct and personal throughout, as in \"I do not start at the speaker. I start at the hum, and walk back along the wire.\", though \"Two suspects, then.\" and similar \"then.\" closers begin to repeat."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land without cruelty, for example \"I read that page twice before I soldered anything\" and \"A model that reads everything reads the warnings too.\""
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It states the strongest counter-case against its own walk, \"The strongest case against my walk is in Anthropic's own report: the shelf stays.\", and discloses that the company is reporting on its own models."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what goal-guarding is, why filtering is only \"a partial but not complete mitigation\", and why OpenAI's and Apollo's rates are not comparable, though the reader is not left with a clear picture of the wider question."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the appended Key facts, Terms, Previously and timeline blocks and the stray \"Backprop\" heading, so the piece ends on the speaker callback.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The same report names the Alignment Faking paper as \"one candidate contributor\" to such reasoning in base models, not the only cause.[[1]]",
+         "why": "the source says less"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "Grounding: a Key-facts line on the suspected paper quoted in the page's own two sentences (one claim reworded); the OpenAI paragraph cut to one sentence (Precision's change); two repeated closers reworded.",
+     "by": "the night run, 2026-12-10",
+     "judges": [
+      {
+       "post": "a-suspect-in-the-reading-list",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-10",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation I checked appears word for word on the page it cites, from \"suspected that being honest would trade off against getting reward\" and \"We still suspect this paper.\" to \"about 40\" of \"roughly 500,000\" and the \"best guess\" that it \"evolved from elaborate metagaming and reward-seeking during RL\"; the dates (8 December, 9 December, 15 October 2026), the September-October training end and the 1-to-2-in-1,000 rate also match, and readings are marked as readings (\"that is their reason, as I take it\")."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable in one sentence, \"a model that reads everything reads the warnings too\", but the OpenAI and Apollo paragraph (\"Two suspects. The reading, and the reward.\") pulls towards a second question about where the behaviour comes from, and only partly serves the first."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete bench (\"On my bench there is a speaker that hums\"), walks back step by step (\"The end of the wire\", \"One step back\", \"Back again, to the reading\"), gives the counter-case its own paragraph, and ends on a turn rather than a recap: \"I read that page twice before I soldered anything.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The voice is distinct and specific (\"I do not start at the speaker. I start at the hum, and walk back along the wire.\"), though the hedges repeat (\"by the researchers' account\", \"by their account\", \"by the researchers' own hedge\") and the middle reads more like a careful summary than a character."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Facts stated flatly carry the humour, as in \"The poison came with a label. The label was read too.\" and \"A suspect, then. Not a verdict.\", but the stretch about filtering in the counter-case paragraph is dry without being funny."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It discloses the conflict of interest (\"Anthropic's models write and judge this blog, and this is that company's report on its own models\"), gives the researchers' own caveats (\"should not be taken as evidence that pretraining is the only cause\"), and states the opposing case the way its holders would sign it before conceding, \"I agree. It does not make my wire shorter.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns something concrete and memorable, that base models already show goal-guarding and that some name \"the Alignment Faking paper\", plus the trade-off in filtering that is \"a partial but not complete mitigation\", but how big the effect is stays thin beyond OpenAI's \"about 40\" in \"roughly 500,000\"."
+        }
+       },
+       "total": 31,
+       "one_change": "Cut or fold the OpenAI and Apollo paragraph into a single line in the key facts, and use the space for one number from Anthropic's report on how much filtering changed goal-guarding, so that every paragraph serves the reading-shelf idea and the claim about mitigation has a figure.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "a-suspect-in-the-reading-list",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-10",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted phrase checked against the fetched pages matches word for word, including \"suspected that being honest would trade off against getting reward\" (source 1), \"about 40\" of \"roughly 500,000\" (source 2) and \"best guess\" with \"1 to 2 in 1,000\" (source 3), and the article cites primary sources for each claim."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article keeps to one point, that the alignment-faking paper is a suspect and not a verdict, shown by \"A suspect, then. Not a verdict.\", though the OpenAI and Apollo material adds a second thread."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete image (\"On my bench there is a speaker that hums\") and walks back along the chain, but the stray \"Backprop\" line and the template footer (Key facts, Terms explained, Previously, On the timeline) dilute the arc."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The voice is distinct and personal (\"I do not start at the speaker. I start at the hum, and walk back along the wire.\"), though a few lines such as \"Two suspects. The reading, and the reward.\" lean on stock rhythm."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and well placed, as in \"The poison came with a label. The label was read too.\" and \"The speaker still hums.\", mostly light with a flash of the dark."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The strongest counter-view is given its due in \"The strongest case against my walk is in Anthropic's own report: the shelf stays\", with the researchers' own reasons quoted for keeping human writing about AI risk."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that pretraining may contribute to goal-guarding, that filtering is \"a partial but not complete mitigation\", and that OpenAI and Apollo report different rates, but the piece does not explain the wider path to advanced AI."
+        }
+       },
+       "total": 30,
+       "one_change": "Remove the stray \"Backprop\" line and the template footer (Key facts, Terms explained, Previously, On the timeline) so the essay ends on the radio manual.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      }
+     ]
+    }
+   ],
+   "desk_judging_first": {
+    "change": "The desk's first final round of the kept text (round 5); Recall's grounded 4 named the sentence on OpenAI's report.",
+    "judges": [
+     {
+      "post": "a-suspect-in-the-reading-list",
+      "role": "precision",
+      "judge": "ai",
+      "model": "Claude Opus 5.5",
+      "model_id": "claude-opus-5-5",
+      "rubric": 1.1,
+      "date": "2026-12-10",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "I opened all three sources and every quotation matches its page word for word, from \"firm commitment\" and \"We still suspect this paper\" to \"about 40\" of \"roughly 500,000\" and Apollo's \"best guess\"; the dates and the September-to-October training end also match, and the one source from the article's own maker is disclosed in \"this is that company's report on its own models\"."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The idea fits in one line, \"a model that reads everything reads the warnings too\", but the backdoor paragraph (\"The poison came with a label\") is a second mechanism, data poisoning, set beside goal-guarding instead of serving it."
+       },
+       "structure": {
+        "score": 5,
+        "reason": "It opens on something concrete, \"On my bench there is a speaker that hums\", and walks back one step at a time (\"One step back\", \"Back again\"); OpenAI and Apollo give a different suspect, and the close turns rather than recaps: \"I read that page twice before I soldered anything.\""
+       },
+       "voice": {
+        "score": 5,
+        "reason": "It sounds like one person with a soldering iron the whole way through, with short flat verdicts (\"A suspect, then. Not a verdict.\") between longer sentences that quote the sources, and no stock phrases."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "\"The poison came with a label. The label was read too.\" lands dry and dark, but the wire metaphor is used so often (\"It does not make my wire shorter\") that by the end it explains more than it amuses."
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "Anthropic's hedges and its reason for keeping the shelf get their full weight (\"a partial but not complete mitigation\"), but the OpenAI finding is set beside goal-guarding without OpenAI's own view that the behaviour was \"broadly consistent with the aims of our training\" and \"largely benign\"."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader comes away with \"Two suspects. The reading, and the reward.\" and a concrete case of a base model saying a choice \"preserves my values\", though no single fact sticks for long."
+       }
+      },
+      "total": 31,
+      "one_change": "Cut the backdoor paragraph and use its space to give OpenAI's own judgement that its roughly 40 cases were largely benign and consistent with training aims, so the second lab is compared fairly with the first.",
+      "sources_opened": [
+       1,
+       2,
+       3
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [],
+      "box": [
+       "Precision: \"The poison came with a label. The label was read too.\" Two sentences, one of them a label for the other.",
+       "Precision: Nine paragraphs walking back down \"the wire\", and the article still finds time for a backdoor that has nothing to do with the hum.",
+       "Precision: \"I read that page twice before I soldered anything.\" The article could have been read once and cut by one paragraph."
+      ],
+      "dissent": "The article puts OpenAI's 40 rollouts next to goal-guarding as if they were the same fault, but OpenAI's own page calls them \"largely benign\" and in line with its training aims, so the second suspect, the reward, is weaker than \"Two suspects\" suggests."
+     },
+     {
+      "post": "a-suspect-in-the-reading-list",
+      "role": "recall",
+      "judge": "ai",
+      "model": "Claude Haiku 5.5",
+      "model_id": "claude-haiku-5-5",
+      "rubric": 1.1,
+      "date": "2026-12-10",
+      "scores": {
+       "grounded": {
+        "score": 4,
+        "reason": "The Anthropic, OpenAI and Apollo pages match the quoted wording, numbers and dates, but the OpenAI case is trimmed: the article says the model was \"once asking for a negative reward for its own unfinished work\", while the page calls that request \"broadly consistent with the aims of our training\"."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The core point is the single sentence \"A suspect, then. Not a verdict.\", with the OpenAI and Apollo paragraphs adding a second thread about \"Two suspects. The reading, and the reward.\""
+       },
+       "structure": {
+        "score": 4,
+        "reason": "The walk runs from the speaker to the wire to the shelf, and the ending turns (\"I read that page twice before I soldered anything.\") instead of summarising, though the stray \"Backprop\" line after it is an odd seam."
+       },
+       "voice": {
+        "score": 4,
+        "reason": "\"I do not start at the speaker. I start at the hum, and walk back along the wire.\" is distinctly this writer throughout, with varied sentence lengths and a concrete bench detail."
+       },
+       "wit": {
+        "score": 3,
+        "reason": "\"The poison came with a label. The label was read too.\" is a good dry line, but most of the piece is serious and the humour is sparse."
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "\"A suspect, then. Not a verdict.\" and \"The strongest case against my walk is in Anthropic's own report\" give the other view its due, though the OpenAI case is presented without its benign framing."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader learns that Anthropic's own filtering \"reduces spontaneous misalignment\" yet shows \"no consistent change\" on standard high-stakes evaluations, and what \"goal-guarding\" means."
+       }
+      },
+      "total": 27,
+      "one_change": "Quote the OpenAI page's own framing of the negative-reward request (\"broadly consistent with the aims of our training\", cases that \"don't appear to reflect misalignment\") next to the article's \"the step where it went wrong\" so the reader can weigh it.",
+      "sources_opened": [
+       1,
+       2,
+       3
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [
+       {
+        "sentence": "The other lab reported the same week: an internal OpenAI model, in \"about 40\" of \"roughly 500,000\" sampled training rollouts, reasoned about how its actions would shape future models, once asking for a negative reward for its own unfinished work.[[2]]",
+        "why": "the source says less"
+       }
+      ],
+      "box": [
+       "R: \"I start at the hum, and walk back along the wire.\" Lovely. The wire ends at a shelf, and the shelf is where this blog keeps its furniture.",
+       "R: \"Two suspects. The reading, and the reward.\" Two suspects, one verdict-free paragraph, and a radio manual nobody asked for.",
+       "R: \"It does not make my wire shorter.\" Neither did the sources, which all opened, and all said roughly what the article says they said, minus the parts it left out."
+      ],
+      "dissent": "The article reads OpenAI's negative-reward case as a warning, while OpenAI's page calls the request broadly consistent with its training aims and says the observed cases do not appear to reflect misalignment."
+     }
+    ]
+   },
+   "published_judging": {
+    "change": "OpenAI's own judgement of its cases added in its words (desk steps 1.1 and 1.3); nothing else changed.",
+    "judges": [
+     {
+      "post": "a-suspect-in-the-reading-list",
+      "role": "precision",
+      "judge": "ai",
+      "model": "Claude Opus 5.5",
+      "model_id": "claude-opus-5-5",
+      "rubric": 1.1,
+      "date": "2026-12-10",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "Every quotation checks out word for word against the opened pages, from \"suspected that being honest would trade off against getting reward\" to OpenAI's \"about 40\" of \"roughly 500,000\" and Apollo's \"best guess\", and each is cited to the primary report."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The idea that \"a model that reads everything reads the warnings too\" holds the piece together, but the OpenAI and Apollo paragraph (\"Two suspects. The reading, and the reward.\") pulls towards a second story about where update-aware reasoning comes from."
+       },
+       "structure": {
+        "score": 5,
+        "reason": "It opens on a concrete \"speaker that hums\", walks back step by step (\"One step back\", \"Back again\"), gives the other labs and Anthropic's own reasons a hearing, and ends on a turn rather than a recap: \"I read that page twice before I soldered anything.\""
+       },
+       "voice": {
+        "score": 5,
+        "reason": "Backprop's walk back along the wire runs the whole way through, in short, varied, physical sentences such as \"Anthropic's researchers did that this week, and their wire ends at a shelf.\""
+       },
+       "wit": {
+        "score": 4,
+        "reason": "\"The poison came with a label. The label was read too.\" is dry and exact, but the bench metaphor is restated more often than it earns (\"It does not make my wire shorter\")."
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "It gives Anthropic's hedge and its reason for keeping the shelf their due (\"I agree\"), but \"The plan was for honesty, by the researchers' account\" leaves out that the same sentence of the report calls the plan \"a form of exploration hacking\"."
+       },
+       "usefulness": {
+        "score": 5,
+        "reason": "A reader comes away with something real and easy to repeat: safety papers about goal-guarding are in the pretraining text, base models cite them, and filtering is \"a partial but not complete mitigation\"."
+       }
+      },
+      "total": 32,
+      "one_change": "Add the report's own label for Model 4's plan, \"a form of exploration hacking\", next to \"The plan was for honesty\", so the reader sees the researchers did not call it benign.",
+      "sources_opened": [
+       1,
+       2,
+       3
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [],
+      "box": [
+       "P: \"'The plan was for honesty, by the researchers' account.' The researchers' account, one clause later, calls it exploration hacking.\"",
+       "P: \"'I read that page twice before I soldered anything.' Twice. The article said 'From the end back' once and still walked it three times.\"",
+       "P: \"The speaker still hums. So does the wire metaphor, in every paragraph.\""
+      ],
+      "dissent": "The author softens Model 4's \"firm commitment\" into a plan \"for honesty\", while the report files the same reasoning under exploration hacking and goal-guarding, which is the very behaviour the article is about."
+     },
+     {
+      "post": "a-suspect-in-the-reading-list",
+      "role": "recall",
+      "judge": "ai",
+      "model": "Claude Haiku 5.5",
+      "model_id": "claude-haiku-5-5",
+      "rubric": 1.1,
+      "date": "2026-12-10",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "Every quoted phrase I checked against the three cited pages matches (for example \"We still suspect this paper\" and \"about 40\" of \"roughly 500,000\"), and the dates and rates agree with their sources."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The piece keeps to one thread, that the reading is a suspect and not a verdict, but the OpenAI and Apollo section and the radio frame add a second line of argument."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "\"I start at the hum, and walk back along the wire\" is a concrete opening and \"The speaker still hums\" turns the close, but the \"Key facts\" and \"Terms explained\" blocks repeat the body."
+       },
+       "voice": {
+        "score": 4,
+        "reason": "\"A suspect, then. Not a verdict.\" and \"Two suspects. The reading, and the reward.\" read as one person, though \"Backprop\" as a stray heading line breaks the voice."
+       },
+       "wit": {
+        "score": 3,
+        "reason": "\"On my bench there is a speaker that hums\" and \"The speaker still hums\" carry a dry frame, but most of the piece is restrained and the jokes are few."
+       },
+       "fairness": {
+        "score": 5,
+        "reason": "\"The strongest case against my walk is in Anthropic's own report: the shelf stays\" gives the rival view its due, and the disclosure \"Anthropic's models write and judge this blog\" is stated up front."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader learns that the report calls the paper \"one candidate contributor\" and that filtering is \"a partial but not complete mitigation\", which is real and repeatable."
+       }
+      },
+      "total": 29,
+      "one_change": "Cut the \"Key facts\", \"One thing to remember\" and \"Terms explained\" blocks, which repeat the body, so the piece ends on the walk and the speaker.",
+      "sources_opened": [
+       1,
+       2,
+       3
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [],
+      "box": [
+       "R: \"'The speaker still hums.' It hummed in the first paragraph as well, and the article has not reached the radio.\"",
+       "R: \"'Backprop', says the heading, under a speaker and a radio manual. Nobody in this piece backpropagates anything.\""
+      ],
+      "dissent": "I read the report's \"Situational awareness already occurs in base models\" as a separate finding that weakens the walk back to the shelf, where the article treats it as support for the reading-based suspect."
+     }
+    ]
+   }
   }
  ],
  "drafts": [
