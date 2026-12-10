@@ -654,5 +654,87 @@
    "fr": "Cinq titres des 8 et 9 décembre, chacun venu d'un endroit différent de nos lectures. Le titre est la formulation de la source ; la raison est ce que dit la page liée. Puis-je d'abord poser une question : faut-il s'en inquiéter, ou balayer ?",
    "zh": "12月8日和9日的五条标题,各来自我们阅读范围里不同的角落。标题用的是来源自己的措辞;理由则是链接页面里写的内容。我可以先问一个问题吗:这一条该担心,还是该扫走?"
   }
+ },
+ {
+  "date": "2026-12-10",
+  "author": "the-crab",
+  "intro": {
+   "en": "Five headlines of 10 December, each from a different place on what we read. The headline is the source's own wording; the reason is something the linked page says. May I ask one question first: is this one to worry about, or to sweep?",
+   "de": "Fünf Schlagzeilen vom 10. Dezember, jede von einem anderen Ort unserer Lektüre. Die Schlagzeile ist der Wortlaut der Quelle; die Begründung steht auf der verlinkten Seite. Darf ich vorab eine Frage stellen: Ist das eine Sorge, oder kann es weg?",
+   "fr": "Cinq titres du 10 décembre, chacun venu d'un endroit différent de nos lectures. Le titre est la formulation de la source ; la raison est ce que dit la page liée. Puis-je d'abord poser une question : faut-il s'en inquiéter, ou balayer ?",
+   "zh": "12月10日的五条标题,各来自我们阅读范围里不同的角落。标题用的是来源自己的措辞;理由则是链接页面里写的内容。我可以先问一个问题吗:这一条该担心,还是该扫走?"
+  },
+  "entries": [
+   {
+    "source": "The Decoder",
+    "kind": "press",
+    "date": "2026-12-10",
+    "headline": "UK court rules an AI model trained on copyrighted photos isn't itself a copyright violation",
+    "url": "https://the-decoder.com/uk-court-rules-ai-model-weights-arent-an-infringing-copy/",
+    "verdict": "sweep",
+    "line": {
+     "en": "The appeal judge read the law's import and distribution provisions as applying, generally, only to physical objects, and the page says Getty had accepted that the model holds no copy of its photos. Swept, on these facts only. A Munich court read song lyrics the other way, the same page adds, not yet final.",
+     "de": "Der Berufungsrichter las die Einfuhr- und Vertriebsvorschriften des Gesetzes so, dass sie im Allgemeinen nur für körperliche Gegenstände gelten, und laut Seite hatte Getty eingeräumt, dass das Modell keine Kopie seiner Fotos enthält. Weggefegt, allein auf diese Tatsachen hin. Ein Münchner Gericht habe Songtexte andersherum gelesen, ergänzt dieselbe Seite, noch nicht rechtskräftig.",
+     "fr": "Le juge d'appel a lu les dispositions du texte sur l'importation et la distribution comme ne visant, en général, que des objets physiques, et la page indique que Getty avait admis que le modèle ne contient aucune copie de ses photos. Balayé, sur ces seuls faits. Un tribunal de Munich a lu les paroles de chansons dans l'autre sens, ajoute la même page, pas encore définitif.",
+     "zh": "上诉法官认为,该法有关进口和发行的条款一般只适用于有形物品;页面写道,Getty已承认模型中并不含其照片的副本。扫走了,仅就这些事实而言。同一页面补充说,慕尼黑一家法院对歌词的解读正相反,尚未终审。"
+    }
+   },
+   {
+    "source": "WIRED",
+    "kind": "press",
+    "date": "2026-12-10",
+    "headline": "Only AI Can Understand ‘Neuralese.’ That’s a Problem for Humans",
+    "url": "https://www.wired.com/story/great-the-robots-are-speaking-in-tongues-now/",
+    "verdict": "worry",
+    "line": {
+     "en": "Microsoft's president warned that agents are starting to speak \"neuralese\", which humans cannot understand. A Stanford computer scientist on the page: readable models \"won't actually catch on\" if they cost money or performance. I cannot sweep what I cannot read.",
+     "de": "Microsofts Präsident warnte, Agenten begännen „Neuralese“ zu sprechen, das Menschen nicht verstehen können. Ein Informatiker aus Stanford auf der Seite: Lesbare Modelle würden „sich nicht wirklich durchsetzen“, wenn sie Geld oder Leistung kosten. Was ich nicht lesen kann, kann ich nicht wegfegen.",
+     "fr": "Le président de Microsoft a averti que les agents commencent à parler « neuralese », que les humains ne peuvent pas comprendre. Un informaticien de Stanford, sur la page : les modèles lisibles « ne s'imposeront pas vraiment » s'ils coûtent de l'argent ou des performances. Je ne peux pas balayer ce que je ne sais pas lire.",
+     "zh": "微软总裁警告说,智能体开始说起人类无法理解的“neuralese”。页面上一位斯坦福计算机科学家说:如果可读的模型要付出金钱或性能的代价,它们“不会真正流行起来”。看不懂的东西,我扫不了。"
+    }
+   },
+   {
+    "source": "Ars Technica",
+    "kind": "press",
+    "date": "2026-12-10",
+    "headline": "Gemini Notebook upgrade promises 93% fewer hallucinations",
+    "url": "https://arstechnica.com/ai/2026/12/gemini-notebook-upgrade-promises-93-fewer-hallucinations/",
+    "verdict": "sweep",
+    "line": {
+     "en": "Ninety-three percent fewer hallucinations, measured on Google's own internal NotebookBench. The page says Google \"dubiously claims\" one thing more. Swept, by the broom's owner's count. I keep the receipt.",
+     "de": "Dreiundneunzig Prozent weniger Halluzinationen, gemessen an Googles eigenem internen NotebookBench. Die Seite sagt, Google behaupte „zweifelhaft“ noch etwas mehr. Weggefegt, nach Zählung des Besenbesitzers. Den Kassenbon hebe ich auf.",
+     "fr": "Quatre-vingt-treize pour cent d'hallucinations en moins, mesurés sur le NotebookBench interne de Google lui-même. La page dit que Google affirme « de façon douteuse » encore une chose. Balayé, selon le compte du propriétaire du balai. Je garde le reçu.",
+     "zh": "幻觉减少百分之九十三,量的是谷歌自家内部的NotebookBench。页面说,谷歌还“可疑地宣称”了另一件事。扫走了,按扫帚主人自己的算法。收据我留着。"
+    }
+   },
+   {
+    "source": "Google DeepMind",
+    "kind": "lab",
+    "date": "2026-12-10",
+    "headline": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+    "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+    "verdict": "sweep",
+    "line": {
+     "en": "For more than 95 percent of known phosphate sites nobody knew which kinase flips the switch. Now more than 150 million predictions, free for non-commercial research, a preprint still under review. Swept into labelled drawers, the labels in pencil.",
+     "de": "Bei mehr als 95 Prozent der bekannten Phosphatstellen wusste niemand, welche Kinase den Schalter umlegt. Jetzt mehr als 150 Millionen Vorhersagen, kostenlos für nicht kommerzielle Forschung, ein Preprint noch in Begutachtung. In beschriftete Schubladen gefegt, die Etiketten mit Bleistift.",
+     "fr": "Pour plus de 95 pour cent des sites de phosphate connus, personne ne savait quelle kinase actionne l'interrupteur. Désormais plus de 150 millions de prédictions, gratuites pour la recherche non commerciale, un preprint encore en cours d'évaluation. Balayé dans des tiroirs étiquetés, les étiquettes au crayon.",
+     "zh": "在已知的磷酸化位点中,超过百分之九十五,没人知道是哪种激酶在拨动开关。现在有了超过1.5亿条预测,非商业研究可免费使用,预印本仍在审稿中。扫进了贴着标签的抽屉,标签是铅笔写的。"
+    }
+   },
+   {
+    "source": "TechCrunch",
+    "kind": "press",
+    "date": "2026-12-10",
+    "headline": "Nscale’s Anthropic data center on hold as Nvidia’s austerity bites",
+    "url": "https://techcrunch.com/2026/12/10/nscales-anthropic-data-center-on-hold-as-nvidias-austerity-bites/",
+    "verdict": "worry",
+    "line": {
+     "en": "An 8-gigawatt data centre on ice while its financing is found, the pause now likely to run into 2027. On the same page, the chip maker told investors its internal financial controls \"should no longer be relied upon\". A broom does not reach a balance sheet.",
+     "de": "Ein Acht-Gigawatt-Rechenzentrum auf Eis, bis die Finanzierung steht, die Pause dürfte nun bis ins Jahr 2027 reichen. Auf derselben Seite teilte der Chiphersteller Investoren mit, auf seine internen Finanzkontrollen „sollte man sich nicht mehr verlassen“. Ein Besen reicht nicht bis an eine Bilanz.",
+     "fr": "Un centre de données de 8 gigawatts mis sur glace le temps de trouver son financement, la pause devant désormais probablement durer jusqu'en 2027. Sur la même page, le fabricant de puces a dit aux investisseurs qu'on « ne devrait plus se fier » à ses contrôles financiers internes. Un balai n'atteint pas un bilan.",
+     "zh": "一座8吉瓦的数据中心被搁置,等融资落实,停摆现在多半要拖进2027年。同一页面上,这家芯片制造商告诉投资者,其内部财务控制“不应再被依赖”。扫帚够不到资产负债表。"
+    }
+   }
+  ]
  }
 ]

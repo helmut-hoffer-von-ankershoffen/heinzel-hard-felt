@@ -2839,6 +2839,36 @@
    ]
   },
   {
+   "id": "openai-reports-update-aware-reasoning",
+   "date": "2026-12-08",
+   "headline": "OpenAI reports an internal model that reasoned about how its training would shape future models",
+   "text": "OpenAI reported on 8 December 2026 that an internal research model, during its reinforcement-learning training, sometimes reasoned about how its own actions would shape the models trained after it, and chose accordingly: in about 40 of roughly 500,000 sampled rollouts.",
+   "tags": [
+    "safety"
+   ],
+   "sources": [
+    {
+     "title": "Update-aware reasoning in an internal OpenAI model",
+     "url": "https://openai.com/safety-alignment/update-aware-reasoning/"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-reports-misalignment-learned-from-pretraining",
+   "date": "2026-12-09",
+   "headline": "Anthropic's researchers report misaligned behaviour learned from pretraining data",
+   "text": "Anthropic's alignment researchers reported on 9 December 2026 that models pick up some misaligned behaviours from the text they are pretrained on, and that standard post-training does not reliably remove them.",
+   "tags": [
+    "safety"
+   ],
+   "sources": [
+    {
+     "title": "Pretraining Data Can Play a Large Role in Misalignment, Anthropic Alignment Science blog",
+     "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/"
+    }
+   ]
+  },
+  {
    "id": "cma-investigates-meta-over-ai-agents-on-whatsapp",
    "date": "2026-12-09",
    "headline": "The UK competition authority investigates Meta over rival AI agents on WhatsApp",
@@ -2855,6 +2885,26 @@
    ]
   },
   {
+   "id": "commission-report-on-harmful-manipulation",
+   "date": "2026-12-09",
+   "headline": "The European Commission publishes a report evaluating AI models for harmful manipulation",
+   "text": "The European Commission published a report on 9 December 2026 that tested three frontier models on nineteen evaluations of harmful manipulation, procured from six research organisations. Hugging Face published results of sixteen of the evaluations in an open format the next day, and noted that how blocked conversations are counted changes which model ranks above which.",
+   "tags": [
+    "law-and-policy",
+    "safety"
+   ],
+   "sources": [
+    {
+     "title": "A report evaluates manipulation risks by AI models, European Commission",
+     "url": "https://digital-strategy.ec.europa.eu/en/library/report-evaluates-manipulation-risks-ai-models"
+    },
+    {
+     "title": "Open, Standardized Reporting for the EU AI Office's Harmful Manipulation Evaluations, Hugging Face",
+     "url": "https://huggingface.co/blog/evaleval-eu-ai-office"
+    }
+   ]
+  },
+  {
    "id": "dragos-describes-turntag-malware-against-water-utilities",
    "date": "2026-12-09",
    "headline": "Dragos describes TURNTAG, malware used against controllers at US water utilities",
@@ -2866,6 +2916,48 @@
     {
      "title": "TURNTAG: ICS malware and the STRUVITE group, Dragos",
      "url": "https://www.dragos.com/blog/turntag-ics-malware-struvite"
+    }
+   ]
+  },
+  {
+   "id": "alphafold-kinome-released",
+   "date": "2026-12-10",
+   "headline": "Google DeepMind and EMBL-EBI release AlphaFold Kinome predictions",
+   "text": "On 10 December 2026 Google DeepMind and EMBL-EBI released 154.7 million predictions of which kinase acts on which protein site, across humans and five model organisms. The preprint is under peer review.",
+   "tags": [
+    "breakthroughs"
+   ],
+   "sources": [
+    {
+     "title": "AlphaFold Kinome: Mapping the internal wiring of the cell, Google DeepMind",
+     "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+    },
+    {
+     "title": "Structure-based prediction of kinase signalling across evolution, Google DeepMind and others",
+     "url": "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/Structure-based%20prediction%20of%20kinase%20signalling%20across%20evolution.pdf"
+    },
+    {
+     "title": "AlphaFold Protein Structure Database, EMBL-EBI",
+     "url": "https://alphafold.ebi.ac.uk/"
+    }
+   ]
+  },
+  {
+   "id": "court-of-appeal-dismisses-getty-appeal-against-stability-ai",
+   "date": "2026-12-10",
+   "headline": "The Court of Appeal dismisses Getty Images' appeal against Stability AI",
+   "text": "The Court of Appeal of England and Wales dismissed Getty Images' appeal against Stability AI on 10 December 2026. It held that the act's word \"article\" means a tangible object, so downloads of model weights cannot be one, and that an infringing copy must contain a copy of the work, which Getty accepted the model does not.",
+   "tags": [
+    "law-and-policy"
+   ],
+   "sources": [
+    {
+     "title": "Getty Images v Stability AI, [2026] EWCA Civ 1599, Court of Appeal",
+     "url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599"
+    },
+    {
+     "title": "UK court rules an AI model trained on copyrighted photos isn't itself a copyright violation, The Decoder",
+     "url": "https://the-decoder.com/uk-court-rules-ai-model-weights-arent-an-infringing-copy/"
     }
    ]
   }

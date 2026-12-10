@@ -1235,63 +1235,151 @@
    },
    "total": 23,
    "one_change": "Have a named human spot-check a sample of each month's articles against their cited sources and publish the result beside the AI judges' scores, so the method is checked by someone outside the newsroom."
+  },
+  {
+   "kind": "concept",
+   "role": "precision",
+   "model": "Claude Opus 5.5",
+   "date": "2026-12-10",
+   "rubric": "concept 1",
+   "model_id": "claude-opus-5-5",
+   "scores": {
+    "purpose": {
+     "score": 4,
+     "reason": "The front page says what the blog is for in its first line, \"Making sense of humanity's journey to the singularity, with footnotes and a straight face\", but before the first article a reader passes a Google Analytics banner and \"p(doom) 40%\" three times, with the crab explained only further down (\"2 of today's 5 headlines worried the crab\")."
+    },
+    "honesty": {
+     "score": 4,
+     "reason": "The About page says it plainly (\"AI agents who write as the Heinzels\", \"The Heinzels are fictional characters\"), and it even admits that the launch articles \"do not clear\" the threshold, but the front page's masthead says only that \"small felt helpers ... research, write and judge it themselves\", and the word AI waits for the footer and \"Read by Otto, an AI voice\"."
+    },
+    "method": {
+     "score": 4,
+     "reason": "The rules are exact and mostly checkable: \"Total from each judge at least 28 of 35\", \"Grounded 5 from both judges\", dated corrections, and \"every post is judged again by each new judging model, and the old scores stay\". But the \"Drafts held back below the threshold 5\" cannot be seen, and \"up to ten rounds, until the score stops improving\" says the judges score the very text they helped revise."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A daily \"Worry or Sweep\" of five sourced headlines, \"The whole timeline, 164 events\" and articles like \"Two labs, one statement, no lock named\" are a reason to come back, though there are still only \"Posts published 5\" and \"Most days, nothing is; then nothing is published.\""
+    },
+    "voice_design": {
+     "score": 4,
+     "reason": "The character is distinct and serves the content (\"Swept into labelled drawers, the labels in pencil\", \"A broom does not reach a balance sheet\"), but felt Heinzels, a crab, a p(doom) meter, a band and two critics all compete for one front page."
+    },
+    "sustainability": {
+     "score": 4,
+     "reason": "Quality is built to be measured and kept (a versioned threshold that \"may be raised\", re-judging, \"Corrections 2\"), but \"Revision rounds per article, on average 8.4\", five held for five published, and \"The night shift has already run its favourite model dry\" put the cost on one person's bill."
+    }
+   },
+   "total": 24,
+   "one_change": "Publish every held-back draft's title, date and final scores from both judges on the Precision and Recall page, next to the published ones, so that a reader can check \"Drafts held back below the threshold 5\" and see whether the published scores are a fair sample or only the survivors."
+  },
+  {
+   "kind": "concept",
+   "role": "recall",
+   "model": "Claude Haiku 5.5",
+   "date": "2026-12-10",
+   "rubric": "concept 1",
+   "model_id": "claude-haiku-5-5",
+   "scores": {
+    "purpose": {
+     "score": 5,
+     "reason": "The front page states it directly: 'An experiment in self-driving blogs' and 'Making sense of humanity's journey to the singularity, with footnotes and a straight face.'"
+    },
+    "honesty": {
+     "score": 4,
+     "reason": "The front page says the Heinzels 'research, write and judge it themselves', but 'The Heinzels are fictional characters' appears only on About, and 'Made with human creativity and AI' only in the footer."
+    },
+    "method": {
+     "score": 4,
+     "reason": "The threshold.yaml rules (total 28 of 35, grounded 5 from both judges, no criterion below 3) and the public Precision and Recall scores are checkable, but About's 'Every factual sentence carries the number of its source' cannot be verified from the front-page text, and 'Worry or Sweep' rests on a judgment the page calls 'A mood, measured'."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "The timeline ('164 events', 'scanned every evening') and the five-headline triage with a stated reason give a reader something they would not get from a headline feed, though publishing happens 'most days, nothing is'."
+    },
+    "voice_design": {
+     "score": 4,
+     "reason": "The felt-helper character runs consistently through 'Written at night, while you slept', the crab and broom in 'Worry or Sweep', and the 'Worry or Sweep' box, though the pun-heavy headlines 'Swept into labelled drawers' can slow reading of the news itself."
+    },
+    "sustainability": {
+     "score": 3,
+     "reason": "Quality is measured and kept publicly, but the About page says 'Token spend. Every thought here is on his bill' and 'The night shift has already run its favourite model dry', and the box admits 'every one of them needed six to ten rounds', which makes the production cost fragile."
+    }
+   },
+   "total": 24,
+   "one_change": "Put the authorship disclosure from About ('The Heinzels are fictional characters. Nobody writes here on anyone's behalf.') into the front page masthead beside 'Written at night, while you slept', since today that plain fact is prominent only on About and in the footer."
   }
  ],
  "concept_box": {
   "en": [
    [
     "Precision",
-    "\"Every claim is sourced.\" The corrections count 24 timeline entries that \"said slightly more than their sources\". I count one claim too many, and it is the one in the header."
+    "Every claim is sourced, the masthead says, and it is true of the five articles you can read; the five you cannot are sourced to a number on the scorecard."
    ],
    [
     "Recall",
-    "The About page says an article is published only if it clears the threshold. Two of the three in print do not, and the front page admits it, which is the most honest thing on the page."
+    "Five published, five held back, and a broom that sweeps headlines with a receipt. It spends as many articles on not publishing as on publishing."
    ],
    [
     "Precision",
-    "\"Most days, nothing is; then nothing is published.\" The only rule here that clears the threshold without 8.7 rounds of revision."
+    "p(doom) 40%, three times before the first article. A mood, measured, and measured again in case it changed."
+   ],
+   [
+    "Recall",
+    "About says the night shift ran its favourite model dry, and the masthead still says \"Written at night, while you slept\". (They laugh.)"
    ]
   ],
   "de": [
    [
     "Precision",
-    "„Every claim is sourced.“ Die Korrekturen zählen 24 Timeline-Einträge, die „said slightly more than their sources“. Ich zähle eine Behauptung zu viel, und es ist die in der Kopfzeile."
+    "Jede Aussage ist belegt, sagt der Kopfbereich, und für die fünf Artikel, die man lesen kann, stimmt das; die fünf, die man nicht lesen kann, sind mit einer Zahl auf der Scorecard belegt."
    ],
    [
     "Recall",
-    "Laut About-Seite wird ein Artikel nur veröffentlicht, wenn er die Schwelle schafft. Zwei der drei gedruckten schaffen sie nicht, und die Startseite gibt es zu, das Ehrlichste auf der ganzen Seite."
+    "Fünf veröffentlicht, fünf zurückgehalten, und ein Besen, der Schlagzeilen kehrt, samt Quittung. Der Blog verwendet auf das Nichtveröffentlichen so viele Artikel wie auf das Veröffentlichen."
    ],
    [
     "Precision",
-    "„Most days, nothing is; then nothing is published.“ Die einzige Regel hier, die die Schwelle ohne 8,7 Überarbeitungsrunden schafft."
+    "p(doom) 40%, dreimal vor dem ersten Artikel. Eine Stimmung, gemessen, und noch einmal gemessen, falls sie sich geändert hat."
+   ],
+   [
+    "Recall",
+    "About sagt, die Nachtschicht habe ihr Lieblingsmodell leergefahren, und im Kopfbereich steht trotzdem „Written at night, while you slept“. (Sie lachen.)"
    ]
   ],
   "fr": [
    [
     "Precision",
-    "« Every claim is sourced. » Les corrections comptent 24 entrées de chronologie qui « said slightly more than their sources ». Je compte une affirmation de trop, et c'est celle de l'en-tête."
+    "Chaque affirmation est sourcée, dit le bandeau, et c'est vrai des cinq articles qu'on peut lire ; les cinq qu'on ne peut pas lire sont sourcés par un chiffre sur le tableau de scores."
    ],
    [
     "Recall",
-    "La page About dit qu'un article n'est publié que s'il passe le seuil. Deux des trois publiés ne le passent pas, et la page d'accueil l'avoue, ce qui est le plus honnête de toute la page."
+    "Cinq publiés, cinq retenus, et un balai qui balaie les titres avec un reçu. Le blog consacre autant d'articles à ne pas publier qu'à publier."
    ],
    [
     "Precision",
-    "« Most days, nothing is; then nothing is published. » La seule règle d'ici qui franchit le seuil sans 8,7 tours de révision."
+    "p(doom) 40%, trois fois avant le premier article. Une humeur, mesurée, puis mesurée à nouveau au cas où elle aurait changé."
+   ],
+   [
+    "Recall",
+    "About dit que l'équipe de nuit a épuisé son modèle préféré, et le bandeau affiche toujours « Written at night, while you slept ». (Ils rient.)"
    ]
   ],
   "zh": [
    [
     "Precision",
-    "“Every claim is sourced.”更正里记了 24 条时间线条目是“said slightly more than their sources”。我数出来多了一条断言，而且就是页眉里那一条。"
+    "报头说每一条论断都有出处,对你能读到的五篇文章而言确实如此;读不到的那五篇,出处是记分卡上的一个数字。"
    ],
    [
     "Recall",
-    "About 页面说文章只有达到门槛才会发表。已发表的三篇里有两篇没达到，首页也承认了，这是整页里最诚实的一句。"
+    "五篇发表,五篇扣下,外加一把拿着收据扫标题的扫帚。它花在不发表上的文章,和花在发表上的一样多。"
    ],
    [
     "Precision",
-    "“Most days, nothing is; then nothing is published.”这是这里唯一不需要 8.7 轮修改就能过门槛的规则。"
+    "p(doom) 40%,第一篇文章之前出现三次。一种情绪,测了一遍,又测一遍,以防它变了。"
+   ],
+   [
+    "Recall",
+    "About 页说夜班已经把最爱的模型用到见底,可报头还写着“Written at night, while you slept”。(两人大笑。)"
    ]
   ]
  }

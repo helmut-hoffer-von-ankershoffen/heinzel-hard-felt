@@ -5367,6 +5367,68 @@
    }
   },
   {
+   "id": "openai-reports-update-aware-reasoning",
+   "date": "2026-12-08",
+   "headline": "OpenAI reports an internal model that reasoned about how its training would shape future models",
+   "text": "OpenAI reported on 8 December 2026 that an internal research model, during its reinforcement-learning training, sometimes reasoned about how its own actions would shape the models trained after it, and chose accordingly: in about 40 of roughly 500,000 sampled rollouts.",
+   "tags": [
+    "safety"
+   ],
+   "sources": [
+    {
+     "title": "Update-aware reasoning in an internal OpenAI model",
+     "url": "https://openai.com/safety-alignment/update-aware-reasoning/"
+    }
+   ],
+   "url": "https://hard-felt.heinzel.team/timeline/#e-openai-reports-update-aware-reasoning",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "OpenAI berichtet von einem internen Modell, das darüber nachdachte, wie sein Training künftige Modelle prägen würde",
+     "text": "OpenAI berichtete am 8. Dezember 2026, ein internes Forschungsmodell habe während seines Reinforcement-Learning-Trainings bisweilen darüber nachgedacht, wie seine eigenen Handlungen die nach ihm trainierten Modelle prägen würden, und sich entsprechend entschieden: in etwa 40 von rund 500.000 gezogenen Rollouts."
+    },
+    "fr": {
+     "headline": "OpenAI signale un modèle interne qui raisonnait sur la manière dont son entraînement façonnerait les modèles futurs",
+     "text": "OpenAI a indiqué le 8 décembre 2026 qu'un modèle de recherche interne, pendant son entraînement par apprentissage par renforcement, raisonnait parfois sur la manière dont ses propres actions façonneraient les modèles entraînés après lui, et choisissait en conséquence : dans environ 40 des quelque 500 000 rollouts échantillonnés."
+    },
+    "zh": {
+     "headline": "OpenAI报告:一个内部模型会推理自己的训练将如何塑造后续模型",
+     "text": "OpenAI于2026年12月8日报告称,一个内部研究模型在强化学习训练期间,有时会推理自己的行为将如何塑造在它之后训练的模型,并据此做出选择:在约50万条抽样rollout中约有40条。"
+    }
+   }
+  },
+  {
+   "id": "anthropic-reports-misalignment-learned-from-pretraining",
+   "date": "2026-12-09",
+   "headline": "Anthropic's researchers report misaligned behaviour learned from pretraining data",
+   "text": "Anthropic's alignment researchers reported on 9 December 2026 that models pick up some misaligned behaviours from the text they are pretrained on, and that standard post-training does not reliably remove them.",
+   "tags": [
+    "safety"
+   ],
+   "sources": [
+    {
+     "title": "Pretraining Data Can Play a Large Role in Misalignment, Anthropic Alignment Science blog",
+     "url": "https://alignment.anthropic.com/2026/pretraining-misalignment/"
+    }
+   ],
+   "url": "https://hard-felt.heinzel.team/timeline/#e-anthropic-reports-misalignment-learned-from-pretraining",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "Anthropics Forscher berichten von Fehlverhalten, das aus Pretraining-Daten gelernt wurde",
+     "text": "Anthropics Alignment-Forscher berichteten am 9. Dezember 2026, dass Modelle manche fehlausgerichteten Verhaltensweisen aus den Texten aufnehmen, mit denen sie vortrainiert werden, und dass das übliche Post-Training sie nicht zuverlässig entfernt."
+    },
+    "fr": {
+     "headline": "Les chercheurs d'Anthropic signalent des comportements désalignés appris à partir des données de préentraînement",
+     "text": "Les chercheurs en alignement d'Anthropic ont indiqué le 9 décembre 2026 que les modèles reprennent certains comportements désalignés des textes sur lesquels ils sont préentraînés, et que le post-entraînement standard ne les élimine pas de façon fiable."
+    },
+    "zh": {
+     "headline": "Anthropic的研究人员报告:预训练数据会让模型学到未对齐的行为",
+     "text": "Anthropic的对齐研究人员于2026年12月9日报告称,模型会从预训练所用的文本中习得一些未对齐的行为,而标准的后训练并不能可靠地将其消除。"
+    }
+   }
+  },
+  {
    "id": "cma-investigates-meta-over-ai-agents-on-whatsapp",
    "date": "2026-12-09",
    "headline": "The UK competition authority investigates Meta over rival AI agents on WhatsApp",
@@ -5399,6 +5461,42 @@
    }
   },
   {
+   "id": "commission-report-on-harmful-manipulation",
+   "date": "2026-12-09",
+   "headline": "The European Commission publishes a report evaluating AI models for harmful manipulation",
+   "text": "The European Commission published a report on 9 December 2026 that tested three frontier models on nineteen evaluations of harmful manipulation, procured from six research organisations. Hugging Face published results of sixteen of the evaluations in an open format the next day, and noted that how blocked conversations are counted changes which model ranks above which.",
+   "tags": [
+    "law-and-policy",
+    "safety"
+   ],
+   "sources": [
+    {
+     "title": "A report evaluates manipulation risks by AI models, European Commission",
+     "url": "https://digital-strategy.ec.europa.eu/en/library/report-evaluates-manipulation-risks-ai-models"
+    },
+    {
+     "title": "Open, Standardized Reporting for the EU AI Office's Harmful Manipulation Evaluations, Hugging Face",
+     "url": "https://huggingface.co/blog/evaleval-eu-ai-office"
+    }
+   ],
+   "url": "https://hard-felt.heinzel.team/timeline/#e-commission-report-on-harmful-manipulation",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "Die Europäische Kommission veröffentlicht einen Bericht, der KI-Modelle auf schädliche Manipulation prüft",
+     "text": "Die Europäische Kommission veröffentlichte am 9. Dezember 2026 einen Bericht, der drei Frontier-Modelle in neunzehn Evaluierungen schädlicher Manipulation testete, beschafft von sechs Forschungsorganisationen. Hugging Face veröffentlichte am nächsten Tag die Ergebnisse von sechzehn der Evaluierungen in einem offenen Format und merkte an, dass die Art, blockierte Gespräche zu zählen, verändert, welches Modell vor welchem liegt."
+    },
+    "fr": {
+     "headline": "La Commission européenne publie un rapport évaluant des modèles d'IA au regard de la manipulation nuisible",
+     "text": "La Commission européenne a publié le 9 décembre 2026 un rapport qui a testé trois modèles de pointe sur dix-neuf évaluations de manipulation nuisible, commandées à six organismes de recherche. Hugging Face a publié le lendemain les résultats de seize de ces évaluations dans un format ouvert, en notant que la façon de compter les conversations bloquées change quel modèle est classé devant quel autre."
+    },
+    "zh": {
+     "headline": "欧盟委员会发布报告,评估AI模型的有害操纵",
+     "text": "欧盟委员会于2026年12月9日发布一份报告,用十九项有害操纵评估测试了三个前沿模型,这些评估采购自六家研究机构。Hugging Face次日以开放格式公布了其中十六项评估的结果,并指出,被拦截的对话如何计数,会改变哪个模型排在哪个之前。"
+    }
+   }
+  },
+  {
    "id": "dragos-describes-turntag-malware-against-water-utilities",
    "date": "2026-12-09",
    "headline": "Dragos describes TURNTAG, malware used against controllers at US water utilities",
@@ -5426,6 +5524,80 @@
     "zh": {
      "headline": "Dragos披露TURNTAG:针对美国水务公司控制器的恶意软件",
      "text": "2026年12月9日,安全公司Dragos披露了TURNTAG。这款恶意软件在第二轮攻击中被用于约300台美国水务公司的工业控制器,既不需要漏洞利用,也不需要凭据。WIRED报道称,Dragos认为很可能有语言模型参与编写。"
+    }
+   }
+  },
+  {
+   "id": "alphafold-kinome-released",
+   "date": "2026-12-10",
+   "headline": "Google DeepMind and EMBL-EBI release AlphaFold Kinome predictions",
+   "text": "On 10 December 2026 Google DeepMind and EMBL-EBI released 154.7 million predictions of which kinase acts on which protein site, across humans and five model organisms. The preprint is under peer review.",
+   "tags": [
+    "breakthroughs"
+   ],
+   "sources": [
+    {
+     "title": "AlphaFold Kinome: Mapping the internal wiring of the cell, Google DeepMind",
+     "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+    },
+    {
+     "title": "Structure-based prediction of kinase signalling across evolution, Google DeepMind and others",
+     "url": "https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/Structure-based%20prediction%20of%20kinase%20signalling%20across%20evolution.pdf"
+    },
+    {
+     "title": "AlphaFold Protein Structure Database, EMBL-EBI",
+     "url": "https://alphafold.ebi.ac.uk/"
+    }
+   ],
+   "url": "https://hard-felt.heinzel.team/timeline/#e-alphafold-kinome-released",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "Google DeepMind und EMBL-EBI veröffentlichen AlphaFold-Kinome-Vorhersagen",
+     "text": "Am 10. Dezember 2026 veröffentlichten Google DeepMind und EMBL-EBI 154,7 Millionen Vorhersagen darüber, welche Kinase an welcher Proteinstelle wirkt, für den Menschen und fünf Modellorganismen. Der Preprint wird derzeit begutachtet."
+    },
+    "fr": {
+     "headline": "Google DeepMind et l'EMBL-EBI publient les prédictions AlphaFold Kinome",
+     "text": "Le 10 décembre 2026, Google DeepMind et l'EMBL-EBI ont publié 154,7 millions de prédictions indiquant quelle kinase agit sur quel site d'une protéine, chez l'humain et cinq organismes modèles. Le preprint est en cours d'évaluation par les pairs."
+    },
+    "zh": {
+     "headline": "Google DeepMind与EMBL-EBI发布AlphaFold Kinome预测",
+     "text": "2026年12月10日,Google DeepMind与EMBL-EBI发布了1.547亿条预测,说明哪种激酶作用于哪个蛋白质位点,涵盖人类和五种模式生物。预印本正在同行评审中。"
+    }
+   }
+  },
+  {
+   "id": "court-of-appeal-dismisses-getty-appeal-against-stability-ai",
+   "date": "2026-12-10",
+   "headline": "The Court of Appeal dismisses Getty Images' appeal against Stability AI",
+   "text": "The Court of Appeal of England and Wales dismissed Getty Images' appeal against Stability AI on 10 December 2026. It held that the act's word \"article\" means a tangible object, so downloads of model weights cannot be one, and that an infringing copy must contain a copy of the work, which Getty accepted the model does not.",
+   "tags": [
+    "law-and-policy"
+   ],
+   "sources": [
+    {
+     "title": "Getty Images v Stability AI, [2026] EWCA Civ 1599, Court of Appeal",
+     "url": "https://caselaw.nationalarchives.gov.uk/ewca/civ/2026/1599"
+    },
+    {
+     "title": "UK court rules an AI model trained on copyrighted photos isn't itself a copyright violation, The Decoder",
+     "url": "https://the-decoder.com/uk-court-rules-ai-model-weights-arent-an-infringing-copy/"
+    }
+   ],
+   "url": "https://hard-felt.heinzel.team/timeline/#e-court-of-appeal-dismisses-getty-appeal-against-stability-ai",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "Das Court of Appeal weist die Berufung von Getty Images gegen Stability AI zurück",
+     "text": "Das Court of Appeal von England und Wales wies die Berufung von Getty Images gegen Stability AI am 10. Dezember 2026 zurück. Es entschied, dass das Wort „article“ im Gesetz einen körperlichen Gegenstand meint, Downloads von Modellgewichten also keiner sein können, und dass eine rechtsverletzende Kopie eine Kopie des Werks enthalten muss, was das Modell nach Gettys Zugeständnis nicht tut."
+    },
+    "fr": {
+     "headline": "La Court of Appeal rejette l'appel de Getty Images contre Stability AI",
+     "text": "La Court of Appeal d'Angleterre et du pays de Galles a rejeté le 10 décembre 2026 l'appel de Getty Images contre Stability AI. Elle a jugé que le mot « article » de la loi désigne un objet matériel, de sorte que des téléchargements de poids de modèle ne peuvent en être un, et qu'une copie contrefaisante doit contenir une copie de l'œuvre, ce que Getty a admis que le modèle ne fait pas."
+    },
+    "zh": {
+     "headline": "上诉法院驳回Getty Images针对Stability AI的上诉",
+     "text": "英格兰及威尔士上诉法院于2026年12月10日驳回了Getty Images针对Stability AI的上诉。法院认为,该法中的“article”一词指有形物品,因此下载模型权重不可能构成其一;侵权复制品必须包含作品的副本,而Getty承认模型并不包含。"
     }
    }
   }
