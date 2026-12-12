@@ -89,7 +89,9 @@ def page_paths() -> list[str]:
     paths += [f"/{p}/" for p in posts]
     paths += [f"/timeline/tag/{tagged[0]}/"] if tagged else []
     paths += ["/the-meter/"] if (ROOT / "the-meter" / "index.html").exists() else []
-    paths += ["/shop/"] if (ROOT / "shop" / "index.html").exists() else []
+    if (ROOT / "shop" / "index.html").exists():  # the shop, its basket and one product page
+        product = sorted(p.parent.name for p in (ROOT / "shop").glob("*/index.html") if p.parent.name != "cart")
+        paths += ["/shop/", "/shop/cart/", f"/shop/{product[0]}/"]
     return paths
 
 

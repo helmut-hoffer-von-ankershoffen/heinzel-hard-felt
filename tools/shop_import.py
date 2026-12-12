@@ -2,27 +2,53 @@
 
     uv run --with pyyaml --with pillow python tools/shop_import.py <products.yaml>
 
+Beside the list lies `delivery.yaml` (VAT and shipping per country). While the shop is open, the public Storefront
+token is read from the Keychain item `hard-felt-fourthwall-storefront` if the owner saved one; it is made to be in a
+browser. Without it the checkout button uses the direct link.
+
 then build, check, gate and push as for any change. The list is private and may hold anything; only the fields of
 data/shop.json's contract (shop.py) leave it. The switch is the list's own `shop.open`: while it is false this empties
 the site's shop. While it is true, a product goes out only with `status: public` and a `url`; every other one is left
 out and named, as is one of a Short or article the site does not show. What this writes while the shop is open is public for good.
 
 The list: `version: 1`, `shop: {provider, url, open}`, `products:` each with `id`, `product`, `line`, `signer`,
-`series` and `short` (a Short) or `article` (a post slug), `price: {amount, currency, approx_eur}`, `url`, `image` (a
-picture's path, from the list's folder or the repository's root) and `status`.
+`series` and `short` (a Short) or `article` (a post slug), `price: {amount, currency}`, `url`, `variants` (`id`,
+`name`, `price`, from `hm shop variants`), `image` (a picture's path, from the list's folder or the repository's
+root, or the seller's `photo` or picture address) and `status`. A kind with no published shipping rate to Germany is left out too: its price cannot be stated.
 """
 
 from __future__ import annotations
 
 import argparse
+import io
 import json
 import shutil
+import subprocess
 import sys
+import urllib.request
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 SIDE = 800  # the largest side of a picture on the site
 PAPER = "#f6f2e8"
+PHOTO_HOSTS = (".fourthwall.com", ".fourthwall.dev")
+PHOTO_MAX = 20_000_000
+TOKEN_ITEM = "hard-felt-fourthwall-storefront"  # Keychain service
+
+
+def storefront_token() -> str:
+    """The shop's public Storefront token from this Mac's Keychain, or nothing. Never printed."""
+    if not shutil.which("security"):
+        return ""
+    found = subprocess.run(  # noqa: S603 - fixed command
+        ["security", "find-generic-password", "-s", TOKEN_ITEM, "-w"],  # noqa: S607
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    value = found.stdout.strip()
+    return value if found.returncode == 0 and value.startswith("ptkn_") else ""
 
 
 def write(data: dict[str, object]) -> None:
@@ -36,6 +62,17 @@ def picture_path(listed: Path, name: str) -> Path:
         if (base / name).is_file():
             return base / name
     raise FileNotFoundError(f"no picture {name}")
+
+
+def picture_bytes(listed: Path, name: str, opener=urllib.request.urlopen) -> bytes:
+    """A product's picture: a file of the list's repository, or the seller's own product photo (https, their hosts)."""
+    if not name.startswith("https://"):
+        return picture_path(listed, name).read_bytes()
+    host = urlsplit(name).hostname or ""
+    if not host.endswith(PHOTO_HOSTS):
+        raise ValueError(f"picture from a host that is not the seller's: {host}")
+    with opener(urllib.request.Request(name, headers={"User-Agent": "hm-shop"}), timeout=60) as answer:  # noqa: S310
+        return answer.read(PHOTO_MAX)
 
 
 def published() -> tuple[set[str], set[str]]:
@@ -62,17 +99,18 @@ def main() -> int:
     shutil.rmtree(media, ignore_errors=True)
     out, left = [], []
     shorts, articles = published()
+    delivery = yaml.safe_load((source.parent / "delivery.yaml").read_text(encoding="utf-8")) if shop.get("open") is True else {}
     if shop.get("open") is True:
         from PIL import Image  # noqa: PLC0415
 
         for p in raw.get("products") or []:
             short = "" if p.get("article") or not p.get("series") else f"{p['series']}/{p.get('short')}"
             unseen = (short and short not in shorts) or (p.get("article") and p["article"] not in articles)
-            if p.get("status") != "public" or not p.get("url") or not p.get("image") or unseen:
+            if p.get("status") != "public" or not p.get("url") or not p.get("image") or not p.get("variants") or unseen or "DE" not in delivery["shipping"].get(p.get("product"), {}):
                 left.append(str(p.get("id")))
                 continue
             media.mkdir(parents=True, exist_ok=True)
-            with Image.open(picture_path(source, str(p["image"]))) as original:
+            with Image.open(io.BytesIO(picture_bytes(source, str(p.get("photo") or p["image"])))) as original:
                 cut = original.convert("RGBA")  # a new picture: the original's metadata stays behind
                 picture = Image.new("RGB", cut.size, PAPER)  # a cut-out figure lies on the site's paper, not on black
                 picture.paste(cut, mask=cut.getchannel("A"))
@@ -83,7 +121,7 @@ def main() -> int:
             item = {k: p[k] for k in ("id", "product", "url")}
             if p.get("title"):
                 item["title"] = p["title"]
-            item["price"] = {k: p["price"].get(k) for k in ("amount", "currency", "approx_eur")}
+            item["variants"] = [{k: v[k] for k in ("id", "name", "price")} for v in p["variants"]]
             if p.get("article"):
                 item["article"] = p["article"]
             elif short:
@@ -94,10 +132,17 @@ def main() -> int:
             out.append(item)
     if not out:
         write({"version": 1, "open": False, "products": []})
-        why = "nothing public with a url" if shop.get("open") is True else "shop.open is false"
+        why = "nothing public with a url and variants" if shop.get("open") is True else "shop.open is false"
         sys.stdout.write(f"shop shut ({why}): no product, no picture\n")
         return 0
-    write({"version": 1, "open": True, "provider": str(shop["provider"]).capitalize() if str(shop["provider"]).islower() else shop["provider"], "url": shop["url"], "products": out})
+    provider = str(shop["provider"])
+    data = {"version": 1, "open": True, "provider": provider.capitalize() if provider.islower() else provider,
+            "url": shop["url"]}
+    if token := storefront_token():
+        data["token"] = token
+    data |= {"currency": delivery["currency"], "usd_per_eur": delivery["usd_per_eur"],
+             "countries": delivery["countries"], "shipping": delivery["shipping"], "products": out}
+    write(data)
     sys.stdout.write(f"shop open: {len(out)} products; left out: {', '.join(left) or 'none'}\n")
     return 0
 

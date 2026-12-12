@@ -1,0 +1,248 @@
+// The shop's basket. It lives in this browser's own storage; nothing is sent to anyone until the reader presses the
+// checkout button. Then the items go to Fourthwall: as a cart made through its Storefront API when the site holds
+// the shop's public token, else (or when that fails) by the direct checkout link. No third-party script, no cookie.
+(() => {
+  const KEY = "hardfelt-cart";
+  const COUNTRY = "hardfelt-country";
+  const MAX = 10;
+  const lang = document.documentElement.lang.slice(0, 2);
+  const say = {};
+  for (const el of document.querySelectorAll("[data-strings] [data-s]")) say[el.dataset.s] = el.textContent;
+  for (const el of document.querySelectorAll(".shop-js")) el.hidden = false;
+
+  const read = () => {
+    try {
+      const kept = JSON.parse(localStorage.getItem(KEY));
+      const items = {};
+      for (const [id, n] of Object.entries((kept && kept.items) || {})) {
+        if (Number.isInteger(n) && n > 0) items[id] = Math.min(n, MAX);
+      }
+      return items;
+    } catch {
+      return {};
+    }
+  };
+  let items = read();
+  const save = () => {
+    try {
+      if (Object.keys(items).length) localStorage.setItem(KEY, JSON.stringify({ items }));
+      else localStorage.removeItem(KEY);
+    } catch {
+      // Without storage the basket lasts for this page only.
+    }
+    count();
+  };
+  const count = () => {
+    const n = Object.values(items).reduce((a, b) => a + b, 0);
+    for (const el of document.querySelectorAll("[data-cart-count]")) el.textContent = n ? ` (${n})` : "";
+  };
+
+  // --- Money, as the build writes it (shop.py money, cost and gross) -------------------------------------------
+  const round = (x) => Math.round((x + Number.EPSILON) * 100) / 100;
+  const money = (amount, sign) => {
+    const n = amount.toFixed(2);
+    return lang === "de" || lang === "fr" ? `${n.replace(".", ",")} ${sign}` : `${sign}${n}`;
+  };
+  let data = null;
+  let country = null;
+  const cost = (amount) => `${money(amount, "$")} (≈ ${money(round(amount / data.usdPerEur), "€")})`;
+  const vat = () => data.countries[country] ?? null;
+  const gross = (net) => (vat() === null ? net : round(Math.round(net * (100 + vat())) / 100));
+  const fill = (key, value) => (say[key] || "").replace("{vat}", value).replace("{price}", value);
+  const taxLine = () => (vat() === null ? say.shop_tax_none : fill("shop_tax_line", vat()));
+  const shipping = (kind) => {
+    const net = (data.shipping[kind] || {})[country];
+    return net === undefined ? null : gross(net);
+  };
+
+  const names = () => {
+    let display = null;
+    try {
+      display = new Intl.DisplayNames([document.documentElement.lang], { type: "region" });
+    } catch {
+      // The codes stay.
+    }
+    for (const select of document.querySelectorAll("[data-country]")) {
+      for (const option of select.options) {
+        if (option.value && display) option.textContent = display.of(option.value);
+      }
+      select.value = country;
+      select.addEventListener("change", () => {
+        country = select.value;
+        try {
+          localStorage.setItem(COUNTRY, country);
+        } catch {
+          // As above.
+        }
+        draw();
+      });
+    }
+  };
+
+  // --- The product page ------------------------------------------------------------------------------------------
+  const item = document.querySelector("[data-product]");
+  const drawProduct = () => {
+    const variant = item.querySelector("[data-variant]");
+    const it = data.items[variant.value];
+    if (!it) return;
+    item.querySelector("[data-total]").textContent = cost(gross(it.price));
+    item.querySelector("[data-tax]").textContent = taxLine();
+    const ship = shipping(it.kind);
+    item.querySelector("[data-ship]").textContent =
+      ship === null ? say.shop_shipping_none : fill("shop_shipping_line", cost(ship));
+  };
+
+  // --- The basket --------------------------------------------------------------------------------------------------
+  const cart = document.querySelector("[data-cart]");
+  const kinds = {};
+  for (const el of document.querySelectorAll("[data-kinds] [data-kind]")) kinds[el.dataset.kind] = el.textContent;
+  let gone = false;
+  const make = (tag, cls, text) => {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  };
+  const line = (id, n) => {
+    const it = data.items[id];
+    const li = make("li", "shop-row");
+    const img = make("img");
+    img.src = it.src;
+    img.alt = "";
+    img.width = img.height = 64;
+    const what = make("a", "shop-kind", [kinds[it.kind], it.variant].filter(Boolean).join(" · "));
+    what.href = `${lang === "en" ? "" : `/${lang}`}/shop/${it.p}/`;
+    what.append(make("span", "shop-name", it.name));
+    const label = make("label", "shop-n", say.shop_qty);
+    const input = make("input");
+    input.type = "number";
+    input.min = 1;
+    input.max = MAX;
+    input.value = n;
+    input.addEventListener("change", () => {
+      items[id] = Math.min(Math.max(parseInt(input.value, 10) || 1, 1), MAX);
+      save();
+      draw();
+    });
+    label.append(input);
+    const price = make("span", "shop-price", cost(round(gross(it.price) * n)));
+    const remove = make("button", "shop-remove", say.shop_remove);
+    remove.type = "button";
+    remove.addEventListener("click", () => {
+      delete items[id];
+      save();
+      draw();
+    });
+    li.append(img, what, label, price, remove);
+    return li;
+  };
+  const drawCart = () => {
+    for (const id of Object.keys(items)) {
+      if (!data.items[id]) {
+        delete items[id];
+        gone = true;
+        save();
+      }
+    }
+    const list = cart.querySelector("[data-lines]");
+    const empty = cart.querySelector("[data-empty]");
+    const sum = cart.querySelector("[data-sum]");
+    const entries = Object.entries(items);
+    list.replaceChildren(...entries.map(([id, n]) => line(id, n)));
+    if (gone) list.prepend(make("li", "shop-gone", say.shop_gone));
+    empty.hidden = entries.length > 0;
+    sum.hidden = entries.length === 0;
+    if (!entries.length) return;
+    let goods = 0;
+    let ship = 0;
+    for (const [id, n] of entries) {
+      const it = data.items[id];
+      goods += gross(it.price) * n;
+      const one = shipping(it.kind);
+      ship = one === null || ship === null ? null : ship + one * n;
+    }
+    goods = round(goods);
+    cart.querySelector("[data-subtotal]").textContent = fill("shop_subtotal", cost(goods));
+    cart.querySelector("[data-shipping]").textContent =
+      ship === null ? say.shop_shipping_none : fill("shop_shipping_sum", cost(round(ship)));
+    cart.querySelector("[data-grand]").textContent = ship === null ? "" : fill("shop_grand", cost(round(goods + ship)));
+    cart.querySelector("[data-tax]").textContent = taxLine();
+  };
+
+  const draw = () => {
+    if (item) drawProduct();
+    if (cart) drawCart();
+  };
+
+  // --- The hand-over to the checkout -------------------------------------------------------------------------------
+  const direct = () => {
+    const products = Object.entries(items).map(([id, n]) => `${id}:${n}`).join(",");
+    return `${data.shop}/cart/checkout?products=${products}&currency=${data.currency}`;
+  };
+  const viaApi = async () => {
+    const api = "https://storefront-api.fourthwall.com/v1/carts";
+    const res = await fetch(`${api}?storefront_token=${encodeURIComponent(data.token)}&currency=${data.currency}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ items: Object.entries(items).map(([variantId, quantity]) => ({ variantId, quantity })) }),
+      referrerPolicy: "origin",
+      signal: AbortSignal.timeout ? AbortSignal.timeout(8000) : undefined,
+    });
+    if (!res.ok) throw new Error(res.status);
+    const { id } = await res.json();
+    if (!id) throw new Error("no cart");
+    return `${data.shop}/checkout/?${new URLSearchParams({ cartCurrency: data.currency, cartId: id })}`;
+  };
+  const checkout = async (button) => {
+    if (!Object.keys(items).length) return;
+    button.disabled = true;
+    const label = button.textContent;
+    button.textContent = say.shop_leaving;
+    let url = direct();
+    if (data.token) {
+      try {
+        url = await viaApi();
+      } catch {
+        // The direct link stands in.
+      }
+    }
+    location.assign(url);
+    // Coming back with the Back button must find a working button.
+    addEventListener("pageshow", () => { button.disabled = false; button.textContent = label; }, { once: true });
+  };
+
+  const start = async () => {
+    count();
+    if (!item && !cart) return;
+    const res = await fetch("/shop/catalog.json");
+    data = await res.json();
+    let kept = null;
+    try {
+      kept = localStorage.getItem(COUNTRY);
+    } catch {
+      // As above.
+    }
+    country = kept !== null && (kept === "" || kept in data.countries) ? kept : lang === "fr" ? "FR" : "DE";
+    names();
+    if (item) {
+      item.querySelector("[data-variant]").addEventListener("change", drawProduct);
+      item.querySelector("[data-add]").addEventListener("click", () => {
+        const id = item.querySelector("[data-variant]").value;
+        const n = Math.min(Math.max(parseInt(item.querySelector("[data-qty]").value, 10) || 1, 1), MAX);
+        items[id] = Math.min((items[id] || 0) + n, MAX);
+        save();
+        item.querySelector("[data-added]").textContent = say.shop_added;
+      });
+    }
+    cart?.querySelector("[data-checkout]").addEventListener("click", (ev) => checkout(ev.currentTarget));
+    draw();
+  };
+
+  addEventListener("storage", (ev) => {
+    if (ev.key !== KEY) return;
+    items = read();
+    count();
+    if (data) draw();
+  });
+  start();
+})();

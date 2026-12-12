@@ -1,0 +1,9 @@
+# Invented rates for tools/test_shop.py.
+version: 1
+currency: USD
+usd_per_eur: 1.082
+countries: {DE: 19, AT: 20, FR: 20, CH: null}
+shipping:
+  mug: {DE: 5.39, AT: 5.39, FR: 5.39, CH: 10.79}
+  tee: {DE: 4.59, AT: 4.59, FR: 4.59, CH: 10.39}
+  sticker: {DE: 4.29, AT: 4.29, FR: 4.29, CH: 10.39}

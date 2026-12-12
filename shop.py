@@ -1,20 +1,32 @@
-"""The shop: "Keep this one" on a Short, "Keep this line" on an article, and /shop/, from data/shop.json.
+"""The shop: our own storefront on this site, from data/shop.json; Fourthwall's hosted checkout takes the order.
+
+Pages: /shop/ (everything), /shop/<product>/ (one thing, its sizes), /shop/cart/ (the basket, in the browser's own
+storage), plus "Keep this one" on a Short and "Keep this line" on an article. shop.js keeps the basket and hands it
+to the checkout: with a public Storefront token it makes a Fourthwall cart through the Storefront API
+(https://docs.fourthwall.com/storefront/) at the press of the button, without one (or when that fails) it uses the
+direct link /cart/checkout?products=<variant>:<n>. Nothing goes to Fourthwall before that press. No other script.
 
 One switch: `shop.open` in the team's product list (private: projects/hard-felt/shop/products.yaml). This
 repository is public, so it holds only what `tools/shop_import.py` copied from that list: while the switch is off,
 data/shop.json says `"open": false`, holds no product, and the build writes nothing of the shop: no page, no link,
-no button, no picture.
+no button, no picture, no privacy paragraph.
 
-    {"version": 1, "open": true, "provider": "Fourthwall", "url": "https://shop.hard-felt.com", "products": [
+    {"version": 1, "open": true, "provider": "Fourthwall", "url": "https://shop.hard-felt.com",
+     "token": "ptkn_...",              # optional: the shop's public Storefront token, made to be in a browser
+     "currency": "USD", "usd_per_eur": 1.082,
+     "countries": {"DE": 19, "CH": null},   # standard VAT in percent; null: tax is added at checkout only
+     "shipping": {"mug": {"DE": 5.39}},     # one item, before tax, in `currency`
+     "products": [
       {"id": "pip-asks-1-mug", "product": "mug", "url": "https://...",
-       "price": {"amount": 21, "currency": "USD", "approx_eur": 19},
+       "variants": [{"id": "<uuid>", "name": "11oz", "price": 17.0}],   # net prices, before tax
        "short": "pip-asks/1",            # or "article": "<post slug>", or neither (the shop page only)
        "line": "...", "signer": "Pip",   # as printed; a figure without words has a "title" and neither
        "image": {"src": "pip-asks-1-mug.jpg", "width": 800, "height": 800}}]}
 
-The pictures lie in data/shop-media/ and are served from /images/shop/. The links leave for the seller's shop: no
-script, no cookie. Every link carries `data-shop` (the product) and `data-shop-at` (player, article, shop), which is
-what a click count reads.
+The pictures lie in data/shop-media/ and are served from /images/shop/. Every link to a product carries `data-shop`
+(the product) and `data-shop-at` (player, article, shop), which is what a click count reads.
+
+German visitors see total prices: VAT of the delivery country included (Germany by default) and shipping stated.
 """
 
 from __future__ import annotations
@@ -22,7 +34,8 @@ from __future__ import annotations
 import json
 import re
 import shutil
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 from types import ModuleType
 from typing import Any
@@ -32,9 +45,22 @@ DATA = ROOT / "data" / "shop.json"
 MEDIA = ROOT / "data" / "shop-media"
 VERSION = 1
 KINDS = ("mug", "print", "postcard", "tote", "notebook", "sticker", "tee", "sweatshirt")  # the order offered
-FIELDS = frozenset({"id", "product", "title", "price", "url", "short", "article", "line", "signer", "image"})
+FIELDS = frozenset({"id", "product", "title", "url", "variants", "short", "article", "line", "signer", "image"})
+API = "https://storefront-api.fourthwall.com"
+HOME_COUNTRY = "DE"  # the price the static page states; shop.js offers the others
+TOKEN = re.compile(r"ptkn_[A-Za-z0-9_-]+")
+UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 SIGNS = {"USD": "$", "EUR": "€"}
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+
+
+@dataclass
+class Variant:
+    """One size or colour, with its price before tax."""
+
+    id: str
+    name: str
+    price: float
 
 
 @dataclass
@@ -44,10 +70,8 @@ class Product:
     id: str
     kind: str
     title: str
-    amount: float
-    currency: str
-    approx_eur: float | None
     url: str
+    variants: list[Variant]
     line: str
     signer: str
     short: str
@@ -55,6 +79,16 @@ class Product:
     src: str
     width: int
     height: int
+
+    @property
+    def amount(self) -> float:
+        """The cheapest variant's price before tax."""
+        return min(v.price for v in self.variants)
+
+    @property
+    def name(self) -> str:
+        """The short name that tells it apart from another of its kind: the title without its "(mug)"."""
+        return re.sub(r"\s*\([^)]*\)$", "", self.title) or self.line
 
     @property
     def source(self) -> str:
@@ -76,16 +110,17 @@ def product(obj: dict[str, Any], media: Path, where: str) -> Product:
         raise ValueError(f"{where}: unknown field {', '.join(sorted(unknown))}")
     pid, kind, url = str(obj.get("id", "")), str(obj.get("product", "")), str(obj.get("url", ""))
     where = f"{where} {pid}"
-    if not SLUG.fullmatch(pid):
-        raise ValueError(f"{where}: `id` is lower case words joined by hyphens")
+    if not SLUG.fullmatch(pid) or pid == "cart":
+        raise ValueError(f"{where}: `id` is lower case words joined by hyphens, and not `cart`")
     if kind not in KINDS:
         raise ValueError(f"{where}: `product` is one of {', '.join(KINDS)}")
     if not url.startswith("https://"):
         raise ValueError(f"{where}: `url` is an https address")
-    price_ = obj.get("price") or {}
-    amount, currency, eur = price_.get("amount"), price_.get("currency"), price_.get("approx_eur")
-    if not number(amount) or currency not in SIGNS or not (eur is None or number(eur)):
-        raise ValueError(f"{where}: `price` is {{amount, currency {'|'.join(SIGNS)}, approx_eur}}")
+    variants = [
+        Variant(str(v.get("id", "")), str(v.get("name", "")), v.get("price")) for v in obj.get("variants") or []
+    ]
+    if not variants or any(not UUID.fullmatch(v.id) or not v.name or not number(v.price) for v in variants):
+        raise ValueError(f"{where}: `variants` is a list of {{id (uuid), name, price above 0}}")
     short, article = str(obj.get("short") or ""), str(obj.get("article") or "")
     if short and article:
         raise ValueError(f"{where}: `short` or `article`, not both")
@@ -98,34 +133,64 @@ def product(obj: dict[str, Any], media: Path, where: str) -> Product:
     if Path(src).name != src or not (media / src).is_file():
         raise ValueError(f"{where}: no picture {src!r} in {media.name}/")
     size = int(image["width"]), int(image["height"])
-    return Product(pid, kind, title, float(amount), currency, eur, url, line, signer, short, article, src, *size)
+    return Product(pid, kind, title, url, variants, line, signer, short, article, src, *size)
 
 
-def load(path: Path = DATA, media: Path = MEDIA) -> tuple[list[Product], str, str]:
-    """The products on sale, the seller's name and the shop's address; nothing while the shop is shut.
+@dataclass
+class Shop:
+    """The whole of data/shop.json; empty while the shop is shut."""
+
+    products: list[Product] = field(default_factory=list)
+    provider: str = ""
+    url: str = ""
+    token: str = ""
+    currency: str = "USD"
+    usd_per_eur: float = 0.0
+    countries: dict[str, float | None] = field(default_factory=dict)
+    shipping: dict[str, dict[str, float]] = field(default_factory=dict)
+
+
+def load(path: Path = DATA, media: Path = MEDIA) -> Shop:
+    """What is on sale and how; nothing while the shop is shut.
 
     Raises:
         ValueError: the file breaks the contract, or holds products while the shop is shut.
     """
     if not path.is_file():
-        return [], "", ""
+        return Shop()
     raw = json.loads(path.read_text(encoding="utf-8"))
     if raw.get("version") != VERSION or not isinstance(raw.get("open"), bool):
         raise ValueError(f"{path.name}: needs `version` {VERSION} and `open` true or false")
     if not raw["open"]:
-        if raw.get("products") or (media.is_dir() and any(media.iterdir())):
-            raise ValueError(f"{path.name}: the shop is shut, so no product and no picture may be in this repository")
-        return [], "", ""
+        if raw.get("products") or raw.get("token") or (media.is_dir() and any(media.iterdir())):
+            raise ValueError(
+                f"{path.name}: the shop is shut, so no product, token or picture may be in this repository"
+            )
+        return Shop()
     found = [product(x, media, path.name) for x in raw.get("products") or []]
     if len({p.id for p in found}) != len(found):
         raise ValueError(f"{path.name}: two products share an id")
-    provider, url = str(raw.get("provider", "")), str(raw.get("url", ""))
+    provider, url = str(raw.get("provider", "")), str(raw.get("url", "")).rstrip("/")
     if not provider or not url.startswith("https://"):
         raise ValueError(f"{path.name}: an open shop needs `provider` and an https `url`")
-    return sorted(found, key=lambda p: KINDS.index(p.kind)), provider, url
+    token = str(raw.get("token") or "")
+    if token and not TOKEN.fullmatch(token):
+        raise ValueError(f"{path.name}: `token` is the public Storefront token (ptkn_...), never an API password")
+    currency, rate = raw.get("currency"), raw.get("usd_per_eur")
+    if currency != "USD" or not number(rate):
+        raise ValueError(f"{path.name}: `currency` is USD and `usd_per_eur` a number above 0")
+    countries, shipping = raw.get("countries") or {}, raw.get("shipping") or {}
+    if not number(countries.get(HOME_COUNTRY)):
+        raise ValueError(f"{path.name}: `countries` needs the VAT of {HOME_COUNTRY}")
+    for p in found:
+        if not number(shipping.get(p.kind, {}).get(HOME_COUNTRY)):
+            raise ValueError(f"{path.name}: no shipping to {HOME_COUNTRY} for {p.kind}: its price cannot be stated")
+    ordered = sorted(found, key=lambda p: KINDS.index(p.kind))
+    return Shop(ordered, provider, url, token, currency, float(rate), countries, shipping)
 
 
-PRODUCTS, PROVIDER, SHOP_URL = load()
+SHOP = load()
+PRODUCTS, PROVIDER, SHOP_URL = SHOP.products, SHOP.provider, SHOP.url
 
 
 def is_open() -> bool:
@@ -151,19 +216,34 @@ def groups() -> list[list[Product]]:
 
 
 def money(ctx: Any, amount: float, sign: str) -> str:
-    """An amount as the language writes it."""
-    n = f"{amount:.0f}" if amount == int(amount) else f"{amount:.2f}"
+    """An amount as the language writes it, always with its cents."""
+    n = f"{amount:.2f}"
     if ctx.lang in ("de", "fr"):
         return f"{n.replace('.', ',')} {sign}"
     return f"{sign}{n}"
 
 
+def gross(net: float, country: str = HOME_COUNTRY) -> float:
+    """A price with the country's VAT, rounded to the cent."""
+    total = Decimal(str(net)) * (100 + Decimal(str(SHOP.countries[country]))) / 100
+    return float(total.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+
+def cost(ctx: Any, amount: float) -> str:
+    """An amount in the shop's currency, with the euros it comes to."""
+    euros = money(ctx, round(amount / SHOP.usd_per_eur, 2), "€")
+    return f"{money(ctx, amount, SIGNS[SHOP.currency])} (≈ {euros})"
+
+
 def price(ctx: Any, p: Product) -> str:
-    """The shop's price, and the euros it comes to where the shop charges another currency."""
-    out = money(ctx, p.amount, SIGNS[p.currency])
-    if p.currency != "EUR" and p.approx_eur:
-        out += f" (≈ {money(ctx, p.approx_eur, '€')})"
-    return out
+    """The total price in Germany, "from" when the sizes differ."""
+    out = cost(ctx, gross(p.amount))
+    return out if len({v.price for v in p.variants}) == 1 else ctx.t["shop_from"].replace("{price}", out)
+
+
+def connect_src() -> str:
+    """What the Content-Security-Policy must allow for the checkout button."""
+    return f" {API}" if SHOP.token else ""
 
 
 def alt(ctx: Any, p: Product) -> str:
@@ -196,15 +276,16 @@ def rows(b: ModuleType, ctx: Any, items: list[Product], at: str, *, pictures: bo
                 ' loading="lazy" decoding="async">'
             )
         out.append(
-            f'<li><a class="shop-buy" href="{e(p.url)}" rel="noopener" data-shop="{p.id}" data-shop-at="{at}">'
-            f'{pic}<span class="shop-kind">{e(kind)}</span><span class="shop-price">{e(price(ctx, p))} ↗</span></a></li>'
+            f'<li><a class="shop-buy" href="{b.prefix(ctx.lang)}/shop/{p.id}/" data-shop="{p.id}" data-shop-at="{at}">'
+            f'{pic}<span class="shop-kind">{e(kind)}</span><span class="shop-price">{e(price(ctx, p))} →</span></a></li>'
         )
     return f'<ul class="shop-rows">{"".join(out)}</ul>'
 
 
 def note(b: ModuleType, ctx: Any) -> str:
     """The one line under every offer: what the price holds and who sells."""
-    return f'<p class="shop-note">{b.esc(ctx.t["shop_note"].replace("{provider}", PROVIDER))}</p>'
+    text = ctx.t["shop_note"].replace("{provider}", PROVIDER).replace("{vat}", f"{SHOP.countries[HOME_COUNTRY]:g}")
+    return f'<p class="shop-note">{b.esc(text)}</p>'
 
 
 def footer_link(b: ModuleType, ctx: Any) -> str:
@@ -253,6 +334,38 @@ def article_block(b: ModuleType, ctx: Any, slug: str) -> str:
   </section>"""
 
 
+def basket_link(b: ModuleType, ctx: Any) -> str:
+    """The way to the basket, with its count once shop.js knows it."""
+    return (
+        f'<p class="shop-basket"><a href="{b.prefix(ctx.lang)}/shop/cart/">{b.esc(ctx.t["shop_basket"])}'
+        '<span class="shop-count" data-cart-count></span></a></p>'
+    )
+
+
+def script(b: ModuleType) -> str:
+    """Our own basket script, on the shop's pages only."""
+    return f'<script src="/shop.js?v={b.file_version("shop.js")}" defer></script>'
+
+
+def shell(b: ModuleType, ctx: Any, head: Any, heading: str, intro: str, inner: str) -> str:
+    """One shop page in the site's shell."""
+    e = b.esc
+    lead = f'<p class="standfirst">{e(intro)}</p>' if intro else ""
+    body = f"""{b.masthead(ctx, head.rest, home=False)}
+<main id="main">
+<article class="post page shop-page">
+  <header class="post-head">
+    <h1 class="post-title">{e(heading)}</h1>
+    {lead}
+    <div class="stitch" aria-hidden="true"></div>
+  </header>
+  {inner}
+</article>
+</main>
+{script(b)}"""
+    return b.page(ctx, head, body)
+
+
 def shop_page(b: ModuleType, ctx: Any) -> str:
     """/shop/: everything on sale, by the Short or the article it comes from."""
     e = b.esc
@@ -270,20 +383,187 @@ def shop_page(b: ModuleType, ctx: Any) -> str:
       {rows(b, ctx, items, "shop", pictures=False)}
       {f'<p class="shop-from"><a href="{href}">{e(more)} →</a></p>' if more else ""}
     </li>""")
-    body = f"""{b.masthead(ctx, "/shop/", home=False)}
-<main id="main">
-<article class="post page shop-page">
-  <header class="post-head">
-    <h1 class="post-title">{e(ctx.t["shop_heading"])}</h1>
-    <p class="standfirst">{e(ctx.t["shop_intro"])}</p>
-    <div class="stitch" aria-hidden="true"></div>
-  </header>
+    inner = f"""{basket_link(b, ctx)}
   <ul class="shop-grid">{"".join(cards)}</ul>
-  <p class="shop-all"><a class="shop-buy" href="{e(SHOP_URL)}" rel="noopener" data-shop="all" data-shop-at="shop">{e(ctx.t["shop_all"])} ↗</a></p>
-  {note(b, ctx)}
-</article>
-</main>"""
-    return b.page(ctx, b.Head(ctx.t["shop_title"], ctx.t["shop_meta"], "/shop/"), body)
+  {note(b, ctx)}"""
+    head = b.Head(ctx.t["shop_title"], ctx.t["shop_meta"], "/shop/")
+    return shell(b, ctx, head, ctx.t["shop_heading"], ctx.t["shop_intro"], inner)
+
+
+def strings(b: ModuleType, ctx: Any, keys: tuple[str, ...]) -> str:
+    """The words shop.js writes, in the page's language, kept out of sight."""
+    out = "".join(f'<span data-s="{k}">{b.esc(ctx.t[k].replace("{provider}", PROVIDER))}</span>' for k in keys)
+    return f"<div hidden data-strings>{out}</div>"
+
+
+def country_select(b: ModuleType, ctx: Any) -> str:
+    """Where it is to go: shop.js names the countries in the page's language."""
+    options = "".join(
+        f'<option value="{c}"{" selected" if c == HOME_COUNTRY else ""}>{c}</option>' for c in SHOP.countries
+    )
+    return (
+        f'<p class="shop-field shop-js" hidden><label>{b.esc(ctx.t["shop_country"])} '
+        f'<select data-country>{options}<option value="">…</option></select></label></p>'
+    )
+
+
+def terms(b: ModuleType, ctx: Any) -> str:
+    """Who sells, how long it takes, how to withdraw; the same on every page that can lead to a purchase."""
+    e = b.esc
+    items = "".join(
+        f"<li>{e(ctx.t[k].replace('{provider}', PROVIDER))}</li>"
+        for k in ("shop_terms_seller", "shop_terms_delivery", "shop_terms_duty", "shop_terms_withdraw")
+    )
+    links = (
+        f'<p class="shop-links"><a href="{e(SHOP_URL)}" rel="noopener">{e(ctx.t["shop_all"])} ↗</a> '
+        f'<a href="{b.prefix(ctx.lang)}/privacy/#shop">{e(ctx.t["privacy"])}</a> '
+        f'<a href="{b.prefix(ctx.lang)}/imprint/">{e(ctx.t["imprint"])}</a></p>'
+    )
+    return f'<div class="shop-terms"><ul>{items}</ul>{links}</div>'
+
+
+def shipping_line(ctx: Any, p: Product) -> str:
+    """Shipping for one to Germany, VAT included."""
+    return ctx.t["shop_shipping_line"].replace("{price}", cost(ctx, gross(SHOP.shipping[p.kind][HOME_COUNTRY])))
+
+
+def product_page(b: ModuleType, ctx: Any, p: Product) -> str:
+    """/shop/<product>/: the thing, its total price, its sizes, into the basket."""
+    e, t = b.esc, ctx.t
+    kind = t[f"shop_{p.kind}"]
+    select = ""
+    if len(p.variants) > 1:
+        options = "".join(f'<option value="{v.id}">{e(v.name)}</option>' for v in p.variants)
+        select = f'<p class="shop-field"><label>{e(t["shop_variant"])} <select data-variant>{options}</select></label></p>'
+    else:
+        select = f'<input type="hidden" data-variant value="{p.variants[0].id}">'
+    direct = "".join(
+        f'<li><a href="{e(SHOP_URL)}/cart/checkout?products={v.id}:1&amp;currency={SHOP.currency}" rel="noopener"'
+        f' data-shop="{p.id}" data-shop-at="shop">{e(t["shop_buy_now"])} · {e(v.name)} · {e(cost(ctx, gross(v.price)))} ↗</a></li>'
+        for v in p.variants
+    )
+    others = [x for x in PRODUCTS if x.source == p.source and x.id != p.id]
+    also = ""
+    if others:
+        also = f'<h2 class="frame-head">{e(t["shop_also"])}</h2>{rows(b, ctx, others, "shop", pictures=True)}'
+    more = ""
+    if p.short:
+        more = f'<p class="shop-from"><a href="{b.prefix(ctx.lang)}/shorts/{p.short}/">{e(t["shop_watch"])} →</a></p>'
+    elif p.article:
+        more = f'<p class="shop-from"><a href="{b.prefix(ctx.lang)}/{p.article}/">{e(t["shop_read"])} →</a></p>'
+    inner = f"""{basket_link(b, ctx)}
+  <div class="shop-item" data-product="{p.id}">
+    <img src="/images/shop/{p.src}" alt="{e(alt(ctx, p))}" width="{p.width}" height="{p.height}">
+    <div class="shop-offer">
+      {quote(b, p)}
+      <div class="shop-pricebox">
+        <p class="shop-total" data-total>{e(price(ctx, p))}</p>
+        <p class="shop-tax" data-tax>{e(t["shop_tax_line"].replace("{vat}", f"{SHOP.countries[HOME_COUNTRY]:g}"))}</p>
+        <p class="shop-ship" data-ship>{e(shipping_line(ctx, p))}</p>
+      </div>
+      {country_select(b, ctx)}
+      {select}
+      <p class="shop-field shop-js" hidden><label>{e(t["shop_qty"])} <input type="number" data-qty min="1" max="10" value="1"></label></p>
+      <p class="shop-js" hidden><button type="button" class="shop-add" data-add data-shop="{p.id}" data-shop-at="shop">{e(t["shop_add"])}</button></p>
+      <p class="shop-added" data-added role="status"></p>
+      <noscript><ul class="shop-direct">{direct}</ul></noscript>
+      {more}
+    </div>
+  </div>
+  {also}
+  {terms(b, ctx)}
+  {strings(b, ctx, ("shop_tax_line", "shop_tax_none", "shop_shipping_line", "shop_shipping_none", "shop_added"))}"""
+    heading = f"{kind}: {p.name}"
+    meta = t["shop_product_meta" if p.line else "shop_figure_meta"]
+    for key, value in (("{kind}", kind), ("{line}", p.line or p.name), ("{signer}", p.signer), ("{provider}", PROVIDER)):
+        meta = meta.replace(key, value)
+    head = b.Head(f"{heading} · {t['shop_title']}", meta, f"/shop/{p.id}/", image=b.Image(f"/images/shop/{p.src}", p.width, p.height, alt(ctx, p)))
+    return shell(b, ctx, head, heading, ctx.t["shop_intro"], inner)
+
+
+def cart_page(b: ModuleType, ctx: Any) -> str:
+    """/shop/cart/: the basket, drawn by shop.js from the browser's own storage and /shop/catalog.json."""
+    e, t = b.esc, ctx.t
+    kinds = "".join(f'<span data-kind="{k}">{e(t[f"shop_{k}"])}</span>' for k in KINDS)
+    inner = f"""<noscript><p class="shop-note">{e(t["shop_noscript"])}</p></noscript>
+  <div class="shop-cart" data-cart>
+    <p data-empty hidden>{e(t["shop_empty"])}</p>
+    <ul class="shop-lines" data-lines></ul>
+    <div data-sum hidden>
+      {country_select(b, ctx)}
+      <p class="shop-ship" data-subtotal></p>
+      <p class="shop-ship" data-shipping></p>
+      <p class="shop-total" data-grand></p>
+      <p class="shop-tax" data-tax></p>
+      <p><button type="button" class="shop-add" data-checkout data-shop="checkout" data-shop-at="shop">{e(t["shop_checkout"].replace("{provider}", PROVIDER))}</button></p>
+      <p class="shop-note">{e(t["shop_checkout_note"].replace("{provider}", PROVIDER))}</p>
+    </div>
+    <p class="shop-all"><a href="{b.prefix(ctx.lang)}/shop/">{e(t["shop_back"])} →</a></p>
+  </div>
+  {terms(b, ctx)}
+  <div hidden data-kinds>{kinds}</div>
+  {strings(b, ctx, ("shop_tax_line", "shop_tax_none", "shop_subtotal", "shop_shipping_sum", "shop_shipping_none", "shop_grand", "shop_remove", "shop_qty", "shop_gone", "shop_leaving"))}"""
+    head = b.Head(t["shop_basket"], t["shop_cart_meta"], "/shop/cart/", robots="noindex")
+    return shell(b, ctx, head, t["shop_basket"], t["shop_intro"], inner)
+
+
+def catalogue() -> str:
+    """/shop/catalog.json: what shop.js needs to price a basket, the same for every language."""
+    items = {
+        v.id: {
+            "p": p.id,
+            "kind": p.kind,
+            "name": p.name,
+            "variant": v.name if len(p.variants) > 1 else "",
+            "price": v.price,
+            "src": f"/images/shop/{p.src}",
+        }
+        for p in PRODUCTS
+        for v in p.variants
+    }
+    data = {
+        "currency": SHOP.currency,
+        "usdPerEur": SHOP.usd_per_eur,
+        "shop": SHOP_URL,
+        "token": SHOP.token,
+        "countries": SHOP.countries,
+        "shipping": SHOP.shipping,
+        "items": items,
+    }
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
+
+
+def write_pages(b: ModuleType, ctx: Any) -> None:
+    """Every shop page of one language; nothing while the shop is shut."""
+    if not is_open():
+        return
+    pre = b.prefix(ctx.lang)
+    b.write(f"{pre}/shop/index.html", shop_page(b, ctx))
+    for p in PRODUCTS:
+        b.write(f"{pre}/shop/{p.id}/index.html", product_page(b, ctx, p))
+    b.write(f"{pre}/shop/cart/index.html", cart_page(b, ctx))
+    if ctx.lang == "en":
+        b.write("/shop/catalog.json", catalogue())
+
+
+def rests(changed: str) -> list[tuple[str, str]]:
+    """The shop's indexable pages for the sitemap."""
+    if not is_open():
+        return []
+    return [("/shop/", changed), *((f"/shop/{p.id}/", changed) for p in PRODUCTS)]
+
+
+def privacy(inner: str, lang: str, pages: Path) -> str:
+    """The privacy notice with the shop's line in "In short" and its section before section 7; unchanged while the
+    shop is shut."""
+    if not is_open():
+        return inner
+    sub = "" if lang == "en" else f"{lang}/"
+    part = (pages / sub / "privacy-shop.html").read_text(encoding="utf-8")
+    short, mark, section = part.partition("<h2")
+    if "<h2>7." not in inner:
+        raise ValueError(f"pages/legal/{sub}privacy.html: no section 7 to put the shop's section before")
+    return inner.replace("</ul>", short + "</ul>", 1).replace("<h2>7.", mark + section + "<h2>7.", 1)
 
 
 def copy_media(b: ModuleType) -> None:

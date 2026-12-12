@@ -1,0 +1,16 @@
+# Invented products for tools/test_shop.py. No such thing is sold; the ids are made up.
+version: 1
+shop: {provider: fourthwall, url: "https://shop.hard-felt.com", open: true}
+products:
+- {id: fixture-mug, product: mug, title: "Allowed to read that? (mug)", line: "If the grown-ups are writing down how to switch it off, is it allowed to read that too?", signer: Pip, series: pip-asks, short: 1,
+   url: "https://shop.hard-felt.com/products/fixture-mug", image: mug.jpg, status: public, price: {amount: 17.0, currency: USD},
+   variants: [{id: 00000000-0000-4000-8000-000000000011, name: "White, 11oz", price: 17.0}, {id: 00000000-0000-4000-8000-000000000015, name: "White, 15oz", price: 19.0}]}
+- {id: fixture-tee, product: tee, title: "Allowed to read that? (T-shirt)", line: "If the grown-ups are writing down how to switch it off, is it allowed to read that too?", signer: Pip, series: pip-asks, short: 1,
+   url: "https://shop.hard-felt.com/products/fixture-tee", image: mug.jpg, status: public, price: {amount: 26.0, currency: USD},
+   variants: [{id: 00000000-0000-4000-8000-000000000021, name: "Ivory, M", price: 26.0}, {id: 00000000-0000-4000-8000-000000000022, name: "Ivory, 2XL", price: 28.0}]}
+- {id: fixture-sticker, product: sticker, title: "Guardrail (sticker)", line: null, signer: null,
+   url: "https://shop.hard-felt.com/products/fixture-sticker", image: mug.jpg, status: public, price: {amount: 5.5, currency: USD},
+   variants: [{id: 00000000-0000-4000-8000-000000000031, name: "White, 4 x 4 in", price: 5.5}]}
+- {id: fixture-hidden, product: mug, title: "Hidden (mug)", line: "Not for sale.", signer: Pip, series: pip-asks, short: 1,
+   url: "https://shop.hard-felt.com/products/fixture-hidden", image: mug.jpg, status: hidden, price: {amount: 17.0, currency: USD},
+   variants: [{id: 00000000-0000-4000-8000-000000000099, name: "White, 11oz", price: 17.0}]}

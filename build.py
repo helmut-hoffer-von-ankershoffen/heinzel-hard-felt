@@ -141,7 +141,7 @@ GOOGLE = "https://www.googletagmanager.com https://*.google-analytics.com https:
 NEWSLETTER = "https://hardfelt.substack.com/subscribe"
 CSP = (
     "default-src 'none'; style-src 'self'; script-src 'self' https://www.googletagmanager.com; "
-    f"img-src 'self' data: {GOOGLE}; connect-src 'self' {GOOGLE}; media-src 'self' {BAND}; base-uri 'none'; "
+    f"img-src 'self' data: {GOOGLE}; connect-src 'self' {GOOGLE}{shop.connect_src()}; media-src 'self' {BAND}; base-uri 'none'; "
     "form-action 'none'; manifest-src 'self'; upgrade-insecure-requests"
 )
 THEME_ICON = (
@@ -2436,6 +2436,8 @@ def legal_page(ctx: Ctx, name: str) -> str:
     found = re.search(r"<h1>(.*?)</h1>", inner)
     title = found.group(1) if found else ctx.t[f"{name}_title"]
     inner = re.sub(r"<h1>.*?</h1>\s*", "", inner, count=1)
+    if name == "privacy":
+        inner = shop.privacy(inner, ctx.lang, ROOT / "pages" / "legal")
     return simple_page(ctx, Head(title, ctx.t[f"{name}_meta"], f"/{name}/"), "", inner)
 
 
@@ -2835,7 +2837,7 @@ def sitemap_pages(posts: list[Post], vocabulary: dict[str, Tag]) -> list[tuple[s
     ]
     rests += [(f"/{p.slug}/", post_day[p.slug]) for p in posts]
     if shop.is_open():
-        rests.append(("/shop/", newest(git_date("data/shop.json"), chrome)))
+        rests += shop.rests(newest(git_date("data/shop.json"), chrome))
     for slug in vocabulary:
         tagged = [post_day[p.slug] for p in posts if slug in p.tags]
         if tagged:
@@ -2965,8 +2967,7 @@ def main() -> None:
         for name in ("privacy", "imprint"):
             write(f"{pre}/{name}/index.html", legal_page(ctx, name))
         write_tag_pages(ctx, vocabulary, posts)
-        if shop.is_open():
-            write(f"{pre}/shop/index.html", shop.shop_page(sys.modules[__name__], ctx))
+        shop.write_pages(sys.modules[__name__], ctx)
         write(f"{pre}/feed.xml", feed(ctx, posts))
     link_timeline(posts)
     write("/timeline.json", timeline.as_json(TIMELINE, SITE))

@@ -177,13 +177,19 @@ phase in ink tones, one figure per model behind a toggle that needs no script; t
 
 ## Shop
 
-`shop.py`, from `data/shop.json`: "Keep this one" on a Short in the player, "Keep this line" on an article, `/shop/`
-and its footer link, in the four languages. Plain links to the seller's shop, no script; every one carries
-`data-shop` (the product id) and `data-shop-at` (`player`, `article`, `shop`), the player's button `data-shop-open`.
-While the file says `"open": false` the build writes none of it and no product may be in this repository. The switch
+Our own storefront: `shop.py`, from `data/shop.json`, in the four languages. `/shop/`, a page per product
+(`/shop/<id>/`, with its sizes), the basket (`/shop/cart/`, `shop.js`, kept in the browser's own storage), "Keep this
+one" on a Short, "Keep this line" on an article, the footer link and a section in the privacy notice. Checkout is
+Fourthwall's hosted one: at the press of the button `shop.js` makes a cart through the Storefront API with the shop's
+public token and opens `/checkout/`; without a token, or when that fails, it uses the direct link
+`/cart/checkout?products=<variant>:<n>`. No third-party script; nothing goes to Fourthwall before that press. Prices
+are shown with the delivery country's VAT (Germany by default) and the shipping for one. Links carry `data-shop` (the
+product id) and `data-shop-at` (`player`, `article`, `shop`), the player's button `data-shop-open`.
+
+While the shop is shut the build writes none of this and the repository holds no product, token or picture. The switch
 is `shop.open` in the team's private product list; `uv run --with pyyaml --with pillow python tools/shop_import.py
-<products.yaml>` copies the public fields and pictures of the products with `status: public` and a `url` (or empties
-both), then build, check, gate and push.
+<products.yaml>` copies what may be public, then build, check, gate, push. Test the switched-on state with invented
+data: `uv run --with markdown --with pyyaml --with pillow --with playwright==1.65.2 python tools/test_shop.py`.
 
 ## SEO
 
