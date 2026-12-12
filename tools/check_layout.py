@@ -1669,7 +1669,12 @@ def bar_sweep(pw: Playwright, base: str, urls: list[str]) -> int:
                 page = ctx.new_page()
                 for url in urls:
                     page.goto(base + url, wait_until="load")
-                    page.evaluate("window.scrollTo(0, Math.min(700, document.documentElement.scrollHeight))")
+                    # past the masthead, however tall its text runs in this language (French at 375 px is taller than 700)
+                    page.evaluate(
+                        "(() => { const s = document.querySelector(innerWidth < 600 ? '.sitebar' : '.topbar');"
+                        " const past = s ? s.getBoundingClientRect().top + scrollY + 100 : 0;"
+                        " window.scrollTo(0, Math.min(Math.max(700, past), document.documentElement.scrollHeight)); })()"
+                    )
                     page.wait_for_timeout(30)
                     for problem in page.evaluate(BAR, width < 700 or height < 600 and width < 700):
                         errors += 1
