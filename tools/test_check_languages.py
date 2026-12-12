@@ -215,7 +215,9 @@ class Broken(unittest.TestCase):
     def test_article_not_published_in_chinese(self) -> None:
         """An article in fewer than four languages: no page, no feed entry."""
         self.remove(f"zh/{POST}/index.html")
-        self.edit("zh/feed.xml", lambda s: re.sub(r"<entry>.*?</entry>", "", s, count=1, flags=re.DOTALL))
+        # the article's own entry, wherever it stands: newer articles go above it
+        entry = rf'<entry>(?:(?!</entry>).)*?<link[^>]*/zh/{POST}/".*?</entry>'
+        self.edit("zh/feed.xml", lambda s: re.sub(entry, "", s, count=1, flags=re.DOTALL))
         found = self.found()
         self.assert_reported(found, f"zh/{POST}/index.html", "unpublished")
         self.assert_reported(found, "zh/feed.xml", "unpublished", POST)
