@@ -62,6 +62,30 @@ SEP = "\N{MIDDLE DOT}"  # between a page's name and the site's in <title>
 # The paper of style.css (--paper), light and dark: the browser bar and the installed site's colours.
 PAPER = {"light": "#f6f2e8", "dark": "#1d1c1a"}
 LICENCE = "https://creativecommons.org/licenses/by/4.0/"
+# Hard Felt's own accounts, where the Shorts are posted (owner, 12 December 2026); the logos are the platforms' own marks
+INSTAGRAM = "https://www.instagram.com/hard_felt_ai/"
+YOUTUBE = "https://www.youtube.com/@hard_felt_ai"
+SOCIAL_HANDLE = "@hard_felt_ai"
+LOGO_INSTAGRAM = (
+    '<svg class="logo logo-ig" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="ig-g" cx="30%" cy="107%" r="150%">'
+    '<stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/>'
+    '<stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs>'
+    '<rect width="24" height="24" rx="6" fill="url(#ig-g)"/><rect x="4.5" y="4.5" width="15" height="15" rx="4.4" fill="none" stroke="#fff" stroke-width="1.8"/>'
+    '<circle cx="12" cy="12" r="3.6" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.4" cy="7.6" r="1.1" fill="#fff"/></svg>'
+)
+LOGO_YOUTUBE = (
+    '<svg class="logo logo-yt" viewBox="0 0 28 20" aria-hidden="true"><path fill="#FF0000" d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5c.6-2.2.6-6.9.6-6.9s0-4.7-.6-6.9z"/>'
+    '<path fill="#fff" d="M11.2 14.3 18.5 10l-7.3-4.3z"/></svg>'
+)
+
+
+def social(css: str = "", *, handle: bool = False) -> str:
+    """Instagram and YouTube, each with its own logo; `handle` adds @hard_felt_ai."""
+    h = f' <span class="social-handle">{SOCIAL_HANDLE}</span>' if handle else ""
+    return (
+        f'<a class="social {css}" href="{INSTAGRAM}" rel="noopener me">{LOGO_INSTAGRAM}<span>Instagram</span>{h}</a>'
+        f'<a class="social {css}" href="{YOUTUBE}" rel="noopener me">{LOGO_YOUTUBE}<span>YouTube</span>{h}</a>'
+    )
 # Every icon, made from favicon.svg by tools/make_icons.py, and its size (the .ico holds 16, 32 and 48).
 ICONS = {  # file: its sizes and its master (the elegant H, or the sturdy H for small sizes)
     "favicon.ico": ((16, 32, 48), "favicon-small.svg"),
@@ -732,6 +756,7 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
         <p class="foot-head">{esc(t["footer_follow"])}</p>
         <a class="foot-newsletter" href="{NEWSLETTER}" rel="noopener">{esc(t["newsletter_foot"])} ↗</a>
         <a href="{prefix(ctx.lang)}/feed.xml">{esc(t["feed"])}</a>
+        {social("foot-social")}
       </nav>
     </div>
     <nav class="foot-group foot-small" aria-label="{esc(t["footer_small"])}">
@@ -955,6 +980,7 @@ def publisher() -> dict[str, object]:
         "name": TITLE,
         "url": f"{SITE}/",
         "logo": {"@type": "ImageObject", "url": f"{SITE}/images/icon-512.png", "width": 512, "height": 512},
+        "sameAs": [INSTAGRAM, YOUTUBE],
     }
 
 

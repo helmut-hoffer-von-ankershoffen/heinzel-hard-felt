@@ -753,6 +753,7 @@ def stream_page(o: Out, start: Item | None) -> str:
   <p class="stream-end-lead">{e(T["end"])}</p>
   <h2 class="frame-head">{e(T["makers"])}</h2>
   <ul class="series-grid">{tiles}</ul>
+  <p class="series-links stream-social">{b.social(handle=True)}</p>
   <p class="series-links"><a href="/">{e(T["end_home"])}</a> <a href="/shorts/atom.xml">{e(T["all_feed"])}</a></p>
 </section>
 </main>
@@ -817,7 +818,7 @@ def teaser(b: ModuleType, ctx: object, title: str, more: str, count: int = 6) ->
     copy_media(b, o)
     return f"""<section class="shorts-teaser" aria-labelledby="shorts-head">
   <div class="head-row"><h2 class="frame-head" id="shorts-head">{e(title)}</h2>
-    <a class="shorts-all" href="/shorts/" hreflang="en">{e(more)} →</a></div>
+    <span class="shorts-social">{b.social("social-icon")}</span><a class="shorts-all" href="/shorts/" hreflang="en">{e(more)} →</a></div>
   <ol class="shorts-row">{tiles}</ol>
 </section>"""
 
