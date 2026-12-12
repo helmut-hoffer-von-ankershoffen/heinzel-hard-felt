@@ -148,6 +148,22 @@
   // --- The stream ---
   document.documentElement.classList.add("stream-on");
   var shorts = [].slice.call(stream.querySelectorAll(".short"));
+
+  // The band at a Short's foot tells the frame its height, so the film above never lies under it (style.css).
+  function band(el) {
+    var b = el.querySelector(".short-band");
+    var f = el.querySelector(".short-frame");
+    if (b && f && b.offsetHeight) f.style.setProperty("--band", Math.ceil(b.offsetHeight) + "px");
+  }
+  shorts.forEach(band);
+  if (window.ResizeObserver) {
+    var sized = new ResizeObserver(function (entries) {
+      entries.forEach(function (en) { band(en.target.closest(".short")); });
+    });
+    shorts.forEach(function (el) { var b = el.querySelector(".short-band"); if (b) sized.observe(b); });
+  } else {
+    window.addEventListener("resize", function () { shorts.forEach(band); });
+  }
   var select = document.querySelector(".stream-filter select");
   var current = null;
   var params = new URLSearchParams(location.search);

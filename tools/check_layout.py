@@ -30,6 +30,8 @@ place is walked through the four languages and the front and article pages (list
 translated, the same seconds into it, every label in the page's language, and a visit moves nothing. On an iPhone
 in WebKit and a phone in Chromium nothing fixed to the foot reaches below what the browser draws, also when the
 visual viewport is shorter than the layout viewport.
+The Shorts stream (shorts_sweep): on phones tall and short, on its side and on a desktop, the band at a Short's foot
+never covers a word of its card, and nothing of it leaves the screen.
 """
 
 from __future__ import annotations
@@ -1989,6 +1991,102 @@ def player_open(pw: Playwright, base: str) -> int:
     return len(problems)
 
 
+SHORTS_PROBE = """(el) => {
+  const out = [], R = (e) => e.getBoundingClientRect();
+  const frame = el.querySelector('.short-frame'), band = el.querySelector('.short-band'), b = R(band), vw = innerWidth, vh = innerHeight;
+  const m = el.querySelector('.short-film') || [...el.querySelectorAll('.short-pic')].find((p) => R(p).width > 0 && R(p).left >= R(frame).left - 1);
+  if (m) {
+    const r = R(m), w = +m.getAttribute('width'), h = +m.getAttribute('height'), k = Math.min(r.width / w, r.height / h);
+    const fw = w * k, fh = h * k, left = r.left + (r.width - fw) / 2, top = r.top;  // contain, kept to the top
+    const film = el.classList.contains('is-film');
+    // a film's card ends above its last fifth; a picture's words reach its foot
+    const clear = film ? top + fh * 0.8 : top + fh;
+    const across = b.left < left + fw - 1 && b.right > left + 1;
+    if (across && b.top + 10 < clear - 1) out.push(`the band (top ${Math.round(b.top)}) covers the card (clear to ${Math.round(clear)})`);
+    if (top + fh > vh + 1 || left < -1 || left + fw > vw + 1) out.push('the film or picture leaves the screen');
+  }
+  for (const x of el.querySelectorAll('.short-band .short-btn, .short-band .share-go, .short-band .short-title, .short-band .short-by')) {
+    const r = R(x);
+    if (r.width && (r.left < -1 || r.right > vw + 1 || r.top < -1 || r.bottom > vh + 1)) out.push(`${x.className} off the screen`);
+    if (x.scrollWidth > x.clientWidth + 1 && !x.matches('.short-btn, .share-go')) out.push(`${x.className} spills sideways`);
+  }
+  const btns = [...el.querySelectorAll('.short-band .short-actions > *')].map((x) => (x.querySelector('summary') || x)).map(R).filter((r) => r.width);
+  for (let i = 0; i < btns.length; i++) for (let j = i + 1; j < btns.length; j++) {
+    const a = btns[i], c = btns[j];
+    if (a.left < c.right - 1 && c.left < a.right - 1 && a.top < c.bottom - 1 && c.top < a.bottom - 1) out.push('two buttons overlap');
+  }
+  const t = el.querySelector('.short-band .short-title'), k = el.querySelector('.short-band .short-kicker');
+  if (t && k && R(k).width) { const tr = R(t); for (const r of btns) if (r.bottom > tr.top + 1 && r.top < tr.bottom - 1 && r.right > tr.left && r.left < tr.right) out.push('a button sits on the title'); }
+  const back = document.querySelector('.stream-back'), sel = document.querySelector('.stream-filter');
+  if (back && sel) { const a = R(back), c = R(sel); if (a.right > c.left + 1 && a.bottom > c.top) out.push('the head overlaps itself'); if (c.right > vw + 1) out.push('the filter leaves the screen'); }
+  return out;
+}"""
+
+
+def shorts_sweep(pw: Playwright, base: str) -> int:
+    """The Shorts stream on an iPhone in WebKit and in Chromium, tall and short, a phone on its side and a desktop:
+    for every Short, the band at its foot (words and buttons) never covers a word of the card (a film's first four
+    fifths, a picture's whole height), nothing leaves the screen, no two buttons overlap, the head fits."""
+    problems: list[str] = []
+    if not (ROOT / "shorts" / "index.html").exists():
+        return 0
+    configs = [
+        ("webkit", pw.devices["iPhone 15 Pro"], "iPhone 15 Pro"),
+        ("webkit", {"viewport": {"width": 390, "height": 664}, "is_mobile": True, "has_touch": True}, "390x664"),
+        ("chromium", {"viewport": {"width": 390, "height": 844}}, "390x844"),
+        ("chromium", {"viewport": {"width": 375, "height": 667}}, "375x667"),
+        ("webkit", {"viewport": {"width": 844, "height": 390}}, "844x390"),
+        ("chromium", {"viewport": {"width": 1280, "height": 900}}, "1280x900"),
+        ("chromium", {"viewport": {"width": 768, "height": 1024}}, "768x1024"),
+    ]
+    for engine, device, name in configs:
+        browser = getattr(pw, engine).launch()
+        ctx = browser.new_context(**device)
+        page = ctx.new_page()
+        page.set_default_timeout(15000)
+        try:
+            page.goto(base + "/shorts/", wait_until="load")
+            page.wait_for_timeout(300)
+            for k in range(page.locator(".stream .short").count()):
+                el = page.locator(".stream .short").nth(k)
+                el.evaluate("(e) => e.scrollIntoView({block: 'start'})")
+                page.wait_for_timeout(250)
+                key = el.get_attribute("data-key")
+                problems += [f"shorts {engine} {name} {key}: {p}" for p in el.evaluate(SHORTS_PROBE)]
+        except PlaywrightError as error:
+            problems.append(f"shorts {engine} {name}: stuck at {stuck(error)}: {str(error).splitlines()[0][:160]}")
+        ctx.close()
+        browser.close()
+    for problem in problems:
+        sys.stdout.write(problem + "\n")
+    sys.stdout.write(f"shorts: the band clear of every card, {len(problems)} problems\n")
+    return len(problems)
+
+
+def nav_line_sweep(pw: Playwright, base: str) -> int:
+    """The sections stay one line at every width in the four languages (ruling 163 of heinzel-media): every visible
+    link of the navigation on one row, none past the screen's edge."""
+    problems: list[str] = []
+    browser = pw.chromium.launch()
+    page = browser.new_page()
+    for lang in ("", "/de", "/fr", "/zh"):
+        for width in (320, 360, 375, 390, 430, 600, 768, 860, 1024, 1280):
+            page.set_viewport_size({"width": width, "height": 800})
+            page.goto(f"{base}{lang}/about/", wait_until="load")
+            r = page.evaluate("""() => { const as = [...document.querySelectorAll('.sitenav a')].filter((a) => a.offsetParent);
+              const c = as.map((a) => { const r = a.getBoundingClientRect(); return (r.top + r.bottom) / 2; });
+              return {spread: Math.max(...c) - Math.min(...c), right: Math.max(...as.map((a) => a.getBoundingClientRect().right)), vw: innerWidth}; }""")
+            if r["spread"] > 6:
+                problems.append(f"nav {lang or '/en'} {width}px: the sections take more than one line")
+            if r["right"] > r["vw"] + 0.5:
+                problems.append(f"nav {lang or '/en'} {width}px: a section runs past the edge")
+    browser.close()
+    for problem in problems:
+        sys.stdout.write(problem + "\n")
+    sys.stdout.write(f"nav: one line at every width, {len(problems)} problems\n")
+    return len(problems)
+
+
 def serve() -> tuple[http.server.ThreadingHTTPServer, str]:
     """Serve the repository root on a free local port."""
     handler = functools.partial(Quiet, directory=str(ROOT))
@@ -2025,6 +2123,8 @@ def main() -> int:
                 errors += listen_sweep(pw, base)
             if not (args.only or args.listen or args.quick):
                 errors += front_sweep(pw, base)
+            if not (args.only or args.listen):
+                errors += shorts_sweep(pw, base) + nav_line_sweep(pw, base)
             if not args.listen:
                 errors += bar_sweep(pw, base, urls if not args.quick else urls[:12])
             if not args.listen:

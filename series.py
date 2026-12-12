@@ -55,8 +55,8 @@ T = {
     "elsewhere": "Also posted on",
     "follow": "Follow",
     "subscribe": "Subscribe",
-    "feed": "Feed of these Shorts",
-    "all_feed": "Feed of all Shorts",
+    "feed": "RSS of these Shorts",
+    "all_feed": "RSS of all Shorts",
     "back_series": "All items of",
     "back_index": "All series",
     "previous": "Previous",
@@ -672,6 +672,7 @@ def short(o: Out, s: Series, i: Item, eager: bool) -> str:
   {backdrop}
   <div class="short-frame">
     <div class="short-media">{media}</div>
+    <div class="short-band">
     <div class="short-info">
       <p class="short-kicker"><a class="short-series" href="/shorts/?series={s.slug}" data-series="{s.slug}" title="{e(T["only"])}">{e(s.title)}</a> · {e(item_label(i))}</p>
       <h2 class="short-title"><a href="{i.path}">{e(i.title)}</a></h2>
@@ -693,6 +694,7 @@ def short(o: Out, s: Series, i: Item, eager: bool) -> str:
           <p class="short-sheet-more"><a href="{s.path}">{e(T["back_series"])} {e(s.title)} →</a></p>
         </div>
       </details>
+    </div>
     </div>
   </div>
 </article>"""
