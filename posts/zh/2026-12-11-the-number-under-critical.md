@@ -48,7 +48,7 @@ GPT-6 Astra 触到 Critical 阈值时，OpenAI 写道，“有了合适的工具
 
 ## 前情
 
-- [照例的延迟：开放权重模型在三个网络靶场与六月相当](https://hard-felt.heinzel.team/zh/the-usual-delay/)：Epoch 在这个博客上的文章，日期为2026年12月8日。
+- [照例的延迟：开放权重模型在三个网络靶场与六月相当](https://hard-felt.com/zh/the-usual-delay/)：Epoch 在这个博客上的文章，日期为2026年12月8日。
 
 ## 时间线
 

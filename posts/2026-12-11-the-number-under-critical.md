@@ -89,7 +89,7 @@ percent.[[1]][[2]]
 
 ## Previously
 
-- [The usual delay: open weights comparable to June on three ranges](https://hard-felt.heinzel.team/the-usual-delay/):
+- [The usual delay: open weights comparable to June on three ranges](https://hard-felt.com/the-usual-delay/):
   Epoch's article on this blog, dated 8 December 2026.
 
 ## On the timeline

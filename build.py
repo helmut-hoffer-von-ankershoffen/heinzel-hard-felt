@@ -34,7 +34,7 @@ import updated
 
 ROOT = Path(__file__).resolve().parent
 POSTS = ROOT / "posts"
-SITE = "https://hard-felt.heinzel.team"
+SITE = "https://hard-felt.com"
 TITLE = "Hard Felt"
 BAND = "https://latent-heinzels.heinzel.team"
 SOFTWARE = "https://heinzel.team"
@@ -2914,7 +2914,7 @@ def main() -> None:
     finish(rests)
     write_doom_data()
     write("/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
-    write("/CNAME", "hard-felt.heinzel.team\n")
+    write("/CNAME", "hard-felt.com\n")
     write("/.nojekyll", "")
     used = sorted({t for p in posts for t in p.tags})
     sys.stdout.write(

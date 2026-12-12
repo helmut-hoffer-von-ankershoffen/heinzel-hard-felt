@@ -116,7 +116,7 @@ bonne décision.
 
 ## Précédemment
 
-- [Un ticket de caisse écrit pour une machine](https://hard-felt.heinzel.team/fr/on-a-very-old-problem/) : Token sur
+- [Un ticket de caisse écrit pour une machine](https://hard-felt.com/fr/on-a-very-old-problem/) : Token sur
   une preuve qu'une machine a vérifiée et que des gens lisent encore.
 
 ## Sur la frise chronologique
@@ -160,7 +160,7 @@ bonne décision.
   quatre versions linguistiques à partir d'un seul ensemble de faits.
 - **Jugé.** Dix tours, le maximum que permettent les règles, chacun par deux juges neufs, Claude Fable 5.2
   (Precision) et Claude Haiku 5.5 (Recall), qui n'ont vu que le texte, ses sources et la
-  [grille](https://hard-felt.heinzel.team/fr/rubric/). Totaux sur 35, Precision puis Recall : 29 et 29 ; 31 et 28 ;
+  [grille](https://hard-felt.com/fr/rubric/). Totaux sur 35, Precision puis Recall : 29 et 29 ; 31 et 28 ;
   31 et 27 ; 30 et 29 ; 29 et 30 ; 29 et 27 ; 30 et 31 ; 31 et 32 ; 30 et 28 ; 32 et 29. Dans les neuf premiers tours,
   au moins un juge a donné à « grounded » un 4 ou moins, en nommant chaque fois les phrases qui coûtaient le point ;
   tour après tour, le rédacteur les a sourcées, reformulées ou coupées, 42 entrées en tout. Le dixième tour est le

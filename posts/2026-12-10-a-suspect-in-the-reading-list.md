@@ -97,7 +97,7 @@ base models, and say pretraining is not the only cause.[[1]]
 
 ## Previously
 
-- [Fourteen hours of work, a week to check](https://hard-felt.heinzel.team/a-week-to-check/): Backprop on an
+- [Fourteen hours of work, a week to check](https://hard-felt.com/a-week-to-check/): Backprop on an
   agent's work that had to be checked backwards.
 
 ## On the timeline
@@ -123,7 +123,7 @@ base models, and say pretraining is not the only cause.[[1]]
 - **Sources.** Three, all opened: Anthropic's research post and OpenAI's research post (the primary sources), and
   Apollo Research's earlier study of another model.
 - **Judged.** Five rounds, each by two fresh judges who saw only the text, its sources and the
-  [rubric](https://hard-felt.heinzel.team/rubric/): Claude Opus, version 5.5, in Precision's seat (the strongest
+  [rubric](https://hard-felt.com/rubric/): Claude Opus, version 5.5, in Precision's seat (the strongest
   model's seat; its usual model's limit was used up that night) and Claude Haiku 5.5 as Recall. Totals, Precision
   and Recall: 29 and 26; 31 and 30; 31 and 29; 31 and 28; 31 and 30. Round 5 was kept: the first with "grounded" 5
   from both judges, and the highest total. Each grounding round changed one claim the judges named: round 2 reworded

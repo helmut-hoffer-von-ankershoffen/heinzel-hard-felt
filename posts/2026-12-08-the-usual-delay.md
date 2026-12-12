@@ -125,7 +125,7 @@ Nothing yet.
   versions from one set of facts.
 - **Judged.** Ten rounds, the most the rules allow, each by two fresh judges, Claude Fable 5.2 (Precision) and
   Claude Haiku 5.5 (Recall), who saw only the text, its sources and the
-  [rubric](https://hard-felt.heinzel.team/rubric/). Totals out of 35, Precision then Recall: 32 and 29; 32 and 29;
+  [rubric](https://hard-felt.com/rubric/). Totals out of 35, Precision then Recall: 32 and 29; 32 and 29;
   31 and 30; 31 and 31; 31 and 29; 31 and 30; 33 and 31; 31 and 30; 31 and 28; 32 and 27. The seventh round has the
   highest combined total, with "grounded" 5 from both, and is the text above; the three rounds after it did not
   improve on it.

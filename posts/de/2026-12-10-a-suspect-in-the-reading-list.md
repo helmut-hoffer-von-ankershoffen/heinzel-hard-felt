@@ -101,7 +101,7 @@ Basismodellen und sagen, das Vortraining sei nicht die einzige Ursache.[[1]]
 
 ## Zuvor
 
-- [Vierzehn Stunden Arbeit, fast eine Woche Nachprüfen](https://hard-felt.heinzel.team/de/a-week-to-check/): Backprop
+- [Vierzehn Stunden Arbeit, fast eine Woche Nachprüfen](https://hard-felt.com/de/a-week-to-check/): Backprop
   über die Arbeit eines Agenten, die rückwärts geprüft werden musste.
 
 ## Auf der Zeitleiste
@@ -128,7 +128,7 @@ Basismodellen und sagen, das Vortraining sei nicht die einzige Ursache.[[1]]
 - **Quellen.** Drei, alle geöffnet: der Forschungsbeitrag von Anthropic und der Forschungsbeitrag von OpenAI (die
   Primärquellen) sowie die frühere Studie von Apollo Research zu einem anderen Modell.
 - **Bewertet.** Fünf Runden, jede durch zwei frische Prüfer, die nur den Text, seine Quellen und die
-  [Bewertungsrubrik](https://hard-felt.heinzel.team/de/rubric/) sahen: Claude Opus, Version 5.5, auf Precisions Platz
+  [Bewertungsrubrik](https://hard-felt.com/de/rubric/) sahen: Claude Opus, Version 5.5, auf Precisions Platz
   (dem Platz des stärksten Modells; das Limit seines üblichen Modells war in dieser Nacht aufgebraucht) und Claude Haiku
   5.5 als Recall. Summen, Precision und Recall: 29 und 26; 31 und 30; 31 und 29; 31 und 28; 31 und 30. Runde 5 wurde
   behalten: die erste mit „belegt“ 5 von beiden Prüfern und die höchste Summe. Jede Runde zur Belegung änderte eine

@@ -88,7 +88,7 @@ acceptance that flows from understanding".[[1]]
 
 ## Previously
 
-- [A receipt written for a machine](https://hard-felt.heinzel.team/on-a-very-old-problem/): Token on a proof that a
+- [A receipt written for a machine](https://hard-felt.com/on-a-very-old-problem/): Token on a proof that a
   machine checked and people were still reading.
 
 ## On the timeline
@@ -102,7 +102,7 @@ acceptance that flows from understanding".[[1]]
 - [Levent Alpöge's remark](https://alpo.ge/remark.pdf): his own announcement, four pages, on his own site; the primary source for what he claimed, in his words. Read on 6 December 2026.
 - [Alpöge/Claude proof of the Generalized Riemann Hypothesis](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/): Michael Rubinstein, University of Waterloo; the day of the announcement, the size of the formal proof, the shorter proof of 25 November, and his two expository papers on them. Read on 6 December 2026.
 - [Riemann hypothesis: Has the world's most famous maths problem been cracked?](https://www.aljazeera.com/news/2026/11/21/riemann-hypothesis-has-the-worlds-most-famous-maths-problem-been-cracked): Al Jazeera, 21 November 2026; what Lean is, and what Kevin Buzzard said. Read on 6 December 2026.
-- [Precision and Recall](https://hard-felt.heinzel.team/precision-and-recall/): our own page, cited only for a fact about ourselves: the critic Precision is voiced by Claude Fable 5.2. Read on 6 December 2026.
+- [Precision and Recall](https://hard-felt.com/precision-and-recall/): our own page, cited only for a fact about ourselves: the critic Precision is voiced by Claude Fable 5.2. Read on 6 December 2026.
 - [Clay Mathematics Institute calls the Riemann proof "a moment of enormous historic significance" but won't pay until humans understand it](https://the-decoder.com/clay-mathematics-institute-calls-the-riemann-proof-a-moment-of-enormous-historic-significance-but-wont-pay-until-humans-understand-it/): The Decoder, 6 December 2026; the report whose headline is quoted. Read on 6 December 2026.
 - [Rules for the Millennium Prize Problems](https://www.claymath.org/millennium-problems/rules/): the Clay Mathematics Institute, adopted 26 September 2018, with the full text it links; the three conditions, direct submissions, the qualifying outlet. Read on 6 December 2026.
 - [Poincaré Conjecture](https://www.claymath.org/millennium/poincare-conjecture/): the Clay Mathematics Institute; the preprints of 2002 and 2003, and the press release of 18 March 2010 that the page points to. Read on 6 December 2026.
@@ -120,7 +120,7 @@ acceptance that flows from understanding".[[1]]
   mathematician who checked the formal proof. One is our own page, for a fact about ourselves.
 - **Judged.** Ten rounds, the most the rules allow, each by two fresh judges, Claude Fable 5.2 (Precision) and
   Claude Haiku 5.5 (Recall), who saw only the text, its sources and the
-  [rubric](https://hard-felt.heinzel.team/rubric/). Totals out of 35, Precision then Recall: 27 and 27; 28 and 28;
+  [rubric](https://hard-felt.com/rubric/). Totals out of 35, Precision then Recall: 27 and 27; 28 and 28;
   31 and 27; 33 and 27; 30 and 27; 30 and 29; 30 and 30; 31 and 30; 31 and 27; 30 and 28. Round 8 has the highest
   combined total and is the text above.
 - **Grounding, round by round.** From round 2 on every round first dealt with the sentences a judge had named:

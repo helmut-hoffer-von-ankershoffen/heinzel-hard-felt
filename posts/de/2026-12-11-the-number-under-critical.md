@@ -90,7 +90,7 @@ Prozent stieg.[[1]][[2]]
 
 ## Zuvor
 
-- [Die übliche Verzögerung: offene Gewichte wie im Juni auf drei Ranges](https://hard-felt.heinzel.team/de/the-usual-delay/):
+- [Die übliche Verzögerung: offene Gewichte wie im Juni auf drei Ranges](https://hard-felt.com/de/the-usual-delay/):
   Epochs Beitrag in diesem Blog, vom 8. Dezember 2026.
 
 ## Auf der Zeitleiste

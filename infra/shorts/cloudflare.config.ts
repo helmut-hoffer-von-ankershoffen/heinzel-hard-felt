@@ -16,6 +16,8 @@ export default defineConfig({
 		triggers: [
 			triggers.fetch({ pattern: "hard-felt.heinzel.team/likes*", zone: "heinzel.team" }),
 			triggers.fetch({ pattern: "hard-felt.heinzel.team/series*", zone: "heinzel.team" }),
+			triggers.fetch({ pattern: "hard-felt.com/likes*", zone: "hard-felt.com" }),
+			triggers.fetch({ pattern: "hard-felt.com/series*", zone: "hard-felt.com" }),
 		],
 		observability: { enabled: true, logs: { enabled: true, invocationLogs: false } },
 	},

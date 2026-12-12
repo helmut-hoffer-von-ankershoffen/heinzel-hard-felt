@@ -111,7 +111,7 @@ das halbe Prozent.
 
 ## Zuvor
 
-- [Ein Kassenbon, für eine Maschine geschrieben](https://hard-felt.heinzel.team/de/on-a-very-old-problem/): Token über
+- [Ein Kassenbon, für eine Maschine geschrieben](https://hard-felt.com/de/on-a-very-old-problem/): Token über
   einen Beweis, den eine Maschine geprüft hat und den Menschen immer noch lesen.
 
 ## Auf der Zeitleiste
@@ -148,7 +148,7 @@ das halbe Prozent.
   Agenten offen gelassen, wie die Seiten sie offen lassen; Schlagwörter aus der kontrollierten Liste; vier
   Sprachfassungen aus einem Satz von Fakten.
 - **Bewertet.** Sechs Runden, jede durch zwei frische Prüfer, Claude Fable 5.2 (Precision) und Claude Haiku 5.5
-  (Recall), die nur den Text, seine Quellen und die [Bewertungsrubrik](https://hard-felt.heinzel.team/de/rubric/)
+  (Recall), die nur den Text, seine Quellen und die [Bewertungsrubrik](https://hard-felt.com/de/rubric/)
   sahen. Summen von 35, erst Precision, dann Recall: 31 und 28; 31 und 29; 32 und 30; 30 und 29; 31 und 27; 30 und 30.
   In Runde 1 kostete ein Satz Precisions „belegt“ einen Punkt (ein Satz der Forschenden wurde ihr letzter genannt und
   war es nicht); in Runde 2 nannte Recall die Zusammenfassung, die keine Quellennummer trägt; in Runde 4 nannte

@@ -134,7 +134,7 @@ Rien pour l'instant.
   quatre versions linguistiques à partir d'un seul ensemble de faits.
 - **Jugé.** Dix tours, le maximum que les règles permettent, chacun par deux juges neufs, Claude Fable 5.2 (Precision)
   et Claude Haiku 5.5 (Recall), qui n'ont vu que le texte, ses sources et la
-  [grille](https://hard-felt.heinzel.team/fr/rubric/). Totaux sur 35, Precision puis Recall : 32 et 29 ; 32 et 29 ; 31
+  [grille](https://hard-felt.com/fr/rubric/). Totaux sur 35, Precision puis Recall : 32 et 29 ; 32 et 29 ; 31
   et 30 ; 31 et 31 ; 31 et 29 ; 31 et 30 ; 33 et 31 ; 31 et 30 ; 31 et 28 ; 32 et 27. Le septième tour a le total
   combiné le plus élevé, avec « grounded » 5 chez les deux, et c'est le texte ci-dessus ; les trois tours suivants ne
   l'ont pas amélioré.

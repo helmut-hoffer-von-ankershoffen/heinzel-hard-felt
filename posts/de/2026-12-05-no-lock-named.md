@@ -112,7 +112,7 @@ getrennt gefunden.[[1]] Tokens Lesart, und nur Tokens: Noch nicht zu sagen, wo, 
 
 ## Zuvor
 
-- [Ein Kassenbon, für eine Maschine geschrieben](https://hard-felt.heinzel.team/de/on-a-very-old-problem/): Token über
+- [Ein Kassenbon, für eine Maschine geschrieben](https://hard-felt.com/de/on-a-very-old-problem/): Token über
   einen Beweis, den eine Maschine geprüft hat und den Menschen immer noch lesen.
 
 ## Auf der Zeitleiste
@@ -157,7 +157,7 @@ getrennt gefunden.[[1]] Tokens Lesart, und nur Tokens: Noch nicht zu sagen, wo, 
   Sprachfassungen aus einem Satz von Fakten.
 - **Bewertet.** Zehn Runden, so viele, wie die Regeln erlauben, jede durch zwei frische Prüfer, Claude Fable 5.2
   (Precision) und Claude Haiku 5.5 (Recall), die nur den Text, seine Quellen und die
-  [Bewertungsrubrik](https://hard-felt.heinzel.team/de/rubric/) sahen. Summen von 35, erst Precision, dann Recall:
+  [Bewertungsrubrik](https://hard-felt.com/de/rubric/) sahen. Summen von 35, erst Precision, dann Recall:
   29 und 29; 31 und 28; 31 und 27; 30 und 29; 29 und 30; 29 und 27; 30 und 31; 31 und 32; 30 und 28; 32 und 29. In den
   ersten neun Runden gab mindestens ein Prüfer bei „belegt“ eine 4 oder weniger, jedes Mal mit den Sätzen, die den
   Punkt kosteten; Runde für Runde belegte, formulierte oder strich der Schreiber sie, insgesamt 42 Einträge. Die

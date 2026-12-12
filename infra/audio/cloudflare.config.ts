@@ -12,7 +12,10 @@ export default defineConfig({
 		env: {
 			AUDIO: bindings.r2({ name: "hard-felt-audio" }),
 		},
-		triggers: [triggers.fetch({ pattern: "hard-felt.heinzel.team/audio/*", zone: "heinzel.team" })],
+		triggers: [
+			triggers.fetch({ pattern: "hard-felt.heinzel.team/audio/*", zone: "heinzel.team" }),
+			triggers.fetch({ pattern: "hard-felt.com/audio/*", zone: "hard-felt.com" }),
+		],
 		observability: { enabled: true, logs: { enabled: true, invocationLogs: false } },
 	},
 });

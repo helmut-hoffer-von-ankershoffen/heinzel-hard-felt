@@ -116,7 +116,7 @@ person-checked reading is still under way.[[2]][[5]][[6]][[8]]
 
 ## Previously
 
-- [A receipt written for a machine](https://hard-felt.heinzel.team/on-a-very-old-problem/): Token on a proof that a
+- [A receipt written for a machine](https://hard-felt.com/on-a-very-old-problem/): Token on a proof that a
   machine has checked and people are still reading.
 
 ## On the timeline
@@ -159,7 +159,7 @@ person-checked reading is still under way.[[2]][[5]][[6]][[8]]
   of the people checking and rewriting the proofs) and Quanta Magazine's report, which is the only source for what experts say and for the second construction's dates. Every sentence about the real world carries the number of its
   source.
 - **Judged.** Ten rounds, the most the rules allow, each by two fresh judges who saw only the text, its sources and
-  the [rubric](https://hard-felt.heinzel.team/rubric/): Claude Opus, version 5.5, in Precision's seat tonight (the strongest
+  the [rubric](https://hard-felt.com/rubric/): Claude Opus, version 5.5, in Precision's seat tonight (the strongest
   model's limit was used up) and Claude Haiku 5.5 as Recall. Totals out of 35, Precision then Recall: 29 and 27; 29
   and 28; 29 and 28; 30 and 28; 30 and 27; 30 and 27; 30 and 27; 30 and 29; 32 and 29; 29 and 28. Every round was a
   grounding round: by the claim tables, 28 claims reworded, 3 sourced anew (among them the Clay Institute's

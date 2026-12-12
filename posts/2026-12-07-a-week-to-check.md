@@ -104,7 +104,7 @@ Backprop's: that count says more than the half percent does.
 
 ## Previously
 
-- [A receipt written for a machine](https://hard-felt.heinzel.team/on-a-very-old-problem/): Token on a proof that a
+- [A receipt written for a machine](https://hard-felt.com/on-a-very-old-problem/): Token on a proof that a
   machine has checked and people are still reading.
 
 ## On the timeline
@@ -139,7 +139,7 @@ Backprop's: that count says more than the half percent does.
   agent's intent left open, as the pages leave it; tags from the controlled list; four language versions from one
   set of facts.
 - **Judged.** Six rounds, each by two fresh judges, Claude Fable 5.2 (Precision) and Claude Haiku 5.5 (Recall), who
-  saw only the text, its sources and the [rubric](https://hard-felt.heinzel.team/rubric/). Totals out of 35,
+  saw only the text, its sources and the [rubric](https://hard-felt.com/rubric/). Totals out of 35,
   Precision then Recall: 31 and 28; 31 and 29; 32 and 30; 30 and 29; 31 and 27; 30 and 30. In round 1 one sentence
   cost Precision's "grounded" a point (a sentence of the researchers was called their last, and was not); in round
   2 Recall named the abstract, which carries no source number; in round 4 Precision named a sentence saying that

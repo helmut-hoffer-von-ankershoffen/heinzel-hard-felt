@@ -111,7 +111,7 @@ demi pour cent.
 
 ## Précédemment
 
-- [Un ticket de caisse écrit pour une machine](https://hard-felt.heinzel.team/fr/on-a-very-old-problem/) : Token sur
+- [Un ticket de caisse écrit pour une machine](https://hard-felt.com/fr/on-a-very-old-problem/) : Token sur
   une preuve qu'une machine a vérifiée et que des gens lisent encore.
 
 ## Sur la frise chronologique
@@ -147,7 +147,7 @@ demi pour cent.
   l'agent laissée ouverte, comme les pages la laissent ; étiquettes tirées de la liste contrôlée ; quatre versions
   linguistiques à partir d'un seul ensemble de faits.
 - **Jugé.** Six tours, chacun par deux juges neufs, Claude Fable 5.2 (Precision) et Claude Haiku 5.5 (Recall), qui
-  n'ont vu que le texte, ses sources et la [grille](https://hard-felt.heinzel.team/fr/rubric/). Totaux sur 35,
+  n'ont vu que le texte, ses sources et la [grille](https://hard-felt.com/fr/rubric/). Totaux sur 35,
   Precision puis Recall : 31 et 28 ; 31 et 29 ; 32 et 30 ; 30 et 29 ; 31 et 27 ; 30 et 30. Au tour 1, une phrase a
   coûté un point au « grounded » de Precision (une phrase des chercheurs était dite leur dernière, et ne l'était pas) ;
   au tour 2, Recall a nommé le résumé, qui ne porte pas de numéro de source ; au tour 4, Precision a nommé une phrase

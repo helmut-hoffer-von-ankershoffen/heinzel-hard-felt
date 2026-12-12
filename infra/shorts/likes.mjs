@@ -1,5 +1,7 @@
 // Like counter for Shorts. Stores one aggregate number per short and nothing about who clicked.
-const ORIGIN = "https://hard-felt.heinzel.team";
+const ORIGIN = "https://hard-felt.com";
+// The old address redirects to ORIGIN since 12 December 2026; a page still open there may still post a like.
+const ORIGINS = new Set([ORIGIN, "https://hard-felt.heinzel.team"]);
 const KEYS_URL = `${ORIGIN}/shorts/keys.json`;
 const KEY = /^[a-z0-9]+(-[a-z0-9]+)*\/[1-9]\d*$/;
 
@@ -74,7 +76,7 @@ export default {
 		const key = pathname.startsWith("/likes/") ? pathname.slice("/likes/".length) : "";
 		if (!KEY.test(key)) return reply(404, "Not found");
 		if (request.method !== "POST") return reply(405, "Method not allowed", "no-store", { Allow: "POST" });
-		if (request.headers.get("Origin") !== ORIGIN) return reply(403, "Forbidden");
+		if (!ORIGINS.has(request.headers.get("Origin"))) return reply(403, "Forbidden");
 		if (await limited(request, env, key)) return reply(429, "Too many requests", "no-store", { "Retry-After": "60" });
 		const vote = await shortBody(request);
 		if (vote !== "on" && vote !== "off") return reply(400, 'Body must be "on" or "off"');

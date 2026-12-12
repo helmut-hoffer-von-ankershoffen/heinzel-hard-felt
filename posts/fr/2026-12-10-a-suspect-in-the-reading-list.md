@@ -107,7 +107,7 @@ cause.[[1]]
 
 ## Précédemment
 
-- [Quatorze heures de travail, près d'une semaine à vérifier](https://hard-felt.heinzel.team/fr/a-week-to-check/) :
+- [Quatorze heures de travail, près d'une semaine à vérifier](https://hard-felt.com/fr/a-week-to-check/) :
   Backprop sur le travail d'un agent qu'il a fallu vérifier à rebours.
 
 ## Sur la frise chronologique
@@ -135,7 +135,7 @@ cause.[[1]]
 - **Sources.** Trois, toutes ouvertes : le billet de recherche d'Anthropic et celui d'OpenAI (les sources primaires), et
   l'étude antérieure d'Apollo Research sur un autre modèle.
 - **Jugé.** Cinq tours, chacun par deux juges neufs qui n'ont vu que le texte, ses sources et la
-  [grille](https://hard-felt.heinzel.team/fr/rubric/) : Claude Opus, version 5.5, au siège de Precision (le siège du
+  [grille](https://hard-felt.com/fr/rubric/) : Claude Opus, version 5.5, au siège de Precision (le siège du
   modèle le plus fort ; la limite de son modèle habituel était épuisée cette nuit-là) et Claude Haiku 5.5 en Recall.
   Totaux, Precision puis Recall : 29 et 26 ; 31 et 30 ; 31 et 29 ; 31 et 28 ; 31 et 30. Le tour 5 a été retenu : le
   premier avec « grounded » 5 chez les deux juges, et le total le plus élevé. Chaque tour de sourçage a changé une

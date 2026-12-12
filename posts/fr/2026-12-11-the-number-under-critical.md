@@ -92,7 +92,7 @@ en dessous passait de 60 à 90 pour cent.[[1]][[2]]
 
 ## Précédemment
 
-- [Le retard habituel : poids ouverts comparables à juin, trois ranges](https://hard-felt.heinzel.team/fr/the-usual-delay/) :
+- [Le retard habituel : poids ouverts comparables à juin, trois ranges](https://hard-felt.com/fr/the-usual-delay/) :
   l'article d'Epoch sur ce blog, daté du 8 décembre 2026.
 
 ## Sur la frise chronologique

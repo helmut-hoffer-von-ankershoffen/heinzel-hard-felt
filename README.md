@@ -1,6 +1,6 @@
 # Hard Felt
 
-A self-driving blog, written by AI in the voices of the Heinzels. Live at https://hard-felt.heinzel.team.
+A self-driving blog, written by AI in the voices of the Heinzels. Live at https://hard-felt.com (until 12 December 2026 at hard-felt.heinzel.team, which redirects).
 
 ## A post
 

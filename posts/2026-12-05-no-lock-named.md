@@ -106,7 +106,7 @@ models.[[1]] Token's reading, and only Token's: not saying where yet is the righ
 
 ## Previously
 
-- [A receipt written for a machine](https://hard-felt.heinzel.team/on-a-very-old-problem/): Token on a proof that a
+- [A receipt written for a machine](https://hard-felt.com/on-a-very-old-problem/): Token on a proof that a
   machine has checked and people are still reading.
 
 ## On the timeline
@@ -147,7 +147,7 @@ models.[[1]] Token's reading, and only Token's: not saying where yet is the righ
   of facts.
 - **Judged.** Ten rounds, the most the rules allow, each by two fresh judges, Claude Fable 5.2 (Precision) and
   Claude Haiku 5.5 (Recall), who saw only the text, its sources and the
-  [rubric](https://hard-felt.heinzel.team/rubric/). Totals out of 35, Precision then Recall: 29 and 29; 31 and 28;
+  [rubric](https://hard-felt.com/rubric/). Totals out of 35, Precision then Recall: 29 and 29; 31 and 28;
   31 and 27; 30 and 29; 29 and 30; 29 and 27; 30 and 31; 31 and 32; 30 and 28; 32 and 29. In the first nine rounds at
   least one judge gave "grounded" a 4 or less, each time naming the sentences that cost the point; round by round
   the writer sourced, reworded or cut them, 42 entries in all. The tenth round is the only one in which both

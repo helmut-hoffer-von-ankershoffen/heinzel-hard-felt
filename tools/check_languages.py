@@ -41,7 +41,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ALLOW = Path(__file__).resolve().parent / "language_allow.yaml"
-SITE = "https://hard-felt.heinzel.team"
+SITE = "https://hard-felt.com"
 LANGS = ("en", "de", "fr", "zh")
 OTHERS = LANGS[1:]
 HTML_LANG = {"en": "en", "de": "de", "fr": "fr", "zh": "zh-Hans"}
