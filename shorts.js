@@ -286,15 +286,49 @@
     else if (d > 0) stream.querySelector(".stream-end").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+  // Sideways: through a Short's pictures first, past the first or last one to the Short before or after.
   function page(d) {
     var row = current && current.querySelector(".short-pages");
-    if (row) row.scrollBy({ left: d * row.clientWidth, behavior: "smooth" });
+    if (row) {
+      var w = Math.max(row.clientWidth, 1);
+      var k = Math.round(row.scrollLeft / w) + d;
+      if (k >= 0 && k < row.children.length) { row.scrollTo({ left: k * w, behavior: "smooth" }); return; }
+    }
+    go(d);
   }
+
+  // A sideways swipe does what the arrow keys do. Between a Short's pictures the browser scrolls by itself; only a
+  // swipe that starts on the first or last one (or a Short without pictures to page) moves to another Short.
+  var swipe = null;
+  stream.addEventListener("touchstart", function (ev) {
+    swipe = null;
+    var p = ev.touches[0];
+    // Not from the screen's edge (the browser's own back and forward) and not on the sheet, a panel or a control.
+    if (ev.touches.length !== 1 || p.clientX < 24 || p.clientX > window.innerWidth - 24) return;
+    if (ev.target.closest(".short-sheet, .share-fallback, .stream-end, a, button, summary, input, select, textarea")) return;
+    var row = ev.target.closest(".short-pages");
+    swipe = { x: p.clientX, y: p.clientY, back: true, on: true };
+    if (row) {
+      swipe.back = row.scrollLeft <= 1;
+      swipe.on = row.scrollLeft >= row.scrollWidth - row.clientWidth - 1;
+    }
+  }, { passive: true });
+  stream.addEventListener("touchcancel", function () { swipe = null; }, { passive: true });
+  stream.addEventListener("touchend", function (ev) {
+    if (!swipe || ev.touches.length) return;
+    var dx = ev.changedTouches[0].clientX - swipe.x;
+    var dy = ev.changedTouches[0].clientY - swipe.y;
+    var d = dx < 0 ? 1 : -1;
+    if (Math.abs(dx) >= 60 && Math.abs(dx) > 1.5 * Math.abs(dy) && (d > 0 ? swipe.on : swipe.back)) go(d);
+    swipe = null;
+  }, { passive: true });
 
   document.addEventListener("keydown", function (ev) {
     if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
     var t = ev.target.tagName;
-    if (t === "INPUT" || t === "TEXTAREA" || t === "SELECT") return;
+    if (t === "INPUT" || t === "TEXTAREA" || t === "SELECT" || ev.target.isContentEditable) return;
+    if (ev.target.closest && ev.target.closest("dialog")) return; // the player's sheet has its own keys
+    if (ev.shiftKey && /^Arrow/.test(ev.key)) return;
     if ((ev.key === "Enter" || ev.key === " ") && blocked() && !ev.target.closest("a, button, summary")) {
       setSound(true); ev.preventDefault(); return;
     }

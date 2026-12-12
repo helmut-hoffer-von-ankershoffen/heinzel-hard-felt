@@ -10,6 +10,9 @@ fallback. Likes: one aggregate count per Short at `/likes` (read only, JSON), no
 file, `data/series.json`, written by the renderer in the private repository. Without that file nothing is built.
 A working example with placeholder media: `tools/fixtures/series/series.json`.
 
+In the stream Down/Up, Right/Left and a sideways swipe move to the next and previous Short; on a Short with several
+pictures Right/Left and the swipe go through them first.
+
 ## Guards the build keeps
 
 - Only items with `"approved": true` (the owner's yes) are built; a series with no approved item is left out.
