@@ -1,0 +1,167 @@
+// Our own counting of articles and Shorts. No third-party code. Sent in batches to /stats (same site): the page, what
+// happened and the page's language. No cookie, nothing about the reader. Only after Accept on the consent banner does
+// a random ID, kept in this browser for at most 13 months, go along, so that returning visitors can be counted;
+// declining or withdrawing deletes it here and on the server. Nothing is counted with Do Not Track or Global Privacy
+// Control, or from an automated browser. The privacy notice says all this: change both together.
+(function () {
+  "use strict";
+  var CONSENT = "hardfelt-analytics";
+  var VISITOR = "hardfelt-visitor";
+  var KEPT_DAYS = 390;
+  if (!navigator.sendBeacon) return;
+  var counted = !navigator.webdriver && !navigator.globalPrivacyControl
+    && navigator.doNotTrack !== "1" && window.doNotTrack !== "1";
+  var queue = [];
+  var queued = null; // the ID the waiting events go with
+  var timer = 0;
+
+  function read(key) {
+    try { return localStorage.getItem(key); } catch (err) { return null; }
+  }
+
+  function kept() {
+    try { return JSON.parse(read(VISITOR)); } catch (err) { return null; }
+  }
+
+  function uuid() {
+    if (crypto.randomUUID) return crypto.randomUUID();
+    return "10000000-1000-4000-8000-100000000000".replace(/[018]/g, function (c) {
+      return (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16);
+    });
+  }
+
+  // The ID, made on the first count after Accept; null without consent or storage.
+  function visitor() {
+    if (read(CONSENT) !== "allow-2") return null;
+    var v = kept();
+    if (v && v.id && (Date.now() - Date.parse(v.since)) / 86400000 < KEPT_DAYS) return v.id;
+    v = { id: uuid(), since: new Date().toISOString().slice(0, 10) };
+    try { localStorage.setItem(VISITOR, JSON.stringify(v)); } catch (err) { return null; }
+    return v.id;
+  }
+
+  // Without consent, or past its age, the ID goes: here and, on withdrawal, on the server.
+  function tidy() {
+    var v = kept();
+    if (!v) return;
+    var allowed = read(CONSENT) === "allow-2";
+    if (allowed && (Date.now() - Date.parse(v.since)) / 86400000 < KEPT_DAYS) return;
+    if (!allowed) {
+      queued = null;
+      navigator.sendBeacon("/stats", JSON.stringify({ v: 1, forget: v.id }));
+    }
+    try { localStorage.removeItem(VISITOR); } catch (err) { /* nothing to remove */ }
+  }
+
+  function send() {
+    clearTimeout(timer);
+    timer = 0;
+    var lang = (document.documentElement.lang || "en").slice(0, 2);
+    while (queue.length) {
+      var body = { v: 1, lang: lang, events: queue.splice(0, 10) };
+      if (queued && read(CONSENT) === "allow-2") body.vid = queued;
+      navigator.sendBeacon("/stats", JSON.stringify(body));
+    }
+  }
+
+  function note(key, metric) {
+    if (!counted || !key) return;
+    var id = visitor();
+    if (id !== queued) { send(); queued = id; }
+    queue.push([key, metric]);
+    if (queue.length >= 8 || document.visibilityState === "hidden") send();
+    else if (!timer) timer = setTimeout(send, 10000);
+  }
+
+  window.hfStats = { note: note, flush: send };
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") send(); });
+  window.addEventListener("pagehide", send);
+  document.addEventListener("hardfelt:consent", tidy);
+  window.addEventListener("storage", function (ev) { if (ev.key === CONSENT || ev.key === null) tidy(); });
+  tidy();
+
+  // --- Audio: the article read aloud, wherever it is played (listen.js tells). ---
+  document.addEventListener("hardfelt:audio", function (ev) {
+    var d = ev.detail || {};
+    if (d.kind !== "article" || (d.what !== "play" && d.what !== "complete")) return;
+    note("post/" + String(d.id).split("/")[1], "audio_" + d.what);
+  });
+
+  // --- Shares: any element with data-share="<target>" on a page or block with data-article="<slug>". ---
+  document.addEventListener("click", function (ev) {
+    var button = ev.target.closest && ev.target.closest("[data-share]");
+    if (!button) return;
+    var owner = button.closest("[data-article]") || document.querySelector("article[data-article]");
+    if (owner) note("post/" + owner.getAttribute("data-article"), "share_" + button.getAttribute("data-share"));
+  }, true);
+
+  // --- The article on this page: seen, how far read, how long. ---
+  var article = document.querySelector("article.post[data-article]");
+  if (!article) return;
+  var key = "post/" + article.getAttribute("data-article");
+  var text = article.querySelector(".post-body") || article;
+  var ms = 0;
+  var since = 0;
+  var seen = false;
+  var over = false;
+  var depth = 0;
+  var finished = false;
+  var wait = 0;
+  var due = 0;
+
+  function spent() {
+    return ms + (since ? performance.now() - since : 0);
+  }
+
+  function view() {
+    if (seen) return;
+    seen = true;
+    note(key, "view");
+  }
+
+  function scrolled() {
+    if (over || document.visibilityState !== "visible") return;
+    var box = text.getBoundingClientRect();
+    if (!box.height) return;
+    var share = (window.innerHeight - box.top) / box.height;
+    [25, 50, 75].forEach(function (mark) {
+      if (depth < mark && share * 100 >= mark && window.scrollY > 0) { view(); depth = mark; note(key, "read_" + mark); }
+    });
+    if (finished || share < 0.98) return;
+    // The end in view counts as finished only after 15 seconds on the page: a flick to the foot is not reading.
+    clearTimeout(wait);
+    if (spent() >= 15000) { finished = true; view(); note(key, "finished"); }
+    else wait = setTimeout(scrolled, 15000 - spent() + 50);
+  }
+
+  function resume() {
+    if (over || since || document.visibilityState !== "visible") return;
+    since = performance.now();
+    if (!seen) setTimeout(function () { if (!over && spent() >= 500) view(); }, 520);
+    scrolled();
+  }
+
+  // The visit ends when the page is hidden or left; under half a second it was never looked at.
+  function leave() {
+    if (over) return;
+    ms = spent();
+    since = 0;
+    if (!seen && ms < 500) return;
+    view();
+    over = true;
+    var s = ms / 1000;
+    note(key, "time_" + (s < 15 ? "0-15" : s < 60 ? "15-60" : s < 180 ? "60-180" : s < 300 ? "180-300" : "300+"));
+    send();
+  }
+
+  window.addEventListener("scroll", function () {
+    if (due) return;
+    due = setTimeout(function () { due = 0; scrolled(); }, 200);
+  }, { passive: true });
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") resume();
+    else leave();
+  });
+  window.addEventListener("pagehide", leave);
+  resume();
+})();

@@ -1,4 +1,5 @@
-// Google Analytics 4, as on the band site, and only after a visitor allows it. Before that, and after Decline, nothing goes to Google.
+// The consent banner, and Google Analytics 4 as on the band site, only after a visitor allows it. Before that, and after
+// Decline, nothing goes to Google. The same Accept covers our own visitor ID (stats.js).
 // The privacy notice names what is kept here and the cookies Google sets: change both together.
 (() => {
   const ID = "G-EL18RTQ5GY";
@@ -18,7 +19,9 @@
   function read() {
     try {
       const kept = localStorage.getItem(KEY);
-      choice = kept === "allow" || kept === "decline" ? kept : null;
+      // "allow-2": Google Analytics and our own visitor ID (stats.js). The older "allow" knew only Google, so it is
+      // asked again.
+      choice = kept === "allow-2" || kept === "decline" ? kept : null;
     } catch {
       // Without storage a choice lasts for this page and the question comes back on the next one.
     }
@@ -102,7 +105,7 @@
   }
 
   function apply() {
-    if (choice === "allow") {
+    if (choice === "allow-2") {
       load();
     } else {
       window[`ga-disable-${ID}`] = true;
@@ -113,7 +116,8 @@
         return;
       }
     }
-    if (panel) panel.dataset.choice = choice || "none";
+    if (panel) panel.dataset.choice = choice === "allow-2" ? "allow" : choice || "none";
+    document.dispatchEvent(new CustomEvent("hardfelt:consent"));
     ask(choice === null);
   }
 
@@ -130,7 +134,7 @@
   const AUDIO = { play: "audio_play", half: "audio_progress", complete: "audio_complete" };
   document.addEventListener("hardfelt:audio", event => {
     const d = event.detail || {};
-    if (choice !== "allow" || !loaded || !window.gtag || !AUDIO[d.what]) return;
+    if (choice !== "allow-2" || !loaded || !window.gtag || !AUDIO[d.what]) return;
     window.gtag("event", AUDIO[d.what], {
       audio_id: String(d.id || ""), audio_kind: String(d.kind || ""), audio_lang: String(d.lang || ""),
       audio_seconds: Number(d.seconds) || 0, ...(d.what === "half" ? { audio_percent: 50 } : {})
@@ -138,12 +142,12 @@
   });
 
   banner.querySelector(".consent-decline").addEventListener("click", () => decide("decline"));
-  banner.querySelector(".consent-allow").addEventListener("click", () => decide("allow"));
+  banner.querySelector(".consent-allow").addEventListener("click", () => decide("allow-2"));
 
   // Withdrawing takes one press there, as allowing does.
   function bindPanel() {
     panel?.querySelector(".consent-withdraw").addEventListener("click", () => decide("decline"));
-    panel?.querySelector(".consent-accept").addEventListener("click", () => decide("allow"));
+    panel?.querySelector(".consent-accept").addEventListener("click", () => decide("allow-2"));
   }
   bindPanel();
 

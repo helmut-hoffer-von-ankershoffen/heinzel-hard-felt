@@ -91,7 +91,8 @@ The entries come from the team's researched event files. **The daily routine add
    `.github/workflows/languages.yml` then builds again and fails when the built files are not the committed ones,
    a link is broken or the languages differ. A change to anything a reader sees is made in all four languages.
 
-The rubric the judges score by is `rubric.md`. No cookies, no trackers, no external fonts; the only scripts are our own (`theme.js`, `timeline.js` and the
+The rubric the judges score by is `rubric.md`. No cookies, no third-party trackers before Accept, no external fonts; our own counting is `stats.js` with
+`infra/shorts/`. The only scripts are our own (`theme.js`, `timeline.js`, `stats.js` and the
 analytics that loads only after consent).
 
 ## Translations

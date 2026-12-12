@@ -97,4 +97,4 @@ Articles can also arrive by email, through Substack. The newsletter is written b
 The articles are free to share with credit, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Pictures
 taken from the band site are not: all rights reserved.
 
-Made with human creativity and AI. No cookies and no tracking unless you allow it; see the [privacy notice](/privacy/).
+Made with human creativity and AI. No cookies, and nothing follows you from day to day unless you allow it; see the [privacy notice](/privacy/).

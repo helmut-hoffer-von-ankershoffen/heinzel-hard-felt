@@ -7,6 +7,8 @@
 // button is a mail link.
 // Likes: one count per Short on /likes (an aggregate number, nothing about the reader); whether I liked a Short is
 // kept only in this browser (localStorage). No cookie.
+// Daily totals (stats.js sends them): how often a Short was shown, how long it stayed, whether its film was played to
+// the end and again, sound switched off and on, shares, likes.
 // Stream: one Short per screen, snap; a film in view plays with sound. Where the browser refuses sound without a
 // tap, the film does not run silently: its poster shows with a big play button, and one tap (or Enter, Space) plays it
 // with sound. The sound button or a tap on the film mutes, for this visit only. One film at a time.
@@ -42,7 +44,7 @@
       setTimeout(function () { button.textContent = label; }, 2000);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(function () { done(button.dataset.done); },
+      navigator.clipboard.writeText(url).then(function () { done(button.dataset.done); noteShare(button, "copy"); },
         function () { done(button.dataset.failed); });
       return;
     }
@@ -56,16 +58,30 @@
     try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
     field.remove();
     done(ok ? button.dataset.done : button.dataset.failed);
+    if (ok) noteShare(button, "copy");
   }
+
+  var sharing = false; // the system sheet may hide the page: the visit goes on
 
   function share(box) {
     var data = { title: box.dataset.title, text: box.dataset.text, url: box.dataset.url };
     var file = files[box.dataset.image];
     if (file && navigator.canShare && navigator.canShare({ files: [file] })) data.files = [file];
-    navigator.share(data).catch(function (err) {
+    sharing = true;
+    navigator.share(data).then(function () { sharing = false; noteShare(box, "native"); }, function (err) {
+      sharing = false;
       if (err && err.name === "AbortError") return; // the reader closed the sheet
       fallback(box);
     });
+  }
+
+  function note(key, metric) {
+    if (window.hfStats) window.hfStats.note(key, metric);
+  }
+
+  function noteShare(box, target) {
+    var el = box.closest(".short");
+    if (el) note(el.dataset.key, "share_" + target);
   }
 
   // --- Likes ---
@@ -91,6 +107,7 @@
     if (on) liked[key] = 1; else delete liked[key];
     try { localStorage.setItem(LIKED, JSON.stringify(liked)); } catch (err) { /* private mode: not kept */ }
     counts[key] = Math.max((counts[key] || 0) + (on ? 1 : -1), 0);
+    note(key, on ? "like" : "unlike");
     showLike(button);
     if (window.fetch) {
       fetch("/likes/" + key, { method: "POST", body: on ? "on" : "off", credentials: "omit" })
@@ -129,6 +146,8 @@
     }
     var button = ev.target.closest(".share-copy");
     if (button) { copy(button); return; }
+    var sent = ev.target.closest(".share-fallback a");
+    if (sent) { noteShare(sent, /^sms:/.test(sent.href) ? "messages" : "email"); return; }
     var heart = ev.target.closest(".short-like");
     if (heart) { like(heart); return; }
     if (ev.target.closest(".short-play")) { setSound(true); return; }
@@ -201,6 +220,7 @@
   }
 
   function setSound(on) {
+    if (visit && on !== sound) note(visit.key, on ? "sound_on" : "sound_off");
     sound = on;
     [].forEach.call(document.querySelectorAll(".short-sound"), function (b) { b.setAttribute("aria-pressed", String(on)); });
     unlock();
@@ -218,8 +238,75 @@
     return shorts.filter(function (el) { return !el.hidden; });
   }
 
+  // --- One visit: from a Short coming into view until another does, or the page is hidden or left. ---
+  var visit = null;
+
+  function viewed(v) {
+    if (v.viewed) return;
+    v.viewed = true;
+    note(v.key, "view");
+  }
+
+  function resume() {
+    if (!visit || visit.since || document.visibilityState !== "visible") return;
+    var v = visit;
+    v.since = performance.now();
+    if (!v.viewed) v.timer = setTimeout(function () { viewed(v); }, Math.max(500 - v.ms, 0));
+  }
+
+  function pause() {
+    if (!visit || !visit.since) return;
+    visit.ms += performance.now() - visit.since;
+    visit.since = 0;
+    clearTimeout(visit.timer);
+  }
+
+  // Under half a second is a scroll passing by: not counted.
+  function leave() {
+    if (!visit) return;
+    pause();
+    if (visit.viewed || visit.ms >= 500) {
+      viewed(visit);
+      var s = visit.ms / 1000;
+      note(visit.key, "watch_" + (s < 5 ? "0-5" : s < 15 ? "5-15" : s < 30 ? "15-30" : s < 60 ? "30-60" : "60+"));
+    }
+    visit = null;
+  }
+
+  function arrive(el) {
+    leave();
+    var film = el.querySelector(".short-film");
+    visit = { key: el.dataset.key, el: el, ms: 0, since: 0, viewed: false, timer: 0, at: film ? film.currentTime : 0, loops: 0 };
+    resume();
+  }
+
+  // Films loop, so "ended" never fires: the time jumping back to the start is one full pass.
+  function watched(ev) {
+    var v = ev.target;
+    if (!visit || !visit.el.contains(v)) return;
+    var t = v.currentTime;
+    if (v.duration && visit.at - t > v.duration / 2) {
+      note(visit.key, visit.loops ? "repeat" : "complete");
+      visit.loops += 1;
+    }
+    visit.at = t;
+  }
+  [].forEach.call(stream.querySelectorAll(".short-film"), function (v) { v.addEventListener("timeupdate", watched); });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") { resume(); return; }
+    if (sharing) return;
+    if (visit && (visit.viewed || visit.ms + (visit.since ? performance.now() - visit.since : 0) >= 500)) leave();
+    else pause();
+  });
+  window.addEventListener("pagehide", function () {
+    leave();
+    if (window.hfStats) window.hfStats.flush();
+  });
+
   function enter(el) {
     if (current === el) return;
+    arrive(el);
     current = el;
     shorts.forEach(function (x) {
       var v = x.querySelector(".short-film");

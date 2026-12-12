@@ -1,27 +1,89 @@
-# Shorts likes
+# Shorts likes and the site's own counting
 
-The Worker `hard-felt-shorts` counts likes on Shorts. It stores only one aggregate count per short, in the D1
-database `hard-felt-shorts`: `likes(key TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0)`, with `key` as
-`<slug>/<n>`. No cookies, no accounts, nothing about the reader. The connecting address is hashed together with the
-key for the rate limiter (30 requests per 60 s) and is never stored or logged.
+The Worker `hard-felt-shorts` counts likes on Shorts and, for Shorts and articles, daily totals, daily unique
+visitors and, with consent, returning visitors. Database: D1 `hard-felt-shorts`
+(`eac05f5b-168a-441f-8d8e-7301c5268be2`), tables and views in `schema.sql`. Nothing about a reader is stored, no IP
+address ever. The privacy notice (`pages/legal/*/privacy.html`, section 6c) says what is counted: change both
+together.
 
-## Endpoints
+## Routes (all public)
 
 | Request | Answer |
 | --- | --- |
 | `GET /likes` | `{"version":1,"likes":{"<slug>/<n>":3}}`, cached 60 s |
 | `POST /likes/<slug>/<n>`, body `on` or `off` | `{"key":"<slug>/<n>","likes":N}`; never below 0 |
+| `POST /stats` | 204. Write only: **there is no public read of the statistics** |
 
-A POST needs `Origin: https://hard-felt.heinzel.team` (else 403) and a key listed in
-`https://hard-felt.heinzel.team/shorts/keys.json`, a JSON array of `"slug/n"` strings (else 404, also while the
-file is missing). The list is cached for up to 300 s.
+A POST needs `Origin: https://hard-felt.com` (or the old host), else 403. 30 requests per 60 s per address and
+route (the address only feeds a hash for the limiter), else 429.
+
+`POST /stats` body, at most 2 KB and 10 events:
+`{"v":1,"lang":"en","vid":"<uuid, only after Accept>","events":[["<key>","<metric>"]]}`, or on withdrawal
+`{"v":1,"forget":"<uuid>"}`. Keys: `<series>/<n>` (listed in `/shorts/keys.json`) and `post/<slug>` (listed in
+`/stats-keys.json`); others are dropped. Requests with `DNT: 1`, `Sec-GPC: 1` or a bot's user agent are answered
+and not counted. The browser side is `stats.js` (and `shorts.js` for a Short's visit); it sends nothing with Do Not
+Track, Global Privacy Control or an automated browser.
+
+Articles' share buttons are counted when they carry `data-share="<target>"` inside an element with
+`data-article="<slug>"` (or on an article page). Targets: native, copy, email, messages, whatsapp, telegram,
+signal, x, linkedin, facebook, bluesky, mastodon, threads, reddit, hackernews, wechat, weibo, other.
+
+## Reading (the owner's tools)
+
+With the owner's Cloudflare sign-in (`npx cf auth whoami`, or wrangler). Each row's column `json` is one object:
+
+```sh
+cf d1 query eac05f5b-168a-441f-8d8e-7301c5268be2 --sql "SELECT json FROM report_shorts   WHERE day BETWEEN '2026-12-01' AND '2026-12-31' ORDER BY day, key, lang"
+cf d1 query eac05f5b-168a-441f-8d8e-7301c5268be2 --sql "SELECT json FROM report_articles WHERE day BETWEEN '2026-12-01' AND '2026-12-31' ORDER BY day, key, lang"
+cf d1 query eac05f5b-168a-441f-8d8e-7301c5268be2 --sql "SELECT json FROM report_visitors WHERE day BETWEEN '2026-12-01' AND '2026-12-31' ORDER BY day, key"
+```
+
+`cf` prints `[{"results":[{"json":"{...}"}],"success":true,"meta":{...}}]`. The report is
+`{"version":1,"timezone":"Europe/Berlin","shorts":[...],"articles":[...],"visitors":[...]}`:
+
+```jsonc
+// shorts: one per day, Short and page language
+{"day":"2026-12-12","key":"defined/1","lang":"en","views":12,"shares":1,"share_targets":{"copy":1},
+ "sound_off":2,"sound_on":0,"completes":5,"repeats":2,"skips":3,
+ "watch":{"0-5":3,"5-15":4,"15-30":3,"30-60":2,"60+":0},"likes":1,"unlikes":0}
+// articles: one per day, article and page language
+{"day":"2026-12-12","key":"post/the-usual-delay","slug":"the-usual-delay","lang":"de","views":9,
+ "read":{"25":7,"50":5,"75":4},"finished":3,
+ "time":{"0-15":2,"15-60":2,"60-180":3,"180-300":1,"300+":1},
+ "audio_plays":2,"audio_completes":1,"shares":1,"share_targets":{"whatsapp":1}}
+// visitors: one per day and page, and one with key "*" for the whole of the counted pages
+{"day":"2026-12-12","key":"*","visitors":40,"consented":9,"returning":4,"repeat_views":6}
+```
+
+All numbers are per day, not cumulative (the cumulative like count is `GET /likes`). `share_targets` is `{}` when
+nothing was shared. Days are Europe/Berlin and start on 12 December 2026.
+
+| Field | Meaning |
+| --- | --- |
+| `views` | times a Short or article was looked at for at least 0.5 s |
+| `watch`, `time` | visits by how long they lasted, seconds, lower bound included; a visit ends at the next Short, or when the page is hidden or left |
+| `skips` | Shorts left in under 5 s (equals `watch["0-5"]`) |
+| `completes`, `repeats` | visits in which the film played to its end; further full passes in the same visit |
+| `read` | visits that scrolled to 25, 50, 75 % of the text |
+| `finished` | end of the text in view after at least 15 s on the page |
+| `shares`, `share_targets` | Shorts: a share that went through (sheet finished, link copied, mail or message link used). Articles: presses of a share button, by its target (`native` opens the system sheet) |
+| `audio_plays`, `audio_completes` | the article read aloud, started and finished, wherever it was played (not the whole episode) |
+| `visitors` | different visitors that day, everyone, without cookies (IP and browser hashed with that day's salt); not additive across days or pages |
+| `consented` | of them, visitors with an ID (after Accept) |
+| `returning` | consented visitors seen on an earlier day (for a page: on that page) |
+| `repeat_views` | views by a consented visitor of a page they had viewed before |
+
+Returning and repeat figures cover consented visitors only; put them beside `consented`, not `visitors`.
+
+## Retention
+
+Totals: kept. Daily hashes and salt: deleted by the hourly trigger after the day ends (D1 Time Travel keeps restore
+copies for up to 30 days). Visitor ID rows: hashed ID, page, first and last day; deleted 395 days after the first
+visit, and on withdrawal.
 
 ## Deploy
 
-From this directory: `npm ci && npx cf deploy`. The table was created once:
+From this directory: `npm ci && npx cf deploy`. Schema (repeatable):
+`npx cf d1 query eac05f5b-168a-441f-8d8e-7301c5268be2 --sql="$(cat schema.sql)"`.
 
-```sh
-cf d1 query eac05f5b-168a-441f-8d8e-7301c5268be2 --sql "CREATE TABLE IF NOT EXISTS likes (key TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAULT 0)"
-```
-
-Read-only check: `curl -s https://hard-felt.heinzel.team/likes`
+Read-only check: `curl -s https://hard-felt.com/likes`

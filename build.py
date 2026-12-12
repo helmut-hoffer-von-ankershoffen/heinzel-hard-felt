@@ -745,6 +745,7 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
 <script src="/theme.js?v={file_version("theme.js")}"></script>
 <script src="/analytics.js?v={file_version("analytics.js")}" defer></script>
 <script src="/listen.js?v={file_version("listen.js")}" defer></script>
+<script src="/stats.js?v={file_version("stats.js")}" defer></script>
 </head>
 <body>
 {FELT_DEFS}
@@ -1998,7 +1999,7 @@ def post_page(ctx: Ctx, p: Post) -> str:
 </details>"""
     body = f"""{masthead(ctx, rest, home=False)}
 <main id="main">
-<article class="post">
+<article class="post" data-article="{p.slug}">
   <header class="post-head">
     <h1 class="post-title">{esc(v.title)}</h1>
     <p class="byline">{author_link(ctx, p, v.author, marks(p), beside_otto=True)}</p>
@@ -2960,6 +2961,7 @@ def main() -> None:
         write(f"{pre}/feed.xml", feed(ctx, posts))
     link_timeline(posts)
     write("/timeline.json", timeline.as_json(TIMELINE, SITE))
+    write("/stats-keys.json", json.dumps([f"post/{p.slug}" for p in posts]) + "\n")  # what stats may count
     write("/updated.json", updated.as_json(stamps(), SITE))
     write("/usage.json", meter.as_json(USAGE, SITE))
     write("/404.html", not_found(Ctx(lang="en", t=chrome["en"], tags=vocabulary)))

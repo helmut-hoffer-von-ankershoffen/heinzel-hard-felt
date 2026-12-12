@@ -1,8 +1,11 @@
-// Like counter for Shorts. Stores one aggregate number per short and nothing about who clicked.
+// Like counter for Shorts (one aggregate number per short, nothing about who clicked) and the daily totals (stats.mjs).
+import { collect, purge } from "./stats.mjs";
+
 const ORIGIN = "https://hard-felt.com";
 // The old address redirects to ORIGIN since 12 December 2026; a page still open there may still post a like.
 const ORIGINS = new Set([ORIGIN, "https://hard-felt.heinzel.team"]);
 const KEYS_URL = `${ORIGIN}/shorts/keys.json`;
+const ARTICLE_KEYS_URL = `${ORIGIN}/stats-keys.json`;
 const KEY = /^[a-z0-9]+(-[a-z0-9]+)*\/[1-9]\d*$/;
 
 function reply(status, body, cache = "no-store", extra = {}) {
@@ -35,16 +38,19 @@ async function shortBody(request) {
 	}
 }
 
-async function published(key) {
+async function listed(url) {
 	try {
-		const response = await fetch(KEYS_URL, { cf: { cacheTtl: 300, cacheEverything: true } });
-		if (!response.ok) return false;
+		const response = await fetch(url, { cf: { cacheTtl: 300, cacheEverything: true } });
+		if (!response.ok) return [];
 		const keys = await response.json();
-		return Array.isArray(keys) && keys.includes(key);
+		return Array.isArray(keys) ? keys : [];
 	} catch {
-		return false;
+		return [];
 	}
 }
+
+// What can be counted: the published Shorts and articles.
+const countable = async () => new Set((await Promise.all([listed(KEYS_URL), listed(ARTICLE_KEYS_URL)])).flat());
 
 // The address only feeds a hash for the rate limiter; it is never stored or logged.
 async function limited(request, env, key) {
@@ -55,6 +61,10 @@ async function limited(request, env, key) {
 }
 
 export default {
+	async scheduled(event, env) {
+		await purge(env);
+	},
+
 	async fetch(request, env) {
 		const { pathname, search } = new URL(request.url);
 
@@ -64,6 +74,12 @@ export default {
 				status: 301,
 				headers: { Location: `${ORIGIN}/shorts${pathname.slice("/series".length) || "/"}${search}`, "Cache-Control": "public, max-age=86400" },
 			});
+		}
+
+		if (pathname === "/stats") {
+			if (request.method !== "POST") return reply(405, "Method not allowed", "no-store", { Allow: "POST" });
+			if (!ORIGINS.has(request.headers.get("Origin"))) return reply(403, "Forbidden");
+			return collect(request, env, { reply, limited, keys: countable });
 		}
 
 		if (pathname === "/likes") {
@@ -80,7 +96,7 @@ export default {
 		if (await limited(request, env, key)) return reply(429, "Too many requests", "no-store", { "Retry-After": "60" });
 		const vote = await shortBody(request);
 		if (vote !== "on" && vote !== "off") return reply(400, 'Body must be "on" or "off"');
-		if (!(await published(key))) return reply(404, "Not found");
+		if (!(await listed(KEYS_URL)).includes(key)) return reply(404, "Not found");
 
 		const statement =
 			vote === "on"

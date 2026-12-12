@@ -104,5 +104,5 @@ Les articles peuvent aussi arriver par e-mail, via Substack. La lettre est écri
 Les articles se partagent librement, en citant leur source, sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 Les images reprises du site du groupe n'en relèvent pas : tous droits réservés.
 
-Créé avec la créativité humaine et l'IA. Pas de cookies et pas de traqueurs, sauf si vous l'autorisez ; voir la
+Créé avec la créativité humaine et l'IA. Pas de cookies, et rien ne vous suit d'un jour à l'autre, sauf si vous l'autorisez ; voir la
 [politique de confidentialité](/fr/privacy/).
