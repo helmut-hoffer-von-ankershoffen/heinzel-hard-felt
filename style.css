@@ -1821,6 +1821,19 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
   .sitenav.more-left.more-right { -webkit-mask: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); mask: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
 }
 @media (max-width: 499px) { .sitebar { padding-inline: 10px; } }
+/* The narrow phones: the names in lower case (capitals are a fifth wider, more in Firefox), so the line holds all of
+   them without scrolling, with room to spare for another engine's wider letters. */
+@media (max-width: 429px) {
+  .sitebar { padding-inline: 8px; }
+  .sitenav { column-gap: 6px; margin-left: -8px; padding-left: 8px; }
+  .sitenav a, .sitenav a:nth-last-child(2) { text-transform: none; font-size: clamp(9px, 2.7vw, 11.5px); }
+  .sitenav a.nav-home:first-child { margin: 0 -12px; }
+  .nav-mark { width: 20px; height: 20px; }
+}
+/* 320 to 359: no room for the mark beside six names; the wordmark above is the way home */
+@media (max-width: 359px) {
+  .sitenav a.nav-home:first-child { display: none; }
+}
 @media (max-width: 599px) and (min-height: 521px) { :root { --topbar-h: 44px; } }
 .sitenav a[href$="/worry-or-sweep/"], .sitenav a[href$="/worry-or-sweep/"]::after { text-transform: none; }
 /* The Follow column (owner, 12 December 2026): Instagram, YouTube, Threads once it exists, the newsletter, RSS; each

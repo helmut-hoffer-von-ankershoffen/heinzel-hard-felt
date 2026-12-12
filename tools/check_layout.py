@@ -1565,7 +1565,7 @@ BAR = """(mobile) => {
     if (short ? top >= 0 : top !== 0) out.push((short ? 'short window: the bar should scroll away, top ' : 'the bar left the top: ') + top);
   }
   if (innerWidth < 600 && innerHeight > 520 && bar.getBoundingClientRect().height < 43.5) out.push('the stuck navigation is under 44px: ' + bar.getBoundingClientRect().height);
-  if (innerWidth < 600 && innerHeight > 520) {
+  if (innerWidth >= 360 && innerWidth < 600 && innerHeight > 520) {
     const home = document.querySelector('.nav-home'), nav = document.querySelector('.sitenav');
     const hr = home && home.getBoundingClientRect();
     if (!hr || hr.width < 43.5 || hr.height < 43.5) out.push('the mark at the left of the stuck navigation is not a 44px target');
@@ -1583,7 +1583,7 @@ BAR = """(mobile) => {
   const link = [...document.querySelectorAll('.sitenav a')].find(a => a.offsetWidth);
   const mark = link && link.querySelector('.nav-mark');
   const text = mark && mark.offsetWidth ? mark.getBoundingClientRect().left : link ? link.getBoundingClientRect().left + parseFloat(getComputedStyle(link).paddingLeft) : 99;
-  if (document.querySelector('.sitenav').scrollLeft === 0 && text < 9.5) out.push('the navigation is flush with the left edge: ' + Math.round(text));
+  if (document.querySelector('.sitenav').scrollLeft === 0 && text < 7.5) out.push('the navigation is flush with the left edge: ' + Math.round(text));
   const hello = document.querySelector('.greeting');
   if (hello && hello.getBoundingClientRect().height > 40) out.push('the greeting is not one line: ' + hello.getBoundingClientRect().height);
   if (hello && hello.scrollWidth > hello.clientWidth + 1) out.push('the greeting is cut off');
@@ -2066,7 +2066,7 @@ def shorts_sweep(pw: Playwright, base: str) -> int:
 
 def nav_line_sweep(pw: Playwright, base: str) -> int:
     """The sections are ONE line at every width in the four languages, never a second row (the owner, 12 December
-    2026), with the same gap between any two; where they do not fit, the line scrolls with the page in view in sight."""
+    2026), with the same gap between any two; it fits without scrolling down to 320px, with room to spare from 375px for another engine's wider letters."""
     problems: list[str] = []
     browser = pw.chromium.launch()
     page = browser.new_page()
@@ -2089,13 +2089,14 @@ def nav_line_sweep(pw: Playwright, base: str) -> int:
                 ruler.letterSpacing = s.letterSpacing === 'normal' ? '0px' : s.letterSpacing;
                 return a.getBoundingClientRect().width - ruler.measureText(word).width; });
               const n = nav.getBoundingClientRect(), on = nav.querySelector('[aria-current="page"]').getBoundingClientRect();
+              const rows = new Set(boxes.map((b) => Math.round(b.top))).size;
               return {slack: Math.max(...slack.map(Math.abs)), n: as.length, spread: Math.max(...mid) - Math.min(...mid), min: Math.min(...gaps), max: Math.max(...gaps),
                       listen: as.some((a) => a.getAttribute('href').endsWith('/listen/')),
                       scrolls: nav.scrollWidth > nav.clientWidth + 1, scroller: getComputedStyle(nav).overflowX === 'auto',
                       seen: on.left >= n.left - 1 && on.right <= n.right + 1,
                       right: n.right, page: document.documentElement.scrollWidth, vw: innerWidth}; }""")
             where = f"nav {lang or '/en'} {width}px"
-            if r["n"] != 7 or not r["listen"]:
+            if r["n"] != (6 if width < 360 else 7) or not r["listen"]:
                 problems.append(f"{where}: {r['n']} links, Listen {r['listen']}")
             if r["spread"] > 6:
                 problems.append(f"{where}: the sections take more than one line")
@@ -2103,7 +2104,7 @@ def nav_line_sweep(pw: Playwright, base: str) -> int:
                 problems.append(f"{where}: unequal or crowded gaps, {r['min']:.1f} to {r['max']:.1f}px")
             if r["slack"] > 2.5:
                 problems.append(f"{where}: an underline is {r['slack']:.1f}px off its words")
-            if r["scrolls"] and (width >= 390 or not r["scroller"]):
+            if r["scrolls"] or (width >= 375 and width < 700 and r["min"] < 9):
                 problems.append(f"{where}: the line does not fit")
             if not r["seen"]:
                 problems.append(f"{where}: the page in view is out of sight")
