@@ -392,7 +392,10 @@ class Out:
     def url(self, src: str) -> str:
         """The site path of a media file; copied on first use."""
         if src not in self.media:
-            target = f"/series/media/{src.replace('/', '-')}"
+            # the content's hash in the name: a replaced file gets a new address, past every cache
+            digest = hashlib.sha256((self.data.base / src).read_bytes()).hexdigest()[:8]
+            path = Path(src.replace("/", "-"))
+            target = f"/series/media/{path.stem}-{digest}{path.suffix}"
             self.media[src] = target
         return self.media[src]
 
