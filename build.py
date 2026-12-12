@@ -509,6 +509,7 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
     purpose = f'<p class="purpose"><strong>{esc(t["purpose_1"])}</strong> {esc(t["purpose_2"])}</p>' if home else ""
     links = [
         ("/", t["latest"]),
+        ("/shorts/", t["series_link"]),
         ("/worry-or-sweep/", t["worry_title"]),
         ("/timeline/", t["timeline"]),
         ("/listen/", t["listen_title"]),
@@ -518,6 +519,7 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
     current = ' aria-current="page"'
     short = {
         "/": t["nav_s_latest"],
+        "/shorts/": t["series_link"],
         "/worry-or-sweep/": t["nav_s_worry"],
         "/timeline/": t["nav_s_timeline"],
         "/precision-and-recall/": t["nav_s_pr"],
@@ -527,7 +529,10 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
 
     def nav_link(href: str, label: str) -> str:
         home = href == "/"  # on a phone the front page's link is Hard Felt's mark (the name is its aria-label)
-        head = f'<a href="{pre}{href}"{current if href == rest else ""}' + (f' class="nav-home" aria-label="{esc(label)}"' if home else "")
+        on = href == rest or (href == "/shorts/" and rest.startswith("/shorts/"))
+        # the Shorts are English only: every language links the one stream
+        target = f'{href}" hreflang="en' if href == "/shorts/" else f"{pre}{href}"
+        head = f'<a href="{target}"{current if on else ""}' + (f' class="nav-home" aria-label="{esc(label)}"' if home else "")
         if href not in short:
             return f"{head}>{esc(label)}</a>"
         return f'{head} data-short="{esc(short[href])}">{mark if home else ""}<span>{esc(label)}</span></a>'
@@ -547,13 +552,14 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
     <a class="cover" href="{pre}/" tabindex="-1" aria-hidden="true"><picture>
       <source type="image/webp" srcset="/images/cover-600.webp">
       <img src="/images/cover-600.jpg" width="600" height="600" alt=""></picture></a>
-    {doom_teaser(ctx)}
+    {"" if home else doom_teaser(ctx)}
     <div class="mast-text">
       <a class="experiment chip" href="{pre}/about/">{esc(t["experiment"])}</a>
       <{tag} class="masthead-title"><a href="{pre}/">{WORDMARK}</a></{tag}>
       {purpose}
       {f'<div class="hero-row">{hero_listen(ctx)}{doom_chip(ctx)}</div>' if home else ""}
     </div>
+    {f'<div class="mast-side">{series.teaser(sys.modules[__name__], ctx, t["shorts_head"], t["shorts_all"], count=3)}{doom_teaser(ctx)}</div>' if home else ""}
   </div>
 </header>
 </div>
@@ -920,7 +926,6 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
 {lead(ctx, posts[0]) if posts else ""}
 {newsletter_line(ctx)}
 {wos_band(ctx)}
-{series.teaser(sys.modules[__name__], ctx, ctx.t["shorts_head"], ctx.t["shorts_all"])}
 {earlier}
 {teaser}
 <div class="panels">

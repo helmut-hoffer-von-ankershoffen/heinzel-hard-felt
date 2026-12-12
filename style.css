@@ -1648,3 +1648,31 @@ html:not(.stream-on) .stream-app { position: static; }
 .team-shorts-card .team-role a { text-decoration: none; }
 .short-sheet-more a { font-size: 1rem; text-decoration: none; font-family: var(--sans); font-weight: 600; }
 .short-sheet .series-cta, .short-sheet .series-cta a { display: block; text-align: center; }
+
+/* The front page's masthead: the Shorts at its right, p(doom) under them; on a narrow screen both follow the
+   masthead's text, the Shorts first (owner, 12 December 2026). */
+.masthead-home .mast { grid-template-columns: 11.5rem minmax(0, 1fr) minmax(16rem, 21rem); }
+.mast-side { display: grid; gap: 16px; align-self: center; min-width: 0; }
+.mast-side .shorts-teaser { margin: 0; }
+.mast-side .shorts-teaser .frame-head { margin: 0; font: 700 .72rem/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); }
+.mast-side .shorts-all { font-size: .8rem; }
+.mast-side .shorts-row { grid-auto-columns: calc((100% - 20px) / 3); gap: 10px; margin-top: .5em; padding-bottom: 4px; }
+.mast-side .shorts-tile-frame { border-radius: 8px; }
+.mast-side .shorts-tile-label { margin-top: 6px; font-size: .58rem; letter-spacing: .06em; }
+.mast-side .shorts-tile-title { font-size: .8rem; line-height: 1.2; }
+.mast-side .doom-teaser { justify-self: end; }
+@media (max-width: 900px) {
+  .masthead-home .mast { grid-template-columns: 6rem minmax(0, 1fr); }
+  .mast-side { grid-column: 1 / -1; }
+  .mast-side .shorts-row { grid-auto-columns: calc((100% - 20px) / 3.4); margin-right: calc(-1 * var(--gutter-r, 16px)); padding-right: var(--gutter-r, 16px); }
+}
+@media (max-width: 599px) { .mast-side { margin-top: 6px; } }
+
+/* The sections: room between them; Shorts is one of them in every variant */
+.sitenav { gap: 0 14px; }
+@media (max-width: 860px) { .sitenav { gap: 0 8px; } }
+@media (max-width: 599px) {
+  .sitenav { gap: 0 12px; -webkit-mask: linear-gradient(to right, #000 calc(100% - 24px), transparent); mask: linear-gradient(to right, #000 calc(100% - 24px), transparent); padding-right: 24px; }
+  .sitenav a, .sitenav a:nth-last-child(2) { padding-inline: 2px; }
+  .sitenav a:first-child { padding-left: 0; }
+}
