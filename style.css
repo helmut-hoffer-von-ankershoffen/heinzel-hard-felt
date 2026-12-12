@@ -1441,7 +1441,7 @@ html.asking .dock { padding-bottom: 4px; }
 :lang(zh-Hans) .entry-by .entry-author, :lang(zh-Hans) .entry-by .byline { font-variant-caps: normal; }
 
 /* A phone's front page, above the fold: p(doom) as a slim chip beside Otto's tag, the title tucked under the top bar,
-   the navigation in two rows. */
+   the navigation in one line. */
 .doom-chip { display: none; }
 @media (max-width: 599px) {
   .masthead-home .mast .doom-teaser { display: none; }
@@ -1719,18 +1719,6 @@ html:not(.stream-on) .stream-app { position: static; }
 .signer-who { font-style: italic; }
 .about-team { margin-top: 2.4em; }
 .team-card:target { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 6px; }
-/* With Shorts the phone's sections take two short rows rather than scrolling sideways: every link is visible, with
-   room between them */
-@media (max-width: 599px) {
-  .sitenav { flex-wrap: wrap; overflow: visible; -webkit-mask: none; mask: none; padding-right: 0; margin-inline: 0; align-items: center; column-gap: 14px; row-gap: 0; }
-  .sitenav a, .sitenav a:nth-last-child(2) { padding: 9px 2px 8px; }
-  .sitenav a.nav-home:first-child { margin-left: -6px; padding: 4px 6px; }
-}
-@media (max-width: 599px) {
-  .sitenav a.nav-home:first-child { padding: 8px; margin-left: -8px; }
-}
-@media (max-width: 599px) and (min-height: 521px) { :root { --topbar-h: 68px; } }
-
 /* The Shorts stream, one layout for every Short (12 December 2026). The film or picture keeps the top of the frame;
    the words and the four buttons share one band at its foot. A film's bottom fifth is blank by design: the band may
    lie over that blank, never higher, so no word on a card is ever covered (tools/check_layout.py measures it). When
@@ -1809,22 +1797,31 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .post-sub { margin: -.2em 0 .6em; font: italic 400 1.25rem/1.3 var(--serif); color: var(--muted, #6f675a); text-align: center; }
 /* The front page's mark in the phone's line is the way home, never underlined as the page in view */
 @media (max-width: 599px) { .sitenav a.nav-home[aria-current="page"] { box-shadow: none; } }
-/* The sections (owner, 12 December 2026): short names, Listen among them, room between them. From 600 px one line; on
-   a phone, where seven do not fit one line with that room, two rows of three beside the mark; nothing scrolls away. */
-@media (max-width: 599px) {
-  .sitenav { display: grid; grid-template-columns: auto repeat(3, auto); justify-content: space-between; align-items: stretch; column-gap: 12px; overflow: visible; -webkit-mask: none; mask: none; margin-inline: 0; padding-right: 0; }
-  .sitenav a, .sitenav a:nth-last-child(2) { display: inline-flex; align-items: center; min-height: 40px; padding: 0; font-size: clamp(.62rem, 3vw, .72rem); letter-spacing: .05em; white-space: nowrap; }
-  .sitenav a.nav-home:first-child { grid-row: 1 / span 2; align-self: center; min-height: 44px; padding: 8px; margin-left: -8px; }
-  .sitenav a[aria-current="page"] { box-shadow: none; text-decoration: underline 2px; text-underline-offset: 7px; }
-  .sitenav a.nav-home[aria-current="page"] { text-decoration: none; }
+/* The sections are ONE line at every width, never a second row (owner, 12 December 2026), with the same gap between
+   any two: flex, never a grid whose columns take the widest name. Where the names do not fit, the line scrolls
+   sideways (theme.js fades the edge that has more and brings the page in view into sight). */
+.sitenav { flex-wrap: nowrap; min-width: 0; }
+.sitenav a { flex: none; white-space: nowrap; }
+@media (min-width: 700px) {
+  .sitenav { column-gap: clamp(20px, 2.8vw, 36px); }
+  .sitenav a, .sitenav a:nth-last-child(2) { padding-inline: 0; }
 }
-@media (max-width: 340px) { .sitenav { column-gap: 8px; } .sitenav a, .sitenav a:nth-last-child(2) { letter-spacing: .01em; } .sitenav a.nav-home:first-child { padding: 8px 4px; margin-left: -4px; } }
-@media (max-width: 599px) and (min-height: 521px) { :root { --topbar-h: 80px; } }
-@media (min-width: 600px) {
-  .sitenav { flex-wrap: nowrap; column-gap: clamp(14px, 2.8vw, 36px); }
-  .sitenav a, .sitenav a:nth-last-child(2) { padding-inline: 0; white-space: nowrap; }
+@media (max-width: 699px) {
+  .sitebar { flex-wrap: nowrap; }
+  .sitenav { display: flex; flex: 1; flex-wrap: nowrap; justify-content: space-between; align-items: center; column-gap: 8px; width: auto; max-width: none; margin: 0 0 0 -10px; padding: 0 0 0 10px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-mask: none; mask: none; }
+  .sitenav a, .sitenav a:nth-last-child(2) { display: inline-flex; align-items: center; min-height: 44px; padding: 0; font-size: clamp(.54rem, 2.14vw, .72rem); letter-spacing: 0; }
+  /* the mark takes its 24px in the line; its 44px target reaches into the edge and the gap */
+  .sitenav a.nav-home:first-child { justify-content: center; min-width: 44px; margin: 0 -10px; padding: 0; }
+  .sitenav a.nav-home span, .sitenav a.nav-home::after { display: none; content: none; }
+  .nav-mark { display: block; width: 24px; height: 24px; border-radius: 4px; }
+  .sitenav a[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--ink); text-decoration: none; }
+  .sitenav a.nav-home[aria-current="page"] { box-shadow: none; }
+  .sitenav.more-right { -webkit-mask: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+  .sitenav.more-left { -webkit-mask: linear-gradient(to left, #000 calc(100% - 28px), transparent); mask: linear-gradient(to left, #000 calc(100% - 28px), transparent); }
+  .sitenav.more-left.more-right { -webkit-mask: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); mask: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
 }
-@media (min-width: 600px) and (max-width: 860px) { .sitenav a { font-size: clamp(.6rem, 1.5vw, .7rem); letter-spacing: .04em; } }
+@media (max-width: 499px) { .sitebar { padding-inline: 10px; } }
+@media (max-width: 599px) and (min-height: 521px) { :root { --topbar-h: 44px; } }
 .sitenav a[href$="/worry-or-sweep/"], .sitenav a[href$="/worry-or-sweep/"]::after { text-transform: none; }
 /* The Follow column (owner, 12 December 2026): Instagram, YouTube, Threads once it exists, the newsletter, RSS; each
    a logo in the same 24x20 box and its label, centred on one line, the rows as far apart as the other columns' */

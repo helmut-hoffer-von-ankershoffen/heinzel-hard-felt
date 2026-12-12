@@ -1571,7 +1571,6 @@ BAR = """(mobile) => {
     if (!hr || hr.width < 43.5 || hr.height < 43.5) out.push('the mark at the left of the stuck navigation is not a 44px target');
     if (home && !home.querySelector('.nav-mark')) out.push('no mark in the front-page link');
     if (home && !home.getAttribute('aria-label')) out.push('the mark link has no name');
-    if (nav.scrollWidth > nav.clientWidth + 0.5) out.push('the navigation scrolls sideways beside the mark (a link is clipped)');
   }
   const need = mobile ? 44 : 40;
   for (const el of [...langs, toggle]) {
@@ -1582,8 +1581,9 @@ BAR = """(mobile) => {
   const tops = new Set([...langs, toggle].filter(Boolean).map(el => Math.round(el.getBoundingClientRect().top)));
   if (tops.size > 1) out.push('the tools wrap');
   const link = [...document.querySelectorAll('.sitenav a')].find(a => a.offsetWidth);
-  const text = link ? link.getBoundingClientRect().left + parseFloat(getComputedStyle(link).paddingLeft) : 99;
-  if (document.querySelector('.sitenav').scrollLeft === 0 && text < 12) out.push('the navigation is flush with the left edge: ' + Math.round(text));
+  const mark = link && link.querySelector('.nav-mark');
+  const text = mark && mark.offsetWidth ? mark.getBoundingClientRect().left : link ? link.getBoundingClientRect().left + parseFloat(getComputedStyle(link).paddingLeft) : 99;
+  if (document.querySelector('.sitenav').scrollLeft === 0 && text < 9.5) out.push('the navigation is flush with the left edge: ' + Math.round(text));
   const hello = document.querySelector('.greeting');
   if (hello && hello.getBoundingClientRect().height > 40) out.push('the greeting is not one line: ' + hello.getBoundingClientRect().height);
   if (hello && hello.scrollWidth > hello.clientWidth + 1) out.push('the greeting is cut off');
@@ -1884,8 +1884,8 @@ def declutter_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:  
             if page.locator(".cc-btn").get_attribute("aria-pressed") != "true":
                 problems.append(f"{lang}/ part tag: the captions are not on")
             ctx.close()
-            # Phone nav: two rows with Listen below 600, one from there; nothing past the edge; on
-            # the phone home the tag and the p(doom) chip share a row at 390.
+            # Phone nav: one line with Listen (nav_line_sweep has the rest); on the phone home the tag and the p(doom)
+            # chip share a row at 390.
             for width in (320, 375, 390, 600):
                 ctx = new(True, width)
                 page = ctx.new_page()
@@ -1895,16 +1895,14 @@ def declutter_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:  
                     page.wait_for_selector(".dock:not([hidden])", state="attached")
                     page.wait_for_timeout(200)
                     info = page.evaluate("""() => { const as = [...document.querySelectorAll('nav.sitenav a')];
-                        const vis = as.filter(a => a.getBoundingClientRect().width > 0);
+                        const vis = as.filter(a => a.getBoundingClientRect().width > 0 && !a.classList.contains('nav-home'));
                         const nav = document.querySelector('nav.sitenav');
                         return {rows: new Set(vis.map(a => Math.round(a.getBoundingClientRect().top / 10))).size,
                                 listen: vis.some(a => (a.getAttribute('href') || '').endsWith('/listen/')),
                                 scrolls: Math.max(...vis.map(a => a.getBoundingClientRect().right)) > nav.getBoundingClientRect().right}; }""")
                     where = f"{lang}{path} {width}"
-                    if info["rows"] != (2 if width < 600 else 1) or not info["listen"]:
+                    if info["rows"] != 1 or not info["listen"]:
                         problems.append(f"{where}: the nav has {info['rows']} rows or lacks Listen")
-                    if info["scrolls"]:
-                        problems.append(f"{where}: the nav needs sideways scroll")
                     if width == 390 and path == "/":
                         same = page.evaluate("""() => { const t = document.querySelector('.hero-row .otto-tag'), c = document.querySelector('.hero-row > :not(.otto-slot)');
                             if (!t || !c) return null; const a = t.getBoundingClientRect(), b = c.getBoundingClientRect();
@@ -2067,26 +2065,54 @@ def shorts_sweep(pw: Playwright, base: str) -> int:
 
 
 def nav_line_sweep(pw: Playwright, base: str) -> int:
-    """The sections in the four languages: all seven shown, one line from 600 px and two rows below (the owner,
-    12 December 2026), none past the screen's edge."""
+    """The sections are ONE line at every width in the four languages, never a second row (the owner, 12 December
+    2026), with the same gap between any two; where they do not fit, the line scrolls with the page in view in sight."""
     problems: list[str] = []
     browser = pw.chromium.launch()
     page = browser.new_page()
     for lang in ("", "/de", "/fr", "/zh"):
-        for width in (320, 360, 375, 390, 430, 600, 768, 860, 1024, 1280):
+        for width in (320, 360, 375, 390, 430, 500, 599, 600, 699, 700, 750, 900, 1000, 1280, 1440):
             page.set_viewport_size({"width": width, "height": 800})
             page.goto(f"{base}{lang}/about/", wait_until="load")
-            r = page.evaluate("""() => { const as = [...document.querySelectorAll('.sitenav a')].filter((a) => a.offsetParent);
-              const rows = new Set(as.filter((a) => !a.classList.contains('nav-home')).map((a) => Math.round(a.getBoundingClientRect().top / 10))).size;
-              return {rows, n: as.length, right: Math.max(...as.map((a) => a.getBoundingClientRect().right)), vw: innerWidth}; }""")
-            if r["n"] != 7 or r["rows"] != (2 if width < 600 else 1):
-                problems.append(f"nav {lang or '/en'} {width}px: the sections take the wrong number of lines")
-            if r["right"] > r["vw"] + 0.5:
-                problems.append(f"nav {lang or '/en'} {width}px: a section runs past the edge")
+            r = page.evaluate("""() => { const nav = document.querySelector('.sitenav');
+              const as = [...nav.querySelectorAll('a')].filter((a) => a.offsetParent);
+              const boxes = as.map((a) => (a.querySelector('.nav-mark') && a.querySelector('.nav-mark').offsetWidth ? a.querySelector('.nav-mark') : a).getBoundingClientRect());
+              const mid = boxes.map((b) => (b.top + b.bottom) / 2);
+              const gaps = boxes.slice(1).map((b, i) => b.left - boxes[i].right);
+              /* the underline is the link's box: it must be as wide as the words in it */
+              const ruler = document.createElement('canvas').getContext('2d');
+              const slack = as.filter((a) => !(a.querySelector('.nav-mark') && a.querySelector('.nav-mark').offsetWidth)).map((a) => {
+                const s = getComputedStyle(a), span = a.querySelector('span');
+                let word = span && !span.offsetWidth ? a.dataset.short : a.textContent.trim();
+                if (s.textTransform === 'uppercase') word = word.toUpperCase();
+                ruler.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`;
+                ruler.letterSpacing = s.letterSpacing === 'normal' ? '0px' : s.letterSpacing;
+                return a.getBoundingClientRect().width - ruler.measureText(word).width; });
+              const n = nav.getBoundingClientRect(), on = nav.querySelector('[aria-current="page"]').getBoundingClientRect();
+              return {slack: Math.max(...slack.map(Math.abs)), n: as.length, spread: Math.max(...mid) - Math.min(...mid), min: Math.min(...gaps), max: Math.max(...gaps),
+                      listen: as.some((a) => a.getAttribute('href').endsWith('/listen/')),
+                      scrolls: nav.scrollWidth > nav.clientWidth + 1, scroller: getComputedStyle(nav).overflowX === 'auto',
+                      seen: on.left >= n.left - 1 && on.right <= n.right + 1,
+                      right: n.right, page: document.documentElement.scrollWidth, vw: innerWidth}; }""")
+            where = f"nav {lang or '/en'} {width}px"
+            if r["n"] != 7 or not r["listen"]:
+                problems.append(f"{where}: {r['n']} links, Listen {r['listen']}")
+            if r["spread"] > 6:
+                problems.append(f"{where}: the sections take more than one line")
+            if r["min"] < 7.5 or r["max"] - r["min"] > 1.5:
+                problems.append(f"{where}: unequal or crowded gaps, {r['min']:.1f} to {r['max']:.1f}px")
+            if r["slack"] > 2.5:
+                problems.append(f"{where}: an underline is {r['slack']:.1f}px off its words")
+            if r["scrolls"] and (width >= 390 or not r["scroller"]):
+                problems.append(f"{where}: the line does not fit")
+            if not r["seen"]:
+                problems.append(f"{where}: the page in view is out of sight")
+            if r["right"] > r["vw"] + 0.5 or r["page"] > r["vw"]:
+                problems.append(f"{where}: the navigation runs past the edge")
     browser.close()
     for problem in problems:
         sys.stdout.write(problem + "\n")
-    sys.stdout.write(f"nav: one line, two on a phone, {len(problems)} problems\n")
+    sys.stdout.write(f"nav: one line with equal gaps at every width, {len(problems)} problems\n")
     return len(problems)
 
 

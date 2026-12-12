@@ -49,4 +49,27 @@
       label();
     });
   });
+
+  // The sections are one line. Where a phone cannot hold it, the line scrolls: the page in view is brought into
+  // sight, and an edge with more behind it fades.
+  document.addEventListener("DOMContentLoaded", () => {
+    const nav = document.querySelector(".sitenav");
+    if (!nav) return;
+    const fade = () => {
+      nav.classList.toggle("more-left", nav.scrollLeft > 1);
+      nav.classList.toggle("more-right", nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 1);
+    };
+    const show = () => {
+      const on = nav.querySelector('[aria-current="page"]');
+      if (on && nav.scrollWidth > nav.clientWidth) {
+        const a = on.getBoundingClientRect(), n = nav.getBoundingClientRect();
+        nav.scrollLeft += a.left + a.width / 2 - (n.left + n.width / 2);
+      }
+      fade();
+    };
+    nav.addEventListener("scroll", fade, { passive: true });
+    window.addEventListener("resize", show);
+    window.addEventListener("load", show);
+    show();
+  });
 })();
