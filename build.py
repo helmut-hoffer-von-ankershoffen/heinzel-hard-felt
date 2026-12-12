@@ -79,12 +79,38 @@ LOGO_YOUTUBE = (
 )
 
 
+# The newsletter and the RSS feed, drawn like the platforms' marks so the Follow column lines up
+LOGO_NEWSLETTER = (
+    '<svg class="logo logo-nl" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" '
+    'fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 6.5 12 13l8.5-6.5" fill="none" stroke="currentColor" '
+    'stroke-width="1.8" stroke-linejoin="round"/></svg>'
+)
+LOGO_RSS = (
+    '<svg class="logo logo-rss" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#ee802f"/>'
+    '<circle cx="7" cy="17" r="2" fill="#fff"/><path d="M5 10.5a8.5 8.5 0 0 1 8.5 8.5M5 5.5A13.5 13.5 0 0 1 18.5 19" fill="none" '
+    'stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>'
+)
+# Threads appears once its profile exists: data/social.json (owner, 12 December 2026)
+SOCIAL_MORE = json.loads((ROOT / "data" / "social.json").read_text(encoding="utf-8"))
+THREADS = SOCIAL_MORE.get("threads")
+if THREADS:
+    if not str(THREADS).startswith("https://www.threads.com/@") or not (ROOT / "images" / "logo-threads.svg").exists():
+        raise SystemExit("data/social.json: threads must be https://www.threads.com/@... and images/logo-threads.svg exist")
+    LOGO_THREADS = '<img class="logo logo-th" src="/images/logo-threads.svg" width="20" height="20" alt="">'
+
+
 def social(css: str = "", *, handle: bool = False) -> str:
-    """Instagram and YouTube, each with its own logo; `handle` adds @hard_felt_ai."""
+    """Instagram, YouTube and (once it exists) Threads, each with its own logo; `handle` adds @hard_felt_ai."""
     h = f' <span class="social-handle">{SOCIAL_HANDLE}</span>' if handle else ""
+    threads = (
+        f'<a class="social {css}" href="{THREADS}" rel="noopener me">{LOGO_THREADS}<span>Threads</span>{h}</a>'
+        if THREADS
+        else ""
+    )
     return (
         f'<a class="social {css}" href="{INSTAGRAM}" rel="noopener me">{LOGO_INSTAGRAM}<span>Instagram</span>{h}</a>'
         f'<a class="social {css}" href="{YOUTUBE}" rel="noopener me">{LOGO_YOUTUBE}<span>YouTube</span>{h}</a>'
+        + threads
     )
 # Every icon, made from favicon.svg by tools/make_icons.py, and its size (the .ico holds 16, 32 and 48).
 ICONS = {  # file: its sizes and its master (the elegant H, or the sturdy H for small sizes)
@@ -754,9 +780,9 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
       </nav>
       <nav class="foot-col foot-follow" aria-label="{esc(t["footer_follow"])}">
         <p class="foot-head">{esc(t["footer_follow"])}</p>
-        <a class="foot-newsletter" href="{NEWSLETTER}" rel="noopener">{esc(t["newsletter_foot"])} ↗</a>
-        <a href="{prefix(ctx.lang)}/feed.xml">{esc(t["feed"])}</a>
         {social("foot-social")}
+        <a class="social foot-social foot-newsletter" href="{NEWSLETTER}" rel="noopener">{LOGO_NEWSLETTER}<span>{esc(t["newsletter_foot"])} ↗</span></a>
+        <a class="social foot-social" href="{prefix(ctx.lang)}/feed.xml">{LOGO_RSS}<span>{esc(t["feed"])}</span></a>
       </nav>
     </div>
     <nav class="foot-group foot-small" aria-label="{esc(t["footer_small"])}">
@@ -1379,7 +1405,7 @@ def wos_page(ctx: Ctx) -> str:
 {doom_grounding(ctx)}
 <p class="wos-rule">{crab_avatar(ctx, 48)} {esc(t["wos_rule"])}</p>"""
     head = Head(t["worry_title"], t["worry_intro"], "/worry-or-sweep/")
-    return simple_page(ctx, head, t["worry_intro"], header + editions)
+    return simple_page(ctx, head, t["worry_intro"], header + editions, sub=t["worry_sub"])
 
 
 DOOM_SOURCE = (
@@ -2355,9 +2381,11 @@ def listen_page(ctx: Ctx) -> str:
     return simple_page(ctx, head, t["listen_intro"], listen_index(ctx))
 
 
-def simple_page(ctx: Ctx, head: Head, intro: str, inner: str) -> str:
-    """A plain page in the site's shell: a title, an intro and its content."""
+def simple_page(ctx: Ctx, head: Head, intro: str, inner: str, sub: str = "") -> str:
+    """A plain page in the site's shell: a title (with its older, longer name under it, if any), an intro and its
+    content."""
     lead_in = f'<p class="standfirst">{esc(intro)}</p>' if intro else ""
+    lead_in = (f'<p class="post-sub">{esc(sub)}</p>' if sub else "") + lead_in
     body = f"""{masthead(ctx, head.rest, home=False)}
 <main id="main">
 <article class="post page">
@@ -2510,7 +2538,7 @@ def pr_page(ctx: Ctx, posts: list[Post]) -> str:
 <p><a href="{prefix(ctx.lang)}/rubric/">{esc(t["rubric_link"])} →</a></p>
 <h2>{esc(t["sc_caveats"])}</h2>
 <p>{esc(t["sc_caveat"])}</p>"""
-    return simple_page(ctx, Head(t["pr_title"], t["pr_intro"], "/precision-and-recall/"), t["pr_intro"], inner)
+    return simple_page(ctx, Head(t["pr_title"], t["pr_intro"], "/precision-and-recall/"), t["pr_intro"], inner, sub=t["pr_sub"])
 
 
 ROLLING = (

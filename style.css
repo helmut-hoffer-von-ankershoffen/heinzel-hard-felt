@@ -1730,3 +1730,102 @@ html:not(.stream-on) .stream-app { position: static; }
   .sitenav a.nav-home:first-child { padding: 8px; margin-left: -8px; }
 }
 @media (max-width: 599px) and (min-height: 521px) { :root { --topbar-h: 68px; } }
+
+/* The Shorts stream, one layout for every Short (12 December 2026). The film or picture keeps the top of the frame;
+   the words and the four buttons share one band at its foot. A film's bottom fifth is blank by design: the band may
+   lie over that blank, never higher, so no word on a card is ever covered (tools/check_layout.py measures it). When
+   the band is taller than the blank (a short window), the film shrinks instead. A tall screen's spare room goes to
+   the top, behind the head. The poster (4:5) keeps to the top of the film's box, clear of the band. --band is the band's height,
+   measured by shorts.js; the default fits three lines. */
+.short-frame { container-type: size; --band: 128px; --head: calc(env(safe-area-inset-top) + 56px); --film: min(100cqh, 177.78cqw); --lift: max(0px, var(--band) - .19 * var(--film)); }
+.short-media { top: auto; left: 0; right: 0; bottom: var(--lift); height: min(var(--film), 100cqh - var(--lift)); align-items: flex-start; justify-content: center; }
+.short-media > .short-film, .short-media > .short-pic { object-position: 50% 0; }
+.short-band { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; padding: 26px 14px calc(env(safe-area-inset-bottom) + 14px) 16px; background: linear-gradient(rgba(11,11,11,0), rgba(11,11,11,.86) 22px, #0b0b0b 60%); color: #fff; }
+.short-band .short-info { display: contents; }
+.short-band .short-kicker { grid-column: 1; grid-row: 1; margin: 0; align-self: center; white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.short-band .short-title { grid-column: 1 / -1; grid-row: 2; margin: 8px 0 0; font: 600 1.32rem/1.2 var(--serif); text-wrap: balance; }
+.short-band .short-by { grid-column: 1 / -1; grid-row: 3; margin: 4px 0 0; font: italic .95rem/1.3 var(--serif); opacity: .82; }
+.short-band .short-info a { pointer-events: auto; }
+.short-band .short-actions { position: static; grid-column: 2; grid-row: 1; display: flex; flex-direction: row; align-items: center; gap: 8px; padding: 0; }
+.short-band .short-btn, .short-band .short-actions .share-go { width: 40px; height: 40px; background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); -webkit-backdrop-filter: none; backdrop-filter: none; transition: background .15s, transform .15s; }
+.short-band .short-btn:active, .short-band .share-go:active { transform: scale(.92); }
+@media (hover: hover) { .short-band .short-btn:hover, .short-band .share-go:hover { background: rgba(255,255,255,.22); } }
+.short-band .short-btn svg { width: 22px; height: 22px; }
+.short-band .short-like { margin: 0; }
+.short-band .short-like:has(.short-count:not(:empty)) { width: auto; margin: 0; padding: 0 12px 0 9px; border-radius: 20px; grid-auto-flow: column; gap: 5px; }
+.short-band .short-count { position: static; margin: 0; font: 700 .8rem/1 var(--sans); text-shadow: none; }
+.short-band .short-sound[aria-pressed="true"] { background: #f5f1e8; color: #111; box-shadow: none; }
+.short-band .short-share .share-fallback { right: 0; bottom: 52px; }
+/* A Short of pictures (a card or a gallery): the picture sits between the head and the band, centred */
+.is-card .short-frame { display: block; padding: 0; background: none; }
+.is-card .short-media { position: absolute; inset: var(--head) 0 var(--band) 0; height: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 12px 18px; }
+.is-card .short-media > .short-pic, .is-card .short-pages .short-pic { width: auto; max-width: 100%; height: auto; max-height: 100%; margin: 0 auto; border-radius: 6px; box-shadow: 0 22px 44px -20px rgba(0,0,0,.9); }
+.is-card .short-pages { height: 100%; align-items: center; }
+.is-card .short-pages li { height: 100%; display: flex; align-items: center; justify-content: center; }
+.is-card .short-dots { bottom: 4px; }
+.is-card .short-band { background: none; }
+.is-card .short-actions { flex-direction: row; }
+/* The head stays legible over a bright sky, and steps aside while a Short's sheet is open */
+.stream-head { background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.18) 70%, rgba(0,0,0,0)); }
+.stream-back { text-shadow: 0 1px 3px rgba(0,0,0,.55); }
+.stream-filter select { background-color: rgba(0,0,0,.38); border-color: rgba(255,255,255,.3); }
+html:has(.short-more[open]) .stream-head { visibility: hidden; }
+.short:has(.short-more[open]) .short-band > :not(.short-actions), .short:has(.short-more[open]) .short-actions > :not(.short-more) { visibility: hidden; }
+.short:has(.short-more[open]) .short-more > summary { visibility: hidden; }
+/* The sheet: lines at reading pace, the call to action filled */
+.short-sheet .series-text p { line-height: 1.42; margin: 0 0 .7em; }
+.short-sheet .series-cta a { background: var(--accent, var(--felt)); color: #fff; border-color: transparent; }
+/* A wide screen (a desktop, a phone on its side): the film keeps the whole frame, and the band steps out to its
+   right, where the room is: the buttons, then the words */
+@media (min-aspect-ratio: 5/4) and (min-width: 820px) {
+  .short-frame { overflow: visible; --lift: 0px; }
+  .short-band { left: 100%; right: auto; bottom: calc(env(safe-area-inset-bottom) + 20px); width: min(250px, calc((100vw - 100%) / 2 - 24px)); padding: 0 0 0 18px; grid-template-columns: minmax(0, 1fr); background: none; }
+  .short-band .short-actions { grid-column: 1; grid-row: 1; margin-bottom: 18px; }
+  .short-band .short-kicker { grid-column: 1; grid-row: 2; white-space: normal; }
+  .short-band .short-title { grid-column: 1; grid-row: 3; }
+  .short-band .short-by { grid-column: 1; grid-row: 4; }
+  .short-band .short-btn, .short-band .short-actions .share-go { width: 44px; height: 44px; }
+  .is-card .short-media { bottom: 0; }
+}
+/* A frame too narrow for the band's first row: the series name gives way, the buttons stay */
+@container (max-width: 300px) {
+  .short-band .short-kicker { display: none; }
+  .short-band .short-actions { grid-column: 1 / -1; }
+  .short-band .short-title { font-size: 1.05rem; }
+  .short-band .short-by { font-size: .8rem; }
+}
+@media (min-aspect-ratio: 5/4) and (min-width: 820px) {
+  .short-band .short-kicker { display: block; }
+  .short-band .short-actions { grid-column: 1; }
+  .short-band .short-title { font-size: 1.32rem; }
+  .short-band .short-by { font-size: .95rem; }
+  .stream-head { width: 100%; background: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,0)); }
+}
+/* A section's older, longer name under its short one (Benchmark: Precision and Recall; p(doom): Worry or Sweep) */
+.post-sub { margin: -.2em 0 .6em; font: italic 400 1.25rem/1.3 var(--serif); color: var(--muted, #6f675a); text-align: center; }
+/* The front page's mark in the phone's line is the way home, never underlined as the page in view */
+@media (max-width: 599px) { .sitenav a.nav-home[aria-current="page"] { box-shadow: none; } }
+/* The sections in one line at every width (owner, 12 December 2026: short names, Shorts, p(doom), Exponential,
+   Benchmark, About; no second row, nothing scrolled away). The phone shows the mark and five; from 600 px all seven. */
+@media (max-width: 599px) {
+  .sitenav { flex-wrap: nowrap; overflow: visible; -webkit-mask: none; mask: none; justify-content: space-between; align-items: center; column-gap: 4px; margin-inline: 0; padding-right: 0; }
+  .sitenav a, .sitenav a:nth-last-child(2) { flex: none; padding: 9px 0 8px; font-size: clamp(.5rem, 2.35vw, .68rem); letter-spacing: .02em; white-space: nowrap; }
+  .sitenav a.nav-home:first-child { padding: 8px; margin-left: -8px; }
+}
+@media (min-width: 600px) and (max-width: 860px) {
+  .sitenav { flex-wrap: nowrap; justify-content: space-between; column-gap: 6px; }
+  .sitenav a { padding-inline: 1px; font-size: clamp(.6rem, 1.5vw, .7rem); letter-spacing: .04em; white-space: nowrap; }
+  .sitenav a:first-child { padding-left: 0; }
+}
+@media (max-width: 340px) { .sitenav { column-gap: 2px; } .sitenav a, .sitenav a:nth-last-child(2) { font-size: .46rem; letter-spacing: 0; } .sitenav a.nav-home:first-child { padding: 8px 6px; margin-left: -6px; } }
+.sitenav a[href$="/worry-or-sweep/"], .sitenav a[href$="/worry-or-sweep/"]::after { text-transform: none; }
+/* The Follow column (owner, 12 December 2026): Instagram, YouTube, Threads once it exists, the newsletter, RSS; each
+   a logo in the same 24x20 box and its label, centred on one line, the rows as far apart as the other columns' */
+.colophon nav.foot-follow a.social { display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 5px 0; line-height: 1.5; }
+.social .logo { flex: none; width: 24px; height: 20px; }
+.social .logo-yt { width: 24px; height: 20px; }
+.social .logo-nl { color: currentColor; }
+@media (max-width: 599px) { .colophon nav.foot-follow a.social { padding: 9px 0; } }
+.colophon nav.foot-follow { display: grid; grid-template-columns: auto; justify-content: center; justify-items: start; align-content: start; }
+.colophon nav.foot-follow .foot-head { justify-self: center; }
+.colophon nav.foot-follow a.social span { text-align: left; }
