@@ -1768,6 +1768,8 @@ html.stream-on .stream, html.stream-on .short { height: 100%; }
 html.stream-on .stream-head { width: min(100%, calc(var(--stage) * 9 / 16)); }
 html.stream-on .short-frame { width: min(100%, calc(var(--stage) * 9 / 16)); }
 html.stream-on .short-sheet { width: min(100%, calc(var(--stage) * 9 / 16)); max-height: calc(var(--stage) * .78); }
+/* A phone keeps its full width above the banner: the words and buttons need it; the film centres in the lower height */
+@media (max-width: 599px) { html.stream-on.asking .stream-head, html.stream-on.asking .short-frame, html.stream-on.asking .short-sheet { width: 100%; } }
 /* The series name is a filter: 44px to tap, the line no taller */
 .short-band .short-kicker { padding: 15px 0; margin: -15px 0; }
 .short-band .short-series { display: inline-block; min-width: 44px; padding: 15px 0; margin: -15px 0; border: 0; text-decoration: underline 2px var(--accent, #fff); text-underline-offset: 5px; }
