@@ -224,6 +224,10 @@ The build writes and checks (`seo.py`; the build fails with the page and the pro
   wrong, even in a footnote.") and Recall ("You left out the best part. Again.") are the team's proposals and can be
   changed in their bios. The build fails if a character's portrait is rendered without a link to the bio.
 - `sources.yaml`: What we read, built from the team's watchlist (verified entries only).
+- `data/social.json`: Hard Felt's accounts beyond Instagram and YouTube; `threads` stays `null` until the profile
+  exists, then the footer, About and the Shorts show it (with `images/logo-threads.svg`, the platform's own mark).
+  The footer's Follow column reads Instagram, YouTube, Threads, Newsletter, RSS. The sections are named Shorts,
+  p(doom), Exponential, Benchmark and About (heinzel-media ruling 163); `tools/check_layout.py` keeps them on one line.
 - `data/newsletters.yaml`: the newsletters the editor subscribes to, shown on What we read with their stance
   (`worry-leaning`, `sceptic`, `data-neutral`, `society-business`). Only `id`, `name`, `stance` and `site` (a bare
   domain); the build fails on any other key. The evening run keeps it in sync with the private allowlist: add an
