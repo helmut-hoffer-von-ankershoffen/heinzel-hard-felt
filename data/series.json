@@ -1,0 +1,91 @@
+{
+ "version": 1,
+ "media": "series-media",
+ "channels": {
+  "instagram": {
+   "url": "https://www.instagram.com/hard_felt_ai/",
+   "handle": "hard_felt_ai"
+  },
+  "youtube": null
+ },
+ "series": [
+  {
+   "slug": "defined",
+   "title": "Defined",
+   "reveal": "public",
+   "owners": [
+    {
+     "name": "Ada",
+     "team": "ada"
+    }
+   ],
+   "genre": "AI words, defined with a turn",
+   "format": "Card",
+   "cadence": "Weekly",
+   "description": "Ada defines one word from the journey to the singularity each week: the plain definition, then the turn, with the sources on the page.",
+   "accent": "#2e6b68",
+   "cta": {
+    "text": "Send this definition to one particular friend",
+    "url": "mailto:?subject=Defined%2C%20by%20Ada&body={url}"
+   },
+   "caption_end": null,
+   "instagram": null,
+   "youtube": null,
+   "items": [
+    {
+     "n": 1,
+     "date": "2026-12-12",
+     "title": "Benchmark",
+     "kind": "reel",
+     "approved": true,
+     "still": {
+      "src": "defined-still.jpg",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Ada at a small wooden desk at night, and the card: Benchmark, noun. A test that works until someone studies for it. Signed, Ada."
+     },
+     "slides": [
+      {
+       "src": "defined-1.jpg",
+       "width": 1080,
+       "height": 1350,
+       "alt": "Ada at a small wooden desk at night, and the card: Benchmark, noun. A test that works until someone studies for it. Signed, Ada."
+      },
+      {
+       "src": "defined-2.jpg",
+       "width": 1080,
+       "height": 1350,
+       "alt": "What the pages say: two quotes from Wikipedia, on vendors tuning products for benchmarks and on Goodhart's law. Looked up by Ada."
+      }
+     ],
+     "film": {
+      "src": "defined-film.mp4",
+      "width": 1080,
+      "height": 1920,
+      "sound": true,
+      "seconds": 8
+     },
+     "lines": [
+      {
+       "who": "",
+       "text": "Benchmark, noun. A test that works until someone studies for it."
+      }
+     ],
+     "caption": null,
+     "sources": [
+      {
+       "title": "Benchmark (computing), Wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Benchmark_(computing)"
+      },
+      {
+       "title": "Goodhart's law, Wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Goodhart%27s_law"
+      }
+     ],
+     "instagram": null,
+     "youtube": null
+    }
+   ]
+  }
+ ]
+}
