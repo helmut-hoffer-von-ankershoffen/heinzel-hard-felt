@@ -7,8 +7,10 @@
 // button is a mail link.
 // Likes: one count per Short on /likes (an aggregate number, nothing about the reader); whether I liked a Short is
 // kept only in this browser (localStorage). No cookie.
-// Stream: one Short per screen, snap; a film plays muted while in view, the sound button or a tap turns sound on;
-// the address follows the Short in view, so it can be forwarded; ?series= filters.
+// Stream: one Short per screen, snap; a film in view plays with sound. Where the browser refuses sound without a
+// tap, the film does not run silently: its poster shows with a big play button, and one tap (or Enter, Space) plays it
+// with sound. The sound button or a tap on the film mutes, for this visit only. One film at a time.
+// The address follows the Short in view, so it can be forwarded; ?series= filters.
 (function () {
   "use strict";
   var files = {}; // picture address -> File, once fetched
@@ -108,7 +110,8 @@
 
   // --- Clicks ---
   var stream = document.querySelector(".stream");
-  var sound = false;
+  var sound = true; // on unless the reader turns it off during this visit; never remembered
+  var unlocked = false;
 
   document.addEventListener("click", function (ev) {
     var open = document.querySelector(".short-more[open]");
@@ -128,10 +131,9 @@
     if (button) { copy(button); return; }
     var heart = ev.target.closest(".short-like");
     if (heart) { like(heart); return; }
-    var mute = ev.target.closest(".short-sound");
-    if (mute) { setSound(!sound); return; }
-    var film = ev.target.closest(".short-film");
-    if (film) { setSound(!sound); return; }
+    if (ev.target.closest(".short-play")) { setSound(true); return; }
+    var mute = ev.target.closest(".short-sound, .short-film");
+    if (mute) { setSound(blocked() ? true : !sound); return; }
     var close = ev.target.closest(".short-sheet-close");
     if (close) { close.closest("details").open = false; return; }
     var back = ev.target.closest(".stream-back");
@@ -171,11 +173,38 @@
   if (!select.querySelector('option[value="' + filter.replace(/[^a-z0-9-]/g, "") + '"]')) filter = "";
   select.value = filter;
 
+  function blocked() {
+    var b = current && current.querySelector(".short-play");
+    return !!b && !b.hidden;
+  }
+
+  // Inside a tap or key press: Safari on iPhone allows sound per film, so every waiting film is loaded once here.
+  function unlock() {
+    if (unlocked) return;
+    unlocked = true;
+    [].forEach.call(stream.querySelectorAll(".short-film"), function (v) {
+      if (v.paused && !(current && current.contains(v))) v.load();
+    });
+  }
+
+  function start(el) {
+    var v = el && el.querySelector(".short-film");
+    if (!v) return;
+    var button = el.querySelector(".short-play");
+    v.muted = !sound || "silent" in v.dataset;
+    button.hidden = true;
+    var playing = v.play();
+    if (!playing) return;
+    playing.then(function () { if (current !== el) v.pause(); }, function (err) {
+      if (current === el && err && err.name === "NotAllowedError") button.hidden = false;
+    });
+  }
+
   function setSound(on) {
     sound = on;
     [].forEach.call(document.querySelectorAll(".short-sound"), function (b) { b.setAttribute("aria-pressed", String(on)); });
-    var v = current && current.querySelector(".short-film");
-    if (v) { v.muted = !on; if (on) v.play().catch(function () {}); }
+    unlock();
+    start(current);
   }
 
   function wake(el) {
@@ -200,11 +229,7 @@
     var list = visible();
     wake(list[list.indexOf(el) + 1]);
     prefetch(el.querySelector(".share"));
-    var v = el.querySelector(".short-film");
-    if (v) {
-      v.muted = !sound;
-      v.play().catch(function () { v.muted = true; v.play().catch(function () {}); });
-    }
+    start(el);
     var q = filter ? "?series=" + filter : "";
     history.replaceState(null, "", el.dataset.path + q);
     document.title = el.dataset.title;
@@ -270,6 +295,9 @@
     if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
     var t = ev.target.tagName;
     if (t === "INPUT" || t === "TEXTAREA" || t === "SELECT") return;
+    if ((ev.key === "Enter" || ev.key === " ") && blocked() && !ev.target.closest("a, button, summary")) {
+      setSound(true); ev.preventDefault(); return;
+    }
     if (ev.key === "ArrowDown" || ev.key === "PageDown" || ev.key === "j") { go(1); ev.preventDefault(); }
     else if (ev.key === "ArrowUp" || ev.key === "PageUp" || ev.key === "k") { go(-1); ev.preventDefault(); }
     else if (ev.key === "ArrowRight") { page(1); ev.preventDefault(); }
@@ -277,12 +305,12 @@
   });
 
   applyFilter(true);
-  var start = stream.dataset.start && document.getElementById(stream.dataset.start);
-  if (start && start.hidden) start = null;
-  start = start || visible()[0];
-  if (start) {
-    start.scrollIntoView({ block: "start" });
-    enter(start);
+  var first = stream.dataset.start && document.getElementById(stream.dataset.start);
+  if (first && first.hidden) first = null;
+  first = first || visible()[0];
+  if (first) {
+    first.scrollIntoView({ block: "start" });
+    enter(first);
   }
   stream.focus({ preventScroll: true });
 })();

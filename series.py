@@ -82,6 +82,7 @@ T = {
     "all": "All Shorts",
     "like": "Like",
     "sound": "Sound on or off",
+    "play": "Play with sound",
     "more": "Words and sources",
     "pages": "Pages",
     "end": "That is every Short for now.",
@@ -626,8 +627,9 @@ def series_page(o: Out, s: Series) -> str:
 
 
 ICON_SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>'
-ICON_HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 4 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.7 1.1-1.6 2.7-2.7 4.7-2.7 3.3 0 5.7 3.1 4.5 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg>'
-ICON_SOUND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="mute" d="M16 9l6 6M22 9l-6 6"/></svg>'
+ICON_HEART = '<svg viewBox="0 0.5 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 4 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.7 1.1-1.6 2.7-2.7 4.7-2.7 3.3 0 5.7 3.1 4.5 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg>'
+ICON_SOUND = '<svg viewBox="0.8 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="mute" d="M16 9l6 6M22 9l-6 6"/></svg>'
+ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
 ICON_MORE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>'
 
 
@@ -642,10 +644,11 @@ def short(o: Out, s: Series, i: Item, eager: bool) -> str:
     if i.film and i.film.playable:
         f = i.film
         media = (
-            f'<video class="short-film" muted playsinline loop preload="none" poster="{o.url(i.still.src)}"'
+            f'<video class="short-film"{"" if f.sound else " muted data-silent"} playsinline loop preload="none" poster="{o.url(i.still.src)}"'
             f' width="{f.width}" height="{f.height}" aria-label="{e(i.still.alt)}" data-src="{o.url(f.src)}"></video>'
+            f'<button type="button" class="short-play" aria-label="{e(T["play"])}" hidden>{ICON_PLAY}</button>'
         )
-        sound = f'<button type="button" class="short-btn short-sound" aria-pressed="false" aria-label="{e(T["sound"])}">{ICON_SOUND}</button>'
+        sound = f'<button type="button" class="short-btn short-sound" aria-pressed="true" aria-label="{e(T["sound"])}">{ICON_SOUND}</button>'
     elif i.slides:
         pages = "".join(
             f'<li>{img(o, m, "short-pic", lazy=not (eager and k == 0))}</li>' for k, m in enumerate(i.slides)
@@ -701,7 +704,7 @@ def short(o: Out, s: Series, i: Item, eager: bool) -> str:
 
 
 def stream_page(o: Out, start: Item | None) -> str:
-    """The Shorts as a full-screen vertical stream (shorts.js: snap, muted autoplay, address follows the Short).
+    """The Shorts as a full-screen vertical stream (shorts.js: snap, autoplay with sound, address follows the Short).
     /shorts/ starts at the newest; /shorts/<slug>/<n>/ is the same stream opened at that Short, with its own preview."""
     b, e = o.b, o.esc
     items = sorted(((s, i) for s in o.data.series for i in s.items), key=lambda x: (x[1].date, x[1].n), reverse=True)

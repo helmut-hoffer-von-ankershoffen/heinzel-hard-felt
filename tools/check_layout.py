@@ -1884,7 +1884,7 @@ def declutter_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:  
             if page.locator(".cc-btn").get_attribute("aria-pressed") != "true":
                 problems.append(f"{lang}/ part tag: the captions are not on")
             ctx.close()
-            # Phone nav: one row at 375 and 390 without Listen; 320 scrolls sideways; 600 and up has Listen; on
+            # Phone nav: two rows with Listen below 600, one from there; nothing past the edge; on
             # the phone home the tag and the p(doom) chip share a row at 390.
             for width in (320, 375, 390, 600):
                 ctx = new(True, width)
@@ -1901,11 +1901,9 @@ def declutter_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:  
                                 listen: vis.some(a => (a.getAttribute('href') || '').endsWith('/listen/')),
                                 scrolls: Math.max(...vis.map(a => a.getBoundingClientRect().right)) > nav.getBoundingClientRect().right}; }""")
                     where = f"{lang}{path} {width}"
-                    if width < 600 and (info["rows"] != 1 or info["listen"]):
-                        problems.append(f"{where}: the phone nav is {info['rows']} rows or shows Listen")
-                    if width == 600 and not info["listen"]:
-                        problems.append(f"{where}: the nav lacks Listen")
-                    if width in (375, 390) and info["scrolls"]:
+                    if info["rows"] != (2 if width < 600 else 1) or not info["listen"]:
+                        problems.append(f"{where}: the nav has {info['rows']} rows or lacks Listen")
+                    if info["scrolls"]:
                         problems.append(f"{where}: the nav needs sideways scroll")
                     if width == 390 and path == "/":
                         same = page.evaluate("""() => { const t = document.querySelector('.hero-row .otto-tag'), c = document.querySelector('.hero-row > :not(.otto-slot)');
@@ -2069,8 +2067,8 @@ def shorts_sweep(pw: Playwright, base: str) -> int:
 
 
 def nav_line_sweep(pw: Playwright, base: str) -> int:
-    """The sections stay one line at every width in the four languages (ruling 163 of heinzel-media): every visible
-    link of the navigation on one row, none past the screen's edge."""
+    """The sections in the four languages: all seven shown, one line from 600 px and two rows below (the owner,
+    12 December 2026), none past the screen's edge."""
     problems: list[str] = []
     browser = pw.chromium.launch()
     page = browser.new_page()
@@ -2079,16 +2077,16 @@ def nav_line_sweep(pw: Playwright, base: str) -> int:
             page.set_viewport_size({"width": width, "height": 800})
             page.goto(f"{base}{lang}/about/", wait_until="load")
             r = page.evaluate("""() => { const as = [...document.querySelectorAll('.sitenav a')].filter((a) => a.offsetParent);
-              const c = as.map((a) => { const r = a.getBoundingClientRect(); return (r.top + r.bottom) / 2; });
-              return {spread: Math.max(...c) - Math.min(...c), right: Math.max(...as.map((a) => a.getBoundingClientRect().right)), vw: innerWidth}; }""")
-            if r["spread"] > 6:
-                problems.append(f"nav {lang or '/en'} {width}px: the sections take more than one line")
+              const rows = new Set(as.filter((a) => !a.classList.contains('nav-home')).map((a) => Math.round(a.getBoundingClientRect().top / 10))).size;
+              return {rows, n: as.length, right: Math.max(...as.map((a) => a.getBoundingClientRect().right)), vw: innerWidth}; }""")
+            if r["n"] != 7 or r["rows"] != (2 if width < 600 else 1):
+                problems.append(f"nav {lang or '/en'} {width}px: the sections take the wrong number of lines")
             if r["right"] > r["vw"] + 0.5:
                 problems.append(f"nav {lang or '/en'} {width}px: a section runs past the edge")
     browser.close()
     for problem in problems:
         sys.stdout.write(problem + "\n")
-    sys.stdout.write(f"nav: one line at every width, {len(problems)} problems\n")
+    sys.stdout.write(f"nav: one line, two on a phone, {len(problems)} problems\n")
     return len(problems)
 
 

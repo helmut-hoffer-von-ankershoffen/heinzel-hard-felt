@@ -10,8 +10,10 @@ from __future__ import annotations
 import html
 import json
 from dataclasses import dataclass
+from datetime import date
 from typing import TYPE_CHECKING
 
+import axis
 import translated
 from timeline import original
 
@@ -157,11 +159,13 @@ def time_figure(history: list[Judging], labels: dict[str, str]) -> str:
         out.append(f'<line class="grid" x1="{left}" y1="{ym(v):.1f}" x2="{right}" y2="{ym(v):.1f}"/>')
         out.append(f'<text class="tick tick-y" x="{left - 8}" y="{ym(v) + 4:.1f}">{v}</text>')
     out.append(f'<line class="axis" x1="{left}" y1="{bottom}" x2="{right}" y2="{bottom}"/>')
-    for q in seqs:
-        first = next(j for j in history if j.seq == q)
-        out.append(
-            f'<text class="tick" x="{xs(q):.1f}" y="{bottom + 16}">{esc(first.date)} · v{esc(str(first.rubric))}</text>'
-        )
+    firsts = [next(j for j in history if j.seq == q) for q in seqs]
+    versions = [f" · v{j.rubric}" for j in firsts]
+    ticks = axis.shown([xs(q) for q in seqs], [str(j.date) for j in firsts], versions)
+    for i, (q, first) in enumerate(zip(seqs, firsts, strict=True)):
+        if i in ticks:
+            text = axis.short_day(date.fromisoformat(str(first.date)), labels["lang"]) + versions[i]
+            out.append(f'<text class="tick" x="{xs(q):.1f}" y="{bottom + 16}">{esc(text)}</text>')
     for role in ROLES:
         points = [j for j in history if j.role == role]
         if len(points) > 1:
@@ -350,13 +354,12 @@ def quality_figure(card: Card, posts: list[tuple[str, str]], labels: dict[str, s
     out.append(f'<line class="threshold" x1="{left}" y1="{ym(THRESHOLD):.1f}" x2="{right}" y2="{ym(THRESHOLD):.1f}"/>')
     out.append(f'<text class="note" x="{right}" y="{ym(THRESHOLD) - 6:.1f}">{esc(threshold_label(labels))}</text>')
     out.append(f'<line class="axis" x1="{left}" y1="{bottom}" x2="{right}" y2="{bottom}"/>')
-    shown = set()
-    for slug, d in sorted(posts, key=lambda item: item[1]):
-        same = [s for s, dd in posts if dd == d]
-        x = sum(xd(s) for s in same) / len(same)
-        if d not in shown:
-            out.append(f'<text class="tick" x="{x:.1f}" y="{bottom + 18}">{esc(d)}</text>')
-            shown.add(d)
+    dates = sorted({d for _, d in posts})
+    mids = [sum(xd(s) for s, dd in posts if dd == d) / sum(dd == d for _, dd in posts) for d in dates]
+    for i in sorted(axis.shown(mids, dates)):
+        text = axis.short_day(date.fromisoformat(dates[i]), labels["lang"])
+        out.append(f'<text class="tick" x="{mids[i]:.1f}" y="{bottom + 18}">{esc(text)}</text>')
+    for slug, _d in sorted(posts, key=lambda item: item[1]):
         out.append(f'<line class="grid" x1="{xd(slug):.1f}" y1="{bottom}" x2="{xd(slug):.1f}" y2="{bottom + 5}"/>')
     for role in ROLES:
         out.extend(series(card, posts, role, xd, ym))

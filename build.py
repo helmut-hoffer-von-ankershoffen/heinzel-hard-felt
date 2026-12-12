@@ -20,6 +20,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import NoReturn
 
+import axis
 import checkpoint
 import dated
 import doom
@@ -31,6 +32,7 @@ import series
 import timeline
 import translated
 import updated
+from axis import short_day
 
 ROOT = Path(__file__).resolve().parent
 POSTS = ROOT / "posts"
@@ -574,7 +576,7 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
         "/timeline/": t["nav_s_timeline"],
         "/precision-and-recall/": t["nav_s_pr"],
         "/about/": t["nav_s_about"],
-    }  # on a phone the labels are shorter, so five fit one row (Listen is left out there)
+    }  # on a phone the labels are shorter and the sections take two rows
     mark = '<img class="nav-mark" src="/favicon-48.png" width="28" height="28" alt="" decoding="async">'
 
     def nav_link(href: str, label: str) -> str:
@@ -1443,7 +1445,7 @@ def doom_block(ctx: Ctx, *, large: bool) -> str:
     t = ctx.t
     trend = ""
     if large:
-        trend = f"""<figure class="figure doom-trend">{doom.trend(WOS, t)}</figure>
+        trend = f"""<figure class="figure doom-trend">{doom.trend(WOS, t | {"lang": ctx.lang})}</figure>
 <p class="box-links"><a href="{prefix(ctx.lang)}/p-doom/">{esc(t["doom_more"])} →</a></p>"""
     return f"""<div class="doom doom-{doom.band(v)}{" doom-large" if large else ""}">
   {doom.dial(ed, t["doom_dial_alt"], mini=not large)}
@@ -1504,9 +1506,9 @@ def doom_page(ctx: Ctx) -> str:
     method = "".join(f"<p>{esc(t[k])}</p>" for k in ("doom_method_1", "doom_method_2", "doom_method_3", "doom_bands"))
     inner = f"""{doom_block(ctx, large=False)}
 {doom_grounding(ctx)}
-<figure class="figure">{doom.trend(WOS, t, large=True)}</figure>
+<figure class="figure">{doom.trend(WOS, t | {"lang": ctx.lang}, large=True)}</figure>
 <h2>{esc(t["pile_title"])}</h2>
-<figure class="figure">{doom.pile(WOS, t)}<figcaption>{esc(t["pile_caption"])}</figcaption></figure>
+<figure class="figure">{doom.pile(WOS, t | {"lang": ctx.lang})}<figcaption>{esc(t["pile_caption"])}</figcaption></figure>
 <div class="table-wrap"><table class="scores-table"><thead><tr><th>{esc(t["col_date"])}</th>
 <th class="num">p(doom)</th><th class="num">{esc(t["col_worried"])}</th>
 <th class="num">{esc(t["col_swept"])}</th><th>{esc(t["col_sources"])}</th></tr></thead>
@@ -1610,7 +1612,7 @@ def meter_box(ctx: Ctx, p: Post) -> str:
 def meter_charts(ctx: Ctx) -> str:
     """The chart of tokens per day, once for all models and once per model, with a toggle that needs no script."""
     t = ctx.t
-    day = lambda d: timeline.day_label(d, ctx.lang)  # noqa: E731
+    day = lambda d: short_day(d, ctx.lang)  # noqa: E731
     models = list(dict.fromkeys(p.model for e in USAGE for p in e.phases))
     if not models:
         return f'<p class="empty">{esc(t["meter_empty"])}</p>'
@@ -1767,22 +1769,6 @@ def when(ctx: Ctx, stamp: updated.Stamp) -> str:
     if stamp.at:
         text += f"{'' if ctx.lang == 'zh' else ','} {stamp.at:%H:%M} ({ctx.t['upd_tz']})"
     return f'<time datetime="{stamp.iso()}">{esc(text)}</time>'
-
-
-SHORT_MONTHS = {
-    "en": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec",
-    "de": "Jan. Feb. März Apr. Mai Juni Juli Aug. Sep. Okt. Nov. Dez.",
-    "fr": "janv. févr. mars avr. mai juin juil. août sept. oct. nov. déc.",
-}
-
-
-def short_day(d: date, lang: str, *, year: bool) -> str:
-    """6 Dec 2026, 6. Dez. 2026, 6 déc. 2026, 2026年12月6日; without the year: 6 Dec, 12月6日."""
-    if lang == "zh":
-        return f"{d.year}年{d.month}月{d.day}日" if year else f"{d.month}月{d.day}日"
-    dot = "." if lang == "de" else ""
-    month = SHORT_MONTHS[lang].split()[d.month - 1]
-    return f"{d.day}{dot} {month}" + (f" {d.year}" if year else "")
 
 
 def topbar_updated(ctx: Ctx, *, home: bool) -> str:
@@ -2511,7 +2497,7 @@ def pr_page(ctx: Ctx, posts: list[Post]) -> str:
 <th class="num">{esc(t["sc_notes"])}</th><th class="num">{esc(t["sc_corrections"])}</th></tr></thead>
 <tbody>{score_rows(ctx, posts)}</tbody></table></div>"""
     published = [(p.slug, p.date.isoformat()) for p in posts]
-    figure = f"""<figure class="figure">{scores.quality_figure(CARD, published, t)}
+    figure = f"""<figure class="figure">{scores.quality_figure(CARD, published, t | {"lang": ctx.lang})}
 <figcaption><span class="fig-no">{esc(t["fig"])} 1.</span> {esc(t["fig3_caption"])}</figcaption></figure>"""
     method = "".join(
         f"<p>{esc(t[k].format(rubric=CARD.rubric))}</p>" for k in ("sc_method_1", "sc_method_2", "sc_method_3")

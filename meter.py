@@ -23,6 +23,8 @@ from dataclasses import dataclass, field
 from datetime import date
 from typing import TYPE_CHECKING
 
+import axis
+
 if TYPE_CHECKING:
     from collections.abc import Callable
     from pathlib import Path
@@ -291,10 +293,8 @@ def chart(entries: list[Entry], model: str, t: dict[str, str], lang: str, day_la
         out.append(
             f'<text class="tick tick-y" x="{left - 8}" y="{y(peak * frac) + 4:.1f}">{compact(peak * frac, lang)}</text>'
         )
-    every = max(1, -(-len(dates) // 5))  # at most about five dates under the axis, so they stay apart on a phone
-    marked = set(range(0, len(dates), every))
-    if len(dates) - 1 - max(marked) >= every / 2:
-        marked.add(len(dates) - 1)
+    centres = [left + step * (i + 0.5) for i in range(len(dates))]
+    marked = axis.shown(centres, [d.isoformat() for d in dates], end=right if len(dates) > 1 else None)
     for i, d in enumerate(dates):
         x = left + step * (i + 0.5)
         base = 0

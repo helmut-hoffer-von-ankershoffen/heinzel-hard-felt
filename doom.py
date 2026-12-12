@@ -12,6 +12,9 @@ from __future__ import annotations
 
 import html
 import math
+from datetime import date
+
+import axis
 
 CALM_MAX = 0.40  # up to and including 40 percent: calm (green)
 DOOM_MIN = 0.60  # from 60 percent on: doom (red); in between: neutral ink
@@ -102,6 +105,11 @@ def dial(edition: dict[str, object], label: str, *, mini: bool = False, gid: str
     return "".join(out)
 
 
+def day(iso: str, labels: dict[str, str]) -> str:
+    """An axis date, short, in the page's language."""
+    return axis.short_day(date.fromisoformat(iso), labels["lang"])
+
+
 def _line(points: list[tuple[float, float]]) -> str:
     """A stitched polyline through the points."""
     return '<polyline class="line doom-line" points="' + " ".join(f"{x:.1f},{y:.1f}" for x, y in points) + '"/>'
@@ -137,9 +145,11 @@ def trend(editions: list[dict[str, object]], labels: dict[str, str], *, large: b
         out.append(
             '<polyline class="line line-recall" points="' + " ".join(f"{x:.1f},{y:.1f}" for x, y in means) + '"/>'
         )
-    for (x, y), e in zip(pts, eds, strict=True):
+    ticks = axis.shown([x for x, _ in pts], [e["date"] for e in eds])
+    for i, ((x, y), e) in enumerate(zip(pts, eds, strict=True)):
         out.append(f'<circle class="pt pt-{band(value(e))}" cx="{x:.1f}" cy="{y:.1f}" r="5"/>')
-        out.append(f'<text class="tick" x="{x:.1f}" y="{bottom + 16}">{esc(e["date"])}</text>')
+        if i in ticks:
+            out.append(f'<text class="tick" x="{x:.1f}" y="{bottom + 16}">{esc(day(e["date"], labels))}</text>')
     if len(eds) == 1:
         x, y = pts[0]
         out.append(f'<text class="point" x="{x + 10:.1f}" y="{y + 4:.1f}">{esc(labels["first_edition"])}</text>')
@@ -171,9 +181,11 @@ def pile(editions: list[dict[str, object]], labels: dict[str, str]) -> str:
     pts = [(xi(i), yv(t)) for i, t in enumerate(totals)]
     if len(pts) > 1:
         out.append(_line(pts))
-    for (x, y), t, e in zip(pts, totals, eds, strict=True):
+    ticks = axis.shown([x for x, _ in pts], [e["date"] for e in eds])
+    for i, ((x, y), t, e) in enumerate(zip(pts, totals, eds, strict=True)):
         out.append(f'<circle class="m-precision" cx="{x:.1f}" cy="{y:.1f}" r="4.5"/>')
         out.append(f'<text class="point" x="{x + 10:.1f}" y="{y + 4:.1f}">{t:+d}</text>')
-        out.append(f'<text class="tick" x="{x:.1f}" y="{h + 14}">{esc(e["date"])}</text>')
+        if i in ticks:
+            out.append(f'<text class="tick" x="{x:.1f}" y="{h + 14}">{esc(day(e["date"], labels))}</text>')
     out.append("</svg>")
     return "".join(out)

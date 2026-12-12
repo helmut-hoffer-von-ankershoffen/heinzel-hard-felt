@@ -1441,7 +1441,7 @@ html.asking .dock { padding-bottom: 4px; }
 :lang(zh-Hans) .entry-by .entry-author, :lang(zh-Hans) .entry-by .byline { font-variant-caps: normal; }
 
 /* A phone's front page, above the fold: p(doom) as a slim chip beside Otto's tag, the title tucked under the top bar,
-   the navigation in one row (Listen is the bar's and the hero tag's on a phone, the nav's from 600 px). */
+   the navigation in two rows. */
 .doom-chip { display: none; }
 @media (max-width: 599px) {
   .masthead-home .mast .doom-teaser { display: none; }
@@ -1475,7 +1475,6 @@ html.asking .dock { padding-bottom: 4px; }
   .sitenav a { flex: none; font-size: .6rem; letter-spacing: .01em; padding: 17px 3px 16px; white-space: nowrap; }
   .sitenav a:first-child { padding-left: 0; }
   .sitenav a:nth-last-child(2) { padding-right: 0; }
-  .sitenav a[href$="/listen/"] { display: none; }
   .sitenav a[data-short] span { display: none; }
   .sitenav a[data-short]::after { content: attr(data-short); }
 }
@@ -1688,7 +1687,8 @@ html:not(.stream-on) .stream-app { position: static; }
 .stream-unfilter { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: #fff; text-decoration: none; font: 400 1.5rem/1 var(--sans); background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28); }
 .stream-unfilter[hidden] { display: none; }
 .short-btn svg, .short-actions .share-go svg { display: block; margin: auto; }
-.short-like svg { transform: translateY(1px); }
+/* an empty count is no grid item: it pushed the heart off the middle of its circle */
+.short-count:empty { display: none; }
 /* A film taller than the screen is wide: it starts at the top, under the head, with no empty band; the room left
    over falls behind the words at the bottom */
 .short-media > .short-film { object-position: 50% 0; }
@@ -1801,23 +1801,30 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
   .short-band .short-by { font-size: .95rem; }
   .stream-head { width: 100%; background: linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,0)); }
 }
+/* Where the browser refuses sound without a tap: the poster and one big button; the tap plays with sound */
+.short-play { position: absolute; z-index: 1; left: 50%; top: 50%; translate: -50% -50%; display: grid; place-items: center; width: 84px; height: 84px; padding: 0; border: 0; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); cursor: pointer; }
+.short-play[hidden] { display: none; }
+.short-play svg { width: 40px; height: 40px; fill: currentColor; }
 /* A section's older, longer name under its short one (Benchmark: Precision and Recall; p(doom): Worry or Sweep) */
 .post-sub { margin: -.2em 0 .6em; font: italic 400 1.25rem/1.3 var(--serif); color: var(--muted, #6f675a); text-align: center; }
 /* The front page's mark in the phone's line is the way home, never underlined as the page in view */
 @media (max-width: 599px) { .sitenav a.nav-home[aria-current="page"] { box-shadow: none; } }
-/* The sections in one line at every width (owner, 12 December 2026: short names, Shorts, p(doom), Exponential,
-   Benchmark, About; no second row, nothing scrolled away). The phone shows the mark and five; from 600 px all seven. */
+/* The sections (owner, 12 December 2026): short names, Listen among them, room between them. From 600 px one line; on
+   a phone, where seven do not fit one line with that room, two rows of three beside the mark; nothing scrolls away. */
 @media (max-width: 599px) {
-  .sitenav { flex-wrap: nowrap; overflow: visible; -webkit-mask: none; mask: none; justify-content: space-between; align-items: stretch; column-gap: 4px; margin-inline: 0; padding-right: 0; }
-  .sitenav a, .sitenav a:nth-last-child(2) { flex: none; display: inline-flex; align-items: center; padding: 9px 0 8px; font-size: clamp(.5rem, 2.35vw, .68rem); letter-spacing: .02em; white-space: nowrap; }
-  .sitenav a.nav-home:first-child { padding: 8px; margin-left: -8px; }
+  .sitenav { display: grid; grid-template-columns: auto repeat(3, auto); justify-content: space-between; align-items: stretch; column-gap: 12px; overflow: visible; -webkit-mask: none; mask: none; margin-inline: 0; padding-right: 0; }
+  .sitenav a, .sitenav a:nth-last-child(2) { display: inline-flex; align-items: center; min-height: 40px; padding: 0; font-size: clamp(.62rem, 3vw, .72rem); letter-spacing: .05em; white-space: nowrap; }
+  .sitenav a.nav-home:first-child { grid-row: 1 / span 2; align-self: center; min-height: 44px; padding: 8px; margin-left: -8px; }
+  .sitenav a[aria-current="page"] { box-shadow: none; text-decoration: underline 2px; text-underline-offset: 7px; }
+  .sitenav a.nav-home[aria-current="page"] { text-decoration: none; }
 }
-@media (min-width: 600px) and (max-width: 860px) {
-  .sitenav { flex-wrap: nowrap; justify-content: space-between; column-gap: 6px; }
-  .sitenav a { padding-inline: 1px; font-size: clamp(.6rem, 1.5vw, .7rem); letter-spacing: .04em; white-space: nowrap; }
-  .sitenav a:first-child { padding-left: 0; }
+@media (max-width: 340px) { .sitenav { column-gap: 8px; } .sitenav a, .sitenav a:nth-last-child(2) { letter-spacing: .01em; } .sitenav a.nav-home:first-child { padding: 8px 4px; margin-left: -4px; } }
+@media (max-width: 599px) and (min-height: 521px) { :root { --topbar-h: 80px; } }
+@media (min-width: 600px) {
+  .sitenav { flex-wrap: nowrap; column-gap: clamp(14px, 2.8vw, 36px); }
+  .sitenav a, .sitenav a:nth-last-child(2) { padding-inline: 0; white-space: nowrap; }
 }
-@media (max-width: 340px) { .sitenav { column-gap: 2px; } .sitenav a, .sitenav a:nth-last-child(2) { font-size: .46rem; letter-spacing: 0; } .sitenav a.nav-home:first-child { padding: 8px 6px; margin-left: -6px; } }
+@media (min-width: 600px) and (max-width: 860px) { .sitenav a { font-size: clamp(.6rem, 1.5vw, .7rem); letter-spacing: .04em; } }
 .sitenav a[href$="/worry-or-sweep/"], .sitenav a[href$="/worry-or-sweep/"]::after { text-transform: none; }
 /* The Follow column (owner, 12 December 2026): Instagram, YouTube, Threads once it exists, the newsletter, RSS; each
    a logo in the same 24x20 box and its label, centred on one line, the rows as far apart as the other columns' */
