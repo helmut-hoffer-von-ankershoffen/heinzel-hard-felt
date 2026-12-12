@@ -27,6 +27,7 @@ import markdown
 import meter
 import scores
 import seo
+import series
 import timeline
 import translated
 import updated
@@ -2803,6 +2804,7 @@ def main() -> None:
     write("/updated.json", updated.as_json(stamps(), SITE))
     write("/usage.json", meter.as_json(USAGE, SITE))
     write("/404.html", not_found(Ctx(lang="en", t=chrome["en"], tags=vocabulary)))
+    series.build(sys.modules[__name__], Ctx(lang="en", t=chrome["en"], tags=vocabulary))  # nothing without data/series.json
     finish(rests)
     write_doom_data()
     write("/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
