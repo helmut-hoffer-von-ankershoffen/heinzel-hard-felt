@@ -423,6 +423,110 @@
      "youtube": null
     }
    ]
+  },
+  {
+   "slug": "mostly-aligned",
+   "title": "Mostly Aligned",
+   "reveal": "public",
+   "owners": [
+    {
+     "name": "Gradient",
+     "team": null
+    },
+    {
+     "name": "Adam",
+     "team": null
+    }
+   ],
+   "genre": "A couple and the exponential",
+   "format": "Comic",
+   "cadence": "Every other week",
+   "description": "Gradient and Adam, in love on their sofa, with AI in the room. Riding the exponential together.",
+   "accent": "#9c3f2c",
+   "cta": {
+    "text": "Send this to your person",
+    "url": "mailto:?subject=Mostly%20Aligned%2C%20by%20Gradient%20and%20Adam&body={url}"
+   },
+   "caption_end": null,
+   "instagram": null,
+   "youtube": null,
+   "items": [
+    {
+     "n": 1,
+     "date": "2026-12-12",
+     "title": "Full-Time Job",
+     "kind": "comic",
+     "approved": true,
+     "still": {
+      "src": "mostly-aligned-still.jpg",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Mostly Aligned No. 1, Full-Time Job: the four panels on one page, signed Gradient and Adam."
+     },
+     "slides": [
+      {
+       "src": "mostly-aligned-1.jpg",
+       "width": 1080,
+       "height": 1350,
+       "alt": "Gradient, black hair and a purple pointed hat, and Adam, grey beard and a grey pointed hat, sit apart on a teal sofa; he stares at his phone. Adam: i don’t know what i’m useful for any more."
+      },
+      {
+       "src": "mostly-aligned-2.jpg",
+       "width": 1080,
+       "height": 1350,
+       "alt": "Gradient, black hair and a purple pointed hat, and Adam, grey beard and a grey pointed hat, sit closer on the sofa; she smiles. Gradient: what did you do this morning?"
+      },
+      {
+       "src": "mostly-aligned-3.jpg",
+       "width": 1080,
+       "height": 1350,
+       "alt": "Gradient, black hair and a purple pointed hat, and Adam, grey beard and a grey pointed hat, on the sofa, his eyes closed, the phone put down. Adam: warmed your side of the sofa."
+      },
+      {
+       "src": "mostly-aligned-4.jpg",
+       "width": 1080,
+       "height": 1350,
+       "alt": "Gradient, black hair and a purple pointed hat, and Adam, grey beard and a grey pointed hat, lean together, eyes closed, his arm around her. Gradient: see? full-time job."
+      },
+      {
+       "src": "mostly-aligned-5.jpg",
+       "width": 1080,
+       "height": 1350,
+       "alt": "Mostly Aligned No. 1, Full-Time Job: the four panels on one page, signed Gradient and Adam."
+      }
+     ],
+     "film": {
+      "src": "mostly-aligned-film.mp4",
+      "width": 1080,
+      "height": 1920,
+      "sound": true,
+      "seconds": 14.5,
+      "music": true
+     },
+     "lines": [
+      {
+       "who": "Adam",
+       "text": "i don’t know what i’m useful for any more"
+      },
+      {
+       "who": "Gradient",
+       "text": "what did you do this morning?"
+      },
+      {
+       "who": "Adam",
+       "text": "warmed your side of the sofa"
+      },
+      {
+       "who": "Gradient",
+       "text": "see? full-time job"
+      }
+     ],
+     "caption": null,
+     "sources": [],
+     "instagram": null,
+     "youtube": null
+    }
+   ]
   }
  ]
 }

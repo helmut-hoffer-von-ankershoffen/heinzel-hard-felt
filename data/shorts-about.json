@@ -8,14 +8,15 @@
   "snapshot": {"en": "One real AI accident at a time, dated, with its source: a photo of whoever tripped at the door.", "de": "Ein echter KI-Unfall nach dem anderen, datiert, mit Quelle: ein Foto von jedem, der an der Tür gestolpert ist.", "fr": "Un vrai accident d'IA à la fois, daté, avec sa source : la photo de qui a trébuché à la porte.", "zh": "一次一起真实的 AI 事故，注明日期和来源：在门口绊倒的人，都被拍了照。"}
  },
  "signers": {
+  "Gradient": {"en": "The square-dance auntie of the night shift.", "de": "Die Tanztante der Nachtschicht.", "fr": "La tata de la danse en carré, dans l’équipe de nuit.", "zh": "夜班里跳广场舞的阿姨。"},
+  "Adam": {"en": "The optimiser of the night shift.", "de": "Der Optimierer der Nachtschicht.", "fr": "L’optimiseur de l’équipe de nuit.", "zh": "夜班的优化师。"},
   "Ada": {"en": "The grown one of the base four. Ada keeps the drafts.", "de": "Die Erwachsene der Grundvier. Ada hütet die Entwürfe.", "fr": "L'adulte des quatre de base. Ada garde les brouillons.", "zh": "基础四人组中的成年人。Ada 保管草稿。"},
   "Minimax": {"en": "The terrace dissenter of the night shift.", "de": "Der Widersprecher der Nachtschicht, draußen auf der Terrasse.", "fr": "Le contradicteur de la terrasse, dans l'équipe de nuit.", "zh": "夜班里坐在露台上的唱反调者。"},
   "Context": {"en": "The product lead of the night shift.", "de": "Der Produktchef der Nachtschicht.", "fr": "Le responsable produit de l'équipe de nuit.", "zh": "夜班的产品负责人。"},
   "Otto": {"en": "The old one of the base four. Otto keeps the decisions, and at night he reads aloud.", "de": "Der Alte der Grundvier. Otto hütet die Entscheidungen, und nachts liest er vor.", "fr": "L'ancien des quatre de base. Otto garde les décisions, et la nuit il lit à voix haute.", "zh": "基础四人组中的老者。Otto 保管决定，夜里他朗读。"},
-  "Pivot": {"en": "The founder of the night shift.", "de": "Der Gründer der Nachtschicht.", "fr": "Le fondateur de l'équipe de nuit.", "zh": "夜班的创始人。"},
-  "Cache": {"en": "The counter queen of the night shift.", "de": "Die Königin am Tresen der Nachtschicht.", "fr": "La reine du comptoir de l'équipe de nuit.", "zh": "夜班的柜台女王。"},
   "Pip": {"en": "The young one of the base four. Pip keeps the time and the ticket.", "de": "Der Junge der Grundvier. Pip hütet die Zeit und den Zettel.", "fr": "Le petit des quatre de base. Pip garde l'heure et le ticket.", "zh": "基础四人组中最小的。Pip 掌管时间和号码条。"},
-  "Guardrail": {"en": "The bouncer of the night shift: a huge, gentle doorman in black.", "de": "Der Türsteher der Nachtschicht: ein riesiger, sanfter Mann in Schwarz.", "fr": "Le videur de l'équipe de nuit : un portier immense et doux, tout en noir.", "zh": "夜班的保安：一位穿黑衣、高大而温和的门卫。"}
+  "Guardrail": {"en": "The bouncer of the night shift: a huge, gentle doorman in black.", "de": "Der Türsteher der Nachtschicht: ein riesiger, sanfter Mann in Schwarz.", "fr": "Le videur de l'équipe de nuit : un portier immense et doux, tout en noir.", "zh": "夜班的保安：一位穿黑衣、高大而温和的门卫。"},
+  "mostly-aligned": {"en": "A couple on a sofa, with AI in the room. Riding the exponential together.", "de": "Ein Paar auf dem Sofa, mit KI im Zimmer. Zu zweit die Kurve kriegen.", "fr": "Un couple sur un canapé, avec l’IA dans la pièce. L’exponentielle, à deux.", "zh": "沙发上的一对恋人，房间里还有 AI。两个人一起搭上指数曲线。"}
  },
- "faces": {"Minimax": "minimax", "Context": "context", "Pivot": "pivot", "Cache": "cache", "Pip": "pip", "Guardrail": "guardrail"}
+ "faces": {"Minimax": "minimax", "Context": "context", "Gradient": "gradient", "Adam": "adam", "Pip": "pip", "Guardrail": "guardrail"}
 }
