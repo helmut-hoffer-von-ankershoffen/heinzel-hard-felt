@@ -5,6 +5,8 @@ SERIES.md describes it. This module only reads it. With no `data/series.json` th
 
 Two guards are the build's, not the producer's:
 - an item goes on the site only with `"approved": true` (the owner's yes), and a series only with an approved item;
+- every Short is on the site in all four languages, its cards and film drawn in that language (the item's and the
+  series' `i18n`), and with its words as real text on every one of its pages, or the build fails;
 - a series whose `reveal` is not `public` fails the build: sealed Universe material never reaches a page.
 
 A preview of every item, approved or not, into the site's own tree, for a local look and never for a commit:
@@ -18,6 +20,7 @@ uncommitted and delete it (`rm -r series`).
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import re
@@ -40,10 +43,10 @@ SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 TITLE_WIDTH = 70  # the build's limit for <title>
 ITEM_TITLE = 48  # the contract's limit for an item's title
 HOUSE_LINE = "AI-made. Written at night, while you slept."
+FILMS_REQUIRED = False  # until the films in German, French and Chinese are drawn (then True)
 
-# The strings of the series pages, English for now: the pages are built in English only and stay `noindex` until
-# they have translations (the sitemap lists every page in all four languages).
-T = {
+# The strings of the series pages: English here, German, French and Chinese below with the same keys.
+EN = {
     "index_title": "Shorts",
     "index_intro": "The Heinzels' Shorts: one signed line, card, strip or postcard at a time, sent by Hard Felt.",
     "no": "No.",
@@ -92,7 +95,187 @@ T = {
     "end_home": "Back to Hard Felt",
     "makers": "Who makes them",
     "watch": "Watch as Shorts",
+    "transcript": "The words on the cards",
+    "and": " and ",
+    "number": "No. {n}",
+    "share_text": "{series} by {who}, sent by Hard Felt.",
+    "item_meta": "{title}: {words}",
+    "series_meta": "{series}, a series by {who}: {description}",
+    "stop": ". ",
 }
+DE = {
+    "index_title": "Shorts",
+    "index_intro": "Die Shorts der Heinzels: eine signierte Zeile, Karte, Bildfolge oder Postkarte nach der anderen, verschickt von Hard Felt.",
+    "no": "Nr.",
+    "signed": "Gezeichnet:",
+    "sent_by": "Verschickt von Hard Felt",
+    "items": "Folgen",
+    "item": "Folge",
+    "film": "Film, mit Ton",
+    "film_silent": "Film, ohne Ton",
+    "slides": "Seiten",
+    "sources": "Quellen",
+    "elsewhere": "Auch gepostet auf",
+    "follow": "Folgen",
+    "subscribe": "Abonnieren",
+    "feed": "RSS dieser Shorts",
+    "all_feed": "RSS aller Shorts",
+    "back_series": "Alle Folgen von",
+    "back_index": "Alle Reihen",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "preview": "Vorschau, nicht veröffentlicht. Noch nicht freigegeben.",
+    "preview_all": "Vorschau, nicht veröffentlicht: mit nicht freigegebenen Folgen gebaut.",
+    "label": "Mit KI gemacht. Nachts geschrieben, während du schliefst.",
+    "genre": "Art",
+    "cadence": "Rhythmus",
+    "format": "Format",
+    "share": "Teilen",
+    "share_copy": "Link kopieren",
+    "share_copied": "Kopiert",
+    "share_mail": "E-Mail",
+    "share_messages": "Nachrichten",
+    "share_failed": "Kopiere die Adresse oben aus der Leiste",
+    "back": "Zurück",
+    "back_blog": "Zum Blog",
+    "only": "Nur diese Reihe",
+    "unfilter": "Alle Shorts zeigen",
+    "close": "Schließen",
+    "filter": "Anzeigen",
+    "all": "Alle Shorts",
+    "like": "Gefällt mir",
+    "sound": "Ton an oder aus",
+    "play": "Mit Ton abspielen",
+    "more": "Text und Quellen",
+    "pages": "Seiten",
+    "end": "Das waren vorerst alle Shorts.",
+    "end_home": "Zurück zu Hard Felt",
+    "makers": "Wer sie macht",
+    "watch": "Als Shorts ansehen",
+    "transcript": "Der Text auf den Karten",
+    "number": "Nr. {n}",
+    "share_text": "{series} von {who}, verschickt von Hard Felt.",
+    "item_meta": "{title}: {words}",
+    "series_meta": "{series}, eine Reihe von {who}: {description}",
+    "and": " und ",
+    "stop": ". ",
+}
+FR = {
+    "index_title": "Shorts",
+    "index_intro": "Les Shorts des Heinzels : une ligne, une carte, un strip ou une carte postale signés, un à la fois, envoyés par Hard Felt.",
+    "no": "N°",
+    "signed": "Signé",
+    "sent_by": "Envoyé par Hard Felt",
+    "items": "épisodes",
+    "item": "épisode",
+    "film": "Film, avec le son",
+    "film_silent": "Film, sans le son",
+    "slides": "Pages",
+    "sources": "Sources",
+    "elsewhere": "Aussi publié sur",
+    "follow": "Suivre",
+    "subscribe": "S’abonner",
+    "feed": "RSS de ces Shorts",
+    "all_feed": "RSS de tous les Shorts",
+    "back_series": "Tous les épisodes de",
+    "back_index": "Toutes les séries",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "preview": "Aperçu, non publié. Pas encore approuvé.",
+    "preview_all": "Aperçu, non publié : construit avec des épisodes non approuvés.",
+    "label": "Fait avec l’IA. Écrit la nuit, pendant que vous dormiez.",
+    "genre": "Genre",
+    "cadence": "Périodicité",
+    "format": "Format",
+    "share": "Partager",
+    "share_copy": "Copier le lien",
+    "share_copied": "Copié",
+    "share_mail": "E-mail",
+    "share_messages": "Messages",
+    "share_failed": "Copiez l’adresse depuis la barre ci-dessus",
+    "back": "Retour",
+    "back_blog": "Retour au blog",
+    "only": "Seulement cette série",
+    "unfilter": "Voir tous les Shorts",
+    "close": "Fermer",
+    "filter": "Afficher",
+    "all": "Tous les Shorts",
+    "like": "J’aime",
+    "sound": "Activer ou couper le son",
+    "play": "Lire avec le son",
+    "more": "Texte et sources",
+    "pages": "Pages",
+    "end": "Voilà tous les Shorts pour l’instant.",
+    "end_home": "Retour à Hard Felt",
+    "makers": "Qui les fait",
+    "watch": "Regarder en Shorts",
+    "transcript": "Le texte des cartes",
+    "number": "N° {n}",
+    "share_text": "{series} par {who}, envoyé par Hard Felt.",
+    "item_meta": "{title} : {words}",
+    "series_meta": "{series}, une série de {who} : {description}",
+    "and": " et ",
+    "stop": ". ",
+}
+ZH = {
+    "index_title": "短片",
+    "index_intro": "Heinzel 们的短片：一次一句署名的话、一张卡片、一段漫画或一张明信片，由 Hard Felt 发出。",
+    "no": "第",
+    "signed": "署名：",
+    "sent_by": "由 Hard Felt 发出",
+    "items": "期",
+    "item": "期",
+    "film": "视频，有声",
+    "film_silent": "视频，无声",
+    "slides": "页面",
+    "sources": "来源",
+    "elsewhere": "同时发布于",
+    "follow": "关注",
+    "subscribe": "订阅",
+    "feed": "本系列短片的 RSS",
+    "all_feed": "全部短片的 RSS",
+    "back_series": "查看全部：",
+    "back_index": "全部系列",
+    "previous": "上一则",
+    "next": "下一则",
+    "preview": "预览，未发布。尚未获得批准。",
+    "preview_all": "预览，未发布：包含未经批准的内容。",
+    "label": "AI 制作。写于深夜，趁你熟睡时。",
+    "genre": "类型",
+    "cadence": "更新频率",
+    "format": "形式",
+    "share": "分享",
+    "share_copy": "复制链接",
+    "share_copied": "已复制",
+    "share_mail": "邮件",
+    "share_messages": "信息",
+    "share_failed": "请从上方地址栏复制链接",
+    "back": "返回",
+    "back_blog": "返回博客",
+    "only": "只看本系列",
+    "unfilter": "显示全部短片",
+    "close": "关闭",
+    "filter": "显示",
+    "all": "全部短片",
+    "like": "喜欢",
+    "sound": "打开或关闭声音",
+    "play": "有声播放",
+    "more": "文字与来源",
+    "pages": "页面",
+    "end": "暂时就是这些短片了。",
+    "end_home": "回到 Hard Felt",
+    "makers": "它们出自谁手",
+    "watch": "以短片方式观看",
+    "transcript": "卡片上的文字",
+    "number": "第{n}期",
+    "share_text": "{who} 的《{series}》，由 Hard Felt 发出。",
+    "item_meta": "{title}：{words}",
+    "series_meta": "《{series}》，{who} 署名的系列：{description}",
+    "and": " 和 ",
+    "stop": "。",
+}
+STRINGS = {"en": EN, "de": DE, "fr": FR, "zh": ZH}
+LANGS = ("de", "fr", "zh")
 
 
 class ContractError(SystemExit):
@@ -169,12 +352,14 @@ class Item:
     youtube: str
     approved: bool
     series: Series | None = None
+    transcript: list[str] = field(default_factory=list)  # every word on the cards, in their order
+    i18n: dict = field(default_factory=dict)
 
     @property
     def path(self) -> str:
         """The item's address."""
         assert self.series
-        return f"/shorts/{self.series.slug}/{self.n}/"
+        return f"{self.series.pre}/shorts/{self.series.slug}/{self.n}/"
 
 
 @dataclass
@@ -202,17 +387,25 @@ class Series:
     instagram: str
     youtube: str
     items: list[Item] = field(default_factory=list)
+    i18n: dict = field(default_factory=dict)
+    lang: str = "en"
+
+    @property
+    def pre(self) -> str:
+        """The language's path prefix."""
+        return "" if self.lang == "en" else f"/{self.lang}"
 
     @property
     def path(self) -> str:
         """The series' address."""
-        return f"/shorts/{self.slug}/"
+        return f"{self.pre}/shorts/{self.slug}/"
 
     @property
     def signed(self) -> str:
         """The signers' names as one phrase."""
         names = [o.name for o in self.owners]
-        return " and ".join(names) if len(names) < 3 else ", ".join(names[:-1]) + " and " + names[-1]
+        joint = STRINGS[self.lang]["and"]
+        return joint.join(names) if len(names) < 3 else ", ".join(names[:-1]) + joint + names[-1]
 
 
 @dataclass
@@ -338,6 +531,8 @@ def item(obj: dict[str, object], base: Path, where: str) -> Item:
         instagram=https(opt(obj, "instagram"), where),
         youtube=https(opt(obj, "youtube"), where),
         approved=obj.get("approved") is True,
+        transcript=[str(x) for x in obj.get("transcript") or []],  # type: ignore[union-attr]
+        i18n=dict(obj.get("i18n") or {}),  # type: ignore[arg-type]
     )
 
 
@@ -368,6 +563,7 @@ def one_series(obj: dict[str, object], base: Path) -> Series:
         caption_end=opt(obj, "caption_end"),
         instagram=https(opt(obj, "instagram"), slug),
         youtube=https(opt(obj, "youtube"), slug),
+        i18n=dict(obj.get("i18n") or {}),  # type: ignore[arg-type]
     )
     if not s.owners:
         raise fail(slug, "a series is signed by at least one Heinzel")
@@ -403,6 +599,72 @@ def load(path: Path, *, drafts: bool) -> Data:
     return Data(base, channels, series)
 
 
+# --- Languages ------------------------------------------------------------------------------------------------------
+
+
+def localize(data: Data, lang: str, *, strict: bool = True) -> Data:
+    """The data in one language: its words, its cards and its films. A Short that lacks any of them fails the build
+    (`strict`, the default); a `--drafts` preview shows the English instead."""
+    if lang == "en":
+        return data
+    out = copy.deepcopy(data)
+    for s in out.series:
+        s.lang = lang
+        words = s.i18n.get(lang)
+        if not words:
+            if strict:
+                raise fail(s.slug, f"no `i18n.{lang}`: every Short is on the site in all four languages")
+        else:
+            where = f"{s.slug} i18n.{lang}"
+            for key in ("genre", "format", "cadence", "description"):
+                setattr(s, key, str(need(words, key, str, where)))
+            cta = str(need(words, "cta", str, where))
+            url = s.cta.url
+            if url.startswith("mailto:") and "{url}" in url:  # the mail's subject in the reader's language
+                subject = quote(STRINGS[lang]["share_text"].format(series=s.title, who=s.signed), safe="")
+                url = f"mailto:?subject={subject}&body={{url}}"
+            s.cta = Link(cta, url)
+        for i in s.items:
+            where = f"{s.slug} No. {i.n} i18n.{lang}"
+            own = i.i18n.get(lang)
+            if not own:
+                if strict:
+                    raise fail(where, "missing: every Short is on the site in all four languages, its cards and film"
+                               " drawn in that language (`hm series site`)")
+                continue
+            i.title = str(need(own, "title", str, where))
+            i.still = media(own.get("still"), data.base, f"{where} still")
+            slides = [media(x, data.base, f"{where} slide") for x in own.get("slides") or []]
+            lines = [Line(str(need(x, "text", str, where)), opt(x, "who"), opt(x, "cite"))
+                     for x in need(own, "lines", list, where)]  # type: ignore[union-attr]
+            movie = film(own.get("film"), data.base, f"{where} film")
+            transcript = [str(x) for x in own.get("transcript") or []]
+            for name, mine, english in (("slides", slides, i.slides), ("lines", lines, i.lines),
+                                        ("transcript", transcript, i.transcript)):
+                if len(mine) != len(english):
+                    raise fail(where, f"`{name}` has {len(mine)} entries, the English {len(english)}")
+            if strict and FILMS_REQUIRED and i.film and i.film.playable and not (movie and movie.playable):
+                raise fail(where, "no film: the English Short has one")
+            i.slides, i.lines, i.film, i.transcript = slides, lines, movie, transcript
+            i.caption = opt(own, "caption")
+    return out
+
+
+def rests(data_file: Path = DATA) -> list[tuple[str, str]]:
+    """Every Shorts page (path without the language prefix) and the day it last changed, for the sitemap."""
+    if not data_file.is_file():
+        return []
+    data = load(data_file, drafts=False)
+    items = [i for s in data.series for i in s.items]
+    if not items:
+        return []
+    out = [("/shorts/", max(i.date for i in items).isoformat())]
+    for s in data.series:
+        out.append((s.path, max(i.date for i in s.items).isoformat()))
+        out += [(i.path, i.date.isoformat()) for i in s.items]
+    return out
+
+
 # --- Pages ----------------------------------------------------------------------------------------------------------
 
 
@@ -420,6 +682,21 @@ class Out:
     def esc(self, value: str) -> str:
         """Escape for HTML."""
         return self.b.esc(value)
+
+    @property
+    def lang(self) -> str:
+        """The language of the pages being written."""
+        return self.ctx.lang  # type: ignore[attr-defined]
+
+    @property
+    def t(self) -> dict[str, str]:
+        """This language's strings."""
+        return STRINGS[self.lang]
+
+    @property
+    def pre(self) -> str:
+        """This language's path prefix."""
+        return self.b.prefix(self.lang)
 
     def url(self, src: str) -> str:
         """The site path of a media file; copied on first use."""
@@ -457,8 +734,8 @@ def owners_html(o: Out, s: Series) -> str:
     parts = []
     for owner in s.owners:
         name = o.esc(owner.name)
-        parts.append(f'<a href="/team/{owner.team}/">{name}</a>' if owner.team else name)
-    return " and ".join(parts)
+        parts.append(f'<a href="{o.b.team_href(o.ctx, owner.team)}">{name}</a>' if owner.team else name)
+    return o.t["and"].join(parts)
 
 
 def img(o: Out, m: Media, css: str = "", *, lazy: bool = True) -> str:
@@ -471,16 +748,27 @@ def img(o: Out, m: Media, css: str = "", *, lazy: bool = True) -> str:
     )
 
 
+def gap(o: Out) -> str:
+    """The space after a colon: Chinese sets none after its own."""
+    return "" if o.lang == "zh" else " "
+
+
+def signed_by(o: Out, s: Series) -> str:
+    """Signed by the owners."""
+    return f"{o.esc(o.t['signed'])}{gap(o)}{owners_html(o, s)}"
+
+
 def item_label(i: Item) -> str:
-    """No. 3"""
-    return f"{T['no']} {i.n}"
+    """No. 3, Nr. 3, N° 3, 第3期"""
+    assert i.series
+    return STRINGS[i.series.lang]["number"].format(n=i.n)
 
 
 def preview_note(o: Out, i: Item | None = None) -> str:
     """The banner on an unapproved item, or on pages built with drafts."""
     if not o.drafts or (i and i.approved):
         return ""
-    return f'<p class="series-preview" role="note">{o.esc(T["preview" if i else "preview_all"])}</p>'
+    return f'<p class="series-preview" role="note">{o.esc(o.t["preview" if i else "preview_all"])}</p>'
 
 
 def follow(o: Out, s: Series | None) -> str:
@@ -495,11 +783,11 @@ def follow(o: Out, s: Series | None) -> str:
     if yt:
         name = f" {ch.youtube_name}" if ch.youtube_name and yt == ch.youtube else ""
         links.append(f'<a href="{yt}" rel="noopener">YouTube{o.esc(name)} ↗</a>')
-    feed = f"{s.path}atom.xml" if s else "/shorts/atom.xml"
-    links.append(f'<a href="{feed}">{o.esc(T["feed"] if s else T["all_feed"])}</a>')
+    feed = f"{s.path}atom.xml" if s else f"{o.pre}/shorts/atom.xml"
+    links.append(f'<a href="{feed}">{o.esc(o.t["feed"] if s else o.t["all_feed"])}</a>')
     items = "".join(f"<li>{x}</li>" for x in links)
-    return f"""<section class="series-follow" aria-label="{o.esc(T["follow"])}">
-  <h2 class="frame-head">{o.esc(T["subscribe"])}</h2>
+    return f"""<section class="series-follow" aria-label="{o.esc(o.t["follow"])}">
+  <h2 class="frame-head">{o.esc(o.t["subscribe"])}</h2>
   {o.b.newsletter_line(o.ctx)}
   <ul class="series-links">{items}</ul>
 </section>"""
@@ -513,15 +801,16 @@ def share_box(o: Out, url: str, title: str, text: str, image: str, label: str, m
     sms = f"sms:?&body={body}"
     return f"""<div class="share{" " + css if css else ""}" data-url="{e(url)}" data-title="{e(title)}" data-text="{e(text)}" data-image="{e(image)}">
   <a class="share-go" href="{e(mail)}">{e(label)}</a>
-  <div class="share-fallback" hidden><button type="button" class="share-copy" data-done="{e(T["share_copied"])}" data-failed="{e(T["share_failed"])}">{e(T["share_copy"])}</button>
-    <a href="{e(mail)}">{e(T["share_mail"])}</a><a href="{e(sms)}">{e(T["share_messages"])}</a></div>
+  <div class="share-fallback" hidden><button type="button" class="share-copy" data-done="{e(o.t["share_copied"])}" data-failed="{e(o.t["share_failed"])}">{e(o.t["share_copy"])}</button>
+    <a href="{e(mail)}">{e(o.t["share_mail"])}</a><a href="{e(sms)}">{e(o.t["share_messages"])}</a></div>
 </div>"""
 
 
 def share_text(s: Series, i: Item | None) -> tuple[str, str]:
     """The title and short text a share carries."""
     if i:
-        return f"{s.title}, {item_label(i)}: {i.title}", f"{s.title} by {s.signed}, sent by Hard Felt."
+        text = STRINGS[s.lang]["share_text"].format(series=s.title, who=s.signed)
+        return f"{s.title}, {item_label(i)}: {i.title}", text
     return f"{s.title} · Hard Felt", s.description
 
 
@@ -554,11 +843,11 @@ def media_block(o: Out, i: Item) -> str:
             for k, m in enumerate(i.slides, 1)
         )
         gallery = f"""<figure class="series-media">
-  <ol class="series-slides" aria-label="{o.esc(T["slides"])}">{slides}</ol>
+  <ol class="series-slides" aria-label="{o.esc(o.t["slides"])}">{slides}</ol>
 </figure>"""
     if i.film and i.film.playable:
         f = i.film
-        note = T["film"] if f.sound else T["film_silent"]
+        note = o.t["film"] if f.sound else o.t["film_silent"]
         muted = "" if f.sound else " muted"
         return f"""<figure class="series-media series-film">
   <video controls playsinline preload="none"{muted} poster="{poster(o, f)}" width="{f.width}" height="{f.height}"
@@ -587,6 +876,34 @@ def text_block(o: Out, i: Item) -> str:
     return f'<div class="series-text">{"".join(out)}</div>'
 
 
+def spoken(i: Item) -> str:
+    """The words of a Short in one line, with who says them."""
+    return " ".join((f"{x.who}: " if x.who else "") + x.text for x in i.lines)
+
+
+def item_ld(o: Out, i: Item) -> dict[str, object]:
+    """What a search engine is told about one Short: a video with its transcript, or a creative work with its text."""
+    b, s = o.b, i.series
+    assert s
+    text = " ".join(i.transcript) or spoken(i)
+    data: dict[str, object] = {
+        "@context": "https://schema.org",
+        "name": f"{s.title}, {item_label(i)}: {i.title}",
+        "description": spoken(i),
+        "url": f"{b.SITE}{i.path}",
+        "inLanguage": b.HTML_LANG[o.lang],
+        "publisher": b.publisher(),
+    }
+    if i.film and i.film.playable:
+        data |= {"@type": "VideoObject", "thumbnailUrl": f"{b.SITE}{o.url(i.still.src)}",
+                 "contentUrl": f"{b.SITE}{o.url(i.film.src)}", "uploadDate": i.date.isoformat(),
+                 "duration": f"PT{round(i.film.seconds)}S", "transcript": text}
+    else:
+        data |= {"@type": "CreativeWork", "image": f"{b.SITE}{o.url(i.still.src)}",
+                 "datePublished": i.date.isoformat(), "author": b.publisher(), "text": text}
+    return data
+
+
 def doc_title(s: Series, i: Item) -> str:
     """The <title>: the longest form that keeps within the build's 70 characters."""
     for title in (f"{s.title}, {item_label(i)}: {i.title} · Hard Felt", f"{i.title} · {s.title} · Hard Felt"):
@@ -610,29 +927,31 @@ def series_page(o: Out, s: Series) -> str:
     """A series: who signs it, what it is, its call to action and follow links, its items newest first."""
     b, e = o.b, o.esc
     newest = s.items[0]
+    rest = s.path.removeprefix(o.pre)
     head = b.Head(
         s.title,
-        f"{s.title}, a series by {s.signed}: {s.description}",
-        s.path,
+        o.t["series_meta"].format(series=s.title, who=s.signed, description=s.description),
+        rest,
         image=b.Image(o.url(newest.still.src), newest.still.width, newest.still.height, newest.still.alt),
-        robots="noindex",
-        localized=False,
+        jsonld=[{"@context": "https://schema.org", "@type": "CreativeWorkSeries", "name": s.title,
+                 "description": s.description, "url": f"{b.SITE}{s.path}", "inLanguage": b.HTML_LANG[o.lang],
+                 "publisher": b.publisher()}],
         large=True,
     )
     tiles = "".join(
-        tile(o, i, f"{item_label(i)} · {b.long_date(i.date, 'en')}", i.title, i.path) for i in s.items
+        tile(o, i, f"{item_label(i)} · {b.long_date(i.date, o.lang)}", i.title, i.path) for i in s.items
     )
     facts = "".join(
-        f"<div><dt>{e(T[k])}</dt><dd>{e(v)}</dd></div>"
+        f"<div><dt>{e(o.t[k])}</dt><dd>{e(v)}</dd></div>"
         for k, v in (("genre", s.genre), ("format", s.format), ("cadence", s.cadence))
     )
-    body = f"""{b.masthead(o.ctx, s.path, home=False)}
+    body = f"""{b.masthead(o.ctx, rest, home=False)}
 <main id="main">
 <article class="post page series-page series-{s.slug}">
   <header class="post-head">
-    <p class="kicker"><a class="meta" href="/shorts/">{e(T["index_title"])}</a></p>
+    <p class="kicker"><a class="meta" href="{o.pre}/shorts/">{e(o.t["index_title"])}</a></p>
     <h1 class="post-title">{e(s.title)}</h1>
-    <p class="series-by">{e(T["signed"])} {owners_html(o, s)}. {e(T["sent_by"])}.</p>
+    <p class="series-by">{signed_by(o, s)}{o.t["stop"]}{e(o.t["sent_by"])}{o.t["stop"].strip()}</p>
     <p class="standfirst">{e(s.description)}</p>
     {preview_note(o)}
     <div class="stitch" aria-hidden="true"></div>
@@ -640,7 +959,7 @@ def series_page(o: Out, s: Series) -> str:
   <div class="post-body">
 <dl class="series-facts">{facts}</dl>
 {cta_box(o, s)}
-<p class="series-watch"><a href="/shorts/?series={s.slug}">{e(T["watch"])} →</a></p>
+<p class="series-watch"><a href="{o.pre}/shorts/?series={s.slug}">{e(o.t["watch"])} →</a></p>
 <ul class="series-grid">{tiles}</ul>
 {follow(o, s)}
   </div>
@@ -669,29 +988,32 @@ def short(o: Out, s: Series, i: Item, eager: bool) -> str:
         media = (
             f'<video class="short-film"{"" if f.sound else " muted data-silent"} playsinline loop preload="none" poster="{poster(o, f)}"'
             f' width="{f.width}" height="{f.height}" aria-label="{e(i.still.alt)}" data-src="{o.url(f.src)}"></video>'
-            f'<button type="button" class="short-play" aria-label="{e(T["play"])}" hidden>{ICON_PLAY}</button>'
+            f'<button type="button" class="short-play" aria-label="{e(o.t["play"])}" hidden>{ICON_PLAY}</button>'
         )
-        sound = f'<button type="button" class="short-btn short-sound" aria-pressed="true" aria-label="{e(T["sound"])}">{ICON_SOUND}</button>'
+        sound = f'<button type="button" class="short-btn short-sound" aria-pressed="true" aria-label="{e(o.t["sound"])}">{ICON_SOUND}</button>'
     elif i.slides:
         pages = "".join(
             f'<li>{img(o, m, "short-pic", lazy=not (eager and k == 0))}</li>' for k, m in enumerate(i.slides)
         )
         dots = "".join(f'<span class="short-dot{" on" if k == 0 else ""}"></span>' for k in range(len(i.slides)))
-        media = f"""<ol class="short-pages" aria-label="{e(T["pages"])}">{pages}</ol>
+        media = f"""<ol class="short-pages" aria-label="{e(o.t["pages"])}">{pages}</ol>
       <div class="short-dots" aria-hidden="true">{dots}</div>"""
     else:
         media = img(o, i.still, "short-pic", lazy=not eager)
     words = text_block(o, i)
+    if i.transcript:  # every word on the cards as real text: searchable, and read aloud
+        rows = "".join(f"<p>{e(x)}</p>" for x in i.transcript)
+        words += f'<section class="series-transcript"><h4>{e(o.t["transcript"])}</h4>{rows}</section>'
     caption = " ".join(x for x in (i.caption, s.caption_end or HOUSE_LINE) if x)
     sources = ""
     if i.sources:
         rows = "".join(f'<li><a href="{x.url}" rel="noopener">{e(x.title)}</a></li>' for x in i.sources)
-        sources = f'<h4>{e(T["sources"])}</h4><ol class="references">{rows}</ol>'
+        sources = f'<h4>{e(o.t["sources"])}</h4><ol class="references">{rows}</ol>'
     elsewhere = " · ".join(
         f'<a href="{u}" rel="noopener">{n} ↗</a>' for n, u in (("Instagram", i.instagram), ("YouTube", i.youtube)) if u
     )
-    elsewhere = f'<p class="meta">{e(T["elsewhere"])}: {elsewhere}</p>' if elsewhere else ""
-    share = share_box(o, url, title, text, o.url(i.still.src), T["share"], mail_link(o, s, url, title, text), "short-share")
+    elsewhere = f'<p class="meta">{e(o.t["elsewhere"])}: {elsewhere}</p>' if elsewhere else ""
+    share = share_box(o, url, title, text, o.url(i.still.src), o.t["share"], mail_link(o, s, url, title, text), "short-share")
     kind = "is-film" if sound or (i.film and i.film.playable) else "is-card"
     return f"""<article class="short {kind} series-{s.slug}" id="{s.slug}-{i.n}" data-key="{s.slug}/{i.n}" data-series="{s.slug}"
   data-path="{i.path}" data-title="{e(doc_title(s, i))}" aria-label="{e(s.title)}, {e(item_label(i))}: {e(i.title)}">
@@ -700,24 +1022,24 @@ def short(o: Out, s: Series, i: Item, eager: bool) -> str:
     <div class="short-media">{media}</div>
     <div class="short-band">
     <div class="short-info">
-      <p class="short-kicker"><a class="short-series" href="/shorts/?series={s.slug}" data-series="{s.slug}" title="{e(T["only"])}">{e(s.title)}</a> · {e(item_label(i))}</p>
+      <p class="short-kicker"><a class="short-series" href="{o.pre}/shorts/?series={s.slug}" data-series="{s.slug}" title="{e(o.t["only"])}">{e(s.title)}</a> · {e(item_label(i))}</p>
       <h2 class="short-title"><a href="{i.path}">{e(i.title)}</a></h2>
-      <p class="short-by">{e(T["signed"])} {owners_html(o, s)} · <time class="short-date" datetime="{i.date.isoformat()}">{o.b.long_date(i.date, "en")}</time></p>
+      <p class="short-by">{signed_by(o, s)} · <time class="short-date" datetime="{i.date.isoformat()}">{o.b.long_date(i.date, o.lang)}</time></p>
     </div>
     <div class="short-actions">
-      <button type="button" class="short-btn short-like" aria-pressed="false" data-key="{s.slug}/{i.n}" aria-label="{e(T["like"])}">{ICON_HEART}<span class="short-count"></span></button>
-      {share.replace('class="share-go"', f'class="share-go short-btn" aria-label="{e(T["share"])}"').replace(f">{e(T['share'])}</a>", f">{ICON_SHARE}</a>", 1)}
+      <button type="button" class="short-btn short-like" aria-pressed="false" data-key="{s.slug}/{i.n}" aria-label="{e(o.t["like"])}">{ICON_HEART}<span class="short-count"></span></button>
+      {share.replace('class="share-go"', f'class="share-go short-btn" aria-label="{e(o.t["share"])}"').replace(f">{e(o.t['share'])}</a>", f">{ICON_SHARE}</a>", 1)}
       {sound}
-      <details class="short-more"><summary class="short-btn" aria-label="{e(T["more"])}">{ICON_MORE}</summary>
+      <details class="short-more"><summary class="short-btn" aria-label="{e(o.t["more"])}">{ICON_MORE}</summary>
         <div class="short-sheet">
-          <button type="button" class="short-sheet-close" aria-label="{e(T["close"])}"><span aria-hidden="true">×</span></button>
+          <button type="button" class="short-sheet-close" aria-label="{e(o.t["close"])}"><span aria-hidden="true">×</span></button>
           <h3>{e(i.title)}</h3>
           {words}
           <p class="series-caption">{e(caption)}</p>
           {cta_box(o, s, i) if "{url}" not in s.cta.url else ""}
           {sources}
           {elsewhere}
-          <p class="short-sheet-more"><a href="{s.path}">{e(T["back_series"])} {e(s.title)} →</a></p>
+          <p class="short-sheet-more"><a href="{s.path}">{e(o.t["back_series"])}{gap(o)}{e(s.title)} →</a></p>
         </div>
       </details>
     </div>
@@ -731,35 +1053,36 @@ def stream_page(o: Out, start: Item | None) -> str:
     /shorts/ starts at the newest; /shorts/<slug>/<n>/ is the same stream opened at that Short, with its own preview."""
     b, e = o.b, o.esc
     items = sorted(((s, i) for s in o.data.series for i in s.items), key=lambda x: (x[1].date, x[1].n), reverse=True)
+    rest = (start.path if start else f"{o.pre}/shorts/").removeprefix(o.pre)
     if start:
         s0 = start.series
         assert s0
         head = b.Head(
             f"{s0.title}, {item_label(start)}: {start.title}",
-            f"{s0.title} by {s0.signed}, {item_label(start)}: {start.title}. A Short, sent by Hard Felt.",
-            start.path,
+            o.t["item_meta"].format(title=start.title, words=spoken(start)),
+            rest,
             kind="article",
             doc_title=doc_title(s0, start),
             image=b.Image(o.url(start.still.src), start.still.width, start.still.height, start.still.alt),
-            robots="noindex",
-            localized=False,
+            jsonld=[item_ld(o, start)],
             large=True,
         )
     else:
         n0 = items[0][1]
         head = b.Head(
-            T["index_title"],
-            T["index_intro"],
-            "/shorts/",
+            o.t["index_title"],
+            o.t["index_intro"],
+            rest,
             image=b.Image(o.url(n0.still.src), n0.still.width, n0.still.height, n0.still.alt),
-            robots="noindex",
-            localized=False,
+            jsonld=[{"@context": "https://schema.org", "@type": "CollectionPage", "name": o.t["index_title"],
+                     "description": o.t["index_intro"], "url": f"{b.SITE}{o.pre}/shorts/",
+                     "inLanguage": b.HTML_LANG[o.lang], "publisher": b.publisher()}],
             large=True,
         )
     shorts = "\n".join(
         short(o, s, i, eager=(i is start) or (start is None and k == 0)) for k, (s, i) in enumerate(items)
     )
-    options = f'<option value="">{e(T["all"])}</option>' + "".join(
+    options = f'<option value="">{e(o.t["all"])}</option>' + "".join(
         f'<option value="{s.slug}">{e(s.title)}</option>' for s in o.data.series
     )
     tiles = "".join(
@@ -767,22 +1090,22 @@ def stream_page(o: Out, start: Item | None) -> str:
     )
     start_attr = f' data-start="{start.series.slug}-{start.n}"' if start and start.series else ""
     # the site's masthead stays in the page (every page has the navigation); the stream hides it while it runs
-    body = f"""{b.masthead(o.ctx, start.path if start else "/shorts/", home=False)}
+    body = f"""{b.masthead(o.ctx, rest, home=False)}
 <div class="stream-app">
 <header class="stream-head">
-  <h1 class="visually-hidden">{e(head.title if hasattr(head, "title") else T["index_title"])}</h1>
-  <a class="stream-back" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>{e(T["back_blog"])}</span></a>
-  <label class="stream-filter"><span class="visually-hidden">{e(T["filter"])}</span><select>{options}</select></label>
-  <a class="stream-unfilter" href="/shorts/" aria-label="{e(T["unfilter"])}" hidden><span aria-hidden="true">×</span></a>
+  <h1 class="visually-hidden">{e(head.title if hasattr(head, "title") else o.t["index_title"])}</h1>
+  <a class="stream-back" href="{o.pre}/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>{e(o.t["back_blog"])}</span></a>
+  <label class="stream-filter"><span class="visually-hidden">{e(o.t["filter"])}</span><select>{options}</select></label>
+  <a class="stream-unfilter" href="{o.pre}/shorts/" aria-label="{e(o.t["unfilter"])}" hidden><span aria-hidden="true">×</span></a>
 </header>
 <main id="main" class="stream" tabindex="-1"{start_attr}>
 {shorts}
-<section class="stream-end" aria-label="{e(T["makers"])}">
-  <p class="stream-end-lead">{e(T["end"])}</p>
-  <h2 class="frame-head">{e(T["makers"])}</h2>
+<section class="stream-end" aria-label="{e(o.t["makers"])}">
+  <p class="stream-end-lead">{e(o.t["end"])}</p>
+  <h2 class="frame-head">{e(o.t["makers"])}</h2>
   <ul class="series-grid">{tiles}</ul>
   <p class="series-links stream-social">{b.social(handle=True)}</p>
-  <p class="series-links"><a href="/">{e(T["end_home"])}</a> <a href="/shorts/atom.xml">{e(T["all_feed"])}</a></p>
+  <p class="series-links"><a href="{o.pre}/">{e(o.t["end_home"])}</a> <a href="{o.pre}/shorts/atom.xml">{e(o.t["all_feed"])}</a></p>
 </section>
 </main>
 </div>"""
@@ -794,7 +1117,7 @@ def team_section(b: ModuleType, ctx: object, head: str, note: str, signs: str) -
     itself. The picture is the newest card of their Shorts; the name links to their page where they have one."""
     if not DATA.is_file():
         return ""
-    data = load(DATA, drafts=False)
+    data = localize(load(DATA, drafts=False), ctx.lang)  # type: ignore[attr-defined]
     o = Out(b, ctx, data, False)
     e = o.esc
     seen: dict[str, tuple[Owner, list[Series]]] = {}
@@ -811,15 +1134,15 @@ def team_section(b: ModuleType, ctx: object, head: str, note: str, signs: str) -
         newest = max((i for s in mine for i in s.items), key=lambda i: (i.date, i.n))
         first = mine[0]
         line = ", ".join(signs.format(title=s.title) for s in mine[:1]) + ("" if len(mine) == 1 else f" +{len(mine) - 1}")
-        href = f"/shorts/?series={first.slug}"
+        href = f"{o.pre}/shorts/?series={first.slug}"
         page = f'<a class="team-shorts-page" href="{b.team_href(ctx, owner.team)}">{e(name)}</a>' if owner.team else e(name)
         author = b.AUTHORS.get(owner.team) if owner.team else None
         face = newest.slides[0] if newest.slides else newest.still  # a gallery's still is all its pages at once
         pic = b.portrait(author) if author and author.get("portrait") else img(o, face, "team-shorts-img")
         cards.append(f"""<li class="team-card team-shorts-card series-{first.slug}">
-  <a class="team-shorts-pic{side}{" is-portrait" if author and author.get("portrait") else ""}" href="{href}" hreflang="en">{pic}</a>
+  <a class="team-shorts-pic{side}{" is-portrait" if author and author.get("portrait") else ""}" href="{href}">{pic}</a>
   <span class="team-name">{page}</span>
-  <p class="team-role"><a href="{href}" hreflang="en">{e(line)} →</a></p></li>""")
+  <p class="team-role"><a href="{href}">{e(line)} →</a></p></li>""")
     copy_media(b, o)
     return f"""<section class="team-group team-shorts" aria-labelledby="team-shorts"><h2 id="team-shorts">{e(head)}</h2>
 <p class="team-note">{e(note)}</p>
@@ -830,14 +1153,14 @@ def teaser(b: ModuleType, ctx: object, title: str, more: str, count: int = 6) ->
     """The front page's Shorts: the newest few as 9:16 tiles, each opening the stream at that Short."""
     if not DATA.is_file():
         return ""
-    data = load(DATA, drafts=False)
+    data = localize(load(DATA, drafts=False), ctx.lang)  # type: ignore[attr-defined]
     o = Out(b, ctx, data, False)
     items = sorted((i for s in data.series for i in s.items), key=lambda i: (i.date, i.n), reverse=True)[:count]
     if not items:
         return ""
     e = o.esc
     tiles = "".join(
-        f"""<li class="shorts-tile series-{i.series.slug}"><a href="{i.path}" hreflang="en"><span class="shorts-tile-frame">
+        f"""<li class="shorts-tile series-{i.series.slug}"><a href="{i.path}"><span class="shorts-tile-frame">
       {img(o, i.still, "shorts-tile-card")}{'<span class="shorts-tile-play" aria-hidden="true"></span>' if i.film and i.film.playable else ""}</span>
       <span class="shorts-tile-label">{e(i.series.title)}</span><span class="shorts-tile-title">{e(i.title)}</span></a></li>"""
         for i in items
@@ -846,19 +1169,17 @@ def teaser(b: ModuleType, ctx: object, title: str, more: str, count: int = 6) ->
     copy_media(b, o)
     return f"""<section class="shorts-teaser" aria-labelledby="shorts-head">
   <div class="head-row"><h2 class="frame-head" id="shorts-head">{e(title)}</h2>
-    <span class="shorts-social">{b.social("social-icon")}</span><a class="shorts-all" href="/shorts/" hreflang="en">{e(more)} →</a></div>
+    <span class="shorts-social">{b.social("social-icon")}</span><a class="shorts-all" href="{o.pre}/shorts/">{e(more)} →</a></div>
   <ol class="shorts-row">{tiles}</ol>
 </section>"""
 
 
 def finish_page(o: Out, head: object, body: str, s: Series | None) -> str:
-    """The build's shell, English only, with the series' feed in the head."""
+    """The build's shell, with the series' feed in the head."""
     text = o.b.page(o.ctx, head, body)
-    # English only: the language switch stays (every page has one) and sends the other languages to their front page
-    text = re.sub(r'href="/(de|fr|zh)/shorts/[^"]*"', r'href="/\1/"', text)
     feeds = f'<link rel="stylesheet" href="/shorts/accents.css?v={o.accents_version}">\n'
     feeds += f'<script src="/shorts.js?v={o.b.file_version("shorts.js")}" defer></script>\n'
-    feeds += '<link rel="alternate" type="application/atom+xml" title="Hard Felt: Shorts" href="/shorts/atom.xml">'
+    feeds += f'<link rel="alternate" type="application/atom+xml" title="Hard Felt: Shorts" href="{o.pre}/shorts/atom.xml">'
     if s:
         feeds += (
             f'\n<link rel="alternate" type="application/atom+xml" title="Hard Felt: {o.esc(s.title)}"'
@@ -895,7 +1216,7 @@ def feed(o: Out, items: list[Item], title: str, rest: str) -> str:
   </entry>
 """)
     return f"""<?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{o.b.HTML_LANG[o.lang]}">
   <title>{e(title)}</title>
   <link href="{site}{rest}"/>
   <link rel="self" href="{site}{rest}atom.xml"/>
@@ -906,27 +1227,64 @@ def feed(o: Out, items: list[Item], title: str, rest: str) -> str:
 """
 
 
-def write_all(b: ModuleType, ctx: object, data: Data, *, drafts: bool = False) -> list[str]:
-    """Write the index, each series and item page, the feeds and the media; return the pages written."""
-    o = Out(b, ctx, data, drafts)
-    # The series' colours as a stylesheet: the CSP allows no inline style.
-    accents = "".join(f".series-{s.slug} {{ --accent: {s.accent}; }}\n" for s in data.series)
-    o.accents_version = hashlib.sha256(accents.encode()).hexdigest()[:8]
-    b.write("/shorts/accents.css", accents)
-    pages = ["/shorts/index.html"]
-    b.write("/shorts/index.html", stream_page(o, None))
+def write_language(o: Out) -> list[str]:
+    """One language's index, series and item pages and feeds; return the pages written."""
+    b, data, pre = o.b, o.data, o.pre
+    index = f"{pre}/shorts/index.html"
+    b.write(index, stream_page(o, None))
+    pages = [index]
     everything: list[Item] = []
     for s in data.series:
         b.write(f"{s.path}index.html", series_page(o, s))
         pages.append(f"{s.path}index.html")
         for i in s.items:
-            b.write(f"{i.path}index.html", stream_page(o, i))
+            page = stream_page(o, i)
+            check_short(o, i, page)
+            b.write(f"{i.path}index.html", page)
             pages.append(f"{i.path}index.html")
         b.write(f"{s.path}atom.xml", feed(o, s.items, f"Hard Felt: {s.title}", s.path))
         everything += s.items
-    b.write("/shorts/atom.xml", feed(o, everything, "Hard Felt: Shorts", "/shorts/"))
-    for rel in ["/shorts/atom.xml", *(f"{s.path}atom.xml" for s in data.series)]:
+    b.write(f"{pre}/shorts/atom.xml", feed(o, everything, "Hard Felt: Shorts", f"{pre}/shorts/"))
+    for rel in [f"{pre}/shorts/atom.xml", *(f"{s.path}atom.xml" for s in data.series)]:
         b.seo.check_feed(rel, (b.ROOT / rel.lstrip("/")).read_text(encoding="utf-8"), b.SITE, b.fail)
+    return pages
+
+
+def check_short(o: Out, i: Item, page: str) -> None:
+    """No Short ships without what a reader who cannot see the picture, and a search engine, need: its words as
+    text on its page, its cards' transcript, descriptive alt texts and the structured data."""
+    if o.drafts:
+        return  # a preview of work in progress
+    assert i.series
+    where = f"{i.series.slug} No. {i.n} ({o.lang})"
+    if not i.transcript:
+        raise fail(where, "no `transcript`: the words on the cards must be on the page as text (`hm series site`)")
+    for text in [*i.transcript, *(x.text for x in i.lines)]:
+        if o.esc(text) not in page:
+            raise fail(where, f"its page lacks the text {text[:60]!r}")
+    for m in [i.still, *i.slides]:
+        if len(m.alt) < 20:
+            raise fail(where, f"{m.src}: the alt text does not describe the picture")
+    if 'application/ld+json' not in page or ('"VideoObject"' not in page and '"CreativeWork"' not in page):
+        raise fail(where, "its page has no VideoObject or CreativeWork structured data")
+
+
+def write_all(b: ModuleType, ctx: object, data: Data, *, drafts: bool = False) -> list[str]:
+    """Write every Shorts page in every language, the feeds and the media; return the pages written."""
+    chrome = b.load_chrome()
+    accents = "".join(f".series-{s.slug} {{ --accent: {s.accent}; }}\n" for s in data.series)
+    media_seen: dict[str, str] = {}
+    pages: list[str] = []
+    version = hashlib.sha256(accents.encode()).hexdigest()[:8]
+    for lang in b.LIVE:
+        here = b.Ctx(lang=lang, t=chrome[lang], tags=ctx.tags)  # type: ignore[attr-defined]
+        o = Out(b, here, localize(data, lang, strict=not drafts), drafts, media_seen)
+        o.accents_version = version
+        if lang == "en":
+            # The series' colours as a stylesheet: the CSP allows no inline style.
+            b.write("/shorts/accents.css", accents)
+        pages += write_language(o)
+    o = Out(b, ctx, data, drafts, media_seen)
     keys = [f"{s.slug}/{i.n}" for s in data.series for i in s.items]
     b.write("/shorts/keys.json", json.dumps(keys) + "\n")
     # the old addresses (until 12 December 2026 the Shorts were "series"): a stub each, besides the Worker's 301

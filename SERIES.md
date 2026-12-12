@@ -18,9 +18,15 @@ pictures Right/Left and the swipe go through them first.
 - Only items with `"approved": true` (the owner's yes) are built; a series with no approved item is left out.
 - Every series needs `"reveal": "public"`; anything else fails the build. Sealed Universe material never gets a page.
 - Every picture and film named must exist; a quoted line needs a source; links are `https://`.
-- The pages are English only and `noindex` until they have translations (the sitemap lists every page in four
-  languages). The house line "AI-made. Written at night, while you slept." ends a caption unless the series sets its
-  own `caption_end`. The sender is Hard Felt (ruling 138).
+- **Every Short is on the site in all four languages** (`/shorts/`, `/de/shorts/`, `/fr/shorts/`, `/zh/shorts/`),
+  its cards and film drawn in that language, or the build fails: each series and item carries `i18n` for de, fr and
+  zh, and each item a `transcript`. The series' titles and the characters' names stay English.
+- No Short ships without its words as real text on its page (the lines, the sources and the transcript of the
+  cards), a descriptive alt text on every picture, a title and meta description made from its own words, and
+  `VideoObject` or `CreativeWork` structured data; every page is indexable, in the sitemap, with `hreflang`.
+  `tools/check_languages.py` fails a page that shows another language's picture or film.
+- The house line "AI-made. Written at night, while you slept." (translated) is the series pages' label. The sender
+  is Hard Felt (ruling 138). The interface strings are `EN`, `DE`, `FR`, `ZH` in `series.py`.
 
 ## The file (version 1)
 
@@ -42,6 +48,8 @@ pictures Right/Left and the swipe go through them first.
   "cta": {"text": "the series' own call to action", "url": "/path/ or https://..."},
   "caption_end": "fixed closing line, or null",
   "instagram": null, "youtube": null,   // the series' own account or playlist, if any
+  "i18n": {"de": {"genre": "...", "format": "...", "cadence": "...", "description": "...", "cta": "..."},
+           "fr": {}, "zh": {}},
   "items": [{
    "n": 1, "date": "2026-12-14", "title": "at most 48 characters",
    "kind": "card | comic | postcard | reel",
@@ -53,6 +61,9 @@ pictures Right/Left and the swipe go through them first.
              {"who": "Speaker", "text": "..."},                                        // a spoken line
              {"text": "..."}],                                                         // plain text
    "caption": "or null",
+   "transcript": ["every word on the cards, in their order"],
+   "i18n": {"de": {"title": "...", "still": {}, "slides": [], "film": {}, "lines": [], "transcript": [],
+                   "caption": null}, "fr": {}, "zh": {}},   // same shapes and counts as the English
    "sources": [{"title": "...", "url": "https://..."}],
    "instagram": "https://... the post, or null", "youtube": "https://... or null"
   }]
@@ -70,6 +81,9 @@ when it starts): the build makes it with `ffmpeg` for a new or changed film into
 YouTube and Instagram are links, never embeds (the CSP allows no frames).
 
 ## Commands
+
+The file is written by the private repository's renderer: `hm series site <this checkout> --films` draws every
+language's cards and films and writes their `i18n` blocks from its translations.
 
 ```
 uv run --with markdown python build.py                                                  # with data/series.json

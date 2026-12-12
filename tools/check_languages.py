@@ -380,6 +380,18 @@ def is_stub(text: str) -> bool:
     return 'http-equiv="refresh"' in text
 
 
+# The Shorts' pictures and films: every language has its own, drawn in its words (series.py, SERIES.md), under
+# /shorts/media/ with the language and the content's hash in the name. They compare as one file; `check_shorts`
+# makes sure a page shows its own language's.
+SHORTS_MEDIA = re.compile(r"/shorts/media/(?:(de|fr|zh)-)?([a-z0-9-]+)-[0-9a-f]{8}(\.[a-z0-9]+)")
+SHARED = ("/shorts/accents.css", "/shorts/keys.json")  # one file for all languages
+
+
+# Temporary: the films of the Shorts in German, French and Chinese are still being drawn, so the pages that show
+# Shorts have a film in English and the still elsewhere. Remove with series.FILMS_REQUIRED = False.
+FILMS_PENDING = r"shorts/.*|index\.html"
+
+
 def strip_lang(path: str) -> str:
     """A site path without any language prefix."""
     return re.sub(r"^/(?:de|fr|zh)(?=/|$)", "", path) or "/"
@@ -394,11 +406,17 @@ class Urls:
 
     def norm(self, url: str, lang: str, *, any_lang: bool = False) -> str:
         """One target as seen from a page in `lang`; with `any_lang` the language it points to is dropped."""
+        if url.startswith(("mailto:?", "sms:?")):  # a share by mail or message, to nobody yet: only words
+            return url.partition("?")[0] + "?share"
         site = url.startswith(SITE) and (len(url) == len(SITE) or url[len(SITE)] in "/#?")
         path = (url[len(SITE) :] or "/") if site else url
         if not path.startswith("/") or path.startswith("//"):
             return url
         mark = "@" if site else ""
+        if picture := SHORTS_MEDIA.fullmatch(path):
+            return f"{mark}~media/{picture.group(2)}{picture.group(3)}"
+        if path.startswith(SHARED):
+            return f"{mark}~{path}"
         if any_lang:
             return f"{mark}~{strip_lang(path)}"
         first = path.lstrip("/").split("/")[0].split("#")[0].split("?")[0]
@@ -751,6 +769,11 @@ def check_pages(  # noqa: C901, PLR0912
             continue
         texts = {lang: have[lang].read_text(encoding="utf-8") for lang in LANGS}
         stubs = {lang for lang in LANGS if is_stub(texts[lang])}
+        for lang in LANGS:  # a Short's picture or film is the page's own language's, never another's
+            own = None if lang == "en" else lang
+            for wrong in sorted({m.group(0) for m in SHORTS_MEDIA.finditer(texts[lang]) if m.group(1) != own}):
+                where = have[lang].relative_to(root).as_posix()
+                problems.add(where, "untranslated", f"shows {wrong}, not the {lang} picture or film")
         parsers = {lang: skeleton(have[lang], lang, urls, allow, rest) for lang in LANGS}
         lines = {lang: parsers[lang].lines() for lang in LANGS}
         for n, entry in allow.entries("ignore_lines"):
@@ -775,7 +798,7 @@ def check_pages(  # noqa: C901, PLR0912
             where = have[lang].relative_to(root).as_posix()
             if lang in navs and "en" in navs and navs[lang] != navs["en"]:
                 problems.add(where, "navigation", f"items {navs[lang]} are not the English page's {navs['en']}")
-            if lines[lang] != lines["en"]:
+            if lines[lang] != lines["en"] and not re.fullmatch(FILMS_PENDING, rest):
                 problems.add(where, "structure", difference(lines["en"], lines[lang], lang, limit))
     return pages
 

@@ -6,10 +6,6 @@
    "reason": "GitHub Pages serves one 404.html for every address; it cannot know the reader's language"
   },
   {
-   "path": "shorts/.*",
-   "reason": "the Heinzels' Shorts are English only until they have translations (series.py, SERIES.md)"
-  },
-  {
    "path": "series/.*",
    "reason": "the old addresses of the Shorts (until 12 December 2026): redirect stubs to /shorts/, English only"
   }
@@ -57,6 +53,18 @@
   }
  ],
  "text_attributes": [
+  {
+   "attribute": "data-done",
+   "reason": "the words of a Short's share button: present and translated, never equal"
+  },
+  {
+   "attribute": "data-failed",
+   "reason": "the words of a Short's share button: present and translated, never equal"
+  },
+  {
+   "attribute": "data-text",
+   "reason": "the words of a Short's share button: present and translated, never equal"
+  },
   {
    "attribute": "data-short",
    "reason": "a label that timeline.js or the stylesheet shows, translated"

@@ -582,8 +582,7 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
     def nav_link(href: str, label: str) -> str:
         home = href == "/"  # on a phone the front page's link is Hard Felt's mark (the name is its aria-label)
         on = href == rest or (href == "/shorts/" and rest.startswith("/shorts/"))
-        # the Shorts are English only: every language links the one stream
-        target = f'{href}" hreflang="en' if href == "/shorts/" else f"{pre}{href}"
+        target = f"{pre}{href}"
         head = f'<a href="{target}"{current if on else ""}' + (f' class="nav-home" aria-label="{esc(label)}"' if home else "")
         if href not in short:
             return f"{head}>{esc(label)}</a>"
@@ -809,10 +808,10 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
 
 
 def series_link(ctx: Ctx) -> str:
-    """The one quiet link to the series pages (English only for now), when data/series.json exists."""
+    """The one quiet link to the Shorts, when data/series.json exists."""
     if not series.DATA.is_file():
         return ""
-    return f'\n        <a href="/shorts/" hreflang="en">{esc(ctx.t["series_link"])}</a>'
+    return f'\n        <a href="{prefix(ctx.lang)}/shorts/">{esc(ctx.t["series_link"])}</a>'
 
 
 def newsletter_line(ctx: Ctx) -> str:
@@ -1169,7 +1168,7 @@ def shorts_about(ctx: Ctx) -> str:
     """The About page's Shorts: what they are, each published series with its start and a line, who signs them."""
     if not series.DATA.is_file():
         return ""
-    data = series.load(series.DATA, drafts=False)
+    data = series.localize(series.load(series.DATA, drafts=False), ctx.lang)
     words = json.loads((ROOT / "data" / "shorts-about.json").read_text(encoding="utf-8"))
     t = ctx.t
     rows, signers = [], {}
@@ -1178,7 +1177,7 @@ def shorts_about(ctx: Ctx) -> str:
         line = tr(words["series"][s.slug], ctx.lang) if s.slug in words["series"] else ""
         since = t["about_shorts_since"].replace("{date}", long_date(first, ctx.lang))
         rows.append(
-            f'<li class="about-series series-{s.slug}"><a href="/shorts/?series={s.slug}" hreflang="en">'
+            f'<li class="about-series series-{s.slug}"><a href="{prefix(ctx.lang)}/shorts/?series={s.slug}">'
             f'<strong>{esc(s.title)}</strong></a> <span class="meta">{esc(s.signed)} · {esc(since)}</span>'
             f"<br>{esc(line)}</li>"
         )
@@ -1196,7 +1195,7 @@ def shorts_about(ctx: Ctx) -> str:
             face = ""
         who = tr(words["signers"][name], ctx.lang) if name in words["signers"] else ""
         what = " ".join(tr(words["series"][x.slug], ctx.lang) for x in mine if x.slug in words["series"])
-        titles = ", ".join(f'<a href="/shorts/?series={x.slug}" hreflang="en">{esc(x.title)}</a>' for x in mine)
+        titles = ", ".join(f'<a href="{prefix(ctx.lang)}/shorts/?series={x.slug}">{esc(x.title)}</a>' for x in mine)
         cards.append(
             f'<li class="team-card signer-card"><span class="portrait-wrap">{face}</span>'
             f'<span class="team-name">{esc(name)}</span><p class="team-role">{titles}</p>'
@@ -2798,6 +2797,7 @@ def sitemap_pages(posts: list[Post], vocabulary: dict[str, Tag]) -> list[tuple[s
         if tagged:
             rests.append((f"/tags/{slug}/", newest(*tagged, git_date("tags.yaml"))))
     rests += [(f"/team/{a}/", by(a)) for a in AUTHORS]
+    rests += series.rests()
     return rests
 
 

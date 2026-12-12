@@ -54,6 +54,10 @@ REQUIRED = {
     "BreadcrumbList": {"itemListElement"},
     "ListItem": {"position", "name", "item"},
     "ImageObject": {"url", "width", "height"},
+    "VideoObject": {"name", "description", "thumbnailUrl", "uploadDate", "contentUrl", "transcript", "inLanguage"},
+    "CreativeWork": {"name", "text", "image", "datePublished", "author", "url", "inLanguage"},
+    "CreativeWorkSeries": {"name", "description", "url", "inLanguage"},
+    "CollectionPage": {"name", "description", "url", "inLanguage"},
     "Thing": {"name", "url", "description"},
 }
 LINK_KEYS = {"@id", "url", "item", "mainEntityOfPage", "license"}
