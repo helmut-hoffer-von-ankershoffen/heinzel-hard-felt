@@ -51,6 +51,22 @@
   var cut = { key: null, i: -1, width: 0, lines: [], ends: [] }; // the cue on the bar, cut into lines that fit
   var wide = 0; // the width of the bar's line, measured once per size
   var pen = null;
+  var told = { key: null, play: false, half: false }; // what analytics.js was told about the file in the element
+
+  // ----- what the measurement may hear -----
+  // Only a DOM event on the document: analytics.js decides whether anything goes to Google (only with consent).
+  // Once per file loaded: its first play, its half and its end. No place, no speed, nothing about the reader.
+  function tell(what) {
+    if (!loaded) return;
+    if (told.key !== loaded) told = { key: loaded, play: false, half: false };
+    if (what !== "complete" && told[what]) return;
+    if (what !== "complete") told[what] = true;
+    var it = items[loaded] || {};
+    document.dispatchEvent(new CustomEvent("hardfelt:audio", { detail: {
+      what: what, id: loaded, kind: it.parts ? "episode" : it.kind || "part", lang: lang,
+      seconds: Math.round(audio.duration || it.seconds || 0),
+    } }));
+  }
 
   // ----- small tools -----
   function el(tag, cls, text) {
@@ -449,6 +465,8 @@
   }
   function ended() {
     if (!cur) return;
+    tell("complete");
+    told = { key: null, play: false, half: false };
     pos[cur] = 0;
     cur = null;
     loaded = null;
@@ -465,6 +483,7 @@
   });
   audio.addEventListener("playing", function () {
     if (!cur) return;
+    tell("play");
     state = "playing";
     speed();
     render();
@@ -479,6 +498,7 @@
   audio.addEventListener("timeupdate", function () {
     if (!cur || loaded !== cur || state === "loading" || want) return;
     pos[cur] = audio.currentTime;
+    if (audio.duration && audio.currentTime >= audio.duration / 2) tell("half");
     keep(false);
     render();
   });

@@ -125,6 +125,18 @@
     if (inside) document.querySelector('footer a[href$="/privacy/"]')?.focus({ preventScroll: true });
   }
 
+  // The audio player (listen.js) says when a file starts, reaches its half and ends. Sent only while the visitor's
+  // choice is allow and Google's tag is loaded; otherwise dropped, never queued.
+  const AUDIO = { play: "audio_play", half: "audio_progress", complete: "audio_complete" };
+  document.addEventListener("hardfelt:audio", event => {
+    const d = event.detail || {};
+    if (choice !== "allow" || !loaded || !window.gtag || !AUDIO[d.what]) return;
+    window.gtag("event", AUDIO[d.what], {
+      audio_id: String(d.id || ""), audio_kind: String(d.kind || ""), audio_lang: String(d.lang || ""),
+      audio_seconds: Number(d.seconds) || 0, ...(d.what === "half" ? { audio_percent: 50 } : {})
+    });
+  });
+
   banner.querySelector(".consent-decline").addEventListener("click", () => decide("decline"));
   banner.querySelector(".consent-allow").addEventListener("click", () => decide("allow"));
 
