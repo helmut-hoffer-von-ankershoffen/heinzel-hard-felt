@@ -38,6 +38,7 @@ import zlib
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 ALLOW = Path(__file__).resolve().parent / "language_allow.yaml"
@@ -75,6 +76,16 @@ SHORT = {
 }
 NUMBER = re.compile(r"\d+(?:[.,\u00a0\u202f ]\d{3})*(?:[.,]\d+)?")
 PLACEHOLDER = re.compile(r"\{[a-z_]*\}|</?[a-z][a-z0-9]*|href=\"[^\"]*\"")
+
+
+def share_target(href: str, article: str, lang: str) -> str:
+    """A share link as the skeleton keeps it: where it goes and what it carries, not the words. It must carry the
+    article's address in the page's own language; one that does not is kept whole, so the languages differ."""
+    where, _, query = href.partition("?")
+    own = f"{SITE}{'' if lang == 'en' else '/' + lang}/{article}/"
+    if own not in unquote(query):
+        return href
+    return f"{where}?{'&'.join(part.partition('=')[0] for part in query.split('&'))}"
 
 
 class Problems:
@@ -499,6 +510,8 @@ class Skeleton(HTMLParser):
                 head, _, url = value.partition("url=")
                 return f"content={head}url={self.urls.norm(url, self.lang)}"
             return f"content={self.urls.norm(value, self.lang)}"
+        if key == "href" and "data-share" in attrs:
+            return f"href={share_target(value, attrs.get('data-article', ''), self.lang)}"
         if key in URL_ATTRS or (key.startswith("data-") and value.startswith(("/", SITE))):
             return f"{key}={self.urls.norm(value, self.lang, any_lang='hreflang' in attrs)}"
         if key == "srcset":

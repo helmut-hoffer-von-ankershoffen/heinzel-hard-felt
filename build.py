@@ -18,6 +18,7 @@ import sys
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from pathlib import Path
+from urllib.parse import quote
 from typing import NoReturn
 
 import axis
@@ -1944,6 +1945,41 @@ def frame_box(ctx: Ctx, v: Version, key: str, css: str) -> str:
 </section>"""
 
 
+ICON_SEND = (
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>'
+)
+
+
+def share_control(ctx: Ctx, p: Post) -> str:
+    """An article's share control (share.js): the system share sheet where the browser has one, else this menu of
+    plain links, which also opens without script. Nothing is loaded from anyone. `data-share` names the target of a
+    press and `data-article` the article, for counting."""
+    t = ctx.t
+    title = p.versions[ctx.lang].title
+    url = f"{SITE}{p.path(ctx.lang)}"
+    u, ti, both = (quote(x, safe="") for x in (url, title, f"{title} {url}"))
+    who = f'data-article="{p.slug}"'
+    strings = json.dumps({"done": t["art_share_copied"], "failed": t["art_share_failed"]}, ensure_ascii=False)
+    links = "".join(
+        f'<li><a data-share="{key}" {who} href="{esc(href)}" target="_blank" rel="noopener noreferrer">{name}</a></li>'
+        for key, name, href in (
+            ("threads", "Threads", f"https://www.threads.com/intent/post?text={both}"),
+            ("x", "X", f"https://x.com/intent/post?text={ti}&url={u}"),
+            ("linkedin", "LinkedIn", f"https://www.linkedin.com/sharing/share-offsite/?url={u}"),
+            ("whatsapp", "WhatsApp", f"https://wa.me/?text={both}"),
+        )
+    )
+    mail = esc(f"mailto:?subject={ti}&body={u}")
+    return f"""<details class="art-share">
+  <summary {who}>{ICON_SEND}<span>{esc(t["art_share"])}</span></summary>
+  <ul>
+    <li class="art-copy" hidden><button type="button" data-share="copy" {who} data-strings="{esc(strings)}">{esc(t["art_share_copy"])}</button></li>
+    <li><a data-share="email" {who} href="{mail}">{esc(t["art_share_mail"])}</a></li>
+    {links}
+  </ul>
+</details>"""
+
+
 def post_page(ctx: Ctx, p: Post) -> str:
     """One post, set like a paper: abstract and key facts, the text, then its frame and the numbered sources."""
     v = p.versions[ctx.lang]
@@ -1970,6 +2006,7 @@ def post_page(ctx: Ctx, p: Post) -> str:
     {otto_tag(ctx, p.slug, cls=" post-tag")}
     <p class="post-meta"><time class="meta" datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time></p>
     {chips(ctx, p.tags)}
+    {share_control(ctx, p)}
   </header>
   <figure class="hero">
     {picture(p, v.hero_alt, "hero-picture", "(min-width: 1100px) 1040px, 100vw")}
@@ -1983,6 +2020,7 @@ def post_page(ctx: Ctx, p: Post) -> str:
     </div>
   </div>
   {frame_box(ctx, v, "k_remember", "frame remember")}
+  <div class="art-share-end">{share_control(ctx, p)}</div>
   {author_card(ctx, p)}
   <footer class="endmatter">
     {frame_box(ctx, v, "k_terms", "frame terms")}
@@ -1996,7 +2034,8 @@ def post_page(ctx: Ctx, p: Post) -> str:
   {newsletter_line(ctx)}
   <p class="back"><a href="{prefix(ctx.lang)}/">{esc(ctx.t["all_posts"])}</a></p>
 </article>
-</main>"""
+</main>
+<script src="/share.js?v={file_version("share.js")}" defer></script>"""
     image = hero_image(p, v.hero_alt) or cover(ctx)
     author_url = (
         f"{SITE}{team_href(ctx, p.author_slug)}" if p.author_slug in AUTHORS else f"{SITE}{prefix(ctx.lang)}/about/#team"

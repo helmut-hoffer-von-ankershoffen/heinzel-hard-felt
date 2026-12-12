@@ -1515,6 +1515,19 @@ html.asking .dock { padding-bottom: 4px; }
 .series-tile-title { display: block; font: 600 1.2rem/1.3 var(--serif); margin-top: 8px; }
 @media (max-width: 760px) { .series-grid { gap: 2.8rem 18px; } }
 .series-all { margin-top: 2.4em; }
+/* An article's share control (share.js): one quiet button; where there is no system share sheet, a small menu */
+.art-share { position: relative; width: max-content; margin: 14px auto 0; font: .95rem/1.3 var(--sans); text-align: left; }
+.art-share > summary { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px; border: 1px solid var(--rule); border-radius: 4px; background: var(--label); font-weight: 600; cursor: pointer; list-style: none; }
+.art-share > summary::-webkit-details-marker { display: none; }
+.art-share > summary:hover { border-color: var(--felt); }
+.art-share svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.art-share ul { position: absolute; z-index: 20; top: calc(100% + 6px); left: 50%; transform: translateX(-50%); width: max-content; min-width: 12rem; max-width: calc(100vw - 32px); margin: 0; padding: 6px 0; list-style: none; background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,.16); }
+.art-share li { margin: 0; }
+.art-share li[hidden] { display: none; }
+.art-share ul a, .art-share ul button { display: block; width: 100%; padding: 10px 18px; border: 0; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.art-share ul a:hover, .art-share ul button:hover { background: var(--label); }
+.art-share-end { display: flex; justify-content: center; margin: 8px 0 28px; }
+
 /* Share buttons (shorts.js): the system share sheet, else a small panel */
 .share { display: inline-block; }
 .share-fallback { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 10px; font: .95rem/1.3 var(--sans); }
