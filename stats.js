@@ -95,6 +95,28 @@
     if (owner) note("post/" + owner.getAttribute("data-article"), "share_" + button.getAttribute("data-share"));
   }, true);
 
+  // --- The shop: its button in the player (data-shop-open="<Short>") and its links (data-shop="<product>",
+  // data-shop-at="player|article|shop"). Sent at once: a link leaves the page. ---
+  document.addEventListener("click", function (ev) {
+    if (!ev.target.closest) return;
+    var opener = ev.target.closest("[data-shop-open]");
+    if (opener) {
+      var sheet = opener.closest("details");
+      if (!sheet || !sheet.open) note(opener.getAttribute("data-shop-open"), "shop_open");
+      return;
+    }
+    var link = ev.target.closest("[data-shop]");
+    if (!link) return;
+    var short = link.closest(".short");
+    var owner = link.closest("[data-article]") || document.querySelector("article[data-article]");
+    var at = link.getAttribute("data-shop-at");
+    var key = at === "shop" ? "shop" : short ? short.getAttribute("data-key")
+      : owner ? "post/" + owner.getAttribute("data-article") : null;
+    note(key, "shop_click");
+    note(key, "product_" + link.getAttribute("data-shop"));
+    send();
+  }, true);
+
   // --- The article on this page: seen, how far read, how long. ---
   var article = document.querySelector("article.post[data-article]");
   if (!article) return;

@@ -7,8 +7,12 @@ const METRICS = new Set([
 	"read_25", "read_50", "read_75", "finished",
 	"time_0-15", "time_15-60", "time_60-180", "time_180-300", "time_300+",
 	"audio_play", "audio_complete",
+	"shop_open", "shop_click",
 	...TARGETS.map((t) => `share_${t}`),
 ]);
+// A shop link also says which product (data/shop.json ids).
+const PRODUCT = /^product_[a-z0-9]+(-[a-z0-9]+)*$/;
+const counted = (metric) => METRICS.has(metric) || (typeof metric === "string" && metric.length <= 80 && PRODUCT.test(metric));
 const LANGS = new Set(["en", "de", "fr", "zh"]);
 const VID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 const BOTS = /bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|curl|wget|python|httpclient/i;
@@ -71,7 +75,7 @@ export async function collect(request, env, { reply, limited, keys }) {
 	if (request.headers.get("DNT") === "1" || request.headers.get("Sec-GPC") === "1" || !agent || BOTS.test(agent)) return done();
 
 	const known = await keys();
-	const events = data.events.filter((e) => Array.isArray(e) && known.has(e[0]) && METRICS.has(e[1]));
+	const events = data.events.filter((e) => Array.isArray(e) && (known.has(e[0]) || e[0] === "shop") && counted(e[1]));
 	if (!events.length) return done();
 	const today = day();
 	const statements = [];

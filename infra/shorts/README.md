@@ -45,12 +45,15 @@ cf d1 query eac05f5b-168a-441f-8d8e-7301c5268be2 --sql "SELECT json FROM report_
 // shorts: one per day, Short and page language
 {"day":"2026-12-12","key":"defined/1","lang":"en","views":12,"shares":1,"share_targets":{"copy":1},
  "sound_off":2,"sound_on":0,"completes":5,"repeats":2,"skips":3,
- "watch":{"0-5":3,"5-15":4,"15-30":3,"30-60":2,"60+":0},"likes":1,"unlikes":0}
+ "watch":{"0-5":3,"5-15":4,"15-30":3,"30-60":2,"60+":0},"likes":1,"unlikes":0,
+ "shop_opens":2,"shop_clicks":1,"shop_products":{"defined-1-mug":1}}
 // articles: one per day, article and page language
 {"day":"2026-12-12","key":"post/the-usual-delay","slug":"the-usual-delay","lang":"de","views":9,
  "read":{"25":7,"50":5,"75":4},"finished":3,
  "time":{"0-15":2,"15-60":2,"60-180":3,"180-300":1,"300+":1},
- "audio_plays":2,"audio_completes":1,"shares":1,"share_targets":{"whatsapp":1}}
+ "audio_plays":2,"audio_completes":1,"shares":1,"share_targets":{"whatsapp":1},"shop_clicks":0,"shop_products":{}}
+// shop (view report_shop, same query): links pressed on the /shop/ page itself
+{"day":"2026-12-12","key":"shop","lang":"en","shop_clicks":3,"shop_products":{"pip-asks-1-mug":2,"all":1}}
 // visitors: one per day and page, and one with key "*" for the whole of the counted pages
 {"day":"2026-12-12","key":"*","visitors":40,"consented":9,"returning":4,"repeat_views":6}
 ```
@@ -67,6 +70,7 @@ nothing was shared. Days are Europe/Berlin and start on 12 December 2026.
 | `read` | visits that scrolled to 25, 50, 75 % of the text |
 | `finished` | end of the text in view after at least 15 s on the page |
 | `shares`, `share_targets` | Shorts: a share that went through (sheet finished, link copied, mail or message link used). Articles: presses of a share button, by its target (`native` opens the system sheet) |
+| `shop_opens`, `shop_clicks`, `shop_products` | the shop button on a Short opened; shop links pressed, in all and by product (`data-shop`; `all` is the link to the whole shop). Zero while the shop is off |
 | `audio_plays`, `audio_completes` | the article read aloud, started and finished, wherever it was played (not the whole episode) |
 | `visitors` | different visitors that day, everyone, without cookies (IP and browser hashed with that day's salt); not additive across days or pages |
 | `consented` | of them, visitors with an ID (after Accept) |
