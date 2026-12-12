@@ -27,6 +27,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from pathlib import Path
 from types import ModuleType
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "series.json"
@@ -439,7 +440,7 @@ def follow(o: Out, s: Series | None) -> str:
     if yt:
         name = f" {ch.youtube_name}" if ch.youtube_name and yt == ch.youtube else ""
         links.append(f'<a href="{yt}" rel="noopener">YouTube{o.esc(name)} ↗</a>')
-    feed = f"{s.path}feed.xml" if s else "/series/feed.xml"
+    feed = f"{s.path}atom.xml" if s else "/series/atom.xml"
     links.append(f'<a href="{feed}">{o.esc(T["feed"] if s else T["all_feed"])}</a>')
     items = "".join(f"<li>{x}</li>" for x in links)
     return f"""<section class="series-follow" aria-label="{o.esc(T["follow"])}">
@@ -449,9 +450,9 @@ def follow(o: Out, s: Series | None) -> str:
 </section>"""
 
 
-def cta_box(o: Out, s: Series) -> str:
-    """The series' own call to action."""
-    href = s.cta.url
+def cta_box(o: Out, s: Series, i: Item | None = None) -> str:
+    """The series' own call to action; `{url}` in its address becomes the page's own address, escaped."""
+    href = s.cta.url.replace("{url}", quote(o.b.SITE + (i.path if i else s.path), safe=""))
     rel = ' rel="noopener"' if href.startswith("https://") else ""
     return f'<p class="series-cta"><a href="{o.esc(href)}"{rel}>{o.esc(s.cta.title)}</a></p>'
 
@@ -548,7 +549,7 @@ def item_page(o: Out, s: Series, i: Item, older: Item | None, newer: Item | None
 {media_block(o, i)}
 {text_block(o, i)}
 <p class="series-caption">{e(caption)}</p>
-{cta_box(o, s)}
+{cta_box(o, s, i)}
 {elsewhere_html}
 {sources_html}
 {follow(o, s)}
@@ -643,15 +644,16 @@ def index_page(o: Out) -> str:
 
 
 def finish_page(o: Out, head: object, body: str, s: Series | None) -> str:
-    """The build's shell, English only (the language switch is left out), with the series' feed in the head."""
+    """The build's shell, English only, with the series' feed in the head."""
     text = o.b.page(o.ctx, head, body)
-    text = re.sub(r'<nav class="langs".*?</nav>', "", text, count=1, flags=re.DOTALL)
+    # English only: the language switch stays (every page has one) and sends the other languages to their front page
+    text = re.sub(r'href="/(de|fr|zh)/series/[^"]*"', r'href="/\1/"', text)
     feeds = f'<link rel="stylesheet" href="/series/accents.css?v={o.accents_version}">\n'
-    feeds += '<link rel="alternate" type="application/atom+xml" title="Hard Felt: Series" href="/series/feed.xml">'
+    feeds += '<link rel="alternate" type="application/atom+xml" title="Hard Felt: Series" href="/series/atom.xml">'
     if s:
         feeds += (
             f'\n<link rel="alternate" type="application/atom+xml" title="Hard Felt: {o.esc(s.title)}"'
-            f' href="{s.path}feed.xml">'
+            f' href="{s.path}atom.xml">'
         )
     return text.replace("</head>", f"{feeds}\n</head>", 1)
 
@@ -687,7 +689,7 @@ def feed(o: Out, items: list[Item], title: str, rest: str) -> str:
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <title>{e(title)}</title>
   <link href="{site}{rest}"/>
-  <link rel="self" href="{site}{rest}feed.xml"/>
+  <link rel="self" href="{site}{rest}atom.xml"/>
   <id>{site}{rest}</id>
   <updated>{updated}</updated>
   <author><name>Hard Felt</name></author>
@@ -713,10 +715,10 @@ def write_all(b: ModuleType, ctx: object, data: Data, *, drafts: bool = False) -
             older = s.items[k + 1] if k + 1 < len(s.items) else None
             b.write(f"{i.path}index.html", item_page(o, s, i, older, newer))
             pages.append(f"{i.path}index.html")
-        b.write(f"{s.path}feed.xml", feed(o, s.items, f"Hard Felt: {s.title}", s.path))
+        b.write(f"{s.path}atom.xml", feed(o, s.items, f"Hard Felt: {s.title}", s.path))
         everything += s.items
-    b.write("/series/feed.xml", feed(o, everything, "Hard Felt: Series", "/series/"))
-    for rel in ["/series/feed.xml", *(f"{s.path}feed.xml" for s in data.series)]:
+    b.write("/series/atom.xml", feed(o, everything, "Hard Felt: Series", "/series/"))
+    for rel in ["/series/atom.xml", *(f"{s.path}atom.xml" for s in data.series)]:
         b.seo.check_feed(rel, (b.ROOT / rel.lstrip("/")).read_text(encoding="utf-8"), b.SITE, b.fail)
     for src, target in o.media.items():
         out = b.ROOT / target.lstrip("/")

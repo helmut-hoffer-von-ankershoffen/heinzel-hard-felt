@@ -1,7 +1,7 @@
 # The series pages: the data contract
 
 `series.py` builds `/series/` (every series), `/series/<slug>/` (one series, newest item first),
-`/series/<slug>/<n>/` (one item) and Atom feeds at `/series/feed.xml` and `/series/<slug>/feed.xml`. It reads one
+`/series/<slug>/<n>/` (one item) and Atom feeds at `/series/atom.xml` and `/series/<slug>/atom.xml`. It reads one
 file, `data/series.json`, written by the renderer in the private repository. Without that file nothing is built.
 A working example with placeholder media: `tools/fixtures/series/series.json`.
 
