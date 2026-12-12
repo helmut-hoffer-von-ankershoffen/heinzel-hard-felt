@@ -8,7 +8,9 @@
   "sha256:3da247b4eff9": "a lawsuit about a death",
   "sha256:5340bb66ffc3": "follows lawsuits about a death",
   "sha256:3ba11a000966": "a lawsuit resting partly on allegations of self-harm",
-  "2026-12-04-eu-reported-to-plan-proceedings-against-two-labs": "rests on a report from unnamed people, seen only in other outlets' accounts; nothing announced"
+  "2026-12-04-eu-reported-to-plan-proceedings-against-two-labs": "rests on a report from unnamed people, seen only in other outlets' accounts; nothing announced",
+  "2026-12-11-maryland-declares-emergency-over-ai-driven-cyber-incidents": "the same event as maryland-emergency-over-ai-driven-cyber-incidents, already on the timeline (the week's events of 12 December recorded it again)",
+  "2026-12-10-anthropic-can-no-longer-call-ai-research-risk-low": "the same event as anthropic-raises-ai-rd-risk-to-uncertain, already on the timeline (the week's events of 12 December recorded it again)"
  },
  "events": {
   "2025-06-07-apple-illusion-of-thinking": {
@@ -815,6 +817,31 @@
     "agents",
     "incidents"
    ]
+  },
+  "2026-12-11-openai-releases-gpt-6-3-astra": {
+   "headline": "OpenAI releases GPT-6.3 Astra, again Critical for cyber",
+   "text": "OpenAI released GPT-6.3 Astra on 11 December 2026, in ChatGPT, Codex and its API, rated at the same Preparedness thresholds as GPT-6.2 Astra: Critical for cybersecurity, High for biological and chemical capabilities and for AI self-improvement. Its system card reports code execution in the Chrome renderer in 90 percent of attempts against 60 percent for the predecessor, and stricter default restrictions in response.",
+   "tags": [
+    "frontier-models",
+    "safety"
+   ],
+   "sources": [
+    {
+     "title": "Introducing GPT-6.3 Astra, OpenAI",
+     "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    },
+    {
+     "title": "GPT-6.3 Astra System Card, OpenAI",
+     "url": "https://deploymentsafety.openai.com/gpt-6-3-astra"
+    },
+    {
+     "title": "OpenAI's GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task, Artificial Analysis",
+     "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
+    }
+   ]
+  },
+  "2026-12-11-maryland-emergency-over-ai-driven-cyber-incidents": {
+   "headline": "Maryland declares a state of emergency over AI-driven cyber incidents"
   }
  }
 }
