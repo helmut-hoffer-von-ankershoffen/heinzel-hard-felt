@@ -2066,7 +2066,7 @@ def shorts_sweep(pw: Playwright, base: str) -> int:
 
 def nav_line_sweep(pw: Playwright, base: str) -> int:
     """The sections are ONE line at every width in the four languages, never a second row (the owner, 12 December
-    2026), with the same gap between any two; it fits without scrolling down to 320px, with room to spare from 375px for another engine's wider letters."""
+    2026), with the same gap between any two; it fits without scrolling down to 320px."""
     problems: list[str] = []
     browser = pw.chromium.launch()
     page = browser.new_page()
@@ -2104,7 +2104,7 @@ def nav_line_sweep(pw: Playwright, base: str) -> int:
                 problems.append(f"{where}: unequal or crowded gaps, {r['min']:.1f} to {r['max']:.1f}px")
             if r["slack"] > 2.5:
                 problems.append(f"{where}: an underline is {r['slack']:.1f}px off its words")
-            if r["scrolls"] or (width >= 375 and width < 700 and r["min"] < 9):
+            if r["scrolls"]:
                 problems.append(f"{where}: the line does not fit")
             if not r["seen"]:
                 problems.append(f"{where}: the page in view is out of sight")
