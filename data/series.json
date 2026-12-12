@@ -144,7 +144,7 @@
       "width": 1080,
       "height": 1920,
       "sound": true,
-      "seconds": 15.6,
+      "seconds": 14.1,
       "music": true
      },
      "lines": [
@@ -210,7 +210,7 @@
       "width": 1080,
       "height": 1920,
       "sound": true,
-      "seconds": 14.2,
+      "seconds": 14.0,
       "music": true
      },
      "lines": [
@@ -276,7 +276,7 @@
       "width": 1080,
       "height": 1920,
       "sound": true,
-      "seconds": 14.0,
+      "seconds": 14.2,
       "music": true
      },
      "lines": [
@@ -367,7 +367,7 @@
       "width": 1080,
       "height": 1920,
       "sound": true,
-      "seconds": 16.6,
+      "seconds": 16.2,
       "music": true
      },
      "lines": [
@@ -440,7 +440,7 @@
       "width": 1080,
       "height": 1920,
       "sound": true,
-      "seconds": 11.3,
+      "seconds": 9.6,
       "music": true
      },
      "lines": [
@@ -454,6 +454,71 @@
       {
        "title": "Executive order on an emergency shutoff for AI, Governor of California, 11 December 2026",
        "url": "https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/"
+      }
+     ],
+     "instagram": null,
+     "youtube": null
+    }
+   ]
+  },
+  {
+   "slug": "snapshot",
+   "title": "Snapshot",
+   "reveal": "public",
+   "owners": [
+    {
+     "name": "Guardrail",
+     "team": null
+    }
+   ],
+   "genre": "Humans shooting themselves in the foot with AI",
+   "format": "Card",
+   "cadence": "Weekly",
+   "description": "Guardrail, the bouncer of the night shift, keeps a photo of everyone who tripped at the door: one real AI accident at a time, dated, with its source.",
+   "accent": "#9c3f2c",
+   "cta": {
+    "text": "Follow @hard_felt_ai for the next one",
+    "url": "https://www.instagram.com/hard_felt_ai/"
+   },
+   "caption_end": null,
+   "instagram": null,
+   "youtube": null,
+   "items": [
+    {
+     "n": 1,
+     "date": "2026-12-12",
+     "title": "The reading list",
+     "kind": "reel",
+     "approved": true,
+     "still": {
+      "src": "snapshot-still.jpg",
+      "width": 1080,
+      "height": 1350,
+      "alt": "A felt bouncer in dark glasses holds a camera at a club door at night, a red BOUNCED stamp and the date stamp disclosed 20 May 2025. The card: A newspaper printed an AI-made summer reading list. Ten of the fifteen books do not exist."
+     },
+     "slides": [],
+     "film": {
+      "src": "snapshot-film.mp4",
+      "width": 1080,
+      "height": 1920,
+      "sound": true,
+      "seconds": 15.1,
+      "music": true
+     },
+     "lines": [
+      {
+       "text": "A newspaper printed an AI-made summer reading list. Ten of the fifteen books do not exist."
+      },
+      {
+       "who": "Guardrail",
+       "text": "Ten names on the list. Nobody at the door. I know that kind of night."
+      }
+     ],
+     "caption": null,
+     "sources": [
+      {
+       "title": "CBS News Chicago, 20 May 2025",
+       "url": "https://www.cbsnews.com/chicago/news/summer-reading-ai-generated-titles-chicago-sun-times/"
       }
      ],
      "instagram": null,
