@@ -30,6 +30,7 @@ import meter
 import scores
 import seo
 import series
+import shop
 import timeline
 import translated
 import updated
@@ -53,7 +54,7 @@ REQUIRED = frozenset({"title", "description", "date", "author", "byline", "tags"
 RESERVED = frozenset(
     {*LANGS, "tags", "posts", "pages", "parts", "images", "about", "rubric", "scorecard", "feed.xml"}
     | {"letters", "corrections", "worry-or-sweep", "privacy", "imprint", "timeline", "data", "tools"}
-    | {"the-box", "sources", "authors", "p-broom", "p-doom", "team", "precision-and-recall", "the-meter"}
+    | {"the-box", "sources", "authors", "p-broom", "p-doom", "team", "precision-and-recall", "the-meter", "shop"}
 )
 MAX_TAGS = 3
 # The threshold to print: each judge's total, "grounded" from both, and every criterion.
@@ -779,7 +780,7 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
         <a href="{prefix(ctx.lang)}/sources/">{esc(t["sources_title"])}</a>
         <a href="{prefix(ctx.lang)}/the-meter/">{esc(t["meter_title"])}</a>
         <a href="{prefix(ctx.lang)}/rubric/">{esc(t["rubric"])}</a>
-        <a href="{prefix(ctx.lang)}/corrections/">{esc(t["corrections"])}</a>
+        <a href="{prefix(ctx.lang)}/corrections/">{esc(t["corrections"])}</a>{shop.footer_link(sys.modules[__name__], ctx)}
       </nav>
       <nav class="foot-col foot-follow" aria-label="{esc(t["footer_follow"])}">
         <p class="foot-head">{esc(t["footer_follow"])}</p>
@@ -2022,6 +2023,7 @@ def post_page(ctx: Ctx, p: Post) -> str:
   </div>
   {frame_box(ctx, v, "k_remember", "frame remember")}
   <div class="art-share-end">{share_control(ctx, p)}</div>
+  {shop.article_block(sys.modules[__name__], ctx, p.slug)}
   {author_card(ctx, p)}
   <footer class="endmatter">
     {frame_box(ctx, v, "k_terms", "frame terms")}
@@ -2832,6 +2834,8 @@ def sitemap_pages(posts: list[Post], vocabulary: dict[str, Tag]) -> list[tuple[s
         ("/timeline/", newest(scanned, chrome)),
     ]
     rests += [(f"/{p.slug}/", post_day[p.slug]) for p in posts]
+    if shop.is_open():
+        rests.append(("/shop/", newest(git_date("data/shop.json"), chrome)))
     for slug in vocabulary:
         tagged = [post_day[p.slug] for p in posts if slug in p.tags]
         if tagged:
@@ -2924,6 +2928,9 @@ def main() -> None:
     PUBLISHED.extend(posts)
     link_timeline(posts)
     clear()
+    shorts = series.load(series.DATA, drafts=False).series if series.DATA.is_file() else []
+    shop.check({f"{s.slug}/{i.n}" for s in shorts for i in s.items}, {p.slug for p in posts})
+    shop.copy_media(sys.modules[__name__])
     rests = sitemap_pages(posts, vocabulary)
     for lang in LIVE:
         ctx = Ctx(lang=lang, t=chrome[lang], tags=vocabulary)
@@ -2958,6 +2965,8 @@ def main() -> None:
         for name in ("privacy", "imprint"):
             write(f"{pre}/{name}/index.html", legal_page(ctx, name))
         write_tag_pages(ctx, vocabulary, posts)
+        if shop.is_open():
+            write(f"{pre}/shop/index.html", shop.shop_page(sys.modules[__name__], ctx))
         write(f"{pre}/feed.xml", feed(ctx, posts))
     link_timeline(posts)
     write("/timeline.json", timeline.as_json(TIMELINE, SITE))

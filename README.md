@@ -175,6 +175,16 @@ output + cache writes; cache reads are shown apart; never money. The chart is in
 phase in ink tones, one figure per model behind a toggle that needs no script; the tables are its text version.
 `/usage.json` is the same data under CC BY 4.0.
 
+## Shop
+
+`shop.py`, from `data/shop.json`: "Keep this one" on a Short in the player, "Keep this line" on an article, `/shop/`
+and its footer link, in the four languages. Plain links to the seller's shop, no script; every one carries
+`data-shop` (the product id) and `data-shop-at` (`player`, `article`, `shop`), the player's button `data-shop-open`.
+While the file says `"open": false` the build writes none of it and no product may be in this repository. The switch
+is `shop.open` in the team's private product list; `uv run --with pyyaml --with pillow python tools/shop_import.py
+<products.yaml>` copies the public fields and pictures of the products with `status: public` and a `url` (or empties
+both), then build, check, gate and push.
+
 ## SEO
 
 The build writes and checks (`seo.py`; the build fails with the page and the problem otherwise):

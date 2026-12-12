@@ -1863,3 +1863,36 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .post-body figure.helmi { margin: 1em auto 1.4em; max-width: 260px; text-align: center; }
 .post-body figure.helmi img { display: block; width: 100%; height: auto; border-radius: 50%; border: 1px solid var(--rule); }
 .post-body figure.helmi figcaption { margin-top: .6em; font: italic 1rem/1.4 var(--serif); color: var(--muted); }
+
+/* The shop (shop.py): nothing of it is built while data/shop.json says it is shut. */
+.shop-keep { max-width: var(--text); margin: 44px auto; padding: 20px 18px; border: 1px solid var(--rule); background: color-mix(in srgb, var(--paper) 70%, var(--label)); }
+.shop-keep .frame-head { margin-top: 0; }
+.shop-line { margin: 0 0 12px; padding: 0; font: italic 1.15rem/1.4 var(--serif); }
+.shop-line p { margin: 0; }
+.shop-line footer { margin-top: 4px; font: 400 .85rem var(--sans); color: var(--muted); font-style: normal; }
+.shop-rows { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 8px; }
+.shop-rows li { margin: 0; padding: 0; }
+.shop-rows li::before { content: none; }
+.shop-buy { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 14px 6px 6px; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--paper); color: var(--ink); text-decoration: none; font: 600 .95rem/1.3 var(--sans); }
+.shop-buy:not(:has(img)) { padding-left: 14px; min-height: 46px; }
+.shop-buy img { flex: none; width: 64px; height: 64px; object-fit: cover; border-radius: 2px; }
+.shop-kind { flex: 1; min-width: 0; }
+.shop-price { white-space: nowrap; }
+.shop-buy:hover, .shop-buy:focus-visible { background: var(--ink); color: var(--paper); }
+.shop-note { margin: 0; font: 400 .82rem/1.45 var(--sans); color: var(--muted); }
+.shop-grid { list-style: none; max-width: var(--stage); margin: 0 auto 28px; padding: 0 var(--gutter-r) 0 var(--gutter-l); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 32px 24px; }
+.shop-card { display: flex; flex-direction: column; margin: 0; padding: 12px; border: 1px solid var(--rule); background: var(--paper); }
+.shop-card > img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; margin-bottom: 14px; }
+.shop-card .shop-line { flex: 1; }
+.shop-card .shop-rows { margin-bottom: 8px; }
+.shop-all { max-width: 18rem; margin: 0 auto 16px; text-align: center; }
+.shop-all .shop-buy { justify-content: center; }
+.shop-from { margin: 0; font: 600 .9rem var(--sans); }
+.shop-page > .shop-note { max-width: var(--stage); margin: 0 auto 32px; padding: 0 var(--gutter-r) 0 var(--gutter-l); }
+.short-keep { margin-top: 10px; pointer-events: auto; text-shadow: none; }
+.shop-open { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 22px; background: #f5f1e8; color: #1d1b18; font: 700 .9rem var(--sans); cursor: pointer; }
+.short-keep .short-sheet { visibility: visible; font-style: normal; }
+.short-keep .shop-line { color: #1d1b18; }
+.short-keep .shop-buy { background: transparent; border-color: #1d1b18; color: #1d1b18; }
+.short-keep .short-sheet a.shop-buy:hover, .short-keep .short-sheet a.shop-buy:focus-visible { background: #1d1b18; color: #f5f1e8; }
+.short-keep .shop-note { color: #6f675a; }

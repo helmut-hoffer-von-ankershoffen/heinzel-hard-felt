@@ -89,6 +89,7 @@ def page_paths() -> list[str]:
     paths += [f"/{p}/" for p in posts]
     paths += [f"/timeline/tag/{tagged[0]}/"] if tagged else []
     paths += ["/the-meter/"] if (ROOT / "the-meter" / "index.html").exists() else []
+    paths += ["/shop/"] if (ROOT / "shop" / "index.html").exists() else []
     return paths
 
 
