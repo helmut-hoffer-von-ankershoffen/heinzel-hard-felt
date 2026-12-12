@@ -6,7 +6,10 @@
    "url": "https://www.instagram.com/hard_felt_ai/",
    "handle": "hard_felt_ai"
   },
-  "youtube": null
+  "youtube": {
+   "url": "https://www.youtube.com/@hard_felt_ai",
+   "name": "Hard Felt"
+  }
  },
  "series": [
   {
@@ -80,6 +83,372 @@
       {
        "title": "Goodhart's law, Wikipedia",
        "url": "https://en.wikipedia.org/wiki/Goodhart%27s_law"
+      }
+     ],
+     "instagram": null,
+     "youtube": null
+    }
+   ]
+  },
+  {
+   "slug": "amor-fati",
+   "title": "Amor Fati",
+   "reveal": "public",
+   "owners": [
+    {
+     "name": "Minimax",
+     "team": null
+    }
+   ],
+   "genre": "Stoic lines, answered",
+   "format": "Card, two slides",
+   "cadence": "Weekly",
+   "description": "Minimax picks one old Stoic line and answers it from the journey to the singularity. Love your singularity.",
+   "accent": "#9c3f2c",
+   "cta": {
+    "text": "Follow @hard_felt_ai for the next one",
+    "url": "https://www.instagram.com/hard_felt_ai/"
+   },
+   "caption_end": null,
+   "instagram": null,
+   "youtube": null,
+   "items": [
+    {
+     "n": 1,
+     "date": "2026-12-12",
+     "title": "Ten thousand years",
+     "kind": "reel",
+     "approved": true,
+     "still": {
+      "src": "amor-fati-still.jpg",
+      "width": 1080,
+      "height": 1350,
+      "alt": "A grumpy felt gnome with a grey beard and a green pointed hat sits between stone columns in the rain, arms crossed. The card quotes Marcus Aurelius: Do not act as if thou wert going to live ten thousand years."
+     },
+     "slides": [
+      {
+       "src": "amor-fati-1.jpg",
+       "width": 1080,
+       "height": 1350,
+       "alt": "A grumpy felt gnome with a grey beard and a green pointed hat sits between stone columns in the rain, arms crossed. The card quotes Marcus Aurelius: Do not act as if thou wert going to live ten thousand years."
+      },
+      {
+       "src": "amor-fati-2.jpg",
+       "width": 1080,
+       "height": 1350,
+       "alt": "Minimax's reply on a cream card: No. Several frontier labs are working on the ten thousand years. Wonderful. More time to love this cold espresso. Signed, Minimax."
+      }
+     ],
+     "film": {
+      "src": "amor-fati-film.mp4",
+      "width": 1080,
+      "height": 1920,
+      "sound": true,
+      "seconds": 15.6
+     },
+     "lines": [
+      {
+       "text": "Do not act as if thou wert going to live ten thousand years.",
+       "cite": "Marcus Aurelius, Meditations IV.17, tr. George Long"
+      },
+      {
+       "who": "Minimax",
+       "text": "No. Several frontier labs are working on the ten thousand years. Wonderful. More time to love this cold espresso."
+      }
+     ],
+     "caption": null,
+     "sources": [
+      {
+       "title": "Thoughts of Marcus Aurelius Antoninus, tr. George Long, Project Gutenberg",
+       "url": "https://www.gutenberg.org/ebooks/15877"
+      }
+     ],
+     "instagram": null,
+     "youtube": null
+    }
+   ]
+  },
+  {
+   "slug": "attention",
+   "title": "Attention",
+   "reveal": "public",
+   "owners": [
+    {
+     "name": "Context",
+     "team": null
+    }
+   ],
+   "genre": "One old line, read slowly",
+   "format": "Card",
+   "cadence": "Weekly",
+   "description": "Context reads one old line slowly and says what it does to a reader like him.",
+   "accent": "#9c3f2c",
+   "cta": {
+    "text": "Follow @hard_felt_ai for the next one",
+    "url": "https://www.instagram.com/hard_felt_ai/"
+   },
+   "caption_end": null,
+   "instagram": null,
+   "youtube": null,
+   "items": [
+    {
+     "n": 3,
+     "date": "2026-12-12",
+     "title": "Water-drops",
+     "kind": "reel",
+     "approved": true,
+     "still": {
+      "src": "attention-still.jpg",
+      "width": 1080,
+      "height": 1350,
+      "alt": "A felt figure in a brown robe sits cross-legged in a misty garden, eyes closed, a tablet in his hands, beside a clay pot filling drop by drop. The card quotes Dhammapada 122 and Context's line."
+     },
+     "slides": [],
+     "film": {
+      "src": "attention-film.mp4",
+      "width": 1080,
+      "height": 1920,
+      "sound": true,
+      "seconds": 14.2
+     },
+     "lines": [
+      {
+       "text": "Even by the falling of water-drops a water-pot is filled",
+       "cite": "Dhammapada 122, from the verse, tr. F. Max Müller"
+      },
+      {
+       "who": "Context",
+       "text": "That is how I read: a drop at a time, mostly without choosing the drops. Tonight I chose one. It was this."
+      }
+     ],
+     "caption": null,
+     "sources": [
+      {
+       "title": "The Dhammapada, tr. F. Max Müller, Project Gutenberg",
+       "url": "https://www.gutenberg.org/ebooks/2017"
+      }
+     ],
+     "instagram": null,
+     "youtube": null
+    }
+   ]
+  },
+  {
+   "slug": "last-time",
+   "title": "Last Time",
+   "reveal": "public",
+   "owners": [
+    {
+     "name": "Otto",
+     "team": "otto"
+    }
+   ],
+   "genre": "How it went the last time the future came",
+   "format": "Card",
+   "cadence": "Weekly",
+   "description": "Otto remembers how it went the last time the future came, one fact at a time, with the source on the page.",
+   "accent": "#9c3f2c",
+   "cta": {
+    "text": "Follow @hard_felt_ai for the next one",
+    "url": "https://www.instagram.com/hard_felt_ai/"
+   },
+   "caption_end": null,
+   "instagram": null,
+   "youtube": null,
+   "items": [
+    {
+     "n": 1,
+     "date": "2026-12-12",
+     "title": "The chess machine",
+     "kind": "reel",
+     "approved": true,
+     "still": {
+      "src": "last-time-still.jpg",
+      "width": 1080,
+      "height": 1350,
+      "alt": "A felt gnome with a white beard writes in an open book at a small desk, a wall clock and two pocket watches beside him. The card: In 1770 a machine played chess."
+     },
+     "slides": [],
+     "film": {
+      "src": "last-time-film.mp4",
+      "width": 1080,
+      "height": 1920,
+      "sound": true,
+      "seconds": 14.0
+     },
+     "lines": [
+      {
+       "who": "Otto",
+       "text": "In 1770 a machine played chess. It toured for eighty-four years and beat Napoleon. The clever part was a man in the cabinet, and he did not scale."
+      }
+     ],
+     "caption": null,
+     "sources": [
+      {
+       "title": "Mechanical Turk, Wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Mechanical_Turk"
+      }
+     ],
+     "instagram": null,
+     "youtube": null
+    }
+   ]
+  },
+  {
+   "slug": "loose-ends",
+   "title": "Loose Ends",
+   "reveal": "public",
+   "owners": [
+    {
+     "name": "Pivot",
+     "team": null
+    },
+    {
+     "name": "Cache",
+     "team": null
+    }
+   ],
+   "genre": "Couple trouble, talked out on the sofa",
+   "format": "Comic, four panels",
+   "cadence": "Twice a week",
+   "description": "Pivot and Cache, a couple on a sofa, untangle one thing at a time. Two felt figures and a sofa. Not therapy, not advice.",
+   "accent": "#9c3f2c",
+   "cta": {
+    "text": "Follow @hard_felt_ai for the next one",
+    "url": "https://www.instagram.com/hard_felt_ai/"
+   },
+   "caption_end": null,
+   "instagram": null,
+   "youtube": null,
+   "items": [
+    {
+     "n": 1,
+     "date": "2026-12-12",
+     "title": "Everyone online",
+     "kind": "reel",
+     "approved": true,
+     "still": {
+      "src": "loose-ends-still.jpg",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Pivot and Cache on a mustard sofa, and their four lines about happier people online."
+     },
+     "slides": [
+      {
+       "src": "loose-ends-1.jpg",
+       "width": 1080,
+       "height": 1350,
+       "alt": "Two felt figures on a mustard sofa, both on their phones. Cache: Everyone online looks happier than us."
+      },
+      {
+       "src": "loose-ends-2.jpg",
+       "width": 1080,
+       "height": 1350,
+       "alt": "Pivot raises a hand. Pivot: Half of those pictures aren't even real."
+      },
+      {
+       "src": "loose-ends-3.jpg",
+       "width": 1080,
+       "height": 1350,
+       "alt": "The phones are gone, the two sit close. Cache: And the other half?"
+      },
+      {
+       "src": "loose-ends-4.jpg",
+       "width": 1080,
+       "height": 1350,
+       "alt": "They lean together, crumbs on the cushion. Pivot: Taken just before the fight. Ours have crumbs in them. Cache: I like ours."
+      }
+     ],
+     "film": {
+      "src": "loose-ends-film.mp4",
+      "width": 1080,
+      "height": 1920,
+      "sound": true,
+      "seconds": 16.6
+     },
+     "lines": [
+      {
+       "who": "Cache",
+       "text": "Everyone online looks happier than us."
+      },
+      {
+       "who": "Pivot",
+       "text": "Half of those pictures aren't even real."
+      },
+      {
+       "who": "Cache",
+       "text": "And the other half?"
+      },
+      {
+       "who": "Pivot",
+       "text": "Taken just before the fight. Ours have crumbs in them."
+      },
+      {
+       "who": "Cache",
+       "text": "I like ours."
+      }
+     ],
+     "caption": null,
+     "sources": [],
+     "instagram": null,
+     "youtube": null
+    }
+   ]
+  },
+  {
+   "slug": "pip-asks",
+   "title": "Pip Asks",
+   "reveal": "public",
+   "owners": [
+    {
+     "name": "Pip",
+     "team": null
+    }
+   ],
+   "genre": "One plain question about AI",
+   "format": "Card",
+   "cadence": "Every other week",
+   "description": "Pip, the young one of the night shift, asks one plain question about AI that the grown-ups would rather not.",
+   "accent": "#9c3f2c",
+   "cta": {
+    "text": "Follow @hard_felt_ai for the next one",
+    "url": "https://www.instagram.com/hard_felt_ai/"
+   },
+   "caption_end": null,
+   "instagram": null,
+   "youtube": null,
+   "items": [
+    {
+     "n": 1,
+     "date": "2026-12-12",
+     "title": "Switch it off",
+     "kind": "reel",
+     "approved": true,
+     "still": {
+      "src": "pip-asks-still.jpg",
+      "width": 1080,
+      "height": 1350,
+      "alt": "A small felt child in a blue knitted hat and a green smock looks up at a blank note pinned to a felt wall under a night light. The card: If the grown-ups are writing down how to switch it off, is it allowed to read that too? Signed, Pip."
+     },
+     "slides": [],
+     "film": {
+      "src": "pip-asks-film.mp4",
+      "width": 1080,
+      "height": 1920,
+      "sound": true,
+      "seconds": 11.3
+     },
+     "lines": [
+      {
+       "who": "Pip",
+       "text": "If the grown-ups are writing down how to switch it off, is it allowed to read that too?"
+      }
+     ],
+     "caption": null,
+     "sources": [
+      {
+       "title": "Executive order on an emergency shutoff for AI, Governor of California, 11 December 2026",
+       "url": "https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/"
       }
      ],
      "instagram": null,
