@@ -84,6 +84,8 @@ EN = {
     "back_blog": "Back to Blog",
     "only": "Only this series",
     "unfilter": "Show all Shorts",
+    "prev_short": "Previous Short",
+    "next_short": "Next Short",
     "close": "Close",
     "filter": "Show",
     "all": "All Shorts",
@@ -141,6 +143,8 @@ DE = {
     "back_blog": "Zum Blog",
     "only": "Nur diese Reihe",
     "unfilter": "Alle Shorts zeigen",
+    "prev_short": "Voriger Short",
+    "next_short": "Nächster Short",
     "close": "Schließen",
     "filter": "Anzeigen",
     "all": "Alle Shorts",
@@ -198,6 +202,8 @@ FR = {
     "back_blog": "Retour au blog",
     "only": "Seulement cette série",
     "unfilter": "Voir tous les Shorts",
+    "prev_short": "Short précédent",
+    "next_short": "Short suivant",
     "close": "Fermer",
     "filter": "Afficher",
     "all": "Tous les Shorts",
@@ -255,6 +261,8 @@ ZH = {
     "back_blog": "返回博客",
     "only": "只看本系列",
     "unfilter": "显示全部短片",
+    "prev_short": "上一条短片",
+    "next_short": "下一条短片",
     "close": "关闭",
     "filter": "显示",
     "all": "全部短片",
@@ -1105,6 +1113,10 @@ def stream_page(o: Out, start: Item | None) -> str:
   <label class="stream-filter"><span class="visually-hidden">{e(o.t["filter"])}</span><select>{options}</select></label>
   <a class="stream-unfilter" href="{o.pre}/shorts/" aria-label="{e(o.t["unfilter"])}" hidden><span aria-hidden="true">×</span></a>
 </header>
+<div class="stream-step">
+  <button type="button" class="stream-prev" aria-label="{e(o.t["prev_short"])}" title="{e(o.t["prev_short"])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+  <button type="button" class="stream-next" aria-label="{e(o.t["next_short"])}" title="{e(o.t["next_short"])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+</div>
 <main id="main" class="stream" tabindex="-1"{start_attr}>
 {shorts}
 <section class="stream-end" aria-label="{e(o.t["makers"])}">

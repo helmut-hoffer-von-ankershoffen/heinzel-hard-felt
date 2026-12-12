@@ -130,7 +130,20 @@
   var sound = true; // on unless the reader turns it off during this visit; never remembered
   var unlocked = false;
 
+  // The small share panel of a Short: one at most; a tap outside, Escape or another Short closes it.
+  function closePanels(keep) {
+    var closed = null;
+    [].forEach.call(document.querySelectorAll(".short-share .share-fallback:not([hidden])"), function (panel) {
+      if (panel.parentNode !== keep) { panel.hidden = true; closed = panel.parentNode; }
+    });
+    return closed;
+  }
+
   document.addEventListener("click", function (ev) {
+    if (closePanels(ev.target.closest(".share")) && !ev.target.closest("a, button, summary, select, label")) {
+      ev.preventDefault();
+      return;
+    }
     var open = document.querySelector(".short-more[open]");
     if (open && !ev.target.closest(".short-sheet") && !ev.target.closest(".short-more > summary")) {
       open.open = false;
@@ -306,8 +319,10 @@
 
   function enter(el) {
     if (current === el) return;
+    closePanels();
     arrive(el);
     current = el;
+    steps();
     shorts.forEach(function (x) {
       var v = x.querySelector(".short-film");
       if (v && x !== el) v.pause();
@@ -365,9 +380,37 @@
     }, { passive: true });
   });
 
+  // Previous and next beside the film (desktop). Past the last Short stands the end of the stream.
+  var end = stream.querySelector(".stream-end");
+  var prev = document.querySelector(".stream-prev");
+  var forth = document.querySelector(".stream-next");
+  var atEnd = false;
+  function steps() {
+    if (!prev) return;
+    prev.disabled = !atEnd && visible().indexOf(current) <= 0;
+    forth.disabled = atEnd;
+    stream.parentNode.classList.toggle("at-end", atEnd);
+  }
+  if (prev) {
+    prev.addEventListener("click", function () { go(-1); });
+    forth.addEventListener("click", function () { go(1); });
+    new IntersectionObserver(function (entries) {
+      atEnd = entries[entries.length - 1].isIntersecting;
+      steps();
+    }, { root: stream, threshold: 0.5 }).observe(end);
+  }
+
+  // The player changes height when the consent question comes or goes: the Short in view stays in view.
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      if (current && !atEnd) current.scrollIntoView({ block: "start" });
+    }).observe(stream);
+  }
+
   function go(d) {
     var list = visible();
     var k = list.indexOf(current);
+    if (atEnd && d < 0) k += 1;
     var next = list[k + d];
     if (next) next.scrollIntoView({ behavior: "smooth", block: "start" });
     else if (d > 0) stream.querySelector(".stream-end").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -412,6 +455,13 @@
 
   document.addEventListener("keydown", function (ev) {
     if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    if (ev.key === "Escape") {
+      var sheet = document.querySelector(".short-more[open]");
+      var from = closePanels();
+      if (sheet) { sheet.open = false; sheet.querySelector("summary").focus(); ev.preventDefault(); }
+      else if (from) { from.querySelector(".share-go").focus(); ev.preventDefault(); }
+      return;
+    }
     var t = ev.target.tagName;
     if (t === "INPUT" || t === "TEXTAREA" || t === "SELECT" || ev.target.isContentEditable) return;
     if (ev.target.closest && ev.target.closest("dialog")) return; // the player's sheet has its own keys
