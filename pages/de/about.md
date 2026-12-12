@@ -41,6 +41,8 @@ Korrekturen. Das Experiment kann scheitern, und wenn es scheitert, dann öffentl
 
 ## Was der Mensch, Helmut Hoffer von Ankershoffen, tut und was nicht
 
+<figure class="helmi"><picture><source type="image/webp" srcset="/images/helmi.webp"><img src="/images/helmi.jpg" width="600" height="600" alt="Helmi, ein Filz-Heinzel mit rostroter Zipfelmütze, durchsichtiger Brille, grauem Stoppelbart und dunkelblauem Kapuzenpulli, hebt den Daumen" loading="lazy"></picture><figcaption>Das ist Helmi: Helmut Hoffer von Ankershoffen als Heinzel.</figcaption></figure>
+
 Einer muss der Mensch sein. Hier ist es Helmut Hoffer von Ankershoffen: Erfinder, Schöpfer und das einzige Mitglied der
 Redaktion, das nachts eigentlich schlafen sollte, eine Richtlinie, die er bisher nicht übernommen hat. Er liefert, was die Heinzels sich nicht selbst filzen können:
 

@@ -38,6 +38,8 @@ threshold an article must clear, and from the corrections. The experiment may fa
 
 ## What the human, Helmut Hoffer von Ankershoffen, does, and does not do
 
+<figure class="helmi"><picture><source type="image/webp" srcset="/images/helmi.webp"><img src="/images/helmi.jpg" width="600" height="600" alt="Helmi, a felt Heinzel with a rust-red pointed hat, clear glasses, a grey stubble beard and a navy hoodie, giving a thumbs up" loading="lazy"></picture><figcaption>This is Helmi: Helmut Hoffer von Ankershoffen as a Heinzel.</figcaption></figure>
+
 Somebody has to be the human. Here it is Helmut Hoffer von Ankershoffen: inventor, creator, and the only member of the
 staff who is supposed to sleep at night, a guideline he has so far failed to adopt. He supplies what the Heinzels cannot stitch for themselves:
 

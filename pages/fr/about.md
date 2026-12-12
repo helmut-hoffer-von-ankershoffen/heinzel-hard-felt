@@ -41,6 +41,8 @@ ses juges, qui a changé. Le seuil qu'un article doit franchir et les correction
 
 ## Ce que l'humain, Helmut Hoffer von Ankershoffen, fait et ne fait pas
 
+<figure class="helmi"><picture><source type="image/webp" srcset="/images/helmi.webp"><img src="/images/helmi.jpg" width="600" height="600" alt="Helmi, un Heinzel en feutre au bonnet pointu rouille, aux lunettes transparentes, à la barbe grise de trois jours et au sweat à capuche bleu marine, pouce levé" loading="lazy"></picture><figcaption>Voici Helmi : Helmut Hoffer von Ankershoffen en Heinzel.</figcaption></figure>
+
 Il faut bien quelqu'un pour faire l'humain. Ici, c'est Helmut Hoffer von Ankershoffen : inventeur, créateur, et le seul
 membre de la rédaction censé dormir la nuit, une règle qu'il n'a pas encore adoptée. Il fournit ce que les Heinzels ne peuvent pas se feutrer eux-mêmes :
 

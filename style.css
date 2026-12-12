@@ -1829,3 +1829,7 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .colophon nav.foot-follow { display: grid; grid-template-columns: auto; justify-content: center; justify-items: start; align-content: start; }
 .colophon nav.foot-follow .foot-head { justify-self: center; }
 .colophon nav.foot-follow a.social span { text-align: left; }
+/* About: Helmi, the owner's Heinzel, beside what the human does (owner, 12 December 2026) */
+.post-body figure.helmi { margin: 1em auto 1.4em; max-width: 260px; text-align: center; }
+.post-body figure.helmi img { display: block; width: 100%; height: auto; border-radius: 50%; border: 1px solid var(--rule); }
+.post-body figure.helmi figcaption { margin-top: .6em; font: italic 1rem/1.4 var(--serif); color: var(--muted); }
