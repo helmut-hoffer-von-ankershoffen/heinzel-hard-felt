@@ -223,12 +223,16 @@
     var v = el && el.querySelector(".short-film");
     if (!v) return;
     var button = el.querySelector(".short-play");
+    if (!v.src) v.src = v.dataset.src; // taken away after a refusal; set again inside the tap
     v.muted = !sound || "silent" in v.dataset;
     button.hidden = true;
     var playing = v.play();
     if (!playing) return;
     playing.then(function () { if (current !== el) v.pause(); }, function (err) {
-      if (current === el && err && err.name === "NotAllowedError") button.hidden = false;
+      if (current !== el || !err || err.name !== "NotAllowedError") return;
+      button.hidden = false;
+      // WebKit fetches the whole film although it refused to play it: drop it until the tap.
+      if (!played) { v.removeAttribute("src"); v.load(); }
     });
   }
 
@@ -240,12 +244,42 @@
     start(current);
   }
 
-  function wake(el) {
+  // A neighbour of the Short in view gets its pictures; its film waits for wake().
+  function near(el) {
     if (!el) return;
     [].forEach.call(el.querySelectorAll("img[loading=lazy]"), function (i) { i.loading = "eager"; });
-    var v = el.querySelector(".short-film");
-    if (v && !v.src) { v.src = v.dataset.src; v.preload = "auto"; }
+    var v = el.querySelector(".short-film[data-poster]");
+    if (v) { v.poster = v.dataset.poster; v.removeAttribute("data-poster"); }
   }
+
+  // Until a film has played on this visit nothing is read ahead: play() loads the one in view, and where the browser
+  // refuses it, no byte of the film is fetched before the tap (preload "metadata" alone would take half of it).
+  var played = false;
+
+  function wake(el) {
+    if (!el) return;
+    near(el);
+    var v = el.querySelector(".short-film");
+    if (v && !v.src) { v.preload = played ? "auto" : "none"; v.src = v.dataset.src; }
+  }
+
+  function after(el) {
+    var list = visible();
+    return list[list.indexOf(el) + 1];
+  }
+
+  // The film in view runs: now the next one may load, and the picture to share may be fetched.
+  function running(ev) {
+    if (!current || !current.contains(ev.target)) return;
+    played = true;
+    wake(after(current));
+    prefetch(current.querySelector(".share"));
+  }
+  [].forEach.call(stream.querySelectorAll(".short-film"), function (v) { v.addEventListener("playing", running); });
+  stream.addEventListener("pointerdown", function (ev) {
+    var box = ev.target.closest(".share");
+    if (box) prefetch(box);
+  }, { passive: true });
 
   function visible() {
     return shorts.filter(function (el) { return !el.hidden; });
@@ -329,8 +363,15 @@
     });
     wake(el);
     var list = visible();
-    wake(list[list.indexOf(el) + 1]);
-    prefetch(el.querySelector(".share"));
+    near(list[list.indexOf(el) - 1]);
+    near(list[list.indexOf(el) + 1]);
+    // A card has no film to wait for; its picture is the one to share.
+    if (!el.querySelector(".short-film")) {
+      if (played) wake(after(el));
+      var pic = el.querySelector("img.short-pic");
+      var fetchShare = function () { if (current === el) prefetch(el.querySelector(".share")); };
+      if (!pic || pic.complete) fetchShare(); else pic.addEventListener("load", fetchShare, { once: true });
+    }
     start(el);
     var q = filter ? "?series=" + filter : "";
     history.replaceState(null, "", el.dataset.path + q);

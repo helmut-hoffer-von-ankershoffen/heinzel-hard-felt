@@ -12,6 +12,8 @@
   var dock = document.querySelector(".dock");
   var sheet = document.querySelector("dialog.sheet");
   if (!dock || !sheet || !window.fetch) return;
+  // The Shorts stream hides the player bar: nothing to read the manifest for.
+  if (document.querySelector(".stream-app")) return;
   var audio = dock.querySelector("audio");
   var root = document.documentElement;
   var lang = root.lang.slice(0, 2);

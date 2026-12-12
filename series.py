@@ -736,11 +736,35 @@ def poster(o: Out, f: Film) -> str:
     target = folder / f"{poster_name(f.src)}-poster-{digest}.jpg"
     if not target.is_file():
         folder.mkdir(parents=True, exist_ok=True)
-        cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(source), "-frames:v", "1", "-q:v", "3", str(target)]
+        cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(source), "-frames:v", "1", "-vf", "scale=720:-2", "-q:v", "4", str(target)]
         try:
             subprocess.run(cmd, check=True, capture_output=True)
         except (OSError, subprocess.CalledProcessError) as err:
             raise fail(f.src, f"no poster: ffmpeg could not read the first frame ({err})") from err
+    return o.url(str(target))
+
+
+def backdrop_name(src: str, digest: str) -> str:
+    """The file name of a still's small copy."""
+    return f"{poster_name(src)}-bg-{digest}.jpg"
+
+
+def backdrop(o: Out, m: Media) -> str:
+    """A still 96 pixels wide, for the blurred ground behind a Short: the blur hides the size, the page stays light.
+
+    Made and committed like a poster; a still from outside `data/` gets its copy in a temporary folder.
+    """
+    source = o.data.base / m.src
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()[:8]
+    folder = POSTERS if source.resolve().is_relative_to(ROOT / "data") else Path(tempfile.gettempdir())
+    target = folder / backdrop_name(m.src, digest)
+    if not target.is_file():
+        folder.mkdir(parents=True, exist_ok=True)
+        cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(source), "-vf", "scale=96:-2", "-q:v", "6", str(target)]
+        try:
+            subprocess.run(cmd, check=True, capture_output=True)
+        except (OSError, subprocess.CalledProcessError) as err:
+            raise fail(m.src, f"no backdrop: ffmpeg could not scale the still ({err})") from err
     return o.url(str(target))
 
 
@@ -996,12 +1020,15 @@ def short(o: Out, s: Series, i: Item, eager: bool) -> str:
     url = o.b.SITE + i.path
     title, text = share_text(s, i)
     load = "eager" if eager else "lazy"
-    backdrop = f'<img class="short-bg" src="{o.url(i.still.src)}" alt="" aria-hidden="true" width="{i.still.width}" height="{i.still.height}" loading="{load}" decoding="async">'
+    ground = f'<img class="short-bg" src="{backdrop(o, i.still)}" alt="" aria-hidden="true" width="{i.still.width}" height="{i.still.height}" loading="{load}" decoding="async">'
     sound = ""
     if i.film and i.film.playable:
         f = i.film
+        # Only the Short the page opens on carries its poster; shorts.js gives the neighbours theirs.
+        still = poster(o, f)
+        shown = "poster" if eager else "data-poster"
         media = (
-            f'<video class="short-film"{"" if f.sound else " muted data-silent"} playsinline loop preload="none" poster="{poster(o, f)}"'
+            f'<video class="short-film"{"" if f.sound else " muted data-silent"} playsinline loop preload="none" {shown}="{still}"'
             f' width="{f.width}" height="{f.height}" aria-label="{e(i.still.alt)}" data-src="{o.url(f.src)}"></video>'
             f'<button type="button" class="short-play" aria-label="{e(o.t["play"])}" hidden>{ICON_PLAY}</button>'
         )
@@ -1032,7 +1059,7 @@ def short(o: Out, s: Series, i: Item, eager: bool) -> str:
     kind = "is-film" if sound or (i.film and i.film.playable) else "is-card"
     return f"""<article class="short {kind} series-{s.slug}" id="{s.slug}-{i.n}" data-key="{s.slug}/{i.n}" data-series="{s.slug}"
   data-path="{i.path}" data-title="{e(doc_title(s, i))}" aria-label="{e(s.title)}, {e(item_label(i))}: {e(i.title)}">
-  {backdrop}
+  {ground}
   <div class="short-frame">
     <div class="short-media">{media}</div>
     <div class="short-band">
@@ -1338,9 +1365,12 @@ def build(b: ModuleType, ctx: object) -> list[str]:
         for i in s.items
         if i.film and i.film.playable
     ]
+    stills = [data.base / i.still.src for lang in ("en", *LANGS) for s in localize(data, lang).series for i in s.items]
     kept = {
         f"{poster_name(str(f.relative_to(data.base)))}-poster-{hashlib.sha256(f.read_bytes()).hexdigest()[:8]}.jpg"
         for f in films
+    } | {
+        backdrop_name(str(f.relative_to(data.base)), hashlib.sha256(f.read_bytes()).hexdigest()[:8]) for f in stills
     }
     for old in POSTERS.glob("*.jpg"):
         if old.name not in kept:
