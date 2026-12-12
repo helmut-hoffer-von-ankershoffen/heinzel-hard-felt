@@ -207,9 +207,25 @@
     }
   }
 
-  select.addEventListener("change", function () {
-    filter = select.value;
+  // One tap on a Short's series name shows only that series; the × beside the filter shows all again.
+  var unfilter = document.querySelector(".stream-unfilter");
+  function setFilter(value) {
+    filter = value;
+    select.value = value;
+    if (unfilter) unfilter.hidden = !value;
     applyFilter(false);
+  }
+  select.addEventListener("change", function () { setFilter(select.value); });
+  if (unfilter) {
+    unfilter.hidden = !filter;
+    unfilter.addEventListener("click", function (ev) { ev.preventDefault(); setFilter(""); });
+  }
+  [].forEach.call(stream.querySelectorAll(".short-series"), function (a) {
+    a.addEventListener("click", function (ev) {
+      if (!select.querySelector('option[value="' + a.dataset.series + '"]')) return;
+      ev.preventDefault();
+      setFilter(filter === a.dataset.series ? "" : a.dataset.series);
+    });
   });
 
   // The gallery pages: dots follow the sideways scroll.

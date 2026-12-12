@@ -74,6 +74,9 @@ T = {
     "share_messages": "Messages",
     "share_failed": "Copy the address from the bar above",
     "back": "Back",
+    "back_blog": "Back to Blog",
+    "only": "Only this series",
+    "unfilter": "Show all Shorts",
     "close": "Close",
     "filter": "Show",
     "all": "All Shorts",
@@ -670,7 +673,7 @@ def short(o: Out, s: Series, i: Item, eager: bool) -> str:
   <div class="short-frame">
     <div class="short-media">{media}</div>
     <div class="short-info">
-      <p class="short-kicker"><a href="{s.path}">{e(s.title)}</a> · {e(item_label(i))}</p>
+      <p class="short-kicker"><a class="short-series" href="/shorts/?series={s.slug}" data-series="{s.slug}" title="{e(T["only"])}">{e(s.title)}</a> · {e(item_label(i))}</p>
       <h2 class="short-title"><a href="{i.path}">{e(i.title)}</a></h2>
       <p class="short-by">{e(T["signed"])} {owners_html(o, s)} · <time class="short-date" datetime="{i.date.isoformat()}">{o.b.long_date(i.date, "en")}</time></p>
     </div>
@@ -740,9 +743,9 @@ def stream_page(o: Out, start: Item | None) -> str:
 <div class="stream-app">
 <header class="stream-head">
   <h1 class="visually-hidden">{e(head.title if hasattr(head, "title") else T["index_title"])}</h1>
-  <a class="stream-back" href="/" aria-label="{e(T["back"])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
-  <a class="stream-name" href="/shorts/">{e(T["index_title"])}</a>
+  <a class="stream-back" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>{e(T["back_blog"])}</span></a>
   <label class="stream-filter"><span class="visually-hidden">{e(T["filter"])}</span><select>{options}</select></label>
+  <a class="stream-unfilter" href="/shorts/" aria-label="{e(T["unfilter"])}" hidden><span aria-hidden="true">×</span></a>
 </header>
 <main id="main" class="stream" tabindex="-1"{start_attr}>
 {shorts}

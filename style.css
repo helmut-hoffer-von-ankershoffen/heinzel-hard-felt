@@ -1676,3 +1676,19 @@ html:not(.stream-on) .stream-app { position: static; }
   .sitenav a, .sitenav a:nth-last-child(2) { padding-inline: 2px; }
   .sitenav a:first-child { padding-left: 0; }
 }
+/* The line that stays on a phone is opaque, and nothing of the page shows under or below it */
+@media (max-width: 599px) {
+  .sitebar { background-color: var(--paper); isolation: isolate; box-shadow: 0 1px 0 var(--rule), 0 6px 10px -8px color-mix(in srgb, var(--ink) 35%, transparent); }
+  .sitebar::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--paper); }
+  .sitenav a[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--ink); }
+}
+/* The stream's head: "Back to Blog", the filter and, while filtered, the × that shows every Short again */
+.stream-back { width: auto; height: 40px; grid-auto-flow: column; gap: 4px; padding: 0 12px 0 4px; border-radius: 20px; font: 700 .95rem/1 var(--sans); text-decoration: none; margin-right: auto; }
+.stream-back span { white-space: nowrap; }
+.stream-unfilter { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: #fff; text-decoration: none; font: 400 1.5rem/1 var(--sans); background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28); }
+.stream-unfilter[hidden] { display: none; }
+.short-btn svg, .short-actions .share-go svg { display: block; margin: auto; }
+.short-like svg { transform: translateY(1px); }
+/* A film taller than the screen is wide: it starts at the top, under the head, with no empty band; the room left
+   over falls behind the words at the bottom */
+.short-media > .short-film { object-position: 50% 0; }
