@@ -387,9 +387,9 @@ SHORTS_MEDIA = re.compile(r"/shorts/media/(?:(de|fr|zh)-)?([a-z0-9-]+)-[0-9a-f]{
 SHARED = ("/shorts/accents.css", "/shorts/keys.json")  # one file for all languages
 
 
-# Temporary: the films of the Shorts in German, French and Chinese are still being drawn, so the pages that show
-# Shorts have a film in English and the still elsewhere. Remove with series.FILMS_REQUIRED = False.
-FILMS_PENDING = r"shorts/.*|index\.html"
+# Temporary: the films of the Shorts in German, French and Chinese are still being drawn, so the Shorts pages
+# have a film in English and the still elsewhere. Remove with series.FILMS_REQUIRED = False.
+FILMS_PENDING = r"shorts/.*"
 
 
 def strip_lang(path: str) -> str:

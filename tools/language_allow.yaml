@@ -92,6 +92,16 @@
  ],
  "drop_subtrees": [
   {
+   "selector": "span.shorts-tile-play",
+   "langs": [
+    "en",
+    "de",
+    "fr",
+    "zh"
+   ],
+   "reason": "temporary: the play mark of a Short that has a film, which only English has so far (series.py FILMS_REQUIRED)"
+  },
+  {
    "selector": "span.tr-orig",
    "langs": [
     "de",
