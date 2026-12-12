@@ -1719,3 +1719,14 @@ html:not(.stream-on) .stream-app { position: static; }
 .signer-who { font-style: italic; }
 .about-team { margin-top: 2.4em; }
 .team-card:target { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 6px; }
+/* With Shorts the phone's sections take two short rows rather than scrolling sideways: every link is visible, with
+   room between them */
+@media (max-width: 599px) {
+  .sitenav { flex-wrap: wrap; overflow: visible; -webkit-mask: none; mask: none; padding-right: 0; margin-inline: 0; align-items: center; column-gap: 14px; row-gap: 0; }
+  .sitenav a, .sitenav a:nth-last-child(2) { padding: 9px 2px 8px; }
+  .sitenav a.nav-home:first-child { margin-left: -6px; padding: 4px 6px; }
+}
+@media (max-width: 599px) {
+  .sitenav a.nav-home:first-child { padding: 8px; margin-left: -8px; }
+}
+@media (max-width: 599px) and (min-height: 521px) { :root { --topbar-h: 68px; } }
