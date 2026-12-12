@@ -1518,3 +1518,5 @@ html.asking .dock { padding-bottom: 4px; }
 .post-body blockquote.series-quote::before, .post-body blockquote.series-quote::after { content: none; }
 .post-body .series-links, .post-body .series-slides, .post-body .series-grid { padding-left: 0; }
 .post-body .series-links li, .post-body .series-grid li { margin: 0; }
+.series-film video { width: auto; max-width: 100%; max-height: 80vh; margin: 0 auto; }
+.series-media > img { max-height: 85vh; width: auto; max-width: 100%; margin: 0 auto; }
