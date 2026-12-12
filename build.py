@@ -711,7 +711,7 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
         <a href="{prefix(ctx.lang)}/listen/">{esc(t["listen_title"])}</a>
         <a href="{prefix(ctx.lang)}/precision-and-recall/">{esc(t["pr_title"])}</a>
         <a href="{prefix(ctx.lang)}/letters/">{esc(t["letters"])}</a>
-        <a href="{prefix(ctx.lang)}/tags/">{esc(t["tags"])}</a>
+        <a href="{prefix(ctx.lang)}/tags/">{esc(t["tags"])}</a>{series_link(ctx)}
       </nav>
       <nav class="foot-col" aria-label="{esc(t["footer_house"])}">
         <p class="foot-head">{esc(t["footer_house"])}</p>
@@ -747,6 +747,13 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
 </body>
 </html>
 """
+
+
+def series_link(ctx: Ctx) -> str:
+    """The one quiet link to the series pages (English only for now), when data/series.json exists."""
+    if not series.DATA.is_file():
+        return ""
+    return f'\n        <a href="/series/" hreflang="en">{esc(ctx.t["series_link"])}</a>'
 
 
 def newsletter_line(ctx: Ctx) -> str:

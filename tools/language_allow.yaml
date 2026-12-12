@@ -4,6 +4,10 @@
   {
    "path": "404\\.html",
    "reason": "GitHub Pages serves one 404.html for every address; it cannot know the reader's language"
+  },
+  {
+   "path": "series/.*",
+   "reason": "the Heinzels' series are English only until they have translations (series.py, SERIES.md)"
   }
  ],
  "text_meta": [
