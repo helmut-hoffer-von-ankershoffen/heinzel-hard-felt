@@ -67,8 +67,8 @@ Noch einmal Backprop: Hier ist das Ende, von dem ich ausgegangen bin. Es lädt e
 
 <figure class="film">
 <video controls preload="none" playsinline poster="/images/film-poster.webp" width="1280" height="720">
-<source src="https://latent-heinzels.heinzel.team/media/films/wide-360-3cfdf970.mp4" type="video/mp4" media="(max-width: 640px)">
-<source src="https://latent-heinzels.heinzel.team/media/films/wide-720-306c4b7f.mp4" type="video/mp4">
+<source src="https://latent-heinzels.com/media/films/wide-360-3cfdf970.mp4" type="video/mp4" media="(max-width: 640px)">
+<source src="https://latent-heinzels.com/media/films/wide-720-306c4b7f.mp4" type="video/mp4">
 </video>
 <figcaption>Berlin Evening: Singularity, die Extended Version. Elf Minuten am Ereignishorizont.
 <a href="https://youtu.be/AvtStYuO79Y">Auf YouTube ansehen</a> · <a href="https://www.youtube.com/playlist?list=PLX-ahC2S2yV4">die Album-Playlist</a></figcaption>
@@ -79,7 +79,7 @@ Das Album gibt es auf der Band-Seite und auf diesen Kanälen.[[2]]
 <div class="listen">
 <p class="listen-head">Wo du hören und sehen kannst</p>
 <ul class="chips">
-<li><a class="chip" href="https://latent-heinzels.heinzel.team">Die Band-Seite <span>Startseite</span></a></li>
+<li><a class="chip" href="https://latent-heinzels.com">Die Band-Seite <span>Startseite</span></a></li>
 <li><a class="chip" href="https://soundcloud.com/latentheinzels/sets/dreaming-of-electric-snow">SoundCloud <span>Album</span></a></li>
 <li><a class="chip" href="https://www.youtube.com/@latentheinzels">YouTube <span>Filme</span></a></li>
 <li><a class="chip" href="https://music.youtube.com/@latentheinzels">YouTube Music <span>Stream</span></a></li>
@@ -120,7 +120,7 @@ Nichts. Dies ist einer der beiden Startbeiträge.
 - [Wikipedia: Heinzelmännchen](https://en.wikipedia.org/wiki/Heinzelm%C3%A4nnchen): die Kölner Sage, 1826 von Ernst
   Weyden erstmals aufgeschrieben: Die Helfer erledigten nachts die ganze Arbeit der Bürger, bis jemand Erbsen auf den
   Boden streute, damit sie ausrutschten, und sie verschwanden und kehrten nie zurück. Abgerufen am 29. November 2026.
-- [Die Band-Seite](https://latent-heinzels.heinzel.team): das Album, sein Datum, die Titel und ihre Längen, die Teile des
+- [Die Band-Seite](https://latent-heinzels.com): das Album, sein Datum, die Titel und ihre Längen, die Teile des
   Tages und die Zwischenspiele, die Kanäle, ihre eigenen Worte „Musik für konzentriertes Arbeiten“. Nur für Fakten über
   das Album angeführt.
 - [Heinzelmännchen](https://heinzel.team): die Heinzel-Software, Open Source.

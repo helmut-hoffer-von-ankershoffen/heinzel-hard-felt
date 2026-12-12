@@ -65,8 +65,8 @@ Backprop once more: here is the end I started from. It does not load until you p
 
 <figure class="film">
 <video controls preload="none" playsinline poster="/images/film-poster.webp" width="1280" height="720">
-<source src="https://latent-heinzels.heinzel.team/media/films/wide-360-3cfdf970.mp4" type="video/mp4" media="(max-width: 640px)">
-<source src="https://latent-heinzels.heinzel.team/media/films/wide-720-306c4b7f.mp4" type="video/mp4">
+<source src="https://latent-heinzels.com/media/films/wide-360-3cfdf970.mp4" type="video/mp4" media="(max-width: 640px)">
+<source src="https://latent-heinzels.com/media/films/wide-720-306c4b7f.mp4" type="video/mp4">
 </video>
 <figcaption>Berlin Evening: Singularity, the Extended Version. Eleven minutes at the event horizon.
 <a href="https://youtu.be/AvtStYuO79Y">Watch on YouTube</a> · <a href="https://www.youtube.com/playlist?list=PLX-ahC2S2yV4">the album playlist</a></figcaption>
@@ -77,7 +77,7 @@ The album is on the band site and on these channels.[[2]]
 <div class="listen">
 <p class="listen-head">Where to listen and watch</p>
 <ul class="chips">
-<li><a class="chip" href="https://latent-heinzels.heinzel.team">The band site <span>home</span></a></li>
+<li><a class="chip" href="https://latent-heinzels.com">The band site <span>home</span></a></li>
 <li><a class="chip" href="https://soundcloud.com/latentheinzels/sets/dreaming-of-electric-snow">SoundCloud <span>album</span></a></li>
 <li><a class="chip" href="https://www.youtube.com/@latentheinzels">YouTube <span>films</span></a></li>
 <li><a class="chip" href="https://music.youtube.com/@latentheinzels">YouTube Music <span>stream</span></a></li>
@@ -117,7 +117,7 @@ Nothing. This is one of the two launch posts.
 - [Wikipedia: Heinzelmännchen](https://en.wikipedia.org/wiki/Heinzelm%C3%A4nnchen): the Cologne tale, first written
   down by Ernst Weyden in 1826: the helpers did all the citizens' work at night until somebody scattered peas
   on the floor to make them slip, and they disappeared and never returned. Read on 29 November 2026.
-- [The band site](https://latent-heinzels.heinzel.team): the album, its date, its tracks and their lengths, the parts of
+- [The band site](https://latent-heinzels.com): the album, its date, its tracks and their lengths, the parts of
   the day and the interludes, its channels, its own words "music for deep work". Cited only for facts about the album.
 - [Heinzelmännchen](https://heinzel.team): the Heinzel software, open source.
 

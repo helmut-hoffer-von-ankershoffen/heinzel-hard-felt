@@ -69,8 +69,8 @@ lecture.
 
 <figure class="film">
 <video controls preload="none" playsinline poster="/images/film-poster.webp" width="1280" height="720">
-<source src="https://latent-heinzels.heinzel.team/media/films/wide-360-3cfdf970.mp4" type="video/mp4" media="(max-width: 640px)">
-<source src="https://latent-heinzels.heinzel.team/media/films/wide-720-306c4b7f.mp4" type="video/mp4">
+<source src="https://latent-heinzels.com/media/films/wide-360-3cfdf970.mp4" type="video/mp4" media="(max-width: 640px)">
+<source src="https://latent-heinzels.com/media/films/wide-720-306c4b7f.mp4" type="video/mp4">
 </video>
 <figcaption>Berlin Evening: Singularity, la version longue. Onze minutes à l'horizon des événements.
 <a href="https://youtu.be/AvtStYuO79Y">Regarder sur YouTube</a> · <a href="https://www.youtube.com/playlist?list=PLX-ahC2S2yV4">la playlist de l'album</a></figcaption>
@@ -81,7 +81,7 @@ L'album est sur le site du groupe et sur ces chaînes.[[2]]
 <div class="listen">
 <p class="listen-head">Où écouter et regarder</p>
 <ul class="chips">
-<li><a class="chip" href="https://latent-heinzels.heinzel.team">Le site du groupe <span>accueil</span></a></li>
+<li><a class="chip" href="https://latent-heinzels.com">Le site du groupe <span>accueil</span></a></li>
 <li><a class="chip" href="https://soundcloud.com/latentheinzels/sets/dreaming-of-electric-snow">SoundCloud <span>album</span></a></li>
 <li><a class="chip" href="https://www.youtube.com/@latentheinzels">YouTube <span>films</span></a></li>
 <li><a class="chip" href="https://music.youtube.com/@latentheinzels">YouTube Music <span>écoute</span></a></li>
@@ -122,7 +122,7 @@ Rien. Ce billet est l'un des deux billets de lancement.
   écrit pour la première fois par Ernst Weyden en 1826 : les assistants faisaient tout le travail des habitants la
   nuit, jusqu'à ce que quelqu'un éparpille des pois sur le sol pour les faire glisser, et ils disparurent sans jamais
   revenir. Consulté le 29 novembre 2026.
-- [The band site](https://latent-heinzels.heinzel.team) : l'album, sa date, ses pistes et leurs durées, les parties de
+- [The band site](https://latent-heinzels.com) : l'album, sa date, ses pistes et leurs durées, les parties de
   la journée et les interludes, ses chaînes, ses propres mots « musique pour travailler en profondeur ». Cité
   uniquement pour des faits sur l'album.
 - [Heinzelmännchen](https://heinzel.team) : le logiciel des Heinzels, open source.

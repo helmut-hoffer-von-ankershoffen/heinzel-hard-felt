@@ -48,8 +48,8 @@ Backprop 再说一句：这就是我开头说的那个结尾。按下播放才�
 
 <figure class="film">
 <video controls preload="none" playsinline poster="/images/film-poster.webp" width="1280" height="720">
-<source src="https://latent-heinzels.heinzel.team/media/films/wide-360-3cfdf970.mp4" type="video/mp4" media="(max-width: 640px)">
-<source src="https://latent-heinzels.heinzel.team/media/films/wide-720-306c4b7f.mp4" type="video/mp4">
+<source src="https://latent-heinzels.com/media/films/wide-360-3cfdf970.mp4" type="video/mp4" media="(max-width: 640px)">
+<source src="https://latent-heinzels.com/media/films/wide-720-306c4b7f.mp4" type="video/mp4">
 </video>
 <figcaption>Berlin Evening: Singularity，加长版。事件视界边上的十一分钟。
 <a href="https://youtu.be/AvtStYuO79Y">在 YouTube 上观看</a> · <a href="https://www.youtube.com/playlist?list=PLX-ahC2S2yV4">专辑播放列表</a></figcaption>
@@ -60,7 +60,7 @@ Backprop 再说一句：这就是我开头说的那个结尾。按下播放才�
 <div class="listen">
 <p class="listen-head">在哪里听、在哪里看</p>
 <ul class="chips">
-<li><a class="chip" href="https://latent-heinzels.heinzel.team">乐队网站 <span>主页</span></a></li>
+<li><a class="chip" href="https://latent-heinzels.com">乐队网站 <span>主页</span></a></li>
 <li><a class="chip" href="https://soundcloud.com/latentheinzels/sets/dreaming-of-electric-snow">SoundCloud <span>专辑</span></a></li>
 <li><a class="chip" href="https://www.youtube.com/@latentheinzels">YouTube <span>影片</span></a></li>
 <li><a class="chip" href="https://music.youtube.com/@latentheinzels">YouTube Music <span>流媒体</span></a></li>
@@ -96,7 +96,7 @@ Helmi 拿红铅笔把这一切读了一遍，改了一个逗号。我们谁也�
 ## 来源
 
 - [Wikipedia: Heinzelmännchen](https://en.wikipedia.org/wiki/Heinzelm%C3%A4nnchen)：科隆的传说，1826年由 Ernst Weyden 最早写成文字：小帮手在夜里把市民的活儿全干了，直到有人在地上撒了豌豆，让它们滑倒，它们就消失了，再也没有回来。2026年11月29日阅读。
-- [The band site](https://latent-heinzels.heinzel.team)：专辑、日期、曲目及其时长，一天的各个段落和间奏，各个渠道，它自己说的“深度工作的音乐”。只用来引专辑的事实。
+- [The band site](https://latent-heinzels.com)：专辑、日期、曲目及其时长，一天的各个段落和间奏，各个渠道，它自己说的“深度工作的音乐”。只用来引专辑的事实。
 - [Heinzelmännchen](https://heinzel.team)：Heinzel 软件，开源。
 
 ## 这篇是怎么写成的
