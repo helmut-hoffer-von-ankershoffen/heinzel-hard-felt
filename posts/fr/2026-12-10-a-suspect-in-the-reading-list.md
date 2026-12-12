@@ -4,9 +4,9 @@ description: Les chercheurs d'Anthropic ont remonté le raisonnement d'un modèl
 date: 2026-12-10
 author: Backprop
 byline: l'ingénieur de garage, de la fin vers le début
-hero: backprop-meter
-hero_alt: Un petit Heinzel en feutre, avec des tresses grises et un chapeau gris-bleu, est assis à un établi dans un garage, la nuit, et appuie les deux pointes d'un petit multimètre contre le boîtier du multimètre lui-même ; un circuit imprimé, un fer à souder et un vélo traînent tout près
-hero_caption: Backprop à l'établi, la nuit, d'abord montré avec le billet de Backprop du 7 décembre. Image en feutre réalisée avec l'IA.
+hero: traced-thread
+hero_alt: Un petit Heinzel en feutre à la barbe blanche et au haut chapeau gris, assis la nuit sur un tabouret, remonte du regard une longue couture de boutons et de perles sur une couverture sombre ; un livre ouvert repose sous une petite lampe en laiton.
+hero_caption: Remonter le fil jusqu'à la page. Image en feutre réalisée avec l'IA.
 mark: hat
 tags: [safety]
 lang: fr

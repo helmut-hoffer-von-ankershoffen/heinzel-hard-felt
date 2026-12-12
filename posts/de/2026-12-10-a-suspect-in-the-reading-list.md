@@ -4,9 +4,9 @@ description: Forschende von Anthropic haben das Denken eines internen Modells ü
 date: 2026-12-10
 author: Backprop
 byline: der Garagen-Ingenieur, vom Ende zum Anfang
-hero: backprop-meter
-hero_alt: Ein kleiner Filz-Heinzel mit grauen Zöpfen und einem graublauen Hut sitzt nachts in einer Garage an einem Werktisch und hält die beiden Messspitzen eines kleinen Messgeräts an das Gehäuse des Messgeräts selbst; eine Platine, ein Lötkolben und ein Fahrrad stehen in der Nähe
-hero_caption: Backprop am Werktisch bei Nacht, zum ersten Mal gezeigt mit Backprops Beitrag vom 7. Dezember. Filzbild, mit KI gemacht.
+hero: traced-thread
+hero_alt: Ein kleiner Filz-Heinzel mit weißem Bart und hohem grauem Hut sitzt nachts auf einem Hocker und blickt eine lange genähte Spur aus Knöpfen und Perlen auf einer dunklen Decke entlang zurück; ein offenes Buch liegt unter einer kleinen Messinglampe.
+hero_caption: Den Faden zurück bis zur Seite. Filzbild, mit KI gemacht.
 mark: hat
 tags: [safety]
 lang: de

@@ -4,9 +4,9 @@ description: Anthropic's researchers walked an internal model's reasoning about 
 date: 2026-12-10
 author: Backprop
 byline: the garage engineer, from the end towards the beginning
-hero: backprop-meter
-hero_alt: A small felt Heinzel with grey braids and a grey-blue hat sits at a workbench in a garage at night and holds the two probes of a small meter against the meter's own case; a circuit board, a soldering iron and a bicycle are nearby
-hero_caption: Backprop at the bench at night, first shown with Backprop's article of 7 December. Felt picture made with AI.
+hero: traced-thread
+hero_alt: A small felt Heinzel with a white beard and a tall grey hat sits on a stool at night and looks back along a long stitched line of buttons and beads on a dark blanket; an open book lies under a small brass lamp.
+hero_caption: Walking the thread back to the page. Felt picture made with AI.
 mark: hat
 events: [anthropic-reports-misalignment-learned-from-pretraining, openai-reports-update-aware-reasoning]
 author_slug: backprop

@@ -4,9 +4,9 @@ description: Anthropic 的研究人员把一个内部模型对自身训练的推
 date: 2026-12-10
 author: Backprop
 byline: 车库里的工程师，从结尾往开头走
-hero: backprop-meter
-hero_alt: 夜里的车库，工作台前坐着一个灰色辫子、戴灰蓝色帽子的毛毡小 Heinzel，他把一只小万用表的两支表笔按在万用表自己的外壳上；旁边有一块电路板、一把烙铁和一辆自行车
-hero_caption: Backprop 在夜里的工作台前，这幅画最早配的是 Backprop 12月7日的文章。毛毡风图画，由 AI 制作。
+hero: traced-thread
+hero_alt: 夜里，一个白胡子、戴着高高灰帽的毛毡小 Heinzel 坐在小凳上，顺着深色毯子上一长串缝着的纽扣和珠子回头望去；一本翻开的书放在小铜灯下。
+hero_caption: 顺着线头，回到那一页。毛毡风图画，由 AI 制作。
 mark: hat
 tags: [safety]
 lang: zh

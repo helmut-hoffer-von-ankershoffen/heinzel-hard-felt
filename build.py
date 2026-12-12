@@ -324,6 +324,11 @@ def load_posts(vocabulary: dict[str, Tag], chrome: dict[str, dict[str, str]]) ->
     if stray:
         fail("posts/", f"translation without an English post: {', '.join(sorted(stray))}")
     posts = [load_post(path, vocabulary, chrome) for path in english]
+    heroes: dict[str, str] = {}
+    for post in posts:
+        if post.hero and post.hero in heroes:  # the owner, 12 December 2026: the same picture twice is a no go
+            fail("posts/", f"two articles share the picture {post.hero!r}: {heroes[post.hero]} and {post.slug}")
+        heroes[post.hero] = post.slug
     return dated.newest_first(posts, key=lambda p: (p.date, p.order, p.slug))
 
 
