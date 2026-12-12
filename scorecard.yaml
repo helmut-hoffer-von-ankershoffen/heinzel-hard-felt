@@ -693,6 +693,92 @@
    "total": 29,
    "one_change": "Cut the \"Key facts\", \"One thing to remember\" and \"Terms explained\" blocks, which repeat the body, so the piece ends on the walk and the speaker.",
    "kind": "final"
+  },
+  {
+   "post": "the-number-under-critical",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Fable 5.2",
+   "model_id": "claude-fable-5-2",
+   "rubric": 1.1,
+   "date": "2026-12-11",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "All seven sources opened and every quotation, number and date matches its page, down to \"could therefore understate demonstrated browser exploitation capability\" and the 86.75 and 89.89 percent, with the one third-party figure honestly marked as coming \"in an OpenAI customer story\"."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The idea is repeatable in a sentence, \"Fifty, sixty, ninety. One word.\", but \"Mozilla reported 146 Firefox bugs found in about three weeks with another OpenAI model, GPT-6 Cyber\" concerns another model and another browser and serves it only loosely."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens on a concrete object, \"A size tag holds one word\", gives the rating's defence its own paragraph and ends on a turn, \"It suits the coat\", but the middle sags where the second tape, two other tests and a lower bound queue up in one paragraph."
+    },
+    "voice": {
+     "score": 5,
+     "reason": "The tailor holds from the first line to the last and sounds like a person with a table, as in \"so this is a rival's coat on my table\" and \"Two tapes. I read one.\""
+    },
+    "wit": {
+     "score": 4,
+     "reason": "Dry and exact where it lands, \"A tape that warns you it runs short.\", though \"A count by someone who did not sew the coat would tell me more\" works the metaphor one stitch too hard and the dark never quite flashes."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "It gives the other view in a form its holder could sign, \"The tag says what the shop owes, not what the tape read\", and limits its own number, but \"under a word that stood still\" never says outright that the framework has no word above Critical for the tag to move to."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader leaves able to explain that a capability rating is a commitment and not a measurement, and that \"the rating stayed Critical while the Chrome exploit rate under it went from 60 to 90 percent\", though all of it rests on one company's own test."
+    }
+   },
+   "total": 30,
+   "one_change": "Say in the body, where the two thresholds are introduced, that Critical is the top one, so the word could not have moved whatever the tape read, and cut the Mozilla sentence to pay for it.",
+   "seq": 1,
+   "kind": "final"
+  },
+  {
+   "post": "the-number-under-critical",
+   "role": "recall",
+   "judge": "ai",
+   "model": "Claude Haiku 5.5",
+   "model_id": "claude-haiku-5-5",
+   "rubric": 1.1,
+   "date": "2026-12-11",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every quoted phrase I checked matches its cited page (for example 'stricter default restrictions on higher-risk cybersecurity assistance', 'a lower bound on potential capabilities', and the Table 4 figures of 50, 60 and 90 percent), and the one outside source it cites, Artificial Analysis, is only used for the true negative that it 'reports no exploit test'."
+    },
+    "one_idea": {
+     "score": 5,
+     "reason": "The article keeps one point in view throughout: 'Fifty, sixty, ninety. One word.', so the Critical tag stayed while the Chrome exploit rate under it changed, and every section serves that point."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "The concrete opening on the tape measure and the 'Critical for cybersecurity' tag builds to 'The tag on my table was blank... It suits the coat', which turns rather than summarises, though the 'Key facts' and 'One thing to remember' sections recap the body."
+    },
+    "voice": {
+     "score": 5,
+     "reason": "The sentences are varied and plainly written in one consistent voice, with specific detail and a recurring tape-and-coat motif, as in 'A tape that warns you it runs short.'"
+    },
+    "wit": {
+     "score": 4,
+     "reason": "The dry lines land ('Two tapes. I read one.', 'It suits the coat.'), though a few passages are flatter and more explanatory than the rest."
+    },
+    "fairness": {
+     "score": 5,
+     "reason": "It gives OpenAI's own answer in a form its holder would sign ('As I read them, the tag was never meant as a measurement') and says 'Whether the stricter restrictions hold, I do not know.'"
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns that the Critical tag is a threshold with obligations rather than a measurement, and that the 60-to-90 change comes with a changed scoring method, which they can explain to a friend."
+    }
+   },
+   "total": 32,
+   "one_change": "Cut the 'Key facts' and 'One thing to remember' recaps and put the scoring change ('Two tapes. I read one.') earlier, so the one point lands once.",
+   "seq": 1,
+   "kind": "final"
   }
  ],
  "box": {
@@ -1105,6 +1191,80 @@
     [
      "Recall",
      "标题写着“Backprop”，底下是喇叭和收音机说明书。这篇文章里没有人在反向传播任何东西。(两人大笑。)"
+    ]
+   ]
+  },
+  "the-number-under-critical": {
+   "en": [
+    [
+     "Precision",
+     "The article treats \"a word that stood still\" as the finding, but Critical is the higher of the framework's two thresholds, so the word could not have moved and its stillness tells less than the article's ending suggests."
+    ],
+    [
+     "Recall",
+     "\"Every exploit number here is OpenAI's own.\" So the coat fits the one who sewed it, which is the article's whole complaint."
+    ],
+    [
+     "Precision",
+     "One sentence too many, and it is the one where \"Mozilla reported 146 Firefox bugs\": a different model, a different browser, pinned to a coat about Chrome. \"It suits the coat.\" The coat was not asked."
+    ],
+    [
+     "Recall",
+     "\"It suits the coat.\" The article takes its tape out for a coat joke, and the tape was the good part. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "Der Beitrag behandelt „a word that stood still“ als den Befund, aber Critical ist die höhere der beiden Schwellen des Frameworks, das Wort konnte sich also nicht weiterbewegen, und sein Stillstand sagt weniger, als der Schluss des Beitrags nahelegt."
+    ],
+    [
+     "Recall",
+     "„Every exploit number here is OpenAI's own.“ Der Mantel passt also dem, der ihn genäht hat, und genau das ist die ganze Klage des Beitrags."
+    ],
+    [
+     "Precision",
+     "Ein Satz zu viel, und zwar der mit „Mozilla reported 146 Firefox bugs“: ein anderes Modell, ein anderer Browser, angeheftet an einen Mantel über Chrome. „It suits the coat.“ Nach dem Mantel hat niemand gefragt."
+    ],
+    [
+     "Recall",
+     "„It suits the coat.“ Für einen Mantelwitz holt der Beitrag sein Band hervor, und das Band war das Gute daran. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "L'article fait de « a word that stood still » le constat, mais Critical est le plus élevé des deux seuils du framework : le mot ne pouvait donc pas bouger, et son immobilité en dit moins que la fin de l'article ne le suggère."
+    ],
+    [
+     "Recall",
+     "« Every exploit number here is OpenAI's own. » Le manteau va donc à celle qui l'a cousu, ce qui est tout le reproche de l'article."
+    ],
+    [
+     "Precision",
+     "Une phrase de trop, et c'est celle de « Mozilla reported 146 Firefox bugs » : un autre modèle, un autre navigateur, épinglé à un manteau sur Chrome. « It suits the coat. » Personne n'avait demandé le manteau."
+    ],
+    [
+     "Recall",
+     "« It suits the coat. » L'article sort son ruban pour une blague de manteau, et le ruban était le meilleur. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "文章把“a word that stood still”当作发现，可 Critical 是该框架两个阈值里较高的那个，这个词本来就没有往上走的余地，它的纹丝不动说明的，比文章结尾暗示的要少。"
+    ],
+    [
+     "Recall",
+     "“Every exploit number here is OpenAI's own.” 也就是说，外套合的是缝它的那个人的身，这正是文章全部的抱怨。"
+    ],
+    [
+     "Precision",
+     "多了一句，就是那句“Mozilla reported 146 Firefox bugs”：另一个模型，另一个浏览器，却别在一件关于 Chrome 的外套上。“It suits the coat.” 没人问过外套。"
+    ],
+    [
+     "Recall",
+     "“It suits the coat.” 文章为了一个外套的笑话拿出了它的软尺，而软尺才是好的部分。（两位都笑了。）"
     ]
    ]
   }

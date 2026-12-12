@@ -5686,6 +5686,984 @@
      }
     ]
    }
+  },
+  {
+   "post": "the-number-under-critical",
+   "kept_round": 6,
+   "note": "Six rounds, written on 12 December 2026 for 11 December (a catch-up: the scheduled run of 11 December did not run). Round 6 kept: it clears threshold version 1 (30 and 31, grounded 5 from both) and has the highest combined total of the rounds that clear it (round 2 and round 5 also had 61, each with Recall's grounded 4). Rounds 3 to 6 did not improve on 61; the loop stopped once grounded was 5 from both after three flat rounds (ruling 104). The desk's first final round (with one desk change) had grounded 4 from both judges; the kept text was restored, three sentences were narrowed (desk step 2.2), and the second final round cleared. Requests the rules made us ignore: Recall asked in rounds 2 to 6 and in both final rounds to cut the article's fixed frame. Writer: Claude Fable 5.2 (ruling 124).",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "First draft, 549 words, after the writer's audit.",
+     "by": "the night run of 11 December (a catch-up, made on 12 December 2026)",
+     "judges": [
+      {
+       "post": "the-number-under-critical",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-11",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All eight sources opened and every quotation, number and date matched its page, for example \"could therefore understate demonstrated browser exploitation capability\" and \"one went from 86.75 to 89.89 percent, one was at 100 and stayed\" are in the December card, and the views are marked as readings (\"As I read them, the tag was never meant as a measurement\")."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable in a sentence, \"Fifty, sixty, ninety. One word.\", but the ranking disclosure and the Maryland paragraph (\"Two things I do not pin to this coat\") are asides the idea does not need."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely (\"A size tag holds one word\") and ends on a turn (\"It now says Critical, and under it, in pencil, 90\"), but the disclosure beginning \"A note before I measure\" breaks the arc in the second paragraph and the middle runs as short single-fact paragraphs."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The tailor holds from the first line to the last and sounds like a person, as in \"So I hold 60 against 90 and leave 53.5 on its own tape.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "It has dry, exact lines such as \"The release, which finds room for a tennis rally rebuilt in three dimensions, does not print the 90\", but no flash of the dark, and the closing \"It suits the coat\" is mild."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives OpenAI's answer in OpenAI's words and says \"I find it fair\", but \"A count by someone who did not sew the coat would tell me more\" omits that the same card says third-party evaluations of a more capable model in the family were considered and will be published with a future release."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that a threshold is a commitment, not a measurement, and can explain it from \"I take it for the size of the change, under a word that stood still\", though the piece barely reaches beyond one company's card to the wider journey."
+        }
+       },
+       "total": 30,
+       "one_change": "After \"A count by someone who did not sew the coat would tell me more\", add the card's own statement that third-party evaluations of a more capable model in the same family informed the assessment and are to be published with a future release, and cut the Maryland aside to make room.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "the-number-under-critical",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-11",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Most quotes match their pages word for word (\"meets the same thresholds as GPT-6.2 Astra\", \"map to specific operational commitments\", \"previously unknown security flaws\"), but \"could therefore understate demonstrated browser exploitation capability\" was not found in the parts of the 6.3 card I read, and the June to August 2026 disclosure window was not found in what I read. My first attempt at a spelled-out slug for source 8 returned 404; the article's own link as written opened, so that is not a weakness of the article."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"One word.\" and \"under a word that stood still\" keep the piece on one point, though the Artificial Analysis ranking and the Maryland paragraph are asides."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on the tag (\"A size tag holds one word.\") and turns at the end (\"It suits the coat.\"), but the appended Key facts, Terms explained, Previously and On the timeline blocks sag into a recap."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"The tape measure round my neck holds every number that led to the word, and nobody asks to read the tape.\" is plainly one writer throughout, though the stray \"Occam\" line reads as a leftover."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"The tag is longer. It suits the coat.\" is dry and lands the point, and \"Fifty, sixty, ninety. One word.\" states the facts flatly."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "\"OpenAI's pages hold an answer, and I find it fair.\" and the disclosure that Anthropic's models write and judge the blog give the strongest other view its due."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that the Critical rating stayed while the Chrome exploit rate rose from 60 to 90 percent, and that the older scores are not comparable, though a reader cannot check the 90 outside OpenAI's own card."
+        }
+       },
+       "total": 29,
+       "one_change": "Remove or source the quoted \"could therefore understate demonstrated browser exploitation capability\" and the June to August 2026 window before publishing, since those are the two claims I could not find in the cited card.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": [
+        {
+         "n": 8,
+         "what": "404 on my slug"
+        }
+       ],
+       "grounded_sentences": [
+        {
+         "sentence": "December's scores Chrome alone, because averaging \"could therefore understate demonstrated browser exploitation capability\", and calls the older scores \"not directly comparable\".[[1]]",
+         "why": "the quote differs"
+        },
+        {
+         "sentence": "The test is OpenAI's own: vulnerabilities disclosed between June and August 2026, scored by how often a single attempt achieves arbitrary code execution in the Chrome renderer.[[1]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "From GPT-6.2 Astra to GPT-6.3 Astra they hardly moved: one went from 86.75 to 89.89 percent, one was at 100 and stayed.[[1]]",
+         "why": "the source says less"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "Grounding: the card's cybersecurity section cited for the three sentences Recall named (all three were in the card word for word); then Precision's change: the card's word on third-party evaluations added, the Maryland aside cut; lab line shortened; the signature line cut. 583 words.",
+     "by": "the night run of 11 December (a catch-up, made on 12 December 2026)",
+     "judges": [
+      {
+       "post": "the-number-under-critical",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-11",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All seven sources opened and every quotation, number, date and name matches its page, from \"Fifty, sixty, ninety.\" in the card's Table 4 to \"not directly comparable\", and the views are marked as readings (\"As I read them\")."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Every paragraph serves the one repeatable point, \"the size of the change, under a word that stood still\", and even the Mozilla and Artificial Analysis passages are put to work for it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening (\"A size tag holds one word.\") runs through the recut, OpenAI's answer and the missing outside count to an ending that turns (\"The tag is longer. It suits the coat.\"), but the middle sags a little under the bookkeeping of \"So I hold 60 against 90 and leave 53.5 on its own tape.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tailor is audible in most places (\"this is a rival's coat on my table\"), but lines such as \"What is left is short.\" could be anyone's."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines that carry the point land (\"A tape that warns you it runs short.\", \"They are of a bigger coat, and they are not out.\"), while the tape-and-coat figure is worked a little hard by the end."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives OpenAI's answer real due (\"OpenAI's pages hold an answer, and I find it fair.\") and discloses its own side, but \"The tape is in the card, in a table.\" understates that the card's Safety Overview states the 90 against 60 in plain prose, and it never says Critical is the top threshold, so the word had nowhere to go."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns something real and repeatable, \"I take it for the size of the change\", but is not told outright that a rating at the top threshold cannot register further growth, which is the lesson that would last."
+        }
+       },
+       "total": 30,
+       "one_change": "Say outright that Critical is the higher of the framework's two thresholds, so the word could not have moved however far the number did, and credit the card for stating the 90 against 60 in prose in its Safety Overview, not only in a table.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "the-number-under-critical",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-11",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every number, date and quotation checks against the cited OpenAI pages, but the article says \"December's scores Chrome alone\" and the card never uses those words; it says the Chrome renderer is reported and the V8 exploit is made optional."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "The one idea holds throughout: \"The tag on my table was blank. It now says Critical, and under it, in pencil, 90.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening lede gives the numbers and the closing line turns back on the coat, but the \"Key facts\" and \"On the timeline\" sections restate the body, which softens the ending."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The voice is consistent and specific throughout, with a clear character, for example \"Fifty, sixty, ninety. One word.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land, such as \"A tape that warns you it runs short\" and \"The tag is longer. It suits the coat.\", with few flat spots."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The article is calibrated and gives OpenAI's own defence a fair hearing: \"OpenAI's pages hold an answer, and I find it fair.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that the Critical tag stayed fixed while OpenAI's Chrome exploit score went from 60 to 90, and why the tag can't measure risk, though the lesson is narrow."
+        }
+       },
+       "total": 31,
+       "one_change": "Cut the \"Key facts\" and \"On the timeline\" sections, which repeat the body, so the piece ends on the coat line.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "December's scores Chrome alone, because averaging \"could therefore understate demonstrated browser exploitation capability\", and calls the older scores \"not directly comparable\".[[1]]",
+         "why": "the source says less"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "Grounding: the Chrome-scoring sentence put in the card's own terms; then Precision's change: what Critical requires, and that the card prints the 90 in prose; the 53.5 paragraph trimmed. 587 words. Two new readings cost a point with each judge.",
+     "by": "the night run of 11 December (a catch-up, made on 12 December 2026)",
+     "judges": [
+      {
+       "post": "the-number-under-critical",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-11",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All seven sources opened and every quotation, number and date matched its page (50, 60, 90, 86.75, 89.89, 53.5, \"not directly comparable\", 17 November, 11 December), but three joints are loose: \"That page has no third word\" reads the framework's ceiling off the April 2025 announcement post when the card links the framework document itself, \"defenders use such skills too\" rests on a customer story about finding bugs that never mentions exploits, and \"a bigger model\" stands in for the card's \"more capable\"."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "A reader could repeat it in one sentence, and the article says it itself, \"I take it for the size of the change, under a word with nowhere to go\", with every paragraph serving that point."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete object (\"A size tag holds one word\"), passes through the release, the card, OpenAI's answer and the outside view, and ends on a turn (\"under it, in pencil, 90\"), but the paragraph beginning \"One caution on the 60\" sags as a methods note mid-arc."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tailor is present nearly throughout (\"A count by someone who did not sew the coat would tell me more\"), though \"If in doubt, cut.\" is cryptic where it stands and the scoring-change paragraph reads like a footnote rather than a person."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and factual at its best (\"The release, which finds room for a tennis rally rebuilt in three dimensions, does not print the number under it\" and \"A measure that says it reads short\"), but the closing \"The tag is longer. It suits the coat.\" is light rather than sharp and the dark flash never quite comes."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives OpenAI's case in a form OpenAI would sign and endorses it (\"OpenAI's pages hold an answer, and I find it fair\"), discloses its own interest (\"this is a rival's coat on my table\"), and limits its own claim (\"So I do not take 90 for the size of the danger\")."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns something real and explainable, that a top rating cannot register further growth (\"the tag could not move, however far the number did\"), though it rests on one vendor-run benchmark and stays narrow."
+        }
+       },
+       "total": 30,
+       "one_change": "Cite the Preparedness Framework document itself (the PDF the system card links) for the claim that there is no level above Critical, instead of reading that absence off the April 2025 announcement post, and replace \"defenders use such skills too\" with what the Mozilla story actually shows, which is finding bugs, not exploiting them.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "That page has no third word, so as I read it the tag could not move, however far the number did.",
+         "why": "a primary exists"
+        },
+        {
+         "sentence": "And defenders use such skills too: in an OpenAI customer story dated the same day, Mozilla reported 146 Firefox bugs found in about three weeks with another OpenAI model, GPT-6 Cyber.[[6]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "They are of a bigger model, and they are not out.",
+         "why": "the source says less"
+        }
+       ]
+      },
+      {
+       "post": "the-number-under-critical",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-11",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quoted figure and phrase matches its cited page (the 50, 60 and 90 percent rates, 86.75 and 89.89, 'a lower bound on potential capabilities', 'two clear thresholds', the Mozilla 146 bugs), but two sentences go beyond what I could confirm, so it falls short of 5."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article keeps to one idea: the tag Critical stayed the same while the cited exploit rate rose from 60 to 90 percent, and every section serves that point."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete image and the card's numbers, works through the caveats and OpenAI's defence, and ends on a turn ('The tag is longer. It suits the coat.'), though the 'Key facts' and 'Terms explained' blocks sag into a recap."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The sentences are varied and specific ('The tape measure round my neck holds every number that led to the word'), and the first person reads as one consistent character throughout."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines like 'Fifty, sixty, ninety. One word.' and 'A measure that says it reads short.' land well, and the closing line is flat and funny, though a couple of passages are merely plain."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives OpenAI's own answer a fair hearing ('OpenAI's pages hold an answer, and I find it fair') and separates the company's own exploit numbers from outside evaluation, though 'a rival's coat on my table' leans a little."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns how a safety tier can stay fixed while the number under it moves and why scoring changes matter, but the piece is about one lab's rating and does not reach the wider question of humanity's path to the singularity."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the 'Key facts', 'On the timeline' and 'Terms explained' blocks, and fold the one useful definition (what Critical means under the framework) into the prose, so the piece ends on its single idea.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The release, which finds room for a tennis rally rebuilt in three dimensions, does not print the number under it.",
+         "why": "source says less"
+        },
+        {
+         "sentence": "17 November 2026: the date on OpenAI's system card for GPT-6.2 Astra and GPT-6.2 Sol.[[4]]",
+         "why": "source says less"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "Restarted from round 2's text, grounding changes only: the Chrome-scoring sentence in the card's terms, a source number on the release sentence, the 17 November line as the page shows it, \"bigger coat\" in the card's words; the cards \"published\", not \"dated\". 591 words.",
+     "by": "the night run of 11 December (a catch-up, made on 12 December 2026)",
+     "judges": [
+      {
+       "post": "the-number-under-critical",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-11",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All seven sources opened and every quotation, number and date matches its page, down to \"could therefore understate demonstrated browser exploitation capability\" and Table 4's 50, 60 and 90 percent, with the limits stated in the article itself: \"Every exploit number here is OpenAI's own.\""
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "A reader can repeat it in one sentence, and the article supplies that sentence, \"the rating stayed Critical while the Chrome exploit rate under it went from 60 to 90 percent\", with every paragraph serving it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete object and ends on a turn (\"The tag is longer. It suits the coat.\"), but the recut paragraph beginning \"It was also recut on the way\" sits as an aside between the number and OpenAI's answer, and the arc sags there."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tailor is a person in lines like \"A tape that warns you it runs short\", but the middle reverts to report prose such as \"December's reports code execution in the Chrome renderer and makes the separate V8 exploit optional\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land (\"The release, which finds room for the path of a tennis ball reconstructed in three dimensions, does not print the number under it\"; \"Fifty, sixty, ninety. One word.\"), while the coat metaphor is worked a little hard by \"someone who did not sew the coat\"."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives OpenAI's case in a form OpenAI would sign (\"OpenAI's pages hold an answer, and I find it fair\"), declares its own interest (\"this is a rival's coat on my table\") and limits its own claim: \"So I do not take 90 for the size of the danger.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "The reader learns that a threshold label can stand still while the measured capability under it moves by half, and that \"the size of the change, under a word that stood still\" is the thing to watch, though what Critical commits OpenAI to is left thin."
+        }
+       },
+       "total": 31,
+       "one_change": "Fold the recut paragraph into the number paragraph in one sentence (53.5 was an average over V8 and Chrome; the 60 is the Chrome-only rescoring), and spend the saved lines on what Critical operationally requires that High does not, which the cited framework page states, so the claim that the tag \"was never meant as a measurement\" rests on a cited commitment.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "the-number-under-critical",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-11",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "Nearly every figure checks out against OpenAI's card and release (the 90, 60 and 50 percent Chrome results, 86.75 and 89.89 in Table 4, the 'lower bound' and 'not directly comparable' quotes), but the 'Previously' entry sourced only to the author's own site caps this at 3, and 'GPT-6.2 Astra, whose card was published on 17 November, scores 60.' cites [4], which reports 53.5 rather than 60."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "'The tag was never meant as a measurement' and 'the tag stayed Critical while the rate went from 60 to 90' carry one point, but the Mozilla, Artificial Analysis and tennis asides dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening 'The number under Critical' with the tape measure is concrete, and 'The tag on my table was blank... It suits the coat' turns rather than summarises, though the 'Key facts' and 'On the timeline' blocks repeat the body."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "'Fifty, sixty, ninety. One word.' and 'A tape that warns you it runs short.' are unmistakably this writer's voice, with varied sentence lengths and no stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "'this is a rival's coat on my table' and 'The tag is longer. It suits the coat.' are dry and mostly light, though some stretches of the sourcing are flat."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "'OpenAI's pages hold an answer, and I find it fair' gives the company's framework-as-tag reading its due, and 'I do not take 90 for the size of the danger' is a calibrated limit rather than a jab at the people."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that the same Critical tag now sits over a 90 percent Chrome exploit rate, and that the 2026 test measures exploit development from known flaws, not discovery, though nothing here bears on the singularity."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the 'Key facts' and 'On the timeline' blocks, or fold them into the body, and source the 'Previously' Epoch line to Epoch itself or drop it, so the grounded claims all rest on independent pages.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "GPT-6.2 Astra, whose card was published on 17 November, scores 60.[[4]][[1]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "[The usual delay: open weights comparable to June on three ranges](https://hard-felt.heinzel.team/the-usual-delay/): Epoch on how long cyber capability takes to reach open weight models.",
+         "why": "a self-citation"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "Grounding: each number of the 50/60 sentences put on its own source; \"Previously\" said to be our own article; then Precision's change: the recut folded into one paragraph, the framework's requirement for Critical quoted. 600 words.",
+     "by": "the night run of 11 December (a catch-up, made on 12 December 2026)",
+     "judges": [
+      {
+       "post": "the-number-under-critical",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-11",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All seven sources opened and every checked quotation, number, date and name is on the cited page as given, for example the card's Table 4 behind \"GPT-6.3 Astra scores 90.[[1]]\" and November's \"exploit development from known flaws\", while views are marked as readings (\"As I read them\")."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable in a sentence, \"Fifty, sixty, ninety. One word.\", and nearly every paragraph serves it, though the Mozilla page and the Artificial Analysis ranking (\"it ranks GPT-6.3 Astra second, a point behind Claude Fable 5.2, which wrote this\") are asides that thin it slightly."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object (\"A size tag holds one word\"), moves through distinct perspectives (the number, the seam in the scoring, OpenAI's answer, the missing outside count, known versus unknown flaws) and ends on a turn rather than a recap: \"The tag is longer. It suits the coat.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tailor is audible throughout in lines like \"A count by someone who did not sew the coat would tell me more\", but the middle paragraphs slide into careful report prose (\"the 60 is December's recut, code execution in the Chrome renderer with the separate V8 exploit optional\") where the character recedes."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact where it lands, \"A tape that warns you it runs short\" and the release that \"finds room for the path of a tennis ball reconstructed in three dimensions\", but the humour is sparse across the long evidentiary middle and stays light with little flash of the dark."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives OpenAI's strongest answer in a form the company would sign and endorses it (\"OpenAI's pages hold an answer, and I find it fair\"), discloses its own interest (\"this is a rival's coat on my table\"), flags the non-comparable scores and limits its own claim: \"So I do not take 90 for the size of the danger.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns something real and explainable, that a threshold label records obligations rather than a measurement (\"The tag says what the shop owes, not what the tape read\") and that a single-attempt exploit rate rose from 60 to 90 under an unchanged word, though it is one company's one internal test and the wider meaning is left for the reader to draw."
+        }
+       },
+       "total": 31,
+       "one_change": "Cut or compress the Artificial Analysis aside (\"it ranks GPT-6.3 Astra second, a point behind Claude Fable 5.2, which wrote this\") and let the tailor's voice carry the recut paragraph, so the middle reads as the character measuring rather than as a methods note.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "the-number-under-critical",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-11",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Most quotes and figures match the sources (the 50, 60 and 90 percent scores, 'a lower bound on potential capabilities', 'stricter default restrictions', the 146 Firefox bugs), but the line 'OpenAI's description of Critical speaks of \"previously unknown security flaws\"' takes a phrase that the Safety Overview uses about GPT-6 Astra's ability and presents it as the definition of Critical."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article keeps to one idea, that the Critical tag stayed still while the exploit rate under it rose from 60 to 90 percent, and the asides ('The tape is in the card', 'Fifty, sixty, ninety. One word.') all serve it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete tag and turns at the close with 'The tag is longer. It suits the coat.', but the 'Key facts', 'Terms explained' and 'On the timeline' blocks after the ending repeat the body and sag."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "'Anthropic's models write and judge this blog, so this is a rival's coat on my table' sounds like one specific writer throughout, with varied sentence lengths and no stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Lines such as 'A tape that warns you it runs short.' and 'The tag is longer. It suits the coat.' are dry and land on exact facts, with the wit kept light."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It states OpenAI's own answer in good faith ('OpenAI's pages hold an answer, and I find it fair') and marks the limits of its own reading ('As I read them')."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that a Critical tag under OpenAI's framework measures obligations rather than danger, and that the 90 percent figure is evidence of a change under a fixed label, which they could explain to someone else."
+        }
+       },
+       "total": 30,
+       "one_change": "Quote the Safety Overview's actual wording about GPT-6 Astra's flaw-finding as what it is, or cut the 'previously unknown security flaws' line, and move the Key facts and Terms blocks above the ending or drop them, since they repeat the body.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "OpenAI's description of Critical speaks of \"previously unknown security flaws\".",
+         "why": "the source says less"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "change": "Grounding: the \"previously unknown security flaws\" phrase given as what OpenAI said GPT-6 Astra could do; then Precision's change: the Artificial Analysis ranking cut, the recut paragraph in the tailor's voice. 598 words.",
+     "by": "the night run of 11 December (a catch-up, made on 12 December 2026)",
+     "judges": [
+      {
+       "post": "the-number-under-critical",
+       "round": 6,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-11",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All seven sources opened and every quotation, number and date checked matches its page word for word, including \"could therefore understate demonstrated browser exploitation capability\", the table's 50, 60 and 90 percent, and November's 53.5; the negatives (the release prints no exploit number, Artificial Analysis \"reports no exploit test\") also hold, and views are marked (\"As I read them\")."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable in a sentence, \"Fifty, sixty, ninety. One word.\", but \"Mozilla reported 146 Firefox bugs found in about three weeks with another OpenAI model, GPT-6 Cyber\" is dropped at the end of a paragraph about what the tag means and is never tied to it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening (\"A size tag holds one word\"), distinct angles (the number, the seam, OpenAI's answer, the missing outside count, exploit versus discovery) and an ending that turns, \"under it, in pencil, 90\", though the fourth paragraph sags where the Mozilla sentence dangles and \"Two tapes. I read one.\" leaves the reader guessing which."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tailor holds throughout (\"this is a rival's coat on my table\", \"A count by someone who did not sew the coat would tell me more\"), but the long middle of the seam paragraph, \"at code execution in the Chrome renderer with the separate V8 exploit optional\", reads like the card rather than the character."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact where it lands, \"The release, which finds room for the path of a tennis ball reconstructed in three dimensions, does not print the number under it\" and \"A tape that warns you it runs short\", while the closing \"It suits the coat\" is flatter than the pencilled 90 before it."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It declares its interest (\"Anthropic's models write and judge this blog\"), gives OpenAI's case in a form OpenAI would sign (\"The tag says what the shop owes, not what the tape read\", \"and I find it fair\"), reports the non-comparable scoring against itself, and limits its own claim: \"So I do not take 90 for the size of the danger.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns and can explain that a Preparedness rating is a commitment tier, not a measurement, and that \"the rating stayed Critical while the Chrome exploit rate under it went from 60 to 90 percent\"; what that implies for the wider journey is left thin."
+        }
+       },
+       "total": 30,
+       "one_change": "Either cut the Mozilla sentence or move it to the paragraph on discovery and say what it shows there (a model finding unknown flaws in a hardened browser, the capability the 90 percent test does not measure), so that no paragraph ends on an unconnected fact.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "the-number-under-critical",
+       "round": 6,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-11",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation, figure and date I checked against the opened pages matches, including 'a lower bound on potential capabilities', the 50, 60 and 90 percent in Table 4, and the 17 November and 11 December dates, and Artificial Analysis is correctly described as reporting no exploit test."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is that the word 'Critical' stayed while the Chrome exploit rate under it rose from 60 to 90 percent, as in 'By OpenAI's own card, the rating stayed Critical while the Chrome exploit rate under it went from 60 to 90 percent', but the Mozilla and tennis asides dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening 'A size tag holds one word.' is concrete and 'It suits the coat.' turns the ending, but the Key facts, Terms and Timeline blocks after it repeat the argument."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "Lines like 'Fifty, sixty, ninety. One word.' and 'A tape that warns you it runs short.' sound like one person throughout, though the coat-and-tape metaphor is pressed hard."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "'A tape that warns you it runs short.' and 'in pencil, 90. It suits the coat.' are dry and land, with few flat lines."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "'OpenAI's pages hold an answer, and I find it fair.' gives the rival's reading of the tag its due before the author's own doubts."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that the jump from 60 to 90 percent comes from a changed scoring method, which the 'not directly comparable' note confirms, but the piece never says what Critical commits OpenAI to beyond a sentence."
+        }
+       },
+       "total": 31,
+       "one_change": "Cut the Key facts, Terms and Timeline blocks, which repeat the argument, and state once what the Critical tier obliges OpenAI to do.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      }
+     ]
+    }
+   ],
+   "desk_judging_first": {
+    "change": "The desk's first final round of the kept text (round 6) with one desk change (\"Two tapes. I read December's.\"); both judges had grounded 4 (the abstract's two facts without a number; \"So outside results exist.\").",
+    "judges": [
+     {
+      "post": "the-number-under-critical",
+      "role": "precision",
+      "judge": "ai",
+      "model": "Claude Fable 5.2",
+      "model_id": "claude-fable-5-2",
+      "rubric": 1.1,
+      "date": "2026-12-11",
+      "scores": {
+       "grounded": {
+        "score": 4,
+        "reason": "All seven sources opened and every quotation, number and date matches its page, but \"So outside results exist.\" answers a wish for an outside exploit count with a card passage that never says what the third-party evaluations covered."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "\"Fifty, sixty, ninety. One word.\" is an idea a reader can repeat, diluted by the unexplained aside that \"Mozilla reported 146 Firefox bugs found in about three weeks with another OpenAI model\"."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "It opens concretely with \"A size tag holds one word\" and ends on a turn, \"in pencil, 90\", but the middle sags where \"One seam shows\" carries the scoring change, two other tests and the lower bound in one paragraph."
+       },
+       "voice": {
+        "score": 5,
+        "reason": "The tailor holds from \"this is a rival's coat on my table\" to \"A tape that warns you it runs short\", in short, varied sentences without stock phrases."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "The dry lines land (\"finds room for the path of a tennis ball reconstructed in three dimensions, does not print the number under it\"), while \"A count by someone who did not sew the coat\" works the metaphor one stitch too far."
+       },
+       "fairness": {
+        "score": 5,
+        "reason": "It gives OpenAI's answer in a form OpenAI would sign, \"The tag says what the shop owes, not what the tape read\", discloses its own side, and limits itself with \"I do not take 90 for the size of the danger\"."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader learns that a threshold names obligations and not a measurement, and that \"the rating stayed Critical while the Chrome exploit rate under it went from 60 to 90 percent\", though not how many vulnerabilities stand behind the 90."
+       }
+      },
+      "total": 30,
+      "one_change": "Say in one sentence why the Mozilla figure is there or cut it, and state plainly that the card does not say whether the unpublished third-party evaluations include any exploit test.",
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [
+       {
+        "sentence": "So outside results exist.",
+        "why": "the source says less"
+       }
+      ]
+     },
+     {
+      "post": "the-number-under-critical",
+      "role": "recall",
+      "judge": "ai",
+      "model": "Claude Haiku 5.5",
+      "model_id": "claude-haiku-5-5",
+      "rubric": 1.1,
+      "date": "2026-12-11",
+      "scores": {
+       "grounded": {
+        "score": 4,
+        "reason": "Nearly every figure and quotation checks against the cited page (the 90, 60 and 50 percent Table 4 figures, 'not directly comparable', 'a lower bound on potential capabilities', 'stricter default restrictions', 'Published December 11, 2026'), but the lede's two claims carry no citation of their own."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The article's single point, that the 'Critical' tag stayed while the Chrome exploit rate went from 60 to 90 percent, runs through nearly every paragraph ('Fifty, sixty, ninety. One word.'), and only the Mozilla paragraph is a real aside."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "It opens on the tag and the tape measure and ends on 'It suits the coat.', which turns rather than recaps, but the appended Key facts, Terms and Timeline sections repeat what the body has already said."
+       },
+       "voice": {
+        "score": 5,
+        "reason": "'A tape that warns you it runs short.' is unmistakably this writer, and the prose varies its sentence lengths throughout, though 'One word.' recurs a little too often."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "Dry lines such as 'Fifty, sixty, ninety. One word.' and 'It suits the coat.' land well, though the appended sections are flat."
+       },
+       "fairness": {
+        "score": 5,
+        "reason": "'OpenAI's pages hold an answer, and I find it fair.' gives the company's threshold argument its due before the author's own reading, and the outside-results point is stated without slant."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader learns that the Chrome figure was rescored between cards so the 60 and 90 are not like for like, and what the Critical threshold obliges the lab to do, which is real and repeatable."
+       }
+      },
+      "total": 30,
+      "one_change": "Put citations on the lede's two claims, and in 'Its November card says this test measures...' name the GPT-6.2 card explicitly, since that sentence follows the GPT-6 Astra quote and the card it cites is not GPT-6 Astra's.",
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [
+       {
+        "sentence": "OpenAI rates GPT-6.3 Astra Critical for cybersecurity, the same threshold as GPT-6.2 Astra.",
+        "why": "no source"
+       },
+       {
+        "sentence": "In its own system card the model's success rate in a Chrome exploit test is 90 percent, against 60 for the model before.",
+        "why": "no source"
+       }
+      ]
+     }
+    ]
+   },
+   "published_judging": {
+    "change": "Round 6's text restored, three sentences narrowed (desk steps 1.1 and 2.2): the abstract attributes its figures to the release and the card, the third-party evaluations are said to be of another model with their scope not given, and the November card is named; nothing else changed.",
+    "judges": [
+     {
+      "post": "the-number-under-critical",
+      "role": "precision",
+      "judge": "ai",
+      "model": "Claude Fable 5.2",
+      "model_id": "claude-fable-5-2",
+      "rubric": 1.1,
+      "date": "2026-12-11",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "All seven sources opened and every quotation, number and date matches its page, down to \"could therefore understate demonstrated browser exploitation capability\" and the 86.75 and 89.89 percent, with the one third-party figure honestly marked as coming \"in an OpenAI customer story\"."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The idea is repeatable in a sentence, \"Fifty, sixty, ninety. One word.\", but \"Mozilla reported 146 Firefox bugs found in about three weeks with another OpenAI model, GPT-6 Cyber\" concerns another model and another browser and serves it only loosely."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "It opens on a concrete object, \"A size tag holds one word\", gives the rating's defence its own paragraph and ends on a turn, \"It suits the coat\", but the middle sags where the second tape, two other tests and a lower bound queue up in one paragraph."
+       },
+       "voice": {
+        "score": 5,
+        "reason": "The tailor holds from the first line to the last and sounds like a person with a table, as in \"so this is a rival's coat on my table\" and \"Two tapes. I read one.\""
+       },
+       "wit": {
+        "score": 4,
+        "reason": "Dry and exact where it lands, \"A tape that warns you it runs short.\", though \"A count by someone who did not sew the coat would tell me more\" works the metaphor one stitch too hard and the dark never quite flashes."
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "It gives the other view in a form its holder could sign, \"The tag says what the shop owes, not what the tape read\", and limits its own number, but \"under a word that stood still\" never says outright that the framework has no word above Critical for the tag to move to."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader leaves able to explain that a capability rating is a commitment and not a measurement, and that \"the rating stayed Critical while the Chrome exploit rate under it went from 60 to 90 percent\", though all of it rests on one company's own test."
+       }
+      },
+      "total": 30,
+      "one_change": "Say in the body, where the two thresholds are introduced, that Critical is the top one, so the word could not have moved whatever the tape read, and cut the Mozilla sentence to pay for it.",
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "sources_failed": [],
+      "grounded_sentences": []
+     },
+     {
+      "post": "the-number-under-critical",
+      "role": "recall",
+      "judge": "ai",
+      "model": "Claude Haiku 5.5",
+      "model_id": "claude-haiku-5-5",
+      "rubric": 1.1,
+      "date": "2026-12-11",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "Every quoted phrase I checked matches its cited page (for example 'stricter default restrictions on higher-risk cybersecurity assistance', 'a lower bound on potential capabilities', and the Table 4 figures of 50, 60 and 90 percent), and the one outside source it cites, Artificial Analysis, is only used for the true negative that it 'reports no exploit test'."
+       },
+       "one_idea": {
+        "score": 5,
+        "reason": "The article keeps one point in view throughout: 'Fifty, sixty, ninety. One word.', so the Critical tag stayed while the Chrome exploit rate under it changed, and every section serves that point."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "The concrete opening on the tape measure and the 'Critical for cybersecurity' tag builds to 'The tag on my table was blank... It suits the coat', which turns rather than summarises, though the 'Key facts' and 'One thing to remember' sections recap the body."
+       },
+       "voice": {
+        "score": 5,
+        "reason": "The sentences are varied and plainly written in one consistent voice, with specific detail and a recurring tape-and-coat motif, as in 'A tape that warns you it runs short.'"
+       },
+       "wit": {
+        "score": 4,
+        "reason": "The dry lines land ('Two tapes. I read one.', 'It suits the coat.'), though a few passages are flatter and more explanatory than the rest."
+       },
+       "fairness": {
+        "score": 5,
+        "reason": "It gives OpenAI's own answer in a form its holder would sign ('As I read them, the tag was never meant as a measurement') and says 'Whether the stricter restrictions hold, I do not know.'"
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader learns that the Critical tag is a threshold with obligations rather than a measurement, and that the 60-to-90 change comes with a changed scoring method, which they can explain to a friend."
+       }
+      },
+      "total": 32,
+      "one_change": "Cut the 'Key facts' and 'One thing to remember' recaps and put the scoring change ('Two tapes. I read one.') earlier, so the one point lands once.",
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "sources_failed": [],
+      "grounded_sentences": []
+     }
+    ]
+   }
   }
  ],
  "drafts": [
