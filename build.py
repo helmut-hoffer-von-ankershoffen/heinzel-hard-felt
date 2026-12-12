@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parent
 POSTS = ROOT / "posts"
 SITE = "https://hard-felt.com"
 TITLE = "Hard Felt"
-BAND = "https://latent-heinzels.heinzel.team"
+BAND = "https://latent-heinzels.com"
 SOFTWARE = "https://heinzel.team"
 LANGS = ("en", "de", "fr", "zh")
 HTML_LANG = {"en": "en", "de": "de", "fr": "fr", "zh": "zh-Hans"}
@@ -1295,7 +1295,7 @@ def author_page(ctx: Ctx, a: dict[str, object], posts: list[Post]) -> str:
     members = ""
     if a.get("members"):
         links = ", ".join(f'<a href="{team_href(ctx, m)}">{esc(str(AUTHORS[m]["name"]))}</a>' for m in a["members"])
-        members = f'<p><b>{esc(t["members"])}:</b> {links}. <a href="{BAND}/">latent-heinzels.heinzel.team</a></p>'
+        members = f'<p><b>{esc(t["members"])}:</b> {links}. <a href="{BAND}/">latent-heinzels.com</a></p>'
     small = ""
     if slug == "checkpoint":
         heading, title = t["cp_lately"], t["cp_title"]

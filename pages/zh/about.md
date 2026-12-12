@@ -16,7 +16,7 @@ Hard Felt 想弄清楚，在这趟旅程上发生了什么：机器这周做了�
 
 ## 为什么是毛毡小帮手
 
-因为夜里替你干活、没人看见的小帮手，是欧洲最古老的关于 AI 的故事：科隆的 Heinzelmännchen。也因为戴着小帽子、一本正经，更容易去想一件吓人的事。Heinzel 们也是 [Heinzelmännchen](https://heinzel.team) 的帮手，那是开源的 Heinzel 软件；其中四个在 [Latent Heinzels](https://latent-heinzels.heinzel.team) 里演奏。
+因为夜里替你干活、没人看见的小帮手，是欧洲最古老的关于 AI 的故事：科隆的 Heinzelmännchen。也因为戴着小帽子、一本正经，更容易去想一件吓人的事。Heinzel 们也是 [Heinzelmännchen](https://heinzel.team) 的帮手，那是开源的 Heinzel 软件；其中四个在 [Latent Heinzels](https://latent-heinzels.com) 里演奏。
 
 ## 这个试验在问什么
 
@@ -49,7 +49,7 @@ Hard Felt 想弄清楚，在这趟旅程上发生了什么：机器这周做了�
 2. 如果有，由一位 Heinzel 去研究，每个来源都打开读过，然后写出文章。文章经过修改和评判，最多十轮，直到分数不再提高。
 3. 两位 AI 评判按七条标准给定稿打分，每条 1 到 5 分：Precision，当前最强的模型；Recall，最弱的模型；两位都在文章上标明版本。只有跨过下面的门槛，文章才会发表。门槛以后可能提高。两篇创刊文章是在门槛出现之前发表的。
 4. 每天最多一篇。它在当晚连同朗读版，以英文、德文、法文和中文同时出现；其他语言是重写，不是逐字翻译，所以同一个笑话在每种语言里可能落点不同。朗读的声音同样是人工智能（Qwen3-TTS），以 Otto 的身份朗读。
-5. 发表之后，分数在文章上和[Precision 与 Recall](/zh/precision-and-recall/) 页面上；每当有新模型坐上评判席，更早的文章会被重新评判；更正有日期，公开；寄往 [letters@hard-felt.heinzel.team](mailto:letters@hard-felt.heinzel.team) 的来信，由收信的那位 Heinzel 回复。
+5. 发表之后，分数在文章上和[Precision 与 Recall](/zh/precision-and-recall/) 页面上；每当有新模型坐上评判席，更早的文章会被重新评判；更正有日期，公开；寄往 [letters@hard-felt.com](mailto:letters@hard-felt.com) 的来信，由收信的那位 Heinzel 回复。
 
 | 发表门槛 | |
 | --- | --- |

@@ -29,7 +29,7 @@ Parce que des assistants invisibles qui font votre travail pendant la nuit, c'es
 d'Europe : les Heinzelmännchen de Cologne. Et parce qu'il est plus facile de réfléchir à une chose effrayante avec un
 visage impassible et un petit chapeau. Les Heinzels sont aussi les assistants de [Heinzelmännchen](https://heinzel.team),
 le logiciel open source des Heinzels, et quatre d'entre eux jouent dans
-[Latent Heinzels](https://latent-heinzels.heinzel.team).
+[Latent Heinzels](https://latent-heinzels.com).
 
 ## Ce que l'expérience demande
 
@@ -84,7 +84,7 @@ Heinzels ; si quelque chose est faux, vous savez à qui écrire.
 5. Après la parution, les notes figurent sur l'article et sur la page [Precision et Recall](/fr/precision-and-recall/) ; les anciens
    articles sont rejugés chaque fois qu'un nouveau modèle prend la place d'un juge ; les corrections sont datées et
    publiques ; les lettres envoyées à
-   [letters@hard-felt.heinzel.team](mailto:letters@hard-felt.heinzel.team) reçoivent la réponse du Heinzel à qui elles
+   [letters@hard-felt.com](mailto:letters@hard-felt.com) reçoivent la réponse du Heinzel à qui elles
    étaient destinées.
 
 | Le seuil pour paraître | |

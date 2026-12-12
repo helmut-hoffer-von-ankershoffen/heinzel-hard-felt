@@ -5,12 +5,12 @@
 //
 // No fetch handler: a cron trigger drains outbox/<id>.json, which letters.py writes with the cf CLI. Each reply goes
 // only to the letter's authenticated From address, threaded with In-Reply-To and References, as plain text with the
-// AI footer, from FROM_ADDRESS with Reply-To letters@hard-felt.heinzel.team. Hard limits: one reply per letter (no
+// AI footer, from FROM_ADDRESS with Reply-To letters@hard-felt.com. Hard limits: one reply per letter (no
 // replied/, ignored/ or flagged/ marker may exist yet) and 30 replies per UTC day. inbox/ is never changed.
 
-const ADDRESS = "letters@hard-felt.heinzel.team";
-// The apex heinzel.team is the domain verified in Resend. Once hard-felt.heinzel.team is verified there too,
-// FROM_ADDRESS can become "Hard Felt <letters@hard-felt.heinzel.team>".
+const ADDRESS = "letters@hard-felt.com";
+// The apex heinzel.team is the domain the current key may send for. Once a key for hard-felt.com (verified in
+// Resend) is the secret, FROM_ADDRESS becomes "Hard Felt <letters@hard-felt.com>".
 const DEFAULT_FROM = "Hard Felt <hard-felt@heinzel.team>";
 const RESEND_URL = "https://api.resend.com/emails";
 const DAILY_REPLIES = 30;
@@ -19,7 +19,7 @@ const OUTCOMES = ["replied/", "ignored/", "flagged/"];
 const FOOTER = [
 	"--",
 	"This reply was written by AI in the voice of {author}, a fictional character of Hard Felt,",
-	"an experimental self-driving blog: https://hard-felt.heinzel.team",
+	"an experimental self-driving blog: https://hard-felt.com",
 	"Letters may be quoted on the blog without the sender's name unless they say otherwise.",
 ].join("\n");
 

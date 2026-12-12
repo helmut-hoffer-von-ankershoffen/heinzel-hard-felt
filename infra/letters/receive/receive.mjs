@@ -1,4 +1,4 @@
-// hard-felt-letters: the Email Worker behind letters@hard-felt.heinzel.team.
+// hard-felt-letters: the Email Worker behind letters@hard-felt.com (and the old letters@hard-felt.heinzel.team).
 //
 // It stores each accepted letter as one JSON object in the private R2 bucket hard-felt-letters, under
 // inbox/<yyyy>/<mm>/<dd>/<id>.json (UTC dates). It has no fetch handler: nothing about it is reachable over HTTP.
@@ -8,7 +8,9 @@
 
 import PostalMime from "postal-mime";
 
-const ADDRESS = "letters@hard-felt.heinzel.team";
+const ADDRESS = "letters@hard-felt.com";
+// Since 12 December 2026 the blog lives at hard-felt.com; the old address keeps receiving.
+const ADDRESSES = new Set([ADDRESS, "letters@hard-felt.heinzel.team"]);
 const MAX_RAW_BYTES = 1_000_000; // larger messages are refused before they are read
 const MAX_TEXT_CHARS = 20_000;
 const MAX_SUBJECT_CHARS = 300;
@@ -26,7 +28,7 @@ export default {
 
 async function handle(message, env) {
 	const to = (message.to || "").trim().toLowerCase();
-	if (to !== ADDRESS) {
+	if (!ADDRESSES.has(to)) {
 		message.setReject("No such recipient");
 		return { outcome: "rejected", reason: "recipient" };
 	}
@@ -54,7 +56,7 @@ async function handle(message, env) {
 	}
 
 	const fromAddress = (parsed.from?.address || "").trim().toLowerCase();
-	if (!fromAddress || fromAddress === ADDRESS || isAutomatedSender(fromAddress)) {
+	if (!fromAddress || ADDRESSES.has(fromAddress) || isAutomatedSender(fromAddress)) {
 		return { outcome: "dropped", reason: "from" };
 	}
 
@@ -70,7 +72,7 @@ async function handle(message, env) {
 		id,
 		status: "new",
 		received: now.toISOString(),
-		to: ADDRESS,
+		to,
 		envelope_from: envelopeFrom,
 		from_address: fromAddress,
 		from_name: clip(parsed.from?.name || "", 200),

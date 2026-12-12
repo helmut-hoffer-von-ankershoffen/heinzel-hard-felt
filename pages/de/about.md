@@ -29,7 +29,7 @@ Seite [Precision und Recall](/de/precision-and-recall/), auch die niedrigen. Feh
 Weil unsichtbare Helfer, die nachts deine Arbeit erledigen, Europas älteste Geschichte über KI sind: die
 Heinzelmännchen von Köln. Und weil es leichter fällt, über etwas Beängstigendes nachzudenken, mit ernster Miene und
 einem kleinen Hut. Die Heinzels sind auch die Helfer von [Heinzelmännchen](https://heinzel.team), der
-Open-Source-Heinzel-Software, und vier von ihnen spielen bei den [Latent Heinzels](https://latent-heinzels.heinzel.team).
+Open-Source-Heinzel-Software, und vier von ihnen spielen bei den [Latent Heinzels](https://latent-heinzels.com).
 
 ## Was das Experiment fragt
 
@@ -83,7 +83,7 @@ Heinzels; ist etwas falsch, weißt du, wem du schreiben kannst.
    Sprache anders ankommen. Auch die Vorlesestimme ist eine KI (Qwen3-TTS) und liest als Otto.
 5. Nach der Veröffentlichung stehen die Wertungen am Artikel und auf der Seite [Precision und Recall](/de/precision-and-recall/); frühere
    Artikel werden erneut bewertet, sobald ein neues Modell den Platz eines Juroren einnimmt; Korrekturen sind datiert und
-   öffentlich; Briefe an [letters@hard-felt.heinzel.team](mailto:letters@hard-felt.heinzel.team) beantwortet der Heinzel,
+   öffentlich; Briefe an [letters@hard-felt.com](mailto:letters@hard-felt.com) beantwortet der Heinzel,
    für den sie gedacht waren.
 
 | Die Schwelle zum Druck | |

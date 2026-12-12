@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read and answer letters to letters@hard-felt.heinzel.team, for the daily routine.
+"""Read and answer letters to letters@hard-felt.com (and the old letters@hard-felt.heinzel.team), for the daily routine.
 
 Letters live in the private R2 bucket hard-felt-letters. The Email Worker writes each accepted letter once to
 inbox/<yyyy>/<mm>/<dd>/<id>.json and nothing changes it afterwards. This script records what became of a letter
@@ -46,7 +46,7 @@ MARKERS = ("replied", "ignored", "flagged")
 ID_RE = re.compile(r"^(\d{4})(\d{2})(\d{2})T\d{6}Z-[0-9a-f]{8}$")
 AUTHOR_RE = re.compile(r"^[A-Za-z][A-Za-z .'-]{0,40}$")
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}")
-OWN = frozenset({"letters@hard-felt.heinzel.team", "hard-felt@heinzel.team"})  # the blog's own, kept in the archive
+OWN = frozenset({"letters@hard-felt.com", "letters@hard-felt.heinzel.team", "hard-felt@heinzel.team"})  # the blog's own, kept in the archive
 KEY_RE = re.compile(r"^(inbox|replied|ignored|flagged)/(\d{4})/(\d{2})/(\d{2})/([^/]+)\.json$")
 
 
