@@ -458,7 +458,16 @@ def cta_box(o: Out, s: Series, i: Item | None = None) -> str:
 
 
 def media_block(o: Out, i: Item) -> str:
-    """The film with its still as poster, else the slides, else the still."""
+    """The film with its still as poster, then the slides; without a film the slides, else the still."""
+    gallery = ""
+    if i.slides:
+        slides = "".join(
+            f'<li id="slide-{k}">{img(o, m, lazy=k > 1 or bool(i.film))}<span class="meta">{k} / {len(i.slides)}</span></li>'
+            for k, m in enumerate(i.slides, 1)
+        )
+        gallery = f"""<figure class="series-media">
+  <ol class="series-slides" aria-label="{o.esc(T["slides"])}">{slides}</ol>
+</figure>"""
     if i.film:
         f = i.film
         note = T["film"] if f.sound else T["film_silent"]
@@ -467,15 +476,10 @@ def media_block(o: Out, i: Item) -> str:
   <video controls playsinline preload="none"{muted} poster="{o.url(i.still.src)}" width="{f.width}" height="{f.height}"
     aria-label="{o.esc(i.still.alt)}"><source src="{o.url(f.src)}" type="video/mp4">{img(o, i.still, lazy=False)}</video>
   <figcaption class="meta">{o.esc(note)}, {f.seconds:g} s</figcaption>
-</figure>"""
-    if i.slides:
-        slides = "".join(
-            f'<li id="slide-{k}">{img(o, m, lazy=k > 1)}<span class="meta">{k} / {len(i.slides)}</span></li>'
-            for k, m in enumerate(i.slides, 1)
-        )
-        return f"""<figure class="series-media">
-  <ol class="series-slides" aria-label="{o.esc(T["slides"])}">{slides}</ol>
-</figure>"""
+</figure>
+{gallery}"""
+    if gallery:
+        return gallery
     return f'<figure class="series-media">{img(o, i.still, lazy=False)}</figure>'
 
 
