@@ -1704,3 +1704,18 @@ html:not(.stream-on) .stream-app { position: static; }
 .stream-social { display: flex; flex-wrap: wrap; gap: 10px 22px; }
 .stream-social .social { color: inherit; font-weight: 600; }
 .social-handle { opacity: .75; font-weight: 400; }
+/* About: the team's faces after the lede, the Shorts, who signs them, then the team (owner, 12 December 2026) */
+.face-row { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 1.6em; }
+.face-row li { margin: 0; }
+.face-row a { display: block; width: 52px; height: 52px; }
+.face-row .portrait img, .face-row .portrait-mark { width: 52px; height: 52px; }
+.about-series-list { list-style: none; padding: 0; }
+.about-series-list li { margin: 0 0 .8em; padding-left: 12px; border-left: 3px solid var(--accent, var(--felt)); }
+.about-social { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.signer-cards .portrait-wrap { display: block; width: 120px; height: 120px; margin: 0 auto 10px; }
+.portrait-img { display: block; width: 120px; height: 120px; border-radius: 50%; border: 1px solid var(--rule); object-fit: cover; }
+.signer-card { text-align: center; }
+.signer-who, .signer-what { font-size: .9rem; margin: .3em 0; text-align: left; }
+.signer-who { font-style: italic; }
+.about-team { margin-top: 2.4em; }
+.team-card:target { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 6px; }

@@ -746,7 +746,7 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
       <nav class="foot-col" aria-label="{esc(t["footer_house"])}">
         <p class="foot-head">{esc(t["footer_house"])}</p>
         <a href="{prefix(ctx.lang)}/about/">{esc(t["about"])}</a>
-        <a href="{prefix(ctx.lang)}/team/">{esc(t["team_title"])}</a>
+        <a href="{prefix(ctx.lang)}/about/#team">{esc(t["team_title"])}</a>
         <a href="{prefix(ctx.lang)}/sources/">{esc(t["sources_title"])}</a>
         <a href="{prefix(ctx.lang)}/the-meter/">{esc(t["meter_title"])}</a>
         <a href="{prefix(ctx.lang)}/rubric/">{esc(t["rubric"])}</a>
@@ -1110,20 +1110,81 @@ def author_card(ctx: Ctx, p: Post) -> str:
   <a class="portrait-link" href="{href}">{portrait(a)}</a>
   <div><p class="author-card-name"><a href="{href}">{esc(str(a["name"]))}</a></p><p>{esc(short)}</p>
   <p class="read-on"><a href="{href}">{esc(more)}</a> ·
-  <a href="{prefix(ctx.lang)}/team/">{esc(ctx.t["team_link"])}</a></p></div>
+  <a href="{prefix(ctx.lang)}/about/#team">{esc(ctx.t["team_link"])}</a></p></div>
 </aside>"""
 
 
 def member_card(ctx: Ctx, a: dict[str, object]) -> str:
     """One member of the editorial team as a card: portrait, name, role in one line; all of it links to the bio."""
     return (
-        f'<li class="team-card"><a href="{team_href(ctx, str(a["slug"]))}">{portrait(a)}'
+        f'<li class="team-card" id="{esc(str(a["slug"]))}"><a href="{team_href(ctx, str(a["slug"]))}">{portrait(a)}'
         f'<span class="team-name">{esc(str(a["name"]))}</span></a>'
         f'<p class="team-role">{esc(tr(a["role"], ctx.lang))}</p></li>'
     )
 
 
 def team_page(ctx: Ctx) -> str:
+    """The editorial team now lives on the About page (owner, 12 December 2026): /team/ sends the reader there."""
+    return ""
+
+
+def team_faces(ctx: Ctx) -> str:
+    """The About page's row of faces after the lede: every member, each a link to their card further down."""
+    faces = "".join(
+        f'<li><a href="#{esc(str(a["slug"]))}" title="{esc(str(a["name"]))}">{portrait(a, 64)}</a></li>'
+        for a in AUTHORS.values()
+    )
+    return f'<ul class="face-row" aria-label="{esc(ctx.t["about_team"])}">{faces}</ul>'
+
+
+def shorts_about(ctx: Ctx) -> str:
+    """The About page's Shorts: what they are, each published series with its start and a line, who signs them."""
+    if not series.DATA.is_file():
+        return ""
+    data = series.load(series.DATA, drafts=False)
+    words = json.loads((ROOT / "data" / "shorts-about.json").read_text(encoding="utf-8"))
+    t = ctx.t
+    rows, signers = [], {}
+    for s in data.series:
+        first = min(i.date for i in s.items)
+        line = tr(words["series"][s.slug], ctx.lang) if s.slug in words["series"] else ""
+        since = t["about_shorts_since"].replace("{date}", long_date(first, ctx.lang))
+        rows.append(
+            f'<li class="about-series series-{s.slug}"><a href="/shorts/?series={s.slug}" hreflang="en">'
+            f'<strong>{esc(s.title)}</strong></a> <span class="meta">{esc(s.signed)} · {esc(since)}</span>'
+            f"<br>{esc(line)}</li>"
+        )
+        for o in s.owners:
+            signers.setdefault(o.name, (o, []))[1].append(s)
+    cards = []
+    for name, (o, mine) in signers.items():
+        author = AUTHORS.get(o.team) if o.team else None
+        if author and author.get("portrait"):
+            face = f'<a href="{team_href(ctx, str(author["slug"]))}">{portrait(author)}</a>'
+        elif name in words["faces"]:
+            face = (f'<img class="portrait-img" src="/images/shorts-faces/{words["faces"][name]}.jpg" width="120" '
+                    f'height="120" alt="{esc(name)}" loading="lazy">')
+        else:
+            face = ""
+        who = tr(words["signers"][name], ctx.lang) if name in words["signers"] else ""
+        what = " ".join(tr(words["series"][x.slug], ctx.lang) for x in mine if x.slug in words["series"])
+        titles = ", ".join(f'<a href="/shorts/?series={x.slug}" hreflang="en">{esc(x.title)}</a>' for x in mine)
+        cards.append(
+            f'<li class="team-card signer-card"><span class="portrait-wrap">{face}</span>'
+            f'<span class="team-name">{esc(name)}</span><p class="team-role">{titles}</p>'
+            f'<p class="signer-who">{esc(who)}</p><p class="signer-what">{esc(what)}</p></li>'
+        )
+    return f"""<section class="about-shorts" id="shorts" aria-labelledby="about-shorts-head">
+<h2 id="about-shorts-head">{esc(t["about_shorts"])}</h2>
+<p>{esc(t["about_shorts_intro"])}</p>
+<ul class="about-series-list">{"".join(rows)}</ul>
+<p class="about-social"><span class="meta">{esc(t["about_follow"])}:</span> {social(handle=True)}</p>
+<h3 id="signers">{esc(t["about_signers"])}</h3>
+<ul class="team-cards signer-cards">{"".join(cards)}</ul>
+</section>"""
+
+
+def team_inner(ctx: Ctx) -> str:
     """The editorial team: the writers, the referees in their box, the crab at the desk, and who is not on it."""
     t = ctx.t
 
@@ -1141,9 +1202,12 @@ def team_page(ctx: Ctx) -> str:
 <section class="team-group team-desk" aria-labelledby="team-desk"><h2 id="team-desk">{esc(t["team_desk"])}</h2>
 <p class="team-note">{esc(t["team_desk_note"])}</p>
 <ul class="team-cards">{group("desk")}</ul></section>
-{series.team_section(sys.modules[__name__], ctx, t["team_shorts"], t["team_shorts_note"], t["team_shorts_signs"])}
-<p class="team-not">{esc(t["team_not"])} <a href="{prefix(ctx.lang)}/about/">{esc(t["about"])} →</a></p>"""
-    return simple_page(ctx, Head(t["team_title"], t["team_intro"], "/team/"), t["team_intro"], inner)
+<p class="team-not">{esc(t["team_not"])}</p>"""
+    return f"""<section class="about-team" id="team" aria-labelledby="team-head">
+<h2 id="team-head">{esc(t["about_team"])}</h2>
+<p class="team-intro">{esc(t["team_intro"])}</p>
+{inner}
+</section>"""
 
 
 def voices(role: str) -> tuple[str, str, list[str]]:
@@ -1273,9 +1337,9 @@ def author_page(ctx: Ctx, a: dict[str, object], posts: list[Post]) -> str:
 <p>{esc(tr(a["bio"], ctx.lang))}</p>{members}{small}</div></div>
 <h2 class="contents-head">{esc(heading)}</h2>
 {listing}
-<p class="read-on"><a href="{prefix(ctx.lang)}/team/">{esc(t["team_link"])}</a></p>"""
+<p class="read-on"><a href="{prefix(ctx.lang)}/about/#team">{esc(t["team_link"])}</a></p>"""
     head = Head(title, tr(a["bio"], ctx.lang), f"/team/{slug}/")
-    head.jsonld = [breadcrumbs(ctx, (t["team_title"], "/team/"), (title, head.rest))]
+    head.jsonld = [breadcrumbs(ctx, (t["about"], "/about/"), (title, head.rest))]
     return simple_page(ctx, head, "", inner)
 
 
@@ -1596,7 +1660,7 @@ def labels(ctx: Ctx) -> dict[str, str]:
         "scorecard_href": f"{pre}/precision-and-recall/",
         "rubric_href": f"{pre}/rubric/",
         "the_box_href": f"{pre}/precision-and-recall/",
-        "team_href": f"{pre}/team/",
+        "team_href": f"{pre}/about/#team",
         "lang": ctx.lang,
     }
 
@@ -1924,7 +1988,7 @@ def post_page(ctx: Ctx, p: Post) -> str:
 </main>"""
     image = hero_image(p, v.hero_alt) or cover(ctx)
     author_url = (
-        f"{SITE}{team_href(ctx, p.author_slug)}" if p.author_slug in AUTHORS else f"{SITE}{prefix(ctx.lang)}/team/"
+        f"{SITE}{team_href(ctx, p.author_slug)}" if p.author_slug in AUTHORS else f"{SITE}{prefix(ctx.lang)}/about/#team"
     )
     tag_names = [ctx.tags[s].name(ctx.lang) for s in p.tags]
     head = Head(
@@ -2098,8 +2162,10 @@ def about_page(ctx: Ctx) -> str:
     <div class="stitch" aria-hidden="true"></div>
   </header>
   <div class="post-body">
-<p class="team-first"><a href="{prefix(ctx.lang)}/team/">{esc(ctx.t["team_link"])} →</a></p>
+{team_faces(ctx)}
 {render(source, ctx.lang, [])}
+{shorts_about(ctx)}
+{team_inner(ctx)}
 <p class="concept-line">{esc(ctx.t["concept_about"])}
 <a href="{prefix(ctx.lang)}/precision-and-recall/#concept">{esc(ctx.t["pr_title"])} →</a></p>
 {newsletter_line(ctx)}
@@ -2427,7 +2493,7 @@ def pr_page(ctx: Ctx, posts: list[Post]) -> str:
     earlier_html = f"<h2>{esc(t['what_before'])}</h2>{earlier}" if earlier else ""
     inner = f"""<figure class="hero box-hero">{scores.picture_of_the_box("box-photo")}</figure>
 <div class="pr-cards">{pr_card(ctx, "precision")}{pr_card(ctx, "recall")}</div>
-<p class="team-first"><a href="{prefix(ctx.lang)}/team/">{esc(t["team_link"])} →</a></p>
+<p class="team-first"><a href="{prefix(ctx.lang)}/about/#team">{esc(t["team_link"])} →</a></p>
 <h2>{esc(t["pr_judge_head"])}</h2>
 <ul class="pr-judges">{judges}</ul>
 <h2>{esc(t["pr_take_head"])}</h2>
@@ -2585,6 +2651,7 @@ def redirect(rel: str, to: str, ctx: Ctx) -> None:
         rel,
         f"""<!doctype html>
 <html lang="{HTML_LANG[ctx.lang]}"><head><meta charset="utf-8"><title>{esc(ctx.t["moved_title"])}</title>
+<script>location.replace({json.dumps(to.split("#")[0])} + (location.hash || {json.dumps("#" + to.split("#")[1] if "#" in to else "")}))</script>
 <meta http-equiv="refresh" content="0; url={to}"><link rel="canonical" href="{SITE}{to}">
 <meta name="robots" content="noindex"></head>
 <body><p>{esc(ctx.t["moved"])} <a href="{to}">{to}</a></p></body></html>
@@ -2655,7 +2722,7 @@ MOVED = (
     ("/scorecard/", "/precision-and-recall/"),
     ("/the-box/", "/precision-and-recall/"),
     ("/p-broom/", "/p-doom/"),
-    ("/authors/", "/team/"),
+    ("/authors/", "/about/#team"),
     *((f"/authors/{slug}/", f"/team/{slug}/") for slug in ("token", "epoch", "backprop", "bit", "latent-heinzels")),
     ("/authors/the-crab/", "/team/the-crab/"),
 )
@@ -2707,7 +2774,6 @@ def sitemap_pages(posts: list[Post], vocabulary: dict[str, Tag]) -> list[tuple[s
         ("/the-meter/", newest(*(e.date.isoformat() for e in USAGE), git_date("meter.py"), chrome)),
         ("/p-doom/", newest(edition, chrome)),
         ("/listen/", newest(edition, chrome)),
-        ("/team/", team),
         ("/privacy/", git_date("pages/legal/privacy.html", "pages/legal/*/privacy.html")),
         ("/imprint/", git_date("pages/legal/imprint.html", "pages/legal/*/imprint.html")),
         ("/timeline/", newest(scanned, chrome)),
@@ -2830,7 +2896,7 @@ def main() -> None:
         write(f"{pre}/sources/index.html", sources_page(ctx))
         write(f"{pre}/the-meter/index.html", meter_page(ctx, posts))
         write(f"{pre}/p-doom/index.html", doom_page(ctx))
-        write(f"{pre}/team/index.html", team_page(ctx))
+        redirect(f"{pre}/team/index.html", f"{pre}/about/#team", ctx)
         for a in AUTHORS.values():
             write(f"{pre}/team/{a['slug']}/index.html", author_page(ctx, a, posts))
         for old, new in MOVED:
