@@ -1066,7 +1066,7 @@ def short(o: Out, s: Series, i: Item, eager: bool) -> str:
     <div class="short-info">
       <p class="short-kicker"><a class="short-series" href="{o.pre}/shorts/?series={s.slug}" data-series="{s.slug}" title="{e(o.t["only"])}">{e(s.title)}</a> · {e(item_label(i))}</p>
       <h2 class="short-title"><a href="{i.path}">{e(i.title)}</a></h2>
-      <p class="short-by">{signed_by(o, s)} · <time class="short-date" datetime="{i.date.isoformat()}">{o.b.long_date(i.date, o.lang)}</time></p>{shop.short_keep(o.b, o.ctx, f"{s.slug}/{i.n}", i.title)}
+      <p class="short-by">{signed_by(o, s)} · <time class="short-date" datetime="{i.date.isoformat()}">{o.b.long_date(i.date, o.lang)}</time></p>
     </div>
     <div class="short-actions">
       <button type="button" class="short-btn short-like" aria-pressed="false" data-key="{s.slug}/{i.n}" aria-label="{e(o.t["like"])}">{ICON_HEART}<span class="short-count"></span></button>
@@ -1084,7 +1084,7 @@ def short(o: Out, s: Series, i: Item, eager: bool) -> str:
           <p class="short-sheet-more"><a href="{s.path}">{e(o.t["back_series"])}{gap(o)}{e(s.title)} →</a></p>
         </div>
       </details>
-    </div>
+    </div>{shop.short_keep(o.b, o.ctx, f"{s.slug}/{i.n}", i.title)}
     </div>
   </div>
 </article>"""

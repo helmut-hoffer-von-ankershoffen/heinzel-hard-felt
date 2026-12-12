@@ -76,6 +76,23 @@ def grouped(tree: Path) -> None:
     assert page.index('id="hard-felt"') < page.index('id="latent-heinzels"') < page.index("/shop/fixture-sticker/")
 
 
+def player(page, base: str, shots: Path | None) -> None:
+    """A Short with a product has the full-width button under its buttons; it opens that Short's products."""
+    page.goto(f"{base}/shorts/pip-asks/1/")
+    short = page.locator('article.short[data-key="pip-asks/1"]')
+    button, row = short.locator(".short-keep > summary"), short.locator(".short-actions")
+    assert button.inner_text().strip() == "Buy or gift this"
+    b, r = button.bounding_box(), row.bounding_box()
+    assert b["y"] >= r["y"] + r["height"] and b["width"] >= short.locator(".short-band").bounding_box()["width"] - 40, (b, r)
+    if shots:
+        page.screenshot(path=str(shots / "player.png"))
+    button.click()
+    assert short.locator(".short-keep a.shop-buy").count() == 2
+    if shots:
+        page.wait_for_timeout(600)
+        page.screenshot(path=str(shots / "player-sheet.png"))
+
+
 def browse(tree: Path, token: str, shots: Path | None) -> None:
     """Pick, add, price, check out: with the public token (a cart through the API) and without (the direct link)."""
     from playwright.sync_api import sync_playwright  # noqa: PLC0415
@@ -162,6 +179,7 @@ def browse(tree: Path, token: str, shots: Path | None) -> None:
         page.locator(".shop-remove").click()
         assert page.locator("[data-empty]").is_visible()
         assert page.evaluate("localStorage.getItem('hardfelt-cart')") is None
+        player(page, SITE, shots)
         browser.close()
     assert not errors, errors
 

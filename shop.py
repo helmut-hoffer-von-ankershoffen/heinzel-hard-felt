@@ -1,7 +1,7 @@
 """The shop: our own storefront on this site, from data/shop.json; Fourthwall's hosted checkout takes the order.
 
 Pages: /shop/ (everything), /shop/<product>/ (one thing, its sizes), /shop/cart/ (the basket, in the browser's own
-storage), plus "Keep this one" on a Short and "Keep this line" on an article. shop.js keeps the basket and hands it
+storage), plus "Buy or gift this" on a Short and on an article. shop.js keeps the basket and hands it
 to the checkout: with a public Storefront token it makes a Fourthwall cart through the Storefront API
 (https://docs.fourthwall.com/storefront/) at the press of the button, without one (or when that fails) it uses the
 direct link /cart/checkout?products=<variant>:<n>. Nothing goes to Fourthwall before that press. No other script.
@@ -41,6 +41,8 @@ from pathlib import Path
 from types import ModuleType
 from typing import Any
 
+import seo
+
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "shop.json"
 MEDIA = ROOT / "data" / "shop-media"
@@ -55,6 +57,11 @@ TOKEN = re.compile(r"ptkn_[A-Za-z0-9_-]+")
 UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 SIGNS = {"USD": "$", "EUR": "€"}
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+ICON_GIFT = (
+    '<svg class="shop-gift" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11v9h14v-9M3 7h18v4H3zM12 7v13'
+    'M12 7C9 7 7.500 6 7.500 4.800 7.500 3.800 8.300 3 9.300 3 11 3 12 5.500 12 7c0-1.500 1-4 2.700-4 1 0 1.800.8 1.800 1.800'
+    'C16.500 6 15 7 12 7"/></svg>'
+)
 
 
 @dataclass
@@ -284,7 +291,7 @@ def rows(b: ModuleType, ctx: Any, items: list[Product], at: str, *, pictures: bo
             )
         out.append(
             f'<li><a class="shop-buy" href="{b.prefix(ctx.lang)}/shop/{p.id}/" data-shop="{p.id}" data-shop-at="{at}">'
-            f'{pic}<span class="shop-kind">{e(kind)}</span><span class="shop-price">{e(price(ctx, p))} →</span></a></li>'
+            f'{pic}<span class="shop-kind">{e(kind)}</span><span class="shop-price">{e(price(ctx, p))}&#160;→</span></a></li>'
         )
     return f'<ul class="shop-rows">{"".join(out)}</ul>'
 
@@ -303,16 +310,16 @@ def footer_link(b: ModuleType, ctx: Any) -> str:
 
 
 def short_keep(b: ModuleType, ctx: Any, key: str, title: str) -> str:
-    """ "Keep this one" on a Short in the player: a sheet like the "more" one, without script of its own."""
+    """ "Buy or gift this" under the buttons of a Short: a sheet like the "more" one, without script of its own."""
     items = [p for p in PRODUCTS if p.short == key]
     if not items:
         return ""
     e = b.esc
     return f"""
-      <details class="short-more short-keep" name="sheet-{key.replace("/", "-")}"><summary class="shop-open" data-shop-open="{key}">{e(ctx.t["shop_keep_one"])}</summary>
+      <details class="short-more short-keep" name="sheet-{key.replace("/", "-")}"><summary class="shop-open" data-shop-open="{key}">{ICON_GIFT}<span>{e(ctx.t["shop_buy_gift"])}</span></summary>
         <div class="short-sheet">
           <button type="button" class="short-sheet-close" aria-label="{e(ctx.t["shop_close"])}"><span aria-hidden="true">×</span></button>
-          <h3>{e(ctx.t["shop_keep_one"])}</h3>
+          <h3>{e(ctx.t["shop_buy_gift"])}</h3>
           {quote(b, items[0])}
           {rows(b, ctx, items, "player", pictures=True)}
           {note(b, ctx)}
@@ -321,7 +328,7 @@ def short_keep(b: ModuleType, ctx: Any, key: str, title: str) -> str:
 
 
 def article_block(b: ModuleType, ctx: Any, slug: str) -> str:
-    """The quiet "keep this line" block of an article that has a product."""
+    """The quiet "Buy or gift this" block of an article that has a product."""
     items = [p for p in PRODUCTS if p.article == slug]
     if not items:
         return ""
@@ -334,8 +341,8 @@ def article_block(b: ModuleType, ctx: Any, slug: str) -> str:
     {rows(b, ctx, mine, "article", pictures=True)}"""
         for mine in lines.values()
     )
-    return f"""<section class="shop-keep" aria-label="{e(ctx.t["shop_keep_line"])}">
-    <h2 class="frame-head">{e(ctx.t["shop_keep_line"])}</h2>
+    return f"""<section class="shop-keep" aria-label="{e(ctx.t["shop_buy_gift"])}">
+    <h2 class="frame-head">{ICON_GIFT}{e(ctx.t["shop_buy_gift"])}</h2>
     {offers}
     {note(b, ctx)}
   </section>"""
@@ -492,8 +499,14 @@ def product_page(b: ModuleType, ctx: Any, p: Product) -> str:
     meta = t["shop_product_meta" if p.line else "shop_figure_meta"]
     for key, value in (("{kind}", kind), ("{line}", p.line or p.name), ("{signer}", p.signer), ("{provider}", PROVIDER)):
         meta = meta.replace(key, value)
-    head = b.Head(f"{heading} · {t['shop_title']}", meta, f"/shop/{p.id}/", image=b.Image(f"/images/shop/{p.src}", p.width, p.height, alt(ctx, p)))
+    head = b.Head(title_of(b, heading, p.name, t["shop_title"]), meta, f"/shop/{p.id}/", image=b.Image(f"/images/shop/{p.src}", p.width, p.height, alt(ctx, p)))
     return shell(b, ctx, head, heading, ctx.t["shop_intro"], inner)
+
+
+def title_of(b: ModuleType, heading: str, name: str, shop: str) -> str:
+    """The longest form of a product page's title that still fits once the site's name is added."""
+    room = seo.TITLE_MAX - seo.width(f" {b.SEP} {b.TITLE}")
+    return next((form for form in (f"{heading} · {shop}", heading) if seo.width(form) <= room), name)
 
 
 def cart_page(b: ModuleType, ctx: Any) -> str:

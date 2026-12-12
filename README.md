@@ -178,8 +178,8 @@ phase in ink tones, one figure per model behind a toggle that needs no script; t
 ## Shop
 
 Our own storefront: `shop.py`, from `data/shop.json`, in the four languages. `/shop/`, a page per product
-(`/shop/<id>/`, with its sizes), the basket (`/shop/cart/`, `shop.js`, kept in the browser's own storage), "Keep this
-one" on a Short, "Keep this line" on an article, the footer link and a section in the privacy notice. Checkout is
+(`/shop/<id>/`, with its sizes), the basket (`/shop/cart/`, `shop.js`, kept in the browser's own storage), "Buy or gift
+this" on a Short (the full-width button under its buttons) and on an article, the footer link and a section in the privacy notice. Checkout is
 Fourthwall's hosted one: at the press of the button `shop.js` makes a cart through the Storefront API with the shop's
 public token and opens `/checkout/`; without a token, or when that fails, it uses the direct link
 `/cart/checkout?products=<variant>:<n>`. No third-party script; nothing goes to Fourthwall before that press. Prices

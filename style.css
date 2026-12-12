@@ -1740,8 +1740,8 @@ html:not(.stream-on) .short-film[data-poster] { display: none; }
    the band is taller than the blank (a short window), the film shrinks instead. A tall screen's spare room goes to
    the top, behind the head. The poster (4:5) keeps to the top of the film's box, clear of the band. --band is the band's height,
    measured by shorts.js; the default fits three lines. */
-.short-frame { container-type: size; --band: 128px; --head: calc(env(safe-area-inset-top) + 56px); --film: min(100cqh, 177.78cqw); --lift: max(0px, var(--band) - .19 * var(--film)); }
-.short-media { top: auto; left: 0; right: 0; bottom: var(--lift); height: min(var(--film), 100cqh - var(--lift)); align-items: flex-start; justify-content: center; }
+.short-frame { container-type: size; --band: 128px; --head: calc(env(safe-area-inset-top) + 56px); --film: min(100cqh, 177.78cqw); --shown: min(var(--film), 1.23 * (100cqh - var(--band))); --lift: max(0px, var(--band) - .19 * var(--shown)); }
+.short-media { top: auto; left: 0; right: 0; bottom: var(--lift); height: var(--shown); align-items: flex-start; justify-content: center; }
 .short-media > .short-film, .short-media > .short-pic { object-position: 50% 0; }
 .short-band { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 10px; padding: 26px 14px calc(env(safe-area-inset-bottom) + 14px) 16px; background: linear-gradient(rgba(11,11,11,0), rgba(11,11,11,.86) 22px, #0b0b0b 60%); color: #fff; }
 .short-band .short-info { display: contents; }
@@ -1909,7 +1909,7 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .shop-buy { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 14px 6px 6px; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--paper); color: var(--ink); text-decoration: none; font: 600 .95rem/1.3 var(--sans); }
 .shop-buy:not(:has(img)) { padding-left: 14px; min-height: 46px; }
 .shop-buy img { flex: none; width: 56px; height: 56px; object-fit: cover; border-radius: 2px; }
-.shop-kind { flex: 1; min-width: 0; }
+.shop-kind { flex: 1 0 auto; white-space: nowrap; }
 .shop-price { min-width: 0; text-align: right; }
 .shop-buy:hover, .shop-buy:focus-visible { background: var(--ink); color: var(--paper); }
 .shop-note { margin: 0; font: 400 .82rem/1.45 var(--sans); color: var(--muted); }
@@ -1923,8 +1923,11 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .shop-all .shop-buy { justify-content: center; }
 .shop-from { margin: 0; font: 600 .9rem var(--sans); }
 .shop-page > .shop-note { max-width: var(--stage); margin: 0 auto 32px; padding: 0 var(--gutter-r) 0 var(--gutter-l); }
-.short-keep { margin-top: 10px; pointer-events: auto; text-shadow: none; }
-.shop-open { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 22px; background: #f5f1e8; color: #1d1b18; font: 700 .9rem var(--sans); cursor: pointer; }
+.short-band:has(.short-keep) { padding-top: 16px; }
+.short-band .short-keep { grid-column: 1 / -1; grid-row: 4; margin-top: 8px; pointer-events: auto; text-shadow: none; }
+.shop-open { display: flex; justify-content: center; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 18px; border-radius: 22px; background: #f5f1e8; color: #1d1b18; font: 700 .95rem var(--sans); cursor: pointer; }
+.shop-gift { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.shop-keep .frame-head .shop-gift { width: 18px; height: 18px; margin-right: 8px; vertical-align: -4px; }
 .short-keep .short-sheet { visibility: visible; font-style: normal; }
 .short-keep .shop-line { color: #1d1b18; }
 .short-keep .shop-buy { background: transparent; border-color: #1d1b18; color: #1d1b18; }
