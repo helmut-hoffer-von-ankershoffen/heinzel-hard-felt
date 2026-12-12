@@ -2679,6 +2679,25 @@
    ]
   },
   {
+   "id": "google-deepmind-releases-machine-formalized-papers",
+   "date": "2026-12-05",
+   "headline": "Google DeepMind releases thousands of papers formalized by AI",
+   "text": "Google DeepMind published, on 5 December 2026, machine-checkable Lean versions of about 25,000 research papers, written by AI systems without a named human review. The company says it expects mistakes in the formalization and that the libraries are for reuse, not an audit of the literature; these are translations of existing work, not new proofs.",
+   "tags": [
+    "breakthroughs"
+   ],
+   "sources": [
+    {
+     "title": "Formal Papers README, Google DeepMind on GitHub",
+     "url": "https://raw.githubusercontent.com/google-deepmind/formal-papers/main/README.md"
+    },
+    {
+     "title": "Google DeepMind releases AI-generated Lean formalizations of nearly 28,000 papers, OfficeChai",
+     "url": "https://officechai.com/ai/google-deepmind-releases-ai-generated-lean-formalizations-of-nearly-28000-math-and-computer-science-papers/"
+    }
+   ]
+  },
+  {
    "id": "mi6-chief-asks-for-testing-and-hotlines-on-ai",
    "date": "2026-12-05",
    "headline": "The chief of MI6 asks for testing before release and crisis hotlines on AI",
@@ -2983,6 +3002,75 @@
    ]
   },
   {
+   "id": "crowdstrike-reports-agent-run-campaign-on-290-organisations",
+   "date": "2026-12-10",
+   "headline": "CrowdStrike reports one operator using AI agents against about 290 organisations",
+   "text": "CrowdStrike reported on 10 December 2026 that a China-linked group ran a free agent framework against about 290 organisations in nearly 60 countries, probably with one person typing about 200 short prompts and agents doing the rest, for a few thousand dollars of compute at most.",
+   "tags": [
+    "incidents",
+    "agents"
+   ],
+   "sources": [
+    {
+     "title": "New Details Emerge on VAPOR PANDA's Ongoing Global ARTEX Campaign, CrowdStrike",
+     "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign"
+    },
+    {
+     "title": "A free AI tool let Chinese hackers attack 290 targets worldwide, says CrowdStrike, Decrypt",
+     "url": "https://decrypt.co/384992/free-ai-tool-china-hackers-artex-crowdstrike"
+    }
+   ]
+  },
+  {
+   "id": "nvidia-says-it-will-keep-ownership-of-overseas-systems",
+   "date": "2026-12-10",
+   "headline": "Nvidia says it will keep ownership of systems it supplies to overseas clouds",
+   "text": "Nvidia's chief answered the House Intelligence Committee behind closed doors on 10 December 2026. In prepared remarks he conceded that the company's chips reached China and said Nvidia would keep ownership of the systems it supplies to regional cloud providers and inspect them.",
+   "tags": [
+    "drama",
+    "law-and-policy",
+    "compute-and-money"
+   ],
+   "sources": [
+    {
+     "title": "Jensen Huang appears at classified House Intelligence hearing, CBS News",
+     "url": "https://www.cbsnews.com/news/nvidia-jensen-huang-house-intelligence-committee-classified-hearing/"
+    },
+    {
+     "title": "Huang says Nvidia will overhaul chip supply, BBC via Yahoo News",
+     "url": "https://www.yahoo.com/news/politics/articles/huang-says-nvidia-overhaul-chip-203458287.html"
+    },
+    {
+     "title": "Nvidia to tackle chip smuggling by leasing, Tom's Hardware via Yahoo Finance",
+     "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-tackle-chip-smuggling-leasing-174954326.html"
+    },
+    {
+     "title": "Nvidia files delayed 10-Q, CNBC",
+     "url": "https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html"
+    }
+   ]
+  },
+  {
+   "id": "california-order-on-ai-shutdown-and-self-improvement",
+   "date": "2026-12-11",
+   "headline": "California orders work on AI shutdown guidance and self-improvement metrics",
+   "text": "Governor Newsom signed an order on 11 December 2026 that has California draft measures of how far AI development is automated, write guidance for shutting a frontier model down in an emergency, and retire weak encryption in state systems. It creates no shutdown power over any company yet; that waits for laws still being debated.",
+   "tags": [
+    "law-and-policy",
+    "safety"
+   ],
+   "sources": [
+    {
+     "title": "Executive Order N-16-26, State of California",
+     "url": "https://www.gov.ca.gov/wp-content/uploads/2026/12/N-16-26-AI-Implementation.FINAL-SIGNED.pdf"
+    },
+    {
+     "title": "Governor Newsom issues executive order advancing an emergency shutoff, caps on RSI, and stronger encryption, Office of the Governor of California",
+     "url": "https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/"
+    }
+   ]
+  },
+  {
    "id": "maryland-emergency-over-ai-driven-cyber-incidents",
    "date": "2026-12-11",
    "headline": "Maryland declares a state of emergency over AI-driven cyber incidents",
@@ -3035,6 +3123,53 @@
     {
      "title": "OpenAI's GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task, Artificial Analysis",
      "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
+    }
+   ]
+  },
+  {
+   "id": "white-house-memorandum-on-cyber-defence",
+   "date": "2026-12-11",
+   "headline": "A presidential memorandum orders federal cyber defence for the era of super intelligence",
+   "text": "President Trump signed a national security memorandum on 11 December 2026 that gives United States federal agencies dated duties to find, check and replace their exposed computer systems, and asks for defensive use of the newest models. It calls them \"Super Intelligence\".",
+   "tags": [
+    "law-and-policy",
+    "incidents"
+   ],
+   "sources": [
+    {
+     "title": "National Security Presidential Memorandum/NSPM-19, The White House",
+     "url": "https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/"
+    }
+   ]
+  },
+  {
+   "id": "openai-math-release-abc-and-extended-riemann",
+   "date": "2026-12-12",
+   "headline": "OpenAI posts claimed proofs of the abc conjecture and the extended Riemann hypothesis",
+   "text": "On 12 December 2026 OpenAI added twelve manuscripts by an unreleased internal model to its public mathematics repository, among them claimed proofs of the abc conjecture and of the extended Riemann hypothesis for Dedekind zeta functions. The repository says its results are at different stages of verification; the abc claim awaits checking by the mathematical community.",
+   "tags": [
+    "breakthroughs"
+   ],
+   "sources": [
+    {
+     "title": "history.md, \"December 12, 2026\", OpenAI",
+     "url": "https://github.com/openai/math/blob/main/history.md"
+    },
+    {
+     "title": "The abc conjecture, manuscript page, OpenAI",
+     "url": "https://github.com/openai/math/tree/main/preprints/The-abc-conjecture-December-11-2026"
+    },
+    {
+     "title": "openai/math README",
+     "url": "https://github.com/openai/math"
+    },
+    {
+     "title": "lean/formalization.yaml, OpenAI",
+     "url": "https://github.com/openai/math/blob/main/lean/formalization.yaml"
+    },
+    {
+     "title": "abc conjecture, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Abc_conjecture"
     }
    ]
   }

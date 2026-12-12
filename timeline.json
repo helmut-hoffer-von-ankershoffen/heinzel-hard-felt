@@ -5077,6 +5077,41 @@
    }
   },
   {
+   "id": "google-deepmind-releases-machine-formalized-papers",
+   "date": "2026-12-05",
+   "headline": "Google DeepMind releases thousands of papers formalized by AI",
+   "text": "Google DeepMind published, on 5 December 2026, machine-checkable Lean versions of about 25,000 research papers, written by AI systems without a named human review. The company says it expects mistakes in the formalization and that the libraries are for reuse, not an audit of the literature; these are translations of existing work, not new proofs.",
+   "tags": [
+    "breakthroughs"
+   ],
+   "sources": [
+    {
+     "title": "Formal Papers README, Google DeepMind on GitHub",
+     "url": "https://raw.githubusercontent.com/google-deepmind/formal-papers/main/README.md"
+    },
+    {
+     "title": "Google DeepMind releases AI-generated Lean formalizations of nearly 28,000 papers, OfficeChai",
+     "url": "https://officechai.com/ai/google-deepmind-releases-ai-generated-lean-formalizations-of-nearly-28000-math-and-computer-science-papers/"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-google-deepmind-releases-machine-formalized-papers",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "Google DeepMind veröffentlicht Tausende von KI formalisierte Papers",
+     "text": "Google DeepMind veröffentlichte am 5. Dezember 2026 maschinell prüfbare Lean-Fassungen von rund 25.000 Forschungsarbeiten, geschrieben von KI-Systemen ohne namentlich genannte menschliche Prüfung. Das Unternehmen erwartet Fehler in der Formalisierung und sagt, die Bibliotheken seien zur Wiederverwendung gedacht, nicht als Prüfung der Literatur; es sind Übersetzungen bestehender Arbeiten, keine neuen Beweise."
+    },
+    "fr": {
+     "headline": "Google DeepMind publie des milliers d'articles formalisés par IA",
+     "text": "Google DeepMind a publié, le 5 décembre 2026, des versions Lean vérifiables par machine d'environ 25 000 articles de recherche, rédigées par des systèmes d'IA sans relecture humaine nommée. L'entreprise dit s'attendre à des erreurs de formalisation et précise que les bibliothèques sont destinées à être réutilisées, et non à auditer la littérature ; ce sont des traductions de travaux existants, pas de nouvelles preuves."
+    },
+    "zh": {
+     "headline": "谷歌DeepMind发布数千篇由AI形式化的论文",
+     "text": "谷歌DeepMind于2026年12月5日发布了约25,000篇研究论文的机器可检验Lean版本，由AI系统编写，没有署名的人工审阅。该公司称预计形式化中会有错误，这些库用于复用，而非对文献的审计；它们是对既有工作的翻译，不是新的证明。"
+    }
+   }
+  },
+  {
    "id": "mi6-chief-asks-for-testing-and-hotlines-on-ai",
    "date": "2026-12-05",
    "headline": "The chief of MI6 asks for testing before release and crisis hotlines on AI",
@@ -5645,6 +5680,123 @@
    }
   },
   {
+   "id": "crowdstrike-reports-agent-run-campaign-on-290-organisations",
+   "date": "2026-12-10",
+   "headline": "CrowdStrike reports one operator using AI agents against about 290 organisations",
+   "text": "CrowdStrike reported on 10 December 2026 that a China-linked group ran a free agent framework against about 290 organisations in nearly 60 countries, probably with one person typing about 200 short prompts and agents doing the rest, for a few thousand dollars of compute at most.",
+   "tags": [
+    "incidents",
+    "agents"
+   ],
+   "sources": [
+    {
+     "title": "New Details Emerge on VAPOR PANDA's Ongoing Global ARTEX Campaign, CrowdStrike",
+     "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign"
+    },
+    {
+     "title": "A free AI tool let Chinese hackers attack 290 targets worldwide, says CrowdStrike, Decrypt",
+     "url": "https://decrypt.co/384992/free-ai-tool-china-hackers-artex-crowdstrike"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-crowdstrike-reports-agent-run-campaign-on-290-organisations",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "CrowdStrike berichtet von einem Betreiber, der KI-Agenten gegen rund 290 Organisationen einsetzte",
+     "text": "CrowdStrike berichtete am 10. Dezember 2026, dass eine mit China verbundene Gruppe ein kostenloses Agenten-Framework gegen rund 290 Organisationen in knapp 60 Ländern betrieb, wahrscheinlich mit einer Person, die etwa 200 kurze Prompts tippte, während Agenten den Rest erledigten, für höchstens ein paar tausend Dollar Rechenleistung."
+    },
+    "fr": {
+     "headline": "CrowdStrike signale un opérateur utilisant des agents d'IA contre environ 290 organisations",
+     "text": "CrowdStrike a rapporté le 10 décembre 2026 qu'un groupe lié à la Chine avait exploité un cadre d'agents gratuit contre environ 290 organisations dans près de 60 pays, probablement avec une seule personne saisissant environ 200 courtes instructions, les agents faisant le reste, pour quelques milliers de dollars de calcul tout au plus."
+    },
+    "zh": {
+     "headline": "CrowdStrike报告称有一名操作者用AI智能体攻击约290家机构",
+     "text": "CrowdStrike于2026年12月10日报告称，一个与中国有关联的组织对近60个国家的约290家机构运行了一个免费的智能体框架，很可能只有一个人输入了约200条简短提示，其余由智能体完成，算力成本至多几千美元。"
+    }
+   }
+  },
+  {
+   "id": "nvidia-says-it-will-keep-ownership-of-overseas-systems",
+   "date": "2026-12-10",
+   "headline": "Nvidia says it will keep ownership of systems it supplies to overseas clouds",
+   "text": "Nvidia's chief answered the House Intelligence Committee behind closed doors on 10 December 2026. In prepared remarks he conceded that the company's chips reached China and said Nvidia would keep ownership of the systems it supplies to regional cloud providers and inspect them.",
+   "tags": [
+    "drama",
+    "law-and-policy",
+    "compute-and-money"
+   ],
+   "sources": [
+    {
+     "title": "Jensen Huang appears at classified House Intelligence hearing, CBS News",
+     "url": "https://www.cbsnews.com/news/nvidia-jensen-huang-house-intelligence-committee-classified-hearing/"
+    },
+    {
+     "title": "Huang says Nvidia will overhaul chip supply, BBC via Yahoo News",
+     "url": "https://www.yahoo.com/news/politics/articles/huang-says-nvidia-overhaul-chip-203458287.html"
+    },
+    {
+     "title": "Nvidia to tackle chip smuggling by leasing, Tom's Hardware via Yahoo Finance",
+     "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-tackle-chip-smuggling-leasing-174954326.html"
+    },
+    {
+     "title": "Nvidia files delayed 10-Q, CNBC",
+     "url": "https://www.cnbc.com/2026/12/09/nvidia-files-delayed-10-q-after-jensen-huang-return.html"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-nvidia-says-it-will-keep-ownership-of-overseas-systems",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "Nvidia sagt, es behalte das Eigentum an Systemen, die es an Clouds im Ausland liefert",
+     "text": "Nvidias Chef beantwortete am 10. Dezember 2026 hinter verschlossenen Türen Fragen des Geheimdienstausschusses des Repräsentantenhauses. In vorbereiteten Bemerkungen räumte er ein, dass Chips des Unternehmens nach China gelangt waren, und sagte, Nvidia werde das Eigentum an den Systemen behalten, die es regionalen Cloud-Anbietern liefert, und sie inspizieren."
+    },
+    "fr": {
+     "headline": "Nvidia dit qu'elle conservera la propriété des systèmes fournis à des clouds à l'étranger",
+     "text": "Le dirigeant de Nvidia a répondu à huis clos, le 10 décembre 2026, à la commission du renseignement de la Chambre des représentants. Dans une déclaration préparée, il a reconnu que les puces de l'entreprise avaient atteint la Chine et dit que Nvidia resterait propriétaire des systèmes qu'elle fournit à des fournisseurs de cloud régionaux et les inspecterait."
+    },
+    "zh": {
+     "headline": "英伟达称将保留其向海外云服务商提供的系统的所有权",
+     "text": "英伟达负责人于2026年12月10日闭门回应了众议院情报委员会。他在事先准备的发言中承认该公司的芯片流入了中国，并表示英伟达将保留其向区域云服务商提供的系统的所有权，并对其进行检查。"
+    }
+   }
+  },
+  {
+   "id": "california-order-on-ai-shutdown-and-self-improvement",
+   "date": "2026-12-11",
+   "headline": "California orders work on AI shutdown guidance and self-improvement metrics",
+   "text": "Governor Newsom signed an order on 11 December 2026 that has California draft measures of how far AI development is automated, write guidance for shutting a frontier model down in an emergency, and retire weak encryption in state systems. It creates no shutdown power over any company yet; that waits for laws still being debated.",
+   "tags": [
+    "law-and-policy",
+    "safety"
+   ],
+   "sources": [
+    {
+     "title": "Executive Order N-16-26, State of California",
+     "url": "https://www.gov.ca.gov/wp-content/uploads/2026/12/N-16-26-AI-Implementation.FINAL-SIGNED.pdf"
+    },
+    {
+     "title": "Governor Newsom issues executive order advancing an emergency shutoff, caps on RSI, and stronger encryption, Office of the Governor of California",
+     "url": "https://www.gov.ca.gov/2026/12/11/governor-newsom-issues-executive-order-advancing-an-emergency-shutoff-caps-on-rsi-and-stronger-encryption-to-inform-pending-legislation/"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-california-order-on-ai-shutdown-and-self-improvement",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "Kalifornien ordnet Arbeit an Leitlinien zur KI-Abschaltung und an Kennzahlen zur Selbstverbesserung an",
+     "text": "Gouverneur Newsom unterzeichnete am 11. Dezember 2026 eine Anordnung, nach der Kalifornien Maße dafür entwerfen soll, wie weit die KI-Entwicklung automatisiert ist, eine Leitlinie für das Abschalten eines Spitzenmodells im Notfall schreiben und schwache Verschlüsselung in staatlichen Systemen ausmustern soll. Sie schafft noch keine Abschaltbefugnis gegenüber einem Unternehmen; die wartet auf Gesetze, über die noch debattiert wird."
+    },
+    "fr": {
+     "headline": "La Californie ordonne des travaux sur l'arrêt de l'IA et des mesures d'auto-amélioration",
+     "text": "Le gouverneur Newsom a signé le 11 décembre 2026 un décret chargeant la Californie d'élaborer des mesures du degré d'automatisation du développement de l'IA, de rédiger des lignes directrices pour arrêter un modèle de pointe en cas d'urgence et de retirer le chiffrement faible des systèmes de l'État. Il ne crée encore aucun pouvoir d'arrêt sur une entreprise ; celui-ci dépend de lois encore en discussion."
+    },
+    "zh": {
+     "headline": "加州下令制定AI关停指南和自我改进指标",
+     "text": "纽森州长于2026年12月11日签署一项行政令，要求加州起草衡量AI开发自动化程度的指标，编写在紧急情况下关停前沿模型的指南，并淘汰州政府系统中的弱加密。它目前并未创设对任何公司的关停权力；这有待仍在辩论中的法律。"
+    }
+   }
+  },
+  {
    "id": "maryland-emergency-over-ai-driven-cyber-incidents",
    "date": "2026-12-11",
    "headline": "Maryland declares a state of emergency over AI-driven cyber incidents",
@@ -5749,6 +5901,85 @@
     "zh": {
      "headline": "OpenAI发布GPT-6.3 Astra，网络安全方面再度为Critical",
      "text": "OpenAI于2026年12月11日在ChatGPT、Codex及其API中发布GPT-6.3 Astra，其Preparedness阈值评级与GPT-6.2 Astra相同：网络安全为Critical，生物与化学能力以及AI自我改进为High。其系统卡报告称，在针对Chrome渲染器的尝试中，有90%实现了代码执行，前代为60%，并据此收紧了默认限制。"
+    }
+   }
+  },
+  {
+   "id": "white-house-memorandum-on-cyber-defence",
+   "date": "2026-12-11",
+   "headline": "A presidential memorandum orders federal cyber defence for the era of super intelligence",
+   "text": "President Trump signed a national security memorandum on 11 December 2026 that gives United States federal agencies dated duties to find, check and replace their exposed computer systems, and asks for defensive use of the newest models. It calls them \"Super Intelligence\".",
+   "tags": [
+    "law-and-policy",
+    "incidents"
+   ],
+   "sources": [
+    {
+     "title": "National Security Presidential Memorandum/NSPM-19, The White House",
+     "url": "https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-white-house-memorandum-on-cyber-defence",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "Ein Präsidentenmemorandum ordnet Cyberabwehr des Bundes für das Zeitalter der Superintelligenz an",
+     "text": "Präsident Trump unterzeichnete am 11. Dezember 2026 ein Memorandum zur nationalen Sicherheit, das den Bundesbehörden der Vereinigten Staaten terminierte Pflichten auferlegt, ihre exponierten Computersysteme zu finden, zu prüfen und zu ersetzen, und das den defensiven Einsatz der neuesten Modelle verlangt. Es nennt sie „Super Intelligence“."
+    },
+    "fr": {
+     "headline": "Un mémorandum présidentiel ordonne la cyberdéfense fédérale pour l'ère de la superintelligence",
+     "text": "Le président Trump a signé le 11 décembre 2026 un mémorandum de sécurité nationale qui impose aux agences fédérales américaines des obligations datées : repérer, vérifier et remplacer leurs systèmes informatiques exposés, et il demande un usage défensif des modèles les plus récents. Il les appelle « Super Intelligence »."
+    },
+    "zh": {
+     "headline": "总统备忘录为超级智能时代下令联邦网络防御",
+     "text": "特朗普总统于2026年12月11日签署了一份国家安全备忘录，要求美国联邦机构在限定日期内查找、检查并替换其暴露的计算机系统，并要求防御性地使用最新模型。备忘录称它们为“Super Intelligence”。"
+    }
+   }
+  },
+  {
+   "id": "openai-math-release-abc-and-extended-riemann",
+   "date": "2026-12-12",
+   "headline": "OpenAI posts claimed proofs of the abc conjecture and the extended Riemann hypothesis",
+   "text": "On 12 December 2026 OpenAI added twelve manuscripts by an unreleased internal model to its public mathematics repository, among them claimed proofs of the abc conjecture and of the extended Riemann hypothesis for Dedekind zeta functions. The repository says its results are at different stages of verification; the abc claim awaits checking by the mathematical community.",
+   "tags": [
+    "breakthroughs"
+   ],
+   "sources": [
+    {
+     "title": "history.md, \"December 12, 2026\", OpenAI",
+     "url": "https://github.com/openai/math/blob/main/history.md"
+    },
+    {
+     "title": "The abc conjecture, manuscript page, OpenAI",
+     "url": "https://github.com/openai/math/tree/main/preprints/The-abc-conjecture-December-11-2026"
+    },
+    {
+     "title": "openai/math README",
+     "url": "https://github.com/openai/math"
+    },
+    {
+     "title": "lean/formalization.yaml, OpenAI",
+     "url": "https://github.com/openai/math/blob/main/lean/formalization.yaml"
+    },
+    {
+     "title": "abc conjecture, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Abc_conjecture"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-openai-math-release-abc-and-extended-riemann",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "OpenAI veröffentlicht behauptete Beweise der abc-Vermutung und der erweiterten Riemannschen Vermutung",
+     "text": "Am 12. Dezember 2026 stellte OpenAI zwölf Manuskripte eines unveröffentlichten internen Modells in sein öffentliches Mathematik-Repositorium, darunter behauptete Beweise der abc-Vermutung und der erweiterten Riemannschen Vermutung für Dedekindsche Zetafunktionen. Das Repositorium sagt, seine Ergebnisse befänden sich in unterschiedlichen Stadien der Überprüfung; die abc-Behauptung wartet auf die Prüfung durch die mathematische Gemeinschaft."
+    },
+    "fr": {
+     "headline": "OpenAI publie des preuves revendiquées de la conjecture abc et de l'hypothèse de Riemann étendue",
+     "text": "Le 12 décembre 2026, OpenAI a ajouté à son dépôt public de mathématiques douze manuscrits d'un modèle interne non publié, dont des preuves revendiquées de la conjecture abc et de l'hypothèse de Riemann étendue pour les fonctions zêta de Dedekind. Le dépôt indique que ses résultats sont à des stades de vérification différents ; l'affirmation sur abc attend d'être vérifiée par la communauté mathématique."
+    },
+    "zh": {
+     "headline": "OpenAI发布声称的abc猜想和扩展黎曼猜想的证明",
+     "text": "2026年12月12日，OpenAI将一个未发布的内部模型撰写的十二份手稿加入其公开的数学仓库，其中包括声称的abc猜想证明，以及针对戴德金zeta函数的扩展黎曼猜想的声称证明。仓库称其结果处于不同的验证阶段；abc的主张有待数学界检验。"
     }
    }
   }
