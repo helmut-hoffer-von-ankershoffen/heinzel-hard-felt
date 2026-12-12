@@ -1319,9 +1319,15 @@ def build(b: ModuleType, ctx: object) -> list[str]:
     data = load(DATA, drafts=False)
     pages = write_all(b, ctx, data)
     # posters of films that are gone or changed
-    films = [data.base / i.film.src for s in data.series for i in s.items if i.film and i.film.playable]
+    films = [
+        data.base / i.film.src
+        for lang in ("en", *LANGS)
+        for s in localize(data, lang).series
+        for i in s.items
+        if i.film and i.film.playable
+    ]
     kept = {
-        f"{poster_name(str(f.relative_to(data.base / data.media)))}-poster-{hashlib.sha256(f.read_bytes()).hexdigest()[:8]}.jpg"
+        f"{poster_name(str(f.relative_to(data.base)))}-poster-{hashlib.sha256(f.read_bytes()).hexdigest()[:8]}.jpg"
         for f in films
     }
     for old in POSTERS.glob("*.jpg"):
