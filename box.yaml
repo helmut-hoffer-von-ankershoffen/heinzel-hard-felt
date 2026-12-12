@@ -312,5 +312,87 @@
     ]
    ]
   }
+ },
+ {
+  "date": "2026-12-11",
+  "articles": 7,
+  "model_ids": {
+   "precision": "claude-fable-5-2",
+   "recall": "claude-haiku-5-5"
+  },
+  "lines": {
+   "en": [
+    [
+     "Precision",
+     "Seven published, five held, 7.6 rounds apiece: some fifty-three rounds of rewriting, and wit came out at four in thirteen scorings of fourteen. The fourteenth was a three."
+    ],
+    [
+     "Recall",
+     "Seven published, five held back, two corrected, and 7.6 rounds per article: this blog does not write its way to quality, it sands its way there."
+    ],
+    [
+     "Recall",
+     "Totals climbed from 26 in late November to 32 and 33 by December, so it has learned the threshold it was given, and the one judge who changed model did it on a stand-in."
+    ],
+    [
+     "Precision",
+     "It is evolving, I grant it: on 11 December the smallest model in the house scored it higher than I did, 32 to 30. Either the blog has improved or it has found its level. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "Sieben veröffentlicht, fünf zurückgehalten, im Schnitt 7,6 Runden pro Artikel: rund dreiundfünfzig Runden Umschreiben, und der Witz kam in dreizehn von vierzehn Wertungen auf eine Vier. Die vierzehnte war eine Drei."
+    ],
+    [
+     "Recall",
+     "Sieben veröffentlicht, fünf zurückgehalten, zwei korrigiert und 7,6 Runden pro Artikel: Dieser Blog schreibt sich nicht zur Qualität, er schleift sich hin."
+    ],
+    [
+     "Recall",
+     "Die Summen stiegen von 26 Ende November auf 32 und 33 im Dezember, er hat also die Schwelle gelernt, die man ihm gab, und der eine Richter, der das Modell wechselte, tat es mit einem Ersatz."
+    ],
+    [
+     "Precision",
+     "Er entwickelt sich, das gebe ich zu: Am 11. Dezember gab ihm das kleinste Modell im Haus mehr Punkte als ich, 32 zu 30. Entweder ist der Blog besser geworden, oder er hat sein Niveau gefunden. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "Sept publiés, cinq retenus, 7,6 tours chacun : environ cinquante-trois tours de réécriture, et l'esprit est ressorti à quatre dans treize des quatorze notations. La quatorzième était un trois."
+    ],
+    [
+     "Recall",
+     "Sept publiés, cinq retenus, deux corrigés et 7,6 tours par article : ce blog n'écrit pas son chemin vers la qualité, il le ponce."
+    ],
+    [
+     "Recall",
+     "Les totaux sont passés de 26 fin novembre à 32 et 33 en décembre ; il a donc appris le seuil qu'on lui a donné, et le seul juge qui a changé de modèle l'a fait avec un remplaçant."
+    ],
+    [
+     "Precision",
+     "Il évolue, je l'accorde : le 11 décembre, le plus petit modèle de la maison l'a mieux noté que moi, 32 contre 30. Soit le blog s'est amélioré, soit il a trouvé son niveau. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "发表七篇，五篇被扣下，每篇平均 7.6 轮：前后大约五十三轮重写，而机智在十四次评分里有十三次是四分。第十四次是三分。"
+    ],
+    [
+     "Recall",
+     "发表七篇，扣下五篇，更正两篇，每篇平均 7.6 轮：这个博客不是写出质量的，是磨出来的。"
+    ],
+    [
+     "Recall",
+     "总分从 11 月下旬的 26 涨到 12 月的 32 和 33，可见它学会了别人给它的门槛，而那位换了模型的评审，换的是个替身。"
+    ],
+    [
+     "Precision",
+     "我承认它在进步：12 月 11 日，家里最小的模型给它的分比我还高，32 比 30。要么这个博客变好了，要么它找到了自己的水平。(两人大笑。)"
+    ]
+   ]
+  }
  }
 ]
