@@ -2943,6 +2943,27 @@
    ]
   },
   {
+   "id": "anthropic-raises-ai-rd-risk-to-uncertain",
+   "date": "2026-12-10",
+   "headline": "Anthropic raises its automated AI R&D risk from low to uncertain",
+   "text": "Anthropic published two updates to its August Risk Report on 10 December 2026. With an internal model it calls Model 7, it rates catastrophic risk from automating AI research \"uncertain\" instead of \"low\", and misalignment risk \"low\" but higher than in August. Pretraining of its next frontier model is delayed until January.",
+   "tags": [
+    "safety",
+    "law-and-policy",
+    "self-improvement"
+   ],
+   "sources": [
+    {
+     "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report, Anthropic",
+     "url": "https://www.anthropic.com/news/risk-report-updates"
+    },
+    {
+     "title": "AI R&D Risk Update: December 2026, Anthropic",
+     "url": "https://www.anthropic.com/dec-2026-aird-risk-update"
+    }
+   ]
+  },
+  {
    "id": "court-of-appeal-dismisses-getty-appeal-against-stability-ai",
    "date": "2026-12-10",
    "headline": "The Court of Appeal dismisses Getty Images' appeal against Stability AI",
@@ -2958,6 +2979,62 @@
     {
      "title": "UK court rules an AI model trained on copyrighted photos isn't itself a copyright violation, The Decoder",
      "url": "https://the-decoder.com/uk-court-rules-ai-model-weights-arent-an-infringing-copy/"
+    }
+   ]
+  },
+  {
+   "id": "maryland-emergency-over-ai-driven-cyber-incidents",
+   "date": "2026-12-11",
+   "headline": "Maryland declares a state of emergency over AI-driven cyber incidents",
+   "text": "Maryland's governor declared a state of emergency on 11 December 2026 over a wave of cybersecurity incidents the state calls AI-driven; one took its unemployment insurance system, BEACON, offline. The release says attackers use AI tools to find weaknesses faster than defenders respond, and that vendor backlogs limit outside help; it names no attacker and gives no evidence for the AI part.",
+   "tags": [
+    "incidents",
+    "law-and-policy"
+   ],
+   "sources": [
+    {
+     "title": "Governor Moore Declares State of Emergency to Protect Marylanders Against Recent AI-Driven Cyber Incidents, The Office of Governor Wes Moore",
+     "url": "https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc"
+    }
+   ]
+  },
+  {
+   "id": "mozilla-finds-146-firefox-bugs-with-gpt-6-cyber",
+   "date": "2026-12-11",
+   "headline": "OpenAI says Mozilla found 146 Firefox bugs with GPT-6 Cyber",
+   "text": "OpenAI's business pages reported on 11 December 2026 that Mozilla, with an agentic workflow built on GPT-6 Cyber, found 146 Firefox bugs in about three weeks of testing, 17 of them high-severity. Engineers wrote and reviewed the patches. The account is OpenAI's.",
+   "tags": [
+    "agents",
+    "incidents"
+   ],
+   "sources": [
+    {
+     "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs, OpenAI",
+     "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
+    }
+   ]
+  },
+  {
+   "id": "openai-releases-gpt-6-3-astra",
+   "date": "2026-12-11",
+   "headline": "OpenAI releases GPT-6.3 Astra, again Critical for cyber",
+   "text": "OpenAI released GPT-6.3 Astra on 11 December 2026, in ChatGPT, Codex and its API, rated at the same Preparedness thresholds as GPT-6.2 Astra: Critical for cybersecurity, High for biological and chemical capabilities and for AI self-improvement. Its system card reports code execution in the Chrome renderer in 90 percent of attempts against 60 percent for the predecessor, and stricter default restrictions in response.",
+   "tags": [
+    "frontier-models",
+    "safety"
+   ],
+   "sources": [
+    {
+     "title": "Introducing GPT-6.3 Astra, OpenAI",
+     "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    },
+    {
+     "title": "GPT-6.3 Astra System Card, OpenAI",
+     "url": "https://deploymentsafety.openai.com/gpt-6-3-astra"
+    },
+    {
+     "title": "OpenAI's GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task, Artificial Analysis",
+     "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
     }
    ]
   }

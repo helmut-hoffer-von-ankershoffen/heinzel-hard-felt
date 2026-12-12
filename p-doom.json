@@ -388,6 +388,49 @@
      "verdict": "worry"
     }
    ]
+  },
+  {
+   "date": "2026-12-11",
+   "p_doom": 0.6,
+   "worried": 3,
+   "sorted": 5,
+   "headlines": [
+    {
+     "source": "OpenAI",
+     "date": "2026-12-11",
+     "headline": "Introducing GPT‑6.3 Astra",
+     "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+     "verdict": "worry"
+    },
+    {
+     "source": "Techmeme",
+     "date": "2026-12-11",
+     "headline": "Maryland Governor Wes Moore declares a state of emergency, saying a \"coordinated, AI driven\" cyberattack had caused outages in its unemployment benefits system (New York Times)",
+     "url": "https://www.techmeme.com/261211/p35#a261211p35",
+     "verdict": "worry"
+    },
+    {
+     "source": "The Decoder",
+     "date": "2026-12-11",
+     "headline": "Anthropic raises automated AI research risk to \"uncertain\" after internal \"Model 7\" crosses warning threshold",
+     "url": "https://the-decoder.com/anthropic-raises-automated-ai-research-risk-to-uncertain-after-internal-model-7-crosses-warning-threshold/",
+     "verdict": "worry"
+    },
+    {
+     "source": "Google DeepMind",
+     "date": "2026-12-11",
+     "headline": "Easing power grid congestion",
+     "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+     "verdict": "sweep"
+    },
+    {
+     "source": "Google Research",
+     "date": "2026-12-11",
+     "headline": "10 years: From a landmark paper to one million AI eye screenings",
+     "url": "https://research.google/blog/10-years-from-a-landmark-paper-to-one-million-ai-eye-screenings/",
+     "verdict": "sweep"
+    }
+   ]
   }
  ]
 }
