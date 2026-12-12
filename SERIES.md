@@ -65,7 +65,8 @@ card picture where the browser has one, else copy link, email and messages; a `m
 the fallback without script). A film with `"sound": true` plays only with `"music": true` (a real music theme);
 without it the page shows the still, because the code-made sound was rejected by the owner.
 
-The still is the item's link preview and the film's poster. Films play on the page (self-hosted, `media-src 'self'`);
+The still is the item's link preview. The film's poster is its own first frame (9:16 like the film, so nothing jumps
+when it starts): the build makes it with `ffmpeg` for a new or changed film into `data/posters/`, which is committed. Films play on the page (self-hosted, `media-src 'self'`);
 YouTube and Instagram are links, never embeds (the CSP allows no frames).
 
 ## Commands

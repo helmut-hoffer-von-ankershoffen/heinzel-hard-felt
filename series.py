@@ -22,7 +22,9 @@ import hashlib
 import json
 import re
 import shutil
+import subprocess
 import sys
+import tempfile
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime
 from pathlib import Path
@@ -31,6 +33,7 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "series.json"
+POSTERS = ROOT / "data" / "posters"  # each film's first frame, made once by the build and committed
 VERSION = 1
 KINDS = ("card", "comic", "postcard", "reel")
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
@@ -423,10 +426,30 @@ class Out:
         if src not in self.media:
             # the content's hash in the name: a replaced file gets a new address, past every cache
             digest = hashlib.sha256((self.data.base / src).read_bytes()).hexdigest()[:8]
-            path = Path(src.replace("/", "-"))
+            path = Path(Path(src).name if Path(src).is_absolute() else src.replace("/", "-"))
             target = f"/shorts/media/{path.stem}-{digest}{path.suffix}"
             self.media[src] = target
         return self.media[src]
+
+
+def poster(o: Out, f: Film) -> str:
+    """A film's poster: its first frame, in the film's own shape, so the player neither shows bars nor jumps.
+
+    Named by the film's content and committed, so ffmpeg runs only for a new or changed film and the built files stay
+    the same on any machine. A film from outside `data/` (the fixtures) gets its frame in a temporary folder.
+    """
+    source = o.data.base / f.src
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()[:8]
+    folder = POSTERS if source.resolve().is_relative_to(ROOT / "data") else Path(tempfile.gettempdir())
+    target = folder / f"{Path(f.src).stem}-poster-{digest}.jpg"
+    if not target.is_file():
+        folder.mkdir(parents=True, exist_ok=True)
+        cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(source), "-frames:v", "1", "-q:v", "3", str(target)]
+        try:
+            subprocess.run(cmd, check=True, capture_output=True)
+        except (OSError, subprocess.CalledProcessError) as err:
+            raise fail(f.src, f"no poster: ffmpeg could not read the first frame ({err})") from err
+    return o.url(str(target))
 
 
 def owners_html(o: Out, s: Series) -> str:
@@ -538,7 +561,7 @@ def media_block(o: Out, i: Item) -> str:
         note = T["film"] if f.sound else T["film_silent"]
         muted = "" if f.sound else " muted"
         return f"""<figure class="series-media series-film">
-  <video controls playsinline preload="none"{muted} poster="{o.url(i.still.src)}" width="{f.width}" height="{f.height}"
+  <video controls playsinline preload="none"{muted} poster="{poster(o, f)}" width="{f.width}" height="{f.height}"
     aria-label="{o.esc(i.still.alt)}"><source src="{o.url(f.src)}" type="video/mp4">{img(o, i.still, lazy=False)}</video>
   <figcaption class="meta">{o.esc(note)}, {f.seconds:g} s</figcaption>
 </figure>
@@ -644,7 +667,7 @@ def short(o: Out, s: Series, i: Item, eager: bool) -> str:
     if i.film and i.film.playable:
         f = i.film
         media = (
-            f'<video class="short-film"{"" if f.sound else " muted data-silent"} playsinline loop preload="none" poster="{o.url(i.still.src)}"'
+            f'<video class="short-film"{"" if f.sound else " muted data-silent"} playsinline loop preload="none" poster="{poster(o, f)}"'
             f' width="{f.width}" height="{f.height}" aria-label="{e(i.still.alt)}" data-src="{o.url(f.src)}"></video>'
             f'<button type="button" class="short-play" aria-label="{e(T["play"])}" hidden>{ICON_PLAY}</button>'
         )
@@ -928,7 +951,15 @@ def build(b: ModuleType, ctx: object) -> list[str]:
     """Called by build.py: the series pages from data/series.json, approved items only; nothing without the file."""
     if not DATA.is_file():
         return []
-    return write_all(b, ctx, load(DATA, drafts=False))
+    data = load(DATA, drafts=False)
+    pages = write_all(b, ctx, data)
+    # posters of films that are gone or changed
+    films = [data.base / i.film.src for s in data.series for i in s.items if i.film and i.film.playable]
+    kept = {f"{f.stem}-poster-{hashlib.sha256(f.read_bytes()).hexdigest()[:8]}.jpg" for f in films}
+    for old in POSTERS.glob("*.jpg"):
+        if old.name not in kept:
+            old.unlink()
+    return pages
 
 
 def main() -> int:
