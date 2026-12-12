@@ -1,0 +1,90 @@
+// Like counter for Shorts. Stores one aggregate number per short and nothing about who clicked.
+const ORIGIN = "https://hard-felt.heinzel.team";
+const KEYS_URL = `${ORIGIN}/shorts/keys.json`;
+const KEY = /^[a-z0-9]+(-[a-z0-9]+)*\/[1-9]\d*$/;
+
+function reply(status, body, cache = "no-store", extra = {}) {
+	return new Response(typeof body === "string" ? body : JSON.stringify(body), {
+		status,
+		headers: {
+			"Content-Type": typeof body === "string" ? "text/plain; charset=utf-8" : "application/json",
+			"Cache-Control": cache,
+			"X-Content-Type-Options": "nosniff",
+			...extra,
+		},
+	});
+}
+
+// The body is "on" or "off": stop reading as soon as it is longer than 3 bytes.
+async function shortBody(request) {
+	if (!request.body) return "";
+	const reader = request.body.getReader();
+	let text = "";
+	let size = 0;
+	for (;;) {
+		const { done, value } = await reader.read();
+		if (done) return text;
+		size += value.byteLength;
+		if (size > 3) {
+			await reader.cancel();
+			return null;
+		}
+		text += new TextDecoder().decode(value);
+	}
+}
+
+async function published(key) {
+	try {
+		const response = await fetch(KEYS_URL, { cf: { cacheTtl: 300, cacheEverything: true } });
+		if (!response.ok) return false;
+		const keys = await response.json();
+		return Array.isArray(keys) && keys.includes(key);
+	} catch {
+		return false;
+	}
+}
+
+// The address only feeds a hash for the rate limiter; it is never stored or logged.
+async function limited(request, env, key) {
+	const data = new TextEncoder().encode(`${request.headers.get("CF-Connecting-IP") ?? ""}\n${key}`);
+	const digest = await crypto.subtle.digest("SHA-256", data);
+	const hash = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+	return !(await env.LIMIT.limit({ key: hash })).success;
+}
+
+export default {
+	async fetch(request, env) {
+		const { pathname, search } = new URL(request.url);
+
+		// Until 12 December 2026 the Shorts were "series": the old addresses move for good.
+		if (pathname === "/series" || pathname.startsWith("/series/")) {
+			return new Response(null, {
+				status: 301,
+				headers: { Location: `${ORIGIN}/shorts${pathname.slice("/series".length) || "/"}${search}`, "Cache-Control": "public, max-age=86400" },
+			});
+		}
+
+		if (pathname === "/likes") {
+			if (request.method !== "GET") return reply(405, "Method not allowed", "no-store", { Allow: "GET" });
+			const { results } = await env.DB.prepare("SELECT key, n FROM likes ORDER BY key").all();
+			const likes = Object.fromEntries(results.map((row) => [row.key, row.n]));
+			return reply(200, { version: 1, likes }, "public, max-age=60");
+		}
+
+		const key = pathname.startsWith("/likes/") ? pathname.slice("/likes/".length) : "";
+		if (!KEY.test(key)) return reply(404, "Not found");
+		if (request.method !== "POST") return reply(405, "Method not allowed", "no-store", { Allow: "POST" });
+		if (request.headers.get("Origin") !== ORIGIN) return reply(403, "Forbidden");
+		if (await limited(request, env, key)) return reply(429, "Too many requests", "no-store", { "Retry-After": "60" });
+		const vote = await shortBody(request);
+		if (vote !== "on" && vote !== "off") return reply(400, 'Body must be "on" or "off"');
+		if (!(await published(key))) return reply(404, "Not found");
+
+		const statement =
+			vote === "on"
+				? "INSERT INTO likes (key, n) VALUES (?1, 1) ON CONFLICT(key) DO UPDATE SET n = n + 1 RETURNING n"
+				: "UPDATE likes SET n = MAX(n - 1, 0) WHERE key = ?1 RETURNING n";
+		const row = await env.DB.prepare(statement).bind(key).first();
+		return reply(200, { key, likes: row?.n ?? 0 });
+	},
+};

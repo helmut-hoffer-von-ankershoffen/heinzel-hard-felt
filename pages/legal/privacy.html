@@ -12,6 +12,7 @@
 <p>Email: <!--email_off--><a translate="no" href="mailto:helmut@heinzel.team">helmut@heinzel.team</a><!--/email_off-->. Use the same address for any data protection question.</p>
 <h2>2. What we process ourselves</h2>
 <p>The website consists of static files. We run no server of our own and keep no access logs of our own. We analyse visits only with Google Analytics and only if you allow it (section 5). Otherwise the only data we receive ourselves is what you write to us (section 6). The pictures on the website come from this website; nothing is loaded from other sites before you follow a link.</p>
+<p>One exception: if you press the heart on a Short, a small program of ours at Cloudflare adds one to that Short's count (section 6c). It stores nothing about you.</p>
 <h2>3. Hosting on GitHub Pages</h2>
 <p>The website's files are hosted on GitHub Pages, a service of GitHub Inc., USA (part of Microsoft), and reach you through Cloudflare (section 4). According to GitHub, visitors' IP addresses are logged and stored for security purposes when a page is visited, whether or not they are signed in to GitHub. Cloudflare can pass your IP address on to GitHub with the request. GitHub's privacy statement says further technical details may be collected, such as the time of the request, the page and the referrer. We have no influence on these logs.</p>
 <ul>
@@ -76,11 +77,20 @@
 <li>Retention: until you unsubscribe; Substack applies its own periods to its records.</li>
 </ul>
 <p>The blog itself sets no cookies and does no tracking because of the newsletter; section 7 stays as written. Following a link to Substack leaves this website, and Substack's own cookies and rules then apply (section 8).</p>
+<h2 id="likes">6c. Likes on the Shorts</h2>
+<p>Each Short has a heart. If you press it, your browser sends “on” (or “off”, if you press it again) for that Short to this website, where a small program of ours (a Cloudflare Worker) adds or takes away one from that Short's count, in a database at Cloudflare. The database holds only one number per Short: no IP address, no identifier, no cookie, no time of the click, nothing about who pressed it. To limit abuse, Cloudflare counts for a minute how often the same connection presses the same heart, using a one-way hash of your IP address and the Short; that counter is not stored by us and expires by itself. The counts are public at <code>/likes</code> and we use them to see which Shorts people like.</p>
+<ul>
+<li>Purpose: counting likes per Short, and protecting the count against abuse.</li>
+<li>Legal basis: Art. 6(1)(f) GDPR (legitimate interest in knowing which Shorts are liked); the request is sent only when you press the heart.</li>
+<li>Recipient: Cloudflare (section 4), as processor.</li>
+<li>Retention: the counts stay as long as the Shorts are published; the abuse counter lasts about a minute.</li>
+</ul>
 <h2>7. Cookies and browser storage (§ 25 TDDDG)</h2>
 <p>Without your consent the website sets no cookies. The cookies of Google Analytics are described in section 5. In local storage the website keeps one entry, <code>hardfelt-analytics</code>, with the value <code>allow</code> or <code>decline</code>, so that it can respect your choice (§ 25(2) no. 2 TDDDG). The entry is never sent and stays until you change it or delete this website's data in your browser.</p>
 <p>If you switch between light and dark with the button at the top of the page, local storage keeps one more entry, <code>hardfelt-theme</code>, with the value <code>light</code> or <code>dark</code>. It is never sent and stays until you change it or delete this website's data in your browser.</p>
 <p>If you play the audio, local storage keeps up to three more entries so that the player can pick up where you left off: <code>hardfelt-listen</code> (what was playing, the place in it and whether you collapsed the player), <code>hardfelt-listen-rate</code> (the speed you chose) and <code>hardfelt-listen-text</code> (the value <code>0</code>, only if you switched the captions off). They are never sent and stay until you change them or delete this website's data in your browser.</p>
 <p>Your browser may cache the website's files as usual. The error-reporting instruction from Cloudflare is described in section 4.</p>
+<p>If you press the heart on a Short, local storage keeps one more entry, <code>hardfelt-liked</code>, with the Shorts you liked, so that the heart stays red on your device. It is never sent and stays until you take your like back or delete this website's data in your browser.</p>
 <h2>8. Links to other websites</h2>
 <p>The website links to other websites: the sources of its posts, the band's site and channels, and the Heinzel software at heinzel.team. These are plain links (the newsletter link included): nothing is loaded from those sites before you follow one. Only then do you leave this website, and the operator of the target site processes your data under its own privacy notice.</p>
 <h2>9. Disclosure</h2>

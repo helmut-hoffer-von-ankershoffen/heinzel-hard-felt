@@ -1,0 +1,256 @@
+// The Shorts: share buttons, likes and the full-screen vertical stream. No third-party code; nothing is fetched from
+// anywhere but this site. Feature detection only, never the browser's name: the same code serves Safari on iPhone,
+// iPad and Mac, Chrome on Android and the rest.
+// Share: the system share sheet (Web Share) is called inside the click itself, so the gesture is not lost; the
+// Short's picture goes along as a file where the browser allows it (fetched ahead, never during the click), else the
+// address alone. Without Web Share the button opens a small panel: copy link, email, messages. Without script the
+// button is a mail link.
+// Likes: one count per Short on /likes (an aggregate number, nothing about the reader); whether I liked a Short is
+// kept only in this browser (localStorage). No cookie.
+// Stream: one Short per screen, snap; a film plays muted while in view, the sound button or a tap turns sound on;
+// the address follows the Short in view, so it can be forwarded; ?series= filters.
+(function () {
+  "use strict";
+  var files = {}; // picture address -> File, once fetched
+
+  function prefetch(box) {
+    var src = box && box.dataset.image;
+    if (!src || src in files || !window.fetch || !navigator.canShare) return;
+    files[src] = null;
+    fetch(src)
+      .then(function (r) { return r.ok ? r.blob() : null; })
+      .then(function (b) {
+        if (!b) { delete files[src]; return; }
+        var name = src.split("/").pop().replace(/-[0-9a-f]{8}(\.\w+)$/, "$1");
+        files[src] = new File([b], name, { type: b.type || "image/jpeg" });
+      })
+      .catch(function () { delete files[src]; });
+  }
+
+  function fallback(box) {
+    var panel = box.querySelector(".share-fallback");
+    if (panel) panel.hidden = !panel.hidden;
+  }
+
+  function copy(button) {
+    var url = button.closest(".share").dataset.url;
+    var label = button.textContent;
+    function done(text) {
+      button.textContent = text;
+      setTimeout(function () { button.textContent = label; }, 2000);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { done(button.dataset.done); },
+        function () { done(button.dataset.failed); });
+      return;
+    }
+    var field = document.createElement("textarea");
+    field.value = url;
+    field.setAttribute("readonly", "");
+    field.className = "share-field";
+    document.body.appendChild(field);
+    field.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    field.remove();
+    done(ok ? button.dataset.done : button.dataset.failed);
+  }
+
+  function share(box) {
+    var data = { title: box.dataset.title, text: box.dataset.text, url: box.dataset.url };
+    var file = files[box.dataset.image];
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) data.files = [file];
+    navigator.share(data).catch(function (err) {
+      if (err && err.name === "AbortError") return; // the reader closed the sheet
+      fallback(box);
+    });
+  }
+
+  // --- Likes ---
+  var LIKED = "hardfelt-liked";
+  var liked = {};
+  try { liked = JSON.parse(localStorage.getItem(LIKED) || "{}") || {}; } catch (err) { liked = {}; }
+  var counts = {};
+
+  function showLike(button) {
+    var key = button.dataset.key;
+    button.setAttribute("aria-pressed", String(!!liked[key]));
+    var n = counts[key] || 0;
+    button.querySelector(".short-count").textContent = n ? String(n) : "";
+  }
+
+  function allLikes() {
+    [].forEach.call(document.querySelectorAll(".short-like"), showLike);
+  }
+
+  function like(button) {
+    var key = button.dataset.key;
+    var on = !liked[key];
+    if (on) liked[key] = 1; else delete liked[key];
+    try { localStorage.setItem(LIKED, JSON.stringify(liked)); } catch (err) { /* private mode: not kept */ }
+    counts[key] = Math.max((counts[key] || 0) + (on ? 1 : -1), 0);
+    showLike(button);
+    if (window.fetch) {
+      fetch("/likes/" + key, { method: "POST", body: on ? "on" : "off", credentials: "omit" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { if (d && typeof d.likes === "number") { counts[key] = d.likes; showLike(button); } })
+        .catch(function () { /* offline: the count catches up later */ });
+    }
+  }
+
+  if (document.querySelector(".short-like") && window.fetch) {
+    allLikes();
+    fetch("/likes", { credentials: "omit" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.likes) { counts = d.likes; allLikes(); } })
+      .catch(function () { /* no counts, the buttons still work */ });
+  }
+
+  // --- Clicks ---
+  var stream = document.querySelector(".stream");
+  var sound = false;
+
+  document.addEventListener("click", function (ev) {
+    var open = document.querySelector(".short-more[open]");
+    if (open && !ev.target.closest(".short-sheet") && !ev.target.closest(".short-more > summary")) {
+      open.open = false;
+      ev.preventDefault();
+      return;
+    }
+    var go = ev.target.closest(".share-go");
+    if (go) {
+      ev.preventDefault();
+      var box = go.closest(".share");
+      if (navigator.share) share(box); else fallback(box);
+      return;
+    }
+    var button = ev.target.closest(".share-copy");
+    if (button) { copy(button); return; }
+    var heart = ev.target.closest(".short-like");
+    if (heart) { like(heart); return; }
+    var mute = ev.target.closest(".short-sound");
+    if (mute) { setSound(!sound); return; }
+    var film = ev.target.closest(".short-film");
+    if (film) { setSound(!sound); return; }
+    var close = ev.target.closest(".short-sheet-close");
+    if (close) { close.closest("details").open = false; return; }
+    var back = ev.target.closest(".stream-back");
+    if (back && document.referrer && document.referrer.indexOf(location.origin + "/") === 0 && history.length > 1) {
+      ev.preventDefault();
+      history.back();
+    }
+  });
+
+  [].forEach.call(document.querySelectorAll(".share:not(.short-share)"), prefetch);
+
+  if (!stream) return;
+
+  // --- The stream ---
+  document.documentElement.classList.add("stream-on");
+  var shorts = [].slice.call(stream.querySelectorAll(".short"));
+  var select = document.querySelector(".stream-filter select");
+  var current = null;
+  var params = new URLSearchParams(location.search);
+  var filter = params.get("series") || "";
+  if (!select.querySelector('option[value="' + filter.replace(/[^a-z0-9-]/g, "") + '"]')) filter = "";
+  select.value = filter;
+
+  function setSound(on) {
+    sound = on;
+    [].forEach.call(document.querySelectorAll(".short-sound"), function (b) { b.setAttribute("aria-pressed", String(on)); });
+    var v = current && current.querySelector(".short-film");
+    if (v) { v.muted = !on; if (on) v.play().catch(function () {}); }
+  }
+
+  function wake(el) {
+    if (!el) return;
+    [].forEach.call(el.querySelectorAll("img[loading=lazy]"), function (i) { i.loading = "eager"; });
+    var v = el.querySelector(".short-film");
+    if (v && !v.src) { v.src = v.dataset.src; v.preload = "auto"; }
+  }
+
+  function visible() {
+    return shorts.filter(function (el) { return !el.hidden; });
+  }
+
+  function enter(el) {
+    if (current === el) return;
+    current = el;
+    shorts.forEach(function (x) {
+      var v = x.querySelector(".short-film");
+      if (v && x !== el) v.pause();
+    });
+    wake(el);
+    var list = visible();
+    wake(list[list.indexOf(el) + 1]);
+    prefetch(el.querySelector(".share"));
+    var v = el.querySelector(".short-film");
+    if (v) {
+      v.muted = !sound;
+      v.play().catch(function () { v.muted = true; v.play().catch(function () {}); });
+    }
+    var q = filter ? "?series=" + filter : "";
+    history.replaceState(null, "", el.dataset.path + q);
+    document.title = el.dataset.title;
+  }
+
+  var seen = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) enter(en.target); });
+  }, { root: stream, threshold: 0.6 });
+  shorts.forEach(function (el) { seen.observe(el); });
+
+  function applyFilter(keepStart) {
+    shorts.forEach(function (el) { el.hidden = !!filter && el.dataset.series !== filter; });
+    if (!keepStart) {
+      var first = visible()[0];
+      if (first) { first.scrollIntoView({ block: "start" }); current = null; enter(first); }
+    }
+  }
+
+  select.addEventListener("change", function () {
+    filter = select.value;
+    applyFilter(false);
+  });
+
+  // The gallery pages: dots follow the sideways scroll.
+  [].forEach.call(stream.querySelectorAll(".short-pages"), function (row) {
+    var dots = row.parentNode.querySelectorAll(".short-dot");
+    row.addEventListener("scroll", function () {
+      var k = Math.round(row.scrollLeft / Math.max(row.clientWidth, 1));
+      [].forEach.call(dots, function (d, j) { d.classList.toggle("on", j === k); });
+    }, { passive: true });
+  });
+
+  function go(d) {
+    var list = visible();
+    var k = list.indexOf(current);
+    var next = list[k + d];
+    if (next) next.scrollIntoView({ behavior: "smooth", block: "start" });
+    else if (d > 0) stream.querySelector(".stream-end").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function page(d) {
+    var row = current && current.querySelector(".short-pages");
+    if (row) row.scrollBy({ left: d * row.clientWidth, behavior: "smooth" });
+  }
+
+  document.addEventListener("keydown", function (ev) {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    var t = ev.target.tagName;
+    if (t === "INPUT" || t === "TEXTAREA" || t === "SELECT") return;
+    if (ev.key === "ArrowDown" || ev.key === "PageDown" || ev.key === "j") { go(1); ev.preventDefault(); }
+    else if (ev.key === "ArrowUp" || ev.key === "PageUp" || ev.key === "k") { go(-1); ev.preventDefault(); }
+    else if (ev.key === "ArrowRight") { page(1); ev.preventDefault(); }
+    else if (ev.key === "ArrowLeft") { page(-1); ev.preventDefault(); }
+  });
+
+  applyFilter(true);
+  var start = stream.dataset.start && document.getElementById(stream.dataset.start);
+  if (start && start.hidden) start = null;
+  start = start || visible()[0];
+  if (start) {
+    start.scrollIntoView({ block: "start" });
+    enter(start);
+  }
+  stream.focus({ preventScroll: true });
+})();

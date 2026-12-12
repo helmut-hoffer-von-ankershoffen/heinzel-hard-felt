@@ -753,7 +753,7 @@ def series_link(ctx: Ctx) -> str:
     """The one quiet link to the series pages (English only for now), when data/series.json exists."""
     if not series.DATA.is_file():
         return ""
-    return f'\n        <a href="/series/" hreflang="en">{esc(ctx.t["series_link"])}</a>'
+    return f'\n        <a href="/shorts/" hreflang="en">{esc(ctx.t["series_link"])}</a>'
 
 
 def newsletter_line(ctx: Ctx) -> str:
@@ -920,6 +920,7 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
 {lead(ctx, posts[0]) if posts else ""}
 {newsletter_line(ctx)}
 {wos_band(ctx)}
+{series.teaser(sys.modules[__name__], ctx, ctx.t["shorts_head"], ctx.t["shorts_all"])}
 {earlier}
 {teaser}
 <div class="panels">
@@ -1109,6 +1110,7 @@ def team_page(ctx: Ctx) -> str:
 <section class="team-group team-desk" aria-labelledby="team-desk"><h2 id="team-desk">{esc(t["team_desk"])}</h2>
 <p class="team-note">{esc(t["team_desk_note"])}</p>
 <ul class="team-cards">{group("desk")}</ul></section>
+{series.team_section(sys.modules[__name__], ctx, t["team_shorts"], t["team_shorts_note"], t["team_shorts_signs"])}
 <p class="team-not">{esc(t["team_not"])} <a href="{prefix(ctx.lang)}/about/">{esc(t["about"])} →</a></p>"""
     return simple_page(ctx, Head(t["team_title"], t["team_intro"], "/team/"), t["team_intro"], inner)
 

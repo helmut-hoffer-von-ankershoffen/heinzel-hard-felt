@@ -1,7 +1,12 @@
 # The series pages: the data contract
 
-`series.py` builds `/series/` (every series), `/series/<slug>/` (one series, newest item first),
-`/series/<slug>/<n>/` (one item) and Atom feeds at `/series/atom.xml` and `/series/<slug>/atom.xml`. It reads one
+`series.py` builds the Shorts (the owner's name for them since 12 December 2026; the data keeps the word "series"):
+`/shorts/` (every Short as a full-screen vertical stream, `shorts.js`), `/shorts/<slug>/<n>/` (the same stream opened
+at that Short, with its own link preview: the address to forward), `/shorts/<slug>/` (one series and who signs it),
+`/shorts/keys.json` (every published Short's id, `<slug>/<n>`, which the like counter accepts), Atom feeds at
+`/shorts/atom.xml` and `/shorts/<slug>/atom.xml`, the front page's Shorts row and the Team page's Shorts section. The
+old `/series/...` addresses answer 301 from the Worker `hard-felt-shorts` (`infra/shorts/`), with a stub each as a
+fallback. Likes: one aggregate count per Short at `/likes` (read only, JSON), nothing about the reader. It reads one
 file, `data/series.json`, written by the renderer in the private repository. Without that file nothing is built.
 A working example with placeholder media: `tools/fixtures/series/series.json`.
 
@@ -40,7 +45,7 @@ A working example with placeholder media: `tools/fixtures/series/series.json`.
    "approved": false,
    "still": {"src": "a.jpg", "width": 1080, "height": 1350, "alt": "what it shows"},
    "slides": [ /* pictures as above, in order; empty for a single picture */ ],
-   "film": {"src": "a.mp4", "width": 1080, "height": 1350, "sound": true, "seconds": 8},   // or null
+   "film": {"src": "a.mp4", "width": 1080, "height": 1350, "sound": true, "seconds": 8, "music": false},   // or null
    "lines": [{"text": "...", "cite": "Author, Book IV.17, tr. Translator"},              // a quote
              {"who": "Speaker", "text": "..."},                                        // a spoken line
              {"text": "..."}],                                                         // plain text
@@ -51,6 +56,11 @@ A working example with placeholder media: `tools/fixtures/series/series.json`.
  }]
 }
 ```
+
+A call to action whose `url` holds `{url}` sends the page on: it is a share button (the system share sheet with the
+card picture where the browser has one, else copy link, email and messages; a `mailto:` address is the mail link and
+the fallback without script). A film with `"sound": true` plays only with `"music": true` (a real music theme);
+without it the page shows the still, because the code-made sound was rejected by the owner.
 
 The still is the item's link preview and the film's poster. Films play on the page (self-hosted, `media-src 'self'`);
 YouTube and Instagram are links, never embeds (the CSP allows no frames).

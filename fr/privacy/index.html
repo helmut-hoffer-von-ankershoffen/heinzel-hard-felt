@@ -40,7 +40,7 @@
 <link rel="icon" href="/favicon.svg?v=29c577ff" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest?v=ba8b1c4c">
 <link rel="alternate" type="application/atom+xml" title="Hard Felt" href="/fr/feed.xml">
-<link rel="stylesheet" href="/style.css?v=f60d4138">
+<link rel="stylesheet" href="/style.css?v=01ed72b8">
 <script src="/theme.js?v=5f8c8536"></script>
 <script src="/analytics.js?v=99e7a92f" defer></script>
 <script src="/listen.js?v=6ca810a8" defer></script>
@@ -140,6 +140,7 @@
 <p>E-mail : <!--email_off--><a translate="no" href="mailto:helmut@heinzel.team">helmut@heinzel.team</a><!--/email_off-->. Utilisez cette même adresse pour toute question relative à la protection des données.</p>
 <h2>2. Données que nous traitons nous-mêmes</h2>
 <p>Le site est constitué de fichiers statiques. Nous n’exploitons pas de serveur en propre et ne tenons pas nos propres journaux d’accès. Nous n’analysons les visites qu’avec Google Analytics et seulement si vous l’autorisez (section 5). Pour le reste, les seules données que nous recevons nous-mêmes sont celles que vous nous communiquez en nous écrivant (section 6). Les images du site proviennent de ce site ; rien n’est chargé depuis d’autres sites avant que vous ne suiviez un lien.</p>
+<p>Une exception : si vous appuyez sur le cœur d’un Short, un petit programme à nous chez Cloudflare ajoute un au compteur de ce Short (section 6c). Il n’enregistre rien sur vous.</p>
 <h2>3. Hébergement sur GitHub Pages</h2>
 <p>Les fichiers du site sont hébergés sur GitHub Pages, un service de GitHub Inc., États-Unis (groupe Microsoft), et vous parviennent par l’intermédiaire de Cloudflare (section 4). Selon GitHub, l’adresse IP des visiteurs est journalisée et conservée à des fins de sécurité lors de la consultation d’une page, qu’ils soient ou non connectés à GitHub. Cloudflare peut transmettre votre adresse IP à GitHub avec la requête. La déclaration de confidentialité de GitHub indique que d’autres informations techniques peuvent être collectées, telles que l’heure de la requête, la page et l’URL de provenance. Nous n’avons aucune influence sur ces journaux.</p>
 <ul>
@@ -204,11 +205,20 @@
 <li>Durée de conservation : jusqu’à votre désinscription ; Substack applique ses propres durées à ses enregistrements.</li>
 </ul>
 <p>Le blog lui-même ne dépose aucun cookie et ne fait aucun suivi à cause de la lettre ; la section 7 reste inchangée. Suivre un lien vers Substack vous fait quitter ce site, et les cookies et règles de Substack s’appliquent alors (section 8).</p>
+<h2 id="likes">6c. Les « j’aime » des Shorts</h2>
+<p>Chaque Short a un cœur. Si vous appuyez dessus, votre navigateur envoie « on » (ou « off » si vous appuyez à nouveau) pour ce Short à ce site, où un petit programme à nous (un Cloudflare Worker) ajoute ou retire un au compteur de ce Short, dans une base de données chez Cloudflare. La base ne contient qu’un nombre par Short : pas d’adresse IP, pas d’identifiant, pas de cookie, pas d’heure du clic, rien sur la personne qui a appuyé. Pour limiter les abus, Cloudflare compte pendant une minute combien de fois la même connexion appuie sur le même cœur, à l’aide d’une empreinte à sens unique de votre adresse IP et du Short ; nous ne conservons pas ce compteur, il expire de lui-même. Les nombres sont publics sous <code>/likes</code> et nous servent à voir quels Shorts plaisent.</p>
+<ul>
+<li>Finalité : compter les « j’aime » par Short et protéger le compteur contre les abus.</li>
+<li>Base juridique : art. 6, paragraphe 1, point f) du RGPD (intérêt légitime à savoir quels Shorts plaisent) ; la requête n’est envoyée que si vous appuyez sur le cœur.</li>
+<li>Destinataire : Cloudflare (section 4), en tant que sous-traitant.</li>
+<li>Conservation : les nombres, tant que les Shorts sont publiés ; le compteur anti-abus environ une minute.</li>
+</ul>
 <h2>7. Cookies et stockage dans le navigateur (§ 25 TDDDG)</h2>
 <p>Sans votre consentement, le site ne dépose aucun cookie. Les cookies de Google Analytics sont décrits à la section 5. Dans le stockage local, le site conserve une entrée, <code>hardfelt-analytics</code>, de valeur <code>allow</code> ou <code>decline</code>, afin de respecter votre choix (§ 25(2) nº 2 TDDDG). Cette entrée n’est jamais envoyée et reste jusqu’à ce que vous la modifiiez ou effaciez les données de ce site dans votre navigateur.</p>
 <p>Si vous basculez entre clair et sombre avec le bouton en haut de la page, le stockage local conserve une entrée de plus, <code>hardfelt-theme</code>, de valeur <code>light</code> ou <code>dark</code>. Elle n’est jamais envoyée et reste jusqu’à ce que vous la modifiiez ou effaciez les données de ce site dans votre navigateur.</p>
 <p>Si vous lancez l’audio, le stockage local conserve jusqu’à trois entrées de plus pour que le lecteur reprenne là où vous vous êtes arrêté : <code>hardfelt-listen</code> (ce qui était lu, l’endroit atteint et si vous avez replié le lecteur), <code>hardfelt-listen-rate</code> (la vitesse choisie) et <code>hardfelt-listen-text</code> (la valeur <code>0</code>, seulement si vous avez désactivé les sous-titres). Elles ne sont jamais envoyées et restent jusqu’à ce que vous les modifiiez ou effaciez les données de ce site dans votre navigateur.</p>
 <p>Votre navigateur peut, comme d’ordinaire, mettre en cache les fichiers du site. L’instruction de Cloudflare relative au signalement des erreurs est décrite à la section 4.</p>
+<p>Si vous appuyez sur le cœur d’un Short, le stockage local garde une entrée de plus, <code>hardfelt-liked</code>, avec les Shorts que vous aimez, pour que le cœur reste rouge sur votre appareil. Elle n’est jamais envoyée et reste jusqu’à ce que vous retiriez votre « j’aime » ou supprimiez les données de ce site dans votre navigateur.</p>
 <h2>8. Liens vers d’autres sites</h2>
 <p>Le site renvoie vers d’autres sites : les sources de ses billets, le site et les chaînes du groupe, et le logiciel des Heinzels sur heinzel.team. Il s’agit de simples liens (celui de la lettre d’information compris) : rien n’est chargé depuis ces sites avant que vous n’en suiviez un. Ce n’est qu’alors que vous quittez ce site, et l’exploitant du site de destination traite vos données conformément à sa propre politique de confidentialité.</p>
 <h2>9. Communication des données</h2>
@@ -247,7 +257,7 @@
         <a href="/fr/precision-and-recall/">Precision et Recall</a>
         <a href="/fr/letters/">Courrier des lecteurs</a>
         <a href="/fr/tags/">Étiquettes</a>
-        <a href="/series/" hreflang="en">Séries</a>
+        <a href="/shorts/" hreflang="en">Shorts</a>
       </nav>
       <nav class="foot-col" aria-label="Le blog">
         <p class="foot-head">Le blog</p>

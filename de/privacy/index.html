@@ -40,7 +40,7 @@
 <link rel="icon" href="/favicon.svg?v=29c577ff" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest?v=ba8b1c4c">
 <link rel="alternate" type="application/atom+xml" title="Hard Felt" href="/de/feed.xml">
-<link rel="stylesheet" href="/style.css?v=f60d4138">
+<link rel="stylesheet" href="/style.css?v=01ed72b8">
 <script src="/theme.js?v=5f8c8536"></script>
 <script src="/analytics.js?v=99e7a92f" defer></script>
 <script src="/listen.js?v=6ca810a8" defer></script>
@@ -140,6 +140,7 @@
 <p>E-Mail: <!--email_off--><a translate="no" href="mailto:helmut@heinzel.team">helmut@heinzel.team</a><!--/email_off-->. An diese Adresse kannst du auch alle Fragen zum Datenschutz richten.</p>
 <h2>2. Was wir selbst verarbeiten</h2>
 <p>Die Website besteht aus statischen Dateien. Wir betreiben keinen eigenen Server und führen keine eigenen Zugriffsprotokolle. Besuche werten wir nur mit Google Analytics aus und nur, wenn du es erlaubst (Abschnitt 5). Davon abgesehen erhalten wir selbst nur die Daten, die du uns schreibst (Abschnitt 6). Die Bilder auf der Website stammen von dieser Website; von anderen Websites wird nichts geladen, bevor du einem Link folgst.</p>
+<p>Eine Ausnahme: Wenn Sie das Herz an einem Short drücken, zählt ein kleines Programm von uns bei Cloudflare den Zähler dieses Shorts um eins hoch (Abschnitt 6c). Es speichert nichts über Sie.</p>
 <h2>3. Hosting bei GitHub Pages</h2>
 <p>Die Dateien der Website werden bei GitHub Pages gehostet, einem Dienst der GitHub Inc., USA (Teil von Microsoft), und erreichen dich über Cloudflare (Abschnitt 4). Nach Angaben von GitHub werden beim Besuch einer Seite die IP-Adressen der Besucherinnen und Besucher zu Sicherheitszwecken protokolliert und gespeichert, unabhängig davon, ob sie bei GitHub angemeldet sind. Cloudflare kann deine IP-Adresse mit der Anfrage an GitHub weitergeben. Laut der Datenschutzerklärung von GitHub können weitere technische Angaben erhoben werden, etwa der Zeitpunkt der Anfrage, die Seite und der Referrer. Auf diese Protokolle haben wir keinen Einfluss.</p>
 <ul>
@@ -204,11 +205,20 @@
 <li>Speicherdauer: bis zur Abmeldung; für seine Aufzeichnungen gelten bei Substack die eigenen Fristen.</li>
 </ul>
 <p>Der Blog selbst setzt wegen des Newsletters keine Cookies und betreibt kein Tracking; Abschnitt 7 gilt unverändert. Mit dem Link zu Substack verlässt du diese Website, und es gelten die Cookies und Regeln von Substack (Abschnitt 8).</p>
+<h2 id="likes">6c. Likes für die Shorts</h2>
+<p>Jeder Short hat ein Herz. Wenn Sie es drücken, sendet Ihr Browser für diesen Short „on“ (oder „off“, wenn Sie es erneut drücken) an diese Website, wo ein kleines Programm von uns (ein Cloudflare Worker) den Zähler dieses Shorts in einer Datenbank bei Cloudflare um eins erhöht oder verringert. Die Datenbank enthält nur eine Zahl je Short: keine IP-Adresse, keine Kennung, kein Cookie, keinen Zeitpunkt, nichts darüber, wer gedrückt hat. Gegen Missbrauch zählt Cloudflare eine Minute lang, wie oft dieselbe Verbindung dasselbe Herz drückt, anhand eines Einweg-Hashwerts aus Ihrer IP-Adresse und dem Short; diesen Zähler speichern wir nicht, er verfällt von selbst. Die Zahlen sind unter <code>/likes</code> öffentlich; wir nutzen sie, um zu sehen, welche Shorts gefallen.</p>
+<ul>
+<li>Zweck: Likes je Short zählen und den Zähler vor Missbrauch schützen.</li>
+<li>Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse zu wissen, welche Shorts gefallen); die Anfrage wird nur gesendet, wenn Sie das Herz drücken.</li>
+<li>Empfänger: Cloudflare (Abschnitt 4), als Auftragsverarbeiter.</li>
+<li>Speicherdauer: die Zahlen, solange die Shorts veröffentlicht sind; der Missbrauchszähler etwa eine Minute.</li>
+</ul>
 <h2>7. Cookies und Browserspeicher (§ 25 TDDDG)</h2>
 <p>Ohne deine Einwilligung setzt die Website keine Cookies. Die Cookies von Google Analytics sind in Abschnitt 5 beschrieben. Im Local Storage speichert die Website einen Eintrag, <code>hardfelt-analytics</code>, mit dem Wert <code>allow</code> oder <code>decline</code>, um deine Entscheidung beachten zu können (§ 25 Abs. 2 Nr. 2 TDDDG). Der Eintrag wird nie gesendet und bleibt, bis du ihn änderst oder die Daten dieser Website in deinem Browser löschst.</p>
 <p>Wenn du mit der Schaltfläche oben auf der Seite zwischen hell und dunkel wechselst, speichert der Local Storage einen weiteren Eintrag, <code>hardfelt-theme</code>, mit dem Wert <code>light</code> oder <code>dark</code>. Er wird nie gesendet und bleibt, bis du ihn änderst oder die Daten dieser Website in deinem Browser löschst.</p>
 <p>Wenn du das Audio abspielst, speichert der Local Storage bis zu drei weitere Einträge, damit der Player dort weitermachen kann, wo du aufgehört hast: <code>hardfelt-listen</code> (was lief, die Stelle darin und ob du den Player eingeklappt hast), <code>hardfelt-listen-rate</code> (die gewählte Geschwindigkeit) und <code>hardfelt-listen-text</code> (der Wert <code>0</code>, nur wenn du die Untertitel ausgeschaltet hast). Sie werden nie gesendet und bleiben, bis du sie änderst oder die Daten dieser Website in deinem Browser löschst.</p>
 <p>Dein Browser kann die Dateien der Website wie üblich zwischenspeichern. Die Anweisung von Cloudflare zur Fehlermeldung ist in Abschnitt 4 beschrieben.</p>
+<p>Wenn Sie das Herz an einem Short drücken, speichert der lokale Speicher einen weiteren Eintrag, <code>hardfelt-liked</code>, mit den Shorts, die Ihnen gefallen, damit das Herz auf Ihrem Gerät rot bleibt. Er wird nie gesendet und bleibt, bis Sie Ihr Like zurücknehmen oder die Daten dieser Website in Ihrem Browser löschen.</p>
 <h2>8. Links zu anderen Websites</h2>
 <p>Die Website verlinkt auf andere Websites: die Quellen ihrer Beiträge, die Website und die Kanäle der Band und die Heinzel-Software unter heinzel.team. Es handelt sich um einfache Links (der Link zum Newsletter eingeschlossen): Von diesen Websites wird nichts geladen, bevor du einem Link folgst. Erst dann verlässt du diese Website, und der Betreiber der Zielseite verarbeitet deine Daten nach seiner eigenen Datenschutzerklärung.</p>
 <h2>9. Weitergabe</h2>
@@ -247,7 +257,7 @@
         <a href="/de/precision-and-recall/">Precision und Recall</a>
         <a href="/de/letters/">Leserbriefe</a>
         <a href="/de/tags/">Schlagwörter</a>
-        <a href="/series/" hreflang="en">Serien</a>
+        <a href="/shorts/" hreflang="en">Shorts</a>
       </nav>
       <nav class="foot-col" aria-label="Das Blog">
         <p class="foot-head">Das Blog</p>

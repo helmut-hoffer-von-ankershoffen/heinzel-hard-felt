@@ -40,7 +40,7 @@
 <link rel="icon" href="/favicon.svg?v=29c577ff" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest?v=ba8b1c4c">
 <link rel="alternate" type="application/atom+xml" title="Hard Felt" href="/zh/feed.xml">
-<link rel="stylesheet" href="/style.css?v=f60d4138">
+<link rel="stylesheet" href="/style.css?v=01ed72b8">
 <script src="/theme.js?v=5f8c8536"></script>
 <script src="/analytics.js?v=99e7a92f" defer></script>
 <script src="/listen.js?v=6ca810a8" defer></script>
@@ -140,6 +140,7 @@
 <p>电子邮箱：<!--email_off--><a translate="no" href="mailto:helmut@heinzel.team">helmut@heinzel.team</a><!--/email_off-->。如有任何数据保护方面的问题，也请使用该邮箱联系。</p>
 <h2>2. 我们自行处理的数据</h2>
 <p>本网站由静态文件组成。我们不运营自有服务器，也不自行保存访问日志。我们仅通过 Google Analytics 分析访问情况，且仅在你允许时进行（第 5 节）。除此之外，我们自身收到的数据仅限于你写给我们的内容（第 6 节）。网站上的图片来自本网站；在你点击链接之前，不会从其他网站加载任何内容。</p>
+<p>一个例外：如果你点了某个短片上的心形按钮，我们在 Cloudflare 的一个小程序会把该短片的计数加一（第 6c 节）。它不保存任何关于你的信息。</p>
 <h2>3. 通过 GitHub Pages 托管</h2>
 <p>本网站的文件托管于 GitHub Pages，并经由 Cloudflare 传送给你（第 4 节）。GitHub Pages 是 GitHub Inc.（美国，隶属于 Microsoft）提供的服务。根据 GitHub 的说明，访问者访问页面时，无论是否登录 GitHub，其 IP 地址均会出于安全目的被记录并存储。Cloudflare 可能会将你的 IP 地址随请求一并转发给 GitHub。GitHub 的隐私声明指出，还可能收集其他技术信息，例如请求时间、所访问的页面和来源页面。我们无法对这些日志施加任何影响。</p>
 <ul>
@@ -204,11 +205,20 @@
 <li>保存期限：直至你退订；Substack 对其记录适用各自的保存期限。</li>
 </ul>
 <p>本博客自身不会因通讯而设置 Cookie 或进行追踪；第 7 节保持不变。点击前往 Substack 的链接即离开本网站，此后适用 Substack 自己的 Cookie 和规则（第 8 节）。</p>
+<h2 id="likes">6c. 短片的点赞</h2>
+<p>每个短片都有一个心形按钮。点下它，你的浏览器就会为该短片向本网站发送“on”（再点一次则发送“off”），我们的一个小程序（Cloudflare Worker）会在 Cloudflare 的数据库里把该短片的计数加一或减一。数据库里每个短片只有一个数字：没有 IP 地址、没有标识符、没有 Cookie、没有点击时间，也没有关于是谁点的任何信息。为防止滥用，Cloudflare 会在一分钟内统计同一连接点同一个心形按钮的次数，用的是由你的 IP 地址和该短片计算出的单向哈希值；我们不保存这个计数，它会自行过期。这些数字在 <code>/likes</code> 公开，我们用它们来了解大家喜欢哪些短片。</p>
+<ul>
+<li>目的：统计每个短片的点赞数，并防止计数被滥用。</li>
+<li>法律依据：GDPR 第 6 条第 1 款 f 项（了解哪些短片受欢迎的正当利益）；只有在你点下心形按钮时才会发送请求。</li>
+<li>接收方：Cloudflare（第 4 节），作为处理者。</li>
+<li>保存期限：数字在短片发布期间一直保留；防滥用计数约一分钟。</li>
+</ul>
 <h2>7. Cookie 与浏览器存储（§ 25 TDDDG）</h2>
 <p>未经你同意，本网站不设置 Cookie。Google Analytics 的 Cookie 见第 5 节。本网站在本地存储中保存一项记录 <code>hardfelt-analytics</code>，其值为 <code>allow</code> 或 <code>decline</code>，以便遵循你的选择（§ 25(2) no. 2 TDDDG）。该记录不会被发送，并会一直保留，直到你更改它或在浏览器中删除本网站的数据。</p>
 <p>如果你用页面顶部的按钮在浅色和深色之间切换，本地存储中会再保存一项记录 <code>hardfelt-theme</code>，其值为 <code>light</code> 或 <code>dark</code>。它不会被发送，并会一直保留，直到你更改它或在浏览器中删除本网站的数据。</p>
 <p>如果你播放音频，本地存储中最多会再保存三项记录，以便播放器从你停下的地方继续：<code>hardfelt-listen</code>（播放的内容、位置，以及你是否收起了播放器）、<code>hardfelt-listen-rate</code>（你选择的速度）和 <code>hardfelt-listen-text</code>（仅当你关闭字幕时，其值为 <code>0</code>）。它们不会被发送，并会一直保留，直到你更改它们或在浏览器中删除本网站的数据。</p>
 <p>你的浏览器可能会照常缓存本网站的文件。Cloudflare 的错误报告指令见第 4 节。</p>
+<p>如果你点了某个短片上的心形按钮，本地存储会多保存一项 <code>hardfelt-liked</code>，记录你点赞过的短片，好让心形在你的设备上保持红色。它从不发送，直到你取消点赞或在浏览器中删除本网站的数据为止。</p>
 <h2>8. 指向其他网站的链接</h2>
 <p>本网站链接至其他网站：文章的来源、乐队的网站和渠道，以及位于 heinzel.team 的 Heinzel 软件。这些均为普通链接（通讯的链接也是）：在你点击之前，不会从这些网站加载任何内容。只有在点击之后，你才会离开本网站，届时目标网站的运营者将依据其自身的隐私声明处理你的数据。</p>
 <h2>9. 数据披露</h2>
@@ -247,7 +257,7 @@
         <a href="/zh/precision-and-recall/">Precision 与 Recall</a>
         <a href="/zh/letters/">来信</a>
         <a href="/zh/tags/">标签</a>
-        <a href="/series/" hreflang="en">系列</a>
+        <a href="/shorts/" hreflang="en">短片</a>
       </nav>
       <nav class="foot-col" aria-label="本站">
         <p class="foot-head">本站</p>
