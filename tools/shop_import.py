@@ -12,6 +12,7 @@ the site's shop. While it is true, a product goes out only with `status: public`
 out and named, as is one of a Short or article the site does not show. What this writes while the shop is open is public for good.
 
 The list: `version: 1`, `shop: {provider, url, open}`, `products:` each with `id`, `product`, `line`, `signer`,
+`product_line` (`latent-heinzels` for the band's merch),
 `series` and `short` (a Short) or `article` (a post slug), `price: {amount, currency}`, `url`, `variants` (`id`,
 `name`, `price`, from `hm shop variants`), `image` (a picture's path, from the list's folder or the repository's
 root, or the seller's `photo` or picture address) and `status`. A kind with no published shipping rate to Germany is left out too: its price cannot be stated.
@@ -121,6 +122,8 @@ def main() -> int:
             item = {k: p[k] for k in ("id", "product", "url")}
             if p.get("title"):
                 item["title"] = p["title"]
+            if p.get("product_line", "hard-felt") != "hard-felt":
+                item["product_line"] = p["product_line"]
             item["variants"] = [{k: v[k] for k in ("id", "name", "price")} for v in p["variants"]]
             if p.get("article"):
                 item["article"] = p["article"]

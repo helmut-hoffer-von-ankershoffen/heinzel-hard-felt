@@ -70,6 +70,12 @@ def photos() -> None:
     raise AssertionError("another host's picture was taken")
 
 
+def grouped(tree: Path) -> None:
+    """/shop/ shows the band's merch under its own name, after the blog's."""
+    page = (tree / "shop" / "index.html").read_text(encoding="utf-8")
+    assert page.index('id="hard-felt"') < page.index('id="latent-heinzels"') < page.index("/shop/fixture-sticker/")
+
+
 def browse(tree: Path, token: str, shots: Path | None) -> None:
     """Pick, add, price, check out: with the public token (a cart through the API) and without (the direct link)."""
     from playwright.sync_api import sync_playwright  # noqa: PLC0415
@@ -170,6 +176,7 @@ def main() -> int:
         base = args.keep or Path(scratch)
         for token, name in (("ptkn_fixture", "api"), ("", "link")):
             build(base / name, token)
+            grouped(base / name)
             browse(base / name, token, args.keep)
     print("shop: built in four languages, links and languages clean, basket and both checkout hand-overs pass")
     return 0

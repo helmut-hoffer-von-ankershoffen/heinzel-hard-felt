@@ -1913,6 +1913,7 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .shop-price { min-width: 0; text-align: right; }
 .shop-buy:hover, .shop-buy:focus-visible { background: var(--ink); color: var(--paper); }
 .shop-note { margin: 0; font: 400 .82rem/1.45 var(--sans); color: var(--muted); }
+.shop-product-line { max-width: var(--stage); margin: 8px auto 16px; padding: 0 var(--gutter-r) 0 var(--gutter-l); }
 .shop-grid { list-style: none; max-width: var(--stage); margin: 0 auto 28px; padding: 0 var(--gutter-r) 0 var(--gutter-l); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: 32px 24px; }
 .shop-card { display: flex; flex-direction: column; margin: 0; padding: 12px; border: 1px solid var(--rule); background: var(--paper); }
 .shop-card > img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; margin-bottom: 14px; }

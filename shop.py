@@ -21,6 +21,7 @@ no button, no picture, no privacy paragraph.
        "variants": [{"id": "<uuid>", "name": "11oz", "price": 17.0}],   # net prices, before tax
        "short": "pip-asks/1",            # or "article": "<post slug>", or neither (the shop page only)
        "line": "...", "signer": "Pip",   # as printed; a figure without words has a "title" and neither
+       "product_line": "latent-heinzels", # the band's merch; left out, it is "hard-felt"
        "image": {"src": "pip-asks-1-mug.jpg", "width": 800, "height": 800}}]}
 
 The pictures lie in data/shop-media/ and are served from /images/shop/. Every link to a product carries `data-shop`
@@ -45,7 +46,9 @@ DATA = ROOT / "data" / "shop.json"
 MEDIA = ROOT / "data" / "shop-media"
 VERSION = 1
 KINDS = ("mug", "print", "postcard", "tote", "notebook", "sticker", "tee", "sweatshirt")  # the order offered
-FIELDS = frozenset({"id", "product", "title", "url", "variants", "short", "article", "line", "signer", "image"})
+FIELDS = frozenset({"id", "product", "title", "url", "variants", "short", "article", "line", "signer", "image", "product_line"})
+# The shop's product lines, in the order shown; names, the same in every language. The band's page links to its own.
+LINES = {"hard-felt": "Hard Felt", "latent-heinzels": "Latent Heinzels"}
 API = "https://storefront-api.fourthwall.com"
 HOME_COUNTRY = "DE"  # the price the static page states; shop.js offers the others
 TOKEN = re.compile(r"ptkn_[A-Za-z0-9_-]+")
@@ -79,6 +82,7 @@ class Product:
     src: str
     width: int
     height: int
+    product_line: str = "hard-felt"
 
     @property
     def amount(self) -> float:
@@ -133,7 +137,10 @@ def product(obj: dict[str, Any], media: Path, where: str) -> Product:
     if Path(src).name != src or not (media / src).is_file():
         raise ValueError(f"{where}: no picture {src!r} in {media.name}/")
     size = int(image["width"]), int(image["height"])
-    return Product(pid, kind, title, url, variants, line, signer, short, article, src, *size)
+    of = str(obj.get("product_line") or "hard-felt")
+    if of not in LINES:
+        raise ValueError(f"{where}: `product_line` is one of {', '.join(LINES)}")
+    return Product(pid, kind, title, url, variants, line, signer, short, article, src, *size, of)
 
 
 @dataclass
@@ -369,7 +376,7 @@ def shell(b: ModuleType, ctx: Any, head: Any, heading: str, intro: str, inner: s
 def shop_page(b: ModuleType, ctx: Any) -> str:
     """/shop/: everything on sale, by the Short or the article it comes from."""
     e = b.esc
-    cards = []
+    cards: dict[str, list[str]] = {line: [] for line in LINES}
     for items in groups():
         first = items[0]
         more = ""
@@ -377,14 +384,21 @@ def shop_page(b: ModuleType, ctx: Any) -> str:
             href, more = f'{b.prefix(ctx.lang)}/shorts/{first.short}/', ctx.t["shop_watch"]
         elif first.article:
             href, more = f'{b.prefix(ctx.lang)}/{first.article}/', ctx.t["shop_read"]
-        cards.append(f"""<li class="shop-card">
+        cards[first.product_line].append(f"""<li class="shop-card">
       <img src="/images/shop/{first.src}" alt="{e(alt(ctx, first))}" width="{first.width}" height="{first.height}" loading="lazy" decoding="async">
       {quote(b, first)}
       {rows(b, ctx, items, "shop", pictures=False)}
       {f'<p class="shop-from"><a href="{href}">{e(more)} →</a></p>' if more else ""}
     </li>""")
+    named = bool(cards["latent-heinzels"])  # with one line only, no heading
+    grids = "".join(
+        (f'<h2 class="frame-head shop-product-line" id="{line}">{LINES[line]}</h2>' if named else "")
+        + f'<ul class="shop-grid">{"".join(own)}</ul>'
+        for line, own in cards.items()
+        if own
+    )
     inner = f"""{basket_link(b, ctx)}
-  <ul class="shop-grid">{"".join(cards)}</ul>
+  {grids}
   {note(b, ctx)}"""
     head = b.Head(ctx.t["shop_title"], ctx.t["shop_meta"], "/shop/")
     return shell(b, ctx, head, ctx.t["shop_heading"], ctx.t["shop_intro"], inner)
