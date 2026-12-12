@@ -68,5 +68,20 @@ class Guards(unittest.TestCase):
             series.load(path, drafts=True)
 
 
+class CardsAreNeverCropped(unittest.TestCase):
+    """A Short's card is text: wherever the site shows one, the whole card is shown (owner, 12 December 2026)."""
+
+    CARD_CLASSES = ("shorts-tile-card", "short-pic", "series-tile img")
+
+    def test_no_card_is_cropped(self) -> None:
+        import re
+
+        css = (ROOT / "style.css").read_text(encoding="utf-8")
+        for selector, body in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+            if any(c in selector for c in self.CARD_CLASSES):
+                self.assertNotIn("object-fit: cover", body, f"a card is cropped by: {selector.strip()}")
+                self.assertNotRegex(body, r"transform:\s*scale", f"a card is zoomed by: {selector.strip()}")
+
+
 if __name__ == "__main__":
     unittest.main()
