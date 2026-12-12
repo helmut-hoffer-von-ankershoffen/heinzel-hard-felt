@@ -1859,7 +1859,7 @@ def declutter_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:  
             # The voice's model is named only on About and on Otto's own page, whatever the page.
             ctx = new(True)
             page = ctx.new_page()
-            for path in ("/precision-and-recall/", "/team/", "/p-doom/", "/letters/", "/tags/"):
+            for path in ("/precision-and-recall/", "/p-doom/", "/letters/", "/tags/"):  # /team/ now leads to About
                 page.goto(f"{base}{lang}{path}", wait_until="load")
                 if page.evaluate("/Qwen/.test(document.body.innerText)"):
                     problems.append(f"{lang}{path}: the voice's model is named outside About and Otto's page")

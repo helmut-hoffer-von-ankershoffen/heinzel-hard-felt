@@ -1808,8 +1808,8 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 /* The sections in one line at every width (owner, 12 December 2026: short names, Shorts, p(doom), Exponential,
    Benchmark, About; no second row, nothing scrolled away). The phone shows the mark and five; from 600 px all seven. */
 @media (max-width: 599px) {
-  .sitenav { flex-wrap: nowrap; overflow: visible; -webkit-mask: none; mask: none; justify-content: space-between; align-items: center; column-gap: 4px; margin-inline: 0; padding-right: 0; }
-  .sitenav a, .sitenav a:nth-last-child(2) { flex: none; padding: 9px 0 8px; font-size: clamp(.5rem, 2.35vw, .68rem); letter-spacing: .02em; white-space: nowrap; }
+  .sitenav { flex-wrap: nowrap; overflow: visible; -webkit-mask: none; mask: none; justify-content: space-between; align-items: stretch; column-gap: 4px; margin-inline: 0; padding-right: 0; }
+  .sitenav a, .sitenav a:nth-last-child(2) { flex: none; display: inline-flex; align-items: center; padding: 9px 0 8px; font-size: clamp(.5rem, 2.35vw, .68rem); letter-spacing: .02em; white-space: nowrap; }
   .sitenav a.nav-home:first-child { padding: 8px; margin-left: -8px; }
 }
 @media (min-width: 600px) and (max-width: 860px) {
