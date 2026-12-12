@@ -11,7 +11,7 @@
 const ADDRESS = "letters@hard-felt.com";
 // The apex heinzel.team is the domain the current key may send for. Once a key for hard-felt.com (verified in
 // Resend) is the secret, FROM_ADDRESS becomes "Hard Felt <letters@hard-felt.com>".
-const DEFAULT_FROM = "Hard Felt <hard-felt@heinzel.team>";
+const DEFAULT_FROM = "Hard Felt <letters@hard-felt.com>";
 const RESEND_URL = "https://api.resend.com/emails";
 const DAILY_REPLIES = 30;
 const MAX_WORDS = 120;

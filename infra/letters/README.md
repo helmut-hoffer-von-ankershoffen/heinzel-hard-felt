@@ -1,6 +1,7 @@
 # Letters
 
-Readers write to **letters@hard-felt.heinzel.team**. Cloudflare Email Routing hands every message for that address
+Readers write to **letters@hard-felt.com** (the old letters@hard-felt.heinzel.team still receives). Cloudflare Email
+Routing hands every message for either address
 to the Email Worker `hard-felt-letters`. The Worker stores each accepted letter in the private R2 bucket
 `hard-felt-letters`. The daily routine reads new letters with `letters.py` and answers, ignores or flags each one.
 
@@ -19,17 +20,17 @@ mail. See [Replies](#replies).
 | Piece | Name | Where |
 | --- | --- | --- |
 | Email Routing on the subdomain | `hard-felt.heinzel.team` | Zone `heinzel.team`. Adds 3 MX records (`route1-3.mx.cloudflare.net`) and the SPF TXT `v=spf1 include:_spf.mx.cloudflare.net ~all` beside the site's proxied CNAME. The CNAME and the apex are unchanged |
-| Routing rule | `Hard Felt letters to Worker hard-felt-letters` | Literal `to` = `letters@hard-felt.heinzel.team`, action: Worker `hard-felt-letters` |
+| Routing rule | `Hard Felt letters to Worker hard-felt-letters` | Literal `to` = `letters@hard-felt.heinzel.team`, action: Worker `hard-felt-letters`; the same rule for `letters@hard-felt.com` in zone `hard-felt.com` |
 | Email Worker | `hard-felt-letters` | `receive/`. Has only an `email` handler: no `fetch`, no route, workers.dev and preview URLs off. Logs and traces on. Secret `FORWARD_TO`: the owner's mailbox, for the copy of each stored letter |
 | R2 bucket | `hard-felt-letters` | Private: no r2.dev URL, no custom domain. Location hint Western Europe |
 | Forwarded copy | the owner's mailbox | A verified Email Routing destination address. Gets a copy of every stored letter, with the header `X-Hard-Felt-Letter: <id>` |
-| Send Worker | `hard-felt-letters-send` | `send/`. Deployed with its secret, runs every 10 minutes (a cron trigger; the account's workers.dev subdomain exists only because timers need one; no HTTP endpoint). Sends through Resend's HTTP API with the secret `RESEND_API_KEY`; from `FROM_ADDRESS`, a plain var, `Hard Felt <hard-felt@heinzel.team>` |
-| Resend | domain `heinzel.team` | Already verified there for the apex (`resend._domainkey`, `send.heinzel.team`). The subdomain `hard-felt.heinzel.team` is not |
+| Send Worker | `hard-felt-letters-send` | `send/`. Deployed with its secret, runs every 10 minutes (a cron trigger; the account's workers.dev subdomain exists only because timers need one; no HTTP endpoint). Sends through Resend's HTTP API with the secret `RESEND_API_KEY`; from `FROM_ADDRESS`, a plain var, `Hard Felt <letters@hard-felt.com>` |
+| Resend | domain `hard-felt.com` | Verified (`resend._domainkey`, `send`, `rsend`); the key may send for every domain of the account |
 | Private archive | the private media repository | `letters.py export` writes every letter and its outcome there; never into this public repository |
 
 ## What the Worker accepts
 
-- Only mail to `letters@hard-felt.heinzel.team`. Other addresses are rejected.
+- Only mail to `letters@hard-felt.com` or `letters@hard-felt.heinzel.team`. Other addresses are rejected.
 - At most 1 MB per message, rejected before parsing. Attachments are dropped, and only their number is kept. HTML
   is reduced to text when there is no plain-text part. Text is capped at 20,000 characters, the subject at 300.
 - Sender authentication comes from the first `Authentication-Results` header, the one Email Routing prepends
@@ -95,17 +96,16 @@ The archive never holds a reader's address. `export` replaces every email addres
 (`from_address`, `envelope_from`, `reply_to`, `from_name`, `subject`, `text`, the `auth` headers, `message_id`,
 `in_reply_to`, `references`, the reply) with `redacted:` and the first 12 hex digits of the SHA-256 of the lowercased
 address, so the same reader is recognisable across letters without being named. The blog's own
-`letters@hard-felt.heinzel.team` and `hard-felt@heinzel.team` stay. There is no switch to turn it off. The bucket
+`letters@hard-felt.com`, `letters@hard-felt.heinzel.team` and `hard-felt@heinzel.team` stay. There is no switch to turn it off. The bucket
 keeps each letter as received (the send Worker needs the address); `list` and `show` are unchanged. A redacted
 archive exports as `unchanged`. Test: `python3 infra/letters/test_letters.py`.
 
 ## Replies
 
-Replies go out through **Resend**, which the owner already uses for `heinzel.team`, over its HTTP API
-(`POST https://api.resend.com/emails`), from `Hard Felt <hard-felt@heinzel.team>` with
-`Reply-To: letters@hard-felt.heinzel.team`, so a reader's answer comes back to the letters address. Once the owner
-verifies `hard-felt.heinzel.team` in Resend as well, `FROM_ADDRESS` in `send/cloudflare.config.ts` can become
-`Hard Felt <letters@hard-felt.heinzel.team>`.
+Replies go out through **Resend** over its HTTP API (`POST https://api.resend.com/emails`), from
+`Hard Felt <letters@hard-felt.com>` with `Reply-To: letters@hard-felt.com`, so a reader's answer comes back to the
+letters address. Since 12 December 2026 (ruling 168); tested end to end that day, DKIM and SPF pass for
+`hard-felt.com`.
 
 State, 29 November 2026: the send Worker is deployed with its secret and runs every 10 minutes. Tested end to end
 that day: a letter was stored, forwarded and archived, and its reply was delivered, threaded. Not yet verified: the
@@ -150,7 +150,7 @@ with the `wrangler` version.
 
 To test without sending mail, run it locally with Cloudflare's simulator. Start `npx cf dev` in `receive/`, then
 POST a raw RFC 5322 message with a `Message-ID` header:
-`curl -X POST 'http://localhost:8787/cdn-cgi/local/email?from=reader@example.org&to=letters@hard-felt.heinzel.team' --data-binary @letter.eml`.
+`curl -X POST 'http://localhost:8787/cdn-cgi/local/email?from=reader@example.org&to=letters@hard-felt.com' --data-binary @letter.eml`.
 It answers `200` when the letter is stored or dropped, `400` with the reason when it is rejected, and `500` once
 the day's cap is reached. The simulator uses a local bucket and does not deliver forwards: start it with
 `npx cf dev --var FORWARD_TO:owner@example.org` and it logs `Email handler forwarded message with rcptTo: ...` for a
@@ -167,13 +167,13 @@ now=$(($(date +%s)*1000)); cf o11y telemetry query --body "{\"queryId\":\"letter
 ```
 
 Email
-Routing's activity log (zone `heinzel.team` > Email > Email Routing > Activity log) shows the delivery to the Worker;
+Routing's activity log (zone `hard-felt.com`, or `heinzel.team` for the old address, > Email > Email Routing > Activity log) shows the delivery to the Worker;
 the forwarded copy arrives in the owner's mailbox with the header `X-Hard-Felt-Letter: <id>`.
 
 ## First real test
 
 Nothing real has gone through the live path yet, and the forwarding has not been tried with real mail. Send one short plain-text letter to
-`letters@hard-felt.heinzel.team` from your own mailbox, then run `python3 infra/letters/letters.py list`. The letter
+`letters@hard-felt.com` from your own mailbox, then run `python3 infra/letters/letters.py list`. The letter
 should appear with `auth` `pass`, and a copy should arrive in the owner's mailbox. If it doesn't, check the Worker's logs (Workers > `hard-felt-letters` >
 Observability) and Email Routing's activity log. Afterwards, `ignore` the test letter so it stops showing as new.
 

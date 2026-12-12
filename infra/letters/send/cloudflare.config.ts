@@ -12,9 +12,8 @@ export default defineConfig({
 		previewUrls: false,
 		env: {
 			LETTERS: bindings.r2({ name: "hard-felt-letters" }),
-			// The current key may send for the apex only. Once the secret is a key for hard-felt.com, this becomes
-			// "Hard Felt <letters@hard-felt.com>".
-			FROM_ADDRESS: bindings.text("Hard Felt <hard-felt@heinzel.team>"),
+			// Since 12 December 2026 the secret is a key that may send for hard-felt.com (ruling 168).
+			FROM_ADDRESS: bindings.text("Hard Felt <letters@hard-felt.com>"),
 		},
 		triggers: [triggers.scheduled({ schedule: "*/10 * * * *" })],
 		observability: {
