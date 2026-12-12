@@ -36,7 +36,7 @@
      "n": 1,
      "date": "2026-12-12",
      "title": "Benchmark",
-     "kind": "card",
+     "kind": "reel",
      "approved": true,
      "still": {
       "src": "defined-still.jpg",
@@ -58,7 +58,13 @@
        "alt": "What the pages say: two quotes from Wikipedia, on vendors tuning products for benchmarks and on Goodhart's law. Looked up by Ada."
       }
      ],
-     "film": null,
+     "film": {
+      "src": "defined-film.mp4",
+      "width": 1080,
+      "height": 1920,
+      "sound": true,
+      "seconds": 8
+     },
      "lines": [
       {
        "who": "",
