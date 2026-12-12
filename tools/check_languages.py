@@ -394,13 +394,8 @@ def is_stub(text: str) -> bool:
 # The Shorts' pictures and films: every language has its own, drawn in its words (series.py, SERIES.md), under
 # /shorts/media/ with the language and the content's hash in the name. They compare as one file; `check_shorts`
 # makes sure a page shows its own language's.
-SHORTS_MEDIA = re.compile(r"/shorts/media/(?:(de|fr|zh)-)?([a-z0-9-]+)-[0-9a-f]{8}(\.[a-z0-9]+)")
+SHORTS_MEDIA = re.compile(r"/shorts/media/(?:(de|fr|zh)-)?([a-z0-9-]+?)(?:-[0-9a-f]{8})?-[0-9a-f]{8}(\.[a-z0-9]+)")
 SHARED = ("/shorts/accents.css", "/shorts/keys.json")  # one file for all languages
-
-
-# Temporary: the films of the Shorts in German, French and Chinese are still being drawn, so the Shorts pages
-# have a film in English and the still elsewhere. Remove with series.FILMS_REQUIRED = False.
-FILMS_PENDING = r"shorts/.*"
 
 
 def strip_lang(path: str) -> str:
@@ -608,7 +603,9 @@ class Skeleton(HTMLParser):
             return [f"{key}["] + [f"  {x}" for v in value for x in self.structured(v)] + ["]"]
         text = str(value)
         if isinstance(value, str) and key not in {"@type: ", "@context: "}:
-            if text.startswith(("http://", "https://", "/")):
+            if key.startswith("duration"):  # a translated film ends on its end card: its own length
+                text = "length"
+            elif text.startswith(("http://", "https://", "/")):
                 text = self.urls.norm(text, self.lang, any_lang=True)
             elif not re.fullmatch(r"\d{4}-\d{2}-\d{2}(T[\d:+.Z-]+)?|P[\dTHMSD]+", text):
                 text = "text" if text.strip() else "(empty)"
@@ -811,7 +808,7 @@ def check_pages(  # noqa: C901, PLR0912
             where = have[lang].relative_to(root).as_posix()
             if lang in navs and "en" in navs and navs[lang] != navs["en"]:
                 problems.add(where, "navigation", f"items {navs[lang]} are not the English page's {navs['en']}")
-            if lines[lang] != lines["en"] and not re.fullmatch(FILMS_PENDING, rest):
+            if lines[lang] != lines["en"]:
                 problems.add(where, "structure", difference(lines["en"], lines[lang], lang, limit))
     return pages
 

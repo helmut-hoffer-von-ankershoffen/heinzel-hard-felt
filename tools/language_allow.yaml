@@ -1,4 +1,11 @@
 {
+ "ignore_lines": [
+  {
+   "page": "shorts/.*",
+   "line": "(cite|p) .*\\{(17|122)( 18[0-9][0-9])?\\}",
+   "reason": "a quotation's citation names the translator of that language and the year, which the English does not"
+  }
+ ],
  "about": "What may differ between the English, German, French and Chinese versions of a page, for tools/check_languages.py. JSON, which is valid YAML. Every entry needs a reason; an entry that matches nothing fails the check, so remove what is no longer needed. The navigation that stays at the top and the language switch cannot be allowed here.",
  "english_only_pages": [
   {
@@ -54,6 +61,10 @@
  ],
  "text_attributes": [
   {
+   "attribute": "data-title",
+   "reason": "a Short's title for the share sheet: present and translated"
+  },
+  {
    "attribute": "data-done",
    "reason": "the words of a Short's share button: present and translated, never equal"
   },
@@ -91,16 +102,6 @@
   }
  ],
  "drop_subtrees": [
-  {
-   "selector": "span.shorts-tile-play",
-   "langs": [
-    "en",
-    "de",
-    "fr",
-    "zh"
-   ],
-   "reason": "temporary: the play mark of a Short that has a film, which only English has so far (series.py FILMS_REQUIRED)"
-  },
   {
    "selector": "span.tr-orig",
    "langs": [

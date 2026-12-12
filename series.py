@@ -45,7 +45,6 @@ SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 TITLE_WIDTH = 70  # the build's limit for <title>
 ITEM_TITLE = 48  # the contract's limit for an item's title
 HOUSE_LINE = "AI-made. Written at night, while you slept."
-FILMS_REQUIRED = False  # until the films in German, French and Chinese are drawn (then True)
 
 # The strings of the series pages: English here, German, French and Chinese below with the same keys.
 EN = {
@@ -645,7 +644,7 @@ def localize(data: Data, lang: str, *, strict: bool = True) -> Data:
                                         ("transcript", transcript, i.transcript)):
                 if len(mine) != len(english):
                     raise fail(where, f"`{name}` has {len(mine)} entries, the English {len(english)}")
-            if strict and FILMS_REQUIRED and i.film and i.film.playable and not (movie and movie.playable):
+            if strict and i.film and i.film.playable and not (movie and movie.playable):
                 raise fail(where, "no film: the English Short has one")
             i.slides, i.lines, i.film, i.transcript = slides, lines, movie, transcript
             i.caption = opt(own, "caption")
@@ -711,6 +710,12 @@ class Out:
         return self.media[src]
 
 
+def poster_name(src: str) -> str:
+    """A film's name with its language: `series-media/de/a.mp4` and `de/a.mp4` are both `de-a`."""
+    parts = Path(src).with_suffix("").parts
+    return "-".join(parts[-2:] if len(parts) > 1 and parts[-2] in LANGS else parts[-1:])
+
+
 def poster(o: Out, f: Film) -> str:
     """A film's poster: its first frame, in the film's own shape, so the player neither shows bars nor jumps.
 
@@ -720,7 +725,7 @@ def poster(o: Out, f: Film) -> str:
     source = o.data.base / f.src
     digest = hashlib.sha256(source.read_bytes()).hexdigest()[:8]
     folder = POSTERS if source.resolve().is_relative_to(ROOT / "data") else Path(tempfile.gettempdir())
-    target = folder / f"{Path(f.src).stem}-poster-{digest}.jpg"
+    target = folder / f"{poster_name(f.src)}-poster-{digest}.jpg"
     if not target.is_file():
         folder.mkdir(parents=True, exist_ok=True)
         cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(source), "-frames:v", "1", "-q:v", "3", str(target)]
@@ -1315,7 +1320,10 @@ def build(b: ModuleType, ctx: object) -> list[str]:
     pages = write_all(b, ctx, data)
     # posters of films that are gone or changed
     films = [data.base / i.film.src for s in data.series for i in s.items if i.film and i.film.playable]
-    kept = {f"{f.stem}-poster-{hashlib.sha256(f.read_bytes()).hexdigest()[:8]}.jpg" for f in films}
+    kept = {
+        f"{poster_name(str(f.relative_to(data.base / data.media)))}-poster-{hashlib.sha256(f.read_bytes()).hexdigest()[:8]}.jpg"
+        for f in films
+    }
     for old in POSTERS.glob("*.jpg"):
         if old.name not in kept:
             old.unlink()
