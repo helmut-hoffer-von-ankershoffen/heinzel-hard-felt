@@ -788,6 +788,7 @@ def team_section(b: ModuleType, ctx: object, head: str, note: str, signs: str) -
   <a class="team-shorts-pic{side}{" is-portrait" if author and author.get("portrait") else ""}" href="{href}" hreflang="en">{pic}</a>
   <span class="team-name">{page}</span>
   <p class="team-role"><a href="{href}" hreflang="en">{e(line)} →</a></p></li>""")
+    copy_media(b, o)
     return f"""<section class="team-group team-shorts" aria-labelledby="team-shorts"><h2 id="team-shorts">{e(head)}</h2>
 <p class="team-note">{e(note)}</p>
 <ul class="team-cards">{"".join(cards)}</ul></section>"""
@@ -810,6 +811,7 @@ def teaser(b: ModuleType, ctx: object, title: str, more: str, count: int = 6) ->
         for i in items
         if i.series
     )
+    copy_media(b, o)
     return f"""<section class="shorts-teaser" aria-labelledby="shorts-head">
   <div class="head-row"><h2 class="frame-head" id="shorts-head">{e(title)}</h2>
     <a class="shorts-all" href="/shorts/" hreflang="en">{e(more)} →</a></div>
@@ -901,11 +903,16 @@ def write_all(b: ModuleType, ctx: object, data: Data, *, drafts: bool = False) -
         b.redirect(f"/series/{s.slug}/index.html", s.path, o.ctx)
         for i in s.items:
             b.redirect(f"/series/{s.slug}/{i.n}/index.html", i.path, o.ctx)
+    copy_media(b, o)
+    return pages
+
+
+def copy_media(b: ModuleType, o: Out) -> None:
+    """Copy every media file the pages named to its address."""
     for src, target in o.media.items():
         out = b.ROOT / target.lstrip("/")
         out.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(data.base / src, out)
-    return pages
+        shutil.copyfile(o.data.base / src, out)
 
 
 def build(b: ModuleType, ctx: object) -> list[str]:
