@@ -1,0 +1,67 @@
+# The series pages: the data contract
+
+`series.py` builds `/series/` (every series), `/series/<slug>/` (one series, newest item first),
+`/series/<slug>/<n>/` (one item) and Atom feeds at `/series/feed.xml` and `/series/<slug>/feed.xml`. It reads one
+file, `data/series.json`, written by the renderer in the private repository. Without that file nothing is built.
+A working example with placeholder media: `tools/fixtures/series/series.json`.
+
+## Guards the build keeps
+
+- Only items with `"approved": true` (the owner's yes) are built; a series with no approved item is left out.
+- Every series needs `"reveal": "public"`; anything else fails the build. Sealed Universe material never gets a page.
+- Every picture and film named must exist; a quoted line needs a source; links are `https://`.
+- The pages are English only and `noindex` until they have translations (the sitemap lists every page in four
+  languages). The house line "AI-made. Written at night, while you slept." ends a caption unless the series sets its
+  own `caption_end`. The sender is Hard Felt (ruling 138).
+
+## The file (version 1)
+
+```
+{
+ "version": 1,
+ "media": "series-media",              // folder of the files, relative to this file
+ "channels": {                          // the house accounts; null where none exists
+  "instagram": {"url": "https://...", "handle": "..."},
+  "youtube": null                       // or {"url": "https://...", "name": "..."}
+ },
+ "series": [{
+  "slug": "lower-case-words",
+  "title": "...", "reveal": "public",
+  "owners": [{"name": "...", "team": "team-page-slug or null"}],
+  "genre": "...", "format": "...", "cadence": "...",
+  "description": "one or two sentences",
+  "accent": "#3c6b3f",
+  "cta": {"text": "the series' own call to action", "url": "/path/ or https://..."},
+  "caption_end": "fixed closing line, or null",
+  "instagram": null, "youtube": null,   // the series' own account or playlist, if any
+  "items": [{
+   "n": 1, "date": "2026-12-14", "title": "at most 48 characters",
+   "kind": "card | comic | postcard | reel",
+   "approved": false,
+   "still": {"src": "a.jpg", "width": 1080, "height": 1350, "alt": "what it shows"},
+   "slides": [ /* pictures as above, in order; empty for a single picture */ ],
+   "film": {"src": "a.mp4", "width": 1080, "height": 1350, "sound": true, "seconds": 8},   // or null
+   "lines": [{"text": "...", "cite": "Author, Book IV.17, tr. Translator"},              // a quote
+             {"who": "Speaker", "text": "..."},                                        // a spoken line
+             {"text": "..."}],                                                         // plain text
+   "caption": "or null",
+   "sources": [{"title": "...", "url": "https://..."}],
+   "instagram": "https://... the post, or null", "youtube": "https://... or null"
+  }]
+ }]
+}
+```
+
+The still is the item's link preview and the film's poster. Films play on the page (self-hosted, `media-src 'self'`);
+YouTube and Instagram are links, never embeds (the CSP allows no frames).
+
+## Commands
+
+```
+uv run --with markdown python build.py                                                  # with data/series.json
+uv run --with markdown python series.py --data tools/fixtures/series/series.json --drafts   # local preview only
+python3 -m unittest tools/test_series.py
+```
+
+A `--drafts` preview writes `series/` into the tree with every item marked "Preview, not published": never commit
+it; `rm -r series` after looking.

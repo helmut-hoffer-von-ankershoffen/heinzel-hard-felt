@@ -1,0 +1,105 @@
+{
+ "version": 1,
+ "media": "media",
+ "channels": {
+  "instagram": {"url": "https://example.com/instagram-placeholder", "handle": "placeholder_handle"},
+  "youtube": null
+ },
+ "series": [
+  {
+   "slug": "placeholder-quotes",
+   "title": "Placeholder Quotes",
+   "reveal": "public",
+   "owners": [{"name": "Placeholder Heinzel", "team": null}],
+   "genre": "An old sentence, then a reply",
+   "format": "Two-slide card",
+   "cadence": "Weekly",
+   "description": "A fixture series: a quoted sentence with its citation, and one line of reply. No real content.",
+   "accent": "#3c6b3f",
+   "cta": {"text": "Send this to one particular friend", "url": "/series/placeholder-quotes/"},
+   "caption_end": null,
+   "instagram": null,
+   "youtube": null,
+   "items": [
+    {
+     "n": 1,
+     "date": "2026-12-14",
+     "title": "Fixture card one",
+     "kind": "card",
+     "approved": false,
+     "still": {"src": "placeholder-a.jpg", "width": 1080, "height": 1350, "alt": "A green placeholder grid"},
+     "slides": [
+      {"src": "placeholder-a.jpg", "width": 1080, "height": 1350, "alt": "Slide one: a green placeholder grid"},
+      {"src": "placeholder-d.jpg", "width": 1080, "height": 1350, "alt": "Slide two: an ochre placeholder grid"}
+     ],
+     "film": null,
+     "lines": [
+      {"text": "A quoted placeholder sentence, copied exactly from its source.", "cite": "Author, Book I.1, tr. Translator"},
+      {"who": "Placeholder Heinzel", "text": "A placeholder reply in one line."}
+     ],
+     "caption": "Placeholder caption.",
+     "sources": [{"title": "Placeholder source", "url": "https://example.com/source"}],
+     "instagram": "https://example.com/instagram-post-placeholder",
+     "youtube": null
+    },
+    {
+     "n": 2,
+     "date": "2026-12-21",
+     "title": "Fixture reel two",
+     "kind": "reel",
+     "approved": false,
+     "still": {"src": "placeholder-b.jpg", "width": 1080, "height": 1350, "alt": "A blue placeholder grid"},
+     "slides": [],
+     "film": {"src": "placeholder-film.mp4", "width": 540, "height": 676, "sound": true, "seconds": 3},
+     "lines": [{"text": "A placeholder line under a short film with a tone."}],
+     "caption": null,
+     "sources": [],
+     "instagram": null,
+     "youtube": "https://example.com/youtube-placeholder"
+    }
+   ]
+  },
+  {
+   "slug": "placeholder-strip",
+   "title": "Placeholder Strip",
+   "reveal": "public",
+   "owners": [{"name": "First Placeholder", "team": null}, {"name": "Second Placeholder", "team": null}],
+   "genre": "Two regulars on a sofa",
+   "format": "Four-panel comic",
+   "cadence": "Twice a week",
+   "description": "A fixture series with two signers and a fixed closing line on every caption. No real content.",
+   "accent": "#a3302a",
+   "cta": {"text": "Send this to the friend who overthinks", "url": "/series/placeholder-strip/"},
+   "caption_end": "A fixed placeholder closing line. AI-made.",
+   "instagram": null,
+   "youtube": null,
+   "items": [
+    {
+     "n": 1,
+     "date": "2026-12-15",
+     "title": "Fixture strip one",
+     "kind": "comic",
+     "approved": true,
+     "still": {"src": "placeholder-c.jpg", "width": 1080, "height": 1350, "alt": "Panel one: a red placeholder grid"},
+     "slides": [
+      {"src": "placeholder-c.jpg", "width": 1080, "height": 1350, "alt": "Panel one: a red placeholder grid"},
+      {"src": "placeholder-a.jpg", "width": 1080, "height": 1350, "alt": "Panel two: a green placeholder grid"},
+      {"src": "placeholder-b.jpg", "width": 1080, "height": 1350, "alt": "Panel three: a blue placeholder grid"},
+      {"src": "placeholder-d.jpg", "width": 1080, "height": 1350, "alt": "Panel four: an ochre placeholder grid"}
+     ],
+     "film": null,
+     "lines": [
+      {"who": "First Placeholder", "text": "An observation."},
+      {"who": "First Placeholder", "text": "An enormous conclusion."},
+      {"who": "Second Placeholder", "text": "One question about the evidence?"},
+      {"who": "First Placeholder", "text": "The smaller truth."}
+     ],
+     "caption": null,
+     "sources": [],
+     "instagram": null,
+     "youtube": null
+    }
+   ]
+  }
+ ]
+}
