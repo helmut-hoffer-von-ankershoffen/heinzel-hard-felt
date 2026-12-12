@@ -481,6 +481,7 @@ def product_page(b: ModuleType, ctx: Any, p: Product) -> str:
       <p class="shop-js" hidden><button type="button" class="shop-add" data-add data-shop="{p.id}" data-shop-at="shop">{e(t["shop_add"])}</button></p>
       <p class="shop-added" data-added role="status"></p>
       <noscript><ul class="shop-direct">{direct}</ul></noscript>
+      <p class="shop-from"><a href="{e(p.url)}" rel="noopener" data-shop="{p.id}" data-shop-at="shop">{e(t["shop_at_provider"].replace("{provider}", PROVIDER))} ↗</a></p>
       {more}
     </div>
   </div>
