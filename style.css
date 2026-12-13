@@ -2028,20 +2028,20 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .shop-say b { font: 600 .78em var(--sans); font-style: normal; color: var(--muted); margin-right: .25em; }
 
 /* The shop's pages (design round of 13 December 2026). Spacing 8, 12, 16, 24, 40; prices never bold. */
-/* The basket stands at the end of the line of sections and stays with it: there once it holds something, filled like
-   the buttons, with a short hop when something is added and, now and then, a small one to say "this way". */
-.nav-basket { position: relative; flex: none; margin-left: auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; height: 32px; padding: 0 12px; border-radius: 999px; background: var(--ink); color: var(--paper); text-decoration: none; font: 700 .8rem var(--sans); }
+/* The basket stands at the end of the line of sections and stays with it: there once it holds something, filled in
+   signal red, with a bump when something is added and a hop and tilt left and right after load and every eight seconds to say "this way". */
+.nav-basket { position: relative; flex: none; margin-left: auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; height: 32px; padding: 0 12px; border-radius: 999px; background: #c4301c; color: #fff; text-decoration: none; font: 700 .8rem var(--sans); } /* signal red, both themes: white on it is 5.5:1 */
 .nav-basket[hidden] { display: none; }
 .nav-basket::after { content: ""; position: absolute; inset: -6px 0; }
 .nav-basket:hover { text-decoration: none; }
 .nav-basket svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .nav-basket-go { display: none; }
 @media (min-width: 760px) { .nav-basket:not([aria-current]) .nav-basket-go { display: inline; } }
-@keyframes basket-hint { 0%, 86%, 100% { transform: none; } 89% { transform: translateY(-4px); } 92% { transform: none; } 95% { transform: translateY(-2px); } }
-@keyframes basket-bump { 40% { transform: scale(1.2); } }
+@keyframes basket-hint { 0%, 14%, 100% { transform: none; } 2.5% { transform: translateY(-7px) scale(1.12); } 4.5% { transform: rotate(-12deg) scale(1.12); } 6.5% { transform: rotate(11deg) scale(1.12); } 8.5% { transform: rotate(-8deg) scale(1.08); } 10.5% { transform: rotate(5deg) scale(1.04); } 12% { transform: translateY(-3px); } }
+@keyframes basket-bump { 35% { transform: scale(1.35); } 65% { transform: scale(.92); } }
 @media (prefers-reduced-motion: no-preference) {
-  .nav-basket:not([aria-current]) { animation: basket-hint 7s ease-in-out 2s infinite; }
-  .nav-basket.bump { animation: basket-bump .45s ease-out; }
+  .nav-basket:not([aria-current]) { animation: basket-hint 8s ease-in-out .6s infinite; }
+  .nav-basket.bump { animation: basket-bump .55s ease-out; }
 }
 .sitebar:has(.nav-basket) { flex-wrap: nowrap; align-items: center; }
 @media (max-width: 599px) {
