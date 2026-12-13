@@ -1872,14 +1872,15 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 @media (max-width: 699px) {
   .sitebar { padding-inline: 8px; }
   .sitenav { column-gap: 7.5px; margin-left: -8px; padding-left: 8px; }
-  .sitenav a, .sitenav a:nth-last-child(2) { text-transform: none; letter-spacing: -.01em; font-size: clamp(8.75px, 2.4vw, 12px); }
+  .sitenav a, .sitenav a:nth-last-child(2) { text-transform: none; letter-spacing: -.01em; font-size: clamp(8.75px, 2.3vw, 12px); }
   .sitenav a.nav-home:first-child { margin: 0 -12px; }
   .nav-mark { width: 20px; height: 20px; }
 }
-/* below 420 no room for the mark beside seven names; the wordmark above is the way home */
-@media (max-width: 419px) {
-  .sitenav a.nav-home:first-child { display: none; }
-}
+/* No room for the mark beside seven names on the narrowest phones, nor beside the longest words: French below 420,
+   German below 375; the wordmark above is the way home. */
+@media (max-width: 359px) { .sitenav a.nav-home:first-child { display: none; } }
+@media (max-width: 374px) { :lang(de) .sitenav a.nav-home:first-child { display: none; } }
+@media (max-width: 419px) { :lang(fr) .sitenav a.nav-home:first-child { display: none; } }
 @media (min-width: 700px) and (max-width: 899px) { .sitenav { column-gap: 14px; } .sitenav a { letter-spacing: .04em; } }
 @media (max-width: 599px) and (min-height: 521px) { :root { --topbar-h: 44px; } }
 .sitenav a[href$="/worry-or-sweep/"], .sitenav a[href$="/worry-or-sweep/"]::after { text-transform: none; }

@@ -1572,7 +1572,8 @@ BAR = """(mobile) => {
     if (Math.abs(nav.top - bar.getBoundingClientRect().bottom) > 1.5) out.push('the sections do not stay under the top bar: ' + Math.round(nav.top));
   }
   if (innerWidth < 600 && innerHeight > 520 && bar.getBoundingClientRect().height < 43.5) out.push('the stuck navigation is under 44px: ' + bar.getBoundingClientRect().height);
-  if (innerWidth >= 360 && innerWidth < 600 && innerHeight > 520) {
+  const room = {de: 375, fr: 420}[document.documentElement.lang] || 360;
+  if (innerWidth >= room && innerWidth < 600 && innerHeight > 520) {
     const home = document.querySelector('.nav-home'), nav = document.querySelector('.sitenav');
     const hr = home && home.getBoundingClientRect();
     if (!hr || hr.width < 43.5 || hr.height < 43.5) out.push('the mark at the left of the stuck navigation is not a 44px target');
@@ -2103,7 +2104,8 @@ def nav_line_sweep(pw: Playwright, base: str) -> int:
                       seen: on.left >= n.left - 1 && on.right <= n.right + 1,
                       right: n.right, page: document.documentElement.scrollWidth, vw: innerWidth}; }""")
             where = f"nav {lang or '/en'} {width}px"
-            if r["n"] != (7 if width < 420 else 8) or not r["listen"]:
+            bare = width < {"/de": 375, "/fr": 420}.get(lang, 360)  # no room for the mark there
+            if r["n"] != (7 if bare else 8) or not r["listen"]:
                 problems.append(f"{where}: {r['n']} links, Listen {r['listen']}")
             if r["spread"] > 6:
                 problems.append(f"{where}: the sections take more than one line")
