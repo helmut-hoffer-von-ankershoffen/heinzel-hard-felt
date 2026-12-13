@@ -34,9 +34,10 @@
   };
   const count = () => {
     const n = Object.values(items).reduce((a, b) => a + b, 0);
-    for (const el of document.querySelectorAll("[data-cart-count]")) el.textContent = n ? ` (${n})` : "";
     for (const el of document.querySelectorAll("[data-cart-pill]")) {
+      el.dataset.name ||= el.getAttribute("aria-label");
       el.querySelector("[data-cart-n]").textContent = n || "";
+      el.setAttribute("aria-label", n ? `${el.dataset.name}: ${n}` : el.dataset.name);
     }
   };
 
@@ -90,7 +91,9 @@
     const variant = item.querySelector("[data-variant]");
     const it = data.items[variant.value];
     if (!it) return;
-    item.querySelector("[data-total]").textContent = cost(gross(euro(it.price)));
+    const amount = money(gross(euro(it.price)), "€");
+    const [before, ...after] = cost(gross(euro(it.price))).split(amount);
+    item.querySelector("[data-total]").replaceChildren(make("small", "", before), amount + after.join(amount));
     item.querySelector("[data-tax]").textContent = taxLine();
     const ship = shipping(it.kind);
     item.querySelector("[data-ship]").textContent =
@@ -118,8 +121,9 @@
     const what = make("a", "shop-kind", [kinds[it.kind], it.variant].filter(Boolean).join(" · "));
     what.href = `${lang === "en" ? "" : `/${lang}`}/shop/${it.p}/`;
     what.append(make("span", "shop-name", it.name));
-    const label = make("label", "shop-n", say.shop_qty);
+    const label = make("label", "shop-n");
     const input = make("input");
+    input.setAttribute("aria-label", say.shop_qty);
     input.type = "number";
     input.min = 1;
     input.max = MAX;
@@ -195,12 +199,12 @@
       ship = one === null || ship === null ? null : ship + one * n;
     }
     const total = goods();
-    cart.querySelector("[data-subtotal]").textContent = fill("shop_subtotal", cost(total));
-    cart.querySelector("[data-shipping]").textContent =
-      ship === null ? say.shop_shipping_none : fill("shop_shipping_sum", cost(round(ship)));
-    cart.querySelector("[data-grand]").textContent =
-      ship === null ? fill("shop_subtotal", cost(total)) : fill("shop_grand", cost(round(total + ship)));
-    cart.querySelector("[data-tax]").textContent = taxLine();
+    cart.querySelector("[data-subtotal]").textContent = cost(total);
+    cart.querySelector("[data-shipping]").textContent = ship === null ? say.shop_shipping_none : cost(round(ship));
+    cart.querySelector("[data-grand]").textContent = cost(ship === null ? total : round(total + ship));
+    cart.querySelector("[data-with-ship]").hidden = ship === null;
+    cart.querySelector("[data-without-ship]").hidden = ship !== null;
+    cart.querySelector("[data-tax]").textContent = `${taxLine()} · ${say.shop_counts}`;
   };
 
   const draw = () => {

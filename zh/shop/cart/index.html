@@ -41,7 +41,7 @@
 <link rel="icon" href="/favicon.svg?v=29c577ff" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest?v=ba8b1c4c">
 <link rel="alternate" type="application/atom+xml" title="Hard Felt" href="/zh/feed.xml">
-<link rel="stylesheet" href="/style.css?v=0dbbb8e3">
+<link rel="stylesheet" href="/style.css?v=086c18bd">
 <script src="/theme.js?v=87023911"></script>
 <script src="/analytics.js?v=4729d771" defer></script>
 <script src="/listen.js?v=e722339a" defer></script>
@@ -92,7 +92,7 @@
     <button class="theme-switch" type="button" aria-label="切换浅色和深色"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><g filter="url(#felt-small)"><circle class="sun" cx="12" cy="12" r="5"/><path class="rays" d="M12 1v4M12 19v4M1 12h4M19 12h4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M4.2 19.8 7 17M17 7l2.8-2.8"/><path class="moon" d="M15.5 3.5a8.5 8.5 0 1 0 5 13.6 7 7 0 0 1-5-13.6z"/></g></svg></button>
   </div>
 </div>
-<header class="masthead masthead-inner masthead-compact">
+<header class="masthead masthead-inner masthead-compact masthead-shop">
   <div class="mast">
     <a class="cover" href="/zh/" tabindex="-1" aria-hidden="true"><picture>
       <source type="image/webp" srcset="/images/cover-600.webp">
@@ -119,40 +119,39 @@
 </header>
 </div>
 <div class="sitebar">
-  <nav class="sitenav" aria-label="栏目"><a href="/zh/" class="nav-home" aria-label="最新" data-short="最新"><img class="nav-mark" src="/favicon-48.png" width="28" height="28" alt="" decoding="async"><span>最新</span></a><a href="/zh/shorts/" data-short="短片"><span>短片</span></a><a href="/zh/worry-or-sweep/" data-short="p(doom)"><span>p(doom)</span></a><a href="/zh/timeline/" data-short="指数"><span>指数</span></a><a href="/zh/listen/">收听</a><a href="/zh/precision-and-recall/" data-short="基准"><span>基准</span></a><a href="/zh/shop/" aria-current="page">商店</a><a href="/zh/about/" data-short="关于"><span>关于</span></a></nav>
+  <nav class="sitenav" aria-label="栏目"><a href="/zh/" class="nav-home" aria-label="最新" data-short="最新"><img class="nav-mark" src="/favicon-48.png" width="28" height="28" alt="" decoding="async"><span>最新</span></a><a href="/zh/shorts/" data-short="短片"><span>短片</span></a><a href="/zh/worry-or-sweep/" data-short="p(doom)"><span>p(doom)</span></a><a href="/zh/timeline/" data-short="指数"><span>指数</span></a><a href="/zh/listen/">收听</a><a href="/zh/precision-and-recall/" data-short="基准"><span>基准</span></a><a href="/zh/shop/" aria-current="page">商店</a><a href="/zh/about/" data-short="关于"><span>关于</span></a></nav><a class="nav-basket" data-cart-pill href="/zh/shop/cart/" aria-label="购物车" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5 10h-13z M8 9l4-5 4 5"/></svg><span class="shop-sr">购物车</span><span data-cart-n></span></a>
 </div>
 <div class="stitch-row"><div class="stitch" aria-hidden="true"></div></div>
-<div class="shop-bar"><a class="shop-pill" data-cart-pill href="/zh/shop/cart/" aria-label="购物车"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5 10h-13z M8 9l4-5 4 5"/></svg><span data-cart-n></span></a></div>
 <main id="main">
 <article class="post page shop-page">
-  <header class="post-head">
-    <h1 class="post-title">购物车</h1>
-    <p class="standfirst">我们的奇点之旅纪念品。商业模式：把美元换成 token。<span class="shop-credit">由人类创造力与 AI 共同创作。</span></p>
-    <div class="stitch" aria-hidden="true"></div>
-  </header>
+  <header class="post-head"><h1 class="post-title">购物车</h1></header>
   <noscript><p class="shop-note">购物车需要启用 JavaScript。每个商品页面另有直接前往结账的链接。</p></noscript>
   <div class="shop-cart" data-cart>
-    <p data-empty hidden>购物车是空的。</p>
+    <div class="shop-empty" data-empty hidden>
+      <p>购物车是空的。</p>
+      <p><a class="shop-back" href="/zh/shop/">返回商店</a></p>
+    </div>
     <div class="shop-pay" data-sum hidden>
-      <p class="shop-total" data-grand></p>
+      <p class="shop-amount shop-grand"><span data-with-ship>含运费合计</span><span data-without-ship hidden>商品</span> <strong data-grand></strong></p>
       <p class="shop-tax" data-tax></p>
       <p><button type="button" class="shop-add shop-go" data-checkout data-shop="checkout" data-shop-at="shop">结账</button></p>
       <p class="shop-note">你将离开本站。Fourthwall 会在你下单付款前按你的地址显示准确的运费和税费。</p>
     </div>
-    <ul class="shop-lines" data-lines></ul>
-    <div data-sum hidden>
+    <div class="shop-basketful" data-sum hidden>
+      <ul class="shop-lines" data-lines></ul>
       <p class="shop-field shop-js" hidden><label>寄送至 <select data-country><option value="DE" selected>DE</option><option value="AT">AT</option><option value="BE">BE</option><option value="BG">BG</option><option value="CY">CY</option><option value="CZ">CZ</option><option value="DK">DK</option><option value="EE">EE</option><option value="ES">ES</option><option value="FI">FI</option><option value="FR">FR</option><option value="GR">GR</option><option value="HR">HR</option><option value="HU">HU</option><option value="IE">IE</option><option value="IT">IT</option><option value="LT">LT</option><option value="LU">LU</option><option value="LV">LV</option><option value="MT">MT</option><option value="NL">NL</option><option value="PL">PL</option><option value="PT">PT</option><option value="RO">RO</option><option value="SE">SE</option><option value="SI">SI</option><option value="SK">SK</option><option value="GB">GB</option><option value="CH">CH</option><option value="US">US</option><option value="">…</option></select></label></p>
-      <p class="shop-ship" data-subtotal></p>
-      <p class="shop-ship" data-shipping></p>
+      <p class="shop-amount"><span>商品</span> <span data-subtotal></span></p>
+      <p class="shop-amount"><span>运费</span> <span data-shipping></span></p>
+      <p class="shop-note">运费按单件计算，多件通常更便宜。</p>
+      <p class="shop-textlink"><a href="/zh/shop/">返回商店 →</a></p>
     </div>
-    <p class="shop-all"><a href="/zh/shop/">返回商店 →</a></p>
   </div>
   <div class="shop-terms"><ul><li>卖家是 Fourthwall：收款、印制、发货和售后均由其按自身条款处理。</li><li>下单后印制：制作需 2 至 5 个工作日，美国以外地区运输约需 2 至 4 周。</li><li>如果商品从欧盟以外发货，结账时可能加收关税，付款前会显示。</li><li>欧盟、欧洲经济区和英国的买家可在收货后 14 天内无理由撤销订单（个性化商品除外），请通过商店的联系表单提出。</li></ul></div>
   <div hidden data-kinds><span data-kind="mug">马克杯</span><span data-kind="print">海报</span><span data-kind="postcard">明信片</span><span data-kind="tote">帆布袋</span><span data-kind="notebook">笔记本</span><span data-kind="sticker">贴纸</span><span data-kind="tee">T 恤</span><span data-kind="sweatshirt">卫衣</span></div>
-  <div hidden data-strings><span data-s="shop_about">约 {price}</span><span data-s="shop_tax_line">含 {vat}% 德国增值税，运费另计。以结账页面的总额为准。</span><span data-s="shop_tax_other">含该国 {vat}% 增值税，运费另计。以结账页面的总额为准。</span><span data-s="shop_tax_none">不含所在国税费，运费另计。以结账页面的总额为准。</span><span data-s="shop_subtotal">商品：{price}</span><span data-s="shop_shipping_sum">按单件费率计算的运费：{price}。多件通常更便宜。</span><span data-s="shop_shipping_none">另加运费，结账时显示。</span><span data-s="shop_grand">含运费总额：{price}</span><span data-s="shop_remove">移除</span><span data-s="shop_qty">数量</span><span data-s="shop_gone">购物车中有商品已停售，已被移除。</span><span data-s="shop_leaving">正在打开结账页面…</span></div>
+  <div hidden data-strings><span data-s="shop_about">约 {price}</span><span data-s="shop_tax_line">含 {vat}% 德国增值税</span><span data-s="shop_tax_other">含该国 {vat}% 增值税</span><span data-s="shop_tax_none">未含贵国税费</span><span data-s="shop_counts">以结账页总额为准</span><span data-s="shop_shipping_none">运费见结账页</span><span data-s="shop_subtotal">商品：{price}</span><span data-s="shop_remove">移除</span><span data-s="shop_qty">数量</span><span data-s="shop_gone">购物车中有商品已停售，已被移除。</span><span data-s="shop_leaving">正在打开结账页面…</span></div>
 </article>
 </main>
-<script src="/shop.js?v=d53f82e7" defer></script>
+<script src="/share.js?v=65a455f9" defer></script><script src="/shop.js?v=974936c3" defer></script>
 <footer class="colophon">
   <div class="colophon-inner">
     <p class="signoff">夜里写的，趁你睡着。早上好。</p>

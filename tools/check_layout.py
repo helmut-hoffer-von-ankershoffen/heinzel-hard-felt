@@ -1692,7 +1692,8 @@ def bar_sweep(pw: Playwright, base: str, urls: list[str]) -> int:
                         page.evaluate("window.scrollTo(0, 80)")
                         page.wait_for_timeout(30)
                         seen = page.evaluate("() => { const t = document.querySelector('.topbar-tools').getBoundingClientRect(), n = document.querySelector('.sitebar').getBoundingClientRect(); return [Math.round(t.top), Math.round(n.top), innerHeight]; }")
-                        if page.evaluate("document.documentElement.scrollHeight") > height + 400 and (seen[0] != 0 or seen[1] <= 0):
+                        bare = page.evaluate("!!document.querySelector('.masthead-shop')")  # no masthead to stay over: the navigation takes over at once
+                        if page.evaluate("document.documentElement.scrollHeight") > height + 400 and (seen[1] != 0 if bare else (seen[0] != 0 or seen[1] <= 0)):
                             errors += 1
                             sys.stdout.write(f"{url} {width}x{height} {theme}: at the top of the page the language and theme tools are not what stays (tools {seen[0]}, navigation {seen[1]})\n")
                 for url in ANCHORS:

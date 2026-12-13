@@ -41,7 +41,7 @@
 <link rel="icon" href="/favicon.svg?v=29c577ff" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest?v=ba8b1c4c">
 <link rel="alternate" type="application/atom+xml" title="Hard Felt" href="/fr/feed.xml">
-<link rel="stylesheet" href="/style.css?v=0dbbb8e3">
+<link rel="stylesheet" href="/style.css?v=086c18bd">
 <script src="/theme.js?v=87023911"></script>
 <script src="/analytics.js?v=4729d771" defer></script>
 <script src="/listen.js?v=e722339a" defer></script>
@@ -92,7 +92,7 @@
     <button class="theme-switch" type="button" aria-label="Basculer entre clair et sombre"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><g filter="url(#felt-small)"><circle class="sun" cx="12" cy="12" r="5"/><path class="rays" d="M12 1v4M12 19v4M1 12h4M19 12h4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M4.2 19.8 7 17M17 7l2.8-2.8"/><path class="moon" d="M15.5 3.5a8.5 8.5 0 1 0 5 13.6 7 7 0 0 1-5-13.6z"/></g></svg></button>
   </div>
 </div>
-<header class="masthead masthead-inner masthead-compact">
+<header class="masthead masthead-inner masthead-compact masthead-shop">
   <div class="mast">
     <a class="cover" href="/fr/" tabindex="-1" aria-hidden="true"><picture>
       <source type="image/webp" srcset="/images/cover-600.webp">
@@ -119,40 +119,39 @@
 </header>
 </div>
 <div class="sitebar">
-  <nav class="sitenav" aria-label="Rubriques"><a href="/fr/" class="nav-home" aria-label="Le plus récent" data-short="Récent"><img class="nav-mark" src="/favicon-48.png" width="28" height="28" alt="" decoding="async"><span>Le plus récent</span></a><a href="/fr/shorts/" data-short="Shorts"><span>Shorts</span></a><a href="/fr/worry-or-sweep/" data-short="p(doom)"><span>p(doom)</span></a><a href="/fr/timeline/" data-short="Exponentielle"><span>Exponentielle</span></a><a href="/fr/listen/">Écouter</a><a href="/fr/precision-and-recall/" data-short="Benchmark"><span>Benchmark</span></a><a href="/fr/shop/" aria-current="page">Boutique</a><a href="/fr/about/" data-short="À propos"><span>À propos</span></a></nav>
+  <nav class="sitenav" aria-label="Rubriques"><a href="/fr/" class="nav-home" aria-label="Le plus récent" data-short="Récent"><img class="nav-mark" src="/favicon-48.png" width="28" height="28" alt="" decoding="async"><span>Le plus récent</span></a><a href="/fr/shorts/" data-short="Shorts"><span>Shorts</span></a><a href="/fr/worry-or-sweep/" data-short="p(doom)"><span>p(doom)</span></a><a href="/fr/timeline/" data-short="Exponentielle"><span>Exponentielle</span></a><a href="/fr/listen/">Écouter</a><a href="/fr/precision-and-recall/" data-short="Benchmark"><span>Benchmark</span></a><a href="/fr/shop/" aria-current="page">Boutique</a><a href="/fr/about/" data-short="À propos"><span>À propos</span></a></nav><a class="nav-basket" data-cart-pill href="/fr/shop/cart/" aria-label="Panier" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5 10h-13z M8 9l4-5 4 5"/></svg><span class="shop-sr">Panier</span><span data-cart-n></span></a>
 </div>
 <div class="stitch-row"><div class="stitch" aria-hidden="true"></div></div>
-<div class="shop-bar"><a class="shop-pill" data-cart-pill href="/fr/shop/cart/" aria-label="Panier"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5 10h-13z M8 9l4-5 4 5"/></svg><span data-cart-n></span></a></div>
 <main id="main">
 <article class="post page shop-page">
-  <header class="post-head">
-    <h1 class="post-title">Panier</h1>
-    <p class="standfirst">Des souvenirs de notre voyage vers la singularité. Le modèle économique : convertir des dollars en tokens.<span class="shop-credit">Créé avec la créativité humaine et l’IA.</span></p>
-    <div class="stitch" aria-hidden="true"></div>
-  </header>
+  <header class="post-head"><h1 class="post-title">Panier</h1></header>
   <noscript><p class="shop-note">Le panier nécessite JavaScript. Chaque page produit propose à la place un lien direct vers la caisse.</p></noscript>
   <div class="shop-cart" data-cart>
-    <p data-empty hidden>Votre panier est vide.</p>
+    <div class="shop-empty" data-empty hidden>
+      <p>Votre panier est vide.</p>
+      <p><a class="shop-back" href="/fr/shop/">Retour à la boutique</a></p>
+    </div>
     <div class="shop-pay" data-sum hidden>
-      <p class="shop-total" data-grand></p>
+      <p class="shop-amount shop-grand"><span data-with-ship>Total avec livraison</span><span data-without-ship hidden>Articles</span> <strong data-grand></strong></p>
       <p class="shop-tax" data-tax></p>
       <p><button type="button" class="shop-add shop-go" data-checkout data-shop="checkout" data-shop-at="shop">Passer commande</button></p>
       <p class="shop-note">Vous quittez ce site. Fourthwall indique le port et la taxe exacts pour votre adresse avant la commande et le paiement.</p>
     </div>
-    <ul class="shop-lines" data-lines></ul>
-    <div data-sum hidden>
+    <div class="shop-basketful" data-sum hidden>
+      <ul class="shop-lines" data-lines></ul>
       <p class="shop-field shop-js" hidden><label>Livraison vers <select data-country><option value="DE" selected>DE</option><option value="AT">AT</option><option value="BE">BE</option><option value="BG">BG</option><option value="CY">CY</option><option value="CZ">CZ</option><option value="DK">DK</option><option value="EE">EE</option><option value="ES">ES</option><option value="FI">FI</option><option value="FR">FR</option><option value="GR">GR</option><option value="HR">HR</option><option value="HU">HU</option><option value="IE">IE</option><option value="IT">IT</option><option value="LT">LT</option><option value="LU">LU</option><option value="LV">LV</option><option value="MT">MT</option><option value="NL">NL</option><option value="PL">PL</option><option value="PT">PT</option><option value="RO">RO</option><option value="SE">SE</option><option value="SI">SI</option><option value="SK">SK</option><option value="GB">GB</option><option value="CH">CH</option><option value="US">US</option><option value="">…</option></select></label></p>
-      <p class="shop-ship" data-subtotal></p>
-      <p class="shop-ship" data-shipping></p>
+      <p class="shop-amount"><span>Articles</span> <span data-subtotal></span></p>
+      <p class="shop-amount"><span>Livraison</span> <span data-shipping></span></p>
+      <p class="shop-note">Livraison au tarif à l’unité ; plusieurs articles coûtent en général moins.</p>
+      <p class="shop-textlink"><a href="/fr/shop/">Retour à la boutique →</a></p>
     </div>
-    <p class="shop-all"><a href="/fr/shop/">Retour à la boutique →</a></p>
   </div>
   <div class="shop-terms"><ul><li>Le vendeur est Fourthwall : paiement, impression, expédition et réclamations relèvent de ses conditions.</li><li>Imprimé à la commande : 2 à 5 jours ouvrés de fabrication, puis, hors des États-Unis, environ 2 à 4 semaines d&#x27;acheminement.</li><li>Si un article part de l&#x27;extérieur de l&#x27;UE, des droits de douane peuvent s&#x27;ajouter en caisse ; ils sont affichés avant le paiement.</li><li>Les acheteurs de l&#x27;UE, de l&#x27;EEE et du Royaume-Uni peuvent se rétracter dans les 14 jours suivant la réception, sans motif, sauf pour les articles personnalisés ; via le formulaire de contact de la boutique.</li></ul></div>
   <div hidden data-kinds><span data-kind="mug">Mug</span><span data-kind="print">Affiche</span><span data-kind="postcard">Carte postale</span><span data-kind="tote">Tote bag</span><span data-kind="notebook">Carnet</span><span data-kind="sticker">Autocollant</span><span data-kind="tee">T-shirt</span><span data-kind="sweatshirt">Sweat-shirt</span></div>
-  <div hidden data-strings><span data-s="shop_about">env. {price}</span><span data-s="shop_tax_line">TVA allemande de {vat} % comprise, port en sus. Le total en caisse fait foi.</span><span data-s="shop_tax_other">TVA de ce pays de {vat} % comprise, port en sus. Le total en caisse fait foi.</span><span data-s="shop_tax_none">Hors taxe de votre pays, port en sus. Le total en caisse fait foi.</span><span data-s="shop_subtotal">Articles : {price}</span><span data-s="shop_shipping_sum">Port aux tarifs à l&#x27;unité : {price}. Plusieurs articles coûtent en général moins.</span><span data-s="shop_shipping_none">Frais de port en sus, indiqués en caisse.</span><span data-s="shop_grand">Total avec port : {price}</span><span data-s="shop_remove">Retirer</span><span data-s="shop_qty">Quantité</span><span data-s="shop_gone">Un article de votre panier n&#x27;est plus vendu et a été retiré.</span><span data-s="shop_leaving">Ouverture de la caisse…</span></div>
+  <div hidden data-strings><span data-s="shop_about">env. {price}</span><span data-s="shop_tax_line">TVA allemande de {vat} % incluse</span><span data-s="shop_tax_other">TVA de {vat} % de ce pays incluse</span><span data-s="shop_tax_none">hors taxe de votre pays</span><span data-s="shop_counts">le total à la caisse fait foi</span><span data-s="shop_shipping_none">livraison indiquée à la caisse</span><span data-s="shop_subtotal">Articles : {price}</span><span data-s="shop_remove">Retirer</span><span data-s="shop_qty">Quantité</span><span data-s="shop_gone">Un article de votre panier n&#x27;est plus vendu et a été retiré.</span><span data-s="shop_leaving">Ouverture de la caisse…</span></div>
 </article>
 </main>
-<script src="/shop.js?v=d53f82e7" defer></script>
+<script src="/share.js?v=65a455f9" defer></script><script src="/shop.js?v=974936c3" defer></script>
 <footer class="colophon">
   <div class="colophon-inner">
     <p class="signoff">Écrit la nuit, pendant que vous dormiez. Bonjour.</p>

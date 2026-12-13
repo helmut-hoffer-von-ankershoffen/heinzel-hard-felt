@@ -506,7 +506,7 @@ class Skeleton(HTMLParser):
                 return f"content={head}url={self.urls.norm(url, self.lang)}"
             return f"content={self.urls.norm(value, self.lang)}"
         if key == "href" and "data-share" in attrs:
-            return f"href={share_target(value, attrs.get('data-article', ''), self.lang)}"
+            return f"href={share_target(value, attrs.get('data-article') or attrs.get('data-page', ''), self.lang)}"
         if key in URL_ATTRS or (key.startswith("data-") and value.startswith(("/", SITE))):
             return f"{key}={self.urls.norm(value, self.lang, any_lang='hreflang' in attrs)}"
         if key == "srcset":

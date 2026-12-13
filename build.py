@@ -606,7 +606,7 @@ def masthead(ctx: Ctx, rest: str, *, home: bool, compact: bool = False) -> str:
     <button class="theme-switch" type="button" aria-label="{esc(t["theme_switch"])}">{THEME_ICON}</button>
   </div>
 </div>
-<header class="masthead {"masthead-home" if home else "masthead-inner"}{" masthead-compact" if compact else ""}">
+<header class="masthead {"masthead-home" if home else "masthead-inner"}{" masthead-compact" if compact else ""}{" masthead-shop" if rest.startswith("/shop/") else ""}">
   <div class="mast">
     <a class="cover" href="{pre}/" tabindex="-1" aria-hidden="true"><picture>
       <source type="image/webp" srcset="/images/cover-600.webp">
@@ -623,7 +623,7 @@ def masthead(ctx: Ctx, rest: str, *, home: bool, compact: bool = False) -> str:
 </header>
 </div>
 <div class="sitebar">
-  <nav class="sitenav" aria-label="{esc(t["nav_label"])}">{nav}</nav>
+  <nav class="sitenav" aria-label="{esc(t["nav_label"])}">{nav}</nav>{shop.basket_nav(sys.modules[__name__], ctx, rest)}
 </div>
 <div class="stitch-row"><div class="stitch" aria-hidden="true"></div></div>"""
 

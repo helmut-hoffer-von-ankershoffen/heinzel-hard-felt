@@ -76,7 +76,23 @@ def picture_bytes(listed: Path, name: str, opener=urllib.request.urlopen) -> byt
         return answer.read(PHOTO_MAX)
 
 
-def keep(data: bytes, path: Path) -> dict[str, object]:
+def trimmed(picture):  # noqa: ANN001, ANN201
+    """A cut-out on paper without the empty room around it: square, a little air. A photograph is left as it is."""
+    from PIL import Image, ImageChops  # noqa: PLC0415
+
+    apart = ImageChops.difference(picture, Image.new("RGB", picture.size, PAPER)).convert("L")
+    box = apart.point(lambda v: 255 if v > 14 else 0).getbbox()
+    w, h = picture.size
+    if not box or (box[0] < w * 0.02 and box[2] > w * 0.98):
+        return picture
+    thing = picture.crop(box)
+    side = round(max(thing.size) * 1.12)
+    square = Image.new("RGB", (side, side), PAPER)
+    square.paste(thing, ((side - thing.width) // 2, (side - thing.height) // 2))
+    return square
+
+
+def keep(data: bytes, path: Path, *, trim: bool = True) -> dict[str, object]:
     """One picture on the site's paper, without the original's metadata, at most ``SIDE`` wide or high."""
     from PIL import Image  # noqa: PLC0415
 
@@ -84,6 +100,8 @@ def keep(data: bytes, path: Path) -> dict[str, object]:
         cut = original.convert("RGBA")  # a new picture: the original's metadata stays behind
     picture = Image.new("RGB", cut.size, PAPER)  # a cut-out figure lies on the site's paper, not on black
     picture.paste(cut, mask=cut.getchannel("A"))
+    if trim:
+        picture = trimmed(picture)
     picture.thumbnail((SIDE, SIDE))
     picture.save(path, quality=80, optimize=True, progressive=True)
     return {"src": path.name, "width": picture.size[0], "height": picture.size[1]}
@@ -162,7 +180,7 @@ def main() -> int:
                 for n, name in enumerate(photos, 1)
             ]
             if p.get("flat"):  # the flat design, for words that run round a mug
-                shots.insert(1, keep(picture_bytes(source, str(p["flat"])), media / f"{p['id']}-flat.jpg") | {"flat": True})  # second: it shows words and picture together
+                shots.insert(1, keep(picture_bytes(source, str(p["flat"])), media / f"{p['id']}-flat.jpg", trim=False) | {"flat": True})  # second: it shows words and picture together
             item = {k: p[k] for k in ("id", "product", "url")}
             if p.get("title"):
                 item["title"] = p["title"]

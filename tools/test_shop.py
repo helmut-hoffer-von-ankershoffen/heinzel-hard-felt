@@ -169,7 +169,7 @@ def browse(tree: Path, token: str, shots: Path | None) -> None:
             page.screenshot(path=str(shots / f"drawer-{'api' if token else 'link'}.png"))
         page.click("[data-keep]")
         assert not drawer.is_visible() and page.locator("[data-cart-n]").inner_text() == "2"
-        assert page.locator("[data-cart-count]").inner_text().strip() == "(2)"
+        assert page.locator(".sitebar [data-cart-pill]").get_attribute("aria-label").endswith(": 2"), "the basket in the line of sections"
         if shots:
             page.screenshot(path=str(shots / f"product-{'api' if token else 'link'}.png"), full_page=True)
 
@@ -180,7 +180,7 @@ def browse(tree: Path, token: str, shots: Path | None) -> None:
         grand = page.locator("[data-grand]")
         assert "54,90 €" in grand.inner_text(), grand.inner_text()  # 2 x 21.38 + 2 x 6.07 shipping
         page.select_option("[data-country]", "CH")
-        assert "Ohne die Steuer" in page.locator("[data-tax]").inner_text()
+        assert "ohne die Steuer" in page.locator("[data-tax]").inner_text()
         page.select_option("[data-country]", "DE")
         width = page.evaluate("document.documentElement.scrollWidth")
         assert width <= 375, f"the basket scrolls sideways: {width}"  # noqa: PLR2004

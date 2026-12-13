@@ -41,7 +41,7 @@
 <link rel="icon" href="/favicon.svg?v=29c577ff" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest?v=ba8b1c4c">
 <link rel="alternate" type="application/atom+xml" title="Hard Felt" href="/de/feed.xml">
-<link rel="stylesheet" href="/style.css?v=0dbbb8e3">
+<link rel="stylesheet" href="/style.css?v=086c18bd">
 <script src="/theme.js?v=87023911"></script>
 <script src="/analytics.js?v=4729d771" defer></script>
 <script src="/listen.js?v=e722339a" defer></script>
@@ -92,7 +92,7 @@
     <button class="theme-switch" type="button" aria-label="Zwischen hell und dunkel wechseln"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><g filter="url(#felt-small)"><circle class="sun" cx="12" cy="12" r="5"/><path class="rays" d="M12 1v4M12 19v4M1 12h4M19 12h4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M4.2 19.8 7 17M17 7l2.8-2.8"/><path class="moon" d="M15.5 3.5a8.5 8.5 0 1 0 5 13.6 7 7 0 0 1-5-13.6z"/></g></svg></button>
   </div>
 </div>
-<header class="masthead masthead-inner masthead-compact">
+<header class="masthead masthead-inner masthead-compact masthead-shop">
   <div class="mast">
     <a class="cover" href="/de/" tabindex="-1" aria-hidden="true"><picture>
       <source type="image/webp" srcset="/images/cover-600.webp">
@@ -119,40 +119,39 @@
 </header>
 </div>
 <div class="sitebar">
-  <nav class="sitenav" aria-label="Bereiche"><a href="/de/" class="nav-home" aria-label="Neueste" data-short="Neueste"><img class="nav-mark" src="/favicon-48.png" width="28" height="28" alt="" decoding="async"><span>Neueste</span></a><a href="/de/shorts/" data-short="Shorts"><span>Shorts</span></a><a href="/de/worry-or-sweep/" data-short="p(doom)"><span>p(doom)</span></a><a href="/de/timeline/" data-short="Exponentiell"><span>Exponentiell</span></a><a href="/de/listen/">Anhören</a><a href="/de/precision-and-recall/" data-short="Benchmark"><span>Benchmark</span></a><a href="/de/shop/" aria-current="page">Shop</a><a href="/de/about/" data-short="Über uns"><span>Über uns</span></a></nav>
+  <nav class="sitenav" aria-label="Bereiche"><a href="/de/" class="nav-home" aria-label="Neueste" data-short="Neueste"><img class="nav-mark" src="/favicon-48.png" width="28" height="28" alt="" decoding="async"><span>Neueste</span></a><a href="/de/shorts/" data-short="Shorts"><span>Shorts</span></a><a href="/de/worry-or-sweep/" data-short="p(doom)"><span>p(doom)</span></a><a href="/de/timeline/" data-short="Exponentiell"><span>Exponentiell</span></a><a href="/de/listen/">Anhören</a><a href="/de/precision-and-recall/" data-short="Benchmark"><span>Benchmark</span></a><a href="/de/shop/" aria-current="page">Shop</a><a href="/de/about/" data-short="Über uns"><span>Über uns</span></a></nav><a class="nav-basket" data-cart-pill href="/de/shop/cart/" aria-label="Warenkorb" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5 10h-13z M8 9l4-5 4 5"/></svg><span class="shop-sr">Warenkorb</span><span data-cart-n></span></a>
 </div>
 <div class="stitch-row"><div class="stitch" aria-hidden="true"></div></div>
-<div class="shop-bar"><a class="shop-pill" data-cart-pill href="/de/shop/cart/" aria-label="Warenkorb"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5 10h-13z M8 9l4-5 4 5"/></svg><span data-cart-n></span></a></div>
 <main id="main">
 <article class="post page shop-page">
-  <header class="post-head">
-    <h1 class="post-title">Warenkorb</h1>
-    <p class="standfirst">Souvenirs von unserer Reise zur Singularität. Das Geschäftsmodell: Dollar in Token umwandeln.<span class="shop-credit">Gemacht mit menschlicher Kreativität und KI.</span></p>
-    <div class="stitch" aria-hidden="true"></div>
-  </header>
+  <header class="post-head"><h1 class="post-title">Warenkorb</h1></header>
   <noscript><p class="shop-note">Der Warenkorb braucht JavaScript. Jede Produktseite hat stattdessen einen direkten Link zur Kasse.</p></noscript>
   <div class="shop-cart" data-cart>
-    <p data-empty hidden>Dein Warenkorb ist leer.</p>
+    <div class="shop-empty" data-empty hidden>
+      <p>Dein Warenkorb ist leer.</p>
+      <p><a class="shop-back" href="/de/shop/">Zurück zum Shop</a></p>
+    </div>
     <div class="shop-pay" data-sum hidden>
-      <p class="shop-total" data-grand></p>
+      <p class="shop-amount shop-grand"><span data-with-ship>Summe mit Versand</span><span data-without-ship hidden>Waren</span> <strong data-grand></strong></p>
       <p class="shop-tax" data-tax></p>
       <p><button type="button" class="shop-add shop-go" data-checkout data-shop="checkout" data-shop-at="shop">Zur Kasse</button></p>
       <p class="shop-note">Du verlässt diese Seite. Fourthwall zeigt Versand und Steuer für deine Adresse genau an, bevor du bestellst und bezahlst.</p>
     </div>
-    <ul class="shop-lines" data-lines></ul>
-    <div data-sum hidden>
+    <div class="shop-basketful" data-sum hidden>
+      <ul class="shop-lines" data-lines></ul>
       <p class="shop-field shop-js" hidden><label>Lieferung nach <select data-country><option value="DE" selected>DE</option><option value="AT">AT</option><option value="BE">BE</option><option value="BG">BG</option><option value="CY">CY</option><option value="CZ">CZ</option><option value="DK">DK</option><option value="EE">EE</option><option value="ES">ES</option><option value="FI">FI</option><option value="FR">FR</option><option value="GR">GR</option><option value="HR">HR</option><option value="HU">HU</option><option value="IE">IE</option><option value="IT">IT</option><option value="LT">LT</option><option value="LU">LU</option><option value="LV">LV</option><option value="MT">MT</option><option value="NL">NL</option><option value="PL">PL</option><option value="PT">PT</option><option value="RO">RO</option><option value="SE">SE</option><option value="SI">SI</option><option value="SK">SK</option><option value="GB">GB</option><option value="CH">CH</option><option value="US">US</option><option value="">…</option></select></label></p>
-      <p class="shop-ship" data-subtotal></p>
-      <p class="shop-ship" data-shipping></p>
+      <p class="shop-amount"><span>Waren</span> <span data-subtotal></span></p>
+      <p class="shop-amount"><span>Versand</span> <span data-shipping></span></p>
+      <p class="shop-note">Versand nach Einzelpreisen; mehrere Stücke kosten meist weniger.</p>
+      <p class="shop-textlink"><a href="/de/shop/">Zurück zum Shop →</a></p>
     </div>
-    <p class="shop-all"><a href="/de/shop/">Zurück zum Shop →</a></p>
   </div>
   <div class="shop-terms"><ul><li>Verkäufer ist Fourthwall: Zahlung, Druck, Versand und Reklamationen laufen dort, zu dessen Bedingungen.</li><li>Gedruckt auf Bestellung: 2 bis 5 Werktage Herstellung, außerhalb der USA danach etwa 2 bis 4 Wochen Versand.</li><li>Kommt ein Stück von außerhalb der EU, kann an der Kasse Zoll hinzukommen; er steht dort, bevor du bezahlst.</li><li>Wer in der EU, dem EWR oder Großbritannien kauft, kann binnen 14 Tagen nach Erhalt ohne Angabe von Gründen widerrufen, außer bei personalisierten Waren; über das Kontaktformular des Shops.</li></ul></div>
   <div hidden data-kinds><span data-kind="mug">Becher</span><span data-kind="print">Druck</span><span data-kind="postcard">Postkarte</span><span data-kind="tote">Stoffbeutel</span><span data-kind="notebook">Notizbuch</span><span data-kind="sticker">Sticker</span><span data-kind="tee">T-Shirt</span><span data-kind="sweatshirt">Sweatshirt</span></div>
-  <div hidden data-strings><span data-s="shop_about">ca. {price}</span><span data-s="shop_tax_line">inkl. {vat} % deutscher MwSt., zzgl. Versand. Es zählt die Summe an der Kasse.</span><span data-s="shop_tax_other">inkl. {vat} % MwSt. dieses Landes, zzgl. Versand. Es zählt die Summe an der Kasse.</span><span data-s="shop_tax_none">Ohne die Steuer deines Landes, zzgl. Versand. Es zählt die Summe an der Kasse.</span><span data-s="shop_subtotal">Waren: {price}</span><span data-s="shop_shipping_sum">Versand nach Einzelpreisen: {price}. Mehrere Stücke kosten meist weniger.</span><span data-s="shop_shipping_none">Zzgl. Versand, an der Kasse ausgewiesen.</span><span data-s="shop_grand">Gesamtsumme mit Versand: {price}</span><span data-s="shop_remove">Entfernen</span><span data-s="shop_qty">Anzahl</span><span data-s="shop_gone">Ein Artikel in deinem Warenkorb wird nicht mehr verkauft und wurde entfernt.</span><span data-s="shop_leaving">Kasse wird geöffnet …</span></div>
+  <div hidden data-strings><span data-s="shop_about">ca. {price}</span><span data-s="shop_tax_line">inkl. {vat} % deutscher MwSt.</span><span data-s="shop_tax_other">inkl. {vat} % MwSt. dieses Landes</span><span data-s="shop_tax_none">ohne die Steuer deines Landes</span><span data-s="shop_counts">es zählt die Summe an der Kasse</span><span data-s="shop_shipping_none">Versand laut Kasse</span><span data-s="shop_subtotal">Waren: {price}</span><span data-s="shop_remove">Entfernen</span><span data-s="shop_qty">Anzahl</span><span data-s="shop_gone">Ein Artikel in deinem Warenkorb wird nicht mehr verkauft und wurde entfernt.</span><span data-s="shop_leaving">Kasse wird geöffnet …</span></div>
 </article>
 </main>
-<script src="/shop.js?v=d53f82e7" defer></script>
+<script src="/share.js?v=65a455f9" defer></script><script src="/shop.js?v=974936c3" defer></script>
 <footer class="colophon">
   <div class="colophon-inner">
     <p class="signoff">Nachts geschrieben, während du schliefst. Guten Morgen.</p>

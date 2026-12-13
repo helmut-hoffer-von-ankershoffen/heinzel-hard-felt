@@ -18,7 +18,8 @@
     summary.addEventListener("click", event => {
       if (!native) return;
       event.preventDefault();
-      navigator.share({ title, url }).catch(error => {
+      const text = box.dataset.text;
+      navigator.share(text ? { title, text, url } : { title, url }).catch(error => {
         if (error && error.name === "AbortError") return; // the reader closed the sheet
         // The sheet does not work here: the menu takes over.
         native = false;
