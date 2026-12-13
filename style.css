@@ -2025,6 +2025,9 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .shop-page .post-title, .shop-page .standfirst, .shop-page .frame-head, .shop-rel-name, .shop-line { text-wrap: balance; }
 .shop-credit { display: block; margin-top: 4px; font-size: .82em; color: var(--muted); }
 .shop-say { display: block; }
+.shop-card blockquote.shop-line.is-faced p { display: block; overflow: visible; }
+.is-faced .shop-say { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; }
+.is-faced .shop-say .shop-face { flex: none; width: 32px; height: 32px; }
 .shop-say b { font: 600 .78em var(--sans); font-style: normal; color: var(--muted); margin-right: .25em; }
 
 /* The shop's pages (design round of 13 December 2026). Spacing 8, 12, 16, 24, 40; prices never bold. */
