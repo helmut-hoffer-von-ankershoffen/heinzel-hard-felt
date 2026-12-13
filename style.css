@@ -1810,24 +1810,44 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .short-sheet .series-cta a { background: var(--accent, var(--felt)); color: #fff; border-color: transparent; }
 /* A wide screen (a desktop, a phone on its side): the film keeps the whole frame, and the band steps out to its
    right, where the room is: the buttons, then the words */
-@media (min-aspect-ratio: 5/4) and (min-width: 820px) {
+@media (min-aspect-ratio: 5/4) and (min-width: 560px) {
+  /* one column beside the film, --col wide: the arrows, the buttons, the words and the buy button share it */
+  .short-frame, .stream-step { --col: calc(min(250px, (100vw - var(--stage, 100dvh) * 9 / 16) / 2 - 12px) - 18px); }
   .short-frame { overflow: visible; --lift: 0px; }
-  .short-band { left: 100%; right: auto; bottom: calc(env(safe-area-inset-bottom) + 20px); width: min(250px, calc((100vw - 100%) / 2 - 24px)); padding: 0 0 0 18px; grid-template-columns: minmax(0, 1fr); background: none; }
-  .short-band .short-actions { grid-column: 1; grid-row: 1; margin-bottom: 18px; }
+  .short-band { left: 100%; right: auto; bottom: calc(env(safe-area-inset-bottom) + 20px); width: calc(var(--col) + 18px); padding: 0 0 0 18px; grid-template-columns: minmax(0, 1fr); background: none; }
+  .short-frame .short-band:has(.short-keep) { padding-top: 0; }
+  .short-frame .short-band .short-keep { grid-column: 1; grid-row: 5; margin-top: 12px; }
+  .short-band .short-actions { grid-column: 1; grid-row: 1; margin-bottom: 18px; justify-content: space-between; gap: 2px; }
+  html.stream-on .stream-step { width: var(--col); justify-items: center; }
   .short-band .short-kicker { grid-column: 1; grid-row: 2; white-space: normal; }
   .short-band .short-title { grid-column: 1; grid-row: 3; }
   .short-band .short-by { grid-column: 1; grid-row: 4; }
-  .short-band .short-btn, .short-band .short-actions .share-go { width: 44px; height: 44px; }
+  .short-band .short-btn, .short-band .short-actions .share-go { width: min(44px, calc(var(--col) * .21)); height: min(44px, calc(var(--col) * .21)); }
+  .short-band .short-like:has(.short-count:not(:empty)) { width: auto; padding: 0 9px; }
   .is-card .short-media { bottom: 0; }
 }
+/* A low window has no room for the arrows half way down, above the column: side by side under the head */
+@media (min-aspect-ratio: 5/4) and (min-width: 560px) and (max-height: 759px) {
+  html.stream-on .stream-step { top: 62px; translate: none; grid-auto-flow: column; justify-content: center; }
+}
+/* A phone on its side or a very low window: a tighter column; while the consent question is open only the buttons, the
+   title and the buy button */
+@media (min-aspect-ratio: 5/4) and (min-width: 560px) and (max-height: 520px) {
+  .short-frame .short-band .short-actions { margin-bottom: 8px; }
+  .short-frame .short-band .short-title { font-size: 1.05rem; }
+  .short-frame .short-band .short-by { font-size: .8rem; }
+  .short-frame .short-band .short-keep { margin-top: 8px; }
+  html.stream-on.asking .short-frame .short-band { bottom: 6px; }
+  html.stream-on.asking .short-frame .short-band :is(.short-kicker, .short-by) { display: none; }
+}
 /* A frame too narrow for the band's first row: the series name gives way, the buttons stay */
-@container (max-width: 300px) {
+@container (max-width: 340px) {
   .short-band .short-kicker { display: none; }
   .short-band .short-actions { grid-column: 1 / -1; }
   .short-band .short-title { font-size: 1.05rem; }
   .short-band .short-by { font-size: .8rem; }
 }
-@media (min-aspect-ratio: 5/4) and (min-width: 820px) {
+@media (min-aspect-ratio: 5/4) and (min-width: 560px) {
   .short-band .short-kicker { display: block; }
   .short-band .short-actions { grid-column: 1; }
   .short-band .short-title { font-size: 1.32rem; }

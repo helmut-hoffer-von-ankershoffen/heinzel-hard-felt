@@ -2072,6 +2072,104 @@ def shorts_sweep(pw: Playwright, base: str) -> int:
     return len(problems)
 
 
+# Every control and every line of text of a Short, its head and its arrows: no two boxes meet, none is cut off, every
+# icon sits in the middle of its circle, and the column beside the film keeps one left and one right edge.
+SHORT_BOXES = """(el) => {
+  const out = [], R = (e) => e.getBoundingClientRect(), vw = innerWidth, vh = innerHeight, boxes = [];
+  const shown = (e) => e && R(e).width > 0 && getComputedStyle(e).visibility !== 'hidden';
+  const add = (name, rects) => rects.forEach((r) => { if (r.width > 1 && r.height > 1) boxes.push([name, r]); });
+  const text = (sel, name) => el.querySelectorAll(sel).forEach((e) => {
+    if (!shown(e)) return;
+    const walk = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+    for (let t = walk.nextNode(); t; t = walk.nextNode()) {
+      const range = document.createRange(); range.selectNodeContents(t); add(name, [...range.getClientRects()]);
+    }
+    if (e.scrollWidth > e.clientWidth + 1) out.push(`${name} is cut off`);
+  });
+  const controls = {like: '.short-like', share: '.short-band .share-go', sound: '.short-sound',
+    more: '.short-actions .short-more > summary', buy: '.short-keep > summary'};
+  for (const [name, sel] of Object.entries(controls)) {
+    const e = el.querySelector(sel);
+    if (!shown(e)) continue;
+    add(name, [R(e)]);
+    const parts = [...e.children].filter(shown).map(R);
+    if (e.scrollWidth > e.clientWidth + 1) out.push(`${name}: its content is cut off`);
+    if (!parts.length) continue;
+    const b = R(e), dx = (Math.min(...parts.map((r) => r.left)) + Math.max(...parts.map((r) => r.right)) - b.left - b.right) / 2;
+    const dy = parts.map((r) => (r.top + r.bottom - b.top - b.bottom) / 2);
+    if (Math.abs(dx) > 1.5 || dy.some((d) => Math.abs(d) > 1.5)) out.push(`${name}: not centred (${dx.toFixed(1)}, ${dy.map((d) => d.toFixed(1))})`);
+  }
+  text('.short-band .short-kicker', 'kicker'); text('.short-band .short-title', 'title');
+  text('.short-band .short-by', 'signature');
+  const steps = [...document.querySelectorAll('.stream-step button')].filter(shown);
+  steps.forEach((e, i) => add(`arrow ${i}`, [R(e)]));
+  ['.stream-back', '.stream-filter select', '.stream-unfilter'].forEach((sel) => { const e = document.querySelector(sel); if (shown(e)) add(sel, [R(e)]); });
+  for (const [n, r] of boxes) if (r.left < -1 || r.right > vw + 1 || r.top < -1 || r.bottom > vh + 1) out.push(`${n} is off the screen`);
+  for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+    const [n, a] = boxes[i], [m, c] = boxes[j];
+    // lines of one paragraph may touch each other
+    if (n !== m && a.left < c.right - 1 && c.left < a.right - 1 && a.top < c.bottom - 1 && c.top < a.bottom - 1) out.push(`${n} overlaps ${m}`);
+  }
+  const frame = R(el.querySelector('.short-frame')), band = R(el.querySelector('.short-band'));
+  if (band.left >= frame.right - 1) {
+    const row = el.querySelector('.short-actions'), title = el.querySelector('.short-title'), buy = el.querySelector('.short-keep > summary');
+    const first = R(row.firstElementChild), last = R(row.lastElementChild), col = R(title);
+    if (Math.abs(first.left - col.left) > 1.5 || Math.abs(last.right - col.right) > 1.5) out.push(`the buttons (${Math.round(first.left)} to ${Math.round(last.right)}) do not span the column (${Math.round(col.left)} to ${Math.round(col.right)})`);
+    if (buy && (Math.abs(R(buy).left - col.left) > 1.5 || Math.abs(R(buy).right - col.right) > 1.5)) out.push('the buy button does not span the column');
+    const at = steps.map(R);
+    if (at.length && Math.abs((Math.min(...at.map((r) => r.left)) + Math.max(...at.map((r) => r.right)) - col.left - col.right) / 2) > 1.5) out.push('the arrows are not centred over the column');
+  }
+  return [...new Set(out)];
+}"""
+
+MATRIX_WIDTHS = (320, 375, 390, 430, 768, 820, 1024, 1180, 1280, 1440, 1920, 2560)
+MATRIX_HEIGHTS = (568, 667, 700, 844, 900, 1100, 1440)
+MATRIX_MORE = ((844, 390), (667, 375), (1000, 780), (1280, 720), (2000, 1100))
+
+
+# two frames for the new size, two more for shorts.js to measure the band
+SETTLE = """(e) => new Promise((done) => { const f = (n) => n ? requestAnimationFrame(() => f(n - 1)) : done();
+  e.scrollIntoView({block: 'start'}); f(4); })"""
+
+
+def shorts_matrix(pw: Playwright, base: str) -> int:
+    """Shorts with and without a buy button, in every language, at every width and height: SHORT_BOXES. Phones (up to
+    430 px wide, or on their side) are touch screens; the rest have a mouse, and so the two arrows."""
+    problems: list[str] = []
+    if not (ROOT / "shorts" / "index.html").exists():
+        return 0
+    have = sorted(str(p.parent.relative_to(ROOT / "shorts")) for p in (ROOT / "shorts").glob("*/*/index.html"))
+    wanted = [k for k in ("snapshot/1", "attention/3", "pip-asks/1", "last-time/1") if k in have] or have[:3]
+    sizes = [(w, h) for w in MATRIX_WIDTHS for h in MATRIX_HEIGHTS] + list(MATRIX_MORE)
+    browser = pw.chromium.launch()
+    for touch in (True, False):
+        mine = [(w, h) for w, h in sizes if (w <= 430 or (h < 400)) == touch]
+        for lang, answered in (("", False), ("", True), ("/de", True), ("/fr", True), ("/fr", False), ("/zh", True)):
+            ctx = browser.new_context(viewport={"width": 1280, "height": 900}, is_mobile=touch, has_touch=touch)
+            if answered:
+                ctx.add_init_script("try { localStorage.setItem('hardfelt-analytics', 'decline') } catch {}")
+            page = ctx.new_page()
+            page.set_default_timeout(15000)
+            for key in wanted if not lang else wanted[:2]:
+                slug, n = key.split("/")
+                try:
+                    page.goto(f"{base}{lang}/shorts/{key}/", wait_until="load")
+                    el = page.locator(f"#{slug}-{n}")
+                    for w, h in mine:
+                        page.set_viewport_size({"width": w, "height": h})
+                        el.evaluate(SETTLE)
+                        when = "" if answered else " asking"
+                        problems += [f"shorts {lang or '/en'} {key} {w}x{h}{when}: {p}" for p in el.evaluate(SHORT_BOXES)]
+                except PlaywrightError as error:
+                    problems.append(f"shorts {lang or '/en'} {key}: stuck at {stuck(error)}: {str(error).splitlines()[0][:160]}")
+            ctx.close()
+    browser.close()
+    for problem in problems:
+        sys.stdout.write(problem + "\n")
+    sys.stdout.write(f"shorts: no box on another at any size, {len(problems)} problems\n")
+    return len(problems)
+
+
 def nav_line_sweep(pw: Playwright, base: str) -> int:
     """The sections are ONE line at every width in the four languages, never a second row (the owner, 12 December
     2026), with the same gap between any two; it fits without scrolling down to 320px."""
@@ -2163,7 +2261,7 @@ def main() -> int:
             if not (args.only or args.listen or args.quick):
                 errors += front_sweep(pw, base)
             if not (args.only or args.listen):
-                errors += shorts_sweep(pw, base) + nav_line_sweep(pw, base)
+                errors += shorts_sweep(pw, base) + shorts_matrix(pw, base) + nav_line_sweep(pw, base)
             if not args.listen:
                 errors += bar_sweep(pw, base, urls if not args.quick else urls[:12])
             if not args.listen:
