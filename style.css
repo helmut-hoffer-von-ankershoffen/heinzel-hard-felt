@@ -2169,3 +2169,5 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .shop-related { scroll-margin-top: calc(var(--topbar-h) + 64px); }
 .shop-tags .chip { display: inline-flex; align-items: center; min-height: 32px; }
 .shop-page .shop-tags { max-width: var(--stage); margin: 40px auto 0; padding: 0 var(--gutter-r) 0 var(--gutter-l); display: flex; flex-wrap: wrap; justify-content: flex-start; }
+.shop-buy img { background: #f6f2e8; }
+@media (max-width: 599px) { .sitebar:has(.nav-basket) .sitenav a.nav-home:first-child { box-shadow: 12px 0 10px -2px var(--paper); } }

@@ -415,7 +415,7 @@ def drawer(b: ModuleType, ctx: Any) -> str:
     <h2 id="drawer-head">{e(t["shop_added"])}</h2>
     <div class="shop-drawer-item" data-drawer-item></div>
     <p class="shop-drawer-sum" data-drawer-sum></p>
-    <button type="button" class="shop-add shop-go" data-checkout data-shop="checkout" data-shop-at="shop">{e(t["shop_checkout"])}</button>
+    <button type="button" class="shop-add shop-go" data-checkout data-shop="checkout" data-shop-at="shop" autofocus>{e(t["shop_checkout"])}</button>
     <button type="button" class="shop-back" data-keep>{e(t["shop_keep_browsing"])}</button>
     <p class="shop-drawer-links"><a href="{b.prefix(ctx.lang)}/shop/cart/">{e(t["shop_basket"])}</a></p>
     <p class="shop-note">{e(t["shop_checkout_note"].replace("{provider}", PROVIDER))}</p>
@@ -498,7 +498,7 @@ def shop_page(b: ModuleType, ctx: Any) -> str:
   {grids}
   {note(b, ctx)}
   {safety(b, ctx)}"""
-    head = b.Head(ctx.t["shop_title"], ctx.t["shop_meta"], "/shop/")
+    head = b.Head(ctx.t["shop_title"], ctx.t["shop_meta"], "/shop/", **(preview(b, ctx, PRODUCTS[0]) if PRODUCTS else {}))
     return shell(b, ctx, head, ctx.t["shop_heading"], ctx.t["shop_intro"], inner)
 
 
@@ -681,6 +681,36 @@ def related(b: ModuleType, ctx: Any, p: Product) -> str:
     return "".join(out)
 
 
+def preview(b: ModuleType, ctx: Any, p: Product) -> dict[str, Any]:
+    """What a shared link to a product shows: the 1200 by 630 card, large."""
+    if not p.og:
+        return {"image": b.Image(f"/images/shop/{p.src}", p.width, p.height, alt(ctx, p))}
+    return {"image": b.Image(f"/images/shop/{p.og}", 1200, 630, alt(ctx, p)), "large": True}
+
+
+def offer(b: ModuleType, ctx: Any, p: Product, heading: str, description: str) -> dict[str, Any]:
+    """The product and its offer for search engines: the euro price with German VAT, made to order."""
+    prices = [gross(euro(v.price)) for v in p.variants]
+    sold: dict[str, Any] = {
+        "priceCurrency": CHECKOUT,
+        "availability": "https://schema.org/InStock",
+        "url": f"{b.SITE}{b.prefix(ctx.lang)}/shop/{p.id}/",
+    }
+    if min(prices) == max(prices):
+        sold = {"@type": "Offer", "price": f"{prices[0]:.2f}", **sold}
+    else:
+        sold = {"@type": "AggregateOffer", "lowPrice": f"{min(prices):.2f}", "highPrice": f"{max(prices):.2f}", "offerCount": len(prices), **sold}
+    return {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": heading,
+        "description": description,
+        "image": [f"{b.SITE}/images/shop/{name}" for name in (p.src, p.og) if name],
+        "category": ctx.t[f"shop_{p.kind}"],
+        "offers": sold,
+    }
+
+
 def signature(b: ModuleType, ctx: Any, p: Product) -> str:
     """The signature under the words, each name that is one of ours linked to its page."""
     known = {person(who): who for who in p.heinzels}
@@ -748,7 +778,13 @@ def product_page(b: ModuleType, ctx: Any, p: Product) -> str:
     meta = t["shop_product_meta" if p.line else "shop_figure_meta"]
     for key, value in (("{kind}", kind), ("{line}", p.line or p.name), ("{signer}", p.signer), ("{provider}", PROVIDER)):
         meta = meta.replace(key, value)
-    head = b.Head(title_of(b, heading, p.name, t["shop_title"]), meta, f"/shop/{p.id}/", image=b.Image(f"/images/shop/{p.src}", p.width, p.height, alt(ctx, p)))
+    facts = [
+        ("product:price:amount", f"{min(gross(euro(v.price)) for v in p.variants):.2f}"),
+        ("product:price:currency", CHECKOUT),
+        ("product:availability", "in stock"),
+        ("product:category", p.kind),
+    ]
+    head = b.Head(title_of(b, heading, p.name, t["shop_title"]), meta, f"/shop/{p.id}/", kind="product", facts=facts, jsonld=[offer(b, ctx, p, heading, meta)], **preview(b, ctx, p))
     return shell(b, ctx, head, "", "", inner)
 
 

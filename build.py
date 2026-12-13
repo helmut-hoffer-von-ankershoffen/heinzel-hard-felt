@@ -589,7 +589,7 @@ def masthead(ctx: Ctx, rest: str, *, home: bool, compact: bool = False) -> str:
 
     def nav_link(href: str, label: str) -> str:
         home = href == "/"  # on a phone the front page's link is Hard Felt's mark (the name is its aria-label)
-        on = href == rest or (href in ("/shorts/", "/shop/") and rest.startswith(href))
+        on = href == rest or (href in ("/shorts/", "/shop/") and rest.startswith(href) and rest != "/shop/cart/")  # the basket marks itself
         target = f"{pre}{href}"
         head = f'<a href="{target}"{current if on else ""}' + (f' class="nav-home" aria-label="{esc(label)}"' if home else "")
         if href not in short:
@@ -668,6 +668,7 @@ class Head:
     robots: str = ""
     localized: bool = True
     large: bool = False
+    facts: list[tuple[str, str]] = field(default_factory=list)  # further preview properties, like a product's price
 
 
 def cover(ctx: Ctx) -> Image:
@@ -703,6 +704,7 @@ def head_tags(ctx: Ctx, head: Head) -> str:
             lines.append(f'<meta property="article:modified_time" content="{a.modified}">')
         lines.append(f'<meta property="article:author" content="{a.author_url}">')
         lines += [f'<meta property="article:tag" content="{esc(tag)}">' for tag in a.tags]
+    lines += [f'<meta property="{name}" content="{esc(value)}">' for name, value in head.facts]
     lines += [
         f'<meta name="twitter:card" content="{"summary_large_image" if head.large else "summary"}">',
         f'<meta name="twitter:title" content="{title}">',

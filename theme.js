@@ -61,7 +61,8 @@
     };
     const show = () => {
       const on = nav.querySelector('[aria-current="page"]');
-      if (on && nav.scrollWidth > nav.clientWidth) {
+      nav.scrollLeft = 0; // from the start, unless the page in view is then out of sight (behind the fade)
+      if (on && nav.scrollWidth > nav.clientWidth && on.getBoundingClientRect().right > nav.getBoundingClientRect().right - 28) {
         const a = on.getBoundingClientRect(), n = nav.getBoundingClientRect();
         nav.scrollLeft += a.left + a.width / 2 - (n.left + n.width / 2);
       }
