@@ -2118,7 +2118,7 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .shop-field select { width: 100%; }
 @media (max-width: 759px) { .shop-fields:has(select[data-variant]) .shop-field:has([data-country]) { flex-basis: 100%; max-width: none; } }
 /* In the dark the pictures' paper steps back, so the button stays the brightest thing. */
-:root[data-theme="dark"] :is(.shop-pic, .shop-slides, .shop-thumb, .shop-cards img, .shop-row img) { filter: brightness(.88); }
+:root[data-theme="dark"] :is(.shop-slides, .shop-thumb, .shop-cards img, .shop-row img) { filter: brightness(.88); }
 /* Who is on it, what else there is. */
 .shop-about, .shop-related, .shop-item ~ .chips, .shop-small { max-width: var(--stage); margin-inline: auto; padding: 0 var(--gutter-r) 0 var(--gutter-l); }
 .shop-about { margin-top: 40px; }
@@ -2227,3 +2227,51 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .about-shop-picture img { max-width: min(100%, 300px); height: auto; }
 /* On the shop's phone pages the masthead steps back: the mark stays in the line, in every language. */
 @media (max-width: 599px) { .sitebar:has(.nav-basket) .sitenav a.nav-home:first-child { display: inline-flex; } }
+/* The shop's choices in one line, the share sign at its end. */
+.shop-bar { display: flex; align-items: center; justify-content: center; gap: 4px; max-width: var(--stage); margin: -8px auto 8px; padding: 0 var(--gutter-r) 0 var(--gutter-l); }
+.shop-filter { flex: 0 1 34rem; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.shop-filter[hidden] { display: none; }
+.shop-filter select { flex: 1 1 0; min-width: 0; min-height: 40px; padding: 0 8px; border: 1px solid var(--rule); border-radius: 999px; background: var(--paper); color: var(--ink); font: 500 .85rem var(--sans); text-overflow: ellipsis; }
+.shop-filter select.is-set { border-color: var(--ink); color: var(--paper); }
+.shop-filter select option { background: var(--paper); color: var(--ink); }
+.shop-filter button { flex: none; width: 36px; height: 40px; border: 0; background: none; color: var(--ink); font: 400 1.4rem/1 var(--sans); cursor: pointer; }
+.shop-filter button[hidden] { display: none; }
+.shop-bar .shop-share ul { left: auto; right: 0; transform: none; }
+.shop-none { text-align: center; margin: 24px 0; }
+.shop-none[hidden], .shop-card[hidden], .shop-grid[hidden], .shop-product-line[hidden], .shop-rows li[hidden], .shop-shot[hidden] { display: none !important; }
+/* A card's pictures: one at a time, a swipe or an arrow to the next, dots under them. */
+.shop-carousel { position: relative; margin-bottom: 12px; }
+.shop-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; background: #f6f2e8; }
+.shop-track::-webkit-scrollbar { display: none; }
+.shop-card .shop-track .shop-shot { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.shop-card .shop-track .shop-shot:focus-visible { outline-offset: -3px; }
+.shop-arrow { position: absolute; top: 50%; width: 36px; height: 36px; margin-top: -28px; padding: 0 0 3px; border: 0; border-radius: 50%; background: color-mix(in srgb, #fff 88%, transparent); box-shadow: 0 1px 4px rgba(0,0,0,.18); color: #1d1b18; font: 400 1.5rem/1 var(--sans); cursor: pointer; }
+.shop-arrow::after { content: ""; position: absolute; inset: -4px; }
+.shop-arrow.is-prev { left: 6px; }
+.shop-arrow.is-next { right: 6px; }
+.shop-arrow:disabled { opacity: 0; pointer-events: none; }
+.shop-arrow[hidden] { display: none; }
+.shop-dots { display: flex; justify-content: center; gap: 6px; min-height: 6px; margin-top: 10px; }
+.shop-dots i { width: 6px; height: 6px; border-radius: 50%; background: color-mix(in srgb, var(--ink) 22%, transparent); }
+.shop-dots i.is-on { background: var(--ink); }
+:root[data-theme="dark"] .shop-track { filter: brightness(.88); }
+.shop-price { white-space: nowrap; }
+/* The arrows stand beside the thing, not on it: the picture keeps a margin for them. */
+.shop-card .shop-track .shop-shot img { box-sizing: border-box; padding: 0 24px; }
+.shop-arrow { width: 30px; height: 30px; margin-top: -24px; font-size: 1.3rem; }
+.shop-arrow::after { inset: -7px; }
+.shop-arrow.is-prev { left: 3px; }
+.shop-arrow.is-next { right: 3px; }
+/* Our own chevron in the pills, clear of the rounded edge. */
+.shop-filter select { appearance: none; -webkit-appearance: none; padding: 0 24px 0 14px; background: linear-gradient(45deg, transparent 50%, currentColor 50%) right 14px center / 5px 5px no-repeat, linear-gradient(135deg, currentColor 50%, transparent 50%) right 9px center / 5px 5px no-repeat, var(--paper); }
+.shop-filter select.is-set { background-color: var(--ink); }
+/* A phone: the three choices have the line to themselves, clear and share stand under them. */
+@media (max-width: 599px) {
+  .shop-bar { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 6px; }
+  .shop-filter:not([hidden]) { display: contents; }
+  .shop-filter select { grid-column: span 2; width: 100%; font-size: .76rem; padding: 0 17px 0 10px; background-position: right 10px center, right 5px center, 0 0; }
+  .shop-filter button { grid-column: 1 / span 4; justify-self: end; width: auto; min-height: 44px; padding: 0 8px; font: 600 .85rem var(--sans); }
+  .shop-filter button::after { content: " " attr(title); }
+  .shop-bar .shop-share { grid-column: 1 / -1; justify-self: center; }
+  .shop-bar:has(button[type=reset]:not([hidden])) .shop-share { grid-column: 5 / -1; justify-self: start; }
+}

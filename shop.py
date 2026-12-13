@@ -32,6 +32,7 @@ German visitors see total prices: VAT of the delivery country included (Germany 
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import shutil
@@ -128,8 +129,8 @@ def product(obj: dict[str, Any], media: Path, where: str) -> Product:
         raise ValueError(f"{where}: unknown field {', '.join(sorted(unknown))}")
     pid, kind, url = str(obj.get("id", "")), str(obj.get("product", "")), str(obj.get("url", ""))
     where = f"{where} {pid}"
-    if not SLUG.fullmatch(pid) or pid == "cart":
-        raise ValueError(f"{where}: `id` is lower case words joined by hyphens, and not `cart`")
+    if not SLUG.fullmatch(pid) or pid in ("cart", "api"):
+        raise ValueError(f"{where}: `id` is lower case words joined by hyphens, and not `cart` or `api`")
     if kind not in KINDS:
         raise ValueError(f"{where}: `product` is one of {', '.join(KINDS)}")
     if not url.startswith("https://"):
@@ -314,7 +315,7 @@ def quote(b: ModuleType, p: Product, signer: str = "", *, signed: bool = True) -
 
 def rows(b: ModuleType, ctx: Any, items: list[Product], at: str, *, pictures: bool, plain: bool = False) -> str:
     """One link per product: picture, what it is, its price; the whole row leads to the product. `plain` (the
-    gallery's cards) gives the amount alone."""
+    gallery's cards) gives the amount alone, said to be about ("~")."""
     e = b.esc
     out = []
     for p in items:
@@ -325,9 +326,9 @@ def rows(b: ModuleType, ctx: Any, items: list[Product], at: str, *, pictures: bo
                 f'<img src="/images/shop/{p.src}" alt="{e(alt(ctx, p))}" width="{p.width}" height="{p.height}"'
                 ' loading="lazy" decoding="async">'
             )
-        amount = e(money(ctx, gross(euro(p.amount)), "€")) if plain else f"{price_html(b, ctx, p)}&#160;→"
+        amount = e(cost(ctx, gross(euro(p.amount)))) if plain else f"{price_html(b, ctx, p)}&#160;→"
         out.append(
-            f'<li><a class="shop-buy" href="{b.prefix(ctx.lang)}/shop/{p.id}/" data-shop="{p.id}" data-shop-at="{at}">'
+            f'<li data-p="{p.id}"><a class="shop-buy" href="{b.prefix(ctx.lang)}/shop/{p.id}/" data-shop="{p.id}" data-shop-at="{at}">'
             f'{pic}<span class="shop-kind">{e(kind)}</span><span class="shop-price">{amount}</span></a></li>'
         )
     return f'<ul class="shop-rows">{"".join(out)}</ul>'
@@ -479,6 +480,68 @@ def share(b: ModuleType, ctx: Any, rest: str, title: str, text: str = "") -> str
 </details>"""
 
 
+def filed(p: Product) -> list[str]:
+    """Everything a product is filed under, as the filters and the database hold it: its tags, its kind, its line and
+    who is on it. A new tag (an occasion, a season) is a new filter word without code."""
+    return sorted({*p.tags, p.kind, p.product_line, *p.heinzels})
+
+
+def tags_index() -> dict[str, Any]:
+    """/shop/tags.json: what infra/shop/ loads into the filters' database, with a version the page also carries, so a
+    database behind the site is never believed."""
+    items = {p.id: filed(p) for p in PRODUCTS}
+    version = hashlib.sha256(json.dumps(items, sort_keys=True).encode()).hexdigest()[:12]
+    return {"version": version, "products": items}
+
+
+def filter_bar(b: ModuleType, ctx: Any) -> str:
+    """Three choices, all of which must hold: what it is, who is on it, what it is about."""
+    e, t = b.esc, ctx.t
+    every = {tag for p in PRODUCTS for tag in filed(p)}
+    heinzels = {who for p in PRODUCTS for who in p.heinzels}
+    series = {p.short.split("/")[0] for p in PRODUCTS if p.short} | set(SERIES_OF.values())
+    kinds = [(k, t[f"shop_plural_{k}"]) for k in KINDS if k in every]
+    band = [("latent-heinzels", LINES["latent-heinzels"])] if "latent-heinzels" in every else []
+    who = band + sorted(((x, person(x)) for x in heinzels), key=lambda x: x[1])
+    other = every - set(KINDS) - set(LINES) - heinzels - series
+    order = [*(x for x in ctx.tags if x in other), *sorted(other - set(ctx.tags))]  # the same in every language
+    topics_ = [(x, ctx.tags[x].name(ctx.lang) if x in ctx.tags else t.get(f"shop_tag_{x}", person(x))) for x in order]
+    selects = "".join(
+        f'<select name="{name}" aria-label="{e(t[f"shop_filter_{name}"])}"><option value="">{e(t[f"shop_filter_{name}"])}</option>'
+        + "".join(f'<option value="{e(value)}">{e(label)}</option>' for value, label in options)
+        + "</select>"
+        for name, options in (("type", kinds), ("who", who), ("topic", topics_))
+        if options
+    )
+    return f"""<div class="shop-bar">
+    <form class="shop-filter shop-js" hidden data-filter data-version="{tags_index()["version"]}">{selects}<button type="reset" hidden aria-label="{e(t["shop_clear"])}" title="{e(t["shop_clear"])}">×</button></form>
+    {share(b, ctx, "/shop/", t["shop_title"])}
+  </div>
+  <p class="shop-none" data-none hidden>{e(t["shop_none"])}</p>"""
+
+
+def carousel(b: ModuleType, ctx: Any, items: list[Product]) -> str:
+    """A card's pictures, to swipe or step through: each thing on the card, and the flat design where words run round
+    it; a single thing shows all its pictures. A press leads to that thing's page."""
+    e, t = b.esc, ctx.t
+    shots: list[tuple[Product, dict[str, Any]]] = []
+    for p in items:
+        main = {"src": p.src, "width": p.width, "height": p.height}
+        more = p.gallery if len(items) == 1 else [x for x in p.gallery if x.get("flat")]
+        shots += [(p, x) for x in (main, *more)]
+    slides = "".join(
+        f'<a class="shop-shot shop-pic" href="{b.prefix(ctx.lang)}/shop/{p.id}/" data-p="{p.id}" data-shop="{p.id}" data-shop-at="shop"{"" if not n else " tabindex=" + chr(34) + "-1" + chr(34)}>'
+        f'<img src="/images/shop/{x["src"]}" alt="{e(alt(ctx, p))}" width="{x["width"]}" height="{x["height"]}" loading="lazy" decoding="async"></a>'
+        for n, (p, x) in enumerate(shots)
+    )
+    arrows = "".join(
+        f'<button type="button" class="shop-arrow is-{way}" data-step="{step}" aria-label="{e(t[f"shop_{way}"])}" hidden>{sign}</button>'
+        for way, step, sign in (("prev", -1, "‹"), ("next", 1, "›"))
+    )
+    return (f'<div class="shop-carousel" data-carousel><div class="shop-track">{slides}</div>{arrows}'
+            '<span class="shop-dots" aria-hidden="true"></span></div>')
+
+
 def shop_page(b: ModuleType, ctx: Any) -> str:
     """/shop/: everything on sale, by the Short or the article it comes from."""
     e = b.esc
@@ -486,9 +549,12 @@ def shop_page(b: ModuleType, ctx: Any) -> str:
     for items in groups():
         first = items[0]
         to = f"{b.prefix(ctx.lang)}/shop/{first.id}/"
-        cards[first.product_line].append(f"""<li class="shop-card">
-      <a class="shop-pic" href="{to}" data-shop="{first.id}" data-shop-at="shop"><img src="/images/shop/{first.src}" alt="{e(alt(ctx, first))}" width="{first.width}" height="{first.height}" loading="lazy" decoding="async"></a>
-      <a class="shop-words" href="{to}" tabindex="-1">{faces(b, items)}{quote(b, first)}</a>
+        held = e(json.dumps({x.id: filed(x) for x in items}))
+        # A thing without words is named by its picture and its row: the name stays as the picture's own text.
+        words = f'<a class="shop-words" href="{to}" tabindex="-1">{faces(b, items)}{quote(b, first)}</a>' if first.line else ""
+        cards[first.product_line].append(f"""<li class="shop-card" data-filed="{held}">
+      {carousel(b, ctx, items)}
+      {words}
       {rows(b, ctx, items, "shop", pictures=True, plain=True)}
     </li>""")
     named = bool(cards["latent-heinzels"])  # with one line only, no heading
@@ -498,7 +564,7 @@ def shop_page(b: ModuleType, ctx: Any) -> str:
         for line, own in cards.items()
         if own
     )
-    inner = f"""<div class="shop-head-links">{share(b, ctx, "/shop/", ctx.t["shop_title"])}</div>
+    inner = f"""{filter_bar(b, ctx)}
   {grids}
   {note(b, ctx)}"""
     headline = ctx.t["shop_heading"].rstrip(".。")
@@ -626,8 +692,8 @@ def face(b: ModuleType, who: str, size: int = 64) -> str:
 
 
 def faces(b: ModuleType, items: list[Product]) -> str:
-    """The faces beside a card's words, where a thing on the card does not show them itself (a mug)."""
-    shown = [f for who in items[0].heinzels if (f := face(b, who, 44))] if any(x.kind == "mug" for x in items) else []
+    """The faces beside a card's words, where the card leads with a thing that does not show them itself (a mug)."""
+    shown = [f for who in items[0].heinzels if (f := face(b, who, 44))] if items[0].kind == "mug" else []
     return f'<span class="shop-faces is-{min(len(shown), 4)}">{"".join(shown)}</span>' if shown else ""
 
 
@@ -893,6 +959,7 @@ def write_pages(b: ModuleType, ctx: Any) -> None:
     b.write(f"{pre}/shop/cart/index.html", cart_page(b, ctx))
     if ctx.lang == "en":
         b.write("/shop/catalog.json", catalogue())
+        b.write("/shop/tags.json", json.dumps(tags_index(), ensure_ascii=False, separators=(",", ":")) + "\n")
 
 
 def rests(changed: str) -> list[tuple[str, str]]:

@@ -313,8 +313,97 @@
     }
   };
 
+  // --- The cards' pictures --------------------------------------------------------------------------------------------
+  const carousels = [...document.querySelectorAll("[data-carousel]")].map((box) => {
+    const track = box.querySelector(".shop-track");
+    const dots = box.querySelector(".shop-dots");
+    const arrows = [...box.querySelectorAll("[data-step]")];
+    const shown = () => [...track.children].filter((x) => !x.hidden);
+    const at = () => Math.min(shown().length - 1, Math.round(track.scrollLeft / Math.max(track.clientWidth, 1)));
+    const mark = () => {
+      const n = at();
+      shown().forEach((x, i) => (x.tabIndex = i === n ? 0 : -1));
+      [...dots.children].forEach((d, i) => d.classList.toggle("is-on", i === n));
+      arrows.forEach((a) => (a.disabled = Number(a.dataset.step) < 0 ? n <= 0 : n >= shown().length - 1));
+    };
+    const reset = () => {
+      const many = shown().length > 1;
+      dots.replaceChildren(...(many ? shown().map(() => document.createElement("i")) : []));
+      arrows.forEach((a) => (a.hidden = !many));
+      track.scrollLeft = 0;
+      mark();
+    };
+    track.addEventListener("scroll", mark, { passive: true });
+    for (const a of arrows) a.addEventListener("click", () => slideTo(track, at() + Number(a.dataset.step)));
+    reset();
+    return reset;
+  });
+
+  // --- The filters: every choice must hold ------------------------------------------------------------------------------
+  const filters = () => {
+    const form = document.querySelector("[data-filter]");
+    if (!form) return;
+    const selects = [...form.querySelectorAll("select")];
+    const clear = form.querySelector("[type=reset]");
+    const cards = [...document.querySelectorAll(".shop-card")];
+    const filed = Object.assign({}, ...cards.map((c) => JSON.parse(c.dataset.filed)));
+    const has = (id, tags) => tags.every((t) => filed[id].includes(t));
+    const chosen = () => selects.map((s) => s.value).filter(Boolean);
+    const local = (tags) => Object.keys(filed).filter((id) => has(id, tags));
+    // The database answers (infra/shop/); without it, or when it is behind this page, the page answers itself.
+    const ask = async (tags) => {
+      try {
+        const query = tags.map((t) => `tag=${encodeURIComponent(t)}`).join("&");
+        const res = await fetch(`/shop/api/find?${query}`, { signal: AbortSignal.timeout ? AbortSignal.timeout(2500) : undefined, credentials: "omit" });
+        const found = await res.json();
+        if (res.ok && found.v === form.dataset.version && Array.isArray(found.ids)) return found.ids;
+      } catch {
+        // The page's own answer stands in.
+      }
+      return local(tags);
+    };
+    let turn = 0;
+    const apply = async () => {
+      const mine = ++turn;
+      const tags = chosen();
+      const ids = new Set(tags.length ? await ask(tags) : Object.keys(filed));
+      if (mine !== turn) return; // a later choice overtook this one
+      for (const card of cards) {
+        for (const el of card.querySelectorAll("[data-p]")) el.hidden = !ids.has(el.dataset.p);
+        card.hidden = !card.querySelector(".shop-rows li:not([hidden])");
+      }
+      for (const grid of document.querySelectorAll(".shop-grid")) {
+        grid.hidden = !grid.querySelector(".shop-card:not([hidden])");
+        const head = grid.previousElementSibling;
+        if (head && head.classList.contains("shop-product-line")) head.hidden = grid.hidden;
+      }
+      document.querySelector("[data-none]").hidden = cards.some((c) => !c.hidden);
+      clear.hidden = !tags.length;
+      for (const select of selects) {
+        const rest = selects.filter((s) => s !== select).map((s) => s.value).filter(Boolean);
+        for (const option of select.options) option.disabled = Boolean(option.value) && !local([...rest, option.value]).length;
+        select.classList.toggle("is-set", Boolean(select.value));
+      }
+      for (const reset of carousels) reset();
+      const url = new URL(location.href);
+      for (const s of selects) s.value ? url.searchParams.set(s.name, s.value) : url.searchParams.delete(s.name);
+      history.replaceState(history.state, "", url);
+    };
+    const asked = new URLSearchParams(location.search);
+    for (const s of selects) {
+      const value = asked.get(s.name);
+      if (value && [...s.options].some((o) => o.value === value)) s.value = value;
+      s.addEventListener("change", apply);
+    }
+    form.addEventListener("submit", (ev) => ev.preventDefault());
+    form.addEventListener("reset", () => setTimeout(apply));
+    if (chosen().length) apply();
+    else for (const select of selects) select.value = "";
+  };
+
   const start = async () => {
     look();
+    filters();
     count();
     if (!item && !cart) return;
     const res = await fetch("/shop/catalog.json");
