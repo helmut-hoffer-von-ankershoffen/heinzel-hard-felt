@@ -2290,15 +2290,23 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .shop-page .post-head.shop-head { margin-bottom: 24px; }
 .shop-head .standfirst { margin-bottom: 0; }
 .shop-bar { margin: 0 auto 24px; }
-/* The choices and the share sign stay as a second line under the navigation (owner, 13 December 2026), opaque paper to
-   the window's edges, a hairline under it. --shop-top is what the stuck navigation covers: a phone keeps one line
-   (--tool), a wide window the top strip and the sections; a short window keeps nothing, so this stays in the flow too. */
+/* The choices and the share sign: in the page's flow they have no background (the paper's texture shows); once they stick
+   under the navigation (shop.js sets .is-docked, from an IntersectionObserver on a sentinel above) they get opaque paper
+   to the window's edges, flush against the navigation's bottom edge, a hairline between the two lines, and the choices
+   share the width. --shop-top is what the stuck navigation covers: a phone keeps one line (--tool), a wide window the top
+   strip and the sections; a short window keeps nothing, so this stays in the flow too (owner, 13 December 2026). */
 :root { --shop-top: var(--tool); }
 @media (min-width: 600px) { :root { --shop-top: calc(var(--topbar-h) + var(--nav-h, 43px)); } }
 .shop-bar { position: sticky; top: var(--shop-top); z-index: 23; isolation: isolate; padding-top: 6px; padding-bottom: 6px; margin-top: 0; margin-bottom: 16px; }
-.shop-bar::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--paper); box-shadow: 0 0 0 100vmax var(--paper), 0 1px 0 100vmax var(--rule); clip-path: inset(0 -100vmax -1px); pointer-events: none; }
+.shop-bar-sentinel { display: block; height: 1px; margin: 0 0 -1px; visibility: hidden; pointer-events: none; }
+.shop-bar::before, .shop-bar::after { content: ""; position: absolute; left: 0; right: 0; opacity: 0; transition: opacity .12s ease; pointer-events: none; }
+.shop-bar::before { top: 0; bottom: 0; z-index: -1; background: var(--paper); box-shadow: 0 0 0 100vmax var(--paper), 0 1px 0 100vmax var(--rule); clip-path: inset(0 -100vmax -1px); }
+.shop-bar::after { top: 0; height: 1px; background: var(--rule); box-shadow: 0 0 0 100vmax var(--rule); clip-path: inset(0 -100vmax); }
+.shop-bar.is-docked::before, .shop-bar.is-docked::after { opacity: 1; }
+.shop-bar.is-docked .shop-filter { flex: 1 1 0; }
+@media (max-width: 599px) { .shop-bar.is-docked { max-width: none; margin-inline: calc(-1 * var(--gutter-l)) calc(-1 * var(--gutter-r)); padding-inline: 8px; } } /* the navigation's own side padding */
 html:has(.shop-bar) { scroll-padding-top: calc(var(--shop-top) + var(--shop-bar-h, 56px) + 8px); }
-@media (max-height: 520px) { :root { --shop-top: 0px; } .shop-bar { position: static; } .shop-bar::before { display: none; } }
+@media (max-height: 520px) { :root { --shop-top: 0px; } .shop-bar { position: static; } .shop-bar::before, .shop-bar::after { display: none; } }
 
 /* A phone's front page (owner, 13 December 2026): the wordmark moves up into the room between the tag and the shop
    things, a little to the right; the height it frees goes above the episode row, the Shorts and the navigation. */

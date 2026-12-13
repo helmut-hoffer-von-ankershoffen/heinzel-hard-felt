@@ -392,12 +392,42 @@
     // The navigation's own height is read too (a wide window's sections can wrap to two lines); CSS holds the same
     // values as the fallback before this runs.
     const nav = document.querySelector(".sitebar");
+    // Docked = the bar is stuck under the navigation: a 1px sentinel just above it has gone up behind the navigation's
+    // bottom edge. An IntersectionObserver says so (no scroll handler); it is made again when that edge moves.
+    let sentinel = null;
+    let watch = null;
+    let edge = -1;
+    const dock = () => {
+      if (!bar || !window.IntersectionObserver) return;
+      if (!sentinel) {
+        sentinel = document.createElement("div");
+        sentinel.className = "shop-bar-sentinel";
+        sentinel.setAttribute("aria-hidden", "true");
+        bar.parentNode.insertBefore(sentinel, bar);
+      }
+      if (watch) watch.disconnect();
+      const top = Math.round(edge);
+      watch = new IntersectionObserver(
+        (entries) => {
+          const e = entries[entries.length - 1];
+          bar.classList.toggle("is-docked", !e.isIntersecting && e.boundingClientRect.top < top && getComputedStyle(bar).position === "sticky");
+        },
+        { rootMargin: `-${top}px 0px 0px 0px`, threshold: 0 },
+      );
+      watch.observe(sentinel);
+    };
     const measure = () => {
       const root = document.documentElement.style;
       if (bar) root.setProperty("--shop-bar-h", bar.offsetHeight + "px");
+      let top = 0;
       if (nav) {
         const st = getComputedStyle(nav);
-        root.setProperty("--shop-top", st.position === "sticky" ? (parseFloat(st.top) || 0) + nav.offsetHeight + "px" : "0px");
+        if (st.position === "sticky") top = (parseFloat(st.top) || 0) + nav.getBoundingClientRect().height;
+        root.setProperty("--shop-top", top + "px");
+      }
+      if (top !== edge) {
+        edge = top;
+        dock();
       }
     };
     if (bar && window.ResizeObserver) {
@@ -405,7 +435,9 @@
       ro.observe(bar);
       if (nav) ro.observe(nav);
       addEventListener("resize", measure);
+      addEventListener("orientationchange", measure);
     }
+    measure();
     const cards = [...document.querySelectorAll(".shop-card")];
     const filed = Object.assign({}, ...cards.map((c) => JSON.parse(c.dataset.filed)));
     const has = (id, tags) => tags.every((t) => filed[id].includes(t));
