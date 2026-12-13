@@ -2279,3 +2279,20 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .shop-page .post-head.shop-head { margin-bottom: 14px; }
 .shop-head .standfirst { margin-bottom: 0; }
 .shop-bar { margin: 0 auto 12px; }
+
+/* A phone's front page (owner, 13 December 2026): the wordmark moves up into the room between the tag and the shop
+   things, a little to the right; the height it frees goes above the episode row, the Shorts and the navigation. */
+@media (max-width: 599px) {
+  .masthead-home .mast { grid-template-rows: auto 1fr; }
+  .masthead-home .cover-cell { grid-row: 1 / span 2; margin-bottom: 22px; } /* the room the shop's label hangs into */
+  .masthead-home .masthead-title { align-self: center; justify-self: end; width: 100%; margin-right: -12px; }
+  .masthead-home .masthead-title a { display: block; }
+  .masthead-home .mast { --air: clamp(4px, calc((100svh - 727px) / 3), 14px); padding-bottom: calc(4px + var(--air)); }
+  .masthead-home .hero-row { margin-top: var(--air); }
+  .masthead-home .mast-side { margin-top: calc(6px + var(--air)); }
+}
+/* A short phone, or a language with longer words: the navigation waits just above the player until the page reaches
+   its own place, so it is always in the first screen. Not while the consent question takes the room. */
+@media (max-width: 599px) and (min-height: 521px) {
+  html:not(.asking) .top:has(.masthead-home) + .sitebar { bottom: calc(var(--dock-room, 0px) + var(--vv-lift, 0px)); }
+}
