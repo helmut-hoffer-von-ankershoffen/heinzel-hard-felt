@@ -2297,3 +2297,9 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 @media (max-width: 599px) and (min-height: 521px) {
   html:not(.asking) .top:has(.masthead-home) + .sitebar { bottom: calc(var(--dock-room, 0px) + var(--vv-lift, 0px)); }
 }
+/* A wide front page (owner, 13 December 2026): the Shorts start level with the experiment tag, p(doom) ends level with
+   the episode tag, and the room between them is theirs. */
+@media (min-width: 901px) {
+  .masthead-home .mast-side { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; align-self: stretch; margin: 7px 0 4px; }
+  .masthead-home .mast-side .doom-teaser { align-self: flex-end; }
+}
