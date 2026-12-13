@@ -42,6 +42,7 @@ SITE = "https://hard-felt.com"
 TITLE = "Hard Felt"
 BAND = "https://latent-heinzels.com"
 SOFTWARE = "https://heinzel.team"
+ETSY = "https://www.etsy.com/shop/HardFeltAI"
 LANGS = ("en", "de", "fr", "zh")
 HTML_LANG = {"en": "en", "de": "de", "fr": "fr", "zh": "zh-Hans"}
 OG_LOCALE = {"en": "en_US", "de": "de_DE", "fr": "fr_FR", "zh": "zh_CN"}
@@ -815,6 +816,7 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
       <nav class="foot-group" aria-label="{esc(t["footer_elsewhere"])}">
         <a href="{BAND}/">Latent Heinzels <span>{esc(t["band_note"])}</span></a>
         <a href="{SOFTWARE}/">Heinzelmännchen <span>{esc(t["software_note"])}</span></a>
+        <a href="{ETSY}" rel="noopener">{esc(t["etsy_link"])}</a>
       </nav>
     </div>
   </div>
