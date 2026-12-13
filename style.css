@@ -2308,6 +2308,13 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 html.shop-docked .sitebar { box-shadow: 0 0 0 100vmax var(--paper) !important; clip-path: inset(0 -100vmax) !important; }
 .shop-bar.is-docked .shop-filter { flex: 1 1 0; }
 @media (max-width: 599px) { .shop-bar.is-docked { max-width: none; margin-inline: calc(-1 * var(--gutter-l)) calc(-1 * var(--gutter-r)); padding-inline: 8px; } } /* the navigation's own side padding */
+/* One column for the navigation and the shop (owner, 13 December 2026): main already pads the stage by the gutter, so on a wide
+   window the shop's rows add none of their own and the choices start at the navigation's first word, left-aligned with the
+   cards under them; docked, they share the same width. A phone keeps its own rules above. */
+@media (min-width: 600px) {
+  .shop-bar { justify-content: flex-start; }
+  .shop-page > .shop-note, .shop-bar, .shop-grid, .shop-crumb, .shop-item, .shop-about, .shop-related, .shop-item ~ .chips, .shop-small, .shop-page .shop-tags { padding-inline: 0; }
+}
 html:has(.shop-bar) { scroll-padding-top: calc(var(--shop-top) + var(--shop-bar-h, 56px) + 8px); }
 @media (max-height: 520px) { :root { --shop-top: 0px; } .shop-bar { position: static; } .shop-bar::before, .shop-bar::after { display: none; } }
 
