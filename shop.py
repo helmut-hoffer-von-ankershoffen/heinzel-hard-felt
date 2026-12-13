@@ -298,7 +298,7 @@ def alt(ctx: Any, p: Product) -> str:
     return ctx.t["shop_alt"].replace("{kind}", ctx.t[f"shop_{p.kind}"]).replace("{line}", p.line)
 
 
-def quote(b: ModuleType, p: Product, signer: str = "") -> str:
+def quote(b: ModuleType, p: Product, signer: str = "", *, signed: bool = True) -> str:
     """The words on the thing, signed; the name of a thing without words. English, as printed. `signer`, when given,
     is the signature already marked up."""
     if not p.line:
@@ -308,14 +308,13 @@ def quote(b: ModuleType, p: Product, signer: str = "") -> str:
     if len(said) > 1 and all(re.match(r"[A-Z][a-z]+: ", x) for x in said):  # a talk: one line per speaker
         parts = (x.partition(": ") for x in said)
         words = "".join(f'<span class="shop-say"><b>{b.esc(who)}:</b> {b.esc(what)}</span> ' for who, _, what in parts)
-    return (
-        f'<blockquote class="shop-line" lang="en"><p>{words}</p>'
-        f"<footer>{signer or b.esc(p.signer)}</footer></blockquote>"
-    )
+    foot = f"<footer>{signer or b.esc(p.signer)}</footer>" if signed else ""
+    return f'<blockquote class="shop-line" lang="en"><p>{words}</p>{foot}</blockquote>'
 
 
-def rows(b: ModuleType, ctx: Any, items: list[Product], at: str, *, pictures: bool) -> str:
-    """One link per product: picture, what it is, its price; the whole row leaves for the seller's shop."""
+def rows(b: ModuleType, ctx: Any, items: list[Product], at: str, *, pictures: bool, plain: bool = False) -> str:
+    """One link per product: picture, what it is, its price; the whole row leads to the product. `plain` (the
+    gallery's cards) gives the amount alone."""
     e = b.esc
     out = []
     for p in items:
@@ -326,9 +325,10 @@ def rows(b: ModuleType, ctx: Any, items: list[Product], at: str, *, pictures: bo
                 f'<img src="/images/shop/{p.src}" alt="{e(alt(ctx, p))}" width="{p.width}" height="{p.height}"'
                 ' loading="lazy" decoding="async">'
             )
+        amount = e(money(ctx, gross(euro(p.amount)), "€")) if plain else f"{price_html(b, ctx, p)}&#160;→"
         out.append(
             f'<li><a class="shop-buy" href="{b.prefix(ctx.lang)}/shop/{p.id}/" data-shop="{p.id}" data-shop-at="{at}">'
-            f'{pic}<span class="shop-kind">{e(kind)}</span><span class="shop-price">{price_html(b, ctx, p)}&#160;→</span></a></li>'
+            f'{pic}<span class="shop-kind">{e(kind)}</span><span class="shop-price">{amount}</span></a></li>'
         )
     return f'<ul class="shop-rows">{"".join(out)}</ul>'
 
@@ -396,6 +396,12 @@ ICON_BASKET = (
 )
 
 
+ICON_SHARE = (
+    '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" '
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3 M7.5 7.5 12 3l4.5 4.5 M7 11H5v10h14V11h-2"/></svg>'
+)
+
+
 def basket_nav(b: ModuleType, ctx: Any, rest: str) -> str:
     """The basket at the end of the line of sections, on the shop's pages: its icon and, once it holds something, the
     count (shop.js)."""
@@ -403,8 +409,9 @@ def basket_nav(b: ModuleType, ctx: Any, rest: str) -> str:
         return ""
     current = ' aria-current="page"' if rest == "/shop/cart/" else ""
     return (
-        f'<a class="nav-basket" data-cart-pill href="{b.prefix(ctx.lang)}/shop/cart/" '
-        f'aria-label="{b.esc(ctx.t["shop_basket"])}"{current}>{ICON_BASKET}<span class="shop-sr">{b.esc(ctx.t["shop_basket"])}</span><span data-cart-n></span></a>'
+        f'<a class="nav-basket" data-cart-pill hidden href="{b.prefix(ctx.lang)}/shop/cart/" '
+        f'aria-label="{b.esc(ctx.t["shop_basket"])}"{current}>{ICON_BASKET}<span class="shop-sr">{b.esc(ctx.t["shop_basket"])}</span>'
+        f'<span data-cart-n></span><span class="nav-basket-go" aria-hidden="true">{b.esc(ctx.t["shop_checkout"])}</span></a>'
     )
 
 
@@ -430,8 +437,8 @@ def script(b: ModuleType) -> str:
 def shell(b: ModuleType, ctx: Any, head: Any, heading: str, intro: str, inner: str) -> str:
     """One shop page in the site's shell. Without a heading the page brings its own."""
     e = b.esc
-    lead = f'<p class="standfirst">{e(intro)}<span class="shop-credit">{e(ctx.t["shop_credit"])}</span></p>' if intro else ""
-    top = f'<header class="post-head"><h1 class="post-title">{e(heading)}</h1>{lead}</header>' if heading else ""
+    lead = f'<p class="standfirst">{e(intro)}</p>' if intro else ""
+    top = f'<header class="post-head shop-head"><h1 class="post-title">{e(heading)}</h1>{lead}</header>' if heading else ""
     body = f"""{b.masthead(ctx, head.rest, home=False, compact=True)}
 <main id="main">
 <article class="post page shop-page">
@@ -463,7 +470,7 @@ def share(b: ModuleType, ctx: Any, rest: str, title: str, text: str = "") -> str
     mail = b.esc(f"mailto:?subject={ti}&body={u}")
     words = f' data-text="{b.esc(text)}"' if text else ""
     return f"""<details class="art-share shop-share"{words}>
-  <summary>{b.esc(t["art_share"])}</summary>
+  <summary aria-label="{b.esc(t["art_share"])}" title="{b.esc(t["art_share"])}">{ICON_SHARE}</summary>
   <ul>
     <li class="art-copy" hidden><button type="button" data-share="copy" data-strings="{b.esc(said)}">{b.esc(t["art_share_copy"])}</button></li>
     <li><a data-share="email" data-page="{page}" href="{mail}">{b.esc(t["art_share_mail"])}</a></li>
@@ -481,24 +488,22 @@ def shop_page(b: ModuleType, ctx: Any) -> str:
         to = f"{b.prefix(ctx.lang)}/shop/{first.id}/"
         cards[first.product_line].append(f"""<li class="shop-card">
       <a class="shop-pic" href="{to}" data-shop="{first.id}" data-shop-at="shop"><img src="/images/shop/{first.src}" alt="{e(alt(ctx, first))}" width="{first.width}" height="{first.height}" loading="lazy" decoding="async"></a>
-      <a class="shop-words" href="{to}" tabindex="-1">{quote(b, first)}</a>
-      {rows(b, ctx, items, "shop", pictures=True)}
+      <a class="shop-words" href="{to}" tabindex="-1">{faces(b, items)}{quote(b, first)}</a>
+      {rows(b, ctx, items, "shop", pictures=True, plain=True)}
     </li>""")
     named = bool(cards["latent-heinzels"])  # with one line only, no heading
-    jump = ""
-    if named and cards["hard-felt"]:
-        jump = f'<p class="shop-jump">{" · ".join(f'<a href="#{line}">{LINES[line]}</a>' for line in LINES)}</p>'
     grids = "".join(
         (f'<h2 class="frame-head shop-product-line" id="{line}">{LINES[line]}</h2>' if named else "")
         + f'<ul class="shop-grid">{"".join(own)}</ul>'
         for line, own in cards.items()
         if own
     )
-    inner = f"""<div class="shop-head-links">{jump}{share(b, ctx, "/shop/", ctx.t["shop_title"])}</div>
+    inner = f"""<div class="shop-head-links">{share(b, ctx, "/shop/", ctx.t["shop_title"])}</div>
   {grids}
-  {note(b, ctx)}
-  {safety(b, ctx)}"""
-    head = b.Head(ctx.t["shop_title"], ctx.t["shop_meta"], "/shop/", **(preview(b, ctx, PRODUCTS[0]) if PRODUCTS else {}))
+  {note(b, ctx)}"""
+    headline = ctx.t["shop_heading"].rstrip(".。")
+    title = headline if seo.width(f"{headline} {b.SEP} {b.TITLE}") <= seo.TITLE_MAX else ctx.t["shop_title"]
+    head = b.Head(title, ctx.t["shop_meta"], "/shop/", **(preview(b, ctx, PRODUCTS[0]) if PRODUCTS else {}))
     return shell(b, ctx, head, ctx.t["shop_heading"], ctx.t["shop_intro"], inner)
 
 
@@ -608,15 +613,33 @@ def page_of(b: ModuleType, ctx: Any, who: str) -> str:
     return b.team_href(ctx, "latent-heinzels")
 
 
+def face(b: ModuleType, who: str, size: int = 64) -> str:
+    """A Heinzel's face: the close cut (tools/make_faces.py), else the team's portrait, else the face the Shorts use,
+    else the picture on its sticker."""
+    author = b.AUTHORS.get(who)
+    name = str(author["portrait"]) if author else ""
+    files = [f"/images/faces/{who}.jpg", *([f"/images/authors/{name}.jpg"] if name else [])]
+    files += [f"/images/shorts-faces/{who}.jpg", f"/images/{who}.jpg"]
+    files += [f"/images/shop/{x.src}" for x in PRODUCTS if x.kind == "sticker" and x.heinzels == [who]]
+    src = next((f for f in files if f.startswith("/images/shop/") or (b.ROOT / f[1:]).is_file()), "")
+    return f'<img class="shop-face" src="{src}" alt="" width="{size}" height="{size}" loading="lazy" decoding="async">' if src else ""
+
+
+def faces(b: ModuleType, items: list[Product]) -> str:
+    """The faces beside a card's words, where a thing on the card does not show them itself (a mug)."""
+    shown = [f for who in items[0].heinzels if (f := face(b, who, 44))] if any(x.kind == "mug" for x in items) else []
+    return f'<span class="shop-faces is-{min(len(shown), 4)}">{"".join(shown)}</span>' if shown else ""
+
+
 def bios(b: ModuleType, ctx: Any, p: Product) -> str:
-    """Who is on the thing: picture, name, two sentences, all of it a link. Team members in the words of the team's
-    page, the others in ctx.t's own; the pictures of those without a portrait are their stickers'."""
+    """Who is on the thing: face, name, two sentences, all of it a link. Team members in the words of the team's
+    page, the others in ctx.t's own."""
     e = b.esc
     out = []
     for who in p.heinzels:
         if who in b.AUTHORS:
             author = b.AUTHORS[who]
-            name, face = str(author["name"]), b.portrait(author, 64)
+            name = str(author["name"])
             said = [x for x in re.split(r"(?<=[.!?。])\s*", b.tr(author["bio"], ctx.lang)) if x]
             words = " ".join(said[: 1 if len(p.heinzels) > 2 else 2])
         else:
@@ -624,16 +647,14 @@ def bios(b: ModuleType, ctx: Any, p: Product) -> str:
             if not words:
                 continue
             name = person(who)
-            own = next((x for x in PRODUCTS if x.kind == "sticker" and who in x.heinzels), None)
-            face = f'<img src="/images/shop/{own.src}" alt="" width="64" height="64" loading="lazy">' if own else ""
         out.append(
-            f'<li><a href="{page_of(b, ctx, who)}">{face}<span><strong>{e(name)}</strong>'
+            f'<li><a href="{page_of(b, ctx, who)}">{face(b, who)}<span><strong>{e(name)}</strong>'
             f'<span class="shop-bio-words">{e(words)}</span></span></a></li>'
         )
     if not out:
         return ""
     crowd = " is-crowd" if len(out) > 2 else ""
-    return f'<section class="shop-about"><ul class="shop-bios{crowd}">{"".join(out)}</ul></section>'
+    return f'<ul class="shop-bios{crowd}">{"".join(out)}</ul>'
 
 
 def product_cards(b: ModuleType, ctx: Any, items: list[Product]) -> str:
@@ -748,14 +769,16 @@ def product_page(b: ModuleType, ctx: Any, p: Product) -> str:
         source = f'<a class="shop-source" href="{b.prefix(ctx.lang)}/shorts/{p.short}/">{e(t["shop_watch"])} →</a>'
     elif p.article:
         source = f'<a class="shop-source" href="{b.prefix(ctx.lang)}/{p.article}/">{e(t["shop_read"])} →</a>'
-    words = b.esc(p.line or p.title)
+    who = bios(b, ctx, p)
+    said = quote(b, p, signature(b, ctx, p), signed=not who) if p.line else ""
     inner = f"""<p class="shop-crumb"><a href="{b.prefix(ctx.lang)}/shop/">{e(t["shop_title"])}</a> <span aria-hidden="true">/</span> {e(t[f"shop_plural_{p.kind}"])}</p>
   <div class="shop-item" data-product="{p.id}">
     {gallery(b, ctx, p)}
     <div class="shop-offer">
       <h1 class="post-title">{e(heading)}</h1>
       <div class="shop-story">
-        {quote(b, p, signature(b, ctx, p)) if p.line else ""}
+        {said}
+        {who}
         <div class="shop-story-links">{source}{share(b, ctx, f"/shop/{p.id}/", heading, p.line or p.title)}</div>
       </div>
       <div class="shop-buybox">
@@ -773,7 +796,6 @@ def product_page(b: ModuleType, ctx: Any, p: Product) -> str:
       </div>
     </div>
   </div>
-  {bios(b, ctx, p)}
   {related(b, ctx, p)}
   {topics(b, ctx, p)}
   <div class="shop-small">
@@ -878,6 +900,22 @@ def rests(changed: str) -> list[tuple[str, str]]:
     if not is_open():
         return []
     return [("/shop/", changed), *((f"/shop/{p.id}/", changed) for p in PRODUCTS)]
+
+
+def about(b: ModuleType, ctx: Any, inner: str) -> str:
+    """The About page's words on the shop, before its last section (the licence); nothing while the shop is shut."""
+    if not is_open():
+        return inner
+    e, t = b.esc, ctx.t
+    shop_href = f"{b.prefix(ctx.lang)}/shop/"
+    text = e(t["about_shop_text"]).replace("{link}", f'<a href="{shop_href}">{e(t["about_shop_link"])}</a>')
+    article = f'<a href="{b.prefix(ctx.lang)}/dollars-into-tokens/">{e(t["about_shop_article"])}</a>'  # on the prices
+    text = text.replace("{article}", article)
+    picture = (f'<p class="about-shop-picture"><a href="{shop_href}" tabindex="-1" aria-hidden="true">'
+               f'<img src="/images/shop-teaser.webp?v={b.file_version("images/shop-teaser.webp")}" alt="" width="410" height="250" loading="lazy"></a></p>')
+    section = f'<h2 id="shop">{e(t["about_shop_head"])}</h2>\n<p>{text}</p>\n{picture}\n'
+    at = inner.rfind("<h2")
+    return inner[:at] + section + inner[at:]
 
 
 def privacy(inner: str, lang: str, pages: Path) -> str:

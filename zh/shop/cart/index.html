@@ -41,8 +41,8 @@
 <link rel="icon" href="/favicon.svg?v=29c577ff" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest?v=ba8b1c4c">
 <link rel="alternate" type="application/atom+xml" title="Hard Felt" href="/zh/feed.xml">
-<link rel="stylesheet" href="/style.css?v=7d271604">
-<script src="/theme.js?v=b8bbf96a"></script>
+<link rel="stylesheet" href="/style.css?v=55f931ab">
+<script src="/theme.js?v=04f8197f"></script>
 <script src="/analytics.js?v=4729d771" defer></script>
 <script src="/listen.js?v=4bf98721" defer></script>
 <script src="/stats.js?v=0e0e7d85" defer></script>
@@ -119,12 +119,12 @@
 </header>
 </div>
 <div class="sitebar">
-  <nav class="sitenav" aria-label="栏目"><a href="/zh/" class="nav-home" aria-label="最新" data-short="最新"><img class="nav-mark" src="/favicon-48.png" width="28" height="28" alt="" decoding="async"><span>最新</span></a><a href="/zh/shorts/" data-short="短片"><span>短片</span></a><a href="/zh/worry-or-sweep/" data-short="p(doom)"><span>p(doom)</span></a><a href="/zh/timeline/" data-short="指数"><span>指数</span></a><a href="/zh/listen/">收听</a><a href="/zh/precision-and-recall/" data-short="基准"><span>基准</span></a><a href="/zh/shop/">商店</a><a href="/zh/about/" data-short="关于"><span>关于</span></a></nav><a class="nav-basket" data-cart-pill href="/zh/shop/cart/" aria-label="购物车" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5 10h-13z M8 9l4-5 4 5"/></svg><span class="shop-sr">购物车</span><span data-cart-n></span></a>
+  <nav class="sitenav" aria-label="栏目"><a href="/zh/" class="nav-home" aria-label="最新" data-short="最新"><img class="nav-mark" src="/favicon-48.png" width="28" height="28" alt="" decoding="async"><span>最新</span></a><a href="/zh/shorts/" data-short="短片"><span>短片</span></a><a href="/zh/worry-or-sweep/" data-short="p(doom)"><span>p(doom)</span></a><a href="/zh/timeline/" data-short="指数"><span>指数</span></a><a href="/zh/listen/">收听</a><a href="/zh/precision-and-recall/" data-short="基准"><span>基准</span></a><a href="/zh/shop/">商店</a><a href="/zh/about/" data-short="关于"><span>关于</span></a></nav><a class="nav-basket" data-cart-pill hidden href="/zh/shop/cart/" aria-label="购物车" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5 10h-13z M8 9l4-5 4 5"/></svg><span class="shop-sr">购物车</span><span data-cart-n></span><span class="nav-basket-go" aria-hidden="true">结账</span></a>
 </div>
 <div class="stitch-row"><div class="stitch" aria-hidden="true"></div></div>
 <main id="main">
 <article class="post page shop-page">
-  <header class="post-head"><h1 class="post-title">购物车</h1></header>
+  <header class="post-head shop-head"><h1 class="post-title">购物车</h1></header>
   <noscript><p class="shop-note">购物车需要启用 JavaScript。每个商品页面另有直接前往结账的链接。</p></noscript>
   <div class="shop-cart" data-cart>
     <div class="shop-empty" data-empty hidden>
@@ -148,10 +148,10 @@
   </div>
   <div class="shop-terms"><ul><li>卖家是 Fourthwall：收款、印制、发货和售后均由其按自身条款处理。</li><li>下单后印制：制作需 2 至 5 个工作日，美国以外地区运输约需 2 至 4 周。</li><li>如果商品从欧盟以外发货，结账时可能加收关税，付款前会显示。</li><li>欧盟、欧洲经济区和英国的买家可在收货后 14 天内无理由撤销订单（个性化商品除外），请通过商店的联系表单提出。</li></ul></div>
   <div hidden data-kinds><span data-kind="mug">马克杯</span><span data-kind="print">海报</span><span data-kind="postcard">明信片</span><span data-kind="tote">帆布袋</span><span data-kind="notebook">笔记本</span><span data-kind="sticker">贴纸</span><span data-kind="tee">T 恤</span><span data-kind="sweatshirt">卫衣</span></div>
-  <div hidden data-strings><span data-s="shop_about">约 {price}</span><span data-s="shop_tax_line">含 {vat}% 德国增值税</span><span data-s="shop_tax_other">含该国 {vat}% 增值税</span><span data-s="shop_tax_none">未含贵国税费</span><span data-s="shop_counts">以结账页总额为准</span><span data-s="shop_shipping_none">运费见结账页</span><span data-s="shop_subtotal">商品：{price}</span><span data-s="shop_remove">移除</span><span data-s="shop_qty">数量</span><span data-s="shop_gone">购物车中有商品已停售，已被移除。</span><span data-s="shop_leaving">正在打开结账页面…</span></div>
+  <div hidden data-strings><span data-s="shop_about">~ {price}</span><span data-s="shop_tax_line">含 {vat}% 德国增值税</span><span data-s="shop_tax_other">含该国 {vat}% 增值税</span><span data-s="shop_tax_none">未含贵国税费</span><span data-s="shop_counts">以结账页总额为准</span><span data-s="shop_shipping_none">运费见结账页</span><span data-s="shop_subtotal">商品：{price}</span><span data-s="shop_remove">移除</span><span data-s="shop_qty">数量</span><span data-s="shop_gone">购物车中有商品已停售，已被移除。</span><span data-s="shop_leaving">正在打开结账页面…</span></div>
 </article>
 </main>
-<script src="/share.js?v=65a455f9" defer></script><script src="/shop.js?v=974936c3" defer></script>
+<script src="/share.js?v=65a455f9" defer></script><script src="/shop.js?v=d42d9477" defer></script>
 <footer class="colophon">
   <div class="colophon-inner">
     <p class="signoff">夜里写的，趁你睡着。早上好。</p>

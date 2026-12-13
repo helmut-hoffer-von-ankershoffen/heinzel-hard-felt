@@ -2028,16 +2028,28 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .shop-say b { font: 600 .78em var(--sans); font-style: normal; color: var(--muted); margin-right: .25em; }
 
 /* The shop's pages (design round of 13 December 2026). Spacing 8, 12, 16, 24, 40; prices never bold. */
-/* The basket stands at the end of the line of sections and stays with it. */
-.nav-basket { flex: none; margin-left: auto; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; min-height: 44px; padding: 0 0 0 10px; color: var(--ink); text-decoration: none; font: 700 .72rem var(--sans); }
-.nav-basket[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--ink); }
-.nav-basket .shop-basket-icon, .nav-basket svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+/* The basket stands at the end of the line of sections and stays with it: there once it holds something, filled like
+   the buttons, with a short hop when something is added and, now and then, a small one to say "this way". */
+.nav-basket { position: relative; flex: none; margin-left: auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; height: 32px; padding: 0 12px; border-radius: 999px; background: var(--ink); color: var(--paper); text-decoration: none; font: 700 .8rem var(--sans); }
+.nav-basket[hidden] { display: none; }
+.nav-basket::after { content: ""; position: absolute; inset: -6px 0; }
+.nav-basket:hover { text-decoration: none; }
+.nav-basket svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.nav-basket-go { display: none; }
+@media (min-width: 760px) { .nav-basket:not([aria-current]) .nav-basket-go { display: inline; } }
+@keyframes basket-hint { 0%, 86%, 100% { transform: none; } 89% { transform: translateY(-4px); } 92% { transform: none; } 95% { transform: translateY(-2px); } }
+@keyframes basket-bump { 40% { transform: scale(1.2); } }
+@media (prefers-reduced-motion: no-preference) {
+  .nav-basket:not([aria-current]) { animation: basket-hint 7s ease-in-out 2s infinite; }
+  .nav-basket.bump { animation: basket-bump .45s ease-out; }
+}
 .sitebar:has(.nav-basket) { flex-wrap: nowrap; align-items: center; }
 @media (max-width: 599px) {
   .masthead-shop.masthead-compact .mast { display: none; }
   .sitebar:has(.nav-basket) .sitenav { flex: 1 1 auto; min-width: 0; }
-  .sitebar .nav-basket { margin-left: 6px; padding: 0; border-left: 1px solid var(--rule); }
+  .sitebar .nav-basket { margin-left: 8px; padding: 0 9px; gap: 4px; }
 }
+.sitenav a.nav-cut { display: none; }
 .shop-page .post-head { margin: 16px auto 24px; padding: 0 var(--gutter-r) 0 var(--gutter-l); }
 .shop-page .post-title { margin: 0 0 8px; text-wrap: balance; }
 .shop-page .standfirst { max-width: 30rem; margin: 0 auto; }
@@ -2048,7 +2060,11 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .shop-product-line { max-width: var(--stage); padding: 0 var(--gutter-r) 0 var(--gutter-l); scroll-margin-top: calc(var(--topbar-h) + 64px); }
 /* Share: a quiet word; the menu is the articles'. */
 .shop-share { display: inline-block; margin: 0; }
-.shop-share > summary { min-height: 44px; padding: 0; border: 0; background: none; color: var(--muted); font: 400 .9rem var(--sans); text-decoration: underline; }
+.shop-share > summary { justify-content: center; width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); }
+.shop-share > summary:hover { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.shop-share > summary svg { width: 22px; height: 22px; }
+.shop-share ul { left: 0; transform: none; }
+.shop-head-links .shop-share ul { left: 50%; transform: translateX(-50%); }
 /* The index: one, two, three columns; the picture whole, the offers at the foot of the card. */
 .shop-grid { list-style: none; max-width: var(--stage); margin: 0 auto 24px; padding: 0 var(--gutter-r) 0 var(--gutter-l); display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 @media (min-width: 560px) { .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
@@ -2165,7 +2181,6 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 }
 .shop-back { display: block; width: 100%; min-height: 46px; margin-top: 8px; border: 1px solid var(--rule); border-radius: 24px; background: none; color: var(--ink); font: 600 .95rem var(--sans); cursor: pointer; }
 .shop-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.nav-basket { position: relative; }
 .shop-slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; background: #f6f2e8; }
 .shop-slide img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .shop-slide, .shop-gallery { min-width: 0; }
@@ -2173,18 +2188,11 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .shop-row .shop-kind .shop-name { text-decoration: underline; }
 @media (min-width: 760px) { .shop-slide { height: clamp(360px, 100svh - 390px, 600px); } }
 .shop-card .shop-pic img { aspect-ratio: 1; }
-/* Phone, shop pages: the basket takes room at the right, so the sections may slide; the mark stays put. */
-@media (max-width: 599px) {
-  .sitebar:has(.nav-basket) .sitenav a.nav-home:first-child { position: sticky; left: 0; z-index: 2; background: var(--paper); margin: 0 -6px 0 -10px; }
-  .sitebar:has(.nav-basket) .sitenav.more-left { -webkit-mask: none; mask: none; }
-  .sitebar:has(.nav-basket) .sitenav.more-left.more-right { -webkit-mask: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
-}
 .shop-cards .shop-price { text-align: left; }
 .shop-related { scroll-margin-top: calc(var(--topbar-h) + 64px); }
 .shop-tags .chip { display: inline-flex; align-items: center; min-height: 32px; }
 .shop-page .shop-tags { max-width: var(--stage); margin: 40px auto 0; padding: 0 var(--gutter-r) 0 var(--gutter-l); display: flex; flex-wrap: wrap; justify-content: flex-start; }
 .shop-buy img { background: #f6f2e8; }
-@media (max-width: 599px) { .sitebar:has(.nav-basket) .sitenav a.nav-home:first-child { box-shadow: 12px 0 10px -2px var(--paper); } }
 /* The shop by the header's photograph: three things from it laid over the lower corner, out of the flow. */
 .cover-cell { position: relative; align-self: center; }
 .cover-cell .cover { align-self: auto; }
@@ -2193,3 +2201,29 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .shop-teaser img { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); }
 .shop-teaser span { padding: 2px 8px; font: 700 .62rem/1.5 var(--sans); letter-spacing: .1em; text-transform: uppercase; background: var(--fibre) 0 0 / 240px 240px, var(--label); border: 1px dashed color-mix(in srgb, var(--label-ink) 45%, transparent); border-radius: 3px; }
 @media (max-width: 599px) { .shop-teaser { right: -10px; bottom: -22px; width: 100%; } .shop-teaser span { font-size: .56rem; padding: 0 5px; } }
+/* The shop's focus ring: quiet, and for the keyboard only; a tap or a click draws no box. */
+.shop-page :focus-visible { outline: 1.5px solid color-mix(in srgb, var(--ink) 50%, transparent); outline-offset: 2px; }
+.shop-page :focus:not(:focus-visible) { outline: none; }
+.shop-page a, .shop-page summary, .shop-page button { -webkit-tap-highlight-color: transparent; }
+/* A card's offers: lines between them, none above the first or below the last. */
+.shop-card .shop-rows { margin-bottom: 0; border-bottom: 0; }
+.shop-card .shop-rows li:first-child { border-top: 0; }
+/* Faces beside the words of a thing that does not show them (a mug). */
+.shop-face { display: block; border-radius: 50%; object-fit: cover; }
+.shop-card .shop-words { display: flex; gap: 12px; align-items: flex-start; }
+.shop-card .shop-words > :last-child { min-width: 0; }
+.shop-faces { flex: none; display: grid; gap: 4px; margin-top: 2px; }
+.shop-faces .shop-face { width: 44px; height: 44px; }
+.shop-faces.is-2 .shop-face { width: 36px; height: 36px; }
+.shop-faces.is-3, .shop-faces.is-4 { grid-template-columns: repeat(2, auto); gap: 3px; }
+.shop-faces.is-3 .shop-face, .shop-faces.is-4 .shop-face { width: 28px; height: 28px; }
+.shop-story .shop-bios { margin: 12px 0; }
+.shop-story .shop-bios img { width: 56px; height: 56px; }
+.shop-story .shop-bios.is-crowd { grid-template-columns: minmax(0, 1fr); }
+.shop-story .shop-bios.is-crowd img { width: 44px; height: 44px; }
+.shop-head .post-title, .shop-head .standfirst { text-wrap: balance; word-break: auto-phrase; }
+.shop-head .post-title { max-width: 22ch; margin-inline: auto; line-height: 1.15; }
+.about-shop-picture { text-align: center; }
+.about-shop-picture img { max-width: min(100%, 300px); height: auto; }
+/* On the shop's phone pages the masthead steps back: the mark stays in the line, in every language. */
+@media (max-width: 599px) { .sitebar:has(.nav-basket) .sitenav a.nav-home:first-child { display: inline-flex; } }

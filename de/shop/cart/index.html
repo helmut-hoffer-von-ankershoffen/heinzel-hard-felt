@@ -41,8 +41,8 @@
 <link rel="icon" href="/favicon.svg?v=29c577ff" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest?v=ba8b1c4c">
 <link rel="alternate" type="application/atom+xml" title="Hard Felt" href="/de/feed.xml">
-<link rel="stylesheet" href="/style.css?v=7d271604">
-<script src="/theme.js?v=b8bbf96a"></script>
+<link rel="stylesheet" href="/style.css?v=55f931ab">
+<script src="/theme.js?v=04f8197f"></script>
 <script src="/analytics.js?v=4729d771" defer></script>
 <script src="/listen.js?v=4bf98721" defer></script>
 <script src="/stats.js?v=0e0e7d85" defer></script>
@@ -119,12 +119,12 @@
 </header>
 </div>
 <div class="sitebar">
-  <nav class="sitenav" aria-label="Bereiche"><a href="/de/" class="nav-home" aria-label="Neueste" data-short="Neueste"><img class="nav-mark" src="/favicon-48.png" width="28" height="28" alt="" decoding="async"><span>Neueste</span></a><a href="/de/shorts/" data-short="Shorts"><span>Shorts</span></a><a href="/de/worry-or-sweep/" data-short="p(doom)"><span>p(doom)</span></a><a href="/de/timeline/" data-short="Exponentiell"><span>Exponentiell</span></a><a href="/de/listen/">Anhören</a><a href="/de/precision-and-recall/" data-short="Benchmark"><span>Benchmark</span></a><a href="/de/shop/">Shop</a><a href="/de/about/" data-short="Über uns"><span>Über uns</span></a></nav><a class="nav-basket" data-cart-pill href="/de/shop/cart/" aria-label="Warenkorb" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5 10h-13z M8 9l4-5 4 5"/></svg><span class="shop-sr">Warenkorb</span><span data-cart-n></span></a>
+  <nav class="sitenav" aria-label="Bereiche"><a href="/de/" class="nav-home" aria-label="Neueste" data-short="Neueste"><img class="nav-mark" src="/favicon-48.png" width="28" height="28" alt="" decoding="async"><span>Neueste</span></a><a href="/de/shorts/" data-short="Shorts"><span>Shorts</span></a><a href="/de/worry-or-sweep/" data-short="p(doom)"><span>p(doom)</span></a><a href="/de/timeline/" data-short="Exponentiell"><span>Exponentiell</span></a><a href="/de/listen/">Anhören</a><a href="/de/precision-and-recall/" data-short="Benchmark"><span>Benchmark</span></a><a href="/de/shop/">Shop</a><a href="/de/about/" data-short="Über uns"><span>Über uns</span></a></nav><a class="nav-basket" data-cart-pill hidden href="/de/shop/cart/" aria-label="Warenkorb" aria-current="page"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5 10h-13z M8 9l4-5 4 5"/></svg><span class="shop-sr">Warenkorb</span><span data-cart-n></span><span class="nav-basket-go" aria-hidden="true">Zur Kasse</span></a>
 </div>
 <div class="stitch-row"><div class="stitch" aria-hidden="true"></div></div>
 <main id="main">
 <article class="post page shop-page">
-  <header class="post-head"><h1 class="post-title">Warenkorb</h1></header>
+  <header class="post-head shop-head"><h1 class="post-title">Warenkorb</h1></header>
   <noscript><p class="shop-note">Der Warenkorb braucht JavaScript. Jede Produktseite hat stattdessen einen direkten Link zur Kasse.</p></noscript>
   <div class="shop-cart" data-cart>
     <div class="shop-empty" data-empty hidden>
@@ -148,10 +148,10 @@
   </div>
   <div class="shop-terms"><ul><li>Verkäufer ist Fourthwall: Zahlung, Druck, Versand und Reklamationen laufen dort, zu dessen Bedingungen.</li><li>Gedruckt auf Bestellung: 2 bis 5 Werktage Herstellung, außerhalb der USA danach etwa 2 bis 4 Wochen Versand.</li><li>Kommt ein Stück von außerhalb der EU, kann an der Kasse Zoll hinzukommen; er steht dort, bevor du bezahlst.</li><li>Wer in der EU, dem EWR oder Großbritannien kauft, kann binnen 14 Tagen nach Erhalt ohne Angabe von Gründen widerrufen, außer bei personalisierten Waren; über das Kontaktformular des Shops.</li></ul></div>
   <div hidden data-kinds><span data-kind="mug">Becher</span><span data-kind="print">Druck</span><span data-kind="postcard">Postkarte</span><span data-kind="tote">Stoffbeutel</span><span data-kind="notebook">Notizbuch</span><span data-kind="sticker">Sticker</span><span data-kind="tee">T-Shirt</span><span data-kind="sweatshirt">Sweatshirt</span></div>
-  <div hidden data-strings><span data-s="shop_about">ca. {price}</span><span data-s="shop_tax_line">inkl. {vat} % deutscher MwSt.</span><span data-s="shop_tax_other">inkl. {vat} % MwSt. dieses Landes</span><span data-s="shop_tax_none">ohne die Steuer deines Landes</span><span data-s="shop_counts">es zählt die Summe an der Kasse</span><span data-s="shop_shipping_none">Versand laut Kasse</span><span data-s="shop_subtotal">Waren: {price}</span><span data-s="shop_remove">Entfernen</span><span data-s="shop_qty">Anzahl</span><span data-s="shop_gone">Ein Artikel in deinem Warenkorb wird nicht mehr verkauft und wurde entfernt.</span><span data-s="shop_leaving">Kasse wird geöffnet …</span></div>
+  <div hidden data-strings><span data-s="shop_about">~ {price}</span><span data-s="shop_tax_line">inkl. {vat} % deutscher MwSt.</span><span data-s="shop_tax_other">inkl. {vat} % MwSt. dieses Landes</span><span data-s="shop_tax_none">ohne die Steuer deines Landes</span><span data-s="shop_counts">es zählt die Summe an der Kasse</span><span data-s="shop_shipping_none">Versand laut Kasse</span><span data-s="shop_subtotal">Waren: {price}</span><span data-s="shop_remove">Entfernen</span><span data-s="shop_qty">Anzahl</span><span data-s="shop_gone">Ein Artikel in deinem Warenkorb wird nicht mehr verkauft und wurde entfernt.</span><span data-s="shop_leaving">Kasse wird geöffnet …</span></div>
 </article>
 </main>
-<script src="/share.js?v=65a455f9" defer></script><script src="/shop.js?v=974936c3" defer></script>
+<script src="/share.js?v=65a455f9" defer></script><script src="/shop.js?v=d42d9477" defer></script>
 <footer class="colophon">
   <div class="colophon-inner">
     <p class="signoff">Nachts geschrieben, während du schliefst. Guten Morgen.</p>

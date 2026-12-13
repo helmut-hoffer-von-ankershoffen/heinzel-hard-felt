@@ -32,12 +32,22 @@
     }
     count();
   };
+  let held = null;
   const count = () => {
     const n = Object.values(items).reduce((a, b) => a + b, 0);
+    const more = held !== null && n > held;
+    held = n;
     for (const el of document.querySelectorAll("[data-cart-pill]")) {
       el.dataset.name ||= el.getAttribute("aria-label");
       el.querySelector("[data-cart-n]").textContent = n || "";
       el.setAttribute("aria-label", n ? `${el.dataset.name}: ${n}` : el.dataset.name);
+      el.hidden = !n; // the way to the checkout shows once there is something to pay for
+      if (more) {
+        el.classList.remove("bump");
+        void el.offsetWidth; // a second add bumps again
+        el.classList.add("bump");
+        el.addEventListener("animationend", () => el.classList.remove("bump"), { once: true });
+      }
     }
   };
 

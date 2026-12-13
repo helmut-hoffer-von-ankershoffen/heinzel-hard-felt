@@ -2314,7 +2314,7 @@ def about_page(ctx: Ctx) -> str:
   </header>
   <div class="post-body">
 {team_faces(ctx)}
-{render(source, ctx.lang, [])}
+{shop.about(sys.modules[__name__], ctx, render(source, ctx.lang, []))}
 {shorts_about(ctx)}
 {team_inner(ctx)}
 <p class="concept-line">{esc(ctx.t["concept_about"])}

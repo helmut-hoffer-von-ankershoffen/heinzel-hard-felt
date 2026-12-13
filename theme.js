@@ -59,7 +59,19 @@
       nav.classList.toggle("more-left", nav.scrollLeft > 1);
       nav.classList.toggle("more-right", nav.scrollLeft + nav.clientWidth < nav.scrollWidth - 1);
     };
+    // On the shop's pages the basket takes room in the line: the last sections step back, whole, until the rest
+    // fit, so no word is ever cut (the footer and the front page hold them all).
+    const basket = nav.parentElement.querySelector(".nav-basket");
+    const fit = () => {
+      if (!basket) return;
+      const links = [...nav.querySelectorAll("a")];
+      for (const a of links) a.classList.remove("nav-cut");
+      const spare = links.filter((a) => !a.matches('.nav-home, [aria-current="page"], [href$="/shop/"]')).reverse();
+      while (nav.scrollWidth > nav.clientWidth + 1 && spare.length) spare.shift().classList.add("nav-cut");
+    };
+    if (basket) new MutationObserver(() => { fit(); fade(); }).observe(basket, { attributes: true, attributeFilter: ["hidden"] });
     const show = () => {
+      fit();
       const on = nav.querySelector('[aria-current="page"]');
       nav.scrollLeft = 0; // from the start, unless the page in view is then out of sight (behind the fade)
       if (on && nav.scrollWidth > nav.clientWidth && on.getBoundingClientRect().right > nav.getBoundingClientRect().right - 28) {

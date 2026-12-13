@@ -151,13 +151,13 @@ def browse(tree: Path, token: str, shots: Path | None) -> None:
 
         page.goto(f"{SITE}/de/shop/fixture-mug/")
         total = page.locator("[data-total]")
-        assert total.inner_text() == "ca. 19,14 €", total.inner_text()  # 17 $ -> 16.08 € + 19 %, as the checkout
+        assert total.inner_text() == "~ 19,14 €", total.inner_text()  # 17 $ -> 16.08 € + 19 %, as the checkout
         assert "19 %" in page.locator("[data-tax]").inner_text()
         assert "6,07 €" in page.locator("[data-ship]").inner_text()  # 5.39 $ -> 5.10 € + 19 %
         assert "Fixture Maker" in page.locator(".shop-safety").text_content()
         assert not sent and not gone, "nothing goes to Fourthwall before the checkout"
         page.select_option("[data-variant]", MUG15)
-        assert total.inner_text() == "ca. 21,38 €", total.inner_text()
+        assert total.inner_text() == "~ 21,38 €", total.inner_text()
         page.fill("[data-qty]", "2")
         page.click("[data-add]")
         drawer = page.locator("[data-drawer]")
