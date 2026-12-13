@@ -356,8 +356,9 @@
       note(visit.key, visit.loops ? "repeat" : "complete");
       visit.loops += 1;
     }
-    var next = after(current);
+    var next = after(current) || stream.querySelector(".stream-end");
     if (next && !held(current)) {
+      // After the last Short the stream moves on to its end, which opens with the shop.
       next.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" });
       // A swipe or a tap may stop the scroll on the way: then the old film can still be played again.
     }

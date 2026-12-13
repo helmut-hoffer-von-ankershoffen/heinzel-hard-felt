@@ -1649,6 +1649,14 @@ html:not(.stream-on) .short-film[data-poster] { display: none; }
 .stream-end a { color: #f5f1e8; }
 .stream-end .series-tile .meta { color: #b9b2a4; }
 .stream-end .series-links { justify-content: center; margin-top: 2em; }
+.stream-end .shop-end { display: block; max-width: 30rem; margin: 0 auto 3.2em; text-decoration: none; color: #f5f1e8; }
+.shop-end-art { position: relative; display: block; aspect-ratio: 1; overflow: hidden; border: 1px solid #3a3833; }
+.shop-end-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shop-end-line { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 18px 18px; font: italic 600 1.6rem/1.25 var(--serif); text-align: center; background: linear-gradient(rgba(11,11,11,0), rgba(11,11,11,.88) 55%); }
+.shop-end-go { display: flex; align-items: center; justify-content: center; gap: .5em; min-height: 64px; margin-top: 16px; border-radius: 999px; background: #f5f1e8; color: #171614; font: 700 1.35rem/1 var(--sans); box-shadow: 0 6px 24px rgba(0,0,0,.45); }
+.shop-end-go svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.shop-end:hover .shop-end-go, .shop-end:focus-visible .shop-end-go { background: #fff; }
+.shop-end-sub { display: block; margin-top: 10px; font: .95rem/1.4 var(--sans); color: #b9b2a4; text-align: center; }
 
 .post-body blockquote.series-quote { float: none; clear: none; width: auto; margin: 0 0 1.2em; padding: 0 0 0 1em; font: italic 400 1.3rem/1.35 var(--serif); }
 .post-body blockquote.series-quote::before, .post-body blockquote.series-quote::after { content: none; }

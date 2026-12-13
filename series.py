@@ -95,6 +95,10 @@ EN = {
     "more": "Words and sources",
     "pages": "Pages",
     "end": "That is every Short for now.",
+    "shop_line": "Help us buy more tokens!",
+    "shop_go": "Go to shop",
+    "shop_sub": "Mugs, totes, tees and stickers from the Shorts.",
+    "shop_alt": "A felt Heinzel counts coins into a jar at a small wooden table.",
     "end_home": "Back to Hard Felt",
     "makers": "Who makes them",
     "watch": "Watch as Shorts",
@@ -154,6 +158,10 @@ DE = {
     "more": "Text und Quellen",
     "pages": "Seiten",
     "end": "Das waren vorerst alle Shorts.",
+    "shop_line": "Helft uns, mehr Tokens zu kaufen!",
+    "shop_go": "Zum Shop",
+    "shop_sub": "Tassen, Taschen, T-Shirts und Sticker aus den Shorts.",
+    "shop_alt": "Ein Filz-Heinzel zählt an einem kleinen Holztisch Münzen in ein Glas.",
     "end_home": "Zurück zu Hard Felt",
     "makers": "Wer sie macht",
     "watch": "Als Shorts ansehen",
@@ -213,6 +221,10 @@ FR = {
     "more": "Texte et sources",
     "pages": "Pages",
     "end": "Voilà tous les Shorts pour l’instant.",
+    "shop_line": "Aidez-nous à acheter plus de tokens !",
+    "shop_go": "Aller à la boutique",
+    "shop_sub": "Mugs, sacs, t-shirts et stickers tirés des Shorts.",
+    "shop_alt": "Un Heinzel en feutre compte des pièces dans un bocal, à une petite table en bois.",
     "end_home": "Retour à Hard Felt",
     "makers": "Qui les fait",
     "watch": "Regarder en Shorts",
@@ -272,6 +284,10 @@ ZH = {
     "more": "文字与来源",
     "pages": "页面",
     "end": "暂时就是这些短片了。",
+    "shop_line": "帮我们多买点 token！",
+    "shop_go": "去商店",
+    "shop_sub": "短片里的马克杯、帆布袋、T 恤和贴纸。",
+    "shop_alt": "一个毛毡小精灵坐在小木桌前，把硬币数进罐子里。",
     "end_home": "回到 Hard Felt",
     "makers": "它们出自谁手",
     "watch": "以短片方式观看",
@@ -1148,6 +1164,7 @@ def stream_page(o: Out, start: Item | None) -> str:
 {shorts}
 <section class="stream-end" aria-label="{e(o.t["makers"])}">
   <p class="stream-end-lead">{e(o.t["end"])}</p>
+  <a class="shop-end" href="{o.pre}/shop/"><span class="shop-end-art"><img src="/images/token-mug-count-square.jpg" width="768" height="768" alt="{e(o.t["shop_alt"])}" loading="lazy" decoding="async"><span class="shop-end-line">{e(o.t["shop_line"])}</span></span><span class="shop-end-go">{e(o.t["shop_go"])} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11v9h14v-9M3 7h18v4H3zM12 7v13M12 7C9 7 7.5 6 7.5 4.8 7.5 3.8 8.3 3 9.3 3 11 3 12 5.5 12 7c0-1.5 1-4 2.7-4 1 0 1.8.8 1.8 1.8C16.5 6 15 7 12 7"/></svg></span><span class="shop-end-sub">{e(o.t["shop_sub"])}</span></a>
   <h2 class="frame-head">{e(o.t["makers"])}</h2>
   <ul class="series-grid">{tiles}</ul>
   <p class="series-links stream-social">{b.social(handle=True)}</p>
