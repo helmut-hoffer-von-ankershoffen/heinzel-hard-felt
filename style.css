@@ -2077,7 +2077,6 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .shop-field { margin: 0; font: 400 .82rem var(--sans); color: var(--muted); }
 .shop-field label { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .shop-field select, .shop-field input, .shop-n input { box-sizing: border-box; min-height: 44px; max-width: 100%; margin: 0; padding: 0 8px; border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); border-radius: 3px; background: var(--paper); color: var(--ink); font: 400 .95rem var(--sans); }
-.shop-field select { min-width: 10rem; }
 .shop-field input, .shop-n input { width: 5rem; }
 .shop-add { width: 100%; min-height: 48px; padding: 8px 22px; border: 1.5px solid var(--ink); border-radius: 24px; background: var(--ink); color: var(--paper); font: 700 .95rem var(--sans); cursor: pointer; }
 @media (min-width: 760px) { .shop-add { width: auto; min-width: 14rem; } .shop-go { width: 100%; } }
@@ -2088,10 +2087,16 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .shop-slide { flex: 0 0 100%; display: block; height: min(420px, 56svh); scroll-snap-align: start; cursor: zoom-in; }
 @media (min-width: 760px) { .shop-slide { height: clamp(360px, 100svh - 290px, 650px); } }
 .shop-thumbs { justify-content: center; }
+/* The choices: whom to send to and which one share the line, the quantity stays narrow; on a phone the address first. */
+.shop-field:has(select) { flex: 1 1 0; min-width: 0; max-width: 18rem; }
+.shop-field select { width: 100%; }
+@media (max-width: 759px) { .shop-fields:has(select[data-variant]) .shop-field:has([data-country]) { flex-basis: 100%; max-width: none; } }
+/* In the dark the pictures' paper steps back, so the button stays the brightest thing. */
+:root[data-theme="dark"] :is(.shop-pic, .shop-slides, .shop-thumb, .shop-cards img, .shop-row img) { filter: brightness(.88); }
 /* Who is on it, what else there is. */
 .shop-about, .shop-related, .shop-item ~ .chips, .shop-small { max-width: var(--stage); margin-inline: auto; padding: 0 var(--gutter-r) 0 var(--gutter-l); }
 .shop-about { margin-top: 40px; }
-.shop-bios { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 16px 24px; }
+.shop-bios { list-style: none; max-width: var(--text); margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 16px 24px; }
 .shop-bios li { margin: 0; padding: 0; }
 .shop-bios li::before { content: none; }
 .shop-bios a { display: flex; gap: 12px; align-items: flex-start; color: var(--ink); text-decoration: none; font: 400 .9rem/1.45 var(--sans); }

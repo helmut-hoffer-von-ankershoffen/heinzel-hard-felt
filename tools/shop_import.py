@@ -107,6 +107,16 @@ def keep(data: bytes, path: Path, *, trim: bool = True) -> dict[str, object]:
     return {"src": path.name, "width": picture.size[0], "height": picture.size[1]}
 
 
+def small(picture: Path) -> None:
+    """The gallery's thumbnail beside a picture, so the strip is there at once and costs next to nothing."""
+    from PIL import Image  # noqa: PLC0415
+
+    with Image.open(picture) as shown:
+        tile = shown.convert("RGB")
+    tile.thumbnail((160, 160))
+    tile.save(picture.with_name(f"{picture.stem}-t.jpg"), quality=80, optimize=True)
+
+
 def preview_card(picture: Path, path: Path) -> dict[str, object]:
     """The picture a shared link shows, 1200 by 630: the product on paper with the H."""
     from PIL import Image  # noqa: PLC0415
@@ -196,6 +206,8 @@ def main() -> int:
             item["image"] = shots[0]
             if shots[1:]:
                 item["gallery"] = shots[1:]
+                for shot in shots:
+                    small(media / str(shot["src"]))
             item["og"] = preview_card(media / str(shots[0]["src"]), media / f"{p['id']}-og.jpg")
             if who := cast.get(str(p.get("motif"))):
                 item["heinzels"] = who

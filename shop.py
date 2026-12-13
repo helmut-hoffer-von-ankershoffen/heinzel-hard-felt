@@ -535,6 +535,12 @@ def shipping_line(ctx: Any, p: Product) -> str:
     return ctx.t["shop_shipping_line"].replace("{price}", cost(ctx, gross(euro(SHOP.shipping[p.kind][HOME_COUNTRY]))))
 
 
+def thumb(src: str) -> str:
+    """The small file of a gallery picture (`<name>-t.jpg`, written by the import), else the picture itself."""
+    small = f"{Path(src).stem}-t.jpg"
+    return small if (MEDIA / small).is_file() else src
+
+
 def gallery(b: ModuleType, ctx: Any, p: Product) -> str:
     """The thing from every side: a row of pictures to swipe or step through, thumbnails under it; a press on a
     picture opens it full screen (shop.js)."""
@@ -551,8 +557,8 @@ def gallery(b: ModuleType, ctx: Any, p: Product) -> str:
         )
         thumbs.append(
             f'<button type="button" class="shop-thumb{flat}" data-go="{n}" aria-label="{e(t["shop_picture"])} {n + 1}"'
-            f'{" aria-current=" + chr(34) + "true" + chr(34) if not n else ""}><img src="/images/shop/{x["src"]}" alt="" '
-            f'width="{x["width"]}" height="{x["height"]}" loading="lazy" decoding="async"></button>'
+            f'{" aria-current=" + chr(34) + "true" + chr(34) if not n else ""}><img src="/images/shop/{thumb(x["src"])}" alt="" '
+            f'width="{x["width"]}" height="{x["height"]}" decoding="async"></button>'
         )
     strip = f'<div class="shop-thumbs shop-js" hidden>{"".join(thumbs)}</div>' if len(shots) > 1 else ""
     return (
@@ -895,5 +901,6 @@ def copy_media(b: ModuleType) -> None:
         return
     out.mkdir(parents=True)
     for p in PRODUCTS:
-        for name in [p.src, *(x["src"] for x in p.gallery), *([p.og] if p.og else [])]:
+        pictures = [p.src, *(x["src"] for x in p.gallery)]
+        for name in {*pictures, *(thumb(x) for x in pictures if p.gallery), *([p.og] if p.og else [])}:
             shutil.copyfile(MEDIA / name, out / name)
