@@ -977,7 +977,7 @@
     var idle = slot.dataset.listenTag === "episode" ? T.latest : slot.dataset.listenTag === "timeline" ? T.new_entries : T.part;
     trigger(button, key, function (v) {
       text(verb, v.state === "idle" ? idle : v.verb);
-      text(meta, v.state === "idle" ? v.meta : v.state === "playing" || v.state === "paused" ? "· " + v.meta : "");
+      text(meta, v.state === "idle" ? v.meta : v.state === "playing" || v.state === "paused" ? v.meta : "");
     });
     plain(button);
     slot.hidden = false;

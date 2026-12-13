@@ -1220,6 +1220,7 @@ main > .tag-shop { max-width: 52rem; margin-left: auto; margin-right: auto; }
 .otto-say b { font: 600 .7rem var(--sans); letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
 .otto-meta { font: 500 .72rem var(--sans); letter-spacing: .04em; color: var(--muted); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
 .otto-meta:empty { display: none; }
+.otto-tag:not([data-state="idle"]) .otto-meta::before { content: "\00b7  "; }
 .otto-tag:not([data-state="idle"]) .otto-say { background: var(--fibre-inv) 0 0 / 240px 240px, var(--felt); color: var(--paper); border-color: color-mix(in srgb, var(--paper) 55%, transparent); box-shadow: 0 0 0 1.5px var(--felt); }
 .otto-tag:not([data-state="idle"]) .otto-say::before { background: var(--felt); border-color: transparent; }
 .otto-tag:not([data-state="idle"]) .otto-meta { color: inherit; }
@@ -1456,6 +1457,15 @@ html.asking .dock { padding-bottom: 4px; }
   .doom-chip .crab-avatar img { display: block; width: 24px; height: 24px; border-radius: 50%; }
   .hero-row .otto-say { gap: 5px; margin-left: 7px; padding: 6px 10px 6px 9px; }
   .hero-row .otto-say b { letter-spacing: .04em; }
+}
+/* narrow phones: the minutes go under the words, so the tag and the chip stay on one row in every language */
+@media (max-width: 419px) {
+  .hero-row .otto-say { display: grid; grid-template-columns: auto auto; justify-content: start; align-content: center; column-gap: 5px; row-gap: 1px; line-height: 1.15; }
+  .hero-row .otto-say > .ic { grid-row: 1 / span 2; grid-column: 1; align-self: center; }
+  .hero-row .otto-say b, .hero-row .otto-meta { grid-column: 2; }
+  .hero-row .otto-meta::before { content: none !important; }
+}
+@media (max-width: 599px) {
   .doom-chip .doom-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* in the label and the title: the dial and the crab say what it is */
   .doom-chip .doom-num { font: 700 .86rem var(--sans); }
   .doom-chip .dial { width: 26px; height: auto; }

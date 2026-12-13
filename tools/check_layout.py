@@ -1896,7 +1896,7 @@ def declutter_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:  
                 problems.append(f"{lang}/ part tag: the captions are not on")
             ctx.close()
             # Phone nav: one line with Listen (nav_line_sweep has the rest); on the phone home the tag and the p(doom)
-            # chip share a row at 390.
+            # chip share a row at 375 and 390, also with a 22 minute episode.
             for width in (320, 375, 390, 600):
                 ctx = new(True, width)
                 page = ctx.new_page()
@@ -1914,9 +1914,9 @@ def declutter_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:  
                     where = f"{lang}{path} {width}"
                     if info["rows"] != 1 or not info["listen"]:
                         problems.append(f"{where}: the nav has {info['rows']} rows or lacks Listen")
-                    if width == 390 and path == "/":
+                    if width in (375, 390) and path == "/":
                         same = page.evaluate("""() => { const t = document.querySelector('.hero-row .otto-tag'), c = document.querySelector('.hero-row > :not(.otto-slot)');
-                            if (!t || !c) return null; const a = t.getBoundingClientRect(), b = c.getBoundingClientRect();
+                            if (!t || !c) return null; const m = t.querySelector('.otto-meta'); m.textContent = m.textContent.replace(/\\d+/, '22'); const a = t.getBoundingClientRect(), b = c.getBoundingClientRect();
                             return Math.abs(a.top + a.height / 2 - (b.top + b.height / 2)) < 12; }""")
                         if not same:
                             problems.append(f"{where}: the tag and the p(doom) chip are not on one row ({same})")
