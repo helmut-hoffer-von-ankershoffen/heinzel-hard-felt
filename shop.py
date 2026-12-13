@@ -611,7 +611,8 @@ def bios(b: ModuleType, ctx: Any, p: Product) -> str:
         if who in b.AUTHORS:
             author = b.AUTHORS[who]
             name, face = str(author["name"]), b.portrait(author, 64)
-            words = " ".join(re.split(r"(?<=[.!?。])\s*", b.tr(author["bio"], ctx.lang))[:2])
+            said = [x for x in re.split(r"(?<=[.!?。])\s*", b.tr(author["bio"], ctx.lang)) if x]
+            words = " ".join(said[: 1 if len(p.heinzels) > 2 else 2])
         else:
             words = ctx.t.get(f"shop_bio_{who.replace('-', '_')}", "")
             if not words:
