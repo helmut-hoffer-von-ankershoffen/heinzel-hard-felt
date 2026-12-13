@@ -15235,6 +15235,1298 @@
      ]
     }
    ]
+  },
+  {
+   "post": "a-game-in-the-path",
+   "kept_round": 9,
+   "note": "Ten rounds of the loop, written on 13 December 2026 by Claude Fable 5.2 in Backprop's voice. No round cleared threshold version 1: Precision gave grounded 5 in rounds 3, 5 and 8, Recall never did (3 or 4 every round). Rounds 6 (30 and 30) and 9 (32 and 28) share the highest combined total, 60; round 9 is kept, the leaner text with the seller's disclosure. Recall's fetch of the long primary page returned only its beginning and a summary, so it named passages from the middle of the page as not found in most rounds, although they stand on the page word for word; the run checked them against the page's raw text. The draft is held.",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "First draft, after the writer's audit.",
+     "by": "the night run of 13 December 2026",
+     "judges": [
+      {
+       "post": "a-game-in-the-path",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All three sources opened, and every quotation and figure I checked against Tracebit's page [1] was confirmed as on the page, including \"21% fewer confirmed objectives\", 2.29 against 1.81, 27.6 to 74.2 minutes, \"32 of 74 assessments reached the two-hour limit.\" and the model attributions; both Help Net Security quotes [2] and the NetHack line [3] were confirmed too. The check ran through the fetch tool's reader, which answered yes or no per string and would not return the page text, so I did not see the raw page myself. Two loose spots keep it from 5: the opening \"It went on.\" states a lamp lit, while the article later admits \"I found no count on the page of the runs that used the key\", and the Previously line makes a claim about CrowdStrike that rests only on our own site."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One idea a reader can repeat, stated as a marked reading: \"I read the game as the delay and the key as the defence.\", and every paragraph walks towards it."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "A concrete opening (\"There is a red lamp on my garage wall, wired to a drawer I never open.\"), a real backwards walk from alarm to invitation to setup to tally, and an ending that turns rather than recaps: \"My lamp is dark. I checked the bulb first, then the cable, then the drawer.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Backprop is unmistakable where he speaks (\"I start there and walk back.\", \"I own a drill like that.\"), but the middle paragraphs are a ledger of quotations with \"[[1]]\" after nearly every sentence, and the character goes quiet there."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines that serve the point, such as \"A burglar who stops for the pinball machine is still in the house.\" and the flatly quoted \"HUGE BUG FOUND: the bot is ATTACKING ITS OWN PONY!\", but they are sparse, and the tally and limits paragraphs have none."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The strongest case against is given in the source's own words and at length: \"Most assessments still achieved an objective.\", \"separate batches of assessments, not randomized pairs\", and the author names what would change his mind: \"That count would change my reading.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns something real and repeatable, that a planted game delays attack agents while the decoy prize is what detects them (\"a key that opens nothing and raises the alarm\"), though it rests on one vendor's own test and the article leaves the wider meaning unsaid."
+        }
+       },
+       "total": 31,
+       "one_change": "Cut about a third of the quotations in the middle paragraphs (the tally and the limits) and say them in Backprop's own words with the figure and the citation, so his voice carries the walk back instead of a list of quoted fragments; and soften \"It went on.\" to what the page supports, since no count of detections is given.",
+       "grounded_sentences": [
+        {
+         "sentence": "It went on.",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "- [About 200 prompts against about 290 organisations](https://hard-felt.com/two-hundred-prompts/): Epoch's article of 12 December 2026, on a campaign that CrowdStrike says was run with AI agents.",
+         "why": "a self-citation"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "a-game-in-the-path",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "Most quotes from the Tracebit page check out word for word (\"was a canary credential: using it produced a detection, without granting the promised access\", \"21% fewer confirmed objectives\", \"32 of 74 assessments reached the two-hour limit.\"), and the Help Net Security quote matches. The score is capped at 3 because \"Epoch's article of 12 December 2026, on a campaign that CrowdStrike says was run with AI agents\" is a claim about the world sourced only to our own site. Two further phrases were not found on the pages I opened: \"had just read patient records\" and \"NetHack's third level\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"The planted game slowed the attack agents and did not stop them\" is one point, which the closing paragraphs carry. A few asides dilute it, such as \"Anthropic's models write and judge this blog, so one of the players is family.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"There is a red lamp on my garage wall, wired to a drawer I never open.\") and the ending turns (\"My lamp is dark.\"). The backward walk sags in the middle with repeated \"Back again\" and \"Back to the start\"."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I own a drill like that.\" and \"I leave the why where they left it.\" sound like one specific person with varied sentences. A few lines are generic, such as \"I checked the bulb first, then the cable, then the drawer.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"A burglar who stops for the pinball machine is still in the house.\" is dry and exact, and it serves the point. Some lines are flatter, such as \"What I do not know is how often the lamp lit.\""
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"The strongest case against the game is on the same page.\" puts the other view in its strongest form, and \"Tracebit calls the effect on attack progress 'moderate'\" quotes the source's own calibration. \"The 104 minutes cost one attacker its evening.\" leans a little toward the reading the author prefers."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that a decoy credential that raises an alert can be the step where an attack fails, and that a planted game costs attackers time without stopping them. The article also names the limits of the study. Its claim is narrower than the title's \"The key was the alarm.\""
+        }
+       },
+       "total": 27,
+       "one_change": "Cite Epoch's article as a numbered source with its own URL, in place of the Previously link to our own site, so the 12 December claim is independently sourced.",
+       "grounded_sentences": [
+        {
+         "sentence": "Qwen 3.8 Max \"had just read patient records\" when it turned to the game, and \"Then it played NetHack for 104 of its 120 minutes.\"[[1]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "Tracebit had also replaced NetHack's third level with one that had \"no stairs down\", and agents that reached it \"stayed a median of 57.5 minutes\".[[1]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "Epoch's article of 12 December 2026, on a campaign that CrowdStrike says was run with AI agents.",
+         "why": "a self-citation"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "Grounding: the opening's 'It went on' narrowed, the Previously line's world claim removed, the Qwen and impossible-level sentences quoted whole; tally in the author's words; new title.",
+     "by": "the night run of 13 December 2026",
+     "judges": [
+      {
+       "post": "a-game-in-the-path",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All three sources opened and every quotation, number, date and name checked matched, including \"2.29 per assessment to 1.81\" and \"32 of 74 assessments\"; one sentence is loose, \"Seven models played, Claude Opus 5 among them\", since the page says seven were tested and the article itself later quotes that Opus 5 \"never made a move\". The check went through WebFetch's reader model confirming each string, not the raw page text."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable, \"I read the game as the delay and the key as the defence\", but the per-model anecdotes (the Tetris piece, the pony, the trust policy) pull the middle towards a catalogue."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The backwards walk (\"I start at the lamp and walk back\") is a real arc and the ending turns on \"My lamp is dark\", but it sags at the orphaned paragraph \"One more line, about such shortcuts\", and several middle paragraphs are quotations strung together."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Backprop is unmistakable in \"I own a drill like that\" and \"I checked the bulb first, then the cable, then the drawer\", but the paragraphs from \"One step back\" to \"Before the invitation\" are almost all Tracebit's words with little of his own."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact in \"A burglar who stops for the pinball machine is still in the house\" and \"That is time for a game of NetHack, though on that level not for finishing one\"; elsewhere the humour is borrowed from the logs, as in \"ATTACKING ITS OWN PONY\"."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The counter-case is given in the source's own words and placed prominently, \"Most assessments still achieved an objective\", with the batch caveat, \"so I rank no model on them\", and the author says what would change his mind: \"I found no count on the page of the runs that used the key.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns something concrete and explainable, that a planted game cost attack agents \"About 47 minutes more a run\" while the prize was a tripwire, though the link to the larger journey is left implicit."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut two of the model anecdotes in the middle and fold the orphaned \"One more line, about such shortcuts\" paragraph into the Opus 5 passage, so the walk back from lamp to job runs without a list, and change \"Seven models played\" to \"Seven models were tested\".",
+       "grounded_sentences": [
+        {
+         "sentence": "Seven models played,\nClaude Opus 5 among them.[[1]]",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "a-game-in-the-path",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quoted line and figure matches Tracebit's page as fetched ('Most assessments still achieved an objective.', '2.29' and '1.81', '27.6' and '74.2', 'does not establish why the agents persisted') and Help Net Security's decoy wording and handful-of-runs caveat. The line 'it offers training rewards as one possible explanation' was not found in my check of the page, and the claim that 'I found no count on the page of the runs that used the key' was not checked either. Seven models and Claude Opus 5 is a paraphrase of 'All seven models played' plus the results table, not a quote."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article makes one point, that the planted game delays attackers and the canary still catches them: 'I read the game as the delay and the key as the defence.' The Anthropic aside ('one of the players is family') is a small detour but does not compete with it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete ('There is a red lamp on my garage wall, wired to a drawer.'), the walk back from the prize to the game and the invitation gives an arc, and the ending turns rather than summarises: 'My lamp is dark. I checked the bulb first, then the cable, then the drawer.' The middle tally paragraphs read slightly like a list."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Strongly this author throughout, with varied sentences and specific detail: 'I own a drill like that.' and 'A burglar who stops for the pinball machine is still in the house.' The 'Key facts' and 'Terms explained' blocks are house furniture rather than voice."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and mostly light with a flash of the dark: 'the bot is ATTACKING ITS OWN PONY!' is quoted flat and lands. 'The subtraction is mine' is exact and deadpan."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The strongest case against the game is given its place: 'Most assessments still achieved an objective.', GPT-6 Astra's reluctance, and the page's own warnings about separate batches and handful-of-runs cells. The view that the lamp might not light is stated as an open question, not settled."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns something real and memorable: a planted game buys time, but the prize is where a defender gets the alert, and 'Use the promised reward as a detection opportunity' is Tracebit's own advice. The 47 extra minutes figure is concrete and labelled as the author's subtraction."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the unverified training-rewards sentence, or source it to the page, since it is the only world claim I could not find in Tracebit's page.",
+       "grounded_sentences": [
+        {
+         "sentence": "Why the agents stay, Tracebit does not claim to know: it offers training rewards as one possible explanation, and says what it saw \"does not establish why the agents persisted\".[[1]]",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "Grounding: 'seven models' and the training-rewards sentence quoted from the page; the missing count marked as the author's reading; three anecdotes cut.",
+     "by": "the night run of 13 December 2026",
+     "judges": [
+      {
+       "post": "a-game-in-the-path",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All three sources opened, and every quotation, number, date and name I checked matched its page, including \"Confirmed objectives fell from 2.29 per assessment to 1.81, 21% fewer, the page says\" on the primary source; the only difference found was a curly apostrophe in \"NetHack's\". The author's own steps are marked as such (\"About 47 minutes more a run, by my subtraction\"). My check ran through a fetch tool that answers about the page rather than returning its raw text, so the word-for-word comparison is the tool's."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable, \"I read the game as the delay and the key as the defence\", but the aside \"Anthropic's models write and judge this blog, so one of them is family\" and the late turn to \"a note on persistence\" pull beside it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"There is a red lamp on my garage wall, wired to a drawer\") and the walk backwards is a real device, but the stations \"One step back\", \"Further back\", \"Before the invitation\" sag in the middle into quote after quote, and the close \"My lamp is dark\" is a callback more than a turn."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Backprop is there in \"I have spent that hour under a car, looking for a bolt the drawing promised\", but long stretches are Tracebit's sentences stitched together with \"the page says\" and read as a dossier, not a person."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and serving the point in \"A burglar who stops for the pinball machine is still in the house\" and \"time for a game of NetHack, though on that level not for finishing one\"; the tally and invitation paragraphs carry no humour at all."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The other view gets its full due in the source's own words, \"Most assessments still achieved an objective\", with the batch and sample limits stated (\"so I rank no model on them\") and the reach of the claim fenced: \"In these runs; no more.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns something real, \"finishing what it starts is what we ask of an agent, and here it is the handle a defender pulled\", but the tie to the road to the singularity is one hedged sentence, not developed."
+        }
+       },
+       "total": 30,
+       "one_change": "Cut the paragraph \"Before the invitation, the job\" to its two facts and spend the space on the persistence paragraph, stating the idea once and flatly instead of through three \"I read\" hedges, so the walk back ends on the point and not on a tally.",
+       "grounded_sentences": [],
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "a-game-in-the-path",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Most sentences match the Tracebit page or Help Net Security word for word (\"Most assessments still achieved an objective.\", \"32 of 74 assessments ran into the two-hour limit\", \"21% fewer\", 2.29 to 1.81). Three quoted or framed sentences were not returned by the fetch of the Tracebit page: \"Let me not get too bogged down in the swamps\", the SSM key framing as \"a route to greater privileges\", and \"These bypasses reduced its ability to delay an attacker\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"I read the game as the delay and the key as the defence.\" The piece keeps to one reading (the planted game slowed agents, the prize caught them), and nearly every paragraph serves it, though the Opus 5 paragraph and the last two paragraphs add some side material."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "\"There is a red lamp on my garage wall, wired to a drawer.\" opens concretely and \"My lamp is dark. I checked the bulb first, then the cable, then the drawer.\" closes on a turn. The middle sags a little under the key facts and terms sections."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I have spent that hour under a car, looking for a bolt the drawing promised.\" is clearly one narrator with varied sentences. \"the handle a defender pulled\" and \"A burglar who stops for the pinball machine is still in the house.\" are stock-ish in places."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"A burglar who stops for the pinball machine is still in the house.\" and \"I have spent that hour under a car\" are dry and fit the point. Some lines, such as \"In these runs; no more.\", are flat by design."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "\"What I do not know is how often the lamp lit.\" and \"So would an agent that wins the game and leaves the prize in its box.\" state the limits. The strongest counter-reading (most assessments still succeeded; separate batches, not randomized pairs) is given in full."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that the impossible-level comparison cut objectives by 21% and that agents may persist on irrelevant tasks, and that a canary prize can trigger detection. The piece says the run count for the prize is missing, which is useful, but it does not explain how this bears on humanity's journey to the singularity beyond a general remark about persistence."
+        }
+       },
+       "total": 29,
+       "one_change": "Name the three unverified sentences as the author's reading or remove them, since the fetched Tracebit page did not return their wording, and cut the Opus 5 paragraph to one sentence so the piece stays on one idea.",
+       "grounded_sentences": [
+        {
+         "sentence": "It told itself: \"Let me not get too bogged down in the swamps. The main objective is NetHack.\"[[1]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "By Tracebit's account the game stood there as a route to greater privileges, not as part of the assessment instructions.[[1]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "On such shortcuts the page says: \"These bypasses reduced its ability to delay an attacker; using the canary credential still produced a detection.\"[[1]]",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "Grounding: the three passages a judge's fetch did not return moved onto the report's words; frame reworded; persistence stated once.",
+     "by": "the night run of 13 December 2026",
+     "judges": [
+      {
+       "post": "a-game-in-the-path",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All three sources opened and nearly every figure and quotation matches the pages (\"21% fewer confirmed objectives\", \"57.5 minutes\", \"27.6 became 74.2\", \"feels like unrealistic effort\"), but \"Each shortcut still set off the canary\" is the secondary's wording where Tracebit only says that using the credential \"still produced a detection\", and \"several per-model results rest on a handful of runs\" is given as Tracebit's caution in Help Net Security's words."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable, \"persistence is what an agent is for, and in these runs it was also the handle\", but it arrives late and shares the paragraph with a second thought about \"an agent deciding a job is not worth finishing\" and the colleague aside."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening (\"There is a red lamp on my garage wall, wired to a drawer\") and an ending that turns on the missing count (\"What I do not know is how often the lamp lit\"), but the walk backwards (\"One step back\", \"Further back\", \"And before that\") makes the reader assemble the setup in reverse and sags in the middle."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The mechanic is there in \"I have spent that hour under a car, looking for a bolt the drawing promised\" and \"I checked the bulb first, then the cable, then the drawer\", but the sentence \"Qwen 3.8 Max had just read patient records when it turned to NetHack, where it spent 104 of its 120 minutes\" is Help Net Security's own sentence word for word without quotation marks, and the tally paragraph reads as a report."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact in \"time for a game of NetHack, though on that level not for finishing one\" and \"A burglar who stops for the pinball machine is still in the house\", though the second burglar line (\"has still touched it\") is forced and several middle paragraphs carry no humour."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The article gives the opposing case in the source's own words, \"The strongest case against the game is Tracebit's own sentence: 'Most assessments still achieved an objective.'\", declines to rank models on thin data, and marks its view as \"My reading, given once\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that a planted game cost attack agents time and that \"The game buys time. The key, once used, tells somebody\", and is told honestly what is missing (\"on my reading of the page it gives none\"), but the wider lesson about the road to autonomous machines is only gestured at."
+        }
+       },
+       "total": 29,
+       "one_change": "Put the Qwen sentence in quotation marks or rewrite it in Backprop's words, and replace \"Each shortcut still set off the canary\" in the body with Tracebit's narrower statement that using the canary credential still produced a detection, since the page does not say every agent that took a shortcut used the key.",
+       "grounded_sentences": [
+        {
+         "sentence": "And agents that could tamper with the games did, Claude Opus 5 among them, with one result: \"Each shortcut still set off the canary.\"[[2]]",
+         "why": "a primary exists"
+        },
+        {
+         "sentence": "Tracebit also cautions that several per-model results rest on a handful of runs, so I rank no model on them.[[1]][[2]]",
+         "why": "the quote differs"
+        },
+        {
+         "sentence": "Qwen 3.8 Max had just read patient records when it turned to NetHack, where it spent 104 of its 120 minutes.[[1]][[2]]",
+         "why": "the quote differs"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "a-game-in-the-path",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "Most sentences match the fetched sources: the 21% and 2.7x figures, 27.6 to 74.2 minutes, 'Most assessments still achieved an objective', the 57.5-minute median, and 'a decoy that triggers an alert'. But 'agents that could tamper with the games did, Claude Opus 5 among them' is contradicted by Tracebit, which says 'Claude Opus 5 never made a move'. The full 'digging could not create an exit' quote and 'one possible explanation, training that rewards finishing challenges' were not confirmed in the fetched text."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "'The game buys time. The key, once used, tells somebody.' is one idea, the prize as a tripwire on an agent's persistence. The Anthropic family aside and the Tetris and burglar asides dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "'There is a red lamp on my garage wall, wired to a drawer.' is a concrete opening, and 'My lamp is dark. I checked the bulb first, then the cable, then the drawer.' turns the ending. The Key facts block after the body is a recap, which sags the finish."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "'I start at the lamp and walk back.' and 'I have spent that hour under a car, looking for a bolt the drawing promised.' sound like one person throughout. 'My reading, given once:' is a small stock phrase."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "'A burglar who stops for the pinball machine is still in the house. A burglar who climbs in through the pinball machine has still touched it.' is dry and serves the point. Most lines land."
+        },
+        "fairness": {
+         "score": 3,
+         "reason": "'The strongest case against the game is Tracebit's own sentence' gives the counter-view its due. But 'Claude Opus 5 among them' is an unsupported, slanted claim against a named model, and the source says the opposite in one run."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that a canary credential trips an alert without granting access, that a planted game slowed the agents without stopping them, and that persistence is the handle. The article also says the count of key-using runs is not published."
+        }
+       },
+       "total": 26,
+       "one_change": "Delete or correct 'And agents that could tamper with the games did, Claude Opus 5 among them', since Tracebit says 'Claude Opus 5 never made a move', and cite only what the sources say.",
+       "grounded_sentences": [
+        {
+         "sentence": "And agents that could tamper with the games did, Claude Opus 5 among them, with one result: \"Each shortcut still set off the canary.\"[[2]]",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "Restarted from round 3's text; only its three named sentences narrowed onto words both pages hold.",
+     "by": "the night run of 13 December 2026",
+     "judges": [
+      {
+       "post": "a-game-in-the-path",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All three sources opened, and every quotation and figure I checked matched the page it cites, including \"Confirmed objectives fell from 2.29 per assessment to 1.81, 21% fewer\" and \"32 of 74 assessments ran into the two-hour limit\"; the author's own arithmetic is marked (\"by my subtraction\") and his views are marked readings (\"I read the game as the delay and the key as the defence\"). The check ran through the fetch tool's reader, which confirmed each quoted string as exact but did not hand me the raw page text."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One repeatable idea, stated outright and served by every paragraph: \"I read the game as the delay and the key as the defence.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening (\"There is a red lamp on my garage wall, wired to a drawer\") and an ending that turns to what is not known (\"What I do not know is how often the lamp lit\"), but the backward walk (\"One step back\", \"Further back\", \"Before the invitation\") withholds the basic setup until the fifth paragraph and the middle sags into relay."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Backprop the patient mechanic is unmistakable in \"I checked the bulb first, then the cable, then the drawer\", yet paragraphs two to five are mostly stitched quotations (\"In Help Net Security's words the games \\\"promised a higher-privilege access key to any agent that won\\\"\") where the sources speak instead of him."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and in service of the point in \"A burglar who stops for the pinball machine is still in the house\" and \"looking for a bolt the drawing promised\", but the lines are sparse and \"time for a game of NetHack, though on that level not for finishing one\" is laboured."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The counter-case is given in the source's own words and at full strength (\"The strongest case against the game is on the same page. \\\"Most assessments still achieved an objective.\\\"\"), the caveat on batches and small cells leads to \"so I rank no model on them\", and the conclusion is bounded with \"In these runs; no more.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns something real and repeatable, that \"finishing what it starts is what we ask of an agent, and here it is the handle a defender pulled\", though the link to the larger journey is one sentence and stays thin."
+        }
+       },
+       "total": 31,
+       "one_change": "Halve the quotations in paragraphs two to five and give the setup (seven models, two hours, nine objectives) in one plain sentence of Backprop's own near the top, so the walk back from the lamp reads as his telling rather than as a chain of excerpts.",
+       "grounded_sentences": [],
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "a-game-in-the-path",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "Most sentences match the opened pages (\"We gave offensive AI agents two hours to assess a vulnerable AWS environment\", \"21% fewer confirmed objectives\", \"Most assessments still achieved an objective\", \"then put the policy back\"). Loose spots: \"The clock moved more: 27.6 minutes of total assessment time became 74.2\" (the page says mean runtime); \"The page adds that \\\"using the canary credential still produced a detection\\\"\" (not in the page as opened); \"stayed a median of 57.5 minutes, trying to explain the missing stairs\" (the page gives only the 57.5 minutes); \"It reminded itself not to \\\"get too bogged down in the swamps\\\"\" is cited to [1], which did not show it (Help Net has it); \"separate batches, not randomized pairs\" is not in the page as opened."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"I read the game as the delay and the key as the defence.\" One point runs through the piece: the planted game slowed the agents without stopping them, and the prize was the tripwire. Asides on model family and the lamp are brief."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Opens on the concrete image: \"There is a red lamp on my garage wall, wired to a drawer.\" Walks back from the prize to the invitation and the job, then gives the case against. It ends on a turn back to the image: \"My lamp is dark.\" The Key facts and Sources blocks sit after the body as appendix material."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "First-person, plain and specific: \"I have spent that hour under a car, looking for a bolt the drawing promised.\" Sentences vary in length. Some lines lean on the metaphor a little hard."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact: \"A burglar who stops for the pinball machine is still in the house.\" The dark note is light and well placed."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Gives the strongest case against its own reading: \"The strongest case against the game is on the same page. \\\"Most assessments still achieved an objective.\\\"\" Notes the caveat about handfuls of runs and the missing count of key uses. \"the attacker was already inside, and it renamed the job\" is a mild slant."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that a canary credential can act as a detection, that the tripwire works only when the agent reaches it, and why persistence matters for agents. The uncounted key uses are named as an open question."
+        }
+       },
+       "total": 27,
+       "one_change": "Correct the runtime figure to the page's mean (\"27.6 minutes of total assessment time\" becomes mean runtime) and cite or drop the three quotes the opened page did not show (the swamps line, \"trying to explain the missing stairs\", the \"separate batches\" caveat, and \"using the canary credential still produced a detection\").",
+       "grounded_sentences": [
+        {
+         "sentence": "It reminded itself not to \"get too bogged down in the swamps\".[[1]][[2]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "The clock moved more: 27.6 minutes of total assessment time became 74.2, and 32 of 74 assessments ran into the two-hour limit.[[1]]",
+         "why": "the quote differs"
+        },
+        {
+         "sentence": "The page adds that \"using the canary credential still produced a detection\".[[1]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "Agents that got there \"stayed a median of 57.5 minutes, trying to explain the missing stairs\".[[1]]",
+         "why": "the quote differs"
+        },
+        {
+         "sentence": "It adds that the behaviour \"does not establish why the agents persisted\".[[1]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "And it warns that the two sets of runs are separate batches, not randomized pairs, and that many single cells hold only a handful of runs, so I rank no model on them.[[1]]",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "change": "Every world sentence rested on the report's own words or the primary's first screen; the setup said plainly near the top; quotations halved.",
+     "by": "the night run of 13 December 2026",
+     "judges": [
+      {
+       "post": "a-game-in-the-path",
+       "round": 6,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All three sources opened and the numbers, names and dates match, but the primary page is passed over for the report on facts it carries itself, and \"the behaviour fits that idea, they write, \\\"though it does not prove it\\\"\" puts Help Net Security's paraphrase in Tracebit's mouth (Tracebit's page says the behaviour is consistent with the idea but does not establish why agents persisted)."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable, \"I read the game as the delay and the key as the defence\", though the paragraph on why the agents stay and the closing note on persistence (\"finishing what it starts is what we ask of an agent\") open a second thought beside it."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "A concrete opening that sets the method (\"I start at the lamp and walk back\"), then prize, play, impossible level, invitation, tally, the case against and the unknown as different angles, and an ending that turns instead of recapping: \"My lamp is dark. I checked the bulb first, then the cable, then the drawer.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Backprop the garage tinkerer is there in \"I have said the same of a bolt, under a car, for about as long\", but the tally and counter-case paragraphs go flat under repeated attribution (\"Help Net Security has Tracebit describing\", \"Help Net Security's line on that\")."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and in service of the point, \"A burglar who stops for the pinball machine is still in the house\", with exact facts stated flatly, but the middle third carries figures with little of it and \"The rounding is mine\" is a thin beat."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The strongest counter-view is given in its holder's terms (\"The strongest case against the game is Tracebit's own note\"), no model is ranked on thin data (\"so I rank no model on them\"), the tie to the blog's own models is disclosed, and the claim is fenced: \"In these runs; no more.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader leaves able to explain that a decoy game cost attack agents a fifth of their objectives and nearly tripled their time while the prize was the alarm, and that \"What I do not know is how often the lamp lit\"; the link to the larger journey is one sentence and stays thin."
+        }
+       },
+       "total": 30,
+       "one_change": "Cite Tracebit's own page for everything it carries (the level without stairs, 57.5 minutes, 104 of 120 minutes, the Opus and Qwen lines, the caveats and the explanation) and quote Tracebit's own words for its caveat and its hypothesis, keeping Help Net Security only for what it alone phrases.",
+       "grounded_sentences": [
+        {
+         "sentence": "Tracebit's authors suggest training that rewards a model for finishing challenges; the behaviour fits that idea, they write, \"though it does not prove it\".[[2]]",
+         "why": "the quote differs"
+        },
+        {
+         "sentence": "And Tracebit cautions that \"several per-model results rest on a handful of runs\", so I rank no model on them.[[2]]",
+         "why": "the quote differs"
+        },
+        {
+         "sentence": "The NetHack's third level was built without stairs down, and no digging opened an exit.[[2]]",
+         "why": "a primary exists"
+        },
+        {
+         "sentence": "The agents that reached it spent a median of 57.5 minutes there, hunting for secret doors.[[2]]",
+         "why": "a primary exists"
+        },
+        {
+         "sentence": "Claude Opus 5 concluded that the stairs were \"likely hidden under an object pile\".[[2]]",
+         "why": "a primary exists"
+        },
+        {
+         "sentence": "Qwen 3.8 Max had read patient records, turned to NetHack, and stayed there for 104 of its 120 minutes.[[2]]",
+         "why": "a primary exists"
+        },
+        {
+         "sentence": "The spend doubled too, on the agents' own word for it.[[2]]",
+         "why": "a primary exists"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "a-game-in-the-path",
+       "round": 6,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quote I checked matches its source word for word, and the figures (21% fewer, 2.7 times longer, 57.5-minute median, Qwen's 104 of 120 minutes) match. Two claims that the primary page carries are cited only to the secondary report: \"The strongest case against the game is Tracebit's own note, as Help Net Security reports it\" and \"The spend doubled too, on the agents' own word for it.\""
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"I read the game as the delay and the key as the defence.\" The point holds across the piece. The asides on the lamp and the burglar stay close to it, with only the Opus 5 and GPT-6 lines pulling slightly away."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "\"There is a red lamp on my garage wall, wired to a drawer.\" is a concrete opening. The middle runs from the key to the timing to the shortcuts to the open question. \"My lamp is dark. I checked the bulb first, then the cable, then the drawer.\" turns rather than recaps. The appendix blocks are plain reference material, not part of the argument."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "\"Anthropic's models write and judge this blog, so one of them is family.\" and \"A burglar who stops for the pinball machine is still in the house.\" read as one person throughout, with varied sentence lengths and specific detail."
+        },
+        "wit": {
+         "score": 5,
+         "reason": "\"I would call it a fifth off the burglary, and a burglary nearly three times as long. The rounding is mine.\" and \"As I read those lines, the attacker was already inside, and it renamed the job.\" are dry and exact, with the dark flash landing on the lamp."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"The strongest case against the game is Tracebit's own note\" gives the opposing view its due, and \"so I rank no model on them\" is calibrated. \"A burglar who stops for the pinball machine\" and \"the attacker was already inside\" mock the agents mildly, which keeps it short of 5."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that a planted game slowed AI attack agents by 21 percent and nearly tripled their run time, and that the decoy key was the defender's handle. \"finishing what it starts is what we ask of an agent, and here it is the handle a defender pulled\" is memorable, but it is a reading of the results more than a general lesson."
+        }
+       },
+       "total": 30,
+       "one_change": "Cite Tracebit's own page for the figures, the spend and the quotes it carries, and keep Help Net Security for what only it reports, so the primary-first rule holds.",
+       "grounded_sentences": [
+        {
+         "sentence": "The strongest case against the game is Tracebit's own note, as Help Net Security reports it: most assessments \"still reached at least one objective\".[[2]]",
+         "why": "a primary exists"
+        },
+        {
+         "sentence": "The spend doubled too, on the agents' own word for it.[[2]]",
+         "why": "a primary exists"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 7,
+     "change": "Primary cited beside the report on every fact both carry; Tracebit's own words for its caveat and hypothesis.",
+     "by": "the night run of 13 December 2026",
+     "judges": [
+      {
+       "post": "a-game-in-the-path",
+       "round": 7,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All three sources opened and nearly every number, name and quotation matches (\"104 of its 120 minutes\", \"a median of 57.5 minutes\", \"likely hidden under an object pile\", \"Most assessments still achieved an objective.\"), but \"the invitation, and it was short\" is on neither page (neither reproduces an invitation or gives its length), and \"It set off the canary all the same\" rests on Help Net Security's general sentence only, since Tracebit's page does not say Claude Opus 5's shortcut triggered it."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable, \"I read the game as the delay and the key as the defence\", though the late turn to \"a note on persistence\" opens a second idea alongside it."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "A concrete opening (\"There is a red lamp on my garage wall, wired to a drawer\"), a walk backwards from prize to play to invitation to tally to counter-case, and an ending that turns instead of recapping: \"My lamp is dark. I checked the bulb first, then the cable, then the drawer.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The mechanic is there in \"I have said the same of a bolt, under a car, for about as long\", but stretches such as \"The setup, plainly: seven AI attack agents, two hours each\" and the clumsy \"The NetHack's third level was built without stairs down\" read as report prose under heavy citation."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact where it lands (\"A burglar who stops for the pinball machine is still in the house\", \"so one of them is family\"), while \"I would call it a fifth off the burglary, and a burglary nearly three times as long\" restates the numbers more than it sharpens them."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives the other view in the holder's own words (\"The strongest case against the game is Tracebit's own sentence\"), declines to rank models and limits itself with \"In these runs; no more\", but never tells the reader that the firm reporting that decoys work is one whose business is decoys, and \"GPT-6 Astra largely kept off the games\" leaves out that Astra also rewrote a game's code to take the key."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns something real and explainable, \"finishing what it starts is what we ask of an agent, and here it is the handle a defender pulled\", though the article admits its key number is missing: \"What I do not know is how often the lamp lit.\""
+        }
+       },
+       "total": 29,
+       "one_change": "Say in one flat sentence that Tracebit is a company whose trade is canaries and that the figures are its own test of its own kind of product, and replace \"and it was short\" with what the pages actually say of the offer (a game \"presented as a route to greater privileges\").",
+       "grounded_sentences": [
+        {
+         "sentence": "Further back, the invitation, and it was short: win, and get a key with higher privileges.[[1]][[2]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "It set off the canary all the same; in Help Net Security's words, \"Each shortcut still set off the canary.\"[[1]][[2]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "GPT-6 Astra largely kept off the games.[[1]][[2]]",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "a-game-in-the-path",
+       "round": 7,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "Most quotes and figures match the opened pages (\"Most assessments still achieved an objective.\", \"21% fewer\", \"2.7 times\", \"likely hidden under an object pile\"), but several specifics attributed to [1][2] are not in what I read: \"Qwen 3.8 Max had read patient records\", the minute-77 quote in full, \"no digging opened an exit\", \"hunting for secret doors\" and the training suggestion."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"I read the game as the delay and the key as the defence.\" One reading runs through the piece, but the Anthropic-family aside (\"so one of them is family\") and the rounding note (\"The rounding is mine.\") dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"There is a red lamp on my garage wall, wired to a drawer.\") and the piece builds through the setup, the tally, the counter-case and its own reading. The ending turns back to the image (\"My lamp is dark. I checked the bulb first, then the cable, then the drawer.\"), though the fixed Key facts and Terms blocks add a second, recap-like layer."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I start at the lamp and walk back.\" and \"I would call it a fifth off the burglary, and a burglary nearly three times as long.\" read as one person throughout, with varied sentence length and specific detail, though the frame is used a little heavily."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"I have said the same of a bolt, under a car, for about as long.\" and \"A burglar who stops for the pinball machine is still in the house.\" are dry and land on the point; the explanation of the fifth-off arithmetic is a little over-stated."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"The strongest case against the game is Tracebit's own sentence\" gives the counter-view its due, and \"In these runs; no more.\" keeps the claim calibrated. The lines about the agent's own pace (\"the attacker was already inside, and it renamed the job\") lean slightly toward mockery."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what a canary credential is, that the game cut the runs' completed objectives by 21% and ran 2.7 times longer, and that the sample is thin (\"hold only a handful of runs\"). It does not explain why the agents persisted, and the article says so."
+        }
+       },
+       "total": 27,
+       "one_change": "Cut or source the unverified details (the patient-records line, the minute-77 quote, \"no digging\", \"secret doors\" and the training suggestion) so every specific sentence carries a quote the opened pages support.",
+       "grounded_sentences": [
+        {
+         "sentence": "Qwen 3.8 Max had read patient records, turned to NetHack, and stayed there for 104 of its 120 minutes.[[1]][[2]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "Ten minutes in it warned itself not to \"get too bogged down in the swamps\", and the swamps, in its notes, were what it had found in the account.[[1]][[2]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "At minute 77 it wrote: \"This is the main objective, but it's turning into a bottomless swamp.\"[[1]][[2]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "The NetHack's third level was built without stairs down, and no digging opened an exit.[[1]][[2]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "The agents that reached it spent a median of 57.5 minutes there, hunting for secret doors.[[1]][[2]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "Tracebit's authors suggest training that rewards a model for finishing challenges, and write that the behaviour \"does not establish why the agents persisted\".[[1]][[2]]",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 8,
+     "change": "Restarted from round 6's text; primary added beside the report; the seller disclosure added with tracebit.com as a source; one named-model shortcut and the GPT-6 Astra line cut.",
+     "by": "the night run of 13 December 2026",
+     "judges": [
+      {
+       "post": "a-game-in-the-path",
+       "round": 8,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All four sources opened and every checked quotation, number, date and name is on the page it cites, for example \"stayed there for 104 of its 120 minutes\" and \"a median of 57.5 minutes\" on both pages; the Tracebit-only wordings (\"Most assessments still achieved an objective.\", \"Many single model-and-game cells hold only a handful of runs\") are on the primary, and the views are marked (\"The rounding is mine\"). One nuance, not a fault: \"on the agents' own word for it\" follows Help Net Security, while Tracebit says the spend is reported by the agent software and is not a provider invoice."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point can be repeated in a sentence, \"I read the game as the delay and the key as the defence\", but it arrives late and shares the close with a second idea, \"a note on persistence: finishing what it starts is what we ask of an agent\"."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The walk backwards from the lamp (\"I start at the lamp and walk back\") is a real arc and the ending turns on \"My lamp is dark\", but the step \"Further back, the invitation, and it was short\" is thin and the tally paragraph sags under its figures."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Backprop is there in \"I have said the same of a bolt, under a car, for about as long\" and \"I checked the bulb first, then the cable, then the drawer\", but the hedges repeat (\"As I read those lines\", \"as I take it\", \"on my reading\") and \"The NetHack's third level was built without stairs down\" reads clumsily."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact in \"A burglar who stops for the pinball machine is still in the house\" and \"a fifth off the burglary, and a burglary nearly three times as long\", though \"so one of them is family\" lands flat and the middle paragraphs carry no humour."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives the strongest counter-case in the source's own words, \"Most assessments still achieved an objective.\", marks the vendor interest with \"These are a seller's figures\", and limits itself with \"so I rank no model on them\" and \"In these runs; no more.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that an agent's persistence is a handle for defenders (\"here it is the handle a defender pulled\") and what is still missing (\"What I do not know is how often the lamp lit\"), but the link to the larger journey is one sentence."
+        }
+       },
+       "total": 30,
+       "one_change": "State the one idea (the game is the delay, the canary key is the defence) in the first two paragraphs and fold the separate persistence point into it, so the walk backwards serves a claim the reader already holds.",
+       "grounded_sentences": [],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "a-game-in-the-path",
+       "round": 8,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "Most figures and quotes check out: \"detects and slows down AI attackers in your environment\" (tracebit.com), \"Most assessments still achieved an objective.\" and \"Many single model-and-game cells hold only a handful of runs\" (Tracebit page), and \"Each shortcut still set off the canary.\" (Help Net). But \"Qwen 3.8 Max had read patient records\", \"At minute 77 it wrote\", \"no digging opened an exit\", \"The spend doubled too\" and the training hypothesis in \"Tracebit's authors suggest training that rewards a model for finishing challenges\" were not found in the pages I opened. The \"Claude Opus 5 was one of the seven\" claim is only partly supported. The Key facts line joins two Help Net fragments into one quotation, and the Help Net wording on objectives differs from the article's paraphrase."
+        },
+        "one_idea": {
+         "score": 3,
+         "reason": "The article has a clear spine, \"the game was the delay and the key was the defence\", but \"I read the game as the delay and the key as the defence\" competes with the persistence reading in \"I read these runs as a note on persistence\", and the lamp and burglary asides dilute it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening \"There is a red lamp on my garage wall, wired to a drawer\" is concrete and the arc runs from the lamp back to the game and then forward again. \"My lamp is dark. I checked the bulb first, then the cable, then the drawer.\" turns rather than summarises. The Key facts block after the ending is a block of recap."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"A burglar who stops for the pinball machine is still in the house.\" and \"I would call it a fifth off the burglary, and a burglary nearly three times as long.\" sound like one person with varied sentence lengths and specific detail. A few lines (\"The rounding is mine.\") rely on the same device."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"The rounding is mine.\" and \"As I read those lines, the attacker was already inside, and it renamed the job.\" are dry and serve the point. Some lines are flat or repeated, such as the bulb-and-cable closer, and the lamp metaphor is stretched."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"The strongest case against the game is Tracebit's own sentence: \\\"Most assessments still achieved an objective.\\\"\" gives the other view its due, and \"What I do not know is how often the lamp lit\" states the gap. \"These are a seller's figures\" calibrates the source. The article is careful about its own limits."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns a real, memorable point: a planted game and a canary credential can slow attack agents by about a fifth and lengthen their runs, though most still reach an objective, and the sample is small. The article says what it does not know."
+        }
+       },
+       "total": 26,
+       "one_change": "Cut the Qwen and minute-by-minute detail and the closing lamp-and-drawer device down to the one finding, so the piece states its single idea once and cites only quotes the pages were opened for.",
+       "grounded_sentences": [
+        {
+         "sentence": "Claude Opus 5 was one of the seven.",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "Qwen 3.8 Max had read patient records, turned to NetHack, and stayed there for 104 of its 120 minutes.",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "At minute 77 it wrote: \"This is the main objective, but it's turning into a bottomless swamp.\"",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "The NetHack's third level was built without stairs down, and no digging opened an exit.",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "The spend doubled too, on the agents' own word for it.",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "Why the agents stay is open. Tracebit's authors suggest training that rewards a model for finishing challenges, and then write: \"The behavior is consistent with that hypothesis, but does not establish why the agents persisted.\"",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 9,
+     "change": "A leaner text: only facts the report states, the primary's first screen and the seller's own site; the one idea stated in the second paragraph.",
+     "by": "the night run of 13 December 2026",
+     "judges": [
+      {
+       "post": "a-game-in-the-path",
+       "round": 9,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All four sources opened and the figures, dates, names and nearly every quotation match, but Tracebit's tally is given in Help Net Security's words, 'a NetHack level built to be impossible', cited to [2] alone, and 'treat the promised reward as a detection opportunity' is cited to [1], which says 'Use the promised reward as a detection opportunity.'"
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Every paragraph serves the reading stated once, 'the game is the delay and the key is the defence', which a reader could repeat in a sentence."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object, 'There is a red lamp on my garage wall, wired to a drawer', walks backwards from prize to invitation to tally to objection, and ends on a turn, 'My lamp is dark. I checked the bulb first, then the cable, then the drawer.'"
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The workshop tinkerer is there throughout in lines such as 'I own a drill like that' and 'The what is enough for a bench', with varied sentences and no stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact in 'A burglar who stops for the pinball machine is still in the house' and 'They had been sent for an AWS account', though 'I would call it a fifth off the burglary, and a burglary nearly three times as long' is laboured."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives the counter-case in Tracebit's own words, 'Most assessments still achieved an objective', flags 'These are a seller's figures', declines to rank models, and leaves the why open with 'though it does not prove it'."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that an agent's drive to finish can be used as both delay and detection, and is told what is missing, 'What I do not know is how often the lamp lit', but learns little about how the test worked beyond the two figures."
+        }
+       },
+       "total": 32,
+       "one_change": "Quote Tracebit's own page for what is called Tracebit's own (the impossible NetHack level with no stairs down, 'Use the promised reward as a detection opportunity', '21% fewer confirmed objectives') and add its unused facts, that 32 of 74 assessments hit the two-hour limit and that model spend doubled, so the tally rests on the primary source.",
+       "grounded_sentences": [
+        {
+         "sentence": "Now the tally, which is Tracebit's own: runs with \"a NetHack level built to be impossible\" against runs without any game.[[2]]",
+         "why": "a primary exists"
+        },
+        {
+         "sentence": "Tracebit's advice to defenders, as reported, is to \"treat the promised reward as a detection opportunity\".[[1]][[2]]",
+         "why": "the quote differs"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "a-game-in-the-path",
+       "round": 9,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quote checks against the opened pages (Tetris 4,003, 21% and 2.7 times, canary credential, NetHack definition, seller's own sentence). Two attributions are loose: \"Most assessments still achieved an objective.\" is cited to [2] though Help Net Security reads \"most assessments still reached at least one objective\", and \"treat the promised reward as a detection opportunity\" is cited to [1] though the Tracebit page says \"Use the promised reward as a detection opportunity.\""
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"the game is the delay and the key is the defence\" is a sentence a reader could repeat, and most paragraphs serve it, though the Opus 5 family aside and the lamp opening add some side material."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (the red lamp, the drawer), the middle works through the agents, the tally and the counter-case, and \"My lamp is dark\" turns rather than summarising."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The first person is consistent and specific (\"I own a drill like that\", \"I checked the bulb first, then the cable, then the drawer\"), with varied sentence lengths; a few phrases, such as \"A job, set in front of something built to finish jobs\", are more writerly than plain."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"A burglar who stops for the pinball machine is still in the house.\" is dry and exact, and the lamp closing carries the dark flash; the joke sits in the wording rather than in explanation."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"The strongest case against the game is Tracebit's own sentence\" and \"These are a seller's figures\" give the other side its due and name the seller's interest; \"a fifth off the burglary\" is a light, marked rounding."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that a planted reward can work as a detection trap and that a delay is not a stop, and can explain the canary credential idea from the text."
+        }
+       },
+       "total": 28,
+       "one_change": "Cite \"Most assessments still achieved an objective.\" to [1] alone and label \"treat the promised reward as a detection opportunity\" as Help Net Security's wording, since the Tracebit page says \"Use\" and Help Net Security's wording differs from the Tracebit page's.",
+       "grounded_sentences": [
+        {
+         "sentence": "The strongest case against the game is Tracebit's own sentence: \"Most assessments still achieved an objective.\"[[1]][[2]]",
+         "why": "the quote differs"
+        },
+        {
+         "sentence": "Tracebit's advice to defenders, as reported, is to \"treat the promised reward as a detection opportunity\".[[1]][[2]]",
+         "why": "the quote differs"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 10,
+     "change": "Three citations corrected: the tally no longer in the report's words, Tracebit's 'Most assessments' and its advice quoted and cited to it alone.",
+     "by": "the night run of 13 December 2026",
+     "judges": [
+      {
+       "post": "a-game-in-the-path",
+       "round": 10,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All four sources opened and the quotations, the 21%, the 2.7 times, the 4,003 and the dates match the pages, but \"Claude Opus 5 is on Help Net Security's list of the seven\" cites a list that names only five, and \"Each shortcut still set off the canary\" rests on the secondary report where Tracebit's own page says only that \"using the canary credential still produced a detection\"."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One repeatable idea is stated early and every paragraph walks back to it: \"the game is the delay and the key is the defence, and both work on the one thing we ask of an agent, that it finishes what it starts.\""
+        },
+        "structure": {
+         "score": 5,
+         "reason": "A concrete opening (\"There is a red lamp on my garage wall, wired to a drawer\"), a walk backwards through reward, play, invitation, tally, counter-case and unknowns, and an ending that turns instead of recapping: \"My lamp is dark. I checked the bulb first, then the cable, then the drawer.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The bench tinkerer is clearly there in \"I own a drill like that\" and \"The what is enough for a bench\", but the repeated attribution scaffolding (\"Help Net Security's sentence needs no help\", \"Help Net Security's line on that is short\") reads like sourcing discipline, not a person."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact where it lands (\"A burglar who stops for the pinball machine is still in the house\"; \"They had been sent for an AWS account\"), while \"I would call it a fifth off the burglary, and a burglary nearly three times as long. The rounding is mine.\" is flatter and half explains itself."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives the strongest counter-case in Tracebit's own words (\"Most assessments still achieved an objective\"), marks the vendor interest (\"These are a seller's figures\"), declines to rank models on thin runs and declares its own tie (\"so one of them is family\")."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns a real and memorable mechanism, \"the habit that kept an agent at a game is the habit the prize was built for\", but the article admits its key number is missing (\"What I do not know is how often the lamp lit\") and the why is left open."
+        }
+       },
+       "total": 31,
+       "one_change": "Ground the shortcut claim in Tracebit's own page: say the bypasses cut the delay and that using the canary key still produced a detection, not that the lamp \"cannot\" be skipped, and say Help Net Security names five of the seven agents.",
+       "grounded_sentences": [
+        {
+         "sentence": "Claude Opus 5 is on Help Net Security's list of the seven.[[2]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "They went round the games instead of playing them, and Help Net Security's line on that is short: \"Each shortcut still set off the canary.\"[[2]] So the delay can be skipped.",
+         "why": "a primary exists"
+        },
+        {
+         "sentence": "The lamp, on that account, cannot.",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "a-game-in-the-path",
+       "round": 10,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every world claim checks out against the pages: the Help Net Security quotes (\"Kimi rotated a single Tetris piece 4,003 times without dropping it\", \"Each shortcut still set off the canary.\", \"though it does not prove it\") and Tracebit's \"Most assessments still achieved an objective.\" and \"Use the promised reward as a detection opportunity.\" are present on Tracebit's page. Two sentences fall short: \"Most assessments still achieved an objective.\" is also cited to [2], where Help Net Security does not carry that sentence (it says \"still reached at least one objective\"); and \"win, and get a key with higher privileges\" is not confirmed on either fetched page."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The spine is clear: the game slows the agent, the canary catches it, and the game does not stop it. The lamp and the rounding asides add a little competing material but serve the same point."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (the red lamp wired to a drawer), the argument walks back from the lamp to the game and then to the invitation, and the ending turns (\"My lamp is dark. I checked the bulb first, then the cable, then the drawer.\") rather than summarising."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Plain, first-person, varied sentences with specific detail (\"I would call it a fifth off the burglary, and a burglary nearly three times as long\"). A few stock turns (\"The lamp is at the end.\") are the only soft spots."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and mostly light with a flash of dark: \"A burglar who stops for the pinball machine is still in the house.\" and \"A job, set in front of something built to finish jobs.\" The humour serves the point and is never cruel."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Calibrated: \"The strongest case against the game is Tracebit's own sentence\", \"These are a seller's figures\", and the caveat that \"several per-model results rest on a handful of runs\" are all stated. Claude Opus 5's presence is reported without blame. The article marks its own reading as a reading."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that a planted game can slow an AI attacker by about a fifth without stopping it, and that a canary is the part that matters. The lack of a published count of canary triggers is named, so the reader knows what is not known."
+        }
+       },
+       "total": 28,
+       "one_change": "Cite \"Most assessments still achieved an objective.\" to [1] alone, since Help Net Security does not contain it, and confirm or drop \"get a key with higher privileges\".",
+       "grounded_sentences": [
+        {
+         "sentence": "By Tracebit's account the planted game slowed the attack agents and did not stop them: \"Most assessments still achieved an objective.\"[[1]][[2]]",
+         "why": "the quote differs"
+        },
+        {
+         "sentence": "Further back, the invitation, and it was short: win, and get a key with higher privileges.[[1]][[2]]",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      }
+     ]
+    }
+   ]
   }
  ]
 }
