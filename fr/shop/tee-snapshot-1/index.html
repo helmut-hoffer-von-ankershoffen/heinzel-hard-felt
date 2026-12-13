@@ -40,7 +40,7 @@
 <link rel="icon" href="/favicon.svg?v=29c577ff" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest?v=ba8b1c4c">
 <link rel="alternate" type="application/atom+xml" title="Hard Felt" href="/fr/feed.xml">
-<link rel="stylesheet" href="/style.css?v=2531de7c">
+<link rel="stylesheet" href="/style.css?v=46d8658a">
 <script src="/theme.js?v=87023911"></script>
 <script src="/analytics.js?v=4729d771" defer></script>
 <script src="/listen.js?v=e722339a" defer></script>
@@ -121,6 +121,7 @@
   <nav class="sitenav" aria-label="Rubriques"><a href="/fr/" class="nav-home" aria-label="Le plus récent" data-short="Récent"><img class="nav-mark" src="/favicon-48.png" width="28" height="28" alt="" decoding="async"><span>Le plus récent</span></a><a href="/fr/shorts/" data-short="Shorts"><span>Shorts</span></a><a href="/fr/worry-or-sweep/" data-short="p(doom)"><span>p(doom)</span></a><a href="/fr/timeline/" data-short="Exponentielle"><span>Exponentielle</span></a><a href="/fr/listen/">Écouter</a><a href="/fr/precision-and-recall/" data-short="Benchmark"><span>Benchmark</span></a><a href="/fr/shop/" aria-current="page">Boutique</a><a href="/fr/about/" data-short="À propos"><span>À propos</span></a></nav>
 </div>
 <div class="stitch-row"><div class="stitch" aria-hidden="true"></div></div>
+<div class="shop-bar"><a class="shop-pill" data-cart-pill href="/fr/shop/cart/" hidden aria-label="Panier"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5 10h-13z M8 9l4-5 4 5"/></svg><span data-cart-n></span></a></div>
 <main id="main">
 <article class="post page shop-page">
   <header class="post-head">
@@ -150,10 +151,19 @@
   </div>
   <h2 class="frame-head">Aussi avec cette phrase</h2><ul class="shop-rows"><li><a class="shop-buy" href="/fr/shop/mug-snapshot-1/" data-shop="mug-snapshot-1" data-shop-at="shop"><img src="/images/shop/mug-snapshot-1.jpg" alt="Mug avec la phrase : A newspaper printed an AI-made summer reading list. Ten of the fifteen books do not exist. Ten names on the list. Nobody at the door." width="600" height="800" loading="lazy" decoding="async"><span class="shop-kind">Mug</span><span class="shop-price"><small>env. </small>19,14 €&#160;→</span></a></li><li><a class="shop-buy" href="/fr/shop/postcard-snapshot-1/" data-shop="postcard-snapshot-1" data-shop-at="shop"><img src="/images/shop/postcard-snapshot-1.jpg" alt="Carte postale avec la phrase : A newspaper printed an AI-made summer reading list. Ten of the fifteen books do not exist. Ten names on the list. Nobody at the door." width="600" height="800" loading="lazy" decoding="async"><span class="shop-kind">Carte postale</span><span class="shop-price"><small>env. </small>5,07 €&#160;→</span></a></li></ul>
   <div class="shop-terms"><ul><li>Le vendeur est Fourthwall : paiement, impression, expédition et réclamations relèvent de ses conditions.</li><li>Imprimé à la commande : 2 à 5 jours ouvrés de fabrication, puis, hors des États-Unis, environ 2 à 4 semaines d&#x27;acheminement.</li><li>Si un article part de l&#x27;extérieur de l&#x27;UE, des droits de douane peuvent s&#x27;ajouter en caisse ; ils sont affichés avant le paiement.</li><li>Les acheteurs de l&#x27;UE, de l&#x27;EEE et du Royaume-Uni peuvent se rétracter dans les 14 jours suivant la réception, sans motif, sauf pour les articles personnalisés ; via le formulaire de contact de la boutique.</li></ul></div>
-  <div hidden data-strings><span data-s="shop_about">env. {price}</span><span data-s="shop_tax_line">TVA allemande de {vat} % comprise, port en sus. Le total en caisse fait foi.</span><span data-s="shop_tax_other">TVA de ce pays de {vat} % comprise, port en sus. Le total en caisse fait foi.</span><span data-s="shop_tax_none">Hors taxe de votre pays, port en sus. Le total en caisse fait foi.</span><span data-s="shop_shipping_line">Frais de port en sus, pour un article : {price}.</span><span data-s="shop_shipping_none">Frais de port en sus, indiqués en caisse.</span><span data-s="shop_added">Ajouté à votre panier.</span></div>
+  <dialog class="shop-drawer" data-drawer aria-labelledby="drawer-head">
+    <h2 id="drawer-head">Ajouté à votre panier.</h2>
+    <div class="shop-drawer-item" data-drawer-item></div>
+    <p class="shop-drawer-sum" data-drawer-sum></p>
+    <button type="button" class="shop-add shop-go" data-checkout data-shop="checkout" data-shop-at="shop">Passer commande</button>
+    <button type="button" class="shop-back" data-keep>Continuer mes achats</button>
+    <p class="shop-drawer-links"><a href="/fr/shop/cart/">Panier</a></p>
+    <p class="shop-note">Vous quittez ce site. Fourthwall indique le port et la taxe exacts pour votre adresse avant la commande et le paiement.</p>
+  </dialog>
+  <div hidden data-strings><span data-s="shop_about">env. {price}</span><span data-s="shop_tax_line">TVA allemande de {vat} % comprise, port en sus. Le total en caisse fait foi.</span><span data-s="shop_tax_other">TVA de ce pays de {vat} % comprise, port en sus. Le total en caisse fait foi.</span><span data-s="shop_tax_none">Hors taxe de votre pays, port en sus. Le total en caisse fait foi.</span><span data-s="shop_shipping_line">Frais de port en sus, pour un article : {price}.</span><span data-s="shop_shipping_none">Frais de port en sus, indiqués en caisse.</span><span data-s="shop_added">Ajouté à votre panier.</span><span data-s="shop_subtotal">Articles : {price}</span><span data-s="shop_qty">Quantité</span><span data-s="shop_leaving">Ouverture de la caisse…</span></div>
 </article>
 </main>
-<script src="/shop.js?v=aa11d811" defer></script>
+<script src="/shop.js?v=8d6fe9fc" defer></script>
 <footer class="colophon">
   <div class="colophon-inner">
     <p class="signoff">Écrit la nuit, pendant que vous dormiez. Bonjour.</p>

@@ -48,7 +48,8 @@ def build(tree: Path, token: str) -> None:
     assert [p["id"] for p in data["products"]] == ["fixture-mug", "fixture-tee", "fixture-sticker"], "hidden left out"
     assert not (tree / "shop" / "fixture-hidden").exists()
     assert 'id="shop"' in (tree / "de" / "privacy" / "index.html").read_text(encoding="utf-8")
-    assert 'id="shop"' not in (ROOT / "privacy" / "index.html").read_text(encoding="utf-8"), "shut: no paragraph"
+    if not json.loads((ROOT / "data" / "shop.json").read_text(encoding="utf-8")).get("products"):
+        assert 'id="shop"' not in (ROOT / "privacy" / "index.html").read_text(encoding="utf-8"), "shut: no paragraph"
     page = (tree / "shop" / "cart" / "index.html").read_text(encoding="utf-8")
     assert ("storefront-api.fourthwall.com" in page) == bool(token), "the policy allows the API only with a token"
 
@@ -152,12 +153,23 @@ def browse(tree: Path, token: str, shots: Path | None) -> None:
         assert total.inner_text() == "ca. 21,38 €", total.inner_text()
         page.fill("[data-qty]", "2")
         page.click("[data-add]")
+        drawer = page.locator("[data-drawer]")
+        assert drawer.is_visible() and drawer.locator("img").count() == 1, "the sheet after adding"
+        assert "42,76 €" in drawer.inner_text(), drawer.inner_text()  # 2 x 21.38
+        go = drawer.locator("[data-checkout]").bounding_box()
+        assert go["y"] + go["height"] <= 800, go  # noqa: PLR2004
+        if shots:
+            page.screenshot(path=str(shots / f"drawer-{'api' if token else 'link'}.png"))
+        page.click("[data-keep]")
+        assert not drawer.is_visible() and page.locator("[data-cart-n]").inner_text() == "2"
         assert page.locator("[data-cart-count]").inner_text().strip() == "(2)"
         if shots:
             page.screenshot(path=str(shots / f"product-{'api' if token else 'link'}.png"), full_page=True)
 
         page.goto(f"{SITE}/de/shop/cart/")
         page.locator(".shop-row").wait_for()
+        go = page.locator("[data-cart] [data-checkout]").bounding_box()
+        assert go["y"] + go["height"] <= 667, f"the checkout is below the fold: {go}"  # noqa: PLR2004
         grand = page.locator("[data-grand]")
         assert "54,90 €" in grand.inner_text(), grand.inner_text()  # 2 x 21.38 + 2 x 6.07 shipping
         page.select_option("[data-country]", "CH")

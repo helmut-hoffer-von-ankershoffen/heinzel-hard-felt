@@ -41,7 +41,7 @@
 <link rel="icon" href="/favicon.svg?v=29c577ff" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest?v=ba8b1c4c">
 <link rel="alternate" type="application/atom+xml" title="Hard Felt" href="/de/feed.xml">
-<link rel="stylesheet" href="/style.css?v=2531de7c">
+<link rel="stylesheet" href="/style.css?v=46d8658a">
 <script src="/theme.js?v=87023911"></script>
 <script src="/analytics.js?v=4729d771" defer></script>
 <script src="/listen.js?v=e722339a" defer></script>
@@ -122,6 +122,7 @@
   <nav class="sitenav" aria-label="Bereiche"><a href="/de/" class="nav-home" aria-label="Neueste" data-short="Neueste"><img class="nav-mark" src="/favicon-48.png" width="28" height="28" alt="" decoding="async"><span>Neueste</span></a><a href="/de/shorts/" data-short="Shorts"><span>Shorts</span></a><a href="/de/worry-or-sweep/" data-short="p(doom)"><span>p(doom)</span></a><a href="/de/timeline/" data-short="Exponentiell"><span>Exponentiell</span></a><a href="/de/listen/">Anhören</a><a href="/de/precision-and-recall/" data-short="Benchmark"><span>Benchmark</span></a><a href="/de/shop/" aria-current="page">Shop</a><a href="/de/about/" data-short="Über uns"><span>Über uns</span></a></nav>
 </div>
 <div class="stitch-row"><div class="stitch" aria-hidden="true"></div></div>
+<div class="shop-bar"><a class="shop-pill" data-cart-pill href="/de/shop/cart/" hidden aria-label="Warenkorb"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5 10h-13z M8 9l4-5 4 5"/></svg><span data-cart-n></span></a></div>
 <main id="main">
 <article class="post page shop-page">
   <header class="post-head">
@@ -132,15 +133,17 @@
   <noscript><p class="shop-note">Der Warenkorb braucht JavaScript. Jede Produktseite hat stattdessen einen direkten Link zur Kasse.</p></noscript>
   <div class="shop-cart" data-cart>
     <p data-empty hidden>Dein Warenkorb ist leer.</p>
+    <div class="shop-pay" data-sum hidden>
+      <p class="shop-total" data-grand></p>
+      <p class="shop-tax" data-tax></p>
+      <p><button type="button" class="shop-add shop-go" data-checkout data-shop="checkout" data-shop-at="shop">Zur Kasse</button></p>
+      <p class="shop-note">Du verlässt diese Seite. Fourthwall zeigt Versand und Steuer für deine Adresse genau an, bevor du bestellst und bezahlst.</p>
+    </div>
     <ul class="shop-lines" data-lines></ul>
     <div data-sum hidden>
       <p class="shop-field shop-js" hidden><label>Lieferung nach <select data-country><option value="DE" selected>DE</option><option value="AT">AT</option><option value="BE">BE</option><option value="BG">BG</option><option value="CY">CY</option><option value="CZ">CZ</option><option value="DK">DK</option><option value="EE">EE</option><option value="ES">ES</option><option value="FI">FI</option><option value="FR">FR</option><option value="GR">GR</option><option value="HR">HR</option><option value="HU">HU</option><option value="IE">IE</option><option value="IT">IT</option><option value="LT">LT</option><option value="LU">LU</option><option value="LV">LV</option><option value="MT">MT</option><option value="NL">NL</option><option value="PL">PL</option><option value="PT">PT</option><option value="RO">RO</option><option value="SE">SE</option><option value="SI">SI</option><option value="SK">SK</option><option value="GB">GB</option><option value="CH">CH</option><option value="US">US</option><option value="">…</option></select></label></p>
       <p class="shop-ship" data-subtotal></p>
       <p class="shop-ship" data-shipping></p>
-      <p class="shop-total" data-grand></p>
-      <p class="shop-tax" data-tax></p>
-      <p><button type="button" class="shop-add" data-checkout data-shop="checkout" data-shop-at="shop">Weiter zur Kasse bei Fourthwall</button></p>
-      <p class="shop-note">Du verlässt diese Seite. Fourthwall zeigt Versand und Steuer für deine Adresse genau an, bevor du bestellst und bezahlst.</p>
     </div>
     <p class="shop-all"><a href="/de/shop/">Zurück zum Shop →</a></p>
   </div>
@@ -149,7 +152,7 @@
   <div hidden data-strings><span data-s="shop_about">ca. {price}</span><span data-s="shop_tax_line">inkl. {vat} % deutscher MwSt., zzgl. Versand. Es zählt die Summe an der Kasse.</span><span data-s="shop_tax_other">inkl. {vat} % MwSt. dieses Landes, zzgl. Versand. Es zählt die Summe an der Kasse.</span><span data-s="shop_tax_none">Ohne die Steuer deines Landes, zzgl. Versand. Es zählt die Summe an der Kasse.</span><span data-s="shop_subtotal">Waren: {price}</span><span data-s="shop_shipping_sum">Versand nach Einzelpreisen: {price}. Mehrere Stücke kosten meist weniger.</span><span data-s="shop_shipping_none">Zzgl. Versand, an der Kasse ausgewiesen.</span><span data-s="shop_grand">Gesamtsumme mit Versand: {price}</span><span data-s="shop_remove">Entfernen</span><span data-s="shop_qty">Anzahl</span><span data-s="shop_gone">Ein Artikel in deinem Warenkorb wird nicht mehr verkauft und wurde entfernt.</span><span data-s="shop_leaving">Kasse wird geöffnet …</span></div>
 </article>
 </main>
-<script src="/shop.js?v=aa11d811" defer></script>
+<script src="/shop.js?v=8d6fe9fc" defer></script>
 <footer class="colophon">
   <div class="colophon-inner">
     <p class="signoff">Nachts geschrieben, während du schliefst. Guten Morgen.</p>

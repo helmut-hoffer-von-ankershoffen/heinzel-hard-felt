@@ -373,12 +373,41 @@ def article_block(b: ModuleType, ctx: Any, slug: str) -> str:
   </section>"""
 
 
+ICON_BASKET = (
+    '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" '
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5 10h-13z M8 9l4-5 4 5"/></svg>'
+)
+
+
 def basket_link(b: ModuleType, ctx: Any) -> str:
     """The way to the basket, with its count once shop.js knows it."""
     return (
         f'<p class="shop-basket"><a href="{b.prefix(ctx.lang)}/shop/cart/">{b.esc(ctx.t["shop_basket"])}'
         '<span class="shop-count" data-cart-count></span></a></p>'
     )
+
+
+def basket_pill(b: ModuleType, ctx: Any) -> str:
+    """The basket with its count, hanging under the line of sections and staying with it; shown once it holds
+    something (shop.js)."""
+    return (
+        f'<div class="shop-bar"><a class="shop-pill" data-cart-pill href="{b.prefix(ctx.lang)}/shop/cart/" hidden '
+        f'aria-label="{b.esc(ctx.t["shop_basket"])}">{ICON_BASKET}<span data-cart-n></span></a></div>'
+    )
+
+
+def drawer(b: ModuleType, ctx: Any) -> str:
+    """What opens after "Add to basket": the thing, the sum so far, the checkout, or back to looking."""
+    e, t = b.esc, ctx.t
+    return f"""<dialog class="shop-drawer" data-drawer aria-labelledby="drawer-head">
+    <h2 id="drawer-head">{e(t["shop_added"])}</h2>
+    <div class="shop-drawer-item" data-drawer-item></div>
+    <p class="shop-drawer-sum" data-drawer-sum></p>
+    <button type="button" class="shop-add shop-go" data-checkout data-shop="checkout" data-shop-at="shop">{e(t["shop_checkout"])}</button>
+    <button type="button" class="shop-back" data-keep>{e(t["shop_keep_browsing"])}</button>
+    <p class="shop-drawer-links"><a href="{b.prefix(ctx.lang)}/shop/cart/">{e(t["shop_basket"])}</a></p>
+    <p class="shop-note">{e(t["shop_checkout_note"].replace("{provider}", PROVIDER))}</p>
+  </dialog>"""
 
 
 def script(b: ModuleType) -> str:
@@ -391,6 +420,7 @@ def shell(b: ModuleType, ctx: Any, head: Any, heading: str, intro: str, inner: s
     e = b.esc
     lead = f'<p class="standfirst">{e(intro)}</p>' if intro else ""
     body = f"""{b.masthead(ctx, head.rest, home=False, compact=True)}
+{basket_pill(b, ctx)}
 <main id="main">
 <article class="post page shop-page">
   <header class="post-head">
@@ -515,7 +545,8 @@ def product_page(b: ModuleType, ctx: Any, p: Product) -> str:
   </div>
   {also}
   {terms(b, ctx)}
-  {strings(b, ctx, ("shop_about", "shop_tax_line", "shop_tax_other", "shop_tax_none", "shop_shipping_line", "shop_shipping_none", "shop_added"))}"""
+  {drawer(b, ctx)}
+  {strings(b, ctx, ("shop_about", "shop_tax_line", "shop_tax_other", "shop_tax_none", "shop_shipping_line", "shop_shipping_none", "shop_added", "shop_subtotal", "shop_qty", "shop_leaving"))}"""
     heading = f"{kind}: {p.name}"
     meta = t["shop_product_meta" if p.line else "shop_figure_meta"]
     for key, value in (("{kind}", kind), ("{line}", p.line or p.name), ("{signer}", p.signer), ("{provider}", PROVIDER)):
@@ -537,15 +568,17 @@ def cart_page(b: ModuleType, ctx: Any) -> str:
     inner = f"""<noscript><p class="shop-note">{e(t["shop_noscript"])}</p></noscript>
   <div class="shop-cart" data-cart>
     <p data-empty hidden>{e(t["shop_empty"])}</p>
+    <div class="shop-pay" data-sum hidden>
+      <p class="shop-total" data-grand></p>
+      <p class="shop-tax" data-tax></p>
+      <p><button type="button" class="shop-add shop-go" data-checkout data-shop="checkout" data-shop-at="shop">{e(t["shop_checkout"])}</button></p>
+      <p class="shop-note">{e(t["shop_checkout_note"].replace("{provider}", PROVIDER))}</p>
+    </div>
     <ul class="shop-lines" data-lines></ul>
     <div data-sum hidden>
       {country_select(b, ctx)}
       <p class="shop-ship" data-subtotal></p>
       <p class="shop-ship" data-shipping></p>
-      <p class="shop-total" data-grand></p>
-      <p class="shop-tax" data-tax></p>
-      <p><button type="button" class="shop-add" data-checkout data-shop="checkout" data-shop-at="shop">{e(t["shop_checkout"].replace("{provider}", PROVIDER))}</button></p>
-      <p class="shop-note">{e(t["shop_checkout_note"].replace("{provider}", PROVIDER))}</p>
     </div>
     <p class="shop-all"><a href="{b.prefix(ctx.lang)}/shop/">{e(t["shop_back"])} →</a></p>
   </div>

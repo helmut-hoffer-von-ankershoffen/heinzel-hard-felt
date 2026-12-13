@@ -35,6 +35,10 @@
   const count = () => {
     const n = Object.values(items).reduce((a, b) => a + b, 0);
     for (const el of document.querySelectorAll("[data-cart-count]")) el.textContent = n ? ` (${n})` : "";
+    for (const el of document.querySelectorAll("[data-cart-pill]")) {
+      el.hidden = !n;
+      el.querySelector("[data-cart-n]").textContent = n;
+    }
   };
 
   // --- Money, as the build writes it (shop.py money, cost and gross) -------------------------------------------
@@ -138,6 +142,25 @@
     li.append(img, what, label, price, remove);
     return li;
   };
+  const goods = () => {
+    let sum = 0;
+    for (const [id, n] of Object.entries(items)) if (data.items[id]) sum += gross(euro(data.items[id].price)) * n;
+    return round(sum);
+  };
+  const drawer = document.querySelector("[data-drawer]");
+  const openDrawer = (id, n) => {
+    if (!drawer || !drawer.showModal) return;
+    const it = data.items[id];
+    const img = make("img");
+    img.src = it.src;
+    img.alt = "";
+    img.width = img.height = 72;
+    const what = make("p", "", [it.name, it.variant].filter(Boolean).join(" · "));
+    what.append(make("span", "shop-name", `${say.shop_qty}: ${n}`));
+    drawer.querySelector("[data-drawer-item]").replaceChildren(img, what);
+    drawer.querySelector("[data-drawer-sum]").textContent = fill("shop_subtotal", cost(goods()));
+    drawer.showModal();
+  };
   const drawCart = () => {
     for (const id of Object.keys(items)) {
       if (!data.items[id]) {
@@ -148,26 +171,25 @@
     }
     const list = cart.querySelector("[data-lines]");
     const empty = cart.querySelector("[data-empty]");
-    const sum = cart.querySelector("[data-sum]");
+    const sums = cart.querySelectorAll("[data-sum]");
     const entries = Object.entries(items);
     list.replaceChildren(...entries.map(([id, n]) => line(id, n)));
     if (gone) list.prepend(make("li", "shop-gone", say.shop_gone));
     empty.hidden = entries.length > 0;
-    sum.hidden = entries.length === 0;
+    for (const sum of sums) sum.hidden = entries.length === 0;
     if (!entries.length) return;
-    let goods = 0;
     let ship = 0;
     for (const [id, n] of entries) {
       const it = data.items[id];
-      goods += gross(euro(it.price)) * n;
       const one = shipping(it.kind);
       ship = one === null || ship === null ? null : ship + one * n;
     }
-    goods = round(goods);
-    cart.querySelector("[data-subtotal]").textContent = fill("shop_subtotal", cost(goods));
+    const total = goods();
+    cart.querySelector("[data-subtotal]").textContent = fill("shop_subtotal", cost(total));
     cart.querySelector("[data-shipping]").textContent =
       ship === null ? say.shop_shipping_none : fill("shop_shipping_sum", cost(round(ship)));
-    cart.querySelector("[data-grand]").textContent = ship === null ? "" : fill("shop_grand", cost(round(goods + ship)));
+    cart.querySelector("[data-grand]").textContent =
+      ship === null ? fill("shop_subtotal", cost(total)) : fill("shop_grand", cost(round(total + ship)));
     cart.querySelector("[data-tax]").textContent = taxLine();
   };
 
@@ -234,9 +256,14 @@
         items[id] = Math.min((items[id] || 0) + n, MAX);
         save();
         item.querySelector("[data-added]").textContent = say.shop_added;
+        openDrawer(id, n);
       });
     }
-    cart?.querySelector("[data-checkout]").addEventListener("click", (ev) => checkout(ev.currentTarget));
+    for (const button of document.querySelectorAll("[data-checkout]")) {
+      button.addEventListener("click", (ev) => checkout(ev.currentTarget));
+    }
+    drawer?.querySelector("[data-keep]").addEventListener("click", () => drawer.close());
+    drawer?.addEventListener("click", (ev) => ev.target === drawer && drawer.close()); // the dark around it
     draw();
   };
 

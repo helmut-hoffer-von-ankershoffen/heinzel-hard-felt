@@ -41,7 +41,7 @@
 <link rel="icon" href="/favicon.svg?v=29c577ff" type="image/svg+xml">
 <link rel="manifest" href="/site.webmanifest?v=ba8b1c4c">
 <link rel="alternate" type="application/atom+xml" title="Hard Felt" href="/zh/feed.xml">
-<link rel="stylesheet" href="/style.css?v=2531de7c">
+<link rel="stylesheet" href="/style.css?v=46d8658a">
 <script src="/theme.js?v=87023911"></script>
 <script src="/analytics.js?v=4729d771" defer></script>
 <script src="/listen.js?v=e722339a" defer></script>
@@ -122,6 +122,7 @@
   <nav class="sitenav" aria-label="栏目"><a href="/zh/" class="nav-home" aria-label="最新" data-short="最新"><img class="nav-mark" src="/favicon-48.png" width="28" height="28" alt="" decoding="async"><span>最新</span></a><a href="/zh/shorts/" data-short="短片"><span>短片</span></a><a href="/zh/worry-or-sweep/" data-short="p(doom)"><span>p(doom)</span></a><a href="/zh/timeline/" data-short="指数"><span>指数</span></a><a href="/zh/listen/">收听</a><a href="/zh/precision-and-recall/" data-short="基准"><span>基准</span></a><a href="/zh/shop/" aria-current="page">商店</a><a href="/zh/about/" data-short="关于"><span>关于</span></a></nav>
 </div>
 <div class="stitch-row"><div class="stitch" aria-hidden="true"></div></div>
+<div class="shop-bar"><a class="shop-pill" data-cart-pill href="/zh/shop/cart/" hidden aria-label="购物车"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5 10h-13z M8 9l4-5 4 5"/></svg><span data-cart-n></span></a></div>
 <main id="main">
 <article class="post page shop-page">
   <header class="post-head">
@@ -132,15 +133,17 @@
   <noscript><p class="shop-note">购物车需要启用 JavaScript。每个商品页面另有直接前往结账的链接。</p></noscript>
   <div class="shop-cart" data-cart>
     <p data-empty hidden>购物车是空的。</p>
+    <div class="shop-pay" data-sum hidden>
+      <p class="shop-total" data-grand></p>
+      <p class="shop-tax" data-tax></p>
+      <p><button type="button" class="shop-add shop-go" data-checkout data-shop="checkout" data-shop-at="shop">结账</button></p>
+      <p class="shop-note">你将离开本站。Fourthwall 会在你下单付款前按你的地址显示准确的运费和税费。</p>
+    </div>
     <ul class="shop-lines" data-lines></ul>
     <div data-sum hidden>
       <p class="shop-field shop-js" hidden><label>寄送至 <select data-country><option value="DE" selected>DE</option><option value="AT">AT</option><option value="BE">BE</option><option value="BG">BG</option><option value="CY">CY</option><option value="CZ">CZ</option><option value="DK">DK</option><option value="EE">EE</option><option value="ES">ES</option><option value="FI">FI</option><option value="FR">FR</option><option value="GR">GR</option><option value="HR">HR</option><option value="HU">HU</option><option value="IE">IE</option><option value="IT">IT</option><option value="LT">LT</option><option value="LU">LU</option><option value="LV">LV</option><option value="MT">MT</option><option value="NL">NL</option><option value="PL">PL</option><option value="PT">PT</option><option value="RO">RO</option><option value="SE">SE</option><option value="SI">SI</option><option value="SK">SK</option><option value="GB">GB</option><option value="CH">CH</option><option value="US">US</option><option value="">…</option></select></label></p>
       <p class="shop-ship" data-subtotal></p>
       <p class="shop-ship" data-shipping></p>
-      <p class="shop-total" data-grand></p>
-      <p class="shop-tax" data-tax></p>
-      <p><button type="button" class="shop-add" data-checkout data-shop="checkout" data-shop-at="shop">前往 Fourthwall 结账</button></p>
-      <p class="shop-note">你将离开本站。Fourthwall 会在你下单付款前按你的地址显示准确的运费和税费。</p>
     </div>
     <p class="shop-all"><a href="/zh/shop/">返回商店 →</a></p>
   </div>
@@ -149,7 +152,7 @@
   <div hidden data-strings><span data-s="shop_about">约 {price}</span><span data-s="shop_tax_line">含 {vat}% 德国增值税，运费另计。以结账页面的总额为准。</span><span data-s="shop_tax_other">含该国 {vat}% 增值税，运费另计。以结账页面的总额为准。</span><span data-s="shop_tax_none">不含所在国税费，运费另计。以结账页面的总额为准。</span><span data-s="shop_subtotal">商品：{price}</span><span data-s="shop_shipping_sum">按单件费率计算的运费：{price}。多件通常更便宜。</span><span data-s="shop_shipping_none">另加运费，结账时显示。</span><span data-s="shop_grand">含运费总额：{price}</span><span data-s="shop_remove">移除</span><span data-s="shop_qty">数量</span><span data-s="shop_gone">购物车中有商品已停售，已被移除。</span><span data-s="shop_leaving">正在打开结账页面…</span></div>
 </article>
 </main>
-<script src="/shop.js?v=aa11d811" defer></script>
+<script src="/shop.js?v=8d6fe9fc" defer></script>
 <footer class="colophon">
   <div class="colophon-inner">
     <p class="signoff">夜里写的，趁你睡着。早上好。</p>
