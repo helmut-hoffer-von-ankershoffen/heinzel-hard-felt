@@ -50,6 +50,8 @@ DATA = ROOT / "data" / "shop.json"
 MEDIA = ROOT / "data" / "shop-media"
 VERSION = 1
 KINDS = ("mug", "print", "postcard", "tote", "notebook", "sticker", "tee", "sweatshirt")  # the order offered
+# The order shown: galleries and rows of cards take the kinds in turn, so no kind comes in a block.
+ROTATION = ("tote", "mug", "sticker", "tee", "print", "postcard", "sweatshirt", "notebook")
 FIELDS = frozenset({"id", "product", "title", "url", "variants", "short", "article", "line", "signer", "image", "product_line", "gallery", "og", "heinzels", "tags"})
 # The shop's product lines, in the order shown; names, the same in every language. The band's page links to its own.
 LINES = {"hard-felt": "Hard Felt", "latent-heinzels": "Latent Heinzels"}
@@ -247,6 +249,32 @@ def groups() -> list[list[Product]]:
     for p in PRODUCTS:
         out.setdefault(p.source, []).append(p)
     return list(out.values())
+
+
+def rotate(cards: list[list[Product]]) -> list[list[Product]]:
+    """Cards in the order shown: the kinds take turns (ROTATION), for as long as any card is left. A card with several
+    things leads with the one whose turn it is. Where there is a choice, a card does not show the Heinzel of the card
+    before it, and a card with few kinds goes before one that can still serve a later turn."""
+    left = list(cards)
+    out: list[list[Product]] = []
+    before: set[str] = set()
+    turn = 0
+    while left:
+        kind = ROTATION[turn % len(ROTATION)]
+        turn += 1
+        found = [c for c in left if any(p.kind == kind for p in c)]
+        if not found:
+            continue
+        card = min(found, key=lambda c: (any(before & set(p.heinzels) for p in c), len({p.kind for p in c})))
+        left.remove(card)
+        out.append(sorted(card, key=lambda p: p.kind != kind))  # the one whose turn it is first, the rest as they were
+        before = {who for p in card for who in p.heinzels}
+    return out
+
+
+def mixed(items: list[Product]) -> list[Product]:
+    """Single things in the order shown (rotate), each its own card."""
+    return [c[0] for c in rotate([[p] for p in items])]
 
 
 def money(ctx: Any, amount: float, sign: str) -> str:
@@ -545,24 +573,23 @@ def carousel(b: ModuleType, ctx: Any, items: list[Product]) -> str:
 def shop_page(b: ModuleType, ctx: Any) -> str:
     """/shop/: everything on sale, by the Short or the article it comes from."""
     e = b.esc
-    cards: dict[str, list[str]] = {line: [] for line in LINES}
-    for items in groups():
+    cards: list[str] = []
+    anchored: set[str] = set()
+    for items in rotate(groups()):
         first = items[0]
         to = f"{b.prefix(ctx.lang)}/shop/{first.id}/"
         held = e(json.dumps({x.id: filed(x) for x in items}))
         # A thing without words is named by its picture and its row: the name stays as the picture's own text.
         words = f'<a class="shop-words" href="{to}" tabindex="-1">{faces(b, items)}{quote(b, first)}</a>' if first.line else ""
-        cards[first.product_line].append(f"""<li class="shop-card" data-filed="{held}">
+        # The first card of each line carries its name: the anchor the chips and the band's site link to.
+        anchor = "" if first.product_line in anchored else f' id="{first.product_line}"'
+        anchored.add(first.product_line)
+        cards.append(f"""<li class="shop-card"{anchor} data-filed="{held}">
       {carousel(b, ctx, items)}
       {words}
       {rows(b, ctx, items, "shop", pictures=True, plain=True)}
     </li>""")
-    # One gallery, the filters do the grouping; each line's first card carries its name as the anchor the chips and
-    # the band's site link to.
-    for line, own in cards.items():
-        if own:
-            own[0] = own[0].replace('<li class="shop-card"', f'<li class="shop-card" id="{line}"', 1)
-    grid = f'<ul class="shop-grid">{"".join(card for own in cards.values() for card in own)}</ul>'
+    grid = f'<ul class="shop-grid">{"".join(cards)}</ul>'  # one gallery, the filters do the grouping
     inner = f"""{filter_bar(b, ctx)}
   {grid}
   {note(b, ctx)}"""
@@ -745,7 +772,7 @@ def block(b: ModuleType, ctx: Any, title: str, items: list[Product], anchor: str
 def tag_block(b: ModuleType, ctx: Any, slug: str) -> str:
     """The shop's things filed under a tag, for that tag's page; nothing while the shop is shut."""
     items = [p for p in PRODUCTS if slug in p.tags]
-    return block(b, ctx, ctx.t["shop_title"], items) if items and is_open() else ""
+    return block(b, ctx, ctx.t["shop_title"], mixed(items)) if items and is_open() else ""
 
 
 def related(b: ModuleType, ctx: Any, p: Product) -> str:
@@ -755,7 +782,7 @@ def related(b: ModuleType, ctx: Any, p: Product) -> str:
     shown = {p.id}
 
     def take(found: list[Product]) -> list[Product]:
-        out = [x for x in found if x.id not in shown]
+        out = mixed([x for x in found if x.id not in shown])
         shown.update(x.id for x in out)
         return out
 

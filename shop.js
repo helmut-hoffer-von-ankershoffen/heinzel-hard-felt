@@ -385,6 +385,8 @@
       history.replaceState(history.state, "", url);
     };
     const asked = new URLSearchParams(location.search);
+    // The band's site links to /shop/#latent-heinzels: its things are spread over the gallery, so the filter shows them.
+    if (!asked.has("who") && location.hash === "#latent-heinzels") asked.set("who", "latent-heinzels");
     for (const s of selects) {
       const value = asked.get(s.name);
       if (value && [...s.options].some((o) => o.value === value)) s.value = value;

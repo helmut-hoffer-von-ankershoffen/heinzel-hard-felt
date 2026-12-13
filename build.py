@@ -2267,7 +2267,7 @@ def tag_page(ctx: Ctx, tag: Tag, posts: list[Post]) -> str:
     wares = products_tagged(tag.slug)
     on_shop = (
         f'<h2 class="contents-head" id="shop">{esc(ctx.t["shop_title"])} · {len(wares)}</h2>\n'
-        f'<div class="tag-shop">{shop.rows(sys.modules[__name__], ctx, wares, "shop", pictures=True)}</div>'
+        f'<div class="tag-shop">{shop.rows(sys.modules[__name__], ctx, shop.mixed(wares), "shop", pictures=True)}</div>'
         if wares
         else ""
     )

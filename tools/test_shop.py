@@ -80,8 +80,30 @@ def gallery(page, base: str) -> None:
     assert page.locator("dialog.shop-zoom[open]").count() == 0
 
 
+def turns() -> None:
+    """The kinds take turns, tote first, a Heinzel is not shown twice running where there is a choice, and a product
+    added later is interleaved by the same rule."""
+    sys.path.insert(0, str(ROOT))
+    from types import SimpleNamespace as Thing  # noqa: PLC0415
+
+    import shop  # noqa: PLC0415
+
+    assert set(shop.ROTATION) == set(shop.KINDS), "every kind has a turn"
+
+    def thing(kind: str, who: str) -> Thing:
+        return Thing(kind=kind, heinzels=[who], id=f"{kind}-{who}")
+
+    items = [thing(k, w) for k in ("mug", "sticker", "tote") for w in ("pip", "ada")]
+    got = shop.mixed(items)
+    assert [x.kind for x in got] == ["tote", "mug", "sticker"] * 2, got
+    assert all(a.heinzels != b.heinzels for a, b in zip(got, got[1:], strict=False)), got
+    assert [x.kind for x in shop.mixed([*items, thing("tee", "otto")])][:4] == ["tote", "mug", "sticker", "tee"]
+    cards = shop.rotate([[thing("mug", "pip"), thing("tote", "pip")], [thing("mug", "ada")]])
+    assert [c[0].kind for c in cards] == ["tote", "mug"], "a card leads with the kind whose turn it is"
+
+
 def grouped(tree: Path) -> None:
-    """/shop/ shows the band's merch under its own name, after the blog's."""
+    """/shop/ keeps an anchor for each line, the blog's and the band's."""
     page = (tree / "shop" / "index.html").read_text(encoding="utf-8")
     assert page.index('id="hard-felt"') < page.index('id="latent-heinzels"') < page.index("/shop/fixture-sticker/")
 
@@ -211,6 +233,7 @@ def main() -> int:
     parser.add_argument("--keep", type=Path, help="leave the built copy and screenshots here")
     args = parser.parse_args()
     photos()
+    turns()
     with tempfile.TemporaryDirectory() as scratch:
         base = args.keep or Path(scratch)
         for token, name in (("ptkn_fixture", "api"), ("", "link")):
