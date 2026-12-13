@@ -435,11 +435,11 @@ def script(b: ModuleType) -> str:
     return f'<script src="/share.js?v={b.file_version("share.js")}" defer></script>' + f'<script src="/shop.js?v={b.file_version("shop.js")}" defer></script>'
 
 
-def shell(b: ModuleType, ctx: Any, head: Any, heading: str, intro: str, inner: str) -> str:
+def shell(b: ModuleType, ctx: Any, head: Any, heading: str, intro: str, inner: str, badge: str = "") -> str:
     """One shop page in the site's shell. Without a heading the page brings its own."""
     e = b.esc
     lead = f'<p class="standfirst">{e(intro)}</p>' if intro else ""
-    top = f'<header class="post-head shop-head"><h1 class="post-title">{e(heading)}</h1>{lead}</header>' if heading else ""
+    top = f'<header class="post-head shop-head">{badge}<h1 class="post-title">{e(heading)}</h1>{lead}</header>' if heading else ""
     body = f"""{b.masthead(ctx, head.rest, home=False, compact=True)}
 <main id="main">
 <article class="post page shop-page">
@@ -569,7 +569,8 @@ def shop_page(b: ModuleType, ctx: Any) -> str:
     headline = ctx.t["shop_heading"].rstrip(".。")
     title = headline if seo.width(f"{headline} {b.SEP} {b.TITLE}") <= seo.TITLE_MAX else ctx.t["shop_title"]
     head = b.Head(title, ctx.t["shop_meta"], "/shop/", **(preview(b, ctx, PRODUCTS[0]) if PRODUCTS else {}))
-    return shell(b, ctx, head, ctx.t["shop_heading"], ctx.t["shop_intro"], inner)
+    badge = f'<a class="chip shop-badge" href="{b.prefix(ctx.lang)}/dollars-into-tokens/">{e(ctx.t["shop_badge"])}</a>'
+    return shell(b, ctx, head, ctx.t["shop_heading"], ctx.t["shop_intro"], inner, badge)
 
 
 def strings(b: ModuleType, ctx: Any, keys: tuple[str, ...]) -> str:

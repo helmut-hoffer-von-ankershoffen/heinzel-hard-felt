@@ -2275,10 +2275,10 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
   .shop-filter button { grid-column: 1 / -1; grid-row: 2; justify-self: center; width: auto; min-height: 40px; padding: 0 8px; font: 600 .82rem var(--sans); }
   .shop-filter button::after { content: " " attr(title); }
 }
-/* The head, the choices and the things stand close together. */
-.shop-page .post-head.shop-head { margin-bottom: 14px; }
+/* The head, the choices and the things: close, with room around the choices. */
+.shop-page .post-head.shop-head { margin-bottom: 24px; }
 .shop-head .standfirst { margin-bottom: 0; }
-.shop-bar { margin: 0 auto 12px; }
+.shop-bar { margin: 0 auto 24px; }
 
 /* A phone's front page (owner, 13 December 2026): the wordmark moves up into the room between the tag and the shop
    things, a little to the right; the height it frees goes above the episode row, the Shorts and the navigation. */
@@ -2302,4 +2302,13 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 @media (min-width: 901px) {
   .masthead-home .mast-side { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; align-self: stretch; margin: 7px 0 4px; }
   .masthead-home .mast-side .doom-teaser { align-self: flex-end; }
+}
+
+/* A sticker in the shop's head, leaning right: above the headline on narrow screens, beside it from 1100px. */
+.shop-badge { display: block; width: fit-content; max-width: 12.5rem; margin: 0 4px 16px auto; padding: 9px 14px 8px; font: 700 .72rem/1.35 var(--sans); letter-spacing: .08em; text-transform: uppercase; text-align: center; text-wrap: balance; transform: rotate(6deg); box-shadow: none; }
+.shop-badge:hover { transform: rotate(3deg) scale(1.04); }
+.shop-head .shop-badge:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (min-width: 1100px) {
+  .shop-page .post-head.shop-head { position: relative; }
+  .shop-badge { position: absolute; top: -6px; right: -5rem; max-width: 10.5rem; margin: 0; }
 }
