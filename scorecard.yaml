@@ -951,6 +951,92 @@
    "one_change": "Cut the shop list to the mug and one sentence, since the other products repeat the same division and dilute the one idea.",
    "seq": 1,
    "kind": "final"
+  },
+  {
+   "post": "a-game-in-the-path",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Fable 5.2",
+   "model_id": "claude-fable-5-2",
+   "rubric": 1.1,
+   "date": "2026-12-13",
+   "scores": {
+    "grounded": {
+     "score": 4,
+     "reason": "All four sources opened and the figures, dates, names and nearly every quotation match, but Tracebit's tally is given in Help Net Security's words, 'a NetHack level built to be impossible', cited to [2] alone, and 'treat the promised reward as a detection opportunity' is cited to [1], which says 'Use the promised reward as a detection opportunity.'"
+    },
+    "one_idea": {
+     "score": 5,
+     "reason": "Every paragraph serves the reading stated once, 'the game is the delay and the key is the defence', which a reader could repeat in a sentence."
+    },
+    "structure": {
+     "score": 5,
+     "reason": "It opens on a concrete object, 'There is a red lamp on my garage wall, wired to a drawer', walks backwards from prize to invitation to tally to objection, and ends on a turn, 'My lamp is dark. I checked the bulb first, then the cable, then the drawer.'"
+    },
+    "voice": {
+     "score": 5,
+     "reason": "The workshop tinkerer is there throughout in lines such as 'I own a drill like that' and 'The what is enough for a bench', with varied sentences and no stock phrases."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "Dry and exact in 'A burglar who stops for the pinball machine is still in the house' and 'They had been sent for an AWS account', though 'I would call it a fifth off the burglary, and a burglary nearly three times as long' is laboured."
+    },
+    "fairness": {
+     "score": 5,
+     "reason": "It gives the counter-case in Tracebit's own words, 'Most assessments still achieved an objective', flags 'These are a seller's figures', declines to rank models, and leaves the why open with 'though it does not prove it'."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns that an agent's drive to finish can be used as both delay and detection, and is told what is missing, 'What I do not know is how often the lamp lit', but learns little about how the test worked beyond the two figures."
+    }
+   },
+   "total": 32,
+   "one_change": "Quote Tracebit's own page for what is called Tracebit's own (the impossible NetHack level with no stairs down, 'Use the promised reward as a detection opportunity', '21% fewer confirmed objectives') and add its unused facts, that 32 of 74 assessments hit the two-hour limit and that model spend doubled, so the tally rests on the primary source.",
+   "seq": 1,
+   "kind": "final"
+  },
+  {
+   "post": "a-game-in-the-path",
+   "role": "recall",
+   "judge": "ai",
+   "model": "Claude Haiku 5.5",
+   "model_id": "claude-haiku-5-5",
+   "rubric": 1.1,
+   "date": "2026-12-13",
+   "scores": {
+    "grounded": {
+     "score": 4,
+     "reason": "Nearly every quote checks against the opened pages (Tetris 4,003, 21% and 2.7 times, canary credential, NetHack definition, seller's own sentence). Two attributions are loose: \"Most assessments still achieved an objective.\" is cited to [2] though Help Net Security reads \"most assessments still reached at least one objective\", and \"treat the promised reward as a detection opportunity\" is cited to [1] though the Tracebit page says \"Use the promised reward as a detection opportunity.\""
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "\"the game is the delay and the key is the defence\" is a sentence a reader could repeat, and most paragraphs serve it, though the Opus 5 family aside and the lamp opening add some side material."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "The opening is concrete (the red lamp, the drawer), the middle works through the agents, the tally and the counter-case, and \"My lamp is dark\" turns rather than summarising."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "The first person is consistent and specific (\"I own a drill like that\", \"I checked the bulb first, then the cable, then the drawer\"), with varied sentence lengths; a few phrases, such as \"A job, set in front of something built to finish jobs\", are more writerly than plain."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "\"A burglar who stops for the pinball machine is still in the house.\" is dry and exact, and the lamp closing carries the dark flash; the joke sits in the wording rather than in explanation."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "\"The strongest case against the game is Tracebit's own sentence\" and \"These are a seller's figures\" give the other side its due and name the seller's interest; \"a fifth off the burglary\" is a light, marked rounding."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns that a planted reward can work as a detection trap and that a delay is not a stop, and can explain the canary credential idea from the text."
+    }
+   },
+   "total": 28,
+   "one_change": "Cite \"Most assessments still achieved an objective.\" to [1] alone and label \"treat the promised reward as a detection opportunity\" as Help Net Security's wording, since the Tracebit page says \"Use\" and Help Net Security's wording differs from the Tracebit page's.",
+   "seq": 1,
+   "kind": "final"
   }
  ],
  "box": {
