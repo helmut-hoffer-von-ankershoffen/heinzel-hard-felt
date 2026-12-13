@@ -2287,9 +2287,10 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
   .masthead-home .cover-cell { grid-row: 1 / span 2; margin-bottom: 22px; } /* the room the shop's label hangs into */
   .masthead-home .masthead-title { align-self: center; justify-self: end; width: 100%; margin-right: -12px; }
   .masthead-home .masthead-title a { display: block; }
-  .masthead-home .mast { --air: clamp(4px, calc((100svh - 727px) / 3), 14px); padding-bottom: calc(4px + var(--air)); }
+  .masthead-home .mast { --air: clamp(4px, calc((100svh - 715px) / 3), 16px); padding-bottom: calc(4px + var(--air)); }
   .masthead-home .hero-row { margin-top: var(--air); }
   .masthead-home .mast-side { margin-top: calc(6px + var(--air)); }
+  .masthead-home .mast-side .shorts-row { grid-auto-columns: calc((100% - 20px) / 3.6); } /* a little smaller: the height goes to the air */
 }
 /* A short phone, or a language with longer words: the navigation waits just above the player until the page reaches
    its own place, so it is always in the first screen. Not while the consent question takes the room. */
