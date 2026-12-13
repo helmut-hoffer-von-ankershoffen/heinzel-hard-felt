@@ -55,7 +55,9 @@ API = "https://storefront-api.fourthwall.com"
 HOME_COUNTRY = "DE"  # the price the static page states; shop.js offers the others
 TOKEN = re.compile(r"ptkn_[A-Za-z0-9_-]+")
 UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
-SIGNS = {"USD": "$", "EUR": "€"}
+# The checkout runs in euros. The data holds the seller's US dollar prices before tax; `usd_per_eur` is the seller's
+# own rate, so the euros here are the checkout's.
+CHECKOUT = "EUR"
 SLUG = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 ICON_GIFT = (
     '<svg class="shop-gift" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11v9h14v-9M3 7h18v4H3zM12 7v13'
@@ -162,6 +164,8 @@ class Shop:
     usd_per_eur: float = 0.0
     countries: dict[str, float | None] = field(default_factory=dict)
     shipping: dict[str, dict[str, float]] = field(default_factory=dict)
+    maker: list[str] = field(default_factory=list)  # the seller's manufacturer lines (EU GPSR), as it states them
+    notes: dict[str, str] = field(default_factory=dict)  # and its safety notes, per kind of product
 
 
 def load(path: Path = DATA, media: Path = MEDIA) -> Shop:
@@ -200,7 +204,11 @@ def load(path: Path = DATA, media: Path = MEDIA) -> Shop:
         if not number(shipping.get(p.kind, {}).get(HOME_COUNTRY)):
             raise ValueError(f"{path.name}: no shipping to {HOME_COUNTRY} for {p.kind}: its price cannot be stated")
     ordered = sorted(found, key=lambda p: KINDS.index(p.kind))
-    return Shop(ordered, provider, url, token, currency, float(rate), countries, shipping)
+    safety = raw.get("safety") or {}
+    maker, notes = safety.get("maker") or [], safety.get("notes") or {}
+    if not all(isinstance(x, str) for x in [*maker, *notes.values()]):
+        raise ValueError(f"{path.name}: `safety` is `maker` (lines of text) and `notes` (text per kind)")
+    return Shop(ordered, provider, url, token, currency, float(rate), countries, shipping, maker, notes)
 
 
 SHOP = load()
@@ -237,6 +245,12 @@ def money(ctx: Any, amount: float, sign: str) -> str:
     return f"{sign}{n}"
 
 
+def euro(usd: float) -> float:
+    """A US dollar price before tax in euros, rounded to the cent as the checkout does."""
+    total = Decimal(str(usd)) / Decimal(str(SHOP.usd_per_eur))
+    return float(total.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+
 def gross(net: float, country: str = HOME_COUNTRY) -> float:
     """A price with the country's VAT, rounded to the cent."""
     total = Decimal(str(net)) * (100 + Decimal(str(SHOP.countries[country]))) / 100
@@ -244,14 +258,13 @@ def gross(net: float, country: str = HOME_COUNTRY) -> float:
 
 
 def cost(ctx: Any, amount: float) -> str:
-    """An amount in the shop's currency, with the euros it comes to."""
-    euros = money(ctx, round(amount / SHOP.usd_per_eur, 2), "€")
-    return f"{money(ctx, amount, SIGNS[SHOP.currency])} (≈ {euros})"
+    """An amount in euros, said to be about: the checkout's total counts."""
+    return ctx.t["shop_about"].replace("{price}", money(ctx, amount, "€"))
 
 
 def price(ctx: Any, p: Product) -> str:
-    """The total price in Germany, "from" when the sizes differ."""
-    out = cost(ctx, gross(p.amount))
+    """The price in Germany with VAT, without shipping, "from" when the sizes differ."""
+    out = cost(ctx, gross(euro(p.amount)))
     return out if len({v.price for v in p.variants}) == 1 else ctx.t["shop_from"].replace("{price}", out)
 
 
@@ -302,6 +315,16 @@ def note(b: ModuleType, ctx: Any) -> str:
     return f'<p class="shop-note">{b.esc(text)}</p>'
 
 
+def safety(b: ModuleType, ctx: Any, kind: str = "") -> str:
+    """The manufacturer and safety lines the seller publishes (EU GPSR), in its own English words."""
+    if not SHOP.maker:
+        return ""
+    lines = [*SHOP.maker, *([SHOP.notes[kind]] if kind in SHOP.notes else [])]
+    title = ctx.t["shop_safety"].replace("{provider}", PROVIDER)
+    items = "".join(f"<li>{b.esc(line)}</li>" for line in lines)
+    return f'<details class="shop-safety"><summary>{b.esc(title)}</summary><ul lang="en">{items}</ul></details>'
+
+
 def footer_link(b: ModuleType, ctx: Any) -> str:
     """The footer's link to /shop/."""
     if not is_open():
@@ -323,6 +346,7 @@ def short_keep(b: ModuleType, ctx: Any, key: str, title: str) -> str:
           {quote(b, items[0])}
           {rows(b, ctx, items, "player", pictures=True)}
           {note(b, ctx)}
+          {safety(b, ctx)}
         </div>
       </details>"""
 
@@ -345,6 +369,7 @@ def article_block(b: ModuleType, ctx: Any, slug: str) -> str:
     <h2 class="frame-head">{ICON_GIFT}{e(ctx.t["shop_buy_gift"])}</h2>
     {offers}
     {note(b, ctx)}
+    {safety(b, ctx)}
   </section>"""
 
 
@@ -406,7 +431,8 @@ def shop_page(b: ModuleType, ctx: Any) -> str:
     )
     inner = f"""{basket_link(b, ctx)}
   {grids}
-  {note(b, ctx)}"""
+  {note(b, ctx)}
+  {safety(b, ctx)}"""
     head = b.Head(ctx.t["shop_title"], ctx.t["shop_meta"], "/shop/")
     return shell(b, ctx, head, ctx.t["shop_heading"], ctx.t["shop_intro"], inner)
 
@@ -445,7 +471,7 @@ def terms(b: ModuleType, ctx: Any) -> str:
 
 def shipping_line(ctx: Any, p: Product) -> str:
     """Shipping for one to Germany, VAT included."""
-    return ctx.t["shop_shipping_line"].replace("{price}", cost(ctx, gross(SHOP.shipping[p.kind][HOME_COUNTRY])))
+    return ctx.t["shop_shipping_line"].replace("{price}", cost(ctx, gross(euro(SHOP.shipping[p.kind][HOME_COUNTRY]))))
 
 
 def product_page(b: ModuleType, ctx: Any, p: Product) -> str:
@@ -459,8 +485,8 @@ def product_page(b: ModuleType, ctx: Any, p: Product) -> str:
     else:
         select = f'<input type="hidden" data-variant value="{p.variants[0].id}">'
     direct = "".join(
-        f'<li><a href="{e(SHOP_URL)}/cart/checkout?products={v.id}:1&amp;currency={SHOP.currency}" rel="noopener"'
-        f' data-shop="{p.id}" data-shop-at="shop">{e(t["shop_buy_now"])} · {e(v.name)} · {e(cost(ctx, gross(v.price)))} ↗</a></li>'
+        f'<li><a href="{e(SHOP_URL)}/cart/checkout?products={v.id}:1&amp;currency={CHECKOUT}" rel="noopener"'
+        f' data-shop="{p.id}" data-shop-at="shop">{e(t["shop_buy_now"])} · {e(v.name)} · {e(cost(ctx, gross(euro(v.price))))} ↗</a></li>'
         for v in p.variants
     )
     others = [x for x in PRODUCTS if x.source == p.source and x.id != p.id]
@@ -489,12 +515,13 @@ def product_page(b: ModuleType, ctx: Any, p: Product) -> str:
       <p class="shop-added" data-added role="status"></p>
       <noscript><ul class="shop-direct">{direct}</ul></noscript>
       <p class="shop-from"><a href="{e(p.url)}" rel="noopener" data-shop="{p.id}" data-shop-at="shop">{e(t["shop_at_provider"].replace("{provider}", PROVIDER))} ↗</a></p>
+      {safety(b, ctx, p.kind)}
       {more}
     </div>
   </div>
   {also}
   {terms(b, ctx)}
-  {strings(b, ctx, ("shop_tax_line", "shop_tax_none", "shop_shipping_line", "shop_shipping_none", "shop_added"))}"""
+  {strings(b, ctx, ("shop_about", "shop_tax_line", "shop_tax_other", "shop_tax_none", "shop_shipping_line", "shop_shipping_none", "shop_added"))}"""
     heading = f"{kind}: {p.name}"
     meta = t["shop_product_meta" if p.line else "shop_figure_meta"]
     for key, value in (("{kind}", kind), ("{line}", p.line or p.name), ("{signer}", p.signer), ("{provider}", PROVIDER)):
@@ -530,7 +557,7 @@ def cart_page(b: ModuleType, ctx: Any) -> str:
   </div>
   {terms(b, ctx)}
   <div hidden data-kinds>{kinds}</div>
-  {strings(b, ctx, ("shop_tax_line", "shop_tax_none", "shop_subtotal", "shop_shipping_sum", "shop_shipping_none", "shop_grand", "shop_remove", "shop_qty", "shop_gone", "shop_leaving"))}"""
+  {strings(b, ctx, ("shop_about", "shop_tax_line", "shop_tax_other", "shop_tax_none", "shop_subtotal", "shop_shipping_sum", "shop_shipping_none", "shop_grand", "shop_remove", "shop_qty", "shop_gone", "shop_leaving"))}"""
     head = b.Head(t["shop_basket"], t["shop_cart_meta"], "/shop/cart/", robots="noindex")
     return shell(b, ctx, head, t["shop_basket"], t["shop_intro"], inner)
 
@@ -550,7 +577,7 @@ def catalogue() -> str:
         for v in p.variants
     }
     data = {
-        "currency": SHOP.currency,
+        "currency": CHECKOUT,
         "usdPerEur": SHOP.usd_per_eur,
         "shop": SHOP_URL,
         "token": SHOP.token,

@@ -143,12 +143,13 @@ def browse(tree: Path, token: str, shots: Path | None) -> None:
 
         page.goto(f"{SITE}/de/shop/fixture-mug/")
         total = page.locator("[data-total]")
-        assert total.inner_text() == "20,23 $ (≈ 18,70 €)", total.inner_text()
+        assert total.inner_text() == "ca. 19,14 €", total.inner_text()  # 17 $ -> 16.08 € + 19 %, as the checkout
         assert "19 %" in page.locator("[data-tax]").inner_text()
-        assert "6,41 $" in page.locator("[data-ship]").inner_text()
+        assert "6,07 €" in page.locator("[data-ship]").inner_text()  # 5.39 $ -> 5.10 € + 19 %
+        assert "Fixture Maker" in page.locator(".shop-safety").text_content()
         assert not sent and not gone, "nothing goes to Fourthwall before the checkout"
         page.select_option("[data-variant]", MUG15)
-        assert total.inner_text().startswith("22,61 $"), total.inner_text()
+        assert total.inner_text() == "ca. 21,38 €", total.inner_text()
         page.fill("[data-qty]", "2")
         page.click("[data-add]")
         assert page.locator("[data-cart-count]").inner_text().strip() == "(2)"
@@ -158,9 +159,9 @@ def browse(tree: Path, token: str, shots: Path | None) -> None:
         page.goto(f"{SITE}/de/shop/cart/")
         page.locator(".shop-row").wait_for()
         grand = page.locator("[data-grand]")
-        assert "58,04 $" in grand.inner_text(), grand.inner_text()  # 2 x 22.61 + 2 x 6.41 shipping
+        assert "54,90 €" in grand.inner_text(), grand.inner_text()  # 2 x 21.38 + 2 x 6.07 shipping
         page.select_option("[data-country]", "CH")
-        assert "Ohne Steuer" in page.locator("[data-tax]").inner_text()
+        assert "Ohne die Steuer" in page.locator("[data-tax]").inner_text()
         page.select_option("[data-country]", "DE")
         width = page.evaluate("document.documentElement.scrollWidth")
         assert width <= 375, f"the basket scrolls sideways: {width}"  # noqa: PLR2004
@@ -170,10 +171,10 @@ def browse(tree: Path, token: str, shots: Path | None) -> None:
         page.wait_for_url("https://shop.hard-felt.com/**")
         if token:
             assert sent == [{"token": token, "body": {"items": [{"variantId": MUG15, "quantity": 2}]}}], sent
-            assert gone[-1] == "https://shop.hard-felt.com/checkout/?cartCurrency=USD&cartId=cart-1", gone
+            assert gone[-1] == "https://shop.hard-felt.com/checkout/?cartCurrency=EUR&cartId=cart-1", gone
         else:
             assert not sent
-            assert gone[-1] == f"https://shop.hard-felt.com/cart/checkout?products={MUG15}:2&currency=USD", gone
+            assert gone[-1] == f"https://shop.hard-felt.com/cart/checkout?products={MUG15}:2&currency=EUR", gone
 
         page.goto(f"{SITE}/shop/cart/")
         page.locator(".shop-remove").click()

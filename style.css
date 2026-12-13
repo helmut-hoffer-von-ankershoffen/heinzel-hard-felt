@@ -1938,6 +1938,9 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .shop-item { max-width: var(--stage); margin: 0 auto 28px; padding: 0 var(--gutter-r) 0 var(--gutter-l); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 28px; align-items: start; }
 .shop-item > img { width: 100%; height: auto; }
 .shop-pricebox { margin: 16px 0; }
+.shop-safety { margin: 12px 0 0; font: .82rem/1.45 var(--sans); }
+.shop-safety summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; text-decoration: underline; }
+.shop-safety ul { margin: 0; padding-left: 1.2em; }
 .shop-total { margin: 0; font: 700 1.5rem/1.3 var(--sans); }
 .shop-tax, .shop-ship { margin: 2px 0; font: 400 .9rem/1.45 var(--sans); }
 .shop-field { margin: 0 0 10px; font: 600 .9rem var(--sans); }

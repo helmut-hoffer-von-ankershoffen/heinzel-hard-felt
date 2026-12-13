@@ -45,14 +45,16 @@
   };
   let data = null;
   let country = null;
-  const cost = (amount) => `${money(amount, "$")} (≈ ${money(round(amount / data.usdPerEur), "€")})`;
+  const euro = (usd) => round(usd / data.usdPerEur);
+  const cost = (amount) => fill("shop_about", money(amount, "€"));
   const vat = () => data.countries[country] ?? null;
   const gross = (net) => (vat() === null ? net : round(Math.round(net * (100 + vat())) / 100));
   const fill = (key, value) => (say[key] || "").replace("{vat}", value).replace("{price}", value);
-  const taxLine = () => (vat() === null ? say.shop_tax_none : fill("shop_tax_line", vat()));
+  const taxLine = () =>
+    vat() === null ? say.shop_tax_none : fill(country === "DE" ? "shop_tax_line" : "shop_tax_other", vat());
   const shipping = (kind) => {
     const net = (data.shipping[kind] || {})[country];
-    return net === undefined ? null : gross(net);
+    return net === undefined ? null : gross(euro(net));
   };
 
   const names = () => {
@@ -85,7 +87,7 @@
     const variant = item.querySelector("[data-variant]");
     const it = data.items[variant.value];
     if (!it) return;
-    item.querySelector("[data-total]").textContent = cost(gross(it.price));
+    item.querySelector("[data-total]").textContent = cost(gross(euro(it.price)));
     item.querySelector("[data-tax]").textContent = taxLine();
     const ship = shipping(it.kind);
     item.querySelector("[data-ship]").textContent =
@@ -125,7 +127,7 @@
       draw();
     });
     label.append(input);
-    const price = make("span", "shop-price", cost(round(gross(it.price) * n)));
+    const price = make("span", "shop-price", cost(round(gross(euro(it.price)) * n)));
     const remove = make("button", "shop-remove", say.shop_remove);
     remove.type = "button";
     remove.addEventListener("click", () => {
@@ -157,7 +159,7 @@
     let ship = 0;
     for (const [id, n] of entries) {
       const it = data.items[id];
-      goods += gross(it.price) * n;
+      goods += gross(euro(it.price)) * n;
       const one = shipping(it.kind);
       ship = one === null || ship === null ? null : ship + one * n;
     }

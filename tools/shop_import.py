@@ -145,6 +145,10 @@ def main() -> int:
         data["token"] = token
     data |= {"currency": delivery["currency"], "usd_per_eur": delivery["usd_per_eur"],
              "countries": delivery["countries"], "shipping": delivery["shipping"], "products": out}
+    safety = source.parent / "safety.yaml"  # what the seller states about maker and safety, in its words
+    if safety.is_file():
+        stated = yaml.safe_load(safety.read_text(encoding="utf-8"))
+        data["safety"] = {"maker": stated["maker"], "notes": stated["notes"]}
     write(data)
     sys.stdout.write(f"shop open: {len(out)} products; left out: {', '.join(left) or 'none'}\n")
     return 0
