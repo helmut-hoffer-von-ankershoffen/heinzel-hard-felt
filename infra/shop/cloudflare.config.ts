@@ -1,4 +1,4 @@
-// The shop's filters at /shop/api/find (find.mjs). Deploy from this directory with `npm ci && npm run seed && npx cf deploy`.
+// The shop's filters at /shop/api/find (find.mjs). Deploy from this directory with `npm ci && npm run deploy`.
 import { bindings, defineConfig, triggers } from "cf/config";
 
 export default defineConfig({
