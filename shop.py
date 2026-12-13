@@ -389,7 +389,9 @@ def note(b: ModuleType, ctx: Any) -> str:
 
 
 def safety(b: ModuleType, ctx: Any, kind: str = "") -> str:
-    """The manufacturer and safety lines the seller publishes (EU GPSR), in its own English words."""
+    """The manufacturer and safety lines the seller publishes (EU GPSR), in its own English words.
+
+    For the product page only: the Shorts' sheet and an article's block leave it out, their products link there."""
     if not SHOP.maker:
         return ""
     lines = [*SHOP.maker, *([SHOP.notes[kind]] if kind in SHOP.notes else [])]
@@ -412,7 +414,6 @@ def short_keep(b: ModuleType, ctx: Any, key: str, title: str) -> str:
           {quote(b, items[0])}
           {rows(b, ctx, items, "player", pictures=True)}
           {note(b, ctx)}
-          {safety(b, ctx)}
         </div>
       </details>"""
 
@@ -435,7 +436,6 @@ def article_block(b: ModuleType, ctx: Any, slug: str) -> str:
     <h2 class="frame-head">{ICON_GIFT}{e(ctx.t["shop_buy_gift"])}</h2>
     {offers}
     {note(b, ctx)}
-    {safety(b, ctx)}
   </section>"""
 
 
