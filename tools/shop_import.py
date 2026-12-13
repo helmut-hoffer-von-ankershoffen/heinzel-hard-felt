@@ -31,7 +31,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
-SIDE = 800  # the largest side of a picture on the site
+SIDE = 1200  # the largest side of a picture on the site: the zoom shows it full screen
 PAPER = "#f6f2e8"
 PHOTO_HOSTS = (".fourthwall.com", ".fourthwall.dev")
 PHOTO_MAX = 20_000_000
@@ -76,6 +76,52 @@ def picture_bytes(listed: Path, name: str, opener=urllib.request.urlopen) -> byt
         return answer.read(PHOTO_MAX)
 
 
+def keep(data: bytes, path: Path) -> dict[str, object]:
+    """One picture on the site's paper, without the original's metadata, at most ``SIDE`` wide or high."""
+    from PIL import Image  # noqa: PLC0415
+
+    with Image.open(io.BytesIO(data)) as original:
+        cut = original.convert("RGBA")  # a new picture: the original's metadata stays behind
+    picture = Image.new("RGB", cut.size, PAPER)  # a cut-out figure lies on the site's paper, not on black
+    picture.paste(cut, mask=cut.getchannel("A"))
+    picture.thumbnail((SIDE, SIDE))
+    picture.save(path, quality=80, optimize=True, progressive=True)
+    return {"src": path.name, "width": picture.size[0], "height": picture.size[1]}
+
+
+def preview_card(picture: Path, path: Path) -> dict[str, object]:
+    """The picture a shared link shows, 1200 by 630: the product on paper with the H."""
+    from PIL import Image  # noqa: PLC0415
+
+    card = Image.new("RGB", (1200, 630), PAPER)
+    with Image.open(picture) as shown:
+        thing = shown.convert("RGB")
+    thing.thumbnail((760, 630))
+    card.paste(thing, (1200 - thing.width - 90 if thing.width <= 760 else 380, (630 - thing.height) // 2))
+    with Image.open(ROOT / "images" / "icon-512.png") as icon:
+        mark = icon.convert("RGBA").resize((150, 150))
+    card.paste(mark, (110, 240), mark)
+    card.save(path, quality=84, optimize=True, progressive=True)
+    return {"src": path.name, "width": 1200, "height": 630}
+
+
+def casts(folder: Path) -> dict[str, list[str]]:
+    """Who each motif shows, from the list's `motifs.yaml`, by motif id: public names as slugs; the band as its members."""
+    import yaml  # noqa: PLC0415
+
+    listed = folder / "motifs.yaml"
+    if not listed.is_file():
+        return {}
+    raw = yaml.safe_load(listed.read_text(encoding="utf-8"))
+    motifs = raw.get("motifs") if isinstance(raw, dict) else raw
+    found = {}
+    for motif in motifs or []:
+        names = motif.get("shown") or [motif.get("title") if motif.get("kind") == "heinzel" else motif.get("signer")]
+        found[str(motif.get("id"))] = [str(n).lower().replace(" ", "-") for n in names if n]
+    band = found.get("lh-band", [])
+    return {k: list(dict.fromkeys(x for n in v for x in (band if n == "latent-heinzels" else [n]))) for k, v in found.items()}
+
+
 def published() -> tuple[set[str], set[str]]:
     """The Shorts (`series/n`) and article slugs the site shows: a product of anything else would give a draft away."""
     series = json.loads((ROOT / "data" / "series.json").read_text(encoding="utf-8"))["series"]
@@ -102,8 +148,7 @@ def main() -> int:
     shorts, articles = published()
     delivery = yaml.safe_load((source.parent / "delivery.yaml").read_text(encoding="utf-8")) if shop.get("open") is True else {}
     if shop.get("open") is True:
-        from PIL import Image  # noqa: PLC0415
-
+        cast = casts(source.parent)
         for p in raw.get("products") or []:
             short = "" if p.get("article") or not p.get("series") else f"{p['series']}/{p.get('short')}"
             unseen = (short and short not in shorts) or (p.get("article") and p["article"] not in articles)
@@ -111,14 +156,13 @@ def main() -> int:
                 left.append(str(p.get("id")))
                 continue
             media.mkdir(parents=True, exist_ok=True)
-            with Image.open(io.BytesIO(picture_bytes(source, str(p.get("photo") or p["image"])))) as original:
-                cut = original.convert("RGBA")  # a new picture: the original's metadata stays behind
-                picture = Image.new("RGB", cut.size, PAPER)  # a cut-out figure lies on the site's paper, not on black
-                picture.paste(cut, mask=cut.getchannel("A"))
-                picture.thumbnail((SIDE, SIDE))
-                name = f"{p['id']}.jpg"
-                picture.save(media / name, quality=84, optimize=True, progressive=True)
-                size = picture.size
+            photos = p.get("photos") or [p.get("photo") or p["image"]]
+            shots = [
+                keep(picture_bytes(source, str(name)), media / f"{p['id']}{f'-{n}' if n > 1 else ''}.jpg")
+                for n, name in enumerate(photos, 1)
+            ]
+            if p.get("flat"):  # the flat design, for words that run round a mug
+                shots.append(keep(picture_bytes(source, str(p["flat"])), media / f"{p['id']}-flat.jpg") | {"flat": True})
             item = {k: p[k] for k in ("id", "product", "url")}
             if p.get("title"):
                 item["title"] = p["title"]
@@ -131,7 +175,14 @@ def main() -> int:
                 item["short"] = short
             if p.get("line"):
                 item |= {"line": p["line"], "signer": p["signer"]}
-            item["image"] = {"src": name, "width": size[0], "height": size[1]}
+            item["image"] = shots[0]
+            if shots[1:]:
+                item["gallery"] = shots[1:]
+            item["og"] = preview_card(media / str(shots[0]["src"]), media / f"{p['id']}-og.jpg")
+            if who := cast.get(str(p.get("motif"))):
+                item["heinzels"] = who
+            if p.get("tags"):
+                item["tags"] = [str(x) for x in p["tags"]]
             out.append(item)
     if not out:
         write({"version": 1, "open": False, "products": []})

@@ -48,7 +48,7 @@ DATA = ROOT / "data" / "shop.json"
 MEDIA = ROOT / "data" / "shop-media"
 VERSION = 1
 KINDS = ("mug", "print", "postcard", "tote", "notebook", "sticker", "tee", "sweatshirt")  # the order offered
-FIELDS = frozenset({"id", "product", "title", "url", "variants", "short", "article", "line", "signer", "image", "product_line"})
+FIELDS = frozenset({"id", "product", "title", "url", "variants", "short", "article", "line", "signer", "image", "product_line", "gallery", "og", "heinzels", "tags"})
 # The shop's product lines, in the order shown; names, the same in every language. The band's page links to its own.
 LINES = {"hard-felt": "Hard Felt", "latent-heinzels": "Latent Heinzels"}
 API = "https://storefront-api.fourthwall.com"
@@ -92,6 +92,10 @@ class Product:
     width: int
     height: int
     product_line: str = "hard-felt"
+    gallery: list[dict[str, Any]] = field(default_factory=list)  # further pictures: src, width, height, flat
+    og: str = ""  # the 1200 by 630 picture a shared link shows
+    heinzels: list[str] = field(default_factory=list)  # who it shows, as slugs
+    tags: list[str] = field(default_factory=list)
 
     @property
     def amount(self) -> float:
@@ -149,7 +153,13 @@ def product(obj: dict[str, Any], media: Path, where: str) -> Product:
     of = str(obj.get("product_line") or "hard-felt")
     if of not in LINES:
         raise ValueError(f"{where}: `product_line` is one of {', '.join(LINES)}")
-    return Product(pid, kind, title, url, variants, line, signer, short, article, src, *size, of)
+    gallery = obj.get("gallery") or []
+    og = str((obj.get("og") or {}).get("src", ""))
+    for name in [*(str(x.get("src", "")) for x in gallery), *([og] if og else [])]:
+        if Path(name).name != name or not (media / name).is_file():
+            raise ValueError(f"{where}: no picture {name!r} in {media.name}/")
+    heinzels, tags = [str(x) for x in obj.get("heinzels") or []], [str(x) for x in obj.get("tags") or []]
+    return Product(pid, kind, title, url, variants, line, signer, short, article, src, *size, of, gallery, og, heinzels, tags)
 
 
 @dataclass
@@ -418,7 +428,7 @@ def script(b: ModuleType) -> str:
 def shell(b: ModuleType, ctx: Any, head: Any, heading: str, intro: str, inner: str) -> str:
     """One shop page in the site's shell."""
     e = b.esc
-    lead = f'<p class="standfirst">{e(intro)}</p>' if intro else ""
+    lead = f'<p class="standfirst">{e(intro)}<span class="shop-credit">{e(ctx.t["shop_credit"])}</span></p>' if intro else ""
     body = f"""{b.masthead(ctx, head.rest, home=False, compact=True)}
 {basket_pill(b, ctx)}
 <main id="main">
@@ -441,16 +451,11 @@ def shop_page(b: ModuleType, ctx: Any) -> str:
     cards: dict[str, list[str]] = {line: [] for line in LINES}
     for items in groups():
         first = items[0]
-        more = ""
-        if first.short:
-            href, more = f'{b.prefix(ctx.lang)}/shorts/{first.short}/', ctx.t["shop_watch"]
-        elif first.article:
-            href, more = f'{b.prefix(ctx.lang)}/{first.article}/', ctx.t["shop_read"]
+        to = f"{b.prefix(ctx.lang)}/shop/{first.id}/"
         cards[first.product_line].append(f"""<li class="shop-card">
-      <img src="/images/shop/{first.src}" alt="{e(alt(ctx, first))}" width="{first.width}" height="{first.height}" loading="lazy" decoding="async">
-      {quote(b, first)}
+      <a class="shop-pic" href="{to}" data-shop="{first.id}" data-shop-at="shop"><img src="/images/shop/{first.src}" alt="{e(alt(ctx, first))}" width="{first.width}" height="{first.height}" loading="lazy" decoding="async"></a>
+      <a class="shop-words" href="{to}" tabindex="-1">{quote(b, first)}</a>
       {rows(b, ctx, items, "shop", pictures=True)}
-      {f'<p class="shop-from"><a href="{href}">{e(more)} →</a></p>' if more else ""}
     </li>""")
     named = bool(cards["latent-heinzels"])  # with one line only, no heading
     grids = "".join(
@@ -499,6 +504,80 @@ def shipping_line(ctx: Any, p: Product) -> str:
     return ctx.t["shop_shipping_line"].replace("{price}", cost(ctx, gross(euro(SHOP.shipping[p.kind][HOME_COUNTRY]))))
 
 
+def gallery(b: ModuleType, ctx: Any, p: Product) -> str:
+    """The thing from every side: a row of pictures to swipe or step through, thumbnails under it; a press on a
+    picture opens it full screen (shop.js)."""
+    e, t = b.esc, ctx.t
+    shots = [{"src": p.src, "width": p.width, "height": p.height}, *p.gallery]
+    slides, thumbs = [], []
+    for n, x in enumerate(shots):
+        words = f"{alt(ctx, p)} ({n + 1}/{len(shots)})" if n else alt(ctx, p)
+        lazy = ' loading="lazy"' if n else ""
+        flat = " is-flat" if x.get("flat") else ""
+        slides.append(
+            f'<a class="shop-slide{flat}" href="/images/shop/{x["src"]}" data-zoom="{n}"><img src="/images/shop/{x["src"]}" '
+            f'alt="{e(words)}" width="{x["width"]}" height="{x["height"]}" decoding="async"{lazy}></a>'
+        )
+        thumbs.append(
+            f'<button type="button" class="shop-thumb{flat}" data-go="{n}" aria-label="{e(t["shop_picture"])} {n + 1}"'
+            f'{" aria-current=" + chr(34) + "true" + chr(34) if not n else ""}><img src="/images/shop/{x["src"]}" alt="" '
+            f'width="{x["width"]}" height="{x["height"]}" loading="lazy" decoding="async"></button>'
+        )
+    strip = f'<div class="shop-thumbs shop-js" hidden>{"".join(thumbs)}</div>' if len(shots) > 1 else ""
+    return (
+        f'<div class="shop-gallery" data-gallery>'
+        f'<div class="shop-slides" tabindex="0">{"".join(slides)}</div>{strip}</div>'
+    )
+
+
+def topics(b: ModuleType, ctx: Any, p: Product) -> str:
+    """The product's tags that have a page, as the site's felt labels."""
+    known = [x for x in p.tags if x in ctx.tags]
+    return b.chips(ctx, known) if known else ""
+
+
+def person(slug: str) -> str:
+    """A Heinzel's public name from its slug."""
+    return slug.replace("-", " ").title()
+
+
+def related(b: ModuleType, ctx: Any, p: Product) -> str:
+    """What else to look at: the same words on other things, more from the same Heinzel, more of the same kind;
+    with none of the last two, more of the line. All from the data, so a new product joins by itself."""
+    e, t = b.esc, ctx.t
+    shown = {p.id}
+
+    def take(found: list[Product]) -> list[Product]:
+        out = [x for x in found if x.id not in shown]
+        shown.update(x.id for x in out)
+        return out
+
+    def block(title: str, items: list[Product]) -> str:
+        cards = "".join(
+            f'<li><a href="{b.prefix(ctx.lang)}/shop/{x.id}/" data-shop="{x.id}" data-shop-at="shop">'
+            f'<img src="/images/shop/{x.src}" alt="" width="{x.width}" height="{x.height}" loading="lazy" decoding="async">'
+            f'<span class="shop-rel-kind">{e(t[f"shop_{x.kind}"])}</span><span class="shop-rel-name" lang="en">{e(x.name)}</span>'
+            f'<span class="shop-price">{price_html(b, ctx, x)}</span></a></li>'
+            for x in items
+        )
+        return f'<section class="shop-related"><h2 class="frame-head">{e(title)}</h2><ul>{cards}</ul></section>'
+
+    out = []
+    if same := take([x for x in PRODUCTS if x.source == p.source]):
+        out.append(block(t["shop_also"], same))
+    mine = take([x for x in PRODUCTS if set(x.heinzels) & set(p.heinzels)])
+    if mine:
+        names = [person(x) for x in p.heinzels]
+        who = LINES["latent-heinzels"] if len(names) > 2 else t["shop_and"].join(names)
+        out.append(block(t["shop_more_from"].replace("{who}", who), mine))
+    kin = take([x for x in PRODUCTS if x.kind == p.kind])
+    if kin:
+        out.append(block(t[f"shop_more_{p.kind}"], kin))
+    if not mine and not kin and (line := take([x for x in PRODUCTS if x.product_line == p.product_line])):
+        out.append(block(t["shop_more_from"].replace("{who}", LINES[p.product_line]), line))
+    return "".join(out)
+
+
 def product_page(b: ModuleType, ctx: Any, p: Product) -> str:
     """/shop/<product>/: the thing, its total price, its sizes, into the basket."""
     e, t = b.esc, ctx.t
@@ -514,10 +593,6 @@ def product_page(b: ModuleType, ctx: Any, p: Product) -> str:
         f' data-shop="{p.id}" data-shop-at="shop">{e(t["shop_buy_now"])} · {e(v.name)} · {e(cost(ctx, gross(euro(v.price))))} ↗</a></li>'
         for v in p.variants
     )
-    others = [x for x in PRODUCTS if x.source == p.source and x.id != p.id]
-    also = ""
-    if others:
-        also = f'<h2 class="frame-head">{e(t["shop_also"])}</h2>{rows(b, ctx, others, "shop", pictures=True)}'
     more = ""
     if p.short:
         more = f'<p class="shop-from"><a href="{b.prefix(ctx.lang)}/shorts/{p.short}/">{e(t["shop_watch"])} →</a></p>'
@@ -525,7 +600,7 @@ def product_page(b: ModuleType, ctx: Any, p: Product) -> str:
         more = f'<p class="shop-from"><a href="{b.prefix(ctx.lang)}/{p.article}/">{e(t["shop_read"])} →</a></p>'
     inner = f"""{basket_link(b, ctx)}
   <div class="shop-item" data-product="{p.id}">
-    <img src="/images/shop/{p.src}" alt="{e(alt(ctx, p))}" width="{p.width}" height="{p.height}">
+    {gallery(b, ctx, p)}
     <div class="shop-offer">
       {quote(b, p)}
       <div class="shop-pricebox">
@@ -541,12 +616,13 @@ def product_page(b: ModuleType, ctx: Any, p: Product) -> str:
       <noscript><ul class="shop-direct">{direct}</ul></noscript>
       {safety(b, ctx, p.kind)}
       {more}
+      {topics(b, ctx, p)}
     </div>
   </div>
-  {also}
+  {related(b, ctx, p)}
   {terms(b, ctx)}
   {drawer(b, ctx)}
-  {strings(b, ctx, ("shop_about", "shop_tax_line", "shop_tax_other", "shop_tax_none", "shop_shipping_line", "shop_shipping_none", "shop_added", "shop_subtotal", "shop_qty", "shop_leaving"))}"""
+  {strings(b, ctx, ("shop_about", "shop_tax_line", "shop_tax_other", "shop_tax_none", "shop_shipping_line", "shop_shipping_none", "shop_added", "shop_subtotal", "shop_qty", "shop_close", "shop_leaving"))}"""
     heading = f"{kind}: {p.name}"
     meta = t["shop_product_meta" if p.line else "shop_figure_meta"]
     for key, value in (("{kind}", kind), ("{line}", p.line or p.name), ("{signer}", p.signer), ("{provider}", PROVIDER)):
@@ -656,4 +732,5 @@ def copy_media(b: ModuleType) -> None:
         return
     out.mkdir(parents=True)
     for p in PRODUCTS:
-        shutil.copyfile(MEDIA / p.src, out / p.src)
+        for name in [p.src, *(x["src"] for x in p.gallery), *([p.og] if p.og else [])]:
+            shutil.copyfile(MEDIA / name, out / name)

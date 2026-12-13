@@ -2050,3 +2050,45 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .shop-drawer-links a { display: inline-flex; align-items: center; min-height: 44px; }
 .shop-pay { padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
 .shop-pay p { margin: 4px 0; }
+
+/* The gallery: one picture at a time, swiped or stepped, thumbnails under it; full screen on a press. */
+.shop-gallery { min-width: 0; }
+.shop-slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; background: #f6f2e8; border: 1px solid var(--rule); }
+.shop-slides::-webkit-scrollbar, .shop-zoom-slides::-webkit-scrollbar { display: none; }
+.shop-slide { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 4 / 5; max-height: 72vh; display: block; cursor: zoom-in; }
+.shop-slide img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.shop-thumbs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.shop-thumbs[hidden] { display: none; }
+.shop-thumb { width: 52px; height: 60px; padding: 0; border: 1px solid var(--rule); border-radius: 3px; background: #f6f2e8; cursor: pointer; overflow: hidden; }
+.shop-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shop-thumb.is-flat img { object-fit: contain; }
+.shop-thumb[aria-current="true"] { border: 2px solid var(--ink); }
+.shop-zoom { box-sizing: border-box; width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; padding: 0; border: 0; background: #f6f2e8; }
+.shop-zoom-slides { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.shop-zoom-slide { flex: 0 0 100%; height: 100%; scroll-snap-align: start; overflow: auto; cursor: zoom-in; display: flex; }
+.shop-zoom-slide img { margin: auto; width: 100%; height: 100%; object-fit: contain; }
+.shop-zoom-slide.is-near { cursor: zoom-out; display: block; }
+.shop-zoom-slide.is-near img { width: 230%; height: auto; max-width: none; }
+.shop-zoom-close { position: fixed; z-index: 1; top: calc(10px + env(safe-area-inset-top)); right: 10px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: #171614; color: #f6f2e8; font: 400 1.7rem/1 var(--sans); cursor: pointer; }
+/* Every picture leads somewhere. */
+.shop-pic, .shop-words { display: block; color: inherit; text-decoration: none; }
+.shop-card .shop-pic img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; margin-bottom: 14px; }
+.shop-card > .shop-words { flex: 1; }
+.shop-row-pic { display: block; flex: none; }
+/* The head of the shop's pages: the credit on its own line, no word left alone. */
+.shop-page .post-title, .shop-page .standfirst, .shop-page .frame-head, .shop-rel-name, .shop-line { text-wrap: balance; }
+.shop-credit { display: block; margin-top: 4px; font-size: .82em; color: var(--muted); }
+/* The fields: their names above, everything flush left and of one width. */
+.shop-field label { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.shop-field label select, .shop-field label input { width: min(100%, 14rem); margin-left: 0; box-sizing: border-box; }
+/* What else to look at. */
+.shop-related { max-width: var(--stage); margin: 0 auto 28px; padding: 0 var(--gutter-r) 0 var(--gutter-l); }
+.shop-related ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 10rem), 1fr)); gap: 18px 12px; }
+.shop-related li { margin: 0; padding: 0; }
+.shop-related li::before { content: none; }
+.shop-related a { display: flex; flex-direction: column; gap: 2px; height: 100%; color: var(--ink); text-decoration: none; }
+.shop-related img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--rule); margin-bottom: 4px; }
+.shop-rel-kind { font: 600 .95rem/1.3 var(--sans); }
+.shop-rel-name { font: italic .95rem/1.3 var(--serif); }
+.shop-related .shop-price { text-align: left; }
+.shop-offer .chips { margin: 14px 0 0; justify-content: flex-start; }

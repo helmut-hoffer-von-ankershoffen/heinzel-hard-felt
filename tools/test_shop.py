@@ -71,6 +71,15 @@ def photos() -> None:
     raise AssertionError("another host's picture was taken")
 
 
+def gallery(page, base: str) -> None:
+    """A product page's pictures: a press opens one full screen, Escape comes back."""
+    page.goto(f"{base}/shop/fixture-sticker/")
+    page.locator("[data-zoom]").first.click()
+    assert page.locator("dialog.shop-zoom[open] img").count() >= 1
+    page.keyboard.press("Escape")
+    assert page.locator("dialog.shop-zoom[open]").count() == 0
+
+
 def grouped(tree: Path) -> None:
     """/shop/ shows the band's merch under its own name, after the blog's."""
     page = (tree / "shop" / "index.html").read_text(encoding="utf-8")
@@ -78,13 +87,11 @@ def grouped(tree: Path) -> None:
 
 
 def player(page, base: str, shots: Path | None) -> None:
-    """A Short with a product has the full-width button under its buttons; it opens that Short's products."""
+    """A Short with a product has the quiet pill beside its title; it opens that Short's products."""
     page.goto(f"{base}/shorts/pip-asks/1/")
     short = page.locator('article.short[data-key="pip-asks/1"]')
-    button, row = short.locator(".short-keep > summary"), short.locator(".short-actions")
-    assert button.inner_text().strip() == "Buy or gift this"
-    b, r = button.bounding_box(), row.bounding_box()
-    assert b["y"] >= r["y"] + r["height"] and b["width"] >= short.locator(".short-band").bounding_box()["width"] - 40, (b, r)
+    button = short.locator(".short-keep > summary")
+    assert button.is_visible() and button.get_attribute("aria-label") == "Buy or gift this"
     if shots:
         page.screenshot(path=str(shots / "player.png"))
     button.click()
@@ -193,6 +200,7 @@ def browse(tree: Path, token: str, shots: Path | None) -> None:
         assert page.locator("[data-empty]").is_visible()
         assert page.evaluate("localStorage.getItem('hardfelt-cart')") is None
         player(page, SITE, shots)
+        gallery(page, SITE)
         browser.close()
     assert not errors, errors
 

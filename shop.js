@@ -138,7 +138,11 @@
       save();
       draw();
     });
-    li.append(img, what, label, price, remove);
+    const pic = make("a", "shop-row-pic");
+    pic.href = what.href;
+    pic.tabIndex = -1;
+    pic.append(img);
+    li.append(pic, what, label, price, remove);
     return li;
   };
   const goods = () => {
@@ -156,7 +160,14 @@
     img.width = img.height = 72;
     const what = make("p", "", [it.name, it.variant].filter(Boolean).join(" · "));
     what.append(make("span", "shop-name", `${say.shop_qty}: ${n}`));
-    drawer.querySelector("[data-drawer-item]").replaceChildren(img, what);
+    const pic = make("a");
+    pic.href = location.pathname;
+    pic.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      drawer.close();
+    });
+    pic.append(img);
+    drawer.querySelector("[data-drawer-item]").replaceChildren(pic, what);
     drawer.querySelector("[data-drawer-sum]").textContent = fill("shop_subtotal", cost(goods()));
     drawer.showModal();
   };
@@ -234,7 +245,62 @@
     addEventListener("pageshow", () => { button.disabled = false; button.textContent = label; }, { once: true });
   };
 
+  // --- The gallery and its full screen --------------------------------------------------------------------------------
+  const gallery = document.querySelector("[data-gallery]");
+  const slideTo = (strip, n, how = "smooth") => strip.scrollTo({ left: n * strip.clientWidth, behavior: how });
+  const nearest = (strip) => Math.round(strip.scrollLeft / Math.max(strip.clientWidth, 1));
+  const keys = (strip) => (ev) => {
+    const step = { ArrowLeft: -1, ArrowRight: 1 }[ev.key];
+    if (!step) return;
+    ev.preventDefault();
+    slideTo(strip, Math.max(0, Math.min(strip.children.length - 1, nearest(strip) + step)));
+  };
+  const look = () => {
+    if (!gallery) return;
+    const strip = gallery.querySelector(".shop-slides");
+    const thumbs = [...gallery.querySelectorAll("[data-go]")];
+    let box = null;
+    let big = null;
+    const mark = (n) => thumbs.forEach((t, i) => (i === n ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current")));
+    strip.addEventListener("scroll", () => mark(nearest(strip)), { passive: true });
+    strip.addEventListener("keydown", keys(strip));
+    for (const thumb of thumbs) thumb.addEventListener("click", () => slideTo(strip, Number(thumb.dataset.go)));
+    const open = (n) => {
+      if (!box) {
+        box = make("dialog", "shop-zoom");
+        const close = make("button", "shop-zoom-close", "×");
+        close.type = "button";
+        close.setAttribute("aria-label", say.shop_close);
+        close.addEventListener("click", () => box.close());
+        big = make("div", "shop-zoom-slides");
+        for (const img of strip.querySelectorAll("img")) {
+          const slide = make("div", "shop-zoom-slide");
+          const copy = img.cloneNode();
+          copy.loading = "lazy";
+          slide.append(copy);
+          slide.addEventListener("click", () => slide.classList.toggle("is-near")); // a press looks closer
+          big.append(slide);
+        }
+        box.append(close, big);
+        box.addEventListener("keydown", keys(big));
+        box.addEventListener("close", () => slideTo(strip, nearest(big), "instant"));
+        document.body.append(box);
+      }
+      box.showModal();
+      for (const slide of big.children) slide.classList.remove("is-near");
+      slideTo(big, n, "instant");
+    };
+    for (const slide of strip.querySelectorAll("[data-zoom]")) {
+      slide.addEventListener("click", (ev) => {
+        if (!window.HTMLDialogElement) return;
+        ev.preventDefault();
+        open(Number(slide.dataset.zoom));
+      });
+    }
+  };
+
   const start = async () => {
+    look();
     count();
     if (!item && !cart) return;
     const res = await fetch("/shop/catalog.json");
