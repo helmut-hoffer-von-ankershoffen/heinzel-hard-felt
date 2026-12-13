@@ -751,6 +751,8 @@ def listen_wide(page: Page, base: str, say: Callable[[str], None]) -> None:
     page.keyboard.press("Escape")
     page.wait_for_selector("dialog.sheet:not([open])", state="attached")
     page.wait_for_function("() => document.activeElement.classList.contains('dk-main')")  # the focus is back
+    # The focus is back at once, the dialog's close event only a frame later: leave when the collapse is kept.
+    page.wait_for_function("() => JSON.parse(localStorage.getItem('hardfelt-listen') || '{}').o === 0")
     # Another page, whose own tag is what was playing: the strip is back at once, paused with the place.
     page.wait_for_function(f"() => {AUDIO}.currentTime > 2.3")
     page.goto(base + "/worry-or-sweep/", wait_until="load")
