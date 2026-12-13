@@ -1567,6 +1567,10 @@ BAR = """(mobile) => {
   if (document.documentElement.scrollHeight > innerHeight + 400) {
     if (short ? top >= 0 : top !== 0) out.push((short ? 'short window: the bar should scroll away, top ' : 'the bar left the top: ') + top);
   }
+  if (innerWidth >= 600 && !short && document.documentElement.scrollHeight > innerHeight + 400) { // the sections stay too
+    const nav = document.querySelector('.sitebar').getBoundingClientRect();
+    if (Math.abs(nav.top - bar.getBoundingClientRect().bottom) > 1.5) out.push('the sections do not stay under the top bar: ' + Math.round(nav.top));
+  }
   if (innerWidth < 600 && innerHeight > 520 && bar.getBoundingClientRect().height < 43.5) out.push('the stuck navigation is under 44px: ' + bar.getBoundingClientRect().height);
   if (innerWidth >= 360 && innerWidth < 600 && innerHeight > 520) {
     const home = document.querySelector('.nav-home'), nav = document.querySelector('.sitenav');
@@ -1698,7 +1702,7 @@ def bar_sweep(pw: Playwright, base: str, urls: list[str]) -> int:
                         page.wait_for_timeout(60)
                         got = page.evaluate(
                             "() => { const id = location.hash.slice(1); const e = id && document.getElementById(id);"
-                            " const bar = document.querySelector(innerWidth < 600 ? '.sitebar' : '.topbar-tools'); const b = bar.getBoundingClientRect();"
+                            " const bar = document.querySelector(innerHeight > 520 ? '.sitebar' : '.topbar-tools'); const b = bar.getBoundingClientRect();"
                             " return [e ? e.getBoundingClientRect().top : null, b.bottom,"
                             " getComputedStyle(bar).position]; }"
                         )
