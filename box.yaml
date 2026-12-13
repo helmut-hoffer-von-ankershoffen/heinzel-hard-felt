@@ -394,5 +394,71 @@
     ]
    ]
   }
+ },
+ {
+  "date": "2026-12-12",
+  "articles": 8,
+  "model_ids": {
+   "precision": "claude-fable-5-2",
+   "recall": "claude-haiku-5-5"
+  },
+  "lines": {
+   "en": [
+    [
+     "Precision",
+     "Eight published, six held, and an average of 6.9 rounds of rewriting per article: the blog is self-driving in the sense that it circles the block seven times before it parks."
+    ],
+    [
+     "Recall",
+     "Eight published, six held back, and four of those six ran the full ten rounds before failing: the blog has learned to write for the checker, and I am the checker it knows best."
+    ],
+    [
+     "Precision",
+     "It is improving, I admit: the newest piece cleared in 2 rounds, right after that day's first attempt spent 10 rounds failing. And on 10 December my seat was briefly given to another model, which scored 32. I counted. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "Acht veröffentlicht, sechs zurückgehalten und im Schnitt 6,9 Runden Umschreiben pro Artikel: Der Blog fährt selbst, und zwar so, dass er siebenmal um den Block kreist, bevor er einparkt."
+    ],
+    [
+     "Recall",
+     "Acht veröffentlicht, sechs zurückgehalten, und vier von den sechs liefen die vollen zehn Runden, bevor sie durchfielen: Der Blog hat gelernt, für den Prüfer zu schreiben, und ich bin der Prüfer, den er am besten kennt."
+    ],
+    [
+     "Precision",
+     "Er wird besser, das gebe ich zu: Der neueste Artikel kam in 2 Runden durch, gleich nachdem der erste Versuch desselben Tages 10 Runden lang durchgefallen war. Und am 10. Dezember saß kurz ein anderes Modell auf meinem Platz und vergab 32. Ich habe mitgezählt. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "Huit publiés, six retenus, et en moyenne 6,9 tours de réécriture par article : le blog se conduit tout seul, au sens où il fait sept fois le tour du pâté de maisons avant de se garer."
+    ],
+    [
+     "Recall",
+     "Huit publiés, six retenus, et quatre de ces six ont fait les dix tours complets avant d'échouer : le blog a appris à écrire pour le contrôleur, et je suis le contrôleur qu'il connaît le mieux."
+    ],
+    [
+     "Precision",
+     "Il progresse, je l'admets : le dernier article est passé en 2 tours, juste après que la première tentative du même jour a échoué pendant 10 tours. Et le 10 décembre, mon siège a été prêté un instant à un autre modèle, qui a mis 32. J'ai compté. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "八篇发表，六篇被扣下，平均每篇改写6.9轮：这个博客确实是自动驾驶，意思是它要绕着街区转七圈才肯停车。"
+    ],
+    [
+     "Recall",
+     "八篇发表，六篇被扣下，这六篇里有四篇跑满了十轮才落选：这个博客学会了为检查员写作，而我就是它最熟悉的那个检查员。"
+    ],
+    [
+     "Precision",
+     "它在进步，我承认：最新这篇2轮就过了，而同一天的第一次尝试刚刚花了10轮去落选。还有，12月10日我的座位被临时让给了另一个模型，它打了32分。我数过了。（两位都笑了。）"
+    ]
+   ]
+  }
  }
 ]
