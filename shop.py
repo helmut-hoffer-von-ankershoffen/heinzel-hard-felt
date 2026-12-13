@@ -327,18 +327,38 @@ def alt(ctx: Any, p: Product) -> str:
     return ctx.t["shop_alt"].replace("{kind}", ctx.t[f"shop_{p.kind}"]).replace("{line}", p.line)
 
 
-def quote(b: ModuleType, p: Product, signer: str = "", *, signed: bool = True) -> str:
+def talk(line: str) -> list[tuple[str, str]]:
+    """A talk's lines as (speaker, words), in the order they are said; empty for words of one voice."""
+    said = re.split(r"\s+(?=[A-Z][a-z]+: )", line)
+    if len(said) < 2 or not all(re.match(r"[A-Z][a-z]+: ", x) for x in said):
+        return []
+    return [(who, what) for who, _, what in (x.partition(": ") for x in said)]
+
+
+def cast(p: Product) -> list[str]:
+    """Who is on the thing, in the order they first speak; the signature's order is not the talk's."""
+    order = [who.lower() for who, _ in talk(p.line)]
+    return sorted(p.heinzels, key=lambda who: order.index(who) if who in order else len(order))
+
+
+def quote(b: ModuleType, p: Product, signer: str = "", *, signed: bool = True, faced: bool = False) -> str:
     """The words on the thing, signed; the name of a thing without words. English, as printed. `signer`, when given,
     is the signature already marked up."""
     if not p.line:
         return f'<p class="shop-line" lang="en">{b.esc(p.title)}</p>'
     words = b.esc(p.line)
-    said = re.split(r"\s+(?=[A-Z][a-z]+: )", p.line)
-    if len(said) > 1 and all(re.match(r"[A-Z][a-z]+: ", x) for x in said):  # a talk: one line per speaker
-        parts = (x.partition(": ") for x in said)
-        words = "".join(f'<span class="shop-say"><b>{b.esc(who)}:</b> {b.esc(what)}</span> ' for who, _, what in parts)
+    mark = ""
+    if said := talk(p.line):  # a talk: one line per speaker, `faced` with that speaker's face beside it
+        rows = []
+        for who, what in said:
+            row = f"<b>{b.esc(who)}:</b> {b.esc(what)}"
+            if faced:
+                row = f"{face(b, who.lower(), 36)}<span>{row}</span>"
+            rows.append(f'<span class="shop-say">{row}</span> ')
+        words = "".join(rows)
+        mark = " is-faced" if faced else ""
     foot = f"<footer>{signer or b.esc(p.signer)}</footer>" if signed else ""
-    return f'<blockquote class="shop-line" lang="en"><p>{words}</p>{foot}</blockquote>'
+    return f'<blockquote class="shop-line{mark}" lang="en"><p>{words}</p>{foot}</blockquote>'
 
 
 def rows(b: ModuleType, ctx: Any, items: list[Product], at: str, *, pictures: bool, plain: bool = False) -> str:
@@ -580,7 +600,7 @@ def shop_page(b: ModuleType, ctx: Any) -> str:
         to = f"{b.prefix(ctx.lang)}/shop/{first.id}/"
         held = e(json.dumps({x.id: filed(x) for x in items}))
         # A thing without words is named by its picture and its row: the name stays as the picture's own text.
-        words = f'<a class="shop-words" href="{to}" tabindex="-1">{faces(b, items)}{quote(b, first)}</a>' if first.line else ""
+        words = f'<a class="shop-words" href="{to}" tabindex="-1">{faces(b, items)}{quote(b, first, faced=True)}</a>' if first.line else ""
         # The first card of each line carries its name: the anchor the chips and the band's site link to.
         anchor = "" if first.product_line in anchored else f' id="{first.product_line}"'
         anchored.add(first.product_line)
@@ -720,7 +740,7 @@ def face(b: ModuleType, who: str, size: int = 64) -> str:
 
 def faces(b: ModuleType, items: list[Product]) -> str:
     """The faces beside a card's words, where the card leads with a thing that does not show them itself (a mug)."""
-    shown = [f for who in items[0].heinzels if (f := face(b, who, 44))] if items[0].kind == "mug" else []
+    shown = [f for who in items[0].heinzels if (f := face(b, who, 44))] if items[0].kind == "mug" and not talk(items[0].line) else []  # a talk has them line by line
     return f'<span class="shop-faces is-{min(len(shown), 4)}">{"".join(shown)}</span>' if shown else ""
 
 
@@ -729,7 +749,7 @@ def bios(b: ModuleType, ctx: Any, p: Product) -> str:
     page, the others in ctx.t's own."""
     e = b.esc
     out = []
-    for who in p.heinzels:
+    for who in cast(p):
         if who in b.AUTHORS:
             author = b.AUTHORS[who]
             name = str(author["name"])

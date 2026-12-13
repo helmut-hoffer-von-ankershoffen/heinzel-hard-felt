@@ -227,6 +227,33 @@ def browse(tree: Path, token: str, shots: Path | None) -> None:
     assert not errors, errors
 
 
+def talks() -> None:
+    """The published pages: in a talk every face is the speaker's, line by line, and who is on the thing is listed
+    in the order they speak; in all four languages."""
+    sys.path.insert(0, str(ROOT))
+    import re  # noqa: PLC0415
+
+    import shop  # noqa: PLC0415
+
+    listed = json.loads((ROOT / "data" / "shop.json").read_text(encoding="utf-8")).get("products") or []
+    cards = 0
+    for p in (p for p in listed if shop.talk(p.get("line", ""))):
+        order = [who.lower() for who, _ in shop.talk(p["line"])]
+        first = [who for who in dict.fromkeys(order) if who in p["heinzels"]]
+        for lang in ("", "de", "fr", "zh"):
+            grid = (ROOT / lang / "shop" / "index.html").read_text(encoding="utf-8")
+            for card in re.findall(rf'<a class="shop-words" href="[^"]*/shop/{p["id"]}/".*?</a>', grid, re.S):
+                said = re.findall(r'<span class="shop-say"><img [^>]*?/([a-z-]+)\.jpg[^>]*><span><b>(\w+):', card)
+                assert [f for f, _ in said] == [w.lower() for _, w in said] == order, (lang, p["id"], said)
+                assert 'class="shop-faces' not in card, (lang, p["id"])
+                cards += 1
+            page = (ROOT / lang / "shop" / p["id"] / "index.html").read_text(encoding="utf-8")
+            bios = re.search(r'<ul class="shop-bios[^"]*">.*?</ul>', page, re.S)
+            assert bios and re.findall(r'class="shop-face" src="[^"]*/([a-z-]+)\.jpg', bios[0]) == first, (lang, p["id"])
+    if any(shop.talk(p.get("line", "")) for p in listed):
+        assert cards, "a talk's card carries its speakers' faces"
+
+
 def main() -> int:
     """Build, then browse both ways."""
     parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
@@ -234,6 +261,7 @@ def main() -> int:
     args = parser.parse_args()
     photos()
     turns()
+    talks()
     with tempfile.TemporaryDirectory() as scratch:
         base = args.keep or Path(scratch)
         for token, name in (("ptkn_fixture", "api"), ("", "link")):
