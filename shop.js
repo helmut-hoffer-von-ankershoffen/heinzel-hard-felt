@@ -410,7 +410,9 @@
       watch = new IntersectionObserver(
         (entries) => {
           const e = entries[entries.length - 1];
-          bar.classList.toggle("is-docked", !e.isIntersecting && e.boundingClientRect.top < top && getComputedStyle(bar).position === "sticky");
+          const docked = !e.isIntersecting && e.boundingClientRect.top < top && getComputedStyle(bar).position === "sticky";
+          bar.classList.toggle("is-docked", docked);
+          document.documentElement.classList.toggle("shop-docked", docked);
         },
         { rootMargin: `-${top}px 0px 0px 0px`, threshold: 0 },
       );
