@@ -81,6 +81,12 @@ The entries come from the team's researched event files. **The daily routine add
    language at 320 to 1280 px and fails the same way; it warns on one item left alone in a wrapped row (`--quick` for the
    edit loop, `--shots DIR` for screenshots, never of the imprint). A full run also sweeps the player in Chromium
    and WebKit (see Listen; `playwright install webkit` once).
+   The same checks run split over processes and Macs with `--parallel` (`tools/layout_parallel.py`: this Mac and
+   the ssh hosts of `--hosts`, default pro, air and mini; a host that is loaded, unreachable or without the
+   browsers is left out; `--jobs local=3,pro=8` sets the processes). `--changed --parallel`
+   (`tools/layout_select.py`) checks only what the diff against `origin/main` can affect: the changed pages, and
+   for a style sheet or script the page types and sweeps its changed rules reach. It is for before a push; the full
+   `--parallel` run follows right after every push.
    Languages: `python3 tools/check_languages.py` fails (`file: [class] problem`, exit 1) when English, German,
    French and Chinese do not show the same structure, elements, state and information. Sources: the same keys in
    `i18n.json`, none empty, no sentence left in English; every per-language text in the data files, tags, `pages/`

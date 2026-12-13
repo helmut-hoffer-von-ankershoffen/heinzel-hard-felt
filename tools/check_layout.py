@@ -1,6 +1,9 @@
 """Check the built site's layout in headless Chromium: every page type, four languages, five widths, light and dark.
 
-Run after the build:  uv run --with playwright==1.65.2 python tools/check_layout.py
+Run after the build:  uv run --with playwright==1.65.2 python tools/check_layout.py --parallel
+Before a push:        ... tools/check_layout.py --changed --parallel   (only what the change can affect; the
+full run follows right after the push). --parallel splits the same checks over processes on this Mac and on the
+ssh hosts of --hosts (tools/layout_parallel.py); --changed picks them from the diff (tools/layout_select.py).
 Options: --quick (375 and 1280 px, light only), --shots DIR (a screenshot of each page, never of the imprint),
 --only PATH (one page, e.g. /de/), --lang de, --listen (only the player's sweep, below).
 
@@ -1039,7 +1042,7 @@ SHORT_VIEW = """(() => {
 LIFT = "() => getComputedStyle(document.documentElement).getPropertyValue('--vv-lift').trim()"
 
 
-def listen_foot(pw: Playwright, base: str, say: Callable[[str], None]) -> None:
+def listen_foot(pw: Playwright, base: str, say: Callable[[str], None], only: str | None = None) -> None:
     """The bar, the full player and the consent banner stay above the browser's own bars.
 
     On an iPhone in WebKit and a phone in Chromium: nothing fixed to the foot reaches below what the browser draws,
@@ -1048,6 +1051,8 @@ def listen_foot(pw: Playwright, base: str, say: Callable[[str], None]) -> None:
     at its bottom toolbar): everything is raised by those 37 px, and not while zoomed in or with a keyboard up.
     """
     for engine, device in (("webkit", "iPhone 15 Pro"), ("chromium", "Pixel 7")):
+        if only not in (None, engine):
+            continue
         browser = getattr(pw, engine).launch()
         for short in (False, True):
             where = f"foot {engine} {device}{', a short visual viewport' if short else ''}"
@@ -1102,7 +1107,7 @@ CC_LISTEN = {"": "Listen", "/de": "Anhören", "/fr": "Écouter", "/zh": "收听"
 CC_NAMES = {"": "Captions", "/de": "Untertitel", "/fr": "Sous-titres", "/zh": "字幕"}
 
 
-def listen_defaults(pw: Playwright, base: str, problems: list[str]) -> None:  # noqa: C901, PLR0915
+def listen_defaults(pw: Playwright, base: str, problems: list[str], only: int | None = None) -> None:  # noqa: C901, PLR0915
     """Fresh storage: the first play opens the full player with the captions running; collapsing and switching the
     captions off are remembered; the toggle is a CC badge named in the page's language, 44 px at least."""
     configs = [
@@ -1112,7 +1117,7 @@ def listen_defaults(pw: Playwright, base: str, problems: list[str]) -> None:  # 
         ("chromium", {"viewport": {"width": 390, "height": 844}, "has_touch": True, "is_mobile": True}, "/fr", "390 fr"),
         ("webkit", "iPhone 15 Pro", "", "iPhone 15 Pro"),
     ]
-    for engine, device, lang, name in configs:
+    for engine, device, lang, name in configs if only is None else configs[only : only + 1]:
         browser = getattr(pw, engine).launch()
         if device is None:
             ctx = browser.new_context(viewport={"width": 1280, "height": 900})
@@ -1224,7 +1229,7 @@ SAME_SHEET = """() => {
 SAME_KEPT = "() => { const k = JSON.parse(localStorage.getItem('hardfelt-listen') || '{}'); delete k.o; return k; }"
 
 
-def listen_same_place(pw: Playwright, base: str, problems: list[str]) -> None:  # noqa: C901, PLR0915
+def listen_same_place(pw: Playwright, base: str, problems: list[str], only: str | None = None) -> None:  # noqa: C901, PLR0915
     """One kept place shows as the same thing in the four languages and on every kind of page.
 
     The owner's case of 6 December 2026: a place kept as seconds into a file ({key, t: 742}) was "Corrections ·
@@ -1247,7 +1252,7 @@ def listen_same_place(pw: Playwright, base: str, problems: list[str]) -> None:  
         lengths = [int(p["seconds"][code]) for p in parts]  # type: ignore[call-overload]
         return [sum(lengths[:i]) / sum(lengths) * int(edition["seconds"][code]) for i in range(len(parts))]
 
-    for engine in ("chromium", "webkit"):
+    for engine in ("chromium", "webkit") if only is None else (only,):
         browser = getattr(pw, engine).launch()
         ctx = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
         page = ctx.new_page()
@@ -1372,12 +1377,19 @@ def listen_same_place(pw: Playwright, base: str, problems: list[str]) -> None:  
             browser.close()
 
 
-def listen_sweep(pw: Playwright, base: str) -> int:
-    """The player in Chromium and WebKit on a phone, light and dark, in every language, then wide and without JS."""
-    problems: list[str] = []
-    for engine in ("chromium", "webkit"):
+LISTEN_PARTS = (
+    [f"phone:{e}:{t}" for e in ("chromium", "webkit") for t in THEMES]
+    + ["wide", "nojs", "foot:webkit", "foot:chromium"]
+    + [f"defaults:{i}" for i in range(5)]
+    + ["same:chromium", "same:webkit"]
+)
+
+
+def listen_phones(pw: Playwright, base: str, problems: list[str], engines: tuple[str, ...], themes: tuple[str, ...]) -> None:
+    """The phone flows of the player, in the engines and themes given."""
+    for engine in engines:
         browser = getattr(pw, engine).launch()
-        for theme in THEMES:
+        for theme in themes:
             where = f"listen {engine} {theme}"
 
             def say(text: str, where: str = where) -> None:
@@ -1426,6 +1438,10 @@ def listen_sweep(pw: Playwright, base: str) -> int:
                 say(f"stuck at {stuck(error)}: {str(error).splitlines()[0][:200]}")
             ctx.close()
         browser.close()
+
+
+def listen_wide_all(pw: Playwright, base: str, problems: list[str]) -> None:
+    """The wide-screen flows of the player."""
     browser = pw.chromium.launch()
 
     def wide(text: str) -> None:
@@ -1445,6 +1461,12 @@ def listen_sweep(pw: Playwright, base: str) -> int:
     except PlaywrightError as error:
         wide(f"stuck at {stuck(error)}: {str(error).splitlines()[0][:200]}")
     ctx.close()
+    browser.close()
+
+
+def listen_nojs(pw: Playwright, base: str, problems: list[str]) -> None:
+    """Without JavaScript nothing of the player shows."""
+    browser = pw.chromium.launch()
     # Without JavaScript nothing offers to play: the triggers are in the page, hidden.
     ctx = browser.new_context(viewport={"width": 390, "height": 844}, java_script_enabled=False)
     page = ctx.new_page()
@@ -1454,12 +1476,29 @@ def listen_sweep(pw: Playwright, base: str) -> int:
             problems.append(f"listen without JavaScript: a control shows on {url}")
     ctx.close()
     browser.close()
-    listen_foot(pw, base, problems.append)
-    listen_defaults(pw, base, problems)
-    listen_same_place(pw, base, problems)
+
+
+def listen_sweep(pw: Playwright, base: str, parts: tuple[str, ...] = tuple(LISTEN_PARTS)) -> int:
+    """The player in Chromium and WebKit on a phone, light and dark, in every language, then wide and without JS."""
+    problems: list[str] = []
+    for part in parts:
+        kind, _, rest = part.partition(":")
+        if kind == "phone":
+            engine, theme = rest.split(":")
+            listen_phones(pw, base, problems, (engine,), (theme,))
+        elif kind == "wide":
+            listen_wide_all(pw, base, problems)
+        elif kind == "nojs":
+            listen_nojs(pw, base, problems)
+        elif kind == "foot":
+            listen_foot(pw, base, problems.append, rest)
+        elif kind == "defaults":
+            listen_defaults(pw, base, problems, int(rest))
+        elif kind == "same":
+            listen_same_place(pw, base, problems, rest)
     for problem in problems:
         sys.stdout.write(problem + "\n")
-    sys.stdout.write(f"listen: the player's sweep, {len(problems)} problems\n")
+    sys.stdout.write(f"listen: the player's sweep ({', '.join(parts)}), {len(problems)} problems\n")
     return len(problems)
 
 
@@ -1510,11 +1549,11 @@ FRONT_PROBE = r"""
 """
 
 
-def front_sweep(pw: Playwright, base: str) -> int:
+def front_sweep(pw: Playwright, base: str, langs: tuple[str, ...] = LANGS) -> int:
     """The front page's hero Listen tag and change list, the box band, the letters sentence, widths 320 to 1600."""
     problems: list[str] = []
     i18n = json.loads((ROOT / "i18n.json").read_text(encoding="utf-8"))
-    for lang, word in AI_WORD.items():
+    for lang, word in ((k, AI_WORD[k]) for k in langs):
         table = i18n[lang.strip("/") or "en"]
         for key in ("letters_empty", "letters_intro"):
             if word not in table[key]:
@@ -1524,7 +1563,7 @@ def front_sweep(pw: Playwright, base: str) -> int:
     page = ctx.new_page()
     page.set_default_timeout(15000)
     try:
-        for lang, word in AI_WORD.items():
+        for lang, word in ((k, AI_WORD[k]) for k in langs):
             for width in SWEEP_WIDTHS:
                 page.set_viewport_size({"width": width, "height": 900})
                 for path in ("/", "/precision-and-recall/"):
@@ -1667,13 +1706,19 @@ def newsletter_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:
 ANCHORS = ("/timeline/#2026-07", "/#main", "/#changed-when")
 
 
-def bar_sweep(pw: Playwright, base: str, urls: list[str]) -> int:
+BAR_VIEWPORTS = ((375, 812), (390, 844), (430, 932), (1280, 800), (844, 390))
+
+
+def bar_sweep(
+    pw: Playwright, base: str, urls: list[str], themes: tuple[str, ...] = THEMES,
+    viewports: tuple[tuple[int, int], ...] = BAR_VIEWPORTS, anchors: bool = True,
+) -> int:
     """The fixed top bar on every page at 390 and 1280 px, light and dark, and on a short window; returns problems."""
     errors = 0
     browser = pw.chromium.launch()
     try:
-        for theme in THEMES:
-            for width, height in ((375, 812), (390, 844), (430, 932), (1280, 800), (844, 390)):
+        for theme in themes:
+            for width, height in viewports:
                 ctx = browser.new_context(viewport={"width": width, "height": height}, has_touch=width < 700)
                 ctx.add_init_script(f"try {{ localStorage.setItem('hardfelt-theme', {json.dumps(theme)}) }} catch {{}}")
                 page = ctx.new_page()
@@ -1698,7 +1743,7 @@ def bar_sweep(pw: Playwright, base: str, urls: list[str]) -> int:
                         if page.evaluate("document.documentElement.scrollHeight") > height + 400 and (seen[1] != 0 if bare else (seen[0] != 0 or seen[1] <= 0)):
                             errors += 1
                             sys.stdout.write(f"{url} {width}x{height} {theme}: at the top of the page the language and theme tools are not what stays (tools {seen[0]}, navigation {seen[1]})\n")
-                for url in ANCHORS:
+                for url in ANCHORS if anchors else ():
                     for lang in LANGS:
                         if url.endswith('#main') and lang:
                             continue  # the page above main reflows after the jump there, bar or not (known, not the bar's)
@@ -1788,7 +1833,10 @@ DECLUTTER_PROBE = r"""
 DECLUTTER_PAGES = ("/", "/no-lock-named/", "/worry-or-sweep/", "/timeline/", "/listen/", "/about/")
 
 
-def declutter_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:  # noqa: C901, PLR0915
+DECLUTTER_PARTS = ("pages", "player", "voice", "part", "nav")
+
+
+def declutter_sweep(pw: Playwright, base: str, langs: tuple[str, ...], parts: tuple[str, ...] = DECLUTTER_PARTS) -> int:  # noqa: C901, PLR0915
     """The declutter design: one trigger per audio, said once, author first.
 
     Phone (Chromium, touch) and wide, fresh storage, every language: the probe above on each page type; the nav
@@ -1806,7 +1854,7 @@ def declutter_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:  
     try:
         for lang in langs:
             code = lang.strip("/") or "en"
-            for phone in (True, False):
+            for phone in (True, False) if "pages" in parts else ():
                 ctx = new(phone)
                 page = ctx.new_page()
                 page.set_default_timeout(15000)
@@ -1859,7 +1907,7 @@ def declutter_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:  
                         page.goto(f"{base}{lang}/", wait_until="load")
                 ctx.close()
             # The full player's collapse button clears the sheet's edges at 320, 375, 390, 430 and wide.
-            for width in (320, 375, 390, 430, 1280):
+            for width in (320, 375, 390, 430, 1280) if "player" in parts else ():
                 ctx = new(width < 700, width) if width < 700 else new(False)
                 page = ctx.new_page()
                 page.set_default_timeout(15000)
@@ -1872,58 +1920,61 @@ def declutter_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:  
                     if "collapse" in p:
                         problems.append(f"{lang}/ player {width}px: {p}")
                 ctx.close()
-            # The voice's model is named only on About and on Otto's own page, whatever the page.
-            ctx = new(True)
-            page = ctx.new_page()
-            for path in ("/precision-and-recall/", "/p-doom/", "/letters/", "/tags/"):  # /team/ now leads to About
-                page.goto(f"{base}{lang}{path}", wait_until="load")
-                if page.evaluate("/Qwen/.test(document.body.innerText)"):
-                    problems.append(f"{lang}{path}: the voice's model is named outside About and Otto's page")
-            ctx.close()
-            # A part's tag: the day's episode, near the part's start, the full player open, the captions on.
-            ctx = new(True)
-            page = ctx.new_page()
-            page.set_default_timeout(15000)
-            page.goto(f"{base}{lang}/", wait_until="load")
-            page.wait_for_selector("[data-listen-tag='timeline']:not([hidden])")
-            page.locator("[data-listen-tag='timeline'] .otto-tag").tap()
-            page.wait_for_function(PLAYING)
-            page.wait_for_selector("dialog.sheet[open]")
-            at = page.evaluate(f"[{AUDIO}.currentSrc, {AUDIO}.currentTime]")
-            if "episode=2026-12-05" not in at[0] or not TIMELINE_AT - 1 <= at[1] <= TIMELINE_AT + 12:
-                problems.append(f"{lang}/ part tag: not the episode near the part's start: {at}")
-            if page.locator(".cc-btn").get_attribute("aria-pressed") != "true":
-                problems.append(f"{lang}/ part tag: the captions are not on")
-            ctx.close()
-            # Phone nav: one line with Listen (nav_line_sweep has the rest); on the phone home the tag and the p(doom)
-            # chip share a row at 375 and 390, also with a 22 minute episode.
-            for width in (320, 375, 390, 600):
-                ctx = new(True, width)
+            if "voice" in parts:
+                # The voice's model is named only on About and on Otto's own page, whatever the page.
+                ctx = new(True)
+                page = ctx.new_page()
+                for path in ("/precision-and-recall/", "/p-doom/", "/letters/", "/tags/"):  # /team/ now leads to About
+                    page.goto(f"{base}{lang}{path}", wait_until="load")
+                    if page.evaluate("/Qwen/.test(document.body.innerText)"):
+                        problems.append(f"{lang}{path}: the voice's model is named outside About and Otto's page")
+                ctx.close()
+            if "part" in parts:
+                # A part's tag: the day's episode, near the part's start, the full player open, the captions on.
+                ctx = new(True)
                 page = ctx.new_page()
                 page.set_default_timeout(15000)
-                for path in DECLUTTER_PAGES[:5] if width == 320 else ("/",):
-                    page.goto(f"{base}{lang}{path}", wait_until="load")
-                    page.wait_for_selector(".dock:not([hidden])", state="attached")
-                    page.wait_for_timeout(200)
-                    info = page.evaluate("""() => { const as = [...document.querySelectorAll('nav.sitenav a')];
-                        const vis = as.filter(a => a.getBoundingClientRect().width > 0 && !a.classList.contains('nav-home'));
-                        const nav = document.querySelector('nav.sitenav');
-                        return {rows: new Set(vis.map(a => Math.round(a.getBoundingClientRect().top / 10))).size,
-                                listen: vis.some(a => (a.getAttribute('href') || '').endsWith('/listen/')),
-                                scrolls: Math.max(...vis.map(a => a.getBoundingClientRect().right)) > nav.getBoundingClientRect().right}; }""")
-                    where = f"{lang}{path} {width}"
-                    if info["rows"] != 1 or not info["listen"]:
-                        problems.append(f"{where}: the nav has {info['rows']} rows or lacks Listen")
-                    if width in (375, 390) and path == "/":
-                        same = page.evaluate("""() => { const t = document.querySelector('.hero-row .otto-tag'), c = document.querySelector('.hero-row > :not(.otto-slot)');
-                            if (!t || !c) return null; const m = t.querySelector('.otto-meta'); m.textContent = m.textContent.replace(/\\d+/, '22'); const a = t.getBoundingClientRect(), b = c.getBoundingClientRect();
-                            return Math.abs(a.top + a.height / 2 - (b.top + b.height / 2)) < 12; }""")
-                        if not same:
-                            problems.append(f"{where}: the tag and the p(doom) chip are not on one row ({same})")
-                    for p in page.evaluate(DECLUTTER_PROBE, [f"{lang}{path}", code, True]):
-                        if width == 320 and ("wraps" in p or "off the screen" in p):
-                            problems.append(f"{where}: {p}")
+                page.goto(f"{base}{lang}/", wait_until="load")
+                page.wait_for_selector("[data-listen-tag='timeline']:not([hidden])")
+                page.locator("[data-listen-tag='timeline'] .otto-tag").tap()
+                page.wait_for_function(PLAYING)
+                page.wait_for_selector("dialog.sheet[open]")
+                at = page.evaluate(f"[{AUDIO}.currentSrc, {AUDIO}.currentTime]")
+                if "episode=2026-12-05" not in at[0] or not TIMELINE_AT - 1 <= at[1] <= TIMELINE_AT + 12:
+                    problems.append(f"{lang}/ part tag: not the episode near the part's start: {at}")
+                if page.locator(".cc-btn").get_attribute("aria-pressed") != "true":
+                    problems.append(f"{lang}/ part tag: the captions are not on")
                 ctx.close()
+            if "nav" in parts:
+                # Phone nav: one line with Listen (nav_line_sweep has the rest); on the phone home the tag and the p(doom)
+                # chip share a row at 375 and 390, also with a 22 minute episode.
+                for width in (320, 375, 390, 600):
+                    ctx = new(True, width)
+                    page = ctx.new_page()
+                    page.set_default_timeout(15000)
+                    for path in DECLUTTER_PAGES[:5] if width == 320 else ("/",):
+                        page.goto(f"{base}{lang}{path}", wait_until="load")
+                        page.wait_for_selector(".dock:not([hidden])", state="attached")
+                        page.wait_for_timeout(200)
+                        info = page.evaluate("""() => { const as = [...document.querySelectorAll('nav.sitenav a')];
+                            const vis = as.filter(a => a.getBoundingClientRect().width > 0 && !a.classList.contains('nav-home'));
+                            const nav = document.querySelector('nav.sitenav');
+                            return {rows: new Set(vis.map(a => Math.round(a.getBoundingClientRect().top / 10))).size,
+                                    listen: vis.some(a => (a.getAttribute('href') || '').endsWith('/listen/')),
+                                    scrolls: Math.max(...vis.map(a => a.getBoundingClientRect().right)) > nav.getBoundingClientRect().right}; }""")
+                        where = f"{lang}{path} {width}"
+                        if info["rows"] != 1 or not info["listen"]:
+                            problems.append(f"{where}: the nav has {info['rows']} rows or lacks Listen")
+                        if width in (375, 390) and path == "/":
+                            same = page.evaluate("""() => { const t = document.querySelector('.hero-row .otto-tag'), c = document.querySelector('.hero-row > :not(.otto-slot)');
+                                if (!t || !c) return null; const m = t.querySelector('.otto-meta'); m.textContent = m.textContent.replace(/\\d+/, '22'); const a = t.getBoundingClientRect(), b = c.getBoundingClientRect();
+                                return Math.abs(a.top + a.height / 2 - (b.top + b.height / 2)) < 12; }""")
+                            if not same:
+                                problems.append(f"{where}: the tag and the p(doom) chip are not on one row ({same})")
+                        for p in page.evaluate(DECLUTTER_PROBE, [f"{lang}{path}", code, True]):
+                            if width == 320 and ("wraps" in p or "off the screen" in p):
+                                problems.append(f"{where}: {p}")
+                    ctx.close()
     except PlaywrightError as error:
         problems.append(f"declutter sweep stuck: {str(error).splitlines()[0][:200]}")
     browser.close()
@@ -1933,7 +1984,7 @@ def declutter_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:  
     return len(problems)
 
 
-def player_open(pw: Playwright, base: str) -> int:
+def player_open(pw: Playwright, base: str, only: int | None = None) -> int:
     """A phone's play opens the full player all the way: from a tag, a row and the bar's play button, on a fresh
     load and after an earlier collapse, in WebKit (iPhone 15 Pro) and Chromium at 390x844 and 375x667: the sheet fills
     90% of the height at least, the text is in view and scrolls inside it, the controls are pinned at the foot."""
@@ -1951,7 +2002,7 @@ def player_open(pw: Playwright, base: str) -> int:
       return {open: s.open, share: r.height / vh, bottom: r.bottom, vh, cc: cc && [cc.height, cc.top], play: play && [play.top, play.bottom],
         close: close && [close.top - r.top, r.right - close.right], scroll: cc ? s.querySelector('.cc-scroll').scrollHeight >= 0 : false};
     }"""
-    for engine, device, name in configs:
+    for engine, device, name in configs if only is None else configs[only : only + 1]:
         browser = getattr(pw, engine).launch()
         for how in ("hero tag", "bar play", "listen row"):
             ctx = browser.new_context(**device)
@@ -2035,7 +2086,7 @@ SHORTS_PROBE = """(el) => {
 }"""
 
 
-def shorts_sweep(pw: Playwright, base: str) -> int:
+def shorts_sweep(pw: Playwright, base: str, only: int | None = None) -> int:
     """The Shorts stream on an iPhone in WebKit and in Chromium, tall and short, a phone on its side and a desktop:
     for every Short, the band at its foot (words and buttons) never covers a word of the card (a film's first four
     fifths, a picture's whole height), nothing leaves the screen, no two buttons overlap, the head fits."""
@@ -2051,7 +2102,7 @@ def shorts_sweep(pw: Playwright, base: str) -> int:
         ("chromium", {"viewport": {"width": 1280, "height": 900}}, "1280x900"),
         ("chromium", {"viewport": {"width": 768, "height": 1024}}, "768x1024"),
     ]
-    for engine, device, name in configs:
+    for engine, device, name in configs if only is None else configs[only : only + 1]:
         browser = getattr(pw, engine).launch()
         ctx = browser.new_context(**device)
         page = ctx.new_page()
@@ -2144,7 +2195,10 @@ SETTLE = """(e) => new Promise((done) => { const f = (n) => n ? requestAnimation
   e.scrollIntoView({block: 'start'}); f(4); })"""
 
 
-def shorts_matrix(pw: Playwright, base: str) -> int:
+MATRIX_COMBOS = (("", False), ("", True), ("/de", True), ("/fr", True), ("/fr", False), ("/zh", True))
+
+
+def shorts_matrix(pw: Playwright, base: str, touches: tuple[bool, ...] = (True, False), combos: tuple[tuple[str, bool], ...] = MATRIX_COMBOS) -> int:
     """Shorts with and without a buy button, in every language, at every width and height: SHORT_BOXES. Phones (up to
     430 px wide, or on their side) are touch screens; the rest have a mouse, and so the two arrows."""
     problems: list[str] = []
@@ -2154,9 +2208,9 @@ def shorts_matrix(pw: Playwright, base: str) -> int:
     wanted = [k for k in ("snapshot/1", "attention/3", "pip-asks/1", "last-time/1") if k in have] or have[:3]
     sizes = [(w, h) for w in MATRIX_WIDTHS for h in MATRIX_HEIGHTS] + list(MATRIX_MORE)
     browser = pw.chromium.launch()
-    for touch in (True, False):
+    for touch in touches:
         mine = [(w, h) for w, h in sizes if (w <= 430 or (h < 400)) == touch]
-        for lang, answered in (("", False), ("", True), ("/de", True), ("/fr", True), ("/fr", False), ("/zh", True)):
+        for lang, answered in combos:
             ctx = browser.new_context(viewport={"width": 1280, "height": 900}, is_mobile=touch, has_touch=touch)
             if answered:
                 ctx.add_init_script("try { localStorage.setItem('hardfelt-analytics', 'decline') } catch {}")
@@ -2182,13 +2236,13 @@ def shorts_matrix(pw: Playwright, base: str) -> int:
     return len(problems)
 
 
-def nav_line_sweep(pw: Playwright, base: str) -> int:
+def nav_line_sweep(pw: Playwright, base: str, langs: tuple[str, ...] = LANGS) -> int:
     """The sections are ONE line at every width in the four languages, never a second row (the owner, 12 December
     2026), with the same gap between any two; it fits without scrolling down to 320px."""
     problems: list[str] = []
     browser = pw.chromium.launch()
     page = browser.new_page()
-    for lang in ("", "/de", "/fr", "/zh"):
+    for lang in langs:
         for width in (320, 360, 375, 390, 430, 500, 599, 600, 699, 700, 750, 900, 1000, 1280, 1440):
             page.set_viewport_size({"width": width, "height": 800})
             page.goto(f"{base}{lang}/about/", wait_until="load")
@@ -2244,6 +2298,134 @@ def serve() -> tuple[http.server.ThreadingHTTPServer, str]:
     return server, f"http://127.0.0.1:{server.server_address[1]}"
 
 
+def matrix_sweep(
+    pw: Playwright, base: str, urls: list[str], theme: str, width: int, shots: str | None = None
+) -> tuple[int, int, int]:
+    """Every page given at one width in one theme: views, errors, warnings."""
+    errors = warnings = 0
+    browser = pw.chromium.launch()
+    ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+    keep = f"localStorage.setItem('hardfelt-theme', {json.dumps(theme)})"
+    ctx.add_init_script(f"try {{ {keep} }} catch {{}}")
+    page = ctx.new_page()
+    page.set_viewport_size({"width": width, "height": 900})
+    for url in urls:
+        page.goto(base + url, wait_until="load")
+        for p in page.evaluate(PROBE):
+            warn = p["kind"].startswith("warn")
+            warnings += warn
+            errors += not warn
+            sys.stdout.write(f"{url} {width}px {theme}: {p['kind']}: {p['where']}\n")
+        if shots and "imprint" not in url:
+            Path(shots).mkdir(parents=True, exist_ok=True)
+            name = (url.strip("/").replace("/", "_") or "en") + f"-{width}-{theme}.png"
+            page.screenshot(path=str(Path(shots) / name), full_page=True)
+    ctx.close()
+    browser.close()
+    return len(urls), errors, warnings
+
+
+# Every check is a unit: a kind and plain (JSON) arguments, so that any process on any Mac can run it.
+RUNNERS: dict[str, Callable[..., object]] = {
+    "declutter": lambda pw, base, lang, part: declutter_sweep(pw, base, (lang,), (part,)),
+    "player_open": lambda pw, base, config: player_open(pw, base, config),
+    "listen": lambda pw, base, part: listen_sweep(pw, base, (part,)),
+    "front": lambda pw, base, lang: front_sweep(pw, base, (lang,)),
+    "shorts": lambda pw, base, config: shorts_sweep(pw, base, config),
+    "shorts_matrix": lambda pw, base, touch, combo: shorts_matrix(pw, base, (touch,), (MATRIX_COMBOS[combo],)),
+    "nav": lambda pw, base, lang: nav_line_sweep(pw, base, (lang,)),
+    "bar": lambda pw, base, urls, theme, viewport, anchors: bar_sweep(pw, base, urls, (theme,), (tuple(viewport),), anchors),
+    "order": lambda pw, base, lang: order_sweep(pw, base, (lang,)),
+    "newsletter": lambda pw, base, lang: newsletter_sweep(pw, base, (lang,)),
+    "own_piece": lambda pw, base: own_piece_sweep(pw, base),
+    "voice_model": lambda pw, base: voice_model_sweep(),
+    "usage": lambda pw, base, lang, theme: usage_sweep(pw, base, (lang,), (theme,))[1],
+    "matrix": lambda pw, base, urls, theme, width, shots: matrix_sweep(pw, base, urls, theme, width, shots),
+}
+
+
+def run_unit(pw: Playwright, base: str, unit: dict) -> tuple[int, int, int]:
+    """Run one unit: matrix page views, errors, warnings."""
+    got = RUNNERS[unit["kind"]](pw, base, **unit["args"])
+    return got if isinstance(got, tuple) else (0, int(got), 0)
+
+
+def unit(kind: str, **args: object) -> dict:
+    """A unit of work."""
+    return {"kind": kind, "args": args}
+
+
+def chunks(items: list[str], size: int) -> list[list[str]]:
+    """The list in pieces of a size."""
+    return [items[i : i + size] for i in range(0, len(items), size)]
+
+
+def bar_units(urls: list[str], themes: tuple[str, ...] = THEMES, viewports: tuple = BAR_VIEWPORTS) -> list[dict]:
+    """The top bar on the pages given, by theme and viewport; the anchors once for each."""
+    out = []
+    for theme in themes:
+        for viewport in viewports:
+            out += [
+                unit("bar", urls=part, theme=theme, viewport=list(viewport), anchors=number == 0)
+                for number, part in enumerate(chunks(urls, 40))
+            ]
+    return out
+
+
+def matrix_units(urls: list[str], widths: tuple[int, ...], themes: tuple[str, ...], shots: str | None = None) -> list[dict]:
+    """The pages given at the widths and themes given."""
+    return [
+        unit("matrix", urls=part, theme=theme, width=width, shots=shots)
+        for theme in themes
+        for width in widths
+        for part in chunks(urls, 30)
+    ]
+
+
+def all_urls(langs: tuple[str, ...]) -> list[str]:
+    """One page of every type in the languages given."""
+    return [f"{lang}{p}" for lang in langs for p in page_paths()]
+
+
+def shorts_units() -> list[dict]:
+    """The Shorts stream on every device, and the matrix of sizes."""
+    return [unit("shorts", config=i) for i in range(7)] + [
+        unit("shorts_matrix", touch=touch, combo=i) for touch in (True, False) for i in range(len(MATRIX_COMBOS))
+    ]
+
+
+def build_units(args: argparse.Namespace) -> list[dict]:
+    """The units of a run of everything (or of --quick, --only, --lang, --listen, --declutter)."""
+    widths = (375, 1280) if args.quick else WIDTHS
+    themes = ("light",) if args.quick else THEMES
+    langs = tuple(x for x in LANGS if args.lang is None or x == (f"/{args.lang}" if args.lang != "en" else ""))
+    urls = [args.only] if args.only else all_urls(langs)
+    urls += [] if args.only or args.lang else ["/404.html"]
+    declutter = [unit("declutter", lang=lang, part=part) for lang in langs for part in DECLUTTER_PARTS]
+    declutter += [unit("player_open", config=i) for i in range(3)]
+    if args.declutter:
+        return declutter
+    out: list[dict] = []
+    if not (args.only or args.listen or args.quick):
+        out += declutter
+    if not (args.only or args.lang or args.quick):
+        out += [unit("listen", part=part) for part in LISTEN_PARTS]
+    if not (args.only or args.listen or args.quick):
+        out += [unit("front", lang=lang) for lang in LANGS]
+    if not (args.only or args.listen):
+        out += shorts_units() + [unit("nav", lang=lang) for lang in LANGS]
+    if not args.listen:
+        out += bar_units(urls if not args.quick else urls[:12])
+        out += [unit("order", lang=lang) for lang in langs]
+        out += [unit("newsletter", lang=lang) for lang in langs]
+    if not (args.only or args.listen):
+        out += [unit("own_piece"), unit("voice_model")]
+        out += [unit("usage", lang=lang, theme=theme) for lang in langs for theme in themes]
+    if not args.listen:
+        out += matrix_units(urls, widths, themes, str(args.shots) if args.shots else None)
+    return out
+
+
 def main() -> int:
     """Check every page at every width in both themes; print the problems; 1 when there is one."""
     ap = argparse.ArgumentParser()
@@ -2253,62 +2435,45 @@ def main() -> int:
     ap.add_argument("--lang")
     ap.add_argument("--listen", action="store_true")
     ap.add_argument("--declutter", action="store_true", help="only the declutter sweep (one trigger per audio)")
+    ap.add_argument("--changed", nargs="?", const="origin/main", metavar="REF",
+                    help="only what the change against REF (default origin/main) can affect: for before a push")
+    ap.add_argument("--parallel", action="store_true", help="split the checks over processes here and on --hosts")
+    ap.add_argument("--hosts", default="pro,air,mini", help="ssh hosts that help with --parallel ('' for this Mac only)")
+    ap.add_argument("--jobs", help="processes per machine, e.g. 4 or local=3,pro=8 (default: by cores and load)")
+    ap.add_argument("--list", action="store_true", help="say what would run, run nothing")
+    ap.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     args = ap.parse_args()
-    widths = (375, 1280) if args.quick else WIDTHS
-    themes = ("light",) if args.quick else THEMES
-    langs = tuple(x for x in LANGS if args.lang is None or x == (f"/{args.lang}" if args.lang != "en" else ""))
-    urls = [args.only] if args.only else [f"{lang}{p}" for lang in langs for p in page_paths()]
-    urls += [] if args.only or args.lang else ["/404.html"]
+    import layout_parallel  # beside this file
+
+    me = sys.modules[__name__]
+    if args.worker:
+        return layout_parallel.work(me)
+    if args.changed:
+        import layout_select
+
+        units = layout_select.units(me, args.changed)
+    else:
+        units = build_units(args)
+    if args.list:
+        for u in units:
+            sys.stdout.write(json.dumps(u, ensure_ascii=False)[:200] + "\n")
+        sys.stdout.write(f"{len(units)} units\n")
+        return 0
+    if not units:
+        sys.stdout.write("layout: nothing in this change touches a page; nothing checked\n")
+        return 0
+    if args.parallel:
+        return layout_parallel.coordinate(me, units, args)
     server, base = serve()
-    errors = warnings = 0
+    views = errors = warnings = 0
     try:
         with sync_playwright() as pw:
-            if args.declutter:
-                errors += declutter_sweep(pw, base, langs) + player_open(pw, base)
-                return 1 if errors else 0
-            if not (args.only or args.listen or args.quick):
-                errors += declutter_sweep(pw, base, langs) + player_open(pw, base)
-            if not (args.only or args.lang or args.quick):
-                errors += listen_sweep(pw, base)
-            if not (args.only or args.listen or args.quick):
-                errors += front_sweep(pw, base)
-            if not (args.only or args.listen):
-                errors += shorts_sweep(pw, base) + shorts_matrix(pw, base) + nav_line_sweep(pw, base)
-            if not args.listen:
-                errors += bar_sweep(pw, base, urls if not args.quick else urls[:12])
-            if not args.listen:
-                errors += order_sweep(pw, base, langs)
-            if not args.listen:
-                errors += newsletter_sweep(pw, base, langs)
-            if not (args.only or args.listen):
-                errors += own_piece_sweep(pw, base) + voice_model_sweep()
-            if not (args.only or args.listen):
-                errors += usage_sweep(pw, base, langs, themes)[1]
-            browser = pw.chromium.launch()
-            for theme in themes if not args.listen else ():
-                ctx = browser.new_context(viewport={"width": 1280, "height": 900})
-                keep = f"localStorage.setItem('hardfelt-theme', {json.dumps(theme)})"
-                ctx.add_init_script(f"try {{ {keep} }} catch {{}}")
-                page = ctx.new_page()
-                for width in widths:
-                    page.set_viewport_size({"width": width, "height": 900})
-                    for url in urls:
-                        page.goto(base + url, wait_until="load")
-                        for p in page.evaluate(PROBE):
-                            warn = p["kind"].startswith("warn")
-                            warnings += warn
-                            errors += not warn
-                            sys.stdout.write(f"{url} {width}px {theme}: {p['kind']}: {p['where']}\n")
-                        if args.shots and "imprint" not in url:
-                            args.shots.mkdir(parents=True, exist_ok=True)
-                            name = (url.strip("/").replace("/", "_") or "en") + f"-{width}-{theme}.png"
-                            page.screenshot(path=str(args.shots / name), full_page=True)
-                ctx.close()
-            browser.close()
+            for u in units:
+                got = run_unit(pw, base, u)
+                views, errors, warnings = views + got[0], errors + got[1], warnings + got[2]
     finally:
         server.shutdown()
-    checked = 0 if args.listen else len(urls) * len(widths) * len(themes)
-    sys.stdout.write(f"layout: {checked} page views, {errors} problems, {warnings} warnings\n")
+    sys.stdout.write(f"layout: {views} page views, {errors} problems, {warnings} warnings\n")
     return 1 if errors else 0
 
 

@@ -44,3 +44,5 @@ jobs:
         run: python3 -m unittest tools/test_check_languages.py
       - name: Chart date labels never overlap
         run: python3 -m unittest tools/test_axis.py
+      - name: The layout check picks what a change can affect
+        run: python3 -m unittest tools/test_layout_select.py
