@@ -2305,10 +2305,17 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 }
 
 /* A sticker in the shop's head, leaning right: above the headline on narrow screens, beside it from 1100px. */
-.shop-badge { display: block; width: fit-content; max-width: 12.5rem; margin: 0 4px 16px auto; padding: 9px 14px 8px; font: 700 .72rem/1.35 var(--sans); letter-spacing: .08em; text-transform: uppercase; text-align: center; text-wrap: balance; transform: rotate(6deg); box-shadow: none; }
+.shop-badge { display: block; width: fit-content; max-width: 12.5rem; margin: 0 4px 34px auto; padding: 9px 14px 8px; font: 700 .72rem/1.35 var(--sans); letter-spacing: .08em; text-transform: uppercase; text-align: center; text-wrap: balance; transform: rotate(6deg); box-shadow: none; }
 .shop-badge:hover { transform: rotate(3deg) scale(1.04); }
 .shop-head .shop-badge:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 @media (min-width: 1100px) {
   .shop-page .post-head.shop-head { position: relative; }
   .shop-badge { position: absolute; top: -6px; right: -5rem; max-width: 10.5rem; margin: 0; }
+}
+/* The badge wiggles like the basket button, a beat after it, and harder under the pointer. */
+@keyframes badge-hint { 0%, 14%, 100% { transform: rotate(6deg); } 2.5% { transform: translateY(-6px) rotate(6deg) scale(1.1); } 4.5% { transform: rotate(-4deg) scale(1.1); } 6.5% { transform: rotate(13deg) scale(1.1); } 8.5% { transform: rotate(0deg) scale(1.07); } 10.5% { transform: rotate(10deg) scale(1.04); } 12% { transform: translateY(-3px) rotate(6deg); } }
+@keyframes badge-hover { 0%, 100% { transform: rotate(6deg) scale(1.12); } 25% { transform: rotate(-4deg) scale(1.14); } 75% { transform: rotate(13deg) scale(1.14); } }
+@media (prefers-reduced-motion: no-preference) {
+  .shop-badge { animation: badge-hint 8s ease-in-out 1.6s infinite; }
+  .shop-badge:hover { animation: badge-hover .6s ease-in-out infinite; }
 }
