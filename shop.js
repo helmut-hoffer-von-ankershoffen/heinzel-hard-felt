@@ -372,11 +372,6 @@
         for (const el of card.querySelectorAll("[data-p]")) el.hidden = !ids.has(el.dataset.p);
         card.hidden = !card.querySelector(".shop-rows li:not([hidden])");
       }
-      for (const grid of document.querySelectorAll(".shop-grid")) {
-        grid.hidden = !grid.querySelector(".shop-card:not([hidden])");
-        const head = grid.previousElementSibling;
-        if (head && head.classList.contains("shop-product-line")) head.hidden = grid.hidden;
-      }
       document.querySelector("[data-none]").hidden = cards.some((c) => !c.hidden);
       clear.hidden = !tags.length;
       for (const select of selects) {

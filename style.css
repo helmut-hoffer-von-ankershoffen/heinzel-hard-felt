@@ -2057,7 +2057,7 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .shop-head-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 24px; margin: -12px 0 16px; font: 600 .85rem var(--sans); }
 .shop-jump { display: flex; gap: 8px; align-items: center; margin: 0; }
 .shop-jump a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); }
-.shop-product-line { max-width: var(--stage); padding: 0 var(--gutter-r) 0 var(--gutter-l); scroll-margin-top: calc(var(--topbar-h) + 64px); }
+.shop-card[id] { scroll-margin-top: calc(var(--topbar-h) + 64px); }
 /* Share: a quiet word; the menu is the articles'. */
 .shop-share { display: inline-block; margin: 0; }
 .shop-share > summary { justify-content: center; width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); }
@@ -2238,7 +2238,7 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .shop-filter button[hidden] { display: none; }
 .shop-bar .shop-share ul { left: auto; right: 0; transform: none; }
 .shop-none { text-align: center; margin: 24px 0; }
-.shop-none[hidden], .shop-card[hidden], .shop-grid[hidden], .shop-product-line[hidden], .shop-rows li[hidden], .shop-shot[hidden] { display: none !important; }
+.shop-none[hidden], .shop-card[hidden], .shop-grid[hidden], .shop-rows li[hidden], .shop-shot[hidden] { display: none !important; }
 /* A card's pictures: one at a time, a swipe or an arrow to the next, dots under them. */
 .shop-carousel { position: relative; margin-bottom: 12px; }
 .shop-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; background: #f6f2e8; }
@@ -2265,13 +2265,17 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 /* Our own chevron in the pills, clear of the rounded edge. */
 .shop-filter select { appearance: none; -webkit-appearance: none; padding: 0 24px 0 14px; background: linear-gradient(45deg, transparent 50%, currentColor 50%) right 14px center / 5px 5px no-repeat, linear-gradient(135deg, currentColor 50%, transparent 50%) right 9px center / 5px 5px no-repeat, var(--paper); }
 .shop-filter select.is-set { background-color: var(--ink); }
-/* A phone: the three choices have the line to themselves, clear and share stand under them. */
+/* A phone: the three choices and the share sign in one line; "show everything" under it once something is chosen. */
 @media (max-width: 599px) {
-  .shop-bar { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0 6px; }
+  .shop-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 36px; gap: 0 5px; }
   .shop-filter:not([hidden]) { display: contents; }
-  .shop-filter select { grid-column: span 2; width: 100%; font-size: .76rem; padding: 0 17px 0 10px; background-position: right 10px center, right 5px center, 0 0; }
-  .shop-filter button { grid-column: 1 / span 4; justify-self: end; width: auto; min-height: 44px; padding: 0 8px; font: 600 .85rem var(--sans); }
+  .shop-filter select { width: 100%; font-size: .76rem; padding: 0 17px 0 10px; background-position: right 10px center, right 5px center, 0 0; }
+  .shop-bar .shop-share { grid-column: 4; grid-row: 1; justify-self: center; }
+  .shop-bar .shop-share > summary { width: 36px; }
+  .shop-filter button { grid-column: 1 / -1; grid-row: 2; justify-self: center; width: auto; min-height: 40px; padding: 0 8px; font: 600 .82rem var(--sans); }
   .shop-filter button::after { content: " " attr(title); }
-  .shop-bar .shop-share { grid-column: 1 / -1; justify-self: center; }
-  .shop-bar:has(button[type=reset]:not([hidden])) .shop-share { grid-column: 5 / -1; justify-self: start; }
 }
+/* The head, the choices and the things stand close together. */
+.shop-page .post-head.shop-head { margin-bottom: 14px; }
+.shop-head .standfirst { margin-bottom: 0; }
+.shop-bar { margin: 0 auto 12px; }

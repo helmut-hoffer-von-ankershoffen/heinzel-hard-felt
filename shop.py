@@ -557,15 +557,14 @@ def shop_page(b: ModuleType, ctx: Any) -> str:
       {words}
       {rows(b, ctx, items, "shop", pictures=True, plain=True)}
     </li>""")
-    named = bool(cards["latent-heinzels"])  # with one line only, no heading
-    grids = "".join(
-        (f'<h2 class="frame-head shop-product-line" id="{line}">{LINES[line]}</h2>' if named else "")
-        + f'<ul class="shop-grid">{"".join(own)}</ul>'
-        for line, own in cards.items()
-        if own
-    )
+    # One gallery, the filters do the grouping; each line's first card carries its name as the anchor the chips and
+    # the band's site link to.
+    for line, own in cards.items():
+        if own:
+            own[0] = own[0].replace('<li class="shop-card"', f'<li class="shop-card" id="{line}"', 1)
+    grid = f'<ul class="shop-grid">{"".join(card for own in cards.values() for card in own)}</ul>'
     inner = f"""{filter_bar(b, ctx)}
-  {grids}
+  {grid}
   {note(b, ctx)}"""
     headline = ctx.t["shop_heading"].rstrip(".。")
     title = headline if seo.width(f"{headline} {b.SEP} {b.TITLE}") <= seo.TITLE_MAX else ctx.t["shop_title"]
