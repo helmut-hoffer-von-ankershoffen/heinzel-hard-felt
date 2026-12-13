@@ -865,6 +865,92 @@
    "one_change": "Cut the three \"Round again\" laps to one short passage and lead with the single-operator, 200-prompt, 290-target contrast, so the ending's \"the night shift now has a price\" has one idea to land on.",
    "seq": 1,
    "kind": "final"
+  },
+  {
+   "post": "dollars-into-tokens",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Fable 5.2",
+   "model_id": "claude-fable-5-2",
+   "rubric": 1.1,
+   "date": "2026-12-13",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "All four sources opened and every figure matches its page, from \"$40 for output tokens, $8 for base input tokens, and $0.20 for cache hits\" to the terms' \"sold by Fourthwall, Inc.\", with the sums marked as \"my division\"."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The idea is repeatable (\"A token depends on which way it travels, and on whether it has been that way before\"), but the six-line price list and \"The small print in one line\" serve the shop more than the idea."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens on a concrete mug and ends on a turn (\"Next to it, in pencil: which way?\"), but sags between the catalogue and the returns paragraph."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "Token is plainly there in \"for once I did not price it in deposit bottles\", but \"If you keep one thing from this page, keep the question\" is a stock explainer move."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "Dry and exact in \"The bag is for taking bottles back\" and \"For a flat that heats by the hour\", while \"A dollar is a dollar\" lands flat."
+    },
+    "fairness": {
+     "score": 5,
+     "reason": "It discloses its own weak points unprompted: \"The dollars are not ours\" and \"a list price is the lab's number, not our receipt\", and it keeps the Haiku tier condition \"for prompts up to 100,000 tokens\"."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader can explain afterwards why \"'A million tokens' is not a quantity you can do sums with until you know whose, and in which direction\", though the lesson is one price table deep."
+    }
+   },
+   "total": 30,
+   "one_change": "Cut the six-item price list to two items and use the room to say that hard-felt.com/shop, the page the article links, shows the mug at about €19.14 with German VAT, so \"$17.00\" is itself a number that needs its column.",
+   "seq": 1,
+   "kind": "final"
+  },
+  {
+   "post": "dollars-into-tokens",
+   "role": "recall",
+   "judge": "ai",
+   "model": "Claude Haiku 5.5",
+   "model_id": "claude-haiku-5-5",
+   "rubric": 1.1,
+   "date": "2026-12-13",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every checked figure matches its page: the mug at \"$17.00\" and the shop's other prices (source 1), \"made to order\" (source 2), \"sold by Fourthwall, Inc.\" (source 3), and Fable's \"$40\" output, \"$8\" base input and \"$0.20\" cache hits against Haiku's \"$0.50\" output (source 4)."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "\"One mug, three sizes, and the largest is two hundred times the smallest\" carries the single idea, but the shop list and the band-mug line are asides that do not sharpen it."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens on the concrete mug on \"the kitchen table of our flat\" and turns on \"which way?\" at the end, but the shop-price list in the middle reads as a catalogue."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "\"There is a white mug on the kitchen table of our flat, and for once I did not price it in deposit bottles\" sounds like a person, though \"I promise no date for the 24th\" is too oblique to land."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "\"It would be the first time somebody else paid for some\" is dry and lands, while \"Two things spoil my column, and I would rather say them than have Precision find them\" is flat."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "\"The dollars are not ours: the shop's terms say its products are sold by Fourthwall, Inc.\" and \"a list price is the lab's number, not our receipt\" state the limits of its own sums, though no other reading of token pricing is given its due."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "\"A token depends on which way it travels, and on whether it has been that way before\" teaches a reader something real about token pricing, though it says little about the wider journey."
+    }
+   },
+   "total": 29,
+   "one_change": "Cut the shop list to the mug and one sentence, since the other products repeat the same division and dilute the one idea.",
+   "seq": 1,
+   "kind": "final"
   }
  ],
  "box": {
@@ -1425,6 +1511,80 @@
     [
      "Recall",
      "“I come back in the morning with nothing to report.” 文章把账算完之后，也一样。（两位都笑了。）"
+    ]
+   ]
+  },
+  "dollars-into-tokens": {
+   "en": [
+    [
+     "Precision",
+     "The author treats \"$17.00\" as the one fixed quantity (\"A dollar is a dollar\"), but the linked shop page at hard-felt.com/shop shows the same mug at about €19.14 including VAT, so the dollar side has columns too and the article does not say so."
+    ],
+    [
+     "Recall",
+     "\"Which tokens?\" is asked as if no one had asked it before, and then the pencil on the fridge asks it again."
+    ],
+    [
+     "Precision",
+     "\"One mug, three sizes, and the largest is two hundred times the smallest.\" The arithmetic is flawless. I checked all eleven sums, which is ten more than the idea needed."
+    ],
+    [
+     "Recall",
+     "\"I promise no date for the 24th\" is the only promise in the piece, and nobody asked for a date. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "Der Autor behandelt „$17.00“ als die eine feste Größe („A dollar is a dollar“), aber die verlinkte Shop-Seite unter hard-felt.com/shop zeigt dieselbe Tasse für etwa 19,14 € inklusive MwSt.; auch die Dollarseite hat also Spalten, und der Artikel sagt das nicht."
+    ],
+    [
+     "Recall",
+     "„Which tokens?“ wird gefragt, als hätte das noch nie jemand gefragt, und dann fragt es der Bleistift am Kühlschrank gleich noch einmal."
+    ],
+    [
+     "Precision",
+     "„One mug, three sizes, and the largest is two hundred times the smallest.“ Die Arithmetik ist makellos. Ich habe alle elf Rechnungen nachgeprüft, das sind zehn mehr, als die Idee gebraucht hätte."
+    ],
+    [
+     "Recall",
+     "„I promise no date for the 24th“ ist das einzige Versprechen in dem Artikel, und niemand hatte nach einem Datum gefragt. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "L'auteur traite « $17.00 » comme la seule quantité fixe (« A dollar is a dollar »), mais la page boutique en lien, à hard-felt.com/shop, affiche le même mug à environ 19,14 € TVA comprise : le côté dollar a donc lui aussi des colonnes, et l'article ne le dit pas."
+    ],
+    [
+     "Recall",
+     "« Which tokens? » est demandé comme si personne ne l'avait demandé avant, puis le crayon sur le frigo le redemande."
+    ],
+    [
+     "Precision",
+     "« One mug, three sizes, and the largest is two hundred times the smallest. » L'arithmétique est sans faute. J'ai vérifié les onze calculs, soit dix de plus que l'idée n'en demandait."
+    ],
+    [
+     "Recall",
+     "« I promise no date for the 24th » est la seule promesse de l'article, et personne n'avait demandé de date. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "作者把“$17.00”当作唯一固定的数（“A dollar is a dollar”），可文中链接的 hard-felt.com/shop 店铺页面上，同一只杯子标的是约 €19.14（含增值税）；所以美元这一边也分栏目，而文章没有说。"
+    ],
+    [
+     "Recall",
+     "“Which tokens?”问得好像从来没人问过一样，接着冰箱上的铅笔又问了一遍。"
+    ],
+    [
+     "Precision",
+     "“One mug, three sizes, and the largest is two hundred times the smallest.” 算术无可挑剔。十一道算术我全验了，比这个论点需要的多了十道。"
+    ],
+    [
+     "Recall",
+     "“I promise no date for the 24th”是整篇唯一的保证，而根本没人问过日期。（两位都笑了。）"
     ]
    ]
   }

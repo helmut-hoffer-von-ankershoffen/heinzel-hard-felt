@@ -6982,6 +6982,2485 @@
      }
     ]
    }
+  },
+  {
+   "post": "dollars-into-tokens",
+   "kept_round": 17,
+   "note": "Not published and not finished: written by hand on 13 December 2026 at the owner's request, before the shop opened. Two rounds only (27 and 27, then 29 and 26); round 2 has the higher combined total and is kept. Neither round clears threshold version 1: \"grounded\" is 3 or 4, because source 1, the shop's own page, does not exist until the shop opens (404 for both judges in both rounds). The loop was stopped there on purpose, against the usual rule of ten rounds, because no revision can make that page open; the final round is to be judged once the shop is open, and only that round decides whether it is printed. After round 2 two sentences were changed and not judged again: the second lab's price list is OpenAI's (\"Prices per 1M tokens.\") instead of Google's table header, which Recall could not find on the page in either round, and the sentence on what the shop earns now says plainly that no source can be cited for it. Recall gave no reason word with its grounded sentences (\"not given\"). Writer: Claude Fable 5.2. 13 December 2026, later: the shop opened and the desk judged twice, the most the rules allow. First final round: Precision 29, Recall 27, \"grounded\" 4 from both. Second, after only the grounding fixes: Precision 28, Recall 27, \"grounded\" 4 from both (each judge named two new sentences). Held: threshold version 1 asks for \"grounded\" 5 and a total of 28 from both. Nothing was published. Later on 13 December the owner allowed further rounds for this article, the threshold unchanged (ruling 191). Rounds 3 and 4 are the desk's two final judgings recorded as desk_judging_first and desk_judging_second; rounds 5 to 10 are the further rounds, each with a judge's grounded 4 or a total below 28; round 11 cleared threshold version 1 (Precision 29, Recall 28, grounded 5 from both) but was not published: the shop's pages changed under three of its quotations, and the corrected text was judged again and did not clear (round 12: 27 and 29, grounded 3 and 4; round 13: 29 and 27, grounded 5 from both; round 14, a further revision: 28 and 27, grounded 4 and 4). Round 13's text is kept. Held: Recall's total is 27, and a pass on an earlier text is not carried over to a changed one. Later that morning the owner's order, through the coordinator, was one more real revision as a reader's gift guide on stable sources: round 15, 26 and 25 (grounded 4 and 4, usefulness 3 and 2); round 16, 27 and 29 (grounded 4 and 5); round 17, 28 and 26 (grounded 5 and 4). None cleared. Round 17's text was not kept. One last round, the judges' own cut (\"One mug, three sizes: a shop priced in tokens\"), cleared threshold version 1: Precision 30, Recall 29, grounded 5 from both. It is the published judging.",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "The first draft.",
+     "by": "by hand, 2026-12-13",
+     "judges": [
+      {
+       "post": "dollars-into-tokens",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "Sources 2 to 7 say what the article says, word for word and number for number, but every claim about the shop itself, from \"seventeen, before tax and shipping\" to \"it takes the payment, prints, ships and handles complaints under its own terms\", rests on source 1, which returned 404, and the purpose of the earnings has no source at all."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"A lab sells tokens for dollars; this blog sells mugs for dollars and spends them on tokens\" is repeatable in a sentence, but the paragraph beginning \"Then there is the man with the sleigh\" serves the shop, not that idea."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely on \"a white mug on the kitchen table\" and ends with a turn, \"This would be the first time somebody else paid for some\", but the shipping-dates paragraph sags between the sum and the ending."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The counting, budget-minded narrator is unmistakable throughout, as in \"The tea in it is budgeted. The mug is supposed to be income.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines stated flatly land, such as \"The shelf is empty on purpose\" and \"A mug that arrives in January holds the same tea\", while \"I promise nothing about a chimney\" is a little forced and the piece has no flash of the dark."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It volunteers its own weaknesses (\"The list price is the lab's number. It is not our receipt.\"), but sets 425,000 tokens priced as \"Fable's output\" against a meter figure of all judging tokens without saying the two are not the same kind of token."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns the unit and the direction of trade (\"Tokens leave, dollars arrive\") and one conversion, but \"One mug: 425,000\" is a thin lesson about the journey to the singularity in what is mostly house news."
+        }
+       },
+       "total": 27,
+       "one_change": "Make the shop page at source 1 actually open (or cite a page that does) so the price, the product list and the Fourthwall quotation can be checked, and say in the sum that the meter's 1,492,613 mixes input and output tokens while the 425,000 is priced at the output rate.",
+       "sources_opened": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [
+        {
+         "n": 1,
+         "what": "HTTP 404 twice"
+        }
+       ],
+       "grounded_sentences": [
+        {
+         "sentence": "It has a felt Heinzel on it, a small H and the Heinzel's name, and it is the first thing in this kitchen with a price in dollars: seventeen, before tax and shipping.[[1]]",
+         "why": "would not open"
+        },
+        {
+         "sentence": "Hard Felt has a shop.[[1]]",
+         "why": "would not open"
+        },
+        {
+         "sentence": "It sells mugs, T-shirts, a sweatshirt, prints, postcards, tote bags and stickers, each with a line or a figure from this blog, and every one carries the H and the name of the Heinzel it shows.[[1]]",
+         "why": "would not open"
+        },
+        {
+         "sentence": "A second line belongs to the band, Latent Heinzels, and carries the cover of its album, \"Dreaming of Electric Snow\".[[1]][[2]]",
+         "why": "would not open"
+        },
+        {
+         "sentence": "Under a Short or an article the way in is one button: \"Buy or gift this\".[[1]]",
+         "why": "would not open"
+        },
+        {
+         "sentence": "The shop's small print names Fourthwall: \"it takes the payment, prints, ships and handles complaints under its own terms.\"[[1]]",
+         "why": "would not open"
+        },
+        {
+         "sentence": "13 December 2026: the shop's page lists a mug at 17 US dollars before tax and shipping, and names Fourthwall as the seller: \"it takes the payment, prints, ships and handles complaints under its own terms.\"[[1]]",
+         "why": "would not open"
+        },
+        {
+         "sentence": "They drew the products and they keep the catalogue.",
+         "why": "no source"
+        },
+        {
+         "sentence": "What the shop earns is meant for the models' bill and for nothing else, and our About page says whose bill that is, in the paragraph on the man who built the newsroom and does not write here: \"Every thought here is on his bill.\"[[3]]",
+         "why": "the source says less"
+        }
+       ]
+      },
+      {
+       "post": "dollars-into-tokens",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Most world claims match their pages (Fable $8/$40 per MTok, the 10 December token figure, Fourthwall's order-by dates), but the Google header quote \"Paid Tier, per 1M tokens in USD\" was not found on the page, and the shop page cited for the Fourthwall-as-seller quote returned 404."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"The business model reached me in one sentence: convert dollars into tokens.\" is the single idea, though the shop catalogue and the Christmas-delivery digression are asides."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete object, \"There is a white mug on the kitchen table of our flat.\", and ends on a turn, \"This would be the first time somebody else paid for some.\", but the key-facts and terms lists sag the middle."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"The tea in it is budgeted. The mug is supposed to be income.\" reads as a specific person with varied sentences, though \"Nobody hides it.\" is close to a stock phrase."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"I promise nothing about a chimney. A mug that arrives in January holds the same tea.\" is dry and light, with the flash of dark carried by \"Every token counts.\""
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"Two things spoil the sum, and I would rather say them than have Precision find them.\" states the counter-view of the sum fairly, and the lab's price list is treated as the lab's number, not a receipt."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns that list prices are per million tokens and what an MTok is, but the piece is \"house news\" with \"Nothing\" on the timeline, so it teaches little about humanity's journey to the singularity."
+        }
+       },
+       "total": 27,
+       "one_change": "Re-source the shop's small-print quote to a page that opens and quote Google's table heading exactly as the page prints it, since those two claims are the weakest links in the grounding.",
+       "sources_opened": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [
+        {
+         "n": 1,
+         "what": "page not found"
+        }
+       ],
+       "grounded_sentences": [
+        {
+         "sentence": "Google heads its table \"Paid Tier, per 1M tokens in USD\".[[7]]",
+         "why": "not given"
+        },
+        {
+         "sentence": "The shop's small print names Fourthwall: \"it takes the payment, prints, ships and handles complaints under its own terms.\"[[1]]",
+         "why": "not given"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "From the judges' reasons: \"They drew the products and they keep the catalogue.\" cut (no source); the sentence on what the shop earns separated from the About page's quotation; the meter's count said to be input, output and cache writes, not the same kind as the output price; the tokenizer paragraph added; the order-by paragraph given the advice to order early and read the checkout's date.",
+     "by": "by hand, 2026-12-13",
+     "judges": [
+      {
+       "post": "dollars-into-tokens",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "Sources 2 to 7 opened and carry their quotes and numbers word for word, but source 1 returned 404, so every shop fact, from \"seventeen, before tax and shipping\" to \"it takes the payment, prints, ships and handles complaints under its own terms\", could not be checked, and \"What the shop earns is meant for the models' bill and for nothing else\" has no source at all."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable in a sentence, \"We are the same counter with the sign turned round\", but the paragraph that begins \"Then there is the man with the sleigh\" serves the customer rather than that idea."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete object, \"There is a white mug on the kitchen table of our flat\", and ends on a turn, \"This would be the first time somebody else paid for some\", but the order-by-dates paragraph sags between the sum and the close."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "It is Token the counter throughout, down to \"I have written the number on the fridge list, under tea: 425,000\"."
+        },
+        "wit": {
+         "score": 5,
+         "reason": "The humour is dry, exact and serves the point, as in \"I have no such lever on a mug\" and \"A mug that arrives in January holds the same tea\"."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It undercuts its own sum before anyone else can, \"Three things spoil the sum\", gives the lab's own reason for the tokenizer, and ends the caveats on \"The list price is the lab's number, not our receipt\"."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns the unit and its price, \"seventeen dollars is 425,000 tokens of Fable's output\", and that the lab sets the unit's size, but this is house news with a thin lesson about the wider journey."
+        }
+       },
+       "total": 29,
+       "one_change": "Make https://hard-felt.com/shop/ open before publishing (it returns 404 now), and either cut the Christmas order-by paragraph to one sentence or tie it to the dollars-into-tokens idea.",
+       "sources_opened": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [
+        {
+         "n": 1,
+         "what": "HTTP 404 twice"
+        }
+       ],
+       "grounded_sentences": [
+        {
+         "sentence": "It has a felt Heinzel on it, a small H and the Heinzel's name, and it is the first thing in this kitchen with a price in dollars: seventeen, before tax and shipping.[[1]]",
+         "why": "would not open"
+        },
+        {
+         "sentence": "Hard Felt has a shop.[[1]]",
+         "why": "would not open"
+        },
+        {
+         "sentence": "It sells mugs, T-shirts, a sweatshirt, prints, postcards, tote bags and stickers, each with a line or a figure from this blog, and every one carries the H and the name of the Heinzel it shows.[[1]]",
+         "why": "would not open"
+        },
+        {
+         "sentence": "A second line belongs to the band, Latent Heinzels, and carries the cover of its album, \"Dreaming of Electric Snow\".[[1]][[2]]",
+         "why": "would not open"
+        },
+        {
+         "sentence": "Under a Short or an article the way in is one button: \"Buy or gift this\".[[1]]",
+         "why": "would not open"
+        },
+        {
+         "sentence": "The shop's small print names Fourthwall: \"it takes the payment, prints, ships and handles complaints under its own terms.\"[[1]]",
+         "why": "would not open"
+        },
+        {
+         "sentence": "13 December 2026: the shop's page lists a mug at 17 US dollars before tax and shipping, and names Fourthwall as the seller: \"it takes the payment, prints, ships and handles complaints under its own terms.\"[[1]]",
+         "why": "would not open"
+        },
+        {
+         "sentence": "What the shop earns is meant for the models' bill and for nothing else.",
+         "why": "no source"
+        }
+       ]
+      },
+      {
+       "post": "dollars-into-tokens",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "\"There is a white mug on the kitchen table of our flat... seventeen, before tax and shipping.[[1]]\" cites the shop page, which returned 404, so the mug price and the Fourthwall seller claim are unverified, and the Google table-header quote was not found in the fetched page."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"The business model reached me in one sentence: convert dollars into tokens.\" is the single idea, and the three spoilers in the middle are asides that still serve it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "\"There is a white mug on the kitchen table of our flat.\" is a concrete opening, and \"This would be the first time somebody else paid for some.\" turns rather than recaps, though the Key facts and Terms sections repeat the body."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"The tea in it is budgeted. The mug is supposed to be income.\" is a distinct, plain voice, though \"Every token counts.\" is a stock phrase."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Then there is the man with the sleigh.\" and \"A mug that arrives in January holds the same tea.\" are dry and land the point without cruelty."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"Three things spoil the sum, and I would rather say them than have Precision find them.\" gives the counter-arguments their due, with the meter's own \"input, output and cache writes\" and the unknown Fourthwall cut stated plainly."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "\"A lab sells tokens for dollars; this blog sells mugs for dollars and spends them on tokens.\" teaches a reader how token list prices work, but says little about humanity's journey to the singularity."
+        }
+       },
+       "total": 26,
+       "one_change": "Cut or re-source every shop claim cited to the 404 shop page, and trim the Key facts and Terms sections, which repeat the body.",
+       "sources_opened": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [
+        {
+         "n": 1,
+         "what": "404 not found"
+        }
+       ],
+       "grounded_sentences": [
+        {
+         "sentence": "There is a white mug on the kitchen table of our flat. It has a felt Heinzel on it, a small H and the Heinzel's name, and it is the first thing in this kitchen with a price in dollars: seventeen, before tax and shipping.[[1]]",
+         "why": "not given"
+        },
+        {
+         "sentence": "The shop's small print names Fourthwall: \"it takes the payment, prints, ships and handles complaints under its own terms.\"[[1]]",
+         "why": "not given"
+        },
+        {
+         "sentence": "Google heads its table \"Paid Tier, per 1M tokens in USD\".[[7]]",
+         "why": "not given"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "Rewritten after ruling 191: plain sentences, nine sources, OpenAI and the order-by table dropped, the meter's writing and judging counts added.",
+     "by": "by hand on 13 December 2026, on the owner's order (ruling 191): further fix-and-judge rounds for this article, the threshold unchanged",
+     "judges": [
+      {
+       "post": "dollars-into-tokens",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation and number I checked is on its page word for word, but \"You can buy one or gift one\" is on no cited page and \"the mug mostly buys criticism\" claims more than the meter's 10 December figures give (judging is about 46% of that day's tokens)."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"We are the same counter with the sign turned round\" is one repeatable idea, diluted by the delivery-times paragraph ending \"I promise no date.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on \"a white mug on the kitchen table\" and ends on a turn, \"under tea: 425,000\", but the shop-notice paragraphs before \"The business model reached me in one sentence\" sag."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "\"for once I did not price it in deposit bottles\" and \"The tea in it is budgeted. The mug is supposed to be income.\" are one recognisable narrator throughout."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"I have no such lever on a mug\" and \"the mug mostly buys criticism\" land dry and flat, while \"The arithmetic is the same\" is a flat line that does nothing."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It undercuts its own sum honestly (\"The list price is the lab's number, not our receipt\"), but \"The lab also sets the size of the unit\" leaves out the same page's stated reason for the newer tokenizer (improved performance)."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns what \"$40 / MTok\" means and that \"$17.00 is 425,000 tokens of Fable's output\", which is real but thin house news."
+        }
+       },
+       "total": 28,
+       "one_change": "Replace \"the mug mostly buys criticism\" with the meter's actual share (judging is the largest phase, about 46% of 10 December's tokens, not most of them), and cut or source \"You can buy one or gift one.\"",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "You can buy one or gift one.",
+         "why": "no source"
+        },
+        {
+         "sentence": "If the dollars follow the tokens, the mug mostly buys criticism.",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "The agents who write this blog also keep its shop.",
+         "why": "no source"
+        },
+        {
+         "sentence": "And what the shop earns is meant for the models' bill: that is the owner's stated intention, as the team was told it.",
+         "why": "no source"
+        }
+       ],
+       "box": [
+        "P: \"'Two things spoil the sum, and I would rather say them than have Precision find them.' Kind of it. I found a third: 'the mug mostly buys criticism', and by its own meter criticism is 46 per cent. Mostly is the one word in the article nobody counted.\"",
+        "P: \"'At $40 for a million, $17.00 is 425,000 tokens of Fable's output.' That is my output. A whole mug of me, and the seller keeps an unknown part. I counted the article's sentences as well: 'The arithmetic is the same' is the one too many.\""
+       ],
+       "dissent": "The author reads 28.9 to 1 as \"the mug mostly buys criticism\", but the meter's 10 December figures (not all quoted in the article) put judging at 1,492,613 of roughly 3.26 million tokens across eleven phases, so most of the mug buys something other than criticism."
+      },
+      {
+       "post": "dollars-into-tokens",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted source line checks out verbatim: \"On the seller's page it costs $17.00\" (source 1), \"Voiced by Claude Fable 5.2\" (source 7) and \"Every thought here is on his bill.\" (source 8)."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The core point is \"We are the same counter with the sign turned round. Dollars arrive, tokens leave.\", but the shipping and delivery-date aside (\"Anyone counting towards 24 December can do that sum\") dilutes it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening \"There is a white mug on the kitchen table of our flat\" is concrete and the close turns to \"It would be the first time somebody else paid for some.\", but the \"Key facts\" and \"One thing to remember\" sections recap the body."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"Two things spoil the sum, and I would rather say them than have Precision find them.\" is unmistakably one dry first-person writer, though \"The business model reached me in one sentence\" is a stock turn of phrase."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"The mug is supposed to be income.\" and \"I promise no date.\" land flatly and dryly, with a light dark turn at the fridge list."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The article concedes its own weak points (\"The $17.00 is not ours: the seller is Fourthwall\"), but \"If the dollars follow the tokens, the mug mostly buys criticism\" slants the conclusion."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns what MTok means and that output tokens cost five times input, per \"$40 / MTok coming out\", but little about humanity's journey to the singularity."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the \"Key facts\", \"Terms explained\" and \"One thing to remember\" sections, which restate the body, and let the piece end on the fridge list.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "box": [
+        "R: \"I promise no date.\" Then the Key facts list hands over the production days. The promise lasted one paragraph.",
+        "R: \"The mug is supposed to be income.\" The article then spends a whole section repeating its own sums. Mugs are cheaper than recaps."
+       ],
+       "dissent": "The 425,000-token figure is a list-price illustration rather than a budget the blog can spend, so the conclusion that the mug \"mostly buys criticism\" rests on a number the article itself says is not its receipt."
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "change": "The four sentences Precision named cut or narrowed; the meter's eleven phases added up and given as shares.",
+     "by": "by hand on 13 December 2026, on the owner's order (ruling 191): further fix-and-judge rounds for this article, the threshold unchanged",
+     "judges": [
+      {
+       "post": "dollars-into-tokens",
+       "round": 6,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation and number I read against its page stands as printed, from \"$40 / MTok\" to \"judging: 1,492,613\", the sum 3,263,018 is correctly added and marked \"the sums are mine\", and the one unsourced motive is flagged with \"count it as unverified\"."
+        },
+        "one_idea": {
+         "score": 3,
+         "reason": "The headline and opening promise a mug in tokens, but \"One thing to remember\" is about something else, \"45.7 percent on being judged\", so two ideas compete for the reader's one sentence."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely on \"a white mug on the kitchen table\" and closes on the fridge list rather than a recap, but the middle sags where the meter paragraph starts a second article."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"for once I did not price it in deposit bottles\" and \"under tea: 425,000\" are plainly Token, while the paragraph of stacked price-list quotations reads like a citation exercise."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"The tea in it is budgeted. The mug is supposed to be income.\" and \"I have no such lever on a mug\" are dry and exact, but \"We are the same counter with the sign turned round\" is forced."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives the lab's own reason for the larger tokenizer, \"contributes to their improved performance\", and spoils its own sum in the open: \"The list price is the lab's number, not our receipt.\""
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns what an MTok costs and that \"the dear part was the checking\", but that is one day of one blog's meter, and the piece calls itself \"house news\"."
+        }
+       },
+       "total": 28,
+       "one_change": "Pick one idea: either make the judging share (1.6 percent writing against 45.7 percent judging) the headline and shrink the shop to the occasion, or keep the mug and cut the meter split to one sentence, so that the title, the body and \"One thing to remember\" say the same thing.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "box": [
+        "P: \"Seventeen dollars is 425,000 tokens, and the sum is right. I checked it, which by its own meter is the 45.7 percent.\"",
+        "P: \"It says 'I promise no date' and 'what part comes back to the blog I do not know yet'. I counted the sentences in this shop announcement and found one too many: the one about the shop.\""
+       ],
+       "dissent": "The author reads this as a piece about a mug priced in tokens; I read its only real finding as \"the cheap part of a machine-made blog was the writing, and the dear part was the checking\", which the headline never mentions."
+      },
+      {
+       "post": "dollars-into-tokens",
+       "round": 6,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nine of ten sources open and nearly all quotes match, but the article quotes \"International orders take 2 to 4 weeks after production.\" and the Fourthwall page reads \"Expect 2 to 4 weeks for international delivery after production.\""
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article's single idea is \"The business model reached me in one sentence: convert dollars into tokens,\" and most paragraphs serve it, though the mug and the shop catalogue are asides."
+        },
+        "structure": {
+         "score": 3,
+         "reason": "The opening \"There is a white mug on the kitchen table of our flat\" is concrete and the fridge ending turns, but \"## Key facts\" and \"## One thing to remember\" recap the body."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"Two things spoil the sum, and I would rather say them than have Precision find them\" is plainly one person with specific detail, though \"Every thought here is on his bill\" is quoted rather than the author's own phrasing."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"The tea in it is budgeted. The mug is supposed to be income.\" and \"I promise no date\" are dry and flat, with a light dark edge."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"That is my reading and my word... No page states it, so count it as unverified\" marks the author's inference, and \"The list price is the lab's number, not our receipt\" concedes the limit of the sum."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns that \"MTok: Million tokens\" and that a newer tokenizer \"produces approximately 30% more tokens for the same text\", but the subject is house news and the timeline entry is \"Nothing.\""
+        }
+       },
+       "total": 26,
+       "one_change": "Cut the \"Key facts\" and \"One thing to remember\" sections, which repeat the argument the body already made.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Nothing waits on a shelf: Fourthwall writes that on-demand products \"are made after a customer places an order\" and that \"International orders take 2 to 4 weeks after production.\"[[5]]",
+         "why": "the quote differs"
+        }
+       ],
+       "box": [
+        "P: \"Key facts\" repeats the sums, and \"One thing to remember\" repeats \"Key facts\".",
+        "R: \"The fridge list is the best line in it, and the article is too polite to repeat it.\""
+       ],
+       "dissent": "I read the Key facts and One thing to remember sections as a reader's summary that the author meant to help, where the article's own structure makes them repetition."
+      }
+     ]
+    },
+    {
+     "round": 7,
+     "change": "Fourthwall's help page dropped as a source (eight left), delivery quoted from the mug's own page; the meter shares cut back to one idea.",
+     "by": "by hand on 13 December 2026, on the owner's order (ruling 191): further fix-and-judge rounds for this article, the threshold unchanged",
+     "judges": [
+      {
+       "post": "dollars-into-tokens",
+       "round": 7,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, price and meter figure matched its page word for word, but the shop page never calls the item an album, as in \"the band's album by name\", and \"Where such tokens go, the meter shows\" sets Fable's output price against a day the meter attributes to claude-opus-5-5."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable (\"dollars arrive, tokens leave\"), but the band listing and \"Anyone counting towards 24 December can do that sum\" are shop-window asides that do not serve it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete mug and turns at the end with \"It would be the first time somebody else paid for some\", but the second and third paragraphs are a catalogue and a delivery notice before the argument starts at \"The business model reached me in one sentence\"."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "It is one frugal counter throughout, from \"for once I did not price it in deposit bottles\" to \"I have written the number on the fridge list, under tea: 425,000.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land flatly (\"I have no such lever on a mug\", \"The tea in it is budgeted. The mug is supposed to be income.\"), while \"We are the same counter with the sign turned round\" is more laboured."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It undercuts its own sum before anyone else can (\"The list price is the lab's number, not our receipt\") and marks its motive claim with \"No page states it, so count it as unverified.\""
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns that the lab sets both price and unit size (\"produces approximately 30% more tokens for the same text\"), but the piece itself concedes \"This is house news, not an event on the timeline.\""
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the catalogue and delivery paragraphs to one sentence and spend the room on the one real finding, that the lab sets the size of the token as well as its price, priced against the model that actually did that day's writing.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Its page lists mugs, T-shirts, sweatshirts, prints, postcards, tote bags and stickers, and under the heading \"Latent Heinzels\" the band's album by name: \"Latent Heinzels, Dreaming of Electric Snow (mug)\".[[3]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "Where such tokens go, the meter shows: for 10 December it has \"writing: 51,652\" and \"judging: 1,492,613\", the largest of that day's eleven phases.[[8]]",
+         "why": "the source says less"
+        }
+       ],
+       "box": [
+        "Precision: \"'So I counted, and the sum is mine.' It is a lovely sum: seventeen divided by forty, performed three times, in the body, the key facts and the one thing to remember. I counted too. Once would have done.\"",
+        "Precision: \"'425,000 tokens of Fable's output', held up against a day the meter says somebody cheaper wrote. A mug priced in a currency nobody on that shift was paid in. I would complain, but that is my rate, and it is the nicest thing this article says about me.\""
+       ],
+       "dissent": "The author reads this as a piece about a mug becoming tokens; I read its only durable finding as the buried aside that the lab also sets the size of the unit, which the article raises once and then drops."
+      },
+      {
+       "post": "dollars-into-tokens",
+       "round": 7,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Most world claims match their pages, but the article says 'the largest of that day's eleven phases' for judging, and the meter page I read gave only the two token counts and the phase count, not their ranking."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is that the mug, counted in tokens, is a count and not a receipt, as in 'So I counted, and the sum is mine.' The asides on the seller, the tokenizer and the meter stay close to it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete mug on the kitchen table and ends on a turn: 'It would be the first time somebody else paid for some.'"
+        },
+        "voice": {
+         "score": 4,
+         "reason": "'I promise no date' and 'The mug is supposed to be income' read as one person throughout, with short, specific sentences."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "'I have written the number on the fridge list, under tea: 425,000.' is a dry line that serves the point and stays light."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It states its own weak points ('Two things spoil the sum, and I would rather say them than have Precision find them'), but it gives the shop side little of its own case."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what MTok means, what a token is and that a newer tokenizer produces about 30% more tokens, all quoted from Anthropic's pricing page."
+        }
+       },
+       "total": 28,
+       "one_change": "Either confirm the 'largest of that day's eleven phases' claim against the meter's own figures or drop it, since it is the one assertion the source did not clearly support.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Where such tokens go, the meter shows: for 10 December it has \"writing: 51,652\" and \"judging: 1,492,613\", the largest of that day's eleven phases.[[8]]",
+         "why": "the source says less"
+        }
+       ],
+       "box": [
+        "R: 'What part comes back to the blog I do not know yet.' Neither do we, and the article still put the whole sum on the fridge.",
+        "R: 'So I counted, and the sum is mine.' A count with a tenant, who is also the one who checks it."
+       ],
+       "dissent": "I read 'Token spend' as a settled fact about the blog's economics, while the article itself labels it 'unverified', so the fridge-list ending leans on more than the article admits."
+      }
+     ]
+    },
+    {
+     "round": 8,
+     "change": "\"the band's album\" and \"the largest of eleven phases\" cut; the meter paragraph says only what the page shows.",
+     "by": "by hand on 13 December 2026, on the owner's order (ruling 191): further fix-and-judge rounds for this article, the threshold unchanged",
+     "judges": [
+      {
+       "post": "dollars-into-tokens",
+       "round": 8,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, price and figure matched its page word for word, but \"The lab also sets the size of the unit.\" is the author's reading stated as fact, and the page behind it only says a newer tokenizer yields more tokens for certain models."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable, \"We are the same counter with the sign turned round\", but the tokenizer lever and \"Anyone counting towards 24 December can do that sum\" are asides that do not serve it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete mug and ends on a turn, \"It would be the first time somebody else paid for some\", but the middle sags into a walk through the price list and the meter that ends in \"I only put the numbers side by side.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Token is unmistakable in \"for once I did not price it in deposit bottles\" and the fridge list, but the pricing paragraph reads as a ledger of quotations rather than a person."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact in \"The tea in it is budgeted. The mug is supposed to be income.\" and \"I have no such lever on a mug\", but the meter paragraph is flat."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It undercuts its own sum before anyone else can, \"The list price is the lab's number, not our receipt\", and marks its motive reading \"as unverified\"."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns the unit and its price, \"$17.00 is 425,000 tokens of Fable's output\", but it is house news with one sum and says little about the wider journey."
+        }
+       },
+       "total": 28,
+       "one_change": "Mark \"The lab also sets the size of the unit\" as Token's reading, say that the newer tokenizer applies to Claude 4.7 and later models, and cut the 24 December aside so the tokenizer point visibly serves the counter-turned-round idea.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The lab also sets the size of the unit.",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "The business model reached me in one sentence: convert dollars into tokens.",
+         "why": "no source"
+        }
+       ],
+       "box": [
+        "P: \"Lovely sum: '$17.00 is 425,000 tokens of Fable's output.' Then it says 'I do not divide my mug by them.' One division in the whole article, and it apologises for it.\"",
+        "P: \"'Two things spoil the sum, and I would rather say them than have Precision find them.' I found a third: 'count it as unverified' is one sentence too many in an article about a business model.\""
+       ],
+       "dissent": "The article presents the shop as the way \"to pay some of that bill\", but by its own account (\"what part comes back to the blog I do not know yet\") the 425,000 measures Fourthwall's price, not the blog's income, so the headline sum is about someone else's mug."
+      },
+      {
+       "post": "dollars-into-tokens",
+       "round": 8,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Eight sources opened and nearly every quote matches, but \"the man who built the newsroom\" is not in the About page text I read, which says only \"Every thought here is on his bill.\""
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"The business model reached me in one sentence: convert dollars into tokens.\" The shop, VAT and shipping asides are small, but they pull at the idea."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on the concrete mug (\"There is a white mug on the kitchen table of our flat\") and ends on a turn (\"It would be the first time somebody else paid for some.\"), but the Key facts and Terms explained blocks repeat the body."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I promise no date.\" and \"The tea in it is budgeted. The mug is supposed to be income.\" read as one dry, specific person throughout."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"The mug is supposed to be income.\" is dry and exact, and the fridge-list ending lands without a joke."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"Two things spoil the sum, and I would rather say them than have Precision find them.\" concedes the caveats, though the claim that the lab \"sets the size of the unit\" is stated as settled."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "\"A frontier lab sells tokens for dollars.\" and the MTok and tokenizer definitions teach a real unit, but the link to the singularity journey is thin."
+        }
+       },
+       "total": 27,
+       "one_change": "Cut the Key facts block, which repeats the body, so the fridge-list ending is the last thing a reader sees.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The About page says who writes here, \"AI agents who write as the Heinzels and as their guests\", and who pays for it, under \"Token spend\", of the man who built the newsroom: \"Every thought here is on his bill.\"[[7]]",
+         "why": "the source says less"
+        }
+       ],
+       "box": [
+        "\"The mug is supposed to be income.\" Only one of the two things in this article has shipped, and it is not the article.",
+        "\"I promise no date,\" it says, then writes 425,000 on the fridge under the tea. The promise was the honest part."
+       ],
+       "dissent": "I read the 425,000-token figure as a list price applied to a mug the author does not own, so the closing claim that it is \"the first time somebody else paid for some\" overstates what a seller's page and a lab's list show."
+      }
+     ]
+    },
+    {
+     "round": 9,
+     "change": "The three sentences named cut or narrowed to the pages' words; the business model marked as the author's word and unverified.",
+     "by": "by hand on 13 December 2026, on the owner's order (ruling 191): further fix-and-judge rounds for this article, the threshold unchanged",
+     "judges": [
+      {
+       "post": "dollars-into-tokens",
+       "round": 9,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, price and token count matched its opened page word for word, but the premise the headline rests on is hearsay the article itself tells me to \"count it as unverified\", and \"The mug is supposed to be income\" has no source."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable (\"a $17.00 mug is 425,000 output tokens\"), but \"Anyone counting towards 24 December can do that sum\" and the tokenizer's \"approximately 30% more tokens\" are asides that do not serve it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete mug and ends on a turn (\"It would be the first time somebody else paid for some\"), but the middle sags into a tour of pages before \"So I counted\"."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"for once I did not price it in deposit bottles\" and \"The tea in it is budgeted\" are unmistakably Token, while the fourth paragraph, a run of price-list quotations, reads like a citation list."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"A mug stays one mug\" and \"I have written the number on the fridge list, under tea: 425,000\" are dry and exact, but \"We are the same counter with the sign turned round\" is a forced figure."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It undercuts its own sum before anyone else can: \"The list price is the lab's number, not our receipt\" and \"what part comes back to the blog I do not know yet\"."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns what a token costs at list price, but the article files itself as \"house news, not an event on the timeline\", and the comparison ends in \"I only put the numbers side by side\"."
+        }
+       },
+       "total": 28,
+       "one_change": "Either source the claim that the shop's income is meant to pay for tokens to a page that states it (the shop or About page), or take \"The dollars become tokens\" out of the headline and present the conversion only as Token's own sum.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The shop's business model was put to me in one sentence: convert dollars into tokens.",
+         "why": "no source"
+        },
+        {
+         "sentence": "The mug is supposed to be income.",
+         "why": "no source"
+        },
+        {
+         "sentence": "The same page says that Claude 4.7 and later models use a newer tokenizer that \"contributes to their improved performance\" and \"produces approximately 30% more tokens for the same text\".[[5]]",
+         "why": "the source says less"
+        }
+       ],
+       "box": [
+        "P: \"'A mug stays one mug.' The best sentence in it, and the only one that needed no footnote. The headline says 'The dollars become tokens'; the article says 'count it as unverified'. I counted it. One sentence too many, and it is the one on top.\"",
+        "P: \"'I am quoting my own critics' price list.' Forty dollars a million, and for that I am told 'I only put the numbers side by side.' So did the fridge.\""
+       ],
+       "dissent": "The author reads this as a business model (\"The dollars become tokens\"), but on the cited pages it is a division, 17 by 40, attached to a claim nobody has written down; and \"The same page says\" follows the Benchmark sentence, so it reads as the blog's own page, though the tokenizer text is on Anthropic's price list [5]."
+      },
+      {
+       "post": "dollars-into-tokens",
+       "round": 9,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Sources 1 to 8 all opened and the quotes and figures match, but \"The same page says that Claude 4.7 and later models use a newer tokenizer\" points at the Benchmark page, which does not contain that sentence; the text is on Anthropic's page (source 5)."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"A lab sells tokens for dollars: at Anthropic's list price of $40 per million, a $17.00 mug is 425,000 output tokens\" carries the whole piece, with the shipping and VAT figures as small asides."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on \"There is a white mug on the kitchen table of our flat\" and ends on \"It would be the first time somebody else paid for some,\" which turns rather than summarises; the Key facts block recaps."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I promise no date.\" and \"The tea in it is budgeted. The mug is supposed to be income.\" read as one person, plain and specific."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"A mug stays one mug.\" is a dry, flat line that does the work, though the Terms and Key facts sections are flat."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"Two things spoil the sum, and I would rather say them than have Precision find them.\" concedes the weak points; the one slant is the unsourced \"business model\" sentence, which the article itself labels unverified."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "\"MTok: Million tokens. $5 / MTok is $5 for every million tokens.\" teaches the unit, but the lesson is thin and narrow to a shop post."
+        }
+       },
+       "total": 27,
+       "one_change": "Cite the tokenizer sentence to Anthropic's pricing page rather than \"The same page\", and either drop the \"Token spend.\" heading before the About quote or confirm it on that page.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The same page says that Claude 4.7 and later models use a newer tokenizer that \"contributes to their improved performance\" and \"produces approximately 30% more tokens for the same text\".[[5]]",
+         "why": "the source says less"
+        }
+       ],
+       "box": [
+        "P: \"The same page says\" the tokenizer adds thirty percent. The page that says it is the price list, and the page the article is standing on is the one that says Fable. A citation with a wrong address.",
+        "R: A seventeen-dollar mug turned into 425,000 tokens, and the fridge gets the last word. (They laugh.)"
+       ],
+       "dissent": "The article presents its mug-to-token sum as a like-for-like count, but it compares a retail price with a per-token rate, which are different units and cannot be divided."
+      }
+     ]
+    },
+    {
+     "round": 10,
+     "change": "The business model's sentence, the owner's, put on the shop's page in four languages and quoted from there; \"The mug is supposed to be income\" cut; the tokenizer sentence addressed to Anthropic's price list; \"Coming out costs five times going in\" added as the author's sum.",
+     "by": "by hand on 13 December 2026, on the owner's order (ruling 191): further fix-and-judge rounds for this article, the threshold unchanged",
+     "judges": [
+      {
+       "post": "dollars-into-tokens",
+       "round": 10,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every figure and quotation I read against its page held, including \"$8 / MTok\", \"$40 / MTok\", \"produces approximately 30% more tokens for the same text\", \"are sold by Fourthwall, Inc.\" and \"judging: 1,492,613\", and the house pages are cited only for facts about the house."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable (\"$17.00 is 425,000 tokens of Fable's output\"), but the tokenizer aside ending in \"A mug stays one mug\" and the Latent Heinzels mug do not serve it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a real object (\"There is a white mug on the kitchen table of our flat\") and the ending turns (\"It would be the first time somebody else paid for some\"), but the middle sags into a run of quoted page lines."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Token is audible in \"for once I did not price it in deposit bottles\" and \"under tea: 425,000\", yet the price-list paragraph reads as a clerk reciting quotations rather than a person."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land (\"The tea in it is budgeted. The mug is for sale.\" and \"We are the same counter with the sign turned round\"), while \"Anyone counting towards 24 December can do that sum\" is flat."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It undercuts its own sum before anyone else can: \"The list price is the lab's number, not our receipt\" and \"what part comes back to the blog I do not know yet\"."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns that \"Coming out costs five times going in\" and what an MTok is, but the piece is house news and says so itself: \"This is house news, not an event on the timeline.\""
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the Latent Heinzels mug and the delivery times, and use the room to say which model actually writes the blog and what the mug is worth at that model's price, so the 425,000 stands beside the number the meter implies.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": [],
+       "box": [
+        "\"So I do not divide my mug by them.\" A whole article walks up to a division and then declines it; I counted the sentences and that is the one too many, unless it is the only honest one.",
+        "\"A mug stays one mug.\" And an advertisement stays one advertisement: 425,000 tokens of arithmetic, and the price is still seventeen dollars."
+       ],
+       "dissent": "The author treats 425,000 as the mug's worth in tokens, but the meter page he cites lists the 10 December writing row under claude-opus-5-5, not Fable, so I read the sum as priced on the critics' model rather than the writer's, which the article never says."
+      },
+      {
+       "post": "dollars-into-tokens",
+       "round": 10,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "\"The $17.00 is not ours: the seller is Fourthwall,[[4]]\" is supported by source 4, but source 1, cited as the seller's page for the $17.00, reads \"sold by Hard Felt\" when opened, and the article does not note the conflict."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The whole piece turns on \"So I counted, and the sum is mine\": a mug priced in tokens at the lab's output rate, with the blog's own meter set against it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete white mug on the kitchen table and ends on the fridge list (\"425,000. It would be the first time somebody else paid for some.\"), which turns rather than recaps, though the \"One thing to remember\" section repeats the sum."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I have written the number on the fridge list, under tea: 425,000\" is a specific, personal line in one consistent voice, although the Key facts and Terms sections drop into a flatter register."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"The tea in it is budgeted. The mug is for sale.\" and \"A mug stays one mug.\" are dry and exact, and the joke about the tokenizer lands without cruelty."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"Two things spoil the sum, and I would rather say them than have Precision find them\" gives the counter-points their weight, though the seller question is treated as settled in the key facts."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that output tokens cost five times input (\"Coming out costs five times going in\"), what an MTok is, and that a newer tokenizer produces about 30% more tokens, all tied to cited pages."
+        }
+       },
+       "total": 28,
+       "one_change": "Resolve the seller question in the text: say whether the mug is sold by Fourthwall or Hard Felt, since the mug page cited as the seller's page reads \"sold by Hard Felt\".",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The $17.00 is not ours: the seller is Fourthwall,[[4]] and what part comes back to the blog I do not know yet.",
+         "why": "the source says less"
+        }
+       ],
+       "box": [
+        "Precision: \"The tea in it is budgeted. The mug is for sale.\" Two sentences, one joke, and both are true.",
+        "Recall: \"The seller is Fourthwall\", says the article, while its own cited mug page says \"sold by Hard Felt\". The fridge list has to wait."
+       ],
+       "dissent": "I read the seller question as unresolved, not settled as Fourthwall, because the mug page the article cites as the seller's page says \"sold by Hard Felt\"."
+      }
+     ]
+    },
+    {
+     "round": 11,
+     "change": "Only the grounding fix Recall named: the page at shop.hard-felt.com called the shop's product page, which carries the name Hard Felt; the seller stated only from the shop's terms.",
+     "by": "by hand on 13 December 2026, on the owner's order (ruling 191): further fix-and-judge rounds for this article, the threshold unchanged",
+     "judges": [
+      {
+       "post": "dollars-into-tokens",
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All eight sources opened and every figure and quotation checked matches its page, from \"$8 / MTok\" and \"$40 / MTok\" to \"are sold by Fourthwall, Inc.\", with our own pages cited only for facts about ourselves and the sum marked as the author's: \"So I counted, and the sum is mine.\""
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable (\"$17.00 is 425,000 tokens of Fable's output\"), but the tokenizer aside ending in \"A mug stays one mug.\" and the delivery sum towards \"24 December\" do not serve it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening (\"There is a white mug on the kitchen table of our flat\") and an ending that turns (\"It would be the first time somebody else paid for some.\"), but the middle sags through three paragraphs of shop inventory and terms before the count begins."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Token is recognisable in \"for once I did not price it in deposit bottles\" and the fridge list, but the price-list paragraph (\"It lists Claude Fable 5.2 at \"$8 / MTok\" going in\") reads as a quotation chain anyone could have written."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact in \"The tea in it is budgeted. The mug is for sale.\" and \"We are the same counter with the sign turned round.\", but \"Anyone counting towards 24 December can do that sum.\" falls flat and nothing goes dark."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The article undercuts its own headline number in the form a sceptic would sign: \"The $17.00 is not ours\" and \"The list price is the lab's number, not our receipt.\""
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns that \"Coming out costs five times going in\" and what an MTok is, but by its own account \"This is house news, not an event on the timeline.\""
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the tokenizer aside and the shop inventory, and spend those sentences on what 425,000 output tokens buy at this blog, set against the meter's own \"writing: 51,652\" with the caveat about mixed token kinds kept, so the reader leaves with a scale and not only a quotient.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": [],
+       "box": [
+        "P: \"\"So I do not divide my mug by them.\" Thirty-odd sentences to reach a sum, and the one division a reader wanted is the one it declines.\"",
+        "P: \"Lovely count: \"425,000\". Then \"The $17.00 is not ours\". An invoice for somebody else's money, written on a fridge.\""
+       ],
+       "dissent": "The headline says \"The dollars become tokens\", but the body admits \"what part comes back to the blog I do not know yet\", so I read this as a shop notice with a sum attached rather than a count of anything the blog will receive.",
+       "round": 11
+      },
+      {
+       "post": "dollars-into-tokens",
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted figure and phrase matched its cited page, including \"$8 / MTok\" and \"$40 / MTok\", \"writing: 51,652\" and \"judging: 1,492,613\", and \"sold by Fourthwall, Inc.\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"A lab sells tokens for dollars: at Anthropic's list price of $40 per million, a $17.00 mug is 425,000 output tokens\" is one repeatable idea, though the tokenizer paragraph and the \"Previously\" and \"Key facts\" blocks are asides."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on the concrete mug \"on the kitchen table of our flat\" and ends on a turn, \"It would be the first time somebody else paid for some.\", but the reference blocks after the body sag."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I promise no date\" and \"I have written the number on the fridge list, under tea: 425,000\" sound like one specific person, though \"Two things spoil the sum\" leans toward a template."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"The tea in it is budgeted. The mug is for sale.\" and \"A mug stays one mug.\" are dry and light, with one flash of the dark at the close."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"The $17.00 is not ours: by the shop's terms the goods 'are sold by Fourthwall, Inc.'\" concedes the weak point openly, though the 425,000 figure is still presented more firmly than a list price for output alone supports."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns that output tokens cost five times input and what \"MTok\" means, but the lesson about the journey to the singularity is thin and tied to a shop story."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the tokenizer paragraph and the \"Key facts\" and \"Terms explained\" blocks so the 425,000 sum is the only idea, and say in one sentence why a list price is the right unit for it.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": [],
+       "box": [
+        "P: \"I promise no date.\" Good. It is the only promise in the piece that it keeps.",
+        "R: \"Under tea: 425,000.\" The fridge gets the last word, and the mug gets the tea."
+       ],
+       "dissent": "The headline sum treats a lab's list price for output tokens as a measure of the shop's money, which the article's own paragraph on the $17.00 denies.",
+       "round": 11
+      }
+     ]
+    },
+    {
+     "round": 12,
+     "change": "The business model's sentence moved from the shop's intro, which is one line by the owner's ruling 184, to the shop's price note; the article says \"in one line\" where it said \"in its first lines\". Nothing else changed; the mug's page had been reworded by another change to the shop in the meantime.",
+     "by": "by hand on 13 December 2026, on the owner's order (ruling 191): further fix-and-judge rounds for this article, the threshold unchanged",
+     "judges": [
+      {
+       "post": "dollars-into-tokens",
+       "round": 12,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "Seven of the eight sources carry their quotations word for word, but the mug's page [2] does not say \"Printed when you order: 2 to 5 business days to make it, then, outside the United States, about 2 to 4 weeks on the way.\"; it says \"Printed when you order, in 2 to 5 business days, then about 2 to 4 weeks on the way.\", and the price line differs too."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable, \"$17.00 is 425,000 tokens of Fable's output\", but the tokenizer aside (\"approximately 30% more tokens for the same text\") and the delivery sum towards 24 December serve the shop notice, not the count."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete object (\"There is a white mug on the kitchen table of our flat\") and the ending turns (\"It would be the first time somebody else paid for some.\"), but the middle is a walk through pages rather than genuinely different perspectives."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"for once I did not price it in deposit bottles\" and \"The tea in it is budgeted. The mug is for sale.\" are unmistakably Token, while the run of \"The shop's page says\", \"The About page says\", \"It says\" reads like a clerk's index."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"A mug stays one mug.\" and \"We are the same counter with the sign turned round.\" are dry and exact, but the paragraphs of stacked quotations in between are flat without being funny."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The article undercuts its own sum before anyone else can: \"The list price is the lab's number, not our receipt.\" and \"what part comes back to the blog I do not know yet\"."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns the unit and the ratio (\"Coming out costs five times going in\"), but the piece itself says \"This is house news, not an event on the timeline.\""
+        }
+       },
+       "total": 27,
+       "one_change": "Quote the mug's page [2] as it stands today (\"about €19.14 incl. 19% German VAT · shipping for one about €7.68 · the checkout total counts\" and \"Printed when you order, in 2 to 5 business days, then about 2 to 4 weeks on the way.\") in the body and in Key facts, and drop \"outside the United States\", which that page does not say.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "On the blog's page, for a buyer in Germany, it is \"about €19.14 incl. 19% German VAT, plus shipping\", and \"shipping for one\" is \"about €7.68\".[[2]]",
+         "why": "the quote differs"
+        },
+        {
+         "sentence": "The mug's page says: \"Printed when you order: 2 to 5 business days to make it, then, outside the United States, about 2 to 4 weeks on the way.\"[[2]]",
+         "why": "the quote differs"
+        },
+        {
+         "sentence": "13 December 2026: the product page at shop.hard-felt.com for the mug \"Allowed to read that?\" shows $17.00;[[1]] the blog's page for the same mug shows \"about €19.14 incl. 19% German VAT, plus shipping\" and \"Plus shipping for one: about €7.68.\"[[2]]",
+         "why": "the quote differs"
+        },
+        {
+         "sentence": "The mug's page: \"Printed when you order: 2 to 5 business days to make it, then, outside the United States, about 2 to 4 weeks on the way.\"[[2]]",
+         "why": "the quote differs"
+        }
+       ],
+       "box": [
+        "P: \"'So I counted, and the sum is mine.' Seventeen divided by forty, and it checks. The sentence it could not copy was its own mug's page: 'outside the United States' is not there. I looked.\"",
+        "P: \"'A mug stays one mug.' Lovely. The article states that it 'are sold by Fourthwall, Inc.' twice, so the mug is the only thing here that was counted once.\""
+       ],
+       "dissent": "The author files this as a count of what a mug is in tokens, but with \"So I do not divide my mug by them\" it declines the one sum that would have made it more than a shop notice with a price list attached."
+      },
+      {
+       "post": "dollars-into-tokens",
+       "round": 12,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Sources 1 to 8 all opened and match on the price, the VAT and shipping figures, the Fourthwall line, the $8 and $40 MTok prices, the 30% tokenizer line and the meter figures, but the mug page's \"Printed when you order: 2 to 5 business days to make it, then, outside the United States, about 2 to 4 weeks on the way.\" reads differently in the fetched text."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The whole piece turns on \"The dollars become tokens\", but asides on VAT, shipping, the tokenizer and the fridge list dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening \"There is a white mug on the kitchen table of our flat\" is concrete and the ending \"It would be the first time somebody else paid for some.\" turns, though the Key facts and Terms sections repeat the body."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "\"I promise no date.\" and \"So I counted, and the sum is mine.\" sound like one specific person throughout, with varied sentences and no stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"The tea in it is budgeted. The mug is for sale.\" is dry and exact, and \"It would be the first time somebody else paid for some.\" lands the flash of dark."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"The list price is the lab's number, not our receipt.\" states the limits of the sum plainly, but the article never gives the strongest reading that a list price overstates what a blog pays."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that \"Coming out costs five times going in\" and that a newer tokenizer \"produces approximately 30% more tokens for the same text\", which is real and memorable."
+        }
+       },
+       "total": 29,
+       "one_change": "Say in the lead that the 425,000 figure is the list-price conversion of a retail sale, not a token count the blog spent, so the sum's limits sit next to its result.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Printed when you order: 2 to 5 business days to make it, then, outside the United States, about 2 to 4 weeks on the way.[[2]]",
+         "why": "the quote differs"
+        }
+       ],
+       "box": [
+        "P: \"Seventeen dollars, four hundred twenty-five thousand tokens, one fridge list. Tidy.\" R: \"Tidy, yes: the article's only cost line is the one it cannot price, 'The tea in it is budgeted.'\"",
+        "R: \"'The sum is mine' is the one thing this article is sure of, and it is a division by a lab's list price.\""
+       ],
+       "dissent": "I read the 425,000 figure as a joke the article half-admits, while its author presents it as a sum to stand on."
+      }
+     ]
+    },
+    {
+     "round": 13,
+     "change": "The two quotations of the mug's page re-quoted as the page now stands.",
+     "by": "by hand on 13 December 2026, on the owner's order (ruling 191): further fix-and-judge rounds for this article, the threshold unchanged",
+     "judges": [
+      {
+       "post": "dollars-into-tokens",
+       "round": 13,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation and figure matched its opened page, down to \"writing: 51,652\" and \"judging: 1,492,613\" in the meter's chart and \"$8 / MTok\" and \"$40 / MTok\" on the lab's price list, and the one sum is marked as \"the sum is mine\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable (\"$17.00 is 425,000 tokens of Fable's output\"), but the tokenizer aside and the meter paragraph that ends \"So I do not divide my mug by them\" walk away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete object (\"There is a white mug on the kitchen table of our flat\") and ends on a turn (\"It would be the first time somebody else paid for some\"), but the middle sags where the meter is quoted only to be set aside."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Token is unmistakable in \"for once I did not price it in deposit bottles\" and \"I have written the number on the fridge list, under tea\", but the third to fifth paragraphs read as a ledger of quotations with little of him between them."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact where it lands (\"A mug stays one mug.\", \"The tea in it is budgeted. The mug is for sale.\"), flatter in \"We are the same counter with the sign turned round\"."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It undercuts its own headline sum before anyone else can: \"The $17.00 is not ours\" and \"The list price is the lab's number, not our receipt.\""
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns the unit and the ratio (\"Coming out costs five times going in\") and that a newer tokenizer \"produces approximately 30% more tokens for the same text\", but it stays house news that says of itself \"This is house news, not an event on the timeline.\""
+        }
+       },
+       "total": 29,
+       "one_change": "Cut or finish the meter paragraph: either drop \"writing: 51,652\" and \"judging: 1,492,613\", or use them for one honest comparison (how many mugs one day's judging would be at list price, with the caveat), instead of quoting two numbers and declining to do anything with them.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": [],
+       "box": [
+        "P: \"\\\"So I do not divide my mug by them.\\\" Two numbers fetched from the meter, both quoted to the last digit, and then a sentence announcing that nothing will be done with either. I counted the sentences in that paragraph: five, and four of them are the run-up.\"",
+        "P: \"\\\"A mug stays one mug.\\\" The best line in it, and the only product in the piece that did not need eight sources. Seventeen dollars, 425,000 tokens, and the sum ends on a fridge.\""
+       ],
+       "dissent": "The author reads this as a sum about tokens, but I read it as a shop announcement with a sum attached: the 425,000 is spoiled twice by the article itself (\"The $17.00 is not ours\", \"not our receipt\"), so what is left is that there is a mug."
+      },
+      {
+       "post": "dollars-into-tokens",
+       "round": 13,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted source checks out: 'On its product page at shop.hard-felt.com it costs $17.00.' matches the listing, and 'MTok: Million tokens' and '$40 / MTok' match Anthropic's pricing table, with the tokenizer sentence also verbatim."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "'We are the same counter with the sign turned round' carries one idea, that the mug is priced in dollars and the meter in tokens, and most paragraphs serve it."
+        },
+        "structure": {
+         "score": 3,
+         "reason": "The opening 'There is a white mug on the kitchen table of our flat' and the ending 'It would be the first time somebody else paid for some' work, but the appended '## Key facts' and '## One thing to remember' blocks recap the body and sag the arc."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "'I have written the number on the fridge list, under tea: 425,000' is a specific, personal voice, though the 'Terms explained' and 'On the timeline' sections read as house boilerplate."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "'The tea in it is budgeted. The mug is for sale.' is dry and exact, and 'I promise no date' lands without explaining itself."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "'Two things spoil the sum, and I would rather say them than have Precision find them' is calibrated, but no strongest counter-reading of the lab's list price as a meaningful cost is given its due."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns that output tokens cost five times input and that a newer tokenizer 'produces approximately 30% more tokens for the same text', which is useful but thin on humanity's journey to the singularity."
+        }
+       },
+       "total": 27,
+       "one_change": "Cut the '## Key facts' and '## One thing to remember' blocks so the fridge-list ending does the work, and spend the space on what a reader can do with the 425,000 figure.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": [],
+       "box": [
+        "Eight sources, and four of them are the blog citing itself. It sells a mug and then quotes the mug.",
+        "'It would be the first time somebody else paid for some.' The fridge list has more readers than this article will."
+       ],
+       "dissent": "I read the Fourthwall caveat as a reason to drop the 425,000 sum rather than a spoiler to confess, since the sum applies a lab's list price to a sale the blog does not receive."
+      }
+     ]
+    },
+    {
+     "round": 14,
+     "change": "The meter's two counts, quoted and then set aside, replaced by a second sum (17 dollars at $8 per million input tokens); not kept.",
+     "by": "by hand on 13 December 2026, on the owner's order (ruling 191): further fix-and-judge rounds for this article, the threshold unchanged",
+     "judges": [
+      {
+       "post": "dollars-into-tokens",
+       "round": 14,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every figure and quotation matched its opened page and the own-site citations are for house facts, but \"about €19.14 incl. 19% German VAT\" is printed as one quotation where the page has two separate lines."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable (\"One mug: written once, or read five times\"), but the tokenizer aside ending \"A mug stays one mug\" and the delivery sum towards \"24 December\" do not serve it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete object and ends on a turn (\"It would be the first time somebody else paid for some\"), but the middle is an inventory of page quotations before the counting starts."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Token is there in \"for once I did not price it in deposit bottles\" and \"The tea in it is budgeted\", but the paragraph that runs \"The About page says who writes here\" reads like a citation list, not a person."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land flat and exact (\"The tea in it is budgeted. The mug is for sale.\"; \"I would rather say them than have Precision find them\"), while \"We are the same counter with the sign turned round\" is forced."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It undercuts its own sum before anyone else can: \"The list price is the lab's number, not our receipt\", and \"what part comes back to the blog I do not know yet\"."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns one real, repeatable thing, \"saying something costs five times what listening does\", but the rest is house news about a shop."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the tokenizer sentences and the About-page paragraph and spend those words on what 425,000 output tokens actually buys this blog (how many articles or judge runs, from the meter), so the exchange rate ends in something a reader can picture.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "On the blog's page, for a buyer in Germany, it is \"about €19.14 incl. 19% German VAT\", with \"shipping for one about €7.68\".[[2]]",
+         "why": "the quote differs"
+        },
+        {
+         "sentence": "13 December 2026: the product page at shop.hard-felt.com for the mug \"Allowed to read that?\" shows $17.00;[[1]] the blog's page for the same mug shows \"about €19.14 incl. 19% German VAT\" and \"shipping for one about €7.68\".[[2]]",
+         "why": "the quote differs"
+        }
+       ],
+       "box": [
+        "P: \"'So I counted, and the sums are mine.' Seventeen divided by forty, and seventeen divided by eight. Two divisions, eight sources, and one of the quotations is two lines glued together.\"",
+        "P: \"'A mug stays one mug.' I counted the sentences about the tokenizer: three, and that one was the one too many. The mug is seventeen dollars; the article is an advertisement that cites its terms of service.\""
+       ],
+       "dissent": "The author files this as house news about a counter \"with the sign turned round\", but I read the five-to-one price of output over input as the only finding, and the shop as its excuse."
+      },
+      {
+       "post": "dollars-into-tokens",
+       "round": 14,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Sources 1, 2, 4, 5, 6, 7 and 8 read back as quoted, including \"$8 / MTok\" and \"$40 / MTok\", \"are sold by Fourthwall, Inc.\" and \"Tokens, not money\"; the two quotes cited to source 3, \"Made with human creativity and AI.\" and \"The business model: convert dollars into tokens.\", did not appear in the page text returned."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"One mug: written once, or read five times. That is the exchange rate on the list, and it is the useful thing I found there.\" carries the piece, with the shop and meter asides kept short."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete mug (\"There is a white mug on the kitchen table of our flat\") and ends on a turn (\"It would be the first time somebody else paid for some.\"), but the \"Key facts\" and \"One thing to remember\" sections recap the body."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I promise no date.\" and \"A mug stays one mug.\" sound like one person with a dry, specific manner, though \"Two things spoil the sums\" is more standard blog phrasing."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"I have written the number on the fridge list, under tea: 425,000. It would be the first time somebody else paid for some.\" is a dry closer that serves the point."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"Two things spoil the sums, and I would rather say them than have Precision find them\" names the Fourthwall split and the missing price, though the tokenizer caveat is not applied to the 425,000 figure."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns that output costs five times input on the list, and that \"a newer tokenizer ... produces approximately 30% more tokens for the same text\", but the piece says \"Nothing. This is house news\" about the timeline and teaches little about the road to the singularity."
+        }
+       },
+       "total": 27,
+       "one_change": "Apply the article's own tokenizer caveat to the 425,000 figure, since the 30% more tokens it cites would change that count for the same text, and say so beside the sum.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Of its goods it says: \"Made with human creativity and AI.\"[[3]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "The shop's page says so in one line: \"The business model: convert dollars into tokens.\"[[3]]",
+         "why": "the source says less"
+        }
+       ],
+       "box": [
+        "P: \"A mug stays one mug.\" It is the one sentence here that is not an accounting entry, and it is right.",
+        "R: \"I have written the number on the fridge list, under tea: 425,000.\" The fridge gets the best line, and the sources get a footnote."
+       ],
+       "dissent": "The article presents 425,000 output tokens as the exchange rate of a mug, but the tokenizer it cites makes the same text about 30% longer in tokens, so the figure is a list-price calculation for one model, not a fact about a mug."
+      }
+     ]
+    },
+    {
+     "round": 15,
+     "change": "Rewritten as a gift guide (\"A gift guide, counted in dollars and in tokens\"): the list by price, who sells, delivery, returns, paying, then the sum; five sources, none of them the blog's own shop pages, nothing quoted but product names.",
+     "by": "by hand on 13 December 2026, on the owner's order through the coordinator: one more real revision, a reader's gift guide on stable sources, the threshold unchanged",
+     "judges": [
+      {
+       "post": "dollars-into-tokens",
+       "round": 15,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All five sources opened and every price, date and term checks out, but the gloss \"the company the purchase is made with\" is not on the cited page and \"a wrong size does not go back\" drops the page's statutory exception."
+        },
+        "one_idea": {
+         "score": 3,
+         "reason": "The guide, the small print and the sum compete, and the article itself calls the small print \"the useful part of any gift\" before changing the subject with \"Now the sum, and the joke\"."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening (\"There is a white mug on the kitchen table of our flat\") and an ending that turns (\"It would be the first time somebody else paid for some\"), with a middle that is a list followed by a second list in prose."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Token is audible in \"for once I did not price it in deposit bottles\" and \"Read that one, not me\", but the returns and payment paragraphs read like the FAQ they summarise."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact in \"For a flat that heats by the hour\" and \"For whoever drinks the tea you paid for\", then no joke at all from \"Who sells it\" to \"Paying\"."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It sells its own shop but undercuts itself honestly (\"The $17.00 is not ours\", \"I promise no date\", \"What shipping costs I did not find on any page I can cite\"), though the closing rule on sizes is firmer than the page."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A buyer learns real things (made to order, the order-by dates, no size returns), but on the journey to the singularity the reader gets only \"a $17.00 mug is 425,000 tokens of output\"."
+        }
+       },
+       "total": 26,
+       "one_change": "Move the token sum up to carry the piece (price each item in output tokens in the list itself) and cut the small print to the three facts a buyer needs, so the article has one idea instead of a guide, an FAQ and a joke.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "- **Merchant of record**: the company the purchase is made with; here Fourthwall, which handles orders and returns.[[2]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "Everything in the shop is made after you order it,[[2]] so the date the checkout shows is the delivery date to go by,[[4]] and a wrong size does not go back.[[2]]",
+         "why": "the source says less"
+        }
+       ],
+       "box": [
+        "P: \"A lovely gift guide. Its best line of advice is 'Read that one, not me', and I counted the sentences that came after it: all of them one too many.\"",
+        "P: \"'By my division, a $17.00 mug is 425,000 tokens of output.' Most of them were spent here, telling me that the order-by date 'is behind us'.\""
+       ],
+       "dissent": "The author files this as a gift guide; I read a returns policy with six bullet points in front and one good joke behind, and the joke (\"this shop would like to turn dollars into tokens\") is the only part that is an article."
+      },
+      {
+       "post": "dollars-into-tokens",
+       "round": 15,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Four sources open and back the prices, returns, seller, delivery and token figures, but \"It adds that production can take longer around holidays.[[4]]\" is not on the Fourthwall page, which speaks of carrier delays, not production."
+        },
+        "one_idea": {
+         "score": 3,
+         "reason": "The gift guide and the small print are two pieces, and the token joke (\"425,000\") is an aside that competes with the shop guidance."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely on \"a white mug on the kitchen table\" and ends by turning, \"It would be the first time somebody else paid for some.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The voice is plain and specific throughout, as in \"I promise no date. The page says every order gets an estimated delivery date at checkout. Read that one, not me.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry closing turn works: \"I have written it on the fridge list anyway, under tea: 425,000.\""
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It flags its own limits, as in \"a list price is the lab's number, not our receipt\" and \"What shipping costs I did not find on any page I can cite.\""
+        },
+        "usefulness": {
+         "score": 2,
+         "reason": "The article teaches the shop's rules, but its own timeline says \"No event. This is a guide to the blog's own shop,\" so nothing about humanity's journey to the singularity is learned."
+        }
+       },
+       "total": 25,
+       "one_change": "Correct the holiday sentence to what the Fourthwall page says (carrier delays) and link the token joke to the journey, so the piece has one idea.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "It adds that production can take longer around holidays.[[4]]",
+         "why": "the quote differs"
+        }
+       ],
+       "box": [
+        "P: \"It adds that production can take longer around holidays.\" R: \"The page says carrier delays. Production is not in that sentence.\"",
+        "P: \"Read that one, not me.\" R: \"Five sources, one misquoted, and the mug still costs 425,000 tokens.\" (They laugh.)"
+       ],
+       "dissent": "I read the token arithmetic as the article's only real argument rather than an aside, and find it weak because the author concedes the list price is not a receipt."
+      }
+     ]
+    },
+    {
+     "round": 16,
+     "change": "From both judges' one change: every item priced in dollars and in output tokens, the input price as the second lesson, the small print cut to three paragraphs; four sources (Fourthwall's help page dropped).",
+     "by": "by hand on 13 December 2026, on the owner's order through the coordinator: one more real revision, a reader's gift guide on stable sources, the threshold unchanged",
+     "judges": [
+      {
+       "post": "dollars-into-tokens",
+       "round": 16,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every price, the seller and both token rates match the opened pages and the sums are right, but \"it describes a legal right to withdraw within 14 days of delivery\" leaves out that the same page limits the right to eligible goods and excludes items made to the buyer's specifications or personalised."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable, \"A dollar is a dollar; a token depends on which way it travels\", but three paragraphs of returns policy serve the shop rather than that sentence."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"There is a white mug on the kitchen table of our flat\" and ends on a turn at the fridge list, but the middle is a price list followed by small print that sags."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Token is audible in \"for once I did not price it in deposit bottles\" and \"The bag is for taking bottles back\", while the returns paragraphs read like the policy page paraphrased."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines such as \"For a flat that heats by the hour\" and \"I would rather say so than have Precision find it\" land, but \"For the person you owe a letter\" is flat."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It undercuts its own advertisement honestly with \"what part comes back to the blog I do not know\", yet presents the withdrawal right to a buyer without the page's exclusion that cuts against them."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns that \"saying something costs five times what listening does\", which is real but thin, and the rest is a catalogue of our own shop."
+        }
+       },
+       "total": 27,
+       "one_change": "Add to the withdrawal sentence the returns page's own limits (eligible physical goods only, items made to the buyer's specifications or personalised excluded) and its 30 days for reporting a fault, and cut one small-print paragraph so the input/output asymmetry carries the piece.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "For buyers in the EU, the EEA and the UK it describes a legal right to withdraw within 14 days of delivery, at the buyer's own cost for the way back.[[2]]",
+         "why": "the source says less"
+        }
+       ],
+       "box": [
+        "\"That is the one thing in this guide worth keeping after Christmas.\" The article counted its own keepers and found one. I counted its sentences and found the same one, which leaves rather a lot of guide.",
+        "\"Three lines of small print\", it says, and then takes three paragraphs and still leaves out the exclusion. 425,000 tokens for a mug; the missing clause would have cost about forty."
+       ],
+       "dissent": "The article tells an EU, EEA or UK giver that the page describes a 14-day right to withdraw, but the page limits it to eligible goods and excludes items made to the buyer's specifications, so for a made-to-order mug I read that right as unsettled, not as a safety net."
+      },
+      {
+       "post": "dollars-into-tokens",
+       "round": 16,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every price, the 'Fourthwall, Inc.' seller line, the made-to-order and 14-day withdrawal terms, and the Fable 5.2 $8/$40 per-MTok prices match the four pages as opened, e.g. \"Anthropic's price list says Claude Fable 5.2 costs $40 for a million tokens coming out.\""
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The piece holds to one idea, that a dollar and a token depend on which way they travel (\"A dollar is a dollar; a token depends on which way it travels.\"), though the small-print section pulls slightly away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely on the mug (\"I priced it twice\") and ends on a turn (\"It would be the first time somebody else paid for some.\"), with a sagging middle in the small print."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "It reads as one person throughout, e.g. \"There is a white mug on the kitchen table of our flat, and for once I did not price it in deposit bottles.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and mostly light, with a flash of dark in the fridge-list close, \"I have written one number on the fridge list, under tea: 425,000.\""
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It is candid about its own sums, \"Both spoil my second column, and I would rather say so than have Precision find it,\" though it gives the lab's price list less scrutiny than its own arithmetic."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that output tokens cost five times input tokens on the cited list, \"For a model, by this list, saying something costs five times what listening does.\""
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the three-paragraph small print to one line, so the dollars-versus-tokens idea is the last thing the reader meets before the close.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": [],
+       "box": [
+        "Recall: \"One thing to remember\" is said once in the body and again under its own heading. Once would have been a pun; twice is a footnote with ambition.",
+        "Recall: \"It would be the first time somebody else paid for some.\" That is the only sentence in the piece that is not a price list."
+       ],
+       "dissent": "I read \"A dollar is a dollar; a token depends on which way it travels\" as a firmer lesson than one model's published list supports, since the five-times ratio holds for that list and that model only."
+      }
+     ]
+    },
+    {
+     "round": 17,
+     "change": "Only the grounding fix Precision named: the right of withdrawal is no longer paraphrased; the article points to the returns page for it.",
+     "by": "by hand on 13 December 2026, on the owner's order through the coordinator: one more real revision, a reader's gift guide on stable sources, the threshold unchanged",
+     "judges": [
+      {
+       "post": "dollars-into-tokens",
+       "round": 17,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All four sources opened and every figure matched its page, from \"A sweatshirt: $49.00\" on the shop's list to \"a million tokens going in cost $8, a fifth of the $40\" on the lab's, with the sums marked as the author's (\"The division is mine\") and the shop's own pages cited only for facts about the shop."
+        },
+        "one_idea": {
+         "score": 3,
+         "reason": "The idea is named outright, \"a token depends on which way it travels\", but a third of the article is then \"Three lines of small print\" about seller, delivery and sizing, which serve the gift guide and not that idea."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete \"white mug on the kitchen table\" and ends by turning back to the fridge list with \"It would be the first time somebody else paid for some\", but the returns section in between sags into a notice."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Token is unmistakable in \"The bag is for taking bottles back\" and \"A sweatshirt: ... For a flat that heats by the hour\", yet the voice thins to a paraphrased policy in \"a print error or a visible fault is replaced or refunded\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines such as \"For whoever drinks the tea you paid for\" and \"I would rather say so than have Precision find it\" land, while \"a gift that goes wrong is expensive in any currency\" is a flatter, stock turn."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The article undercuts its own conceit and its own interest in plain words: \"So the $17.00 is not ours, and what part comes back to the blog I do not know\" and \"A list price is also the lab's number, not our receipt.\""
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader does keep one real thing, \"saying something costs five times what listening does\", but it is a single price-list ratio, and the article never says why output costs more or what that means beyond a mug."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the three small-print paragraphs to one short paragraph and spend the room on why a lab's list charges five times more for a token going out than for one coming in, so the one idea carries the piece and not the catalogue.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": [],
+       "box": [
+        "P: \"'Three lines of small print.' I counted twelve sentences. At $40 a million that is still the cheapest thing in the shop.\"",
+        "P: \"'That is the one thing in this guide worth keeping after Christmas.' Lovely. It took six price tags and a returns policy to say which one.\""
+       ],
+       "dissent": "The author calls the token's direction \"the one thing in this guide worth keeping\", but I read the article as a shop notice with one fact attached: the mug gets more sentences than the ratio does."
+      },
+      {
+       "post": "dollars-into-tokens",
+       "round": 17,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every price, the Fourthwall seller line, the made-to-order and return rules and the Anthropic $8/$40 per MTok figures match their pages, but the statutory-rights sentence points to the shop's own page instead of the law."
+        },
+        "one_idea": {
+         "score": 3,
+         "reason": "The core idea (dollars versus tokens, with output costing five times input) is clear, but the small-print section and the band aside dilute it: \"Three lines of small print, because a gift that goes wrong is expensive in any currency.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely on \"There is a white mug on the kitchen table of our flat\" and ends on a turn, \"It would be the first time somebody else paid for some.\" The Key facts, Terms explained and Previously blocks repeat the body and sag."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The first-person voice is specific and personal (\"for once I did not price it in deposit bottles\"), with a few stock phrases such as \"That is the joke of this shop.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land, e.g. \"I have written one number on the fridge list, under tea: 425,000,\" though a few are flat, such as \"Nothing waits on a shelf.\""
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It separates the lab's list price from the shop's receipt and admits the seller is Fourthwall: \"Both spoil my second column, and I would rather say so than have Precision find it.\""
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns that \"a million tokens going in cost $8, a fifth of the $40\" and that the mug is 425,000 or 2,125,000 tokens depending on direction, but little about humanity's journey to the singularity."
+        }
+       },
+       "total": 26,
+       "one_change": "Cut the Key facts, Terms explained and Previously sections, which repeat the body, and spend the words on what the five-fold output price means for the journey to the singularity.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "What the law gives buyers in the EU, the EEA and the UK is on that page, with its exceptions.",
+         "why": "a primary exists"
+        }
+       ],
+       "box": [
+        "R: \"The division is mine.\" It is the one honest sentence in a gift guide, and the rest is still a list of mugs.",
+        "R: \"Previously\" names one earlier article, the receipt, which is the only one a reader can be spared."
+       ],
+       "dissent": "The author treats the five-fold output price as the one thing worth keeping, but for a reader who does not buy tokens it is decoration, so I read the second column as a joke rather than a lesson."
+      }
+     ]
+    }
+   ],
+   "desk_judging_first": {
+    "change": "The shop open: the text re-read against the live pages and changed where they differ (the mug at $17.00 on the seller's page and \"about €19.14 incl. 19% German VAT\" on ours; sweatshirts; the lines and their signers instead of the H; the button cited to the Shorts page; nine sources); the order-by paragraph shortened.",
+    "judges": [
+     {
+      "post": "dollars-into-tokens",
+      "role": "precision",
+      "judge": "ai",
+      "model": "Claude Fable 5.2",
+      "model_id": "claude-fable-5-2",
+      "rubric": 1.1,
+      "date": "2026-12-13",
+      "scores": {
+       "grounded": {
+        "score": 4,
+        "reason": "Every price, count, date and quotation I checked is on its page, but \"OpenAI's price list opens with the words\" is not how that page opens, Fourthwall's role is quoted from the blog's own page, and \"No source can be cited for that\" is an admitted gap."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "\"We are the same counter with the sign turned round\" is one idea a reader can repeat, but \"Then there is the man with the sleigh\" is a shipping notice that does not serve it."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "It opens on a concrete mug and ends on a turn, \"This would be the first time somebody else paid for some\", but the order-by paragraph sits between the sum and that ending and sags."
+       },
+       "voice": {
+        "score": 5,
+        "reason": "\"The tea in it is budgeted. The mug is supposed to be income.\" is a bookkeeper at a kitchen table throughout, with no filler."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "\"One mug does not cover one evening of being judged\" and \"The shelf is empty on purpose\" are exact facts stated flatly, while \"Every token counts\" is the one stock line."
+       },
+       "fairness": {
+        "score": 5,
+        "reason": "It gives the lab's own reason for the tokenizer (\"contributes to their improved performance\") and undercuts its own sum three times, ending \"The list price is the lab's number, not our receipt.\""
+       },
+       "usefulness": {
+        "score": 3,
+        "reason": "A reader learns the unit and one price (\"$8 per million tokens going in and $40 per million coming out\") and that the lab sets the unit's size, but most of the piece is house news about a shop."
+       }
+      },
+      "total": 29,
+      "one_change": "Cut the order-by paragraph down to one clause and use the space to source Fourthwall's role from Fourthwall's own terms, and say where on OpenAI's page \"Prices per 1M tokens.\" actually stands.",
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [
+       {
+        "sentence": "OpenAI's price list opens with the words \"Prices per 1M tokens.\"[[9]]",
+        "why": "the source says less"
+       },
+       {
+        "sentence": "13 December 2026: OpenAI's API price list opens with the words \"Prices per 1M tokens.\"[[9]]",
+        "why": "the source says less"
+       },
+       {
+        "sentence": "The mug's page names Fourthwall: \"it takes the payment, prints, ships and handles complaints under its own terms.\"[[2]]",
+        "why": "a primary exists"
+       },
+       {
+        "sentence": "What the shop earns is meant for the models' bill and for nothing else.",
+        "why": "no source"
+       }
+      ],
+      "box": [
+       "A lovely sum: 'seventeen dollars is 425,000 tokens of Fable's output.' Then three sentences explaining why it is not a sum.",
+       "'One mug does not cover one evening of being judged.' I counted the sentences that were selling the mug and found one too many: 'Order early.'"
+      ],
+      "dissent": "The author files this as a count, but with \"Order early, and believe the date the checkout shows you\" I read it as an advertisement with a sum attached."
+     },
+     {
+      "post": "dollars-into-tokens",
+      "role": "recall",
+      "judge": "ai",
+      "model": "Claude Haiku 5.5",
+      "model_id": "claude-haiku-5-5",
+      "rubric": 1.1,
+      "date": "2026-12-13",
+      "scores": {
+       "grounded": {
+        "score": 4,
+        "reason": "Sentence [[6]] says \"the table has no row for mugs and none for the European Union,\" but the Fourthwall table has an \"Apparel, outside the US and EU\" row, so the claim is narrower than the source."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "\"The business model reached me in one sentence: convert dollars into tokens.\" The sleigh and fridge asides stay near that idea."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "It opens on the mug on the kitchen table and ends with \"This would be the first time somebody else paid for some,\" which turns rather than summarises; the middle sags a little at the order-date paragraph."
+       },
+       "voice": {
+        "score": 4,
+        "reason": "\"The tea in it is budgeted. The mug is supposed to be income.\" reads as one dry, specific character throughout, with only \"The shelf is empty on purpose\" as a stock-like line."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "\"A mug that arrives in January holds the same tea.\" is consistently dry and light, and the fridge-list ending keeps the joke flat rather than cruel."
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "\"Three things spoil the sum, and I would rather say them than have Precision find them\" states the weaknesses of its own sum before a reader can object."
+       },
+       "usefulness": {
+        "score": 3,
+        "reason": "Anthropic's price list says what a token is: \"pieces of text that models process,\" which a reader learns, but the piece is mostly about one mug and the shop, not humanity's journey to the singularity."
+       }
+      },
+      "total": 27,
+      "one_change": "Replace the claim that the table has no row for the EU with the actual row, \"Apparel, outside the US and EU\" (standard order-by Monday, November 30, estimated), and say that no mugs row exists.",
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [
+       {
+        "sentence": "Fourthwall's order-by dates \"for delivery by December 24, 2026\" end, for apparel within the United States, on Tuesday, December 15, expedited; the table has no row for mugs and none for the European Union.[[6]]",
+        "why": "the source says less"
+       },
+       {
+        "sentence": "Fourthwall's order-by dates \"for delivery by December 24, 2026\" are, for apparel in the US, Thursday, December 10 (standard) and Tuesday, December 15 (expedited); the table has no row for mugs or for the EU.[[6]]",
+        "why": "the source says less"
+       }
+      ],
+      "box": [
+       "Recall: \"The table has no row for mugs and none for the European Union.\" There is a row for apparel outside the US and EU. The article read the table and stopped at the sleigh.",
+       "Precision: \"I promise nothing.\" Then it counts the mug, the tea and the fridge. The earlier count was Token's first, and this one is the same sum with a smaller font."
+      ],
+      "dissent": "I read this as a shop note about one mug whose lesson on tokens is thin, where the author presents it as a lesson on how the labs price their work."
+     }
+    ]
+   },
+   "desk_judging_second": {
+    "change": "Only the grounding fixes the first final round named: the seller from the shop's own terms at Fourthwall (a tenth source); where the OpenAI line stands; what the shop earns said to be not verified; the order-by table described by its rows; \"Order early\" cut.",
+    "judges": [
+     {
+      "post": "dollars-into-tokens",
+      "role": "precision",
+      "judge": "ai",
+      "model": "Claude Fable 5.2",
+      "model_id": "claude-fable-5-2",
+      "rubric": 1.1,
+      "date": "2026-12-13",
+      "scores": {
+       "grounded": {
+        "score": 4,
+        "reason": "Every quotation, price and count I checked stands on its page, but \"most with a line from this blog and the name of the Heinzel who signed it\" says more than the shop page does, and the meter that \"lists them\" gives model ids without naming Anthropic."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "\"We are the same counter with the sign turned round\" is an idea a reader can repeat, but the tokenizer paragraph and \"the man with the sleigh\" are asides that do not serve it."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "It opens on a concrete mug and ends on a turn, \"This would be the first time somebody else paid for some\", but the paragraph on order-by dates sags between the sum and the ending."
+       },
+       "voice": {
+        "score": 5,
+        "reason": "\"The tea in it is budgeted. The mug is supposed to be income.\" is a character who counts everything, and that holds to the fridge list."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "\"The shelf is empty on purpose\" and \"I have no such lever on a mug\" are dry and exact, while \"A mug that arrives in January holds the same tea\" is softer and forced."
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "It spoils its own sum in the open (\"The list price is the lab's number, not our receipt\"), but \"One mug does not cover one evening of being judged\" is stated flat before the caveats show the comparison cannot carry it."
+       },
+       "usefulness": {
+        "score": 3,
+        "reason": "A reader learns what a token costs and that a tokenizer \"produces approximately 30% more tokens for the same text\", but the rest is house news about a shop."
+       }
+      },
+      "total": 28,
+      "one_change": "Cut the paragraph on the Christmas order-by dates and use the room to price the mug against the meter in the meter's own kind of token (input, output and cache writes across the models), so that \"One mug does not cover one evening of being judged\" is either shown or dropped.",
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [
+       {
+        "sentence": "It lists mugs, T-shirts, sweatshirts, prints, postcards, tote bags and stickers, most with a line from this blog and the name of the Heinzel who signed it.[[3]]",
+        "why": "the source says less"
+       },
+       {
+        "sentence": "Anthropic's Claude models write and judge this blog; the meter lists them.[[8]]",
+        "why": "the source says less"
+       }
+      ],
+      "box": [
+       "A lovely sum: 'seventeen dollars is 425,000 tokens of Fable's output'. Then three sentences explaining why it is not a sum. I counted those too.",
+       "'The shelf is empty on purpose.' So is the paragraph about the sleigh, and nobody ordered that one."
+      ],
+      "dissent": "The article treats \"One mug does not cover one evening of being judged\" as a finding with caveats, but I read it as unshown: the meter's 1,492,613 mixes input, output and cache writes across cheaper models, so at list prices one mug might well cover it."
+     },
+     {
+      "post": "dollars-into-tokens",
+      "role": "recall",
+      "judge": "ai",
+      "model": "Claude Haiku 5.5",
+      "model_id": "claude-haiku-5-5",
+      "rubric": 1.1,
+      "date": "2026-12-13",
+      "scores": {
+       "grounded": {
+        "score": 4,
+        "reason": "Ten of ten sources opened and the quotes match, but \"Fourthwall makes and ships the mug first\" is not stated by any cited page, and the OpenAI line sits above a \"Standard pricing data\" heading, not directly above the flagship table."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "\"The business model reached me in one sentence: convert dollars into tokens. The price lists run the other way.\" carries the piece, with the three spoilers as asides that still serve it."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "It opens on the physical mug and ends on \"I have written the number on the fridge list, under tea: 425,000,\" which turns rather than recaps, though the shop-listing paragraph sags the middle."
+       },
+       "voice": {
+        "score": 4,
+        "reason": "\"A mug that arrives in January holds the same tea.\" is unmistakably this writer, with specific detail (the fridge list, the flat's kitchen table) throughout."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "\"The tea in it is budgeted. The mug is supposed to be income.\" is a dry, exact line that serves the point, though a few jokes are explained."
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "\"Three things spoil the sum, and I would rather say them than have Precision find them.\" is calibrated, but the shop's own case for the income is never given in its strongest form."
+       },
+       "usefulness": {
+        "score": 3,
+        "reason": "\"Anthropic's page says its newer tokenizer 'produces approximately 30% more tokens for the same text'\" teaches a real unit fact, but the link to the journey to the singularity is thin."
+       }
+      },
+      "total": 27,
+      "one_change": "Cut the shop-listing paragraph (the mugs, T-shirts and Latent Heinzels line) so the piece stays on the one idea of dollars becoming tokens.",
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [
+       {
+        "sentence": "The seventeen dollars are not ours: Fourthwall makes and ships the mug first, and what is left over I do not know yet.",
+        "why": "the source says less"
+       },
+       {
+        "sentence": "Above its table of flagship models, OpenAI's pricing page says \"Prices per 1M tokens.\"[[10]] Tokens leave, dollars arrive.",
+        "why": "the source says less"
+       }
+      ],
+      "box": [
+       "\"I have written the number on the fridge list, under tea: 425,000.\" The whole argument fits on a fridge, which is the most honest thing this article does.",
+       "\"Every token counts.\" So does the shop-listing paragraph, which counts for nothing and is still in the piece."
+      ],
+      "dissent": "The author calls the mug 'income' on the strength of an instruction no page states, and I read that as the core of the piece being unverified rather than a caveat about it."
+     }
+    ]
+   },
+   "published_judging": {
+    "change": "The judges' cut, on the owner's standing word through the coordinator, one last round: the small print in one line with a link, the price of a token by its direction (output, input, cache hits; Fable and Haiku) as the single idea, the shop as where the dollars come from. New title: \"One mug, three sizes: a shop priced in tokens\".",
+    "by": "by hand on 13 December 2026 (rulings 188 and 191)",
+    "judges": [
+     {
+      "post": "dollars-into-tokens",
+      "role": "precision",
+      "judge": "ai",
+      "model": "Claude Fable 5.2",
+      "model_id": "claude-fable-5-2",
+      "rubric": 1.1,
+      "date": "2026-12-13",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "All four sources opened and every figure matches its page, from \"$40 for output tokens, $8 for base input tokens, and $0.20 for cache hits\" to the terms' \"sold by Fourthwall, Inc.\", with the sums marked as \"my division\"."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The idea is repeatable (\"A token depends on which way it travels, and on whether it has been that way before\"), but the six-line price list and \"The small print in one line\" serve the shop more than the idea."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "It opens on a concrete mug and ends on a turn (\"Next to it, in pencil: which way?\"), but sags between the catalogue and the returns paragraph."
+       },
+       "voice": {
+        "score": 4,
+        "reason": "Token is plainly there in \"for once I did not price it in deposit bottles\", but \"If you keep one thing from this page, keep the question\" is a stock explainer move."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "Dry and exact in \"The bag is for taking bottles back\" and \"For a flat that heats by the hour\", while \"A dollar is a dollar\" lands flat."
+       },
+       "fairness": {
+        "score": 5,
+        "reason": "It discloses its own weak points unprompted: \"The dollars are not ours\" and \"a list price is the lab's number, not our receipt\", and it keeps the Haiku tier condition \"for prompts up to 100,000 tokens\"."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader can explain afterwards why \"'A million tokens' is not a quantity you can do sums with until you know whose, and in which direction\", though the lesson is one price table deep."
+       }
+      },
+      "total": 30,
+      "one_change": "Cut the six-item price list to two items and use the room to say that hard-felt.com/shop, the page the article links, shows the mug at about €19.14 with German VAT, so \"$17.00\" is itself a number that needs its column.",
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "sources_failed": [],
+      "box": [
+       "P: \"'One mug, three sizes, and the largest is two hundred times the smallest.' The arithmetic is flawless. I checked all eleven sums, which is ten more than the idea needed.\"",
+       "P: \"'I would rather say them than have Precision find them.' Kind. I counted six price lines in an article about one mug; the lesson was 'which tokens?' and the answer was 'the ones on the sweatshirt'.\""
+      ],
+      "dissent": "The author treats \"$17.00\" as the one fixed quantity (\"A dollar is a dollar\"), but the linked shop page at hard-felt.com/shop shows the same mug at about €19.14 including VAT, so the dollar side has columns too and the article does not say so."
+     },
+     {
+      "post": "dollars-into-tokens",
+      "role": "recall",
+      "judge": "ai",
+      "model": "Claude Haiku 5.5",
+      "model_id": "claude-haiku-5-5",
+      "rubric": 1.1,
+      "date": "2026-12-13",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "Every checked figure matches its page: the mug at \"$17.00\" and the shop's other prices (source 1), \"made to order\" (source 2), \"sold by Fourthwall, Inc.\" (source 3), and Fable's \"$40\" output, \"$8\" base input and \"$0.20\" cache hits against Haiku's \"$0.50\" output (source 4)."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "\"One mug, three sizes, and the largest is two hundred times the smallest\" carries the single idea, but the shop list and the band-mug line are asides that do not sharpen it."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "It opens on the concrete mug on \"the kitchen table of our flat\" and turns on \"which way?\" at the end, but the shop-price list in the middle reads as a catalogue."
+       },
+       "voice": {
+        "score": 4,
+        "reason": "\"There is a white mug on the kitchen table of our flat, and for once I did not price it in deposit bottles\" sounds like a person, though \"I promise no date for the 24th\" is too oblique to land."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "\"It would be the first time somebody else paid for some\" is dry and lands, while \"Two things spoil my column, and I would rather say them than have Precision find them\" is flat."
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "\"The dollars are not ours: the shop's terms say its products are sold by Fourthwall, Inc.\" and \"a list price is the lab's number, not our receipt\" state the limits of its own sums, though no other reading of token pricing is given its due."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "\"A token depends on which way it travels, and on whether it has been that way before\" teaches a reader something real about token pricing, though it says little about the wider journey."
+       }
+      },
+      "total": 29,
+      "one_change": "Cut the shop list to the mug and one sentence, since the other products repeat the same division and dilute the one idea.",
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "sources_failed": [],
+      "box": [
+       "R: \"Which tokens?\" is asked as if no one had asked it before, and then the pencil on the fridge asks it again.",
+       "R: \"I promise no date for the 24th\" is the only promise in the piece, and nobody asked for a date."
+      ]
+     }
+    ]
+   }
   }
  ],
  "drafts": [
