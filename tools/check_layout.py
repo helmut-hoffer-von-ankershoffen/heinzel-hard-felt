@@ -2111,13 +2111,22 @@ SHORT_BOXES = """(el) => {
     if (n !== m && a.left < c.right - 1 && c.left < a.right - 1 && a.top < c.bottom - 1 && c.top < a.bottom - 1) out.push(`${n} overlaps ${m}`);
   }
   const frame = R(el.querySelector('.short-frame')), band = R(el.querySelector('.short-band'));
+  const row = el.querySelector('.short-actions'), title = el.querySelector('.short-title'), by = el.querySelector('.short-by');
+  const buy = el.querySelector('.short-keep > summary'), last = R(row.lastElementChild);
+  if (shown(buy)) {  // beside the words, ending where the buttons end; in a narrow column under them
+    const b = R(buy), column = band.left >= frame.right - 1;
+    const beside = column && shown(by) ? by : title, top = R(beside).top;
+    const bottom = column ? R(beside).bottom : (shown(by) ? R(by) : R(title)).bottom;
+    if (Math.abs(b.right - last.right) > 1.5) out.push('the buy pill does not end with the buttons');
+    const under = column && b.top >= (shown(by) ? R(by) : R(title)).bottom - 1;
+    if (!under && (b.left < R(beside).right - 1 || Math.abs((b.top + b.bottom - top - bottom) / 2) > 6)) out.push('the buy pill is not beside the words');
+    if (b.height < 43.5) out.push('the buy pill is too small to tap');
+  }
   if (band.left >= frame.right - 1) {
-    const row = el.querySelector('.short-actions'), title = el.querySelector('.short-title'), buy = el.querySelector('.short-keep > summary');
-    const first = R(row.firstElementChild), last = R(row.lastElementChild), col = R(title);
-    if (Math.abs(first.left - col.left) > 1.5 || Math.abs(last.right - col.right) > 1.5) out.push(`the buttons (${Math.round(first.left)} to ${Math.round(last.right)}) do not span the column (${Math.round(col.left)} to ${Math.round(col.right)})`);
-    if (buy && (Math.abs(R(buy).left - col.left) > 1.5 || Math.abs(R(buy).right - col.right) > 1.5)) out.push('the buy button does not span the column');
+    const first = R(row.firstElementChild), col = R(title), end = shown(buy) ? R(buy).right : col.right;
+    if (Math.abs(first.left - col.left) > 1.5 || Math.abs(last.right - end) > 1.5) out.push(`the buttons (${Math.round(first.left)} to ${Math.round(last.right)}) do not span the column (${Math.round(col.left)} to ${Math.round(end)})`);
     const at = steps.map(R);
-    if (at.length && Math.abs((Math.min(...at.map((r) => r.left)) + Math.max(...at.map((r) => r.right)) - col.left - col.right) / 2) > 1.5) out.push('the arrows are not centred over the column');
+    if (at.length && Math.abs((Math.min(...at.map((r) => r.left)) + Math.max(...at.map((r) => r.right)) - col.left - end) / 2) > 1.5) out.push('the arrows are not centred over the column');
   }
   return [...new Set(out)];
 }"""

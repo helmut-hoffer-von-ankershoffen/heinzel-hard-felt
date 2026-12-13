@@ -1812,11 +1812,9 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
    right, where the room is: the buttons, then the words */
 @media (min-aspect-ratio: 5/4) and (min-width: 560px) {
   /* one column beside the film, --col wide: the arrows, the buttons, the words and the buy button share it */
-  .short-frame, .stream-step { --col: calc(min(250px, (100vw - var(--stage, 100dvh) * 9 / 16) / 2 - 12px) - 18px); }
+  .short-frame, .stream-step { --col: calc(min(280px, (100vw - var(--stage, 100dvh) * 9 / 16) / 2 - 12px) - 18px); }
   .short-frame { overflow: visible; --lift: 0px; }
   .short-band { left: 100%; right: auto; bottom: calc(env(safe-area-inset-bottom) + 20px); width: calc(var(--col) + 18px); padding: 0 0 0 18px; grid-template-columns: minmax(0, 1fr); background: none; }
-  .short-frame .short-band:has(.short-keep) { padding-top: 0; }
-  .short-frame .short-band .short-keep { grid-column: 1; grid-row: 5; margin-top: 12px; }
   .short-band .short-actions { grid-column: 1; grid-row: 1; margin-bottom: 18px; justify-content: space-between; gap: 2px; }
   html.stream-on .stream-step { width: var(--col); justify-items: center; }
   .short-band .short-kicker { grid-column: 1; grid-row: 2; white-space: normal; }
@@ -1836,7 +1834,6 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
   .short-frame .short-band .short-actions { margin-bottom: 8px; }
   .short-frame .short-band .short-title { font-size: 1.05rem; }
   .short-frame .short-band .short-by { font-size: .8rem; }
-  .short-frame .short-band .short-keep { margin-top: 8px; }
   html.stream-on.asking .short-frame .short-band { bottom: 6px; }
   html.stream-on.asking .short-frame .short-band :is(.short-kicker, .short-by) { display: none; }
 }
@@ -1959,9 +1956,29 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .shop-all .shop-buy { justify-content: center; min-height: 46px; border: 1px solid var(--rule); border-radius: 3px; font-size: .95rem; }
 .shop-from { margin: 0; font: 600 .9rem var(--sans); }
 .shop-page > .shop-note { max-width: var(--stage); margin: 0 auto 32px; padding: 0 var(--gutter-r) 0 var(--gutter-l); }
-.short-band:has(.short-keep) { padding-top: 16px; }
-.short-band .short-keep { grid-column: 1 / -1; grid-row: 4; margin-top: 8px; pointer-events: auto; text-shadow: none; }
-.shop-open { display: flex; justify-content: center; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 0 18px; border-radius: 22px; background: #f5f1e8; color: #1d1b18; font: 700 .95rem var(--sans); cursor: pointer; }
+/* The buy pill sits beside the title and signature, quieter than the buttons above it: the picture comes first. The
+   buttons take the two right columns, the words run under them up to the pill. */
+.short-band:has(.short-keep) { grid-template-columns: minmax(0, 1fr) auto auto; }
+.short-band:has(.short-keep) .short-actions { grid-column: 2 / -1; justify-self: end; }
+.short-band:has(.short-keep) :is(.short-title, .short-by) { grid-column: 1 / 3; }
+.short-band .short-keep { grid-column: 3; grid-row: 2 / span 2; align-self: center; justify-self: end; margin-top: 8px; pointer-events: auto; text-shadow: none; }
+.shop-open { display: flex; justify-content: center; align-items: center; gap: 6px; height: 44px; padding: 0 14px 0 12px; border-radius: 22px; box-shadow: inset 0 0 0 .5px rgba(255,255,255,.34); color: rgba(255,255,255,.8); font: 600 .84rem/1 var(--sans); white-space: nowrap; cursor: pointer; }
+.shop-open .shop-gift { width: 17px; height: 17px; stroke-width: 1.6; }
+@media (hover: hover) { .shop-open:hover { background: rgba(255,255,255,.1); color: #fff; } }
+/* the column beside the film: the title keeps the whole width, the pill stands beside the signature; where the column
+   is too narrow for both, under it at the right */
+@media (min-aspect-ratio: 5/4) and (min-width: 560px) {
+  .short-frame .short-band:has(.short-keep) { display: flex; flex-flow: row wrap; align-items: center; column-gap: 8px; padding-top: 0; }
+  .short-frame .short-band:has(.short-keep) .short-actions { order: -1; flex: 0 0 100%; justify-self: stretch; }
+  .short-frame .short-band:has(.short-keep) :is(.short-kicker, .short-title) { flex: 0 0 100%; }
+  .short-frame .short-band:has(.short-keep) .short-by { flex: 1 1 7.6rem; min-width: 0; }
+  .short-frame .short-band .short-keep { margin: 6px 0 0 auto; }
+}
+/* the question of consent on a low screen: no signature there, the pill beside the title alone */
+@media (min-aspect-ratio: 5/4) and (min-width: 560px) and (max-height: 520px) {
+  html.stream-on.asking .short-frame .short-band:has(.short-keep) .short-title { flex: 1 1 6rem; }
+}
+.short-band .short-kicker { white-space: normal; }
 .shop-gift { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .shop-keep .frame-head .shop-gift { width: 18px; height: 18px; margin-right: 8px; vertical-align: -4px; }
 .short-keep .short-sheet { visibility: visible; font-style: normal; }

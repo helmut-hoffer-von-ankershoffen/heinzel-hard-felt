@@ -339,7 +339,7 @@ def short_keep(b: ModuleType, ctx: Any, key: str, title: str) -> str:
         return ""
     e = b.esc
     return f"""
-      <details class="short-more short-keep" name="sheet-{key.replace("/", "-")}"><summary class="shop-open" data-shop-open="{key}">{ICON_GIFT}<span>{e(ctx.t["shop_buy_gift"])}</span></summary>
+      <details class="short-more short-keep" name="sheet-{key.replace("/", "-")}"><summary class="shop-open" data-shop-open="{key}" aria-label="{e(ctx.t["shop_buy_gift"])}">{ICON_GIFT}<span>{e(ctx.t["shop_pill"])}</span></summary>
         <div class="short-sheet">
           <button type="button" class="short-sheet-close" aria-label="{e(ctx.t["shop_close"])}"><span aria-hidden="true">×</span></button>
           <h3>{e(ctx.t["shop_buy_gift"])}</h3>
