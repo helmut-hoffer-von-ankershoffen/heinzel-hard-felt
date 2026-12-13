@@ -5,7 +5,7 @@ Run: uv run --with pyyaml python tools/import_events.py <directory of event file
 Each event file is Markdown with YAML frontmatter (title, date, tags, and a list of facts, each with its date and
 the source that was opened) and a body that opens with "# Title" and a paragraph on what happened. Only what may be
 public is taken: the date, a neutral headline, one or two plain sentences, the source links of the facts, and one
-to three tags mapped onto tags.yaml. A fact marked "not verified" is never taken, nor anything in a block marked
+to three tags: the file's `blog_tags` (slugs of tags.yaml), else its research tags mapped onto them. A fact marked "not verified" is never taken, nor anything in a block marked
 private, nor any section after the first paragraph; an event whose facts are all unverified is left out.
 
 Editorial decisions live in data/timeline-edits.json: `skip` (left out, with the reason) and `events` (a rewritten
@@ -235,6 +235,8 @@ def event(path: Path, edit: dict) -> tuple[dict | None, str]:
         "sources": sources,
     }
     entry.update({k: v for k, v in edit.items() if k in entry})
+    if meta.get("blog_tags"):  # the team's own choice from tags.yaml, recorded in the event file, wins
+        entry["tags"] = [str(t) for t in meta["blog_tags"]]
     problems = [k for k in ("headline", "text", "tags", "sources") if not entry[k]]
     if problems:
         return None, "no " + ", ".join(problems) + " (needs an edit)"

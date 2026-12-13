@@ -35,6 +35,9 @@ links, numbered in order) and `## How this was made` (shown as a fold-out).
 
 `tags.yaml` is the controlled vocabulary: slug, kind, name, definition and an "is not" note, in four languages. The
 build fails on a post with no tag, more than three, or one that the vocabulary does not list.
+Timeline events (`data/timeline.yaml`) and p(doom) headlines (the `tags` of each entry in `worry-or-sweep.yaml`,
+required for editions after 13 December 2026) carry one to three of the same tags. A tag's page shows its articles,
+then its Exponential entries and its p(doom) headlines, each newest first; `/tags/` counts all three.
 
 ## The timeline
 
@@ -54,7 +57,7 @@ The entries come from the team's researched event files. **The daily routine add
    import lists the ids that need it; the build fails on a missing, incomplete or stale translation (the English
    changed since) and on a translation for an event that is not on the timeline.
 4. Read the new entries by eye. Rewrite, retag or leave out an entry in `data/timeline-edits.json` (`events` or
-   `skip`, keyed by the file name), and run the import again. Deaths and self-harm, party politics and elections,
+   `skip`, keyed by the file name; tags are the event file's `blog_tags`, so retag there), and run the import again. Deaths and self-harm, party politics and elections,
    and anything resting mainly on unverified facts stay out.
 5. Write `data/timeline-meta.yaml` every evening, also when nothing was added: `last_scanned` (the date of the
    scan) and `added` (the number of new events; `0` shows "Scanned today; nothing worth adding."). The page's status
@@ -206,7 +209,7 @@ The build writes and checks (`seo.py`; the build fails with the page and the pro
   `Thing`, text under CC BY 4.0) and `BreadcrumbList`. Front page: `WebSite` and `Organization`. Tag and team pages:
   `BreadcrumbList`. Every JSON-LD block must parse, have its type's keys and only absolute https links.
 - `sitemap.xml` lists exactly the indexable pages, each with `<lastmod>` (from the data a page shows, or its source
-  file's last commit) and its language versions. `noindex,follow`: a tag with no article yet, and the filtered
+  file's last commit) and its language versions. `noindex,follow`: a tag with nothing filed under it yet, and the filtered
   timeline pages `/timeline/tag/<slug>/`. `noindex`: the 404 page and the redirect stubs (which carry a canonical to
   their target).
 - The four Atom feeds (`/feed.xml`, `/de/feed.xml`, ...) parse, have ids, `updated` (a correction counts), authors

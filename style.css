@@ -1068,6 +1068,9 @@ th .avatar img { --av: 32px; }
 .tl-tag-list { list-style: none; padding: 0; margin: 0 0 1.4em; }
 .tl-tag-list > li { padding: 10px 0; border-bottom: 1px solid var(--rule); }
 .tl-tag-list > li > a { font-weight: 600; }
+main > .tl-tag-list, main > .tag-timeline { max-width: 52rem; margin-left: auto; margin-right: auto; }
+main > .contents-head[id] { margin-top: 34px; }
+.tag-source { display: block; margin-top: 2px; }
 @media (max-width: 560px) { .tl-row-chips { margin-top: 6px; } }
 .tt-item a.tt-tag { display: inline-block; }
 

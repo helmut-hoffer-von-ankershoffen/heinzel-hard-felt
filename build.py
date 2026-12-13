@@ -15,7 +15,7 @@ import re
 import shutil
 import subprocess
 import sys
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime
 from pathlib import Path
 from urllib.parse import quote
@@ -1089,6 +1089,21 @@ WOS = json.loads((ROOT / "worry-or-sweep.yaml").read_text(encoding="utf-8"))
 SOURCES = json.loads((ROOT / "sources.yaml").read_text(encoding="utf-8"))
 
 
+def check_headline_tags(editions: list[dict[str, object]]) -> None:
+    """Every p(doom) headline carries one to three tags of tags.yaml; editions up to 13 December 2026 may lack them."""
+    vocabulary = {b["slug"] for b in read_blocks(ROOT / "tags.yaml")}
+    for ed in editions:
+        for e in ed["entries"]:
+            tags = e.get("tags", [])
+            if not tags and ed["date"] <= "2026-12-13":
+                continue
+            if not 1 <= len(tags) <= MAX_TAGS or len(set(tags)) != len(tags) or set(tags) - vocabulary:
+                fail("worry-or-sweep.yaml", f"{ed['date']} {e['headline'][:50]!r}: give 1 to {MAX_TAGS} tags of tags.yaml")
+
+
+check_headline_tags(WOS)
+
+
 def said_in[T](field: dict[str, T], lang: str, where: str) -> T:
     """A text the team wrote in every language; the build fails when the page's language is missing."""
     if lang not in field or not field[lang]:
@@ -2132,17 +2147,57 @@ def count(ctx: Ctx, n: int) -> str:
     return ctx.t["post_one"] if n == 1 else ctx.t["post_many"].replace("{n}", str(n))
 
 
+def headlines_tagged(slug: str) -> list[tuple[str, dict[str, object]]]:
+    """(edition day, headline) of every p(doom) headline with the tag, newest first."""
+    found = [(ed["date"], e) for ed in WOS for e in ed["entries"] if slug in e.get("tags", [])]
+    return dated.newest_first(found, key=lambda x: (x[1]["date"], x[0]))
+
+
+def tag_total(slug: str, posts: list[Post]) -> int:
+    """Articles, Exponential entries and p(doom) headlines that carry the tag."""
+    return sum(slug in p.tags for p in posts) + timeline.tag_count(TIMELINE, slug) + len(headlines_tagged(slug))
+
+
+def tag_counts(ctx: Ctx, slug: str, posts: list[Post]) -> str:
+    """The overview's line for one tag: "1 post · Exponential: 58 · p(doom): 3"; empty kinds are left out."""
+    n = sum(slug in p.tags for p in posts)
+    events, headlines = timeline.tag_count(TIMELINE, slug), len(headlines_tagged(slug))
+    parts = [count(ctx, n)] if n or not (events or headlines) else []
+    parts += [f"{ctx.t['timeline']}: {events}"] if events else []
+    parts += [f"p(doom): {headlines}"] if headlines else []
+    return " · ".join(parts)
+
+
+def tag_headlines(ctx: Ctx, slug: str) -> str:
+    """The p(doom) headlines with one tag, each in the source's words, linked to it, with the crab's verdict."""
+    pre = prefix(ctx.lang)
+    items = []
+    for _, e in headlines_tagged(slug):
+        chips_ = "".join(
+            f'<li><a class="chip tl-chip" href="{pre}/tags/{s}/">{esc(ctx.tags[s].name(ctx.lang))}</a></li>'
+            for s in e["tags"]
+        )
+        day = date.fromisoformat(e["date"])
+        items.append(
+            f'<li class="tl-tag-item"><time class="meta" datetime="{e["date"]}">{long_date(day, ctx.lang)}</time>'
+            f' <a href="{esc(e["url"])}" rel="noopener"{" lang=\'en\'" if ctx.lang == "en" else ""}>'
+            f"{said(e['headline'], ctx)}</a>"
+            f'<span class="meta tag-source">{esc(e["source"])} · {esc(ctx.t[e["verdict"]])}</span>'
+            f' <ul class="chips tl-row-chips">{chips_}</ul></li>'
+        )
+    return f'<ol class="tl-tag-list">{"".join(items)}</ol>'
+
+
 def tag_index(ctx: Ctx, posts: list[Post]) -> str:
     """Every tag with its definition, grouped into the world and Heinzel life."""
     groups = []
     for kind in ("world", "life"):
         rows = []
         for tag in (t for t in ctx.tags.values() if t.kind == kind):
-            n = sum(tag.slug in p.tags for p in posts)
             text = tag.text[ctx.lang]
             rows.append(f"""    <li class="tag-row">
       <a class="chip" href="{prefix(ctx.lang)}/tags/{tag.slug}/">{esc(text["name"])}</a>
-      <span class="tag-count">{count(ctx, n)}</span>
+      <span class="tag-count">{esc(tag_counts(ctx, tag.slug, posts))}</span>
       <p class="tag-def">{esc(text["definition"])}</p>
     </li>""")
         groups.append(f"""<section class="tag-group">
@@ -2163,18 +2218,29 @@ def tag_index(ctx: Ctx, posts: list[Post]) -> str:
 
 
 def tag_page(ctx: Ctx, tag: Tag, posts: list[Post]) -> str:
-    """One tag: its definition, what it is not, and its posts."""
+    """One tag: its definition, what it is not, then its articles, Exponential entries and p(doom) headlines."""
     text = tag.text[ctx.lang]
+    pre = prefix(ctx.lang)
     tagged = [p for p in posts if tag.slug in p.tags]
     items = "\n".join(entry(ctx, p) for p in tagged)
     listing = f'<ol class="entries">\n{items}\n</ol>' if tagged else f'<p class="empty">{esc(ctx.t["no_posts"])}</p>'
     rest = f"/tags/{tag.slug}/"
     n = timeline.tag_count(TIMELINE, tag.slug)
     on_timeline = (
+        f'<h2 class="contents-head" id="exponential">{esc(ctx.t["timeline"])} · {n}</h2>\n'
         f'<p class="read-on tag-timeline">{keeper(ctx, 22, "cp-inline")} '
-        f'<a href="{prefix(ctx.lang)}/timeline/tag/{tag.slug}/">'
-        f"{esc(ctx.t['tl_on_timeline_one' if n == 1 else 'tl_on_timeline_n'].format(n=n))}</a></p>"
+        f'<a href="{pre}/timeline/tag/{tag.slug}/">'
+        f"{esc(ctx.t['tl_on_timeline_one' if n == 1 else 'tl_on_timeline_n'].format(n=n))}</a></p>\n"
+        f"{timeline.tag_listing(TIMELINE, replace(tl_labels_for(ctx), keeper=''), tag.slug, pre)}"
         if n
+        else ""
+    )
+    h = len(headlines_tagged(tag.slug))
+    on_doom = (
+        f'<h2 class="contents-head" id="p-doom">p(doom) · {h}</h2>\n'
+        f'<p class="read-on"><a href="{pre}/worry-or-sweep/">{esc(ctx.t["worry_title"])}</a></p>\n'
+        f"{tag_headlines(ctx, tag.slug)}"
+        if h
         else ""
     )
     body = f"""{masthead(ctx, rest, home=False)}
@@ -2188,6 +2254,7 @@ def tag_page(ctx: Ctx, tag: Tag, posts: list[Post]) -> str:
 <h2 class="contents-head">{count(ctx, len(tagged))}</h2>
 {listing}
 {on_timeline}
+{on_doom}
 </main>"""
     head = Head(
         text["name"],
@@ -2195,8 +2262,8 @@ def tag_page(ctx: Ctx, tag: Tag, posts: list[Post]) -> str:
         rest,
         doc_title=f"{text['name']} {SEP} {ctx.t['tags']} {SEP} {TITLE}",
         meta=f"{text['definition']} {ctx.t['is_not']}: {text['is_not']}",
-        # A tag with no article yet is a definition and an empty list: followed, not indexed.
-        robots="" if tagged else "noindex,follow",
+        # A tag with nothing filed under it is only a definition: followed, not indexed.
+        robots="" if tag_total(tag.slug, posts) else "noindex,follow",
         jsonld=[breadcrumbs(ctx, (ctx.t["tags"], "/tags/"), (text["name"], rest))],
     )
     return page(ctx, head, body)
@@ -2791,7 +2858,7 @@ def sitemap_pages(posts: list[Post], vocabulary: dict[str, Tag]) -> list[tuple[s
     """Every indexable page (path without the language prefix) and the day it last changed.
 
     The day comes from the data a page shows (posts, corrections, editions, judgings, the evening scan) or, for a
-    page made from a source file, from that file's last commit. A tag without articles and the filtered timeline
+    page made from a source file, from that file's last commit. A tag with nothing filed under it and the filtered timeline
     pages are `noindex` and left out.
     """
 
@@ -2842,6 +2909,8 @@ def sitemap_pages(posts: list[Post], vocabulary: dict[str, Tag]) -> list[tuple[s
         rests += shop.rests(newest(git_date("data/shop.json"), chrome))
     for slug in vocabulary:
         tagged = [post_day[p.slug] for p in posts if slug in p.tags]
+        tagged += [e.date.isoformat() for e in TIMELINE.events if slug in e.tags]
+        tagged += [day for day, _ in headlines_tagged(slug)]
         if tagged:
             rests.append((f"/tags/{slug}/", newest(*tagged, git_date("tags.yaml"))))
     rests += [(f"/team/{a}/", by(a)) for a in AUTHORS]
