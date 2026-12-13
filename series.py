@@ -1028,7 +1028,7 @@ def short(o: Out, s: Series, i: Item, eager: bool) -> str:
         still = poster(o, f)
         shown = "poster" if eager else "data-poster"
         media = (
-            f'<video class="short-film"{"" if f.sound else " muted data-silent"} playsinline loop preload="none" {shown}="{still}"'
+            f'<video class="short-film"{"" if f.sound else " muted data-silent"} playsinline preload="none" {shown}="{still}"'
             f' width="{f.width}" height="{f.height}" aria-label="{e(i.still.alt)}" data-src="{o.url(f.src)}"></video>'
             f'<button type="button" class="short-play" aria-label="{e(o.t["play"])}" hidden>{ICON_PLAY}</button>'
         )

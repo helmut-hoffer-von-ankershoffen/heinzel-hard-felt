@@ -13,6 +13,9 @@
 // tap, the film does not run silently: its poster shows with a big play button, and one tap (or Enter, Space) plays it
 // with sound. The sound button or a tap on the film mutes, for this visit only. One film at a time.
 // The address follows the Short in view, so it can be forwarded; ?series= filters.
+// A film plays once, then the stream moves on to the next Short (without motion where the reader asks for less). It
+// stays where the reader is reading, sharing, touching or has scrolled; the last one stops. A film that stopped shows
+// the play button and plays again on a tap.
 (function () {
   "use strict";
   var files = {}; // picture address -> File, once fetched
@@ -163,6 +166,7 @@
     if (sent) { noteShare(sent, /^sms:/.test(sent.href) ? "messages" : "email"); return; }
     var heart = ev.target.closest(".short-like");
     if (heart) { like(heart); return; }
+    if (ev.target.closest(".short-play, .short-film") && over()) { start(current); return; }
     if (ev.target.closest(".short-play")) { setSound(true); return; }
     var mute = ev.target.closest(".short-sound, .short-film");
     if (mute) { setSound(blocked() ? true : !sound); return; }
@@ -208,6 +212,12 @@
   function blocked() {
     var b = current && current.querySelector(".short-play");
     return !!b && !b.hidden;
+  }
+
+  // The film in view has played to its end and rests there.
+  function over() {
+    var v = current && current.querySelector(".short-film");
+    return !!v && v.ended;
   }
 
   // Inside a tap or key press: Safari on iPhone allows sound per film, so every waiting film is loaded once here.
@@ -322,23 +332,39 @@
 
   function arrive(el) {
     leave();
-    var film = el.querySelector(".short-film");
-    visit = { key: el.dataset.key, el: el, ms: 0, since: 0, viewed: false, timer: 0, at: film ? film.currentTime : 0, loops: 0 };
+    visit = { key: el.dataset.key, el: el, ms: 0, since: 0, viewed: false, timer: 0, loops: 0 };
     resume();
   }
 
-  // Films loop, so "ended" never fires: the time jumping back to the start is one full pass.
-  function watched(ev) {
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var touching = false;
+  ["touchstart", "touchend", "touchcancel"].forEach(function (type) {
+    stream.addEventListener(type, function (ev) { touching = ev.touches.length > 0; }, { passive: true });
+  });
+
+  // The reader is busy with this Short or has moved off it: the stream stays where it is.
+  function held(el) {
+    return touching || sharing || document.visibilityState !== "visible" ||
+      !!el.querySelector(".short-more[open], .share-fallback:not([hidden])") ||
+      Math.abs(el.getBoundingClientRect().top - stream.getBoundingClientRect().top) > 8;
+  }
+
+  function ended(ev) {
     var v = ev.target;
-    if (!visit || !visit.el.contains(v)) return;
-    var t = v.currentTime;
-    if (v.duration && visit.at - t > v.duration / 2) {
+    if (!current || !current.contains(v)) return;
+    if (visit && visit.el === current) {
       note(visit.key, visit.loops ? "repeat" : "complete");
       visit.loops += 1;
     }
-    visit.at = t;
+    var next = after(current);
+    if (next && !held(current)) {
+      next.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" });
+      // A swipe or a tap may stop the scroll on the way: then the old film can still be played again.
+    }
+    current.querySelector(".short-play").hidden = false;
   }
-  [].forEach.call(stream.querySelectorAll(".short-film"), function (v) { v.addEventListener("timeupdate", watched); });
+
+  [].forEach.call(stream.querySelectorAll(".short-film"), function (v) { v.addEventListener("ended", ended); });
 
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "visible") { resume(); return; }
@@ -508,7 +534,8 @@
     if (ev.target.closest && ev.target.closest("dialog")) return; // the player's sheet has its own keys
     if (ev.shiftKey && /^Arrow/.test(ev.key)) return;
     if ((ev.key === "Enter" || ev.key === " ") && blocked() && !ev.target.closest("a, button, summary")) {
-      setSound(true); ev.preventDefault(); return;
+      if (over()) start(current); else setSound(true);
+      ev.preventDefault(); return;
     }
     if (ev.key === "ArrowDown" || ev.key === "PageDown" || ev.key === "j") { go(1); ev.preventDefault(); }
     else if (ev.key === "ArrowUp" || ev.key === "PageUp" || ev.key === "k") { go(-1); ev.preventDefault(); }
