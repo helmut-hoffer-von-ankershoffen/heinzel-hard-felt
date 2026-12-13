@@ -2171,3 +2171,11 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .shop-page .shop-tags { max-width: var(--stage); margin: 40px auto 0; padding: 0 var(--gutter-r) 0 var(--gutter-l); display: flex; flex-wrap: wrap; justify-content: flex-start; }
 .shop-buy img { background: #f6f2e8; }
 @media (max-width: 599px) { .sitebar:has(.nav-basket) .sitenav a.nav-home:first-child { box-shadow: 12px 0 10px -2px var(--paper); } }
+/* The shop by the header's photograph: three things from it laid over the lower corner, out of the flow. */
+.cover-cell { position: relative; align-self: center; }
+.cover-cell .cover { align-self: auto; }
+.shop-teaser { position: absolute; z-index: 2; right: -18px; bottom: -36px; width: 78%; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-decoration: none; color: var(--label-ink); transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+.shop-teaser:hover, .shop-teaser:focus-visible { transform: rotate(-2deg) translateY(-2px); }
+.shop-teaser img { display: block; width: 100%; height: auto; filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); }
+.shop-teaser span { padding: 2px 8px; font: 700 .62rem/1.5 var(--sans); letter-spacing: .1em; text-transform: uppercase; background: var(--fibre) 0 0 / 240px 240px, var(--label); border: 1px dashed color-mix(in srgb, var(--label-ink) 45%, transparent); border-radius: 3px; }
+@media (max-width: 599px) { .shop-teaser { right: -10px; bottom: -22px; width: 100%; } .shop-teaser span { font-size: .56rem; padding: 0 5px; } }

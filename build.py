@@ -556,6 +556,19 @@ def switch(ctx: Ctx, rest: str) -> str:
     return f'<nav class="langs" aria-label="{esc(ctx.t["language"])}">{"".join(links)}</nav>'
 
 
+def header_photo(ctx: Ctx, *, shop_teaser: bool) -> str:
+    """The masthead's photograph; on the front page, three things from the shop lie over its lower corner."""
+    photo = f"""<a class="cover" href="{prefix(ctx.lang)}/" tabindex="-1" aria-hidden="true"><picture>
+      <source type="image/webp" srcset="/images/cover-600.webp">
+      <img src="/images/cover-600.jpg" width="600" height="600" alt=""></picture></a>"""
+    if not shop_teaser:
+        return photo
+    return f"""<div class="cover-cell">{photo}
+      <a class="shop-teaser" href="{prefix(ctx.lang)}/shop/" aria-label="{esc(ctx.t["shop_teaser"])}">
+        <img src="/images/shop-teaser.webp?v={file_version("images/shop-teaser.webp")}" width="410" height="250" alt="">
+        <span aria-hidden="true">{esc(ctx.t["shop_title"])} →</span></a></div>"""
+
+
 def sections(t: dict) -> list[tuple[str, str]]:
     """The sections in their one order: the header nav lists them, and the footer's "Read" column follows it."""
     return [
@@ -608,9 +621,7 @@ def masthead(ctx: Ctx, rest: str, *, home: bool, compact: bool = False) -> str:
 </div>
 <header class="masthead {"masthead-home" if home else "masthead-inner"}{" masthead-compact" if compact else ""}{" masthead-shop" if rest.startswith("/shop/") else ""}">
   <div class="mast">
-    <a class="cover" href="{pre}/" tabindex="-1" aria-hidden="true"><picture>
-      <source type="image/webp" srcset="/images/cover-600.webp">
-      <img src="/images/cover-600.jpg" width="600" height="600" alt=""></picture></a>
+    {header_photo(ctx, shop_teaser=home and shop.is_open())}
     {"" if home else doom_teaser(ctx)}
     <div class="mast-text">
       <a class="experiment chip" href="{pre}/about/">{esc(t["experiment"])}</a>
