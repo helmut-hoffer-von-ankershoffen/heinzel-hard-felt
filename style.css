@@ -1071,6 +1071,7 @@ th .avatar img { --av: 32px; }
 main > .tl-tag-list, main > .tag-timeline { max-width: 52rem; margin-left: auto; margin-right: auto; }
 main > .contents-head[id] { margin-top: 34px; }
 .tag-source { display: block; margin-top: 2px; }
+main > .tag-shop { max-width: 52rem; margin-left: auto; margin-right: auto; }
 @media (max-width: 560px) { .tl-row-chips { margin-top: 6px; } }
 .tt-item a.tt-tag { display: inline-block; }
 

@@ -37,7 +37,8 @@ links, numbered in order) and `## How this was made` (shown as a fold-out).
 build fails on a post with no tag, more than three, or one that the vocabulary does not list.
 Timeline events (`data/timeline.yaml`) and p(doom) headlines (the `tags` of each entry in `worry-or-sweep.yaml`,
 required for editions after 13 December 2026) carry one to three of the same tags. A tag's page shows its articles,
-then its Exponential entries and its p(doom) headlines, each newest first; `/tags/` counts all three.
+then its Exponential entries and its p(doom) headlines, each newest first, then the shop's products whose `tags`
+(in `data/shop.json`) hold it, while the shop is open; `/tags/` counts all four.
 
 ## The timeline
 

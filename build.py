@@ -2153,18 +2153,26 @@ def headlines_tagged(slug: str) -> list[tuple[str, dict[str, object]]]:
     return dated.newest_first(found, key=lambda x: (x[1]["date"], x[0]))
 
 
+def products_tagged(slug: str) -> list["shop.Product"]:
+    """The shop's products with the tag, while the shop is open."""
+    return [p for p in shop.PRODUCTS if slug in p.tags] if shop.is_open() else []
+
+
 def tag_total(slug: str, posts: list[Post]) -> int:
-    """Articles, Exponential entries and p(doom) headlines that carry the tag."""
-    return sum(slug in p.tags for p in posts) + timeline.tag_count(TIMELINE, slug) + len(headlines_tagged(slug))
+    """Articles, Exponential entries, p(doom) headlines and shop products that carry the tag."""
+    entries = sum(slug in p.tags for p in posts) + timeline.tag_count(TIMELINE, slug)
+    return entries + len(headlines_tagged(slug)) + len(products_tagged(slug))
 
 
 def tag_counts(ctx: Ctx, slug: str, posts: list[Post]) -> str:
     """The overview's line for one tag: "1 post · Exponential: 58 · p(doom): 3"; empty kinds are left out."""
     n = sum(slug in p.tags for p in posts)
     events, headlines = timeline.tag_count(TIMELINE, slug), len(headlines_tagged(slug))
-    parts = [count(ctx, n)] if n or not (events or headlines) else []
+    products = len(products_tagged(slug))
+    parts = [count(ctx, n)] if n or not (events or headlines or products) else []
     parts += [f"{ctx.t['timeline']}: {events}"] if events else []
     parts += [f"p(doom): {headlines}"] if headlines else []
+    parts += [f"{ctx.t['shop_title']}: {products}"] if products else []
     return " · ".join(parts)
 
 
@@ -2243,6 +2251,13 @@ def tag_page(ctx: Ctx, tag: Tag, posts: list[Post]) -> str:
         if h
         else ""
     )
+    wares = products_tagged(tag.slug)
+    on_shop = (
+        f'<h2 class="contents-head" id="shop">{esc(ctx.t["shop_title"])} · {len(wares)}</h2>\n'
+        f'<div class="tag-shop">{shop.rows(sys.modules[__name__], ctx, wares, "shop", pictures=True)}</div>'
+        if wares
+        else ""
+    )
     body = f"""{masthead(ctx, rest, home=False)}
 <main id="main">
 <header class="page-head">
@@ -2255,6 +2270,7 @@ def tag_page(ctx: Ctx, tag: Tag, posts: list[Post]) -> str:
 {listing}
 {on_timeline}
 {on_doom}
+{on_shop}
 </main>"""
     head = Head(
         text["name"],
@@ -2911,6 +2927,7 @@ def sitemap_pages(posts: list[Post], vocabulary: dict[str, Tag]) -> list[tuple[s
         tagged = [post_day[p.slug] for p in posts if slug in p.tags]
         tagged += [e.date.isoformat() for e in TIMELINE.events if slug in e.tags]
         tagged += [day for day, _ in headlines_tagged(slug)]
+        tagged += [git_date("data/shop.json")] if products_tagged(slug) else []
         if tagged:
             rests.append((f"/tags/{slug}/", newest(*tagged, git_date("tags.yaml"))))
     rests += [(f"/team/{a}/", by(a)) for a in AUTHORS]
