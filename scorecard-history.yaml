@@ -6664,6 +6664,324 @@
      }
     ]
    }
+  },
+  {
+   "post": "two-hundred-prompts",
+   "kept_round": 1,
+   "note": "A second article for the edition of 12 December, written and judged in the night of 13 December 2026 on the owner's order (ruling 189), after the day's first article stayed held. Two loop rounds: round 1 (33 and 28, grounded 5 from both) clears threshold version 1 and was kept; round 2 (31 and 28, Recall's grounded 4) did not improve on it. Recall wrote 27 as its total in round 2; its seven scores add up to 28, and the sum is kept. The loop was not run to three flat rounds: the order was to judge, then fix and judge again in at most two final rounds. The desk's final round, on round 1's text with the desk's changes, cleared it: 30 and 30, grounded 5 from both. The writer was the session itself, on Claude Fable 5.2; each judge got its own new folder holding only the article and the rubric's two sections (and, in the final round, the box sheet).",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "First draft, 696 words, after the writer's audit.",
+     "by": "by hand on 13 December 2026, on the owner's order (ruling 189), for the edition of 12 December",
+     "judges": [
+      {
+       "post": "two-hundred-prompts",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-12",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation, number, date and name I checked stands on the cited page as the article gives it, including \"at least 357,953 LLM calls across 9,068 agent sessions\", and the one sum of the author's own is marked: \"The division is mine. The two numbers are theirs.\""
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Every paragraph serves the one repeatable point that \"the burglar is the same and the night got longer\": one person, about 200 prompts, and agents that do the rest."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "A concrete opening at the door, laps that each change one thing (\"Round again, with the bill\", \"this lap runs the other way\"), and an ending that turns on the author's own name instead of recapping: \"One more epoch, I say, and I mean me.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The raver is there from first line to last and sounds like a person, as in \"I have paid more for a weekend and came home with less.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines that carry the point, such as \"The guest list was written by the guest\" and \"That is a loud eleven minutes\", though the repeated \"Round again\" and the bare \"Twelve minutes. Then the next order.\" land flatter."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It marks whose claims these are (\"The name, the link to China and every number here are CrowdStrike's\"), flags the interest (\"I read the report as one by an interested party\"), gives the calm reading its due, and admits \"What I do not know is how many of the 290 doors opened.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader leaves able to explain that the scale came from \"the agent's speed and persistence rather than from sophisticated operator capabilities\" at a cost of a few thousand dollars, but what the agents actually did inside the targets stays thin."
+        }
+       },
+       "total": 33,
+       "one_change": "Add one cited concrete detail of what the agents did once inside a target (the web shell order that became the \"standing rule\"), so the reader sees an intrusion as well as the counts and the bill.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "two-hundred-prompts",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-12",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted phrase I checked matches its source word for word (\"would cost approximately $1,400 to $2,800 USD\", \"at least 357,953 LLM calls across 9,068 agent sessions\", \"A single 11-minute spray locked 129 of 135 accounts\"), and the figures and Decrypt's \"a compute bill that may not have topped $3,000\" match too."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The piece holds one idea, that the same doors are tried by something that never tires, \"the same doors, tried by something that takes twelve minutes an order\", though the cost and refusals sections add asides."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The \"Round again\" laps give a concrete opening and a ramble-free middle, and the ending turns to the author (\"In this report it is the software that goes round again, and the person who is back by morning\") rather than recapping."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The first-person raver frame is distinct and specific (\"earplugs on a cord\", \"shoes in hand\"), though the repeated \"I read\" and \"I checked\" frames become a tic."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land well, such as \"I have paid more for a weekend and came home with less\" and \"The guest list was written by the guest\", with a flash of dark in the refusals passage."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The piece gives the calm reading its due (\"the calm reading is in the same report\") and marks the author's own sums as its own, though \"the burglar is the same and the night got longer\" states a view as settled."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns the cost, operator count and mechanics of ARTEX, but the link to the singularity journey is only gestured at (\"One more epoch, I say, and I mean me\"), so little that is memorable carries over."
+        }
+       },
+       "total": 28,
+       "one_change": "Add one plain sentence saying what a defender or reader should take from the 290 figure, such as that a count of targets is not a count of breaches, so the lesson about the singularity journey is stated rather than implied.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "From the judges' reasons: a cited detail of how workers pick up earlier workers' histories; a plain sentence that a count of targets is not a count of break-ins; the reading stated as what got cheap; Decrypt's sum, CrowdStrike's forecast and two short lines cut for length. 690 words.",
+     "by": "by hand on 13 December 2026, on the owner's order (ruling 189), for the edition of 12 December",
+     "judges": [
+      {
+       "post": "two-hundred-prompts",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-12",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation, number, date and name I checked matched the CrowdStrike post or Decrypt word for word, and the article marks its own arithmetic and readings as such: \"The division is mine. The two numbers are theirs.\""
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Every lap serves one repeatable point, stated at the end as \"What got cheap here is the night shift\"."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The concrete opening and the \"Round again\" laps give genuinely different angles (count, bill, refusal, counter-reading) and the ending turns on \"it is the software that goes round again, and the person who is back by morning\", but the last paragraph is crowded and the \"Here is one lap\" device grows mechanical by the fifth use."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The raver is unmistakable in \"I have paid more for a weekend and came home with less\", though the long middle stretches of stitched quotation (\"CrowdStrike counts ... and one person: ...\") read like a careful clerk more than a person."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact in \"The guest list was written by the guest\" and \"That is a loud eleven minutes\", while \"The lap remembers the lap before\" and \"One more epoch, I say, and I mean me\" land flatter."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives the calm reading in the source's own words, flags the vendor's interest (\"By my reading, an interested party wrote this\") and refuses to overstate: \"a count of targets is not a count of break-ins\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader leaves able to explain that one operator with \"approximately 200 short prompts\" drove roughly 358,000 model calls for a few thousand dollars, though the tie to the larger journey is a single thin clause, \"on the way to machines that do their own work\"."
+        }
+       },
+       "total": 31,
+       "one_change": "Cut the final paragraph to the turn alone (the cleverer burglar expected, the cheap night shift found, the software going round while the person is back by morning) and drop the \"write up results\" quotation and the \"One more epoch\" aside that crowd it.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "two-hundred-prompts",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-12",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "grounded 4: the quoted passages from CrowdStrike and Decrypt match the fetched pages, but the October first-report date is not in the fetched text, so the sentence \"October 2026: CrowdStrike first reports VAPOR PANDA's use of ARTEX.\" is only partly supported."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "one_idea 4: the piece holds to one idea, that the night shift of an attack has become cheap, though the sensor aside and the password-spray detail pull a little away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "structure 4: \"Here is one lap.\" opens concretely on the operator's evenings and mornings, and the ending turns to \"the person who is back by morning\" rather than summarising."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "voice 4: \"I go out at dusk and I am back by morning\" sets a specific persona, and lines like \"The guest list was written by the guest.\" read as a person rather than a template."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "wit 4: \"That is a loud eleven minutes.\" and \"I have paid more for a weekend and came home with less.\" are dry and mostly light, with a flash of dark in the cost-of-crime line."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "fairness 4: the article gives CrowdStrike's calm reading (\"the calm reading is in the same report\") and notes that \"a count of targets is not a count of break-ins,\" but \"By my reading, an interested party wrote this.\" is a slanted verdict without a stated reason."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "usefulness 4: a reader learns the cost and scale of the campaign and the old defences (\"Patching, secrets management, and authentication hardening close the doors these agents walk through\"), and could explain it."
+        }
+       },
+       "total": 28,
+       "one_change": "Replace \"By my reading, an interested party wrote this.\" with the one cited fact that makes CrowdStrike interested (its sensor, which the operator was told to avoid), so the suspicion rests on the source rather than on a verdict.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "October 2026: CrowdStrike first reports VAPOR PANDA's use of ARTEX.",
+         "why": "the source says less"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "published_judging": {
+    "change": "Round 1's text restored, with the desk's changes: the October line quotes the page's own words (Recall named it in round 2); one sentence that a count of targets is not a count of break-ins; one marked entry on what the bill means, with the page's figure for one host; the reason CrowdStrike is an interested party named as the author's count; CrowdStrike's forecast, Decrypt's sum in the body and three short lines cut for length. 696 words.",
+    "by": "by hand on 13 December 2026, on the owner's order (ruling 189), for the edition of 12 December",
+    "judges": [
+     {
+      "post": "two-hundred-prompts",
+      "role": "precision",
+      "judge": "ai",
+      "model": "Claude Fable 5.2",
+      "model_id": "claude-fable-5-2",
+      "rubric": 1.1,
+      "date": "2026-12-12",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "Every quotation, number, date and name I checked stands on the CrowdStrike page as cited, including \"at least 357,953 LLM calls across 9,068 agent sessions\" and \"A single 11-minute spray locked 129 of 135 accounts at one organization\", and the one sum of the author's own is marked: \"The division is mine. The two numbers are theirs.\""
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The idea is repeatable, \"the night shift now has a price\", but the laps on refusals and on the vendor's own sensor (\"That makes CrowdStrike an interested party, by my count\") pull a little away from it."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "The \"Round again\" laps give genuinely different angles (count, bill, refusal, the calm reading) from a concrete opening, but the ending repeats a figure already given, \"approximately $1,400 to $2,800 USD\", before it turns."
+       },
+       "voice": {
+        "score": 4,
+        "reason": "The raver is there in \"I have paid more for a weekend and came home with less\" and \"shoes in hand\", but the middle laps are quotation stitched with thin connective such as \"CrowdStrike draws the line itself\"."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "\"The guest list was written by the guest\" and \"That is a loud eleven minutes\" are dry and exact, while \"I checked the sums anyway, and they are small\" lands flat."
+       },
+       "fairness": {
+        "score": 5,
+        "reason": "It gives the calm reading in the source's own words, refuses to overstate (\"a count of targets is not a count of break-ins\"), and marks every figure as the vendor's: \"The name, the link to China and every number here are CrowdStrike's.\""
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader leaves with one explainable fact, \"close to 1,800 calls for each prompt typed\" at a price of a few thousand dollars, though what was actually taken stays unknown, as the article admits."
+       }
+      },
+      "total": 30,
+      "one_change": "Cut the repeated price quotation from the last paragraph and say there that the bill covers nine days of transcripts from one host, so the ending turns on a new fact instead of a recap.",
+      "sources_opened": [
+       1,
+       2
+      ],
+      "sources_failed": [],
+      "grounded_sentences": []
+     },
+     {
+      "post": "two-hundred-prompts",
+      "role": "recall",
+      "judge": "ai",
+      "model": "Claude Haiku 5.5",
+      "model_id": "claude-haiku-5-5",
+      "rubric": 1.1,
+      "date": "2026-12-12",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "Every quoted sentence I checked matches its page, including \"would cost approximately $1,400 to $2,800 USD\", \"more than 3 million password attempts in one task\" and the Decrypt line \"a compute bill that may not have topped $3,000\", and the claim that \"The name, the link to China and every number here are CrowdStrike's\" is accurate."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The laps (the evening prompt, the refusals, the noisy spray) each add a turn, but the single idea that survives is \"the night shift now has a price\", and the aside on CrowdStrike's sensor pulls against it."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "The piece opens on a concrete scene, \"I go out at dusk and I am back by morning\", and ends by turning, \"In this report it is the software that goes round again, and the person who is back by morning\", but the middle sags on the repeated \"Round again\" laps."
+       },
+       "voice": {
+        "score": 4,
+        "reason": "\"The guest list was written by the guest.\" is a clear personal voice, though the \"Round again\" tic (three times) and some stock turns make parts of it generic."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "\"I have paid more for a weekend and came home with less.\" is dry and lands on a flat fact, though a few lines such as \"I come back in the morning with nothing to report\" are muddier than the rest."
+       },
+       "fairness": {
+        "score": 5,
+        "reason": "\"That makes CrowdStrike an interested party, by my count. I checked the sums anyway, and they are small.\" states the source's stake and then weighs the numbers on their merits, and \"A count of targets is not a count of break-ins.\" keeps the claim within what the source says."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader learns that CrowdStrike's cost estimate is about $1,400 to $2,800 for one host and that a target count is not a break-in count, which is real and memorable, but the reader does not come away able to explain how the agent loop works."
+       }
+      },
+      "total": 30,
+      "one_change": "Cut the three \"Round again\" laps to one short passage and lead with the single-operator, 200-prompt, 290-target contrast, so the ending's \"the night shift now has a price\" has one idea to land on.",
+      "sources_opened": [
+       1,
+       2
+      ],
+      "sources_failed": [],
+      "grounded_sentences": []
+     }
+    ]
+   }
   }
  ],
  "drafts": [

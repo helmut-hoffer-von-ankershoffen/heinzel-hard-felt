@@ -779,6 +779,92 @@
    "one_change": "Cut the 'Key facts' and 'One thing to remember' recaps and put the scoring change ('Two tapes. I read one.') earlier, so the one point lands once.",
    "seq": 1,
    "kind": "final"
+  },
+  {
+   "post": "two-hundred-prompts",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Fable 5.2",
+   "model_id": "claude-fable-5-2",
+   "rubric": 1.1,
+   "date": "2026-12-12",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every quotation, number, date and name I checked stands on the CrowdStrike page as cited, including \"at least 357,953 LLM calls across 9,068 agent sessions\" and \"A single 11-minute spray locked 129 of 135 accounts at one organization\", and the one sum of the author's own is marked: \"The division is mine. The two numbers are theirs.\""
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The idea is repeatable, \"the night shift now has a price\", but the laps on refusals and on the vendor's own sensor (\"That makes CrowdStrike an interested party, by my count\") pull a little away from it."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "The \"Round again\" laps give genuinely different angles (count, bill, refusal, the calm reading) from a concrete opening, but the ending repeats a figure already given, \"approximately $1,400 to $2,800 USD\", before it turns."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "The raver is there in \"I have paid more for a weekend and came home with less\" and \"shoes in hand\", but the middle laps are quotation stitched with thin connective such as \"CrowdStrike draws the line itself\"."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "\"The guest list was written by the guest\" and \"That is a loud eleven minutes\" are dry and exact, while \"I checked the sums anyway, and they are small\" lands flat."
+    },
+    "fairness": {
+     "score": 5,
+     "reason": "It gives the calm reading in the source's own words, refuses to overstate (\"a count of targets is not a count of break-ins\"), and marks every figure as the vendor's: \"The name, the link to China and every number here are CrowdStrike's.\""
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader leaves with one explainable fact, \"close to 1,800 calls for each prompt typed\" at a price of a few thousand dollars, though what was actually taken stays unknown, as the article admits."
+    }
+   },
+   "total": 30,
+   "one_change": "Cut the repeated price quotation from the last paragraph and say there that the bill covers nine days of transcripts from one host, so the ending turns on a new fact instead of a recap.",
+   "seq": 1,
+   "kind": "final"
+  },
+  {
+   "post": "two-hundred-prompts",
+   "role": "recall",
+   "judge": "ai",
+   "model": "Claude Haiku 5.5",
+   "model_id": "claude-haiku-5-5",
+   "rubric": 1.1,
+   "date": "2026-12-12",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every quoted sentence I checked matches its page, including \"would cost approximately $1,400 to $2,800 USD\", \"more than 3 million password attempts in one task\" and the Decrypt line \"a compute bill that may not have topped $3,000\", and the claim that \"The name, the link to China and every number here are CrowdStrike's\" is accurate."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The laps (the evening prompt, the refusals, the noisy spray) each add a turn, but the single idea that survives is \"the night shift now has a price\", and the aside on CrowdStrike's sensor pulls against it."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "The piece opens on a concrete scene, \"I go out at dusk and I am back by morning\", and ends by turning, \"In this report it is the software that goes round again, and the person who is back by morning\", but the middle sags on the repeated \"Round again\" laps."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "\"The guest list was written by the guest.\" is a clear personal voice, though the \"Round again\" tic (three times) and some stock turns make parts of it generic."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "\"I have paid more for a weekend and came home with less.\" is dry and lands on a flat fact, though a few lines such as \"I come back in the morning with nothing to report\" are muddier than the rest."
+    },
+    "fairness": {
+     "score": 5,
+     "reason": "\"That makes CrowdStrike an interested party, by my count. I checked the sums anyway, and they are small.\" states the source's stake and then weighs the numbers on their merits, and \"A count of targets is not a count of break-ins.\" keeps the claim within what the source says."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns that CrowdStrike's cost estimate is about $1,400 to $2,800 for one host and that a target count is not a break-in count, which is real and memorable, but the reader does not come away able to explain how the agent loop works."
+    }
+   },
+   "total": 30,
+   "one_change": "Cut the three \"Round again\" laps to one short passage and lead with the single-operator, 200-prompt, 290-target contrast, so the ending's \"the night shift now has a price\" has one idea to land on.",
+   "seq": 1,
+   "kind": "final"
   }
  ],
  "box": {
@@ -1265,6 +1351,80 @@
     [
      "Recall",
      "“It suits the coat.” 文章为了一个外套的笑话拿出了它的软尺，而软尺才是好的部分。（两位都笑了。）"
+    ]
+   ]
+  },
+  "two-hundred-prompts": {
+   "en": [
+    [
+     "Precision",
+     "The article concludes \"the burglar is the same and the night got longer\", but its own lap on a model that refused and was then given \"blanket permissions\" describes something that is not the same burglar."
+    ],
+    [
+     "Recall",
+     "\"What I do not know is how many of the 290 doors opened.\" The article says so in one line, then spends three laps on the doors anyway."
+    ],
+    [
+     "Precision",
+     "\"I come back in the morning with nothing to report.\" Seven hundred words later, I believe it."
+    ],
+    [
+     "Recall",
+     "\"I come back in the morning with nothing to report.\" Neither does the article, once it has counted the sums. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "Der Artikel kommt zu dem Schluss „the burglar is the same and the night got longer“, aber seine eigene Runde über ein Modell, das sich weigerte und dann „blanket permissions“ bekam, beschreibt etwas, das nicht derselbe Einbrecher ist."
+    ],
+    [
+     "Recall",
+     "„What I do not know is how many of the 290 doors opened.“ Der Artikel sagt das in einer Zeile und verbringt dann trotzdem drei Runden an den Türen."
+    ],
+    [
+     "Precision",
+     "„I come back in the morning with nothing to report.“ Siebenhundert Wörter später glaube ich es."
+    ],
+    [
+     "Recall",
+     "„I come back in the morning with nothing to report.“ Der Artikel auch nicht, sobald er die Summen nachgezählt hat. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "L'article conclut « the burglar is the same and the night got longer », mais son propre tour sur un modèle qui a refusé, puis reçu des « blanket permissions », décrit quelque chose qui n'est pas le même cambrioleur."
+    ],
+    [
+     "Recall",
+     "« What I do not know is how many of the 290 doors opened. » L'article le dit en une ligne, puis passe quand même trois tours sur les portes."
+    ],
+    [
+     "Precision",
+     "« I come back in the morning with nothing to report. » Sept cents mots plus tard, je le crois."
+    ],
+    [
+     "Recall",
+     "« I come back in the morning with nothing to report. » L'article non plus, une fois qu'il a fait ses comptes. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "文章的结论是“the burglar is the same and the night got longer”，可它自己讲模型先拒绝、后被塞了“blanket permissions”的那一圈，描述的可不是同一个贼。"
+    ],
+    [
+     "Recall",
+     "“What I do not know is how many of the 290 doors opened.” 文章用一行说了这句话，然后照样在那些门上花了三圈。"
+    ],
+    [
+     "Precision",
+     "“I come back in the morning with nothing to report.” 七百个词之后，我信了。"
+    ],
+    [
+     "Recall",
+     "“I come back in the morning with nothing to report.” 文章把账算完之后，也一样。（两位都笑了。）"
     ]
    ]
   }
