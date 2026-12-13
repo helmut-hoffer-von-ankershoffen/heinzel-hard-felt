@@ -1206,16 +1206,14 @@ def teaser(b: ModuleType, ctx: object, title: str, more: str, count: int = 6) ->
         return ""
     e = o.esc
     tiles = "".join(
-        f"""<li class="shorts-tile series-{i.series.slug}"><a href="{i.path}"><span class="shorts-tile-frame">
-      {img(o, i.still, "shorts-tile-card")}{'<span class="shorts-tile-play" aria-hidden="true"></span>' if i.film and i.film.playable else ""}</span>
-      <span class="shorts-tile-label">{e(i.series.title)}</span><span class="shorts-tile-title">{e(i.title)}</span></a></li>"""
+        f"""<li class="shorts-tile series-{i.series.slug}"><a href="{i.path}" aria-label="{e(i.series.title)}: {e(i.title)}"><span class="shorts-tile-frame">
+      {img(o, i.still, "shorts-tile-card")}{'<span class="shorts-tile-play" aria-hidden="true"></span>' if i.film and i.film.playable else ""}</span></a></li>"""
         for i in items
         if i.series
     )
     copy_media(b, o)
-    return f"""<section class="shorts-teaser" aria-labelledby="shorts-head">
-  <div class="head-row"><h2 class="frame-head" id="shorts-head">{e(title)}</h2>
-    <span class="shorts-social">{b.social("social-icon")}</span><a class="shorts-all" href="{o.pre}/shorts/">{e(more)} →</a></div>
+    return f"""<section class="shorts-teaser" aria-label="{e(title)}">
+  <div class="head-row"><a class="shorts-all" href="{o.pre}/shorts/">{e(more)} →</a></div>
   <ol class="shorts-row">{tiles}</ol>
 </section>"""
 
