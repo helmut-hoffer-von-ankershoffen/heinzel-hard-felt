@@ -1,30 +1,34 @@
-// The filters' Worker and its seed, against an in-memory SQLite standing in for D1: `npm test`.
+// The filters' Worker and how its database follows the site, against an in-memory SQLite standing in for D1: `npm test`.
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
 import worker from "./find.mjs";
-import { sql } from "./seed.mjs";
 
-function d1(data) {
+function d1() {
 	const db = new DatabaseSync(":memory:");
-	db.exec(sql(data));
-	const prepare = (query, params = []) => ({
-		bind: (...values) => prepare(query, values),
-		run: () => ({ results: db.prepare(query).all(Object.fromEntries(params.map((v, i) => [`?${i + 1}`, v]))) }),
-	});
+	const prepare = (query, params = []) => {
+		const bound = () => (params.length ? [Object.fromEntries(params.map((v, i) => [`?${i + 1}`, v]))] : []);
+		return {
+			bind: (...values) => prepare(query, values),
+			run: () => ({ results: db.prepare(query).all(...bound()) }),
+			first: async () => db.prepare(query).get(...bound()) ?? null,
+		};
+	};
 	return { db, DB: { prepare, batch: async (statements) => statements.map((s) => s.run()) } };
 }
 
-const data = {
+// The published /shop/tags.json; null stands for a site that does not answer.
+let site = {
 	version: "v1",
 	products: {
 		"mug-pip": ["mug", "pip", "hard-felt"],
 		"tee-pip": ["tee", "pip", "christmas-special"],
 		"mug-band": ["mug", "latent-heinzels"],
-		"o'quote": ["mug"],
+		"o'quote": ["mug", "mug"],
 	},
 };
-const env = d1(data);
+globalThis.fetch = async () => (site ? Response.json(site) : new Response("no", { status: 503 }));
+const env = d1();
 const get = (query, init) => worker.fetch(new Request(`https://hard-felt.com/shop/api/find${query}`, init), env);
 const ids = async (query) => (await (await get(query)).json()).ids.sort();
 
@@ -54,9 +58,14 @@ test("only GET, only tags, only this path", async () => {
 	assert.equal((await worker.fetch(new Request("https://hard-felt.com/shop/api/other"), env)).status, 404);
 });
 
-test("seeding again replaces what was there, and an empty shop empties it", () => {
-	env.db.exec(sql({ version: "v2", products: { "mug-pip": ["mug"] } }));
-	assert.equal(env.db.prepare("SELECT COUNT(*) AS n FROM filed").get().n, 1);
-	env.db.exec(sql({ version: "v3", products: {} }));
-	assert.equal(env.db.prepare("SELECT COUNT(*) AS n FROM filed").get().n, 0);
+test("the database follows the published list by itself", async () => {
+	site = { version: "v2", products: { "mug-new": ["mug", "easter"] } };
+	assert.deepEqual(await (await get("?tag=mug")).json(), { v: "v2", ids: ["mug-new"] });
+});
+
+test("a site that does not answer or says nonsense leaves the database as it is", async () => {
+	for (const broken of [null, { products: {} }, { version: "v3" }]) {
+		site = broken;
+		assert.deepEqual(await (await get("?tag=mug")).json(), { v: "v2", ids: ["mug-new"] });
+	}
 });

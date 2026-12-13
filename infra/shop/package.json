@@ -4,9 +4,8 @@
   "type": "module",
   "description": "The shop's filters under hard-felt.com/shop/api/",
   "scripts": {
-    "seed": "cf d1 query 03a42ee0-1322-4166-8c93-1792ad6ee68e --sql=\"$(node seed.mjs)\"",
     "test": "node --test test.mjs",
-    "deploy": "npm test && npm run seed && cf deploy"
+    "deploy": "npm test && cf deploy"
   },
   "devDependencies": {
     "cf": "1.0.0-beta.26",
