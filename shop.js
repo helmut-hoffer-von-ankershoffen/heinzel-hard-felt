@@ -36,8 +36,7 @@
     const n = Object.values(items).reduce((a, b) => a + b, 0);
     for (const el of document.querySelectorAll("[data-cart-count]")) el.textContent = n ? ` (${n})` : "";
     for (const el of document.querySelectorAll("[data-cart-pill]")) {
-      el.hidden = !n;
-      el.querySelector("[data-cart-n]").textContent = n;
+      el.querySelector("[data-cart-n]").textContent = n || "";
     }
   };
 

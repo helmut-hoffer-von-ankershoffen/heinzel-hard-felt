@@ -2016,7 +2016,6 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 @media (min-width: 600px) and (min-height: 521px) { .shop-bar { top: calc(var(--topbar-h) + var(--nav-h)); } }
 @media (max-width: 599px) { .shop-bar { top: 44px; } }
 .shop-pill { position: absolute; top: 8px; right: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 48px; height: 44px; padding: 0 12px; border-radius: 22px; background: var(--ink); color: var(--paper); text-decoration: none; font: 700 .9rem var(--sans); }
-.shop-pill[hidden] { display: none; }
 .shop-drawer { box-sizing: border-box; width: min(100%, 26rem); max-width: 100%; max-height: 90vh; margin: auto auto 0; padding: 20px 20px calc(20px + env(safe-area-inset-bottom)); border: 1px solid var(--rule); border-radius: 16px 16px 0 0; background: var(--paper); color: var(--ink); }
 @media (min-width: 700px) { .shop-drawer { margin: 0 0 0 auto; height: 100%; max-height: 100%; border-radius: 0; } }
 .shop-drawer::backdrop { background: rgba(0,0,0,.45); }

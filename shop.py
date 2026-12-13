@@ -391,7 +391,7 @@ def basket_pill(b: ModuleType, ctx: Any) -> str:
     """The basket with its count, hanging under the line of sections and staying with it; shown once it holds
     something (shop.js)."""
     return (
-        f'<div class="shop-bar"><a class="shop-pill" data-cart-pill href="{b.prefix(ctx.lang)}/shop/cart/" hidden '
+        f'<div class="shop-bar"><a class="shop-pill" data-cart-pill href="{b.prefix(ctx.lang)}/shop/cart/" '
         f'aria-label="{b.esc(ctx.t["shop_basket"])}">{ICON_BASKET}<span data-cart-n></span></a></div>'
     )
 
