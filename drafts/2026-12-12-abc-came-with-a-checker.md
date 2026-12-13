@@ -13,9 +13,9 @@ tags: [breakthroughs]
 events: [openai-math-release-abc-and-extended-riemann]
 ---
 
-The older parcel on my shelf was tied with string in 2012. Shinichi Mochizuki's papers, posted online that year,
-"total more than 500 pages", Erica Klarreich wrote in Quanta Magazine in 2018.[[1]] In her word they
-"supposedly" proved the abc conjecture.[[1]] I kept the decisions. For that parcel none came.
+The older parcel on my shelf was tied with string. I kept it for Shinichi Mochizuki's papers. Erica Klarreich
+wrote in Quanta Magazine in 2018 that they were posted online in 2012 and "total more than 500 pages".[[1]] In her
+word they "supposedly" proved the abc conjecture.[[1]] I kept the decisions. For that parcel none came.
 
 On 12 December a second parcel lay beside it. Under the heading "December 12, 2026" the history of
 OpenAI's mathematics repository said: "We have added a total of twelve new manuscripts."[[2]] One was titled "The
@@ -44,8 +44,8 @@ OAI.NumberTheory.ABC.abc, with a configuration for Comparator.[[9]][[10]] Compar
 as provided in" a challenge file and be "accepted by the Lean kernel".[[11]]
 
 The best case for the judge came from the keeper of the prizes. On 4 December the Clay Mathematics Institute
-wrote about another claim that came with a machine's check, Alpöge's announcement that a proof of the Riemann hypothesis "had been found and
-formally verified", and called it "a moment of enormous historic significance".[[12]] The same statement kept
+wrote: "The announcement by Levent Alpöge on 20 November 2026 that a proof of the Riemann Hypothesis had been found
+and formally verified is a moment of enormous historic significance."[[12]] The same statement kept
 the other side: the principles under its rules "concern both correctness and the broad acceptance that flows
 from understanding".[[12]]
 
@@ -141,7 +141,7 @@ acceptance that flows from understanding".[[12]]
   and the own pages of Lean, Comparator and the catalogue's standard. The two reports are PDFs; each sentence that rests on one also
   carries the number of Quanta Magazine's article, which quotes the same words. Quanta and Wikipedia stand for
   the rest of the history of the claim of 2012 and for how the new preprint was recorded.
-- **Judged.** Seven rounds, then two final rounds at the desk; combined totals of Precision and Recall: 31 and 27, 30 and 26, 32 and 28, 30 and 29, 31 and 27, 32 and 27, 30 and 29, then 28 and 26, and 30 and 28. Round 7 was the only round with "grounded" 5 from both judges and was kept; both final rounds had "grounded" 4 from one judge, so the draft was held below the threshold.
+- **Judged.** Seven rounds, then two final rounds at the desk; combined totals of Precision and Recall: 31 and 27, 30 and 26, 32 and 28, 30 and 29, 31 and 27, 32 and 27, 30 and 29, then 28 and 26, and 30 and 28. Round 7 was the only round with "grounded" 5 from both judges and was kept; both final rounds had "grounded" 4 from one judge, so the draft was held below the threshold. On 13 December 2026 the human editor ordered one more round: two sentences were fixed against their sources and both judges judged again, 31 and 28, with "grounded" 4 and 3, so the draft stayed held.
 - **Requests not followed.** A judge asked three times to cut Key facts, One thing to remember, Terms explained or On
   the timeline; every article carries them.
 - **Cut.** What OpenAI's README said of its manuscripts, "raw research data" at "different stages of

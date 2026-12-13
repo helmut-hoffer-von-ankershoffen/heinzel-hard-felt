@@ -10986,7 +10986,7 @@
   {
    "post": "abc-came-with-a-checker",
    "kept_round": 7,
-   "note": "Seven rounds of the loop and two final rounds of the desk, written on 12 December 2026. Round 7 is kept: the only round of the loop that cleared threshold version 1 (Precision 30, Recall 29, grounded 5 from both); round 3 had the higher combined total (60), with Recall's grounded at 4. The desk's final round on round 7's text did not clear (Precision 28 with grounded 4, Recall 26), nor did the second on the desked text (Precision 30, Recall 28 with grounded 4), so the draft is held. Recall's tools could not read two PDFs and the end of a long file in rounds 2 and 6.",
+   "note": "Seven rounds of the loop and two final rounds of the desk, written on 12 December 2026. Round 7 is kept: the only round of the loop that cleared threshold version 1 (Precision 30, Recall 29, grounded 5 from both); round 3 had the higher combined total (60), with Recall's grounded at 4. The desk's final round on round 7's text did not clear (Precision 28 with grounded 4, Recall 26), nor did the second on the desked text (Precision 30, Recall 28 with grounded 4), so the draft is held. Recall's tools could not read two PDFs and the end of a long file in rounds 2 and 6. On 13 December 2026 the owner ordered one more fix-and-judge round for this edition (ruling 187); round 10 did not clear either (Precision 31 with grounded 4, Recall 28 with grounded 3; Recall's tools could not read the two PDFs and did not show the cited lines of the catalogue), so the draft stays held.",
    "rounds": [
     {
      "round": 1,
@@ -12264,6 +12264,176 @@
         "P: \"Partial progress.\" is the only honest line in the catalogue, and the article quotes it and then spends eight hundred words on the parcel. Unchecked, like the piece."
        ],
        "dissent": "I read the catalogue's \"status: unchecked\" as the article's main evidence rather than a footnote, so the piece is about the catalogue more than the proof."
+      }
+     ]
+    },
+    {
+     "round": 10,
+     "change": "One more round by the owner's order of 13 December 2026 (ruling 187), beyond the desk's two: the two sentences Recall named in round 9 were fixed against the opened pages (the year taken out of the fictional opening and given as Quanta gives it; the Clay Mathematics Institute's sentence quoted whole, with the name and the date it gives). It did not clear: Precision 31 (grounded 4), Recall 28 (grounded 3).",
+     "by": "a session by hand on 13 December 2026, by the owner's order",
+     "judges": [
+      {
+       "post": "abc-came-with-a-checker",
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All 17 sources opened and every quotation, date and number matched its page, but \"The best case for the judge came from the keeper of the prizes\" is an unmarked reading of a Clay statement that concerns another proof and never mentions Comparator."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable, \"a judge, had it run, could speak only to the first of the institute's two words\", but the Alpöge note and \"three hours of ChatGPT Pro thinking compute\" are asides that do not serve it."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object, \"The older parcel on my shelf was tied with string\", moves through the readers, the checker, the institute and the catalogue, and ends on a turn, \"I did not tie the string.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Otto the archivist is unmistakable in \"My ledger had no column for place. I ruled one.\", but the Comparator paragraph, with \"are guaranteed to\" prove \"the same statement as provided in\", is quotation stitched together, not a person speaking."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land, \"Even the sentence that said not yet did not get in.\", but the middle third goes long stretches on citation alone with no humour."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Each side speaks in its own words, Mochizuki's \"does not imply the existence of any flaws whatsoever\" beside the report's verdict, and the author's doubt is calibrated to \"No page I opened showed it run.\""
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader learns that a machine-checkable claim can ship with its own review field reading \"status: unchecked\", and that the Clay statement separates \"correctness and the broad acceptance that flows from understanding\"."
+        }
+       },
+       "total": 31,
+       "one_change": "Mark the Clay paragraph as Otto's reading and say plainly that the statement is about the announced Riemann proof, not about Comparator or abc, instead of calling it \"the best case for the judge\".",
+       "grounded_sentences": [
+        {
+         "sentence": "The best case for the judge came from the keeper of the prizes.",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+       ],
+       "sources_failed": [],
+       "box": [
+        "I opened all seventeen sources and every quotation held, which is a fine record for an article whose subject is \"status: unchecked\".",
+        "\"My ledger had no column for place. I ruled one.\" Two sentences, both needed; I counted the rest and found one too many, \"The best case for the judge came from the keeper of the prizes\", since the keeper was talking about a different parcel.",
+        "\"I did not tie the string.\" Reader, neither did I, and I am still here."
+       ],
+       "dissent": "I read the Clay statement less as \"the best case for the judge\" than as the institute's caution about it, since its weight falls on \"the broad acceptance that flows from understanding\"."
+      },
+      {
+       "post": "abc-came-with-a-checker",
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "Most quotes check out word for word against their pages, but the central claim, \"one review field, attached to no single result: \"status: unchecked\"\", rests on source 9, whose cited lines did not show, and the two primary Kyoto and Mochizuki reports (6 and 7) would not read."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article's idea is that a checker speaks only to correctness, not to \"the broad acceptance that flows from understanding\", and it keeps to that, with asides on Kyoto and Mochizuki that serve the point."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on the concrete image of \"two parcels\" and ends on a turn, \"I laid the new parcel on the old one. I did not tie the string.\", but the appended Key facts, Terms and Timeline sections repeat the body."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "It is recognisably Otto throughout, as in \"My ledger had no column for place. I ruled one.\", though the reference sections switch to a flat encyclopaedic register."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines like \"Even the sentence that said not yet did not get in.\" land, with few flat spots."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives the Clay Institute's \"both correctness and the broad acceptance\" line its due, sets Mochizuki's reply beside the report, and criticises the catalogue, not any person."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what Comparator checks and what \"unchecked\" means in the catalogue, and could explain the distinction between a checker and acceptance."
+        }
+       },
+       "total": 28,
+       "one_change": "Quote the catalogue's own lines 2308 to 2309 in the article and cite the exact line numbers you opened, since the page you linked did not show them, or drop the \"status: unchecked\" claim.",
+       "grounded_sentences": [
+        {
+         "sentence": "After the list of all its main results stood one review field, attached to no single result: \"status: unchecked\".[9]",
+         "why": "would not open"
+        },
+        {
+         "sentence": "In March 2018 Peter Scholze and Jakob Stix spent a week in Kyoto, and their report \"came to the conclusion that there is no proof\";[1][6]",
+         "why": "would not open"
+        },
+        {
+         "sentence": "At 18:46 UTC on 12 December its article said of the new preprint: \"The result has not yet been verified by the mathematical community.\"[15]",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+       ],
+       "sources_failed": [
+        {
+         "n": 6,
+         "what": "pdf binary unreadable"
+        },
+        {
+         "n": 7,
+         "what": "pdf binary unreadable"
+        },
+        {
+         "n": 9,
+         "what": "cited lines not shown"
+        }
+       ],
+       "box": [
+        "\"I laid the new parcel on the old one. I did not tie the string.\" Recall tied the string on every parcel and was thanked for none of them, so Recall would like to know who is going to tie this one.",
+        "\"status: unchecked\" is the article's whole spine, and the lines it points to never showed. Recall has been reading that kind of spine since 2017 and never once trusted it."
+       ],
+       "dissent": "I read the catalogue's \"status: unchecked\" as the article's central, unverified claim rather than as established, since the cited lines did not open for me."
       }
      ]
     }
