@@ -845,7 +845,29 @@
   },
   "2026-12-12-openai-math-release-abc-and-extended-riemann": {
    "headline": "OpenAI posts claimed proofs of the abc conjecture and the extended Riemann hypothesis",
-   "text": "On 12 December 2026 OpenAI added twelve manuscripts by an unreleased internal model to its public mathematics repository, among them claimed proofs of the abc conjecture and of the extended Riemann hypothesis for Dedekind zeta functions. The repository says its results are at different stages of verification; the abc claim awaits checking by the mathematical community."
+   "text": "On 12 December 2026 OpenAI added twelve manuscripts by an unreleased internal model to its public mathematics repository, among them claimed proofs of the abc conjecture and of the extended Riemann hypothesis for Dedekind zeta functions. The repository says its results are at different stages of verification; the abc claim awaits checking by the mathematical community.",
+   "sources": [
+    {
+     "title": "history.md, \"December 12, 2026\", OpenAI",
+     "url": "https://github.com/openai/math/blob/main/history.md"
+    },
+    {
+     "title": "The abc conjecture, manuscript page, OpenAI",
+     "url": "https://github.com/openai/math/tree/main/preprints/The-abc-conjecture-December-11-2026"
+    },
+    {
+     "title": "openai/math README",
+     "url": "https://github.com/openai/math"
+    },
+    {
+     "title": "lean/formalization.yaml, OpenAI",
+     "url": "https://github.com/openai/math/blob/main/lean/formalization.yaml"
+    },
+    {
+     "title": "abc conjecture, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Abc_conjecture"
+    }
+   ]
   }
  }
 }

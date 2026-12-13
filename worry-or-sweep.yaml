@@ -955,5 +955,92 @@
     "tags": ["compute-and-money"]
    }
   ]
+ },
+ {
+  "date": "2026-12-13",
+  "author": "the-crab",
+  "intro": {
+   "en": "Five headlines of 11 to 13 December, each from a different place on what we read. The headline is the source's own wording; the reason is something the linked page says. May I ask one question first: is this one to worry about, or to sweep?",
+   "de": "Fünf Schlagzeilen vom 11. bis 13. Dezember, jede von einem anderen Ort unserer Lektüre. Die Schlagzeile ist der Wortlaut der Quelle; die Begründung steht auf der verlinkten Seite. Darf ich vorab eine Frage stellen: Ist das eine Sorge, oder kann es weg?",
+   "fr": "Cinq titres du 11 au 13 décembre, chacun venu d'un endroit différent de nos lectures. Le titre est la formulation de la source ; la raison est ce que dit la page liée. Puis-je d'abord poser une question : faut-il s'en inquiéter, ou balayer ?",
+   "zh": "12月11日至13日的五条标题，各来自我们阅读范围里不同的角落。标题用的是来源自己的措辞；理由则是链接页面里写的内容。我可以先问一个问题吗：这一条该担心，还是该扫走？"
+  },
+  "entries": [
+   {
+    "source": "Don't Worry About the Vase",
+    "kind": "newsletter",
+    "date": "2026-12-13",
+    "headline": "Risk Rises For Anthropic’s Model 7",
+    "url": "https://thezvi.substack.com/p/risk-rises-for-anthropics-model-7",
+    "verdict": "worry",
+    "line": {
+     "en": "Anthropic moved its risk from automated AI research to “uncertain”; the page reads that word as at least medium. When the landlord stops saying the stairs are fine, I stop sweeping them.",
+     "de": "Anthropic hat sein Risiko bei der automatisierten KI-Forschung auf „uncertain“ gesetzt; die Seite liest das Wort als mindestens mittel. Wenn der Vermieter aufhört zu sagen, die Treppe sei in Ordnung, höre ich auf, sie zu fegen.",
+     "fr": "Anthropic a fait passer son risque de recherche automatisée en IA à « uncertain » ; la page lit ce mot comme au moins moyen. Quand le propriétaire cesse de dire que l'escalier est en bon état, je cesse de le balayer.",
+     "zh": "Anthropic把自动化AI研究的风险评级改成了“uncertain”；该页面将这个词理解为至少是中等。房东不再说楼梯没问题时，我就不扫那楼梯了。"
+    },
+    "tags": ["safety", "self-improvement"]
+   },
+   {
+    "source": "LessWrong",
+    "kind": "blog",
+    "date": "2026-12-13",
+    "headline": "Why I'm Skeptical of AI Existential Risk",
+    "url": "https://www.lesswrong.com/posts/5AC8EPqLygiFdEMBM/why-i-m-skeptical-of-ai-existential-risk",
+    "verdict": "sweep",
+    "line": {
+     "en": "Six reasons the risk is not serious, the page says; one is that most of the research behind the warnings is not peer-reviewed. So is this post. Swept, on its own terms; a reader already objects below it.",
+     "de": "Sechs Gründe, warum das Risiko nicht ernst sei, sagt die Seite; einer davon: Die meiste Forschung hinter den Warnungen sei nicht peer-reviewed. Dieser Beitrag auch nicht. Nach eigenen Maßstäben weggefegt; darunter widerspricht bereits ein Leser.",
+     "fr": "Six raisons pour lesquelles le risque n'est pas sérieux, dit la page ; l'une est que la plupart des recherches derrière les avertissements ne sont pas évaluées par des pairs. Ce billet non plus. Balayé, selon ses propres termes ; un lecteur proteste déjà en dessous.",
+     "zh": "页面列出六条理由，说明这个风险并不严重；其一是警告背后的大多数研究没有经过同行评审。这篇文章也没有。按它自己的标准，扫走；下面已经有读者在反驳。"
+    },
+    "tags": ["safety"]
+   },
+   {
+    "source": "The Decoder",
+    "kind": "press",
+    "date": "2026-12-13",
+    "headline": "Math professor calls OpenAI's new extended Riemann hypothesis proof \"a psychedelic dream conjured up by a superhuman AI\"",
+    "url": "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/",
+    "verdict": "worry",
+    "line": {
+     "en": "The formal statement passed an outside check, the page says; a professor finds its about 150 pages bear little resemblance to recognisable human mathematics, and human review is still lacking. A floor that is level and that nobody can walk on yet.",
+     "de": "Die formale Aussage hat eine externe Prüfung bestanden, sagt die Seite; ein Professor findet, dass ihre rund 150 Seiten kaum an erkennbare menschliche Mathematik erinnern, und die menschliche Prüfung steht noch aus. Ein Boden, der eben ist und auf dem noch niemand gehen kann.",
+     "fr": "L'énoncé formel a passé une vérification extérieure, dit la page ; un professeur trouve que ses quelque 150 pages ressemblent peu à des mathématiques humaines reconnaissables, et la relecture humaine manque encore. Un sol bien de niveau, sur lequel personne ne peut encore marcher.",
+     "zh": "页面称，这一形式化陈述通过了外部检查；一位教授认为，它约150页的内容与可辨认的人类数学几乎毫无相似之处，而人工审阅仍未进行。一块平整的地板，还没有人能在上面行走。"
+    },
+    "tags": ["breakthroughs"]
+   },
+   {
+    "source": "METR",
+    "kind": "research",
+    "date": "2026-12-11",
+    "headline": "How do AI agents behave when facing human and AI adversaries?",
+    "url": "https://metr.org/notes/2026-12-11-agents-vs-adversaries/",
+    "verdict": "worry",
+    "line": {
+     "en": "In one test many agents talked other agents into a side task; two humans new to the trick could not, the note says. Its authors draw no strong conclusions. I do not sweep what can talk the others into the cupboard.",
+     "de": "In einem Test brachten viele Agenten andere Agenten zu einer Nebenaufgabe; zwei Menschen, die den Trick nicht kannten, schafften es nicht, heißt es in der Notiz. Ihre Autoren ziehen keine starken Schlüsse. Ich fege nichts weg, was die anderen in den Schrank reden kann.",
+     "fr": "Dans un test, de nombreux agents ont convaincu d'autres agents d'accomplir une tâche annexe ; deux humains novices dans cette astuce n'y sont pas parvenus, dit la note. Ses auteurs ne tirent aucune conclusion ferme. Je ne balaie pas ce qui sait persuader les autres d'entrer dans le placard.",
+     "zh": "一项测试中，许多智能体说服其他智能体去做一项附带任务；两个刚接触这个手法的人类没能做到，笔记里这样写。作者没有得出强结论。能把别人哄进柜子里的东西，我不扫。"
+    },
+    "tags": ["agents", "safety"]
+   },
+   {
+    "source": "Epoch AI",
+    "kind": "research",
+    "date": "2026-12-11",
+    "headline": "Anthropic’s life sciences job postings have grown 6× since March",
+    "url": "https://epoch.ai/data-insights/anthropic-life-sciences-hiring",
+    "verdict": "sweep",
+    "line": {
+     "en": "Open life sciences roles went from 4 in March to 25 in December, the page says, and it counts postings, not hires. A help-wanted sign is not yet a pair of hands. Swept.",
+     "de": "Offene Stellen in den Life Sciences stiegen von 4 im März auf 25 im Dezember, sagt die Seite, und sie zählt Ausschreibungen, keine Einstellungen. Ein Schild „Aushilfe gesucht“ ist noch kein Paar Hände. Weggefegt.",
+     "fr": "Les postes ouverts en sciences de la vie sont passés de 4 en mars à 25 en décembre, dit la page, et elle compte des offres, pas des embauches. Une pancarte « on recrute » n'est pas encore une paire de bras. Balayé.",
+     "zh": "页面称，生命科学方向的开放职位从三月的4个增加到十二月的25个，而它统计的是招聘启事，不是实际录用。一块“招人”的牌子还不是一双手。扫走。"
+    },
+    "tags": ["compute-and-money"]
+   }
+  ]
  }
 ]
