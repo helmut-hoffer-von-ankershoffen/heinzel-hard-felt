@@ -1,0 +1,5 @@
+# deploy tools leave these behind; the account cache must never be committed
+.cloudflare/
+.wrangler/
+node_modules/
+__pycache__/
