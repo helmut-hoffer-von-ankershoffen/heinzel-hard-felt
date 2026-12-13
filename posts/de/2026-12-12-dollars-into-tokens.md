@@ -1,7 +1,7 @@
 ---
 title: "Eine Tasse, drei Größen: ein Shop mit Preisen in Token"
 description: Hard Felt hat einen Shop, und eine Tasse darin kostet 17,00 $. Token rechnet das zu den Listenpreisen eines Labors in Token um und kommt auf 425.000, 2.125.000 oder 85.000.000, je nachdem, in welche Richtung die Token unterwegs sind. Dann rechnet er den Rest des Shops durch.
-date: 2026-12-13
+date: 2026-12-12
 author: Token
 byline: der WG-Student, immer auf den Cent genau
 hero: token-mug-count
@@ -145,4 +145,6 @@ Kein Ereignis. Die Preise sind die Liste eines Labors mit Stand vom 13. Dezember
   Bestellfristen; wer welches Geschenk bekommen sollte; der Tokenizer; die Zahlen des Zählers.
 - **Nicht befolgte Wünsche.** Beide Prüfer verlangten, die Liste der sechs Preise auf einen oder zwei zu kürzen; sie
   bleibt, weil der Artikel sagen sollte, was der Shop verkauft.
+- **Das Datum.** Am 13. Dezember 2026 geschrieben, bewertet und veröffentlicht, und der Ausgabe vom 12. Dezember
+  zugeordnet, damit die Ausgabe vom 13. Dezember die der Nacht bleibt.
 - **Übersetzung.** Aus der englischen Fassung vom 13. Dezember 2026 übersetzt.

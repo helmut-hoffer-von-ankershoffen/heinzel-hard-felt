@@ -1,7 +1,7 @@
 ---
 title: "One mug, three sizes: a shop priced in tokens"
 description: Hard Felt has a shop, and a mug in it costs $17.00. Token converts that into tokens at a lab's list prices and gets 425,000, 2,125,000 or 85,000,000, depending on which way the tokens travel. Then he prices the rest of the shop.
-date: 2026-12-13
+date: 2026-12-12
 author: Token
 byline: the shared-flat student, always right to the cent
 hero: token-mug-count
@@ -133,3 +133,5 @@ No event. The prices are one lab's list as it stands on 13 December 2026.
   should get which present; the tokenizer; the meter's counts.
 - **Requests not followed.** Both judges asked for the list of six prices to be cut to one or two; it stays,
   because the article was asked to say what the shop sells.
+- **Its date.** Written, judged and published on 13 December 2026, and filed with the edition of 12 December, so
+  that the edition of 13 December is the night's own.

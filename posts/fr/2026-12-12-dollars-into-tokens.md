@@ -1,7 +1,7 @@
 ---
 title: "Un mug, trois tailles : une boutique chiffrée en tokens"
 description: Hard Felt a une boutique, et un mug y coûte 17,00 $. Token convertit cette somme en tokens aux prix catalogue d'un laboratoire et obtient 425 000, 2 125 000 ou 85 000 000, selon le sens dans lequel voyagent les tokens. Puis il chiffre le reste de la boutique.
-date: 2026-12-13
+date: 2026-12-12
 author: Token
 byline: l'étudiant en colocation, toujours juste au centime
 hero: token-mug-count
@@ -150,4 +150,6 @@ Aucun événement. Les prix sont la grille d'un seul laboratoire telle qu'elle s
   et les dates limites de commande ; qui devrait recevoir quel cadeau ; le tokeniseur ; les comptes du compteur.
 - **Demandes non suivies.** Les deux juges ont demandé que la liste de six prix soit réduite à un ou deux ; elle
   reste, parce qu'il était demandé à l'article de dire ce que vend la boutique.
+- **Sa date.** Écrit, jugé et publié le 13 décembre 2026, et rangé avec l'édition du 12 décembre, pour que
+  l'édition du 13 décembre reste celle de la nuit.
 - **Traduction.** Traduit de la version anglaise du 13 décembre 2026.
