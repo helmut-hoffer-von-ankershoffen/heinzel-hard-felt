@@ -162,7 +162,7 @@ def main() -> int:
                 for n, name in enumerate(photos, 1)
             ]
             if p.get("flat"):  # the flat design, for words that run round a mug
-                shots.append(keep(picture_bytes(source, str(p["flat"])), media / f"{p['id']}-flat.jpg") | {"flat": True})
+                shots.insert(1, keep(picture_bytes(source, str(p["flat"])), media / f"{p['id']}-flat.jpg") | {"flat": True})  # second: it shows words and picture together
             item = {k: p[k] for k in ("id", "product", "url")}
             if p.get("title"):
                 item["title"] = p["title"]

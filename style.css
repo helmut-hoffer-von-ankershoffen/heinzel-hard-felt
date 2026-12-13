@@ -2092,3 +2092,5 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .shop-rel-name { font: italic .95rem/1.3 var(--serif); }
 .shop-related .shop-price { text-align: left; }
 .shop-offer .chips { margin: 14px 0 0; justify-content: flex-start; }
+.shop-say { display: block; }
+.shop-say b { font: 600 .78em var(--sans); font-style: normal; color: var(--muted); margin-right: .25em; }

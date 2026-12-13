@@ -301,8 +301,12 @@ def quote(b: ModuleType, p: Product) -> str:
     """The words on the thing, signed; the name of a thing without words. English, as printed."""
     if not p.line:
         return f'<p class="shop-line" lang="en">{b.esc(p.title)}</p>'
+    words = b.esc(p.line)
+    said = re.split(r"\s+(?=[A-Z][a-z]+: )", p.line)
+    if len(said) > 1 and all(re.match(r"[A-Z][a-z]+: ", x) for x in said):  # a talk: one line per speaker
+        words = "".join(f'<span class="shop-say"><b>{b.esc(who)}:</b> {b.esc(what)}</span> ' for who, _, what in (x.partition(": ") for x in said))
     return (
-        f'<blockquote class="shop-line" lang="en"><p>{b.esc(p.line)}</p>'
+        f'<blockquote class="shop-line" lang="en"><p>{words}</p>'
         f"<footer>{b.esc(p.signer)}</footer></blockquote>"
     )
 
