@@ -63,13 +63,13 @@
     // fit, so no word is ever cut (the footer and the front page hold them all).
     const basket = nav.parentElement.querySelector(".nav-basket");
     const fit = () => {
-      if (!basket) return;
+      if (!basket || basket.matches(".nav-basket-fab")) return; // elsewhere the line scrolls and keeps every section
       const links = [...nav.querySelectorAll("a")];
       for (const a of links) a.classList.remove("nav-cut");
       const spare = links.filter((a) => !a.matches('.nav-home, [aria-current="page"], [href$="/shop/"]')).reverse();
       while (nav.scrollWidth > nav.clientWidth + 1 && spare.length) spare.shift().classList.add("nav-cut");
     };
-    if (basket) new MutationObserver(() => { fit(); fade(); }).observe(basket, { attributes: true, attributeFilter: ["hidden"] });
+    if (basket) new MutationObserver(() => { if (basket.matches(".nav-basket-fab")) show(); else { fit(); fade(); } }).observe(basket, { attributes: true, attributeFilter: ["hidden"] });
     const show = () => {
       fit();
       const on = nav.querySelector('[aria-current="page"]');

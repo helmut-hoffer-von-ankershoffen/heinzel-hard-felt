@@ -1155,6 +1155,7 @@ def stream_page(o: Out, start: Item | None) -> str:
   <a class="stream-back" href="{o.pre}/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>{e(o.t["back_blog"])}</span></a>
   <label class="stream-filter"><span class="visually-hidden">{e(o.t["filter"])}</span><select>{options}</select></label>
   <a class="stream-unfilter" href="{o.pre}/shorts/" aria-label="{e(o.t["unfilter"])}" hidden><span aria-hidden="true">×</span></a>
+  {b.shop.basket_fab(b, o.ctx)}
 </header>
 <div class="stream-step">
   <button type="button" class="stream-prev" aria-label="{e(o.t["prev_short"])}" title="{e(o.t["prev_short"])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>

@@ -2237,7 +2237,7 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .about-shop-picture { text-align: center; }
 .about-shop-picture img { max-width: min(100%, 300px); height: auto; }
 /* On the shop's phone pages the masthead steps back: the mark stays in the line, in every language. */
-@media (max-width: 599px) { .sitebar:has(.nav-basket) .sitenav a.nav-home:first-child { display: inline-flex; } }
+@media (max-width: 599px) { .sitebar:has(.nav-basket:not(.nav-basket-fab)) .sitenav a.nav-home:first-child { display: inline-flex; } }
 /* The shop's choices in one line, the share sign at its end. */
 .shop-bar { display: flex; align-items: center; justify-content: center; gap: 4px; max-width: var(--stage); margin: -8px auto 8px; padding: 0 var(--gutter-r) 0 var(--gutter-l); }
 .shop-filter { flex: 0 1 34rem; display: flex; align-items: center; gap: 8px; min-width: 0; }
@@ -2350,3 +2350,11 @@ html:has(.shop-bar) { scroll-padding-top: calc(var(--shop-top) + var(--shop-bar-
   .shop-badge { animation: badge-hint 8s ease-in-out 1.6s infinite; }
   .shop-badge:hover { animation: badge-hover .6s ease-in-out infinite; }
 }
+
+/* The basket's pill on the pages that are not the shop's (cart-badge.js): the shop's red pill, shown only while there is
+   something to pay for or to put back; it sits at the end of the one line of sections and takes no row of its own. */
+.nav-basket-fab { min-width: 40px; margin-left: 8px; padding: 0 10px; gap: 4px; }
+.nav-basket-fab:not([aria-current]) { animation: none; }
+/* In the Shorts' top bar (over the film, dark): the same pill after the filter, never over the back link or the filter. */
+.stream-head .nav-basket-fab { flex: none; margin-left: 0; height: 36px; box-shadow: 0 0 0 1px rgba(255,255,255,.35); }
+.stream-head .nav-basket-fab[hidden] { display: none; }
