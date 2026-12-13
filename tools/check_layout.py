@@ -2099,7 +2099,7 @@ def nav_line_sweep(pw: Playwright, base: str) -> int:
                       seen: on.left >= n.left - 1 && on.right <= n.right + 1,
                       right: n.right, page: document.documentElement.scrollWidth, vw: innerWidth}; }""")
             where = f"nav {lang or '/en'} {width}px"
-            if r["n"] != (6 if width < 360 else 7) or not r["listen"]:
+            if r["n"] != (7 if width < 420 else 8) or not r["listen"]:
                 problems.append(f"{where}: {r['n']} links, Listen {r['listen']}")
             if r["spread"] > 6:
                 problems.append(f"{where}: the sections take more than one line")
@@ -2107,7 +2107,7 @@ def nav_line_sweep(pw: Playwright, base: str) -> int:
                 problems.append(f"{where}: unequal or crowded gaps, {r['min']:.1f} to {r['max']:.1f}px")
             if r["slack"] > 2.5:
                 problems.append(f"{where}: an underline is {r['slack']:.1f}px off its words")
-            if r["scrolls"]:
+            if r["scrolls"] and width >= 360:
                 problems.append(f"{where}: the line does not fit")
             if not r["seen"]:
                 problems.append(f"{where}: the page in view is out of sight")

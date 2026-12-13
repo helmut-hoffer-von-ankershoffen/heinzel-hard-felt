@@ -556,20 +556,26 @@ def switch(ctx: Ctx, rest: str) -> str:
     return f'<nav class="langs" aria-label="{esc(ctx.t["language"])}">{"".join(links)}</nav>'
 
 
-def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
-    """The top bar (greeting, languages, theme; fixed) and the masthead: the felt cover and wordmark, the purpose on the front page, the sections."""
-    t, pre = ctx.t, prefix(ctx.lang)
-    tag = "h1" if home else "p"
-    purpose = f'<p class="purpose"><strong>{esc(t["purpose_1"])}</strong> {esc(t["purpose_2"])}</p>' if home else ""
-    links = [
+def sections(t: dict) -> list[tuple[str, str]]:
+    """The sections in their one order: the header nav lists them, and the footer's "Read" column follows it."""
+    return [
         ("/", t["latest"]),
         ("/shorts/", t["series_link"]),
         ("/worry-or-sweep/", t["worry_title"]),
         ("/timeline/", t["timeline"]),
         ("/listen/", t["listen_title"]),
         ("/precision-and-recall/", t["pr_title"]),
+        *([("/shop/", t["shop_title"])] if shop.is_open() else []),
         ("/about/", t["about"]),
     ]
+
+
+def masthead(ctx: Ctx, rest: str, *, home: bool, compact: bool = False) -> str:
+    """The top bar (greeting, languages, theme; fixed) and the masthead: the felt cover and wordmark, the purpose on the front page, the sections."""
+    t, pre = ctx.t, prefix(ctx.lang)
+    tag = "h1" if home else "p"
+    purpose = f'<p class="purpose"><strong>{esc(t["purpose_1"])}</strong> {esc(t["purpose_2"])}</p>' if home else ""
+    links = sections(t)
     current = ' aria-current="page"'
     short = {
         "/": t["nav_s_latest"],
@@ -583,7 +589,7 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
 
     def nav_link(href: str, label: str) -> str:
         home = href == "/"  # on a phone the front page's link is Hard Felt's mark (the name is its aria-label)
-        on = href == rest or (href == "/shorts/" and rest.startswith("/shorts/"))
+        on = href == rest or (href in ("/shorts/", "/shop/") and rest.startswith(href))
         target = f"{pre}{href}"
         head = f'<a href="{target}"{current if on else ""}' + (f' class="nav-home" aria-label="{esc(label)}"' if home else "")
         if href not in short:
@@ -600,7 +606,7 @@ def masthead(ctx: Ctx, rest: str, *, home: bool) -> str:
     <button class="theme-switch" type="button" aria-label="{esc(t["theme_switch"])}">{THEME_ICON}</button>
   </div>
 </div>
-<header class="masthead {"masthead-home" if home else "masthead-inner"}">
+<header class="masthead {"masthead-home" if home else "masthead-inner"}{" masthead-compact" if compact else ""}">
   <div class="mast">
     <a class="cover" href="{pre}/" tabindex="-1" aria-hidden="true"><picture>
       <source type="image/webp" srcset="/images/cover-600.webp">
@@ -765,13 +771,9 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
     <div class="foot-cols">
       <nav class="foot-col" aria-label="{esc(t["footer_read"])}">
         <p class="foot-head">{esc(t["footer_read"])}</p>
-        <a href="{prefix(ctx.lang)}/">{esc(t["latest"])}</a>
-        <a href="{prefix(ctx.lang)}/worry-or-sweep/">{esc(t["worry_title"])}</a>
-        <a href="{prefix(ctx.lang)}/timeline/">{esc(t["timeline"])}</a>
-        <a href="{prefix(ctx.lang)}/listen/">{esc(t["listen_title"])}</a>
-        <a href="{prefix(ctx.lang)}/precision-and-recall/">{esc(t["pr_title"])}</a>
+        {read_links(ctx)}
         <a href="{prefix(ctx.lang)}/letters/">{esc(t["letters"])}</a>
-        <a href="{prefix(ctx.lang)}/tags/">{esc(t["tags"])}</a>{series_link(ctx)}
+        <a href="{prefix(ctx.lang)}/tags/">{esc(t["tags"])}</a>
       </nav>
       <nav class="foot-col" aria-label="{esc(t["footer_house"])}">
         <p class="foot-head">{esc(t["footer_house"])}</p>
@@ -780,7 +782,7 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
         <a href="{prefix(ctx.lang)}/sources/">{esc(t["sources_title"])}</a>
         <a href="{prefix(ctx.lang)}/the-meter/">{esc(t["meter_title"])}</a>
         <a href="{prefix(ctx.lang)}/rubric/">{esc(t["rubric"])}</a>
-        <a href="{prefix(ctx.lang)}/corrections/">{esc(t["corrections"])}</a>{shop.footer_link(sys.modules[__name__], ctx)}
+        <a href="{prefix(ctx.lang)}/corrections/">{esc(t["corrections"])}</a>
       </nav>
       <nav class="foot-col foot-follow" aria-label="{esc(t["footer_follow"])}">
         <p class="foot-head">{esc(t["footer_follow"])}</p>
@@ -810,11 +812,11 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
 """
 
 
-def series_link(ctx: Ctx) -> str:
-    """The one quiet link to the Shorts, when data/series.json exists."""
-    if not series.DATA.is_file():
-        return ""
-    return f'\n        <a href="{prefix(ctx.lang)}/shorts/">{esc(ctx.t["series_link"])}</a>'
+def read_links(ctx: Ctx) -> str:
+    """The footer's "Read" links in the header nav's order; About heads the next column, Shorts need data/series.json."""
+    skip = {"/about/"} | (set() if series.DATA.is_file() else {"/shorts/"})
+    links = [(href, label) for href, label in sections(ctx.t) if href not in skip]
+    return "\n        ".join(f'<a href="{prefix(ctx.lang)}{href}">{esc(label)}</a>' for href, label in links)
 
 
 def newsletter_line(ctx: Ctx) -> str:

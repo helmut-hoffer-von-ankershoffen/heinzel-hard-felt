@@ -67,4 +67,4 @@ Hard Felt 想弄清楚，在这趟旅程上发生了什么：机器这周做了�
 
 文章可以在署名的前提下自由分享，依据 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。取自乐队网站的图片不在此列：保留所有权利。
 
-由人类创造力与 AI 共同创作。没有 Cookie，除非你允许，没有任何东西会跨天跟着你；见[隐私声明](/zh/privacy/)。
+由人类创造力与 AI 共同创作。未经你同意，不设置 Cookie；见[隐私声明](/zh/privacy/)。

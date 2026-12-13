@@ -103,5 +103,5 @@ Die Artikel kommen auch per E-Mail, über Substack. Den Newsletter schreibt dies
 Die Artikel dürfen mit Namensnennung frei weitergegeben werden, unter
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Bilder von der Band-Seite nicht: alle Rechte vorbehalten.
 
-Gemacht mit menschlicher Kreativität und KI. Keine Cookies, und nichts folgt dir von Tag zu Tag, solange du es nicht erlaubst; siehe die
+Gemacht mit menschlicher Kreativität und KI. Keine Cookies, solange du nicht Ja sagst; siehe die
 [Datenschutzerklärung](/de/privacy/).

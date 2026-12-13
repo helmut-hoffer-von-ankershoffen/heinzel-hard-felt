@@ -268,6 +268,13 @@ def price(ctx: Any, p: Product) -> str:
     return out if len({v.price for v in p.variants}) == 1 else ctx.t["shop_from"].replace("{price}", out)
 
 
+def price_html(b: ModuleType, ctx: Any, p: Product) -> str:
+    """The row's price, the words before the amount ("about", "from about") set smaller."""
+    amount = money(ctx, gross(euro(p.amount)), "€")
+    before, found, after = price(ctx, p).partition(amount)
+    return f"<small>{b.esc(before)}</small>{b.esc(found + after)}"
+
+
 def connect_src() -> str:
     """What the Content-Security-Policy must allow for the checkout button."""
     return f" {API}" if SHOP.token else ""
@@ -304,7 +311,7 @@ def rows(b: ModuleType, ctx: Any, items: list[Product], at: str, *, pictures: bo
             )
         out.append(
             f'<li><a class="shop-buy" href="{b.prefix(ctx.lang)}/shop/{p.id}/" data-shop="{p.id}" data-shop-at="{at}">'
-            f'{pic}<span class="shop-kind">{e(kind)}</span><span class="shop-price">{e(price(ctx, p))}&#160;→</span></a></li>'
+            f'{pic}<span class="shop-kind">{e(kind)}</span><span class="shop-price">{price_html(b, ctx, p)}&#160;→</span></a></li>'
         )
     return f'<ul class="shop-rows">{"".join(out)}</ul>'
 
@@ -323,13 +330,6 @@ def safety(b: ModuleType, ctx: Any, kind: str = "") -> str:
     title = ctx.t["shop_safety"].replace("{provider}", PROVIDER)
     items = "".join(f"<li>{b.esc(line)}</li>" for line in lines)
     return f'<details class="shop-safety"><summary>{b.esc(title)}</summary><ul lang="en">{items}</ul></details>'
-
-
-def footer_link(b: ModuleType, ctx: Any) -> str:
-    """The footer's link to /shop/."""
-    if not is_open():
-        return ""
-    return f'\n        <a href="{b.prefix(ctx.lang)}/shop/">{b.esc(ctx.t["shop_title"])}</a>'
 
 
 def short_keep(b: ModuleType, ctx: Any, key: str, title: str) -> str:
@@ -390,7 +390,7 @@ def shell(b: ModuleType, ctx: Any, head: Any, heading: str, intro: str, inner: s
     """One shop page in the site's shell."""
     e = b.esc
     lead = f'<p class="standfirst">{e(intro)}</p>' if intro else ""
-    body = f"""{b.masthead(ctx, head.rest, home=False)}
+    body = f"""{b.masthead(ctx, head.rest, home=False, compact=True)}
 <main id="main">
 <article class="post page shop-page">
   <header class="post-head">
@@ -419,7 +419,7 @@ def shop_page(b: ModuleType, ctx: Any) -> str:
         cards[first.product_line].append(f"""<li class="shop-card">
       <img src="/images/shop/{first.src}" alt="{e(alt(ctx, first))}" width="{first.width}" height="{first.height}" loading="lazy" decoding="async">
       {quote(b, first)}
-      {rows(b, ctx, items, "shop", pictures=False)}
+      {rows(b, ctx, items, "shop", pictures=True)}
       {f'<p class="shop-from"><a href="{href}">{e(more)} →</a></p>' if more else ""}
     </li>""")
     named = bool(cards["latent-heinzels"])  # with one line only, no heading
@@ -461,12 +461,7 @@ def terms(b: ModuleType, ctx: Any) -> str:
         f"<li>{e(ctx.t[k].replace('{provider}', PROVIDER))}</li>"
         for k in ("shop_terms_seller", "shop_terms_delivery", "shop_terms_duty", "shop_terms_withdraw")
     )
-    links = (
-        f'<p class="shop-links"><a href="{e(SHOP_URL)}" rel="noopener">{e(ctx.t["shop_all"])} ↗</a> '
-        f'<a href="{b.prefix(ctx.lang)}/privacy/#shop">{e(ctx.t["privacy"])}</a> '
-        f'<a href="{b.prefix(ctx.lang)}/imprint/">{e(ctx.t["imprint"])}</a></p>'
-    )
-    return f'<div class="shop-terms"><ul>{items}</ul>{links}</div>'
+    return f'<div class="shop-terms"><ul>{items}</ul></div>'
 
 
 def shipping_line(ctx: Any, p: Product) -> str:
@@ -514,7 +509,6 @@ def product_page(b: ModuleType, ctx: Any, p: Product) -> str:
       <p class="shop-js" hidden><button type="button" class="shop-add" data-add data-shop="{p.id}" data-shop-at="shop">{e(t["shop_add"])}</button></p>
       <p class="shop-added" data-added role="status"></p>
       <noscript><ul class="shop-direct">{direct}</ul></noscript>
-      <p class="shop-from"><a href="{e(p.url)}" rel="noopener" data-shop="{p.id}" data-shop-at="shop">{e(t["shop_at_provider"].replace("{provider}", PROVIDER))} ↗</a></p>
       {safety(b, ctx, p.kind)}
       {more}
     </div>
