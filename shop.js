@@ -3,6 +3,8 @@
 // the shop's public token, else (or when that fails) by the direct checkout link. No third-party script, no cookie.
 (() => {
   const KEY = "hardfelt-cart";
+  const SENT = "hardfelt-sent"; // the basket that went to the checkout: kept aside, not in the basket
+  const SENT_FOR = 24 * 60 * 60 * 1000;
   const COUNTRY = "hardfelt-country";
   const MAX = 10;
   const lang = document.documentElement.lang.slice(0, 2);
@@ -200,6 +202,11 @@
     list.replaceChildren(...entries.map(([id, n]) => line(id, n)));
     if (gone) list.prepend(make("li", "shop-gone", say.shop_gone));
     empty.hidden = entries.length > 0;
+    const resume = cart.querySelector("[data-resume]");
+    if (resume) {
+      resume.hidden = entries.length > 0 || !sentRead();
+      empty.hidden = entries.length > 0 || !resume.hidden;
+    }
     for (const sum of sums) sum.hidden = entries.length === 0;
     if (!entries.length) return;
     let ship = 0;
@@ -241,6 +248,37 @@
     if (!id) throw new Error("no cart");
     return `${data.shop}/checkout/?${new URLSearchParams({ cartCurrency: data.currency, cartId: id })}`;
   };
+  const sentRead = () => {
+    try {
+      const kept = JSON.parse(localStorage.getItem(SENT));
+      if (kept && Date.now() - kept.at < SENT_FOR && kept.items && Object.keys(kept.items).length) return kept;
+      localStorage.removeItem(SENT);
+    } catch {
+      // Nothing was set aside.
+    }
+    return null;
+  };
+  const setAside = () => {
+    try {
+      localStorage.setItem(SENT, JSON.stringify({ at: Date.now(), items }));
+    } catch {
+      return; // Without storage the basket stays where it is.
+    }
+    items = {};
+    save();
+  };
+  const putBack = () => {
+    const kept = sentRead();
+    if (!kept) return;
+    try {
+      localStorage.removeItem(SENT);
+    } catch {
+      // The copy simply stays.
+    }
+    for (const [id, n] of Object.entries(kept.items)) items[id] = Math.min((items[id] || 0) + n, MAX);
+    save();
+    if (data) draw();
+  };
   const checkout = async (button) => {
     if (!Object.keys(items).length) return;
     button.disabled = true;
@@ -254,9 +292,12 @@
         // The direct link stands in.
       }
     }
+    // The basket is on its way to the checkout, so it is no longer here: a finished order leaves no full basket behind.
+    // Someone who did not finish gets it back with one click (or at once with the Back button).
+    setAside();
     location.assign(url);
-    // Coming back with the Back button must find a working button.
-    addEventListener("pageshow", () => { button.disabled = false; button.textContent = label; }, { once: true });
+    // Coming back with the Back button must find a working button, and the basket.
+    addEventListener("pageshow", () => { putBack(); button.disabled = false; button.textContent = label; }, { once: true });
   };
 
   // --- The gallery and its full screen --------------------------------------------------------------------------------
@@ -424,6 +465,7 @@
         openDrawer(id, n);
       });
     }
+    for (const button of document.querySelectorAll("[data-resume-go]")) button.addEventListener("click", putBack);
     for (const button of document.querySelectorAll("[data-checkout]")) {
       button.addEventListener("click", (ev) => checkout(ev.currentTarget));
     }

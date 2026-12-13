@@ -947,6 +947,10 @@ def cart_page(b: ModuleType, ctx: Any) -> str:
       <p>{e(t["shop_empty"])}</p>
       <p><a class="shop-back" href="{back}">{e(t["shop_back"])}</a></p>
     </div>
+    <div class="shop-empty" data-resume hidden>
+      <p>{e(t["shop_resume"])}</p>
+      <p><button type="button" class="shop-add" data-resume-go>{e(t["shop_resume_btn"])}</button></p>
+    </div>
     <div class="shop-pay" data-sum hidden>
       <p class="shop-amount shop-grand"><span data-with-ship>{e(t["shop_grand_label"])}</span><span data-without-ship hidden>{e(t["shop_goods_label"])}</span> <strong data-grand></strong></p>
       <p class="shop-tax" data-tax></p>
