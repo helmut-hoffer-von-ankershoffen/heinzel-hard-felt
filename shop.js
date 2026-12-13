@@ -386,6 +386,26 @@
     if (!form) return;
     const selects = [...form.querySelectorAll("select")];
     const clear = form.querySelector("[type=reset]");
+    // The bar stays under the navigation: its real height (one row, or two with "show everything") goes to the page's
+    // CSS, so anchors land below it.
+    const bar = form.closest(".shop-bar");
+    // The navigation's own height is read too (a wide window's sections can wrap to two lines); CSS holds the same
+    // values as the fallback before this runs.
+    const nav = document.querySelector(".sitebar");
+    const measure = () => {
+      const root = document.documentElement.style;
+      if (bar) root.setProperty("--shop-bar-h", bar.offsetHeight + "px");
+      if (nav) {
+        const st = getComputedStyle(nav);
+        root.setProperty("--shop-top", st.position === "sticky" ? (parseFloat(st.top) || 0) + nav.offsetHeight + "px" : "0px");
+      }
+    };
+    if (bar && window.ResizeObserver) {
+      const ro = new ResizeObserver(measure);
+      ro.observe(bar);
+      if (nav) ro.observe(nav);
+      addEventListener("resize", measure);
+    }
     const cards = [...document.querySelectorAll(".shop-card")];
     const filed = Object.assign({}, ...cards.map((c) => JSON.parse(c.dataset.filed)));
     const has = (id, tags) => tags.every((t) => filed[id].includes(t));

@@ -2068,7 +2068,7 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .shop-head-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0 24px; margin: -12px 0 16px; font: 600 .85rem var(--sans); }
 .shop-jump { display: flex; gap: 8px; align-items: center; margin: 0; }
 .shop-jump a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); }
-.shop-card[id] { scroll-margin-top: calc(var(--topbar-h) + 64px); }
+.shop-card[id] { scroll-margin-top: calc(var(--shop-top, var(--topbar-h)) + var(--shop-bar-h, 56px) + 12px); }
 /* Share: a quiet word; the menu is the articles'. */
 .shop-share { display: inline-block; margin: 0; }
 .shop-share > summary { justify-content: center; width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink); }
@@ -2290,6 +2290,15 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .shop-page .post-head.shop-head { margin-bottom: 24px; }
 .shop-head .standfirst { margin-bottom: 0; }
 .shop-bar { margin: 0 auto 24px; }
+/* The choices and the share sign stay as a second line under the navigation (owner, 13 December 2026), opaque paper to
+   the window's edges, a hairline under it. --shop-top is what the stuck navigation covers: a phone keeps one line
+   (--tool), a wide window the top strip and the sections; a short window keeps nothing, so this stays in the flow too. */
+:root { --shop-top: var(--tool); }
+@media (min-width: 600px) { :root { --shop-top: calc(var(--topbar-h) + var(--nav-h, 43px)); } }
+.shop-bar { position: sticky; top: var(--shop-top); z-index: 23; isolation: isolate; padding-top: 6px; padding-bottom: 6px; margin-top: 0; margin-bottom: 16px; }
+.shop-bar::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--paper); box-shadow: 0 0 0 100vmax var(--paper), 0 1px 0 100vmax var(--rule); clip-path: inset(0 -100vmax -1px); pointer-events: none; }
+html:has(.shop-bar) { scroll-padding-top: calc(var(--shop-top) + var(--shop-bar-h, 56px) + 8px); }
+@media (max-height: 520px) { :root { --shop-top: 0px; } .shop-bar { position: static; } .shop-bar::before { display: none; } }
 
 /* A phone's front page (owner, 13 December 2026): the wordmark moves up into the room between the tag and the shop
    things, a little to the right; the height it frees goes above the episode row, the Shorts and the navigation. */
