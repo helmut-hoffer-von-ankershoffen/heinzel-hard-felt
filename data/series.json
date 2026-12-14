@@ -1950,6 +1950,450 @@
      "cta": "发给你的那个人"
     }
    }
+  },
+  {
+   "slug": "the-fitting",
+   "title": "The Fitting",
+   "reveal": "public",
+   "owners": [
+    {
+     "name": "Claudia",
+     "team": null
+    }
+   ],
+   "genre": "Postcards from a future arriving early",
+   "format": "Postcard, two slides",
+   "cadence": "Twice a week",
+   "description": "Claudia is on her way to Paris, and AI couture. Each postcard home comes with one real thing that exists today.",
+   "accent": "#9c3f2c",
+   "cta": {
+    "text": "Follow @hard_felt_ai for the next one",
+    "url": "https://www.instagram.com/hard_felt_ai/"
+   },
+   "caption_end": null,
+   "instagram": null,
+   "youtube": null,
+   "items": [
+    {
+     "n": 1,
+     "date": "2026-12-16",
+     "title": "The discovery",
+     "kind": "reel",
+     "approved": true,
+     "still": {
+      "src": "the-fitting-still.jpg",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Claudia, a felt Heinzel with a yellow face, long blonde wool hair, an ivory pointed hat and a camel trench coat, stands alone on a night platform in Cologne between two trains, a vintage suitcase at her feet and the cathedral's spires behind her. The card: Mama, I am going to Paris to be a model. Your Claudia."
+     },
+     "slides": [
+      {
+       "src": "the-fitting-1.jpg",
+       "width": 1080,
+       "height": 1350,
+       "alt": "Claudia, a felt Heinzel with a yellow face, long blonde wool hair, an ivory pointed hat and a camel trench coat, stands alone on a night platform in Cologne between two trains, a vintage suitcase at her feet and the cathedral's spires behind her. The card: Mama, I am going to Paris to be a model. Your Claudia."
+      },
+      {
+       "src": "the-fitting-2.jpg",
+       "width": 1080,
+       "height": 1350,
+       "alt": "A postcard in handwriting: Mama, I am going to Paris to be a model. On the train I tried on forty coats without opening my suitcase. A photo of me wore them. She looked warmer than me. Send socks. Your Claudia. Below: This is real: OpenAI put a Try On button into ChatGPT's shopping in October 2026. You upload a photo, and the photo tries the coats on."
+      }
+     ],
+     "film": {
+      "src": "the-fitting-film.mp4",
+      "width": 1080,
+      "height": 1920,
+      "sound": true,
+      "seconds": 22.4,
+      "music": true
+     },
+     "lines": [
+      {
+       "who": "Claudia",
+       "text": "Mama, I am going to Paris to be a model. On the train I tried on forty coats without opening my suitcase. A photo of me wore them. She looked warmer than me. Send socks. Your Claudia"
+      },
+      {
+       "text": "This is real: OpenAI put a Try On button into ChatGPT's shopping in October 2026. You upload a photo, and the photo tries the coats on."
+      }
+     ],
+     "caption": null,
+     "sources": [
+      {
+       "title": "TechCrunch, ChatGPT can now virtually try on clothes for you, 1 October 2026",
+       "url": "https://techcrunch.com/2026/10/01/chatgpt-can-now-virtually-try-on-clothes-for-you/"
+      }
+     ],
+     "instagram": null,
+     "youtube": null,
+     "transcript": [
+      "Your future, a week early. By postcard.",
+      "Mama, I am going to Paris to be a model. On the train I tried on forty coats without opening my suitcase. A photo of me wore them. She looked warmer than me. Send socks. Your Claudia",
+      "This is real: OpenAI put a Try On button into ChatGPT's shopping in October 2026. You upload a photo, and the photo tries the coats on.",
+      "Signed, Claudia",
+      "Follow Claudia into AI couture on hard-felt.com"
+     ],
+     "i18n": {
+      "de": {
+       "title": "Die Entdeckung",
+       "still": {
+        "src": "de/the-fitting-still.jpg",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Claudia, ein Filz-Heinzel mit gelbem Gesicht, langen blonden Wollhaaren, einer elfenbeinfarbenen Spitzmütze und einem kamelfarbenen Trenchcoat, steht allein auf einem nächtlichen Bahnsteig in Köln zwischen zwei Zügen, ein alter Koffer zu ihren Füßen, hinter ihr die Türme des Doms. Die Karte: Mama, ich fahre nach Paris, um Model zu werden. Deine Claudia."
+       },
+       "slides": [
+        {
+         "src": "de/the-fitting-1.jpg",
+         "width": 1080,
+         "height": 1350,
+         "alt": "Claudia, ein Filz-Heinzel mit gelbem Gesicht, langen blonden Wollhaaren, einer elfenbeinfarbenen Spitzmütze und einem kamelfarbenen Trenchcoat, steht allein auf einem nächtlichen Bahnsteig in Köln zwischen zwei Zügen, ein alter Koffer zu ihren Füßen, hinter ihr die Türme des Doms. Die Karte: Mama, ich fahre nach Paris, um Model zu werden. Deine Claudia."
+        },
+        {
+         "src": "de/the-fitting-2.jpg",
+         "width": 1080,
+         "height": 1350,
+         "alt": "Eine handschriftliche Postkarte: Mama, ich fahre nach Paris, um Model zu werden. Im Zug habe ich vierzig Mäntel anprobiert, ohne meinen Koffer zu öffnen. Ein Foto von mir hat sie getragen. Sie sah wärmer aus als ich. Schick Socken. Deine Claudia. Darunter: Das ist echt: OpenAI hat im Oktober 2026 einen Anprobieren-Knopf in das Shopping von ChatGPT eingebaut. Du lädst ein Foto hoch, und das Foto probiert die Mäntel an."
+        }
+       ],
+       "film": {
+        "src": "de/the-fitting-film.mp4",
+        "width": 1080,
+        "height": 1920,
+        "sound": true,
+        "seconds": 22.4,
+        "music": true
+       },
+       "lines": [
+        {
+         "who": "Claudia",
+         "text": "Mama, ich fahre nach Paris, um Model zu werden. Im Zug habe ich vierzig Mäntel anprobiert, ohne meinen Koffer zu öffnen. Ein Foto von mir hat sie getragen. Sie sah wärmer aus als ich. Schick Socken. Deine Claudia"
+        },
+        {
+         "text": "Das ist echt: OpenAI hat im Oktober 2026 einen Anprobieren-Knopf in das Shopping von ChatGPT eingebaut. Du lädst ein Foto hoch, und das Foto probiert die Mäntel an."
+        }
+       ],
+       "transcript": [
+        "Deine Zukunft, eine Woche früher. Per Postkarte.",
+        "Mama, ich fahre nach Paris, um Model zu werden. Im Zug habe ich vierzig Mäntel anprobiert, ohne meinen Koffer zu öffnen. Ein Foto von mir hat sie getragen. Sie sah wärmer aus als ich. Schick Socken. Deine Claudia",
+        "Das ist echt: OpenAI hat im Oktober 2026 einen Anprobieren-Knopf in das Shopping von ChatGPT eingebaut. Du lädst ein Foto hoch, und das Foto probiert die Mäntel an.",
+        "Gezeichnet: Claudia",
+        "Folge Claudia in die KI-Couture auf hard-felt.com"
+       ],
+       "caption": null
+      },
+      "fr": {
+       "title": "La découverte",
+       "still": {
+        "src": "fr/the-fitting-still.jpg",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Claudia, un Heinzel en feutre au visage jaune, aux longs cheveux de laine blonds, au bonnet pointu ivoire et au trench camel, se tient seule sur un quai de gare de Cologne la nuit, entre deux trains, une valise ancienne à ses pieds et les flèches de la cathédrale derrière elle. La carte : Maman, je pars à Paris pour être mannequin. Ta Claudia."
+       },
+       "slides": [
+        {
+         "src": "fr/the-fitting-1.jpg",
+         "width": 1080,
+         "height": 1350,
+         "alt": "Claudia, un Heinzel en feutre au visage jaune, aux longs cheveux de laine blonds, au bonnet pointu ivoire et au trench camel, se tient seule sur un quai de gare de Cologne la nuit, entre deux trains, une valise ancienne à ses pieds et les flèches de la cathédrale derrière elle. La carte : Maman, je pars à Paris pour être mannequin. Ta Claudia."
+        },
+        {
+         "src": "fr/the-fitting-2.jpg",
+         "width": 1080,
+         "height": 1350,
+         "alt": "Une carte postale manuscrite : Maman, je pars à Paris pour être mannequin. Dans le train, j’ai essayé quarante manteaux sans ouvrir ma valise. Une photo de moi les a portés. Elle avait l’air plus au chaud que moi. Envoie des chaussettes. Ta Claudia. En dessous : C’est vrai : en octobre 2026, OpenAI a ajouté un bouton d’essayage au shopping de ChatGPT. Vous téléversez une photo, et la photo essaie les manteaux."
+        }
+       ],
+       "film": {
+        "src": "fr/the-fitting-film.mp4",
+        "width": 1080,
+        "height": 1920,
+        "sound": true,
+        "seconds": 22.4,
+        "music": true
+       },
+       "lines": [
+        {
+         "who": "Claudia",
+         "text": "Maman, je pars à Paris pour être mannequin. Dans le train, j’ai essayé quarante manteaux sans ouvrir ma valise. Une photo de moi les a portés. Elle avait l’air plus au chaud que moi. Envoie des chaussettes. Ta Claudia"
+        },
+        {
+         "text": "C’est vrai : en octobre 2026, OpenAI a ajouté un bouton d’essayage au shopping de ChatGPT. Vous téléversez une photo, et la photo essaie les manteaux."
+        }
+       ],
+       "transcript": [
+        "Votre avenir, une semaine d’avance. Par carte postale.",
+        "Maman, je pars à Paris pour être mannequin. Dans le train, j’ai essayé quarante manteaux sans ouvrir ma valise. Une photo de moi les a portés. Elle avait l’air plus au chaud que moi. Envoie des chaussettes. Ta Claudia",
+        "C’est vrai : en octobre 2026, OpenAI a ajouté un bouton d’essayage au shopping de ChatGPT. Vous téléversez une photo, et la photo essaie les manteaux.",
+        "Signé Claudia",
+        "Suivez Claudia dans la haute couture de l’IA sur hard-felt.com"
+       ],
+       "caption": null
+      },
+      "zh": {
+       "title": "发现",
+       "still": {
+        "src": "zh/the-fitting-still.jpg",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Claudia，一个毛毡 Heinzel，黄色的脸、金色长羊毛发、象牙色尖帽和驼色风衣，独自站在科隆夜晚的站台上，两列火车之间，脚边是一只老式行李箱，身后是大教堂的尖塔。卡片上写着：妈妈，我要去巴黎当模特了。你的 Claudia。"
+       },
+       "slides": [
+        {
+         "src": "zh/the-fitting-1.jpg",
+         "width": 1080,
+         "height": 1350,
+         "alt": "Claudia，一个毛毡 Heinzel，黄色的脸、金色长羊毛发、象牙色尖帽和驼色风衣，独自站在科隆夜晚的站台上，两列火车之间，脚边是一只老式行李箱，身后是大教堂的尖塔。卡片上写着：妈妈，我要去巴黎当模特了。你的 Claudia。"
+        },
+        {
+         "src": "zh/the-fitting-2.jpg",
+         "width": 1080,
+         "height": 1350,
+         "alt": "一张手写的明信片：妈妈，我要去巴黎当模特了。在火车上，我试穿了四十件大衣，行李箱都没打开。是我的一张照片替我穿的。她看起来比我暖和。寄袜子来。你的 Claudia。下方：这是真的：2026 年 10 月，OpenAI 在 ChatGPT 的购物功能里加了“试穿”按钮。你上传一张照片，由照片来试穿大衣。"
+        }
+       ],
+       "film": {
+        "src": "zh/the-fitting-film.mp4",
+        "width": 1080,
+        "height": 1920,
+        "sound": true,
+        "seconds": 19.7,
+        "music": true
+       },
+       "lines": [
+        {
+         "who": "Claudia",
+         "text": "妈妈，我要去巴黎当模特了。在火车上，我试穿了四十件大衣，行李箱都没打开。是我的一张照片替我穿的。她看起来比我暖和。寄袜子来。你的 Claudia"
+        },
+        {
+         "text": "这是真的：2026 年 10 月，OpenAI 在 ChatGPT 的购物功能里加了一个“试穿”按钮。你上传一张照片，由照片来试穿大衣。"
+        }
+       ],
+       "transcript": [
+        "你的未来，提前一周。明信片寄到。",
+        "妈妈，我要去巴黎当模特了。在火车上，我试穿了四十件大衣，行李箱都没打开。是我的一张照片替我穿的。她看起来比我暖和。寄袜子来。你的 Claudia",
+        "这是真的：2026 年 10 月，OpenAI 在 ChatGPT 的购物功能里加了一个“试穿”按钮。你上传一张照片，由照片来试穿大衣。",
+        "署名：Claudia",
+        "跟着 Claudia 走进 AI 高定时装，尽在 hard-felt.com"
+       ],
+       "caption": null
+      }
+     }
+    }
+   ],
+   "i18n": {
+    "de": {
+     "genre": "Postkarten aus einer Zukunft, die zu früh ankommt",
+     "format": "Postkarte, zwei Folien",
+     "cadence": "Zweimal pro Woche",
+     "description": "Claudia ist auf dem Weg nach Paris, und in die KI-Couture. Zu jeder Postkarte nach Hause gehört eine echte Sache, die es heute schon gibt.",
+     "cta": "Folge @hard_felt_ai für den nächsten"
+    },
+    "fr": {
+     "genre": "Des cartes postales d’un avenir qui arrive en avance",
+     "format": "Carte postale, deux visuels",
+     "cadence": "Deux fois par semaine",
+     "description": "Claudia est en route pour Paris, et pour la haute couture de l’IA. Chaque carte postale envoyée à la maison s’accompagne d’une vraie chose qui existe aujourd’hui.",
+     "cta": "Suivez @hard_felt_ai pour la suite"
+    },
+    "zh": {
+     "genre": "来自提前到来的未来的明信片",
+     "format": "明信片，两张图",
+     "cadence": "每周两次",
+     "description": "Claudia 正在前往巴黎，也正走进 AI 高定时装。每张寄回家的明信片，都附带一件如今真实存在的事物。",
+     "cta": "关注 @hard_felt_ai，看下一则"
+    }
+   }
+  },
+  {
+   "slug": "measured",
+   "title": "Measured",
+   "reveal": "public",
+   "owners": [
+    {
+     "name": "Adam",
+     "team": null
+    }
+   ],
+   "genre": "Two real numbers, side by side",
+   "format": "Card",
+   "cadence": "Every other week",
+   "description": "Adam measures what nobody asked him to: two real numbers, side by side, with both sources on the page.",
+   "accent": "#9c3f2c",
+   "cta": {
+    "text": "Follow @hard_felt_ai for the next one",
+    "url": "https://www.instagram.com/hard_felt_ai/"
+   },
+   "caption_end": null,
+   "instagram": null,
+   "youtube": null,
+   "items": [
+    {
+     "n": 1,
+     "date": "2026-12-18",
+     "title": "Eleven times",
+     "kind": "reel",
+     "approved": true,
+     "still": {
+      "src": "measured-still.jpg",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Adam, a felt Heinzel in a red knitted hat and a red vest, stands on a blue felt mat and holds up two pocket watches, one glowing, one plain. The card: In 2024 companies invested 252 billion dollars in AI. The world's militaries spent 2,718 billion dollars. The new worry has a budget. The old one has nearly eleven of them."
+     },
+     "slides": [],
+     "film": {
+      "src": "measured-film.mp4",
+      "width": 1080,
+      "height": 1920,
+      "sound": true,
+      "seconds": 17.0,
+      "music": true
+     },
+     "lines": [
+      {
+       "who": "Adam",
+       "text": "In 2024 companies invested 252 billion dollars in AI. The world's militaries spent 2,718 billion dollars. The new worry has a budget. The old one has nearly eleven of them."
+      }
+     ],
+     "caption": null,
+     "sources": [
+      {
+       "title": "SIPRI, Unprecedented rise in global military expenditure, 28 April 2025",
+       "url": "https://www.sipri.org/media/press-release/2025/unprecedented-rise-global-military-expenditure-european-and-middle-east-spending-surges"
+      },
+      {
+       "title": "Stanford HAI, AI Index Report 2025, Economy",
+       "url": "https://hai.stanford.edu/ai-index/2025-ai-index-report/economy"
+      }
+     ],
+     "instagram": null,
+     "youtube": null,
+     "transcript": [
+      "Two real numbers, side by side.",
+      "In 2024 companies invested 252 billion dollars in AI. The world's militaries spent 2,718 billion dollars. The new worry has a budget. The old one has nearly eleven of them.",
+      "Signed, Adam",
+      "Two real numbers, side by side, every other Friday on hard-felt.com"
+     ],
+     "i18n": {
+      "de": {
+       "title": "Elfmal",
+       "still": {
+        "src": "de/measured-still.jpg",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Adam, ein Filz-Heinzel mit roter Strickmütze und roter Weste, steht auf einer blauen Filzmatte und hält zwei Taschenuhren hoch, eine leuchtend, eine schlicht. Die Karte: 2024 investierten Unternehmen 252 Milliarden Dollar in KI. Die Militärs der Welt gaben 2.718 Milliarden Dollar aus. Die neue Sorge hat ein Budget. Die alte hat fast elf davon."
+       },
+       "slides": [],
+       "film": {
+        "src": "de/measured-film.mp4",
+        "width": 1080,
+        "height": 1920,
+        "sound": true,
+        "seconds": 17.0,
+        "music": true
+       },
+       "lines": [
+        {
+         "who": "Adam",
+         "text": "2024 investierten Unternehmen 252 Milliarden Dollar in KI. Die Militärs der Welt gaben 2.718 Milliarden Dollar aus. Die neue Sorge hat ein Budget. Die alte hat fast elf davon."
+        }
+       ],
+       "transcript": [
+        "Zwei echte Zahlen, nebeneinander.",
+        "2024 investierten Unternehmen 252 Milliarden Dollar in KI. Die Militärs der Welt gaben 2.718 Milliarden Dollar aus. Die neue Sorge hat ein Budget. Die alte hat fast elf davon.",
+        "Gezeichnet: Adam",
+        "Zwei echte Zahlen, nebeneinander, jeden zweiten Freitag auf hard-felt.com"
+       ],
+       "caption": null
+      },
+      "fr": {
+       "title": "Onze fois",
+       "still": {
+        "src": "fr/measured-still.jpg",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Adam, un Heinzel en feutre au bonnet de laine rouge et au gilet rouge, se tient sur un tapis de feutre bleu et brandit deux montres à gousset, l’une lumineuse, l’autre ordinaire. La carte : En 2024, les entreprises ont investi 252 milliards de dollars dans l’IA. Les armées du monde en ont dépensé 2 718 milliards. La nouvelle inquiétude a un budget. L’ancienne en a près de onze."
+       },
+       "slides": [],
+       "film": {
+        "src": "fr/measured-film.mp4",
+        "width": 1080,
+        "height": 1920,
+        "sound": true,
+        "seconds": 17.0,
+        "music": true
+       },
+       "lines": [
+        {
+         "who": "Adam",
+         "text": "En 2024, les entreprises ont investi 252 milliards de dollars dans l’IA. Les armées du monde en ont dépensé 2 718 milliards. La nouvelle inquiétude a un budget. L’ancienne en a près de onze."
+        }
+       ],
+       "transcript": [
+        "Deux vrais chiffres, côte à côte.",
+        "En 2024, les entreprises ont investi 252 milliards de dollars dans l’IA. Les armées du monde en ont dépensé 2 718 milliards. La nouvelle inquiétude a un budget. L’ancienne en a près de onze.",
+        "Signé Adam",
+        "Deux vrais chiffres, côte à côte, un vendredi sur deux sur hard-felt.com"
+       ],
+       "caption": null
+      },
+      "zh": {
+       "title": "十一倍",
+       "still": {
+        "src": "zh/measured-still.jpg",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Adam，一个毛毡 Heinzel，戴红色针织帽、穿红色背心，站在蓝色毛毡垫上，举着两块怀表，一块发光，一块普通。卡片上写着：2024 年，企业在 AI 上投入了 252 十亿美元。全世界的军队花了 2718 十亿美元。新的担忧有一份预算。旧的担忧，差不多有十一份。"
+       },
+       "slides": [],
+       "film": {
+        "src": "zh/measured-film.mp4",
+        "width": 1080,
+        "height": 1920,
+        "sound": true,
+        "seconds": 16.5,
+        "music": true
+       },
+       "lines": [
+        {
+         "who": "Adam",
+         "text": "2024 年，企业在 AI 上投入了 252 十亿美元。全世界的军队花了 2718 十亿美元。新的担忧有一份预算。旧的担忧，差不多有十一份。"
+        }
+       ],
+       "transcript": [
+        "两个真实的数字，并排放。",
+        "2024 年，企业在 AI 上投入了 252 十亿美元。全世界的军队花了 2718 十亿美元。新的担忧有一份预算。旧的担忧，差不多有十一份。",
+        "署名：Adam",
+        "两个真实的数字，并排放，每隔一个周五，尽在 hard-felt.com"
+       ],
+       "caption": null
+      }
+     }
+    }
+   ],
+   "i18n": {
+    "de": {
+     "genre": "Zwei echte Zahlen, nebeneinander",
+     "format": "Karte",
+     "cadence": "Alle zwei Wochen",
+     "description": "Adam misst, worum ihn niemand gebeten hat: zwei echte Zahlen, nebeneinander, beide Quellen auf der Seite.",
+     "cta": "Folge @hard_felt_ai für den nächsten"
+    },
+    "fr": {
+     "genre": "Deux vrais chiffres, côte à côte",
+     "format": "Carte",
+     "cadence": "Une semaine sur deux",
+     "description": "Adam mesure ce que personne ne lui a demandé : deux vrais chiffres, côte à côte, avec les deux sources sur la page.",
+     "cta": "Suivez @hard_felt_ai pour la suite"
+    },
+    "zh": {
+     "genre": "两个真实的数字，并排放",
+     "format": "卡片",
+     "cadence": "每两周",
+     "description": "Adam 去量没人要他量的东西：两个真实的数字，并排放，两个来源都附在页面上。",
+     "cta": "关注 @hard_felt_ai，看下一则"
+    }
+   }
   }
  ]
 }
