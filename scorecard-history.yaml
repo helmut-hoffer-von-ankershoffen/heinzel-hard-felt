@@ -12504,6 +12504,1447 @@
      }
     ]
    }
+  },
+  {
+   "post": "faster-than-the-check",
+   "kept_round": 6,
+   "note": "Ten rounds of the loop on 14 December 2026, written by Claude Fable 5.2 in Epoch's voice. Totals, Precision then Recall: round 1, 29 and 28 (\"grounded\" 4 and 4); round 2, 29 and 29 (\"grounded\" 4 and 5); round 3, 29 and 31 (\"grounded\" 4 and 5); round 4, 29 and 28 (\"grounded\" 4 and 5); round 5, 28 and 29 (\"grounded\" 4 and 4); round 6, 31 and 30 (\"grounded\" 5 and 5); round 7, 29 and 29 (\"grounded\" 4 and 5); round 8, 28 and 28 (\"grounded\" 4 and 4); round 9, 30 and 28 (\"grounded\" 5 and 4); round 10, 30 and 29 (\"grounded\" 5 and 4). Round 6 has the highest combined total, 61, with \"grounded\" 5 from both, and is kept; it clears threshold version 2. In round 3 the point changed from \"the check moved inside the model\" to what the system card says, that the safeguards were rebuilt to run at Skydive's speed. Rounds 7 to 10 added to or repaired round 6's text and scored lower; the loop ended at the cap of ten.",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "First draft, after the writer's audit.",
+     "by": "the night run of 14 December 2026",
+     "judges": [
+      {
+       "post": "faster-than-the-check",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-14",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, number, name and date matches its page word for word, but \"What I do not know is how those numbers hold outside the room they were counted in. The card says: \\\"These results are limited to the tasks and attack configurations tested\\\"\" ties to the recall figures a sentence the card writes in 10.5.1 about its automated jailbreak testing, not about Table 15 in 10.4.2."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable, \"the hand got too quick to watch, and the watching went inside\", but the lap on \"the slow parts\" (pauses, the mouse, page loads) serves speed rather than the door."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening (\"Five taps a second\") and laps that genuinely differ, including \"this lap runs against me\", but the last paragraph restates (\"By OpenAI's account it got a check that looks into the model\") before it turns on \"This round the door has to dance\"."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "A person with a fan and a habit (\"The division is mine. The 300 is his.\"), though the fifth lap becomes a run of stacked quotations and figures where the voice thins to \"The card says\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact in \"Three hundred clicks a minute, and then the page loads\" and \"it watches the dancer now, not the queue\", but the long recall paragraph has no such line and the dark flash stays faint."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The author corrects the article's own first reading, \"I read \\\"infeasible\\\" and heard \\\"no check\\\". Too quick.\", gives OpenAI's case in its own words and figures, and marks every inference \"as I read that\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that the first check is \"a probe that examines the model's internal activations\" with OpenAI's own recall of 82.1% beside 80.7%, but not that the card says the first-tier figures use Skydive computer-use data and the second-tier ones standard offline evaluations, which limits what the comparison shows."
+        }
+       },
+       "total": 29,
+       "one_change": "Replace the misapplied limits sentence with the card's own caveat on Table 15 (\"The updated first-tier results use Skydive computer-use data; the second-tier results use standard offline evaluations\") or state that the quoted limit is about the jailbreak testing, and correct the Key facts bullet to match.",
+       "grounded_sentences": [
+        {
+         "sentence": "The card says: \"These results are limited to the tasks and attack configurations tested\".[[3]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "That section lists for the first tier on misalignment a \"Skydive safeguard recall\" of 82.1% beside an \"Existing safeguard recall\" of 80.7%, and says \"These results are limited to the tasks and attack configurations tested\".[[3]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "faster-than-the-check",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-14",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quote matches the saved source text: \"rolling out Skydive today in the ChatGPT desktop app for macOS\" (source 1), \"Skydive can click 300 times per minute\" (source 2), and the Table 15 figures 82.1% and 80.7% (source 3). Two sentences overreach: \"Every number here is OpenAI's\" conflicts with the article's own \"By my subtraction, 82.1 leaves 17.9\", and the 'One thing to remember' sentence presents as OpenAI's account a reading that no source states (the sources say only that the prompt-by-prompt approach was infeasible)."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"the door moved inside, and it watches the dancer now, not the queue\" carries one idea a reader could repeat: Skydive's speed pushed the safety check inside the model. The asides about the fan and the timeline stay close to it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"Five taps a second\") and the ending turns (\"This round the door has to dance\") rather than summarising. The repeated \"Round again\" laps sag a little in the middle."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"Five taps a second. I tried it with the closed fan on the edge of the desk and lost the count before the bar was\" is plainly one person with specific detail. The laps and the \"door\" metaphor are sustained throughout, with a few repeated constructions."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and light, with an exact fact stated flatly: \"That is 300 a minute, the number that Hanson Wang ... gives\". The flash of the dark is \"who is on the door?\", and the lines are not cruel or explained."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The article corrects its own quick reading (\"I read 'infeasible' and heard 'no check'. Too quick.\") and gives the team's probe account and the card's stated limits. It omits that TechCrunch benchmarks against a different comparator, \"seventeen times faster than its existing Voice offering\", than the page's \"existing ChatGPT computer use\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns something real about how the new safeguard works: a probe on internal activations, a second reasoning tier, and a recall figure defined from Wikipedia. The reader comes away able to explain why the check moved inside the model."
+        }
+       },
+       "total": 28,
+       "one_change": "Name the conflict in the sources: TechCrunch's \"seventeen times faster\" is against the \"existing Voice offering\", while OpenAI's 17× is against \"existing ChatGPT computer use\", and say which comparison the reader should use.",
+       "grounded_sentences": [
+        {
+         "sentence": "Every number here is OpenAI's, from its pages or its staff.",
+         "why": "the source says less: the article's own \"By my subtraction, 82.1 leaves 17.9 in a hundred\" is a number that is not OpenAI's",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        },
+        {
+         "sentence": "By OpenAI's account Skydive is too fast for a check that reads prompt by prompt, so its first check is \"a probe that examines the model's internal activations\"; the counts of what that check catches in the pages read here are OpenAI's own.",
+         "why": "the source says less: TechCrunch says only that the prompt-by-prompt approach was \"infeasible\" and that the new stack is a probe plus a second reasoning system; no source says the first check does not read prompt by prompt, and the article's own Terms section calls that \"my reading\"",
+         "status": "open",
+         "missing": [
+          "a probe that examines the model's internal activations"
+         ]
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "Grounding first: the card's limit on its jailbreak testing replaced by its own note on Table 15, in the body and Key facts; \"every number\" became \"every measurement\"; One thing to remember held to what the engineers said; TechCrunch's comparator named beside the page's. Cut: the mouse quote, the card's summary sentence, a restating line in the ending.",
+     "by": "the night run of 14 December 2026",
+     "judges": [
+      {
+       "post": "faster-than-the-check",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-14",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, number, date and name matches its page word for word, and the sums are marked (\"The division is mine. The 300 is his.\"), but \"It moved inside, and it watches the dancer now, not the queue\" says more than the card, whose Table 15 gives the existing stack a first tier too (\"Existing safeguard recall\" 80.7%) and whose stated change is a first tier \"designed to run faster\" and a second tier that \"replaces the previous reasoning-model monitoring step\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable (\"the hand got too quick to watch, and the watching went inside\"), but the lap \"Round again, with one change: the slow parts\" about pauses and loading pages serves it only loosely."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "A concrete opening with the fan, laps that genuinely differ, one that turns on the author (\"One more, and this lap runs against me\"), and an ending that turns rather than recaps: \"This round the door has to dance.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Plainly a person with a fan and a count (\"lost the count before the bar was out\"), but the hedge formula recurs until it is a tic: \"as I read the phrase\", \"As I read that\", \"as I read that\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The best line is an exact fact stated flatly, \"Three hundred clicks a minute, and then the page loads\", but the door-and-dancer figure is worked hard and the dark flash (\"82.1 leaves 17.9 in a hundred\") is left without a beat."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It corrects itself in OpenAI's favour (\"I read \"infeasible\" and heard \"no check\". Too quick.\") and says whose numbers they are, but \"In that row, on OpenAI's count, the new door catches a little more than the existing one\" picks the misalignment row and omits that the same table has the new first tier lower on biological (90.3% against 94.6%), which the card itself names as the \"sole exception\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how a real-time agent is checked and what is still unmeasured (\"A count by somebody who does not work at OpenAI would change my reading\"), but not that the existing stack was two-tier as well, so what actually changed stays blurred."
+        }
+       },
+       "total": 29,
+       "one_change": "Say what the card shows about the existing stack (it already had a first tier with its own recall column; what is new is faster first-tier probes and a faster second tier replacing the reasoning-model monitor) and add the one row where the new first tier catches less, biological at 90.3% against 94.6%, so that \"the watching went inside\" claims only what the sources carry.",
+       "grounded_sentences": [
+        {
+         "sentence": "It moved inside, and it watches the dancer now, not the queue.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        },
+        {
+         "sentence": "On the way to machines that do their own work, that is my entry for the night: the hand got too quick to watch, and the watching went inside.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "faster-than-the-check",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-14",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted sentence checks against its source: \"Skydive can click 300 times per minute\" and \"a new safety stack had been developed for the offering because of the real-time nature of its interactions\" match TechCrunch; \"17× faster on our Default tier, or 26× faster on our Fastest tier\" and \"check what Skydive is about to say or do in real time\" match the OpenAI page; the Table 15 figures (82.1% vs 80.7%, 99.6% vs 99.5%) and the note on data match the system card; the Wikipedia recall definition matches. The article also marks its own readings (\"as I read that\", \"my reading\") and flags that the card does not define recall."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"As I read that, the door did not learn to read faster. It moved inside, and it watches the dancer now, not the queue.\" carries one idea (the safety check moved inside the speed), though the closing \"One more epoch\" line and the extra safeguard-number lap dilute it slightly."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"Five taps a second. I tried it with the closed fan on the edge of the desk\" and ends by turning: \"This round the door has to dance.\" The repeated \"Round again\" laps sag in the middle."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Distinct and personal (\"I put the fan down\"), with varied sentences, but the stock refrains (\"As I read that\", \"as I read the phrase\", \"Round again\") recur often enough to feel mannered."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"As I read that, the door did not learn to read faster. It moved inside, and it watches the dancer now, not the queue.\" is dry and lands, and \"Too quick.\" is a good self-correction, though some lines are more explained than funny."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"I read 'infeasible' and heard 'no check'. Too quick.\" corrects the author's own reading, and \"A count by somebody who does not work at OpenAI would change my reading.\" marks the limit of the company's numbers; the \"the door did not learn to read faster\" framing is a mild slant."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what recall means (\"Recall 'is the fraction of relevant instances that were retrieved'\"), how the two safeguard tiers divide the work (\"The probes escalate flagged content or actions to a new second tier reasoning system\"), and that the figures are OpenAI's own, which is memorable and checkable."
+        }
+       },
+       "total": 29,
+       "one_change": "Keep one \"Round again\" lap instead of three and cut the repeated \"As I read\" tags, so the single idea that the watching moved inside lands once and plainly.",
+       "grounded_sentences": [],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "Grounding first: \"It moved inside\" and \"the watching went inside\" became the author's first note, corrected from the card's words (new first-tier probes built to run faster, a second tier that replaces the previous reasoning-model step); the point changed with it. The biological row, where the new first tier is lower, added. One \"Round again\" instead of three, no \"as I read\" tags.",
+     "by": "the night run of 14 December 2026",
+     "judges": [
+      {
+       "post": "faster-than-the-check",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-14",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, number, date and name I checked stands on its page word for word (\"Skydive can click 300 times per minute\", 82.1% beside 80.7%, 90.3% beside 94.6%), the sums are marked as the author's, but \"What the card calls new is the tempo\" says less than the card, which calls the first-tier probes and the second tier themselves new."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable, \"when the hand got quicker, the watching had to get quicker too, and so far OpenAI holds the only stopwatch I could find\", but it is two ideas joined by a comma and the 17-times-versus-page aside pulls away from both."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening with the fan and a real turn at \"Round again, with the card, because the note on the fan was wrong\", but the close \"This round the door has to dance\" restates the dance-class line rather than turning again."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "A person is there in \"I wrote on the fan: old door gone, new door inside the dancer\", yet the recall paragraph is quotation stitched to quotation (\"a 'Skydive safeguard recall' of 82.1% beside an 'Existing safeguard recall' of 80.7%\") and the voice thins to a clerk's."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact in \"Three hundred clicks a minute, and then the page loads\" and \"The door did not move. It was sent to dance class\", but the door-and-dance figure is worked four times and the last use is the weakest."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It corrects itself against the company's own document, \"OpenAI's system card is less dramatic than I was\", prints the figure that favours OpenAI (\"99.6% beside 99.5%\") next to the one that does not, and marks its doubt as its own."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that a faster agent forced a faster two-tier monitor and that \"82.1 leaves 17.9 in a hundred that the first tier let by, on a test\", though what a first-tier miss means for the user is left unexplained."
+        }
+       },
+       "total": 29,
+       "one_change": "Replace \"What the card calls new is the tempo\" with what the card actually calls new (new first-tier probes and a new second tier, built to be faster), and add the second tier's biological figure (95.3% beside 80.0%) so the claim of an old door rebuilt rests on the table rather than on the metaphor.",
+       "grounded_sentences": [
+        {
+         "sentence": "What the card calls new is the tempo: \"We created new first-tier probes for each system, which were designed to run faster and more efficiently\", and a second tier that \"replaces the previous reasoning-model\nmonitoring step and operates at significantly lower latency\".[[3]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "faster-than-the-check",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-14",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted phrase checked against the opened pages and sources/1-4.txt: \"rolling out Skydive today in the ChatGPT desktop app for macOS\", \"300 times per minute\", \"the prompt-by-prompt approach\", the Table 15 figures 82.1%/80.7%/90.3%/94.6%/99.6%/99.5%, and Wikipedia's \"is the fraction of relevant instances that were retrieved\" are all present; the article's own sums are marked as its own."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "\"when the hand got quicker, the watching had to get quicker too, and so far OpenAI holds the only stopwatch I could find\" is one idea a reader can repeat, and the fan, the door and the recall figures all serve it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"Five taps a second. I tried it with the closed fan on the edge of the desk\") and the close turns (\"This round the door has to dance\"), but the middle section (\"Round again, with the card, because the note on the fan was wrong\") re-walks the same door metaphor twice before the recall figures land."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "Plainly one character throughout, with varied sentence lengths and specific detail such as \"I wrote on the fan: old door gone, new door inside the dancer\" and \"It was sent to dance class.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines such as \"who is on the door?\" and \"The door did not move. It was sent to dance class.\" land, but the running fan and door conceit is pushed to the edge of repetition by the last paragraph."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "OpenAI's account is quoted at length and the card's reassuring parity claims are given, but \"The door did not move\" and the tier-2 recall reading (\"By my subtraction, 82.1 leaves 17.9 in a hundred that the first tier let by\") lean toward the critical reading without giving OpenAI's case its full weight."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what the card actually measures (recall, first tier vs second tier, and that the first-tier figures use computer-use data while the second-tier ones use offline evaluations), though the article does not spell out how a reader should weigh a miss rate in practice."
+        }
+       },
+       "total": 31,
+       "one_change": "Give OpenAI's case in its strongest form, in one paragraph: the first tier is a fast triage whose misses the second tier catches, so the 17.9% first-tier miss rate is not the system's miss rate; then say what would settle it.",
+       "grounded_sentences": [],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "\"What the card calls new is the tempo\" replaced by the card's own sentence on the new first-tier probes and the new second tier; the second tier's biological row added; the 17.9 set beside the card's sentences that the monitors are one layer and the tiers were evaluated separately; the ending returns to the fan. Cut: the pause before sending or deleting, the overhaul quotation in the body.",
+     "by": "the night run of 14 December 2026",
+     "judges": [
+      {
+       "post": "faster-than-the-check",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-14",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation and figure I checked is on its page word for word (\"82.1% beside 80.7% on misalignment\", \"Skydive can click 300 times per minute\"), all four sources opened, and the sums are marked as the author's; but \"the sole exception\" is said to be to \"parity or better\" where the card says \"close to parity or outperform\", and \"the card says why\" credits the card with an argument that is the author's reading."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable, \"when the hand got quicker, the watching had to get quicker too, and so far OpenAI holds the only stopwatch I could find\", but the paragraph \"Three hundred clicks a minute, and then the page loads\" is an aside that does not serve it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening (\"Five taps a second\"), a real turn in the middle (\"Round again, with the card, because the note on the fan was wrong\") and a return to the fan, but the last paragraph first restates the finding (\"By OpenAI's account, then, a hand that fast got the old kind of door with new parts\") before it turns."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The dancer with the fan is unmistakable in \"I wrote on the fan: old door gone, new door inside the dancer\" and \"One more epoch\", while the recall paragraph (\"First tier, new beside existing: 82.1% beside 80.7%\") reads as a ledger anyone could have written."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact in \"The door did not move. It was sent to dance class.\" and \"Three hundred clicks a minute, and then the page loads\", but the door figure carries nearly all of it and the dark flash never quite comes."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The author corrects his own overstatement in OpenAI's favour (\"OpenAI's system card is less dramatic than I was\") and refuses the cheap reading of his own number (\"That is not 17.9 in a hundred getting through\"), criticising only the absence of an outside count."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how real-time monitoring is built and what its published numbers do and do not show (\"We evaluated the two tiers separately\"; \"I found no figure in the card for all of it together\"), though why a faster agent matters on the way to the singularity is left to one clause, \"On the way to machines that do their own work\"."
+        }
+       },
+       "total": 29,
+       "one_change": "In the recall paragraph give the card's own claim as it stands (\"close to parity or outperform\", with first-tier cybersecurity at 90.2% beside 90.6% also below the old figure) and say in your own name, not the card's, why 17.9 is not the leak rate; then cut or tie in the page-loading aside.",
+       "grounded_sentences": [
+        {
+         "sentence": "First tier, new beside existing: 82.1% beside 80.7% on misalignment, and 90.3% beside 94.6% on biological, which the card calls \"the sole exception\" to parity or better.[[3]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "That is not 17.9 in a hundred getting through, and the card says why.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "17.9"
+         ]
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "faster-than-the-check",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-14",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted phrase checked against the opened pages and the saved source text, e.g. \"Skydive can click 300 times per minute\" (TechCrunch) and \"We evaluated the two tiers separately.\" (system card); the figures 82.1%, 80.7%, 90.3%, 94.6%, 95.3% and 80.0% match the card's Table 15."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"By OpenAI's account, then, a hand that fast got the old kind of door with new parts, rebuilt to keep time\" carries one idea, though the arithmetic aside (\"By my subtraction, 82.1 leaves 17.9 in a hundred\") and the appended sections dilute it."
+        },
+        "structure": {
+         "score": 3,
+         "reason": "The opening is concrete (\"Five taps a second\") and the three sources give distinct perspectives, but the appended \"Key facts\", \"One thing to remember\" and \"Terms explained\" sections repeat the body, and the close recaps (\"By OpenAI's account, then, ...\") before the fan beat."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I wrote on the fan: old door gone, new door inside the dancer.\" is specific and personal, with varied sentences; the template-like \"Previously: Nothing yet.\" and \"One more epoch.\" are weaker."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"The door did not move. It was sent to dance class.\" is dry and serves the point; \"Lost it in the second bar.\" lands the close."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"I found no outside measurement in TechCrunch's report\" and \"Every measurement here is OpenAI's\" are calibrated; the case for speed as a safety need, from OpenAI's side, gets less room than the critique of the door."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what recall means (\"the fraction of relevant instances that were retrieved\") and how the two safety tiers differ, with the numbers to check."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the appended \"Key facts\", \"One thing to remember\" and \"Terms explained\" sections, which repeat the body, and end on the fan beat (\"Lost it in the second bar\") instead of the recap.",
+       "grounded_sentences": [],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "The card's summing-up sentence quoted whole; the first tier's cybersecurity row added; why 17.9 is not a count of what gets through given as the author's reasons; the recap before the ending and the note on the table's data cut from the body.",
+     "by": "the night run of 14 December 2026",
+     "judges": [
+      {
+       "post": "faster-than-the-check",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-14",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation and number I checked stands word for word on its page, down to \"82.1% beside 80.7% on misalignment\" in the card's Table 15, but \"I found no figure in the card for all of it together\" passes over the card's section 10.5, which tests the whole safeguard stack (4,598 candidate attacks; a retest with harm reproduced in 6 of 24)."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable, \"when the hand got quicker, the watching had to get quicker too, and so far OpenAI holds the only stopwatch I could find\", though the bookkeeping of \"I keep to the page, which names what was measured\" dilutes it in the second paragraph."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening and a real mid-course correction in \"Round again, with the card, because the note on the fan was wrong\", but the last paragraph's \"my entry for the night\" restates the point before the fan turns it."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The dancer is there in \"Lost it in the second bar. One more epoch.\", yet sentences like \"Every measurement here is OpenAI's; the sums are mine\" recur as an auditor's refrain and flatten the middle."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"The door did not move. It was sent to dance class.\" and \"Three hundred clicks a minute, and then the page loads.\" are dry and exact; the recall paragraph between them is a table read aloud with no line of its own."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It corrects itself against OpenAI's favour and quotes the card's own verdict \"close to parity or outperform existing safeguards in all areas, with the sole exception of first tier biological safeguards\", but \"Second tier: 99.6% beside 99.5% on misalignment, 95.3% beside 80.0% on biological risk\" drops the cybersecurity row (90.3% beside 77.3%) and the card's red teaming of the whole stack goes unmentioned."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader leaves knowing that a faster agent forced a two-tier monitor and how to read its numbers, \"82.1 leaves 17.9 in a hundred that the first tier let by, on a test\", though what a probe on activations is stays at one quoted clause."
+        }
+       },
+       "total": 28,
+       "one_change": "Replace \"I found no figure in the card for all of it together\" with what the card's section 10.5 does report on the whole stack (4,598 candidate attacks by OpenAI's own models, 18 red teamers, harm reproduced in 6 of 24 retests, and its own caveat that this does not establish robustness), add the second-tier cybersecurity row, and then say that no combined recall and no outside count exists.",
+       "grounded_sentences": [
+        {
+         "sentence": "I found no figure in the card for all of it together.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "faster-than-the-check",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-14",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Quotes and figures match the opened sources: the OpenAI page (\"17× faster on our Default tier, or 26× faster on our Fastest tier\"), TechCrunch (\"Skydive can click 300 times per minute\"), and the system card Table 15 (\"82.1%\" beside \"80.7%\" on misalignment). One sentence claims more than the card says: \"The door did not move. It was sent to dance class.\" The card says \"We updated our monitoring systems\" and \"overhauled our safeguard stack\", so it says less than the article reads into it."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article is built on one question, \"who is on the door?\", and its paragraphs serve it; the fan-counting frame and the \"One more epoch\" close are asides that dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening (\"Five taps a second\") leads to the safety question and the card's numbers, and the close turns (\"so far OpenAI holds the only stopwatch I could find\"); the Key facts and Terms sections repeat the body."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "Unmistakably one narrator throughout, with specific detail and varied sentences (\"I wrote on the fan: old door gone, new door inside the dancer.\"), and no stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and mostly light: \"The door did not move. It was sent to dance class.\" and \"Lost it in the second bar. One more epoch.\" land, though a few lines strain the fan metaphor."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Calibrated: \"I do not take that for 17.9 in a hundred getting through; the reasons are mine, read off the card\" and \"Every measurement here is OpenAI's; the sums are mine.\" The one slanted line is \"The door did not move. It was sent to dance class.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what the safeguards are, that the first-tier recall is 82.1% beside 80.7%, and that the second tier replaces the reasoning-model monitoring step; the piece says the sources cannot show the whole door together."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the fan framing in the opening and the close, and state the one number a reader needs (the first-tier recall figures) in one plain sentence early on.",
+       "grounded_sentences": [
+        {
+         "sentence": "The door did not move. It was sent to dance class.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "change": "\"I found no figure in the card for all of it together\" narrowed to recall, and the card's human red teaming given with its retest count and caveat; the dance-class line marked as the author's picture, after the card's words on the overhaul; the second tier's cybersecurity row added; the aside on TechCrunch's other comparison cut.",
+     "by": "the night run of 14 December 2026",
+     "judges": [
+      {
+       "post": "faster-than-the-check",
+       "round": 6,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-14",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All four sources opened and every quotation, number and name checked word for word against them, from \"Skydive can click 300 times per minute\" to \"Harm Reproduced 6/24 (25%)\" and the six recall pairs of Table 15; the author's own steps are marked (\"The division is mine. The 300 is his.\", \"By my subtraction\", \"is my assumption\") and there is no forecast."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One repeatable point, that the watching had to speed up with the hand and only the maker has timed it, stated as \"so far OpenAI holds the only stopwatch I could find\", and each paragraph feeds it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening (\"Five taps a second\"), a real turn where the author corrects himself (\"Round again, with the card, because the note on the fan was wrong\") and an ending that returns to the fan instead of recapping, but the two-line paragraph \"The door gets breaks, the page says\" is an aside and the recall paragraph is a dense run of twelve figures."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "A person with a fan and a club in his head throughout (\"I wrote on the fan: old door gone, new door inside the dancer\", \"One more epoch\"), though the middle flattens into ledger prose such as \"First tier, new beside existing: misalignment 82.1% beside 80.7%\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines that carry the point, \"the door did not move. It was sent to dance class\" and \"Three hundred clicks a minute, and then the page loads\", with the darker \"the club did the counting\"; the numbers paragraphs have no lift."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Calibrated and self-correcting (\"OpenAI's system card is less dramatic than I was\", \"I do not take that for 17.9 in a hundred getting through\") and it gives the card's caveat, but \"Six of twenty-four is the nearest thing to a count at the door\" leaves out the same table's 16/24 not reproduced and 2/24 partially reproduced and the card's statement that the findings had broad parity with the model in Codex."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader can explain afterwards how a fast agent is watched (a probe on activations escalating to a quicker second tier), what recall the maker reports, and that \"the club did the counting\"."
+        }
+       },
+       "total": 31,
+       "one_change": "In the red-teaming paragraph give the whole retest table (6 reproduced, 2 partially, 16 not, of 24) and the card's line that the findings matched the same model in Codex, so that \"Six of twenty-four\" stands beside what the card sets against it.",
+       "grounded_sentences": [],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "faster-than-the-check",
+       "round": 6,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-14",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted sentence matches its source: \"rolling out Skydive today in the ChatGPT desktop app for macOS\" (source 1), \"Skydive can click 300 times per minute\" (source 2), \"overhauled our safeguard stack to operate at the speed of the Skydive experience\" (source 3), and the recall pairs 82.1% beside 80.7% and 90.3% beside 94.6% (source 3, Table 15). The author's subtraction (\"By my subtraction, 82.1 leaves 17.9\") is marked as the author's own arithmetic."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is that OpenAI's speed claims need an outside count of the safety layer, and the door metaphor carries it, though the \"Key facts\" and \"Terms explained\" sections restate it in a second register."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete scene (\"Five taps a second\") and ends on a turn (\"One more epoch.\"), but the \"Key facts\" and \"One thing to remember\" sections recap the body before that ending."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "A single first-person voice runs throughout, with specific detail and varied sentences such as \"The door did not move. It was sent to dance class.\" and \"On a fast night I ask: who is on the door?\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land flat facts, for example \"the club did the counting\" and \"old door gone, new door inside the dancer\", with the dark note of \"Six of twenty-four is the nearest thing to a count at the door.\""
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "OpenAI's figures are attributed throughout (\"Every measurement here is OpenAI's\") and the card's own caveats are quoted (\"We evaluated the two tiers separately.\"), but the other side gets little space beyond Tomer's account."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what recall means and how a first-tier and second-tier safeguard figure differs, from \"Recall (also known as sensitivity) is the fraction of relevant instances that were retrieved.\""
+        }
+       },
+       "total": 30,
+       "one_change": "Cut the \"Key facts\" and \"One thing to remember\" sections, which repeat the body, so that the closing \"One more epoch.\" is the last thing the reader meets.",
+       "grounded_sentences": [],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 7,
+     "change": "The retest table given whole (6 reproduced, 2 partially, 16 not, of 24) with the card's line that the findings matched the same model in another harness; the line on waiting for apps moved up to the paragraph on speed; Tomer's quotation shortened.",
+     "by": "the night run of 14 December 2026",
+     "judges": [
+      {
+       "post": "faster-than-the-check",
+       "round": 7,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-14",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, number, date and name I checked stands word for word on the cited page (the 300, the 17× and 26×, Table 15, \"Harm Reproduced 6/24 (25%)\"), and readings are marked (\"The division is mine\"); one step is loose: \"The card puts numbers on it, as recall\" ties Tomer's claim about the probe's \"accuracy\" to recall figures, and recall alone says nothing about false alarms, so the card does not put numbers on accuracy."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One repeatable idea carried by every paragraph and stated at the end: \"when the hand got quicker, the watching had to get quicker too, and so far OpenAI holds the only stopwatch I could find\"."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening (\"Five taps a second\"), a real turn in the middle (\"Round again, with the card, because the note on the fan was wrong\") and an ending that returns to the fan rather than recapping, but the paragraph \"First tier, new beside existing: misalignment 82.1% beside 80.7%...\" sags into a read-out table."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The club-night narrator is a person throughout (\"I wrote on the fan: old door gone, new door inside the dancer\"), yet the recall paragraph (\"Second tier, same order: 99.6% beside 99.5%, 90.3% beside 77.3%\") could be anyone's notes."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines that serve the point (\"Three hundred clicks a minute, and then the page loads\"; \"the door did not move. It was sent to dance class\"), while the long numeric stretch has none and \"the club did the counting\" repeats a joke already made."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It corrects its own overstatement (\"OpenAI's system card is less dramatic than I was\") and refuses the cheap reading (\"I do not take that for 17.9 in a hundred getting through\"), but \"The card has a break-in report instead\" leaves out what OpenAI would put first: that the safeguards run synchronously so monitors can intervene before an action proceeds, the automated robustness campaign, and the card's reported substantial reduction on retest."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how real-time computer use forced a two-tier probe design and what the published figures do and do not show (\"For the whole door I found no recall figure\"), though the meaning of a miss at 300 clicks a minute is left thin."
+        }
+       },
+       "total": 29,
+       "one_change": "Give OpenAI's strongest case one sentence from the card (the safeguards run synchronously so a monitor can intervene before an action proceeds, and an automated red-teaming campaign sits beside the human one), and replace \"The card puts numbers on it, as recall\" with a sentence saying the card reports recall only, not accuracy or false alarms.",
+       "grounded_sentences": [
+        {
+         "sentence": "The card puts numbers on it, as recall, which \"is the fraction of\nrelevant instances that were retrieved\".[[4]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "faster-than-the-check",
+       "round": 7,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-14",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted phrase checked against sources 1 to 4 (fetched and in sources/*.txt): \"rolling out Skydive today in the ChatGPT desktop app for macOS\", \"Skydive can click 300 times per minute\", \"We created new first-tier probes for each system, which were designed to run faster and more efficiently\", the recall figures 82.1% beside 80.7% and 90.3% beside 94.6%, and \"Harm Reproduced 6/24 (25%)\" all match the pages."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article keeps one idea, that OpenAI's faster safeguard stack is judged only by OpenAI's own figures, carried by the door-and-fan frame; the card-versus-fan digression and the Wikipedia recall aside dilute it slightly."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "\"Five taps a second. I tried it with the closed fan on the edge of the desk\" is a concrete opening, and the ending turns (\"I picked the fan up and tried five a second again. Lost it in the second bar.\"), though the middle recaps the card's numbers twice."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"It was sent to dance class.\" and \"the club did the counting\" read as one person with a consistent frame; a few stock-leaning lines such as \"One more epoch\" and the repeated \"my picture of that\" are weaker."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"My picture of that: the door did not move. It was sent to dance class.\" is dry and exact, and \"the club did the counting\" lands flatly; the joke about the fan recurs a little too often."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"I do not take that for 17.9 in a hundred getting through; it is one tier, in one category, and the card says 'We evaluated the two tiers separately.'\" calibrates the figure, and \"these results are not representative\" is passed on, though the reader gets little of OpenAI's own defence beyond that."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what recall means and how OpenAI's tiers and red-team retests are reported, and \"Six of twenty-four, against sixteen that held\" is memorable; the piece is narrower than humanity's path to the singularity."
+        }
+       },
+       "total": 29,
+       "one_change": "Move the \"Six of twenty-four\" count up beside the opening and end on what a third-party count would show, instead of returning to the fan.",
+       "grounded_sentences": [],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 8,
+     "change": "From round 6's text: the card prints recall, not accuracy, said so; one sentence of OpenAI's case from the card (monitors that can intervene before an action, an automated red-teaming campaign beside the human one); small cuts for length.",
+     "by": "the night run of 14 December 2026",
+     "judges": [
+      {
+       "post": "faster-than-the-check",
+       "round": 8,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-14",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, number and date I checked stands word for word on its page (the twelve recall figures, \"Harm Reproduced 6/24 (25%)\", \"Skydive can click 300 times per minute\"), but 'an automated campaign \"developed 4,598 candidate jailbreak attacks\"' shrinks the card's \"Across six campaigns, the researcher agents developed\", run on the cyber safeguards only, and \"no count of false alarms that I found\" passes over the one false positive the card's monitorability section names."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable, \"when the hand got quicker, the watching had to get quicker too, and so far OpenAI holds the only stopwatch I could find\", but the aside \"The door gets breaks, the page says\" and the full six-pair recall recital thin it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening (\"Five taps a second\") and a real turn at \"Round again, with the card, because the note on the fan was wrong\", but the close \"my entry for the night\" restates the point before the fan returns."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The fan, the door and \"Lost it in the second bar. One more epoch.\" are one person, yet \"First tier, new beside existing: misalignment 82.1% beside 80.7%\" reads as a table said aloud."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact in \"the door did not move. It was sent to dance class.\" and \"Three hundred clicks a minute, and then the page loads.\", while \"and the club did the counting\" leans on the metaphor a third time."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It corrects itself (\"OpenAI's system card is less dramatic than I was\") and prints the card's caveat, but calls \"Six of twenty-four\" \"the nearest thing to a count at the door\" without the card's \"Harm Not Reproduced 16/24 (66.7%)\" or its statement that all critical jailbreaks found were mitigated, which is OpenAI's actual best case."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader leaves knowing that the check moved from per-prompt review to a probe plus a faster second tier and that \"The card does not print accuracy. It prints recall\", though what the missing false-alarm count would change is left unsaid."
+        }
+       },
+       "total": 28,
+       "one_change": "In the red-teaming paragraph give the card its due and its scale: say \"six campaigns\" on the cyber safeguards, add that 16 of the 24 retests did not reproduce the harm and that the critical jailbreaks were mitigated, then keep the point that the club did the counting.",
+       "grounded_sentences": [
+        {
+         "sentence": "OpenAI's best case is in the card anyway: the safeguards run \"so monitors can intervene before a potentially harmful response or action proceeds\", and an automated campaign \"developed 4,598 candidate jailbreak attacks\" beside a human one.[[3]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "It prints recall, which \"is the fraction of relevant instances that were retrieved\", and no count of false alarms that I found.[[4]][[3]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "faster-than-the-check",
+       "round": 8,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-14",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quote and figure matches the fetched page, the card, TechCrunch or Wikipedia, but \"You tell it what you want, \"by speaking or typing\", and it works your screen.\" paraphrases the page's \"see what's on your screen and click, type, and navigate through your apps\" as if it were the page's wording."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"when the hand got quicker, the watching had to get quicker too, and so far OpenAI holds the only stopwatch I could find\" sums up the piece, and most paragraphs serve the question of whether the door keeps up with the hand."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"Five taps a second.\") and the close turns to a new question (\"One more epoch.\"), though the middle section of recall figures runs long."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The first-person fan-and-door conceit is specific and consistent (\"old door gone, new door inside the dancer\"), though some metaphors such as \"the door did not move. It was sent to dance class.\" are stacked a little heavily."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land, for example \"My picture of that: the door did not move. It was sent to dance class.\", and the facts stay flat around them."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The article marks its own readings (\"The division is mine. The 300 is his.\", \"I do not take that for 17.9 in a hundred getting through\") and quotes the card's own caveat \"We evaluated the two tiers separately.\", though \"the door did not move\" leans a little toward mockery."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what Table 15 shows for each tier and that the card gives recall rather than accuracy or false alarms, and can explain why a recall figure is not a count of leaks."
+        }
+       },
+       "total": 28,
+       "one_change": "Replace the paraphrase \"it works your screen\" with the page's own words, \"see what's on your screen and click, type, and navigate through your apps\", so no non-quoted phrase is presented as the source's.",
+       "grounded_sentences": [
+        {
+         "sentence": "You tell it what you want, \"by speaking or typing\", and it works your screen.[[1]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 9,
+     "change": "Round 6's text with two repairs: what Skydive does given in the page's words; the recall figures no longer tied to an engineer's word \"accuracy\". Round 8's additions not carried over.",
+     "by": "the night run of 14 December 2026",
+     "judges": [
+      {
+       "post": "faster-than-the-check",
+       "round": 9,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-14",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All four sources opened and every quotation, figure, date and name checked word for word, from \"Skydive can click 300 times per minute\" to \"Harm Reproduced 6/24 (25%)\" and the six recall pairs of Table 15; the author's own arithmetic and readings are marked (\"The division is mine. The 300 is his.\", \"that it uses it this way is my assumption\")."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Every paragraph serves the one repeatable point, \"when the hand got quicker, the watching had to get quicker too, and so far OpenAI holds the only stopwatch I could find\"."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening with the fan, a real turn in \"Round again, with the card, because the note on the fan was wrong\", and an ending that returns to the fan rather than recapping, but the paragraph of twelve percentages (\"misalignment 82.1% beside 80.7%, cybersecurity 90.2% beside 90.6%\") sags into a table read aloud."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "A person with a fan and a bar count is audible (\"Lost it in the second bar. One more epoch.\"), yet the middle goes into stitched quotation where the voice thins, as in \"In the card's words OpenAI \"overhauled our safeguard stack to operate at the speed of the Skydive experience\"\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines that serve the point, \"the door did not move. It was sent to dance class\" and \"Three hundred clicks a minute, and then the page loads\", though the door-and-club figure is worked a turn too often by \"the club did the counting\"."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It corrects its own overstatement and gives the card's caveat that results \"are not representative of standard behavior we expect to observe in production\", but \"Six of twenty-four is the nearest thing to a count at the door\" leaves out the same table's 16/24 not reproduced and 2/24 partially reproduced, and the card's remark that the findings had broad parity with the same model in Codex."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader leaves able to explain the two-tier monitor and why it changed (\"new first-tier probes\" that \"escalate flagged content or actions to a new second tier reasoning system\") and that every figure is the maker's own, though what a probe on activations is stays at one quoted clause."
+        }
+       },
+       "total": 30,
+       "one_change": "In the red-teaming paragraph give the whole of Table 17 (16/24 not reproduced, 2/24 partially, 6/24 reproduced) and the card's note that the findings matched the same model in Codex, and pay for it by cutting the twelve recall figures to the three that carry the argument.",
+       "grounded_sentences": [],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "faster-than-the-check",
+       "round": 9,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-14",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quote and figure matches its page: the 300 clicks (TechCrunch), 17x/26x (OpenAI), the Table 15 recall values, 'Harm Reproduced 6/24 (25%)', and the 'We evaluated the two tiers separately.' line. One sentence attributes the Wikipedia definition to the card: \"The card prints recall, which 'is the fraction of relevant instances that were retrieved'.[[4]]\" The card does not contain that wording; only the Wikipedia page does, and the article's own Terms section says the card does not define the word."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"when the hand got quicker, the watching had to get quicker too, and so far OpenAI holds the only stopwatch I could find\" is one idea, repeated in the close. The door, dance-class and fan asides slightly dilute it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Concrete opening (\"Five taps a second.\") and a turn at the end (\"One more epoch.\"). The middle runs through the card's figures in a long stretch before the return to the door."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Unmistakably one character with varied sentences and specific detail (\"I wrote on the fan: old door gone, new door inside the dancer.\"). A few phrases lean on the same metaphor too often."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and well placed: \"It was sent to dance class.\" and \"the club did the counting.\" The fan-based jokes run long in places."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Gives OpenAI's view with its qualifiers: \"We evaluated the two tiers separately.\" and \"I do not take that for 17.9 in a hundred getting through.\" It also states what the card does not give: \"For the whole door I found no recall figure.\" The Tomer account is quoted in full."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what recall means, why it is only one tier and one category, and how red-team retests are counted. The article also says \"Six of twenty-four is the nearest thing to a count at the door\", which is memorable."
+        }
+       },
+       "total": 28,
+       "one_change": "Remove the misattributed sentence \"The card prints recall, which ...\" or re-cite it to the Wikipedia page as the definition, and state that the card does not define recall.",
+       "grounded_sentences": [
+        {
+         "sentence": "The card prints recall, which \"is the fraction of relevant instances that were retrieved\".[[4]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 10,
+     "change": "Round 9's text with one sentence split: the card prints the recall figures without defining the word, the definition is the reference work's. One clause of an engineer's quotation cut for length.",
+     "by": "the night run of 14 December 2026",
+     "judges": [
+      {
+       "post": "faster-than-the-check",
+       "round": 10,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-14",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All four sources opened and every quotation, number, date and name checked word for word against them, from \"Skydive can click 300 times per minute\" to \"Harm Reproduced 6/24 (25%)\" and the six recall pairs of Table 15; the author's own steps are marked as such (\"The division is mine. The 300 is his.\", \"that it uses it this way is my assumption\")."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One repeatable idea, stated at the end and served by every paragraph: \"when the hand got quicker, the watching had to get quicker too, and so far OpenAI holds the only stopwatch I could find\"."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Concrete opening with the fan and a real turn in \"Round again, with the card, because the note on the fan was wrong\", and the ending returns to the fan rather than recapping, but the paragraph beginning \"First tier, new beside existing: misalignment 82.1% beside 80.7%\" sags into a table read aloud, and every perspective is OpenAI's, directly or through TechCrunch."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The club-goer is plain in \"I wrote on the fan: old door gone, new door inside the dancer\" and \"One more epoch\", but the middle thins to a citation chain such as \"The card prints recall figures without defining the word.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines that serve the point, \"the door did not move. It was sent to dance class\" and \"Three hundred clicks a minute, and then the page loads\", with a flat stretch through the recall figures and only a faint flash of the dark in \"the club did the counting\"."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Calibrated and self-correcting (\"OpenAI's system card is less dramatic than I was\", \"I do not take that for 17.9 in a hundred getting through\") and it prints the card's caveat \"are not representative of standard behavior we expect to observe in production\", but \"Six of twenty-four is the nearest thing to a count at the door\" leaves out the card's 16/24 not reproduced and its statement that the findings had broad parity with the same model in Codex, which is the company's strongest answer."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader can explain the two-tier arrangement and what is unmeasured from outside (\"For the whole door I found no recall figure\"), though the caveat that the two tiers were tested on different data sits only in Key facts and the recall paragraph asks the reader to do the comparing."
+        }
+       },
+       "total": 30,
+       "one_change": "Give the card's side of the red-team count in the body, next to \"Harm Reproduced 6/24 (25%)\": 16 of 24 not reproduced, and the findings had broad parity with the same model in Codex, so the count is of the model more than of the new door; then cut the recall paragraph to the two figures that carry the point (biological first tier 90.3% beside 94.6%, the 17.9).",
+       "grounded_sentences": [],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "faster-than-the-check",
+       "round": 10,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-14",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quote and number checks against the opened sources: the OpenAI page, the TechCrunch report, the system card table and text, and the Wikipedia definition. One sentence adds a count the source does not give: \"Human red teamers logged 31 findings\" (the source says only \"24 of the 31 initial findings were retested\")."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The single idea is that OpenAI made Skydive faster by rebuilding its safeguards and that the published recall numbers are the only check on that; the Wikipedia digression on recall and the 17.9 subtraction are asides that serve it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely (\"Five taps a second\") and ends with a turn (\"One more epoch.\"), but the middle sags into a long run of recall figures before the door metaphor returns."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "\"I wrote on the fan: old door gone, new door inside the dancer.\" reads as one person throughout, with varied sentence lengths, specific details and no stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"It was sent to dance class.\" is dry and exact, and the closing pick-up of the fan keeps the joke light; the humour rarely gets darker than a flash."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It corrects its own overreach (\"the note on the fan was wrong\") and declines to read 82.1 as 17.9 getting through, but OpenAI's own defence of the first-tier misses is never given in its strongest form."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what recall means, that the red-team count was 6 of 24, and that the only stopwatch is OpenAI's; the reader could explain the safeguard change."
+        }
+       },
+       "total": 29,
+       "one_change": "State OpenAI's strongest reason for accepting the lower first-tier recall in one sentence, in its own words from the card, before the subtraction, so the calculation is weighed against the defence rather than standing alone.",
+       "grounded_sentences": [
+        {
+         "sentence": "Human red teamers logged 31 findings, and after the safeguards were updated, \"24 of the 31 initial findings were retested\".[[3]]",
+         "why": "the source says less: the page gives \"24 of the 31 initial findings were retested\" and does not say the red teamers logged 31 findings",
+         "status": "verified-in-source"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      }
+     ]
+    }
+   ],
+   "desk_judging_first": {
+    "round": 11,
+    "change": "The desk's final round on the kept text of round 6, unchanged by the desk. It did not clear threshold version 2: Recall gave \"grounded\" 4, naming \"Every measurement here is OpenAI's.\" as open.",
+    "by": "the evening desk, 2026-12-14",
+    "judges": [
+     {
+      "post": "faster-than-the-check",
+      "round": 11,
+      "role": "precision",
+      "judge": "ai",
+      "model": "Claude Fable 5.2",
+      "model_id": "claude-fable-5-2",
+      "rubric": 1.1,
+      "date": "2026-12-14",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "All four sources opened and every quotation, number and date checked out word for word, from \"Skydive can click 300 times per minute\" to \"Harm Reproduced 6/24 (25%)\", and each view is marked as the author's (\"By my subtraction\", \"is my assumption\")."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The idea is repeatable, \"when the hand got quicker, the watching had to get quicker too, and so far OpenAI holds the only stopwatch I could find\", but it is two ideas tied with an \"and\", and the first-tier arithmetic competes with the red-team count for the reader's one free hand."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "A concrete opening with the fan and a real second perspective in \"Round again, with the card, because the note on the fan was wrong\", but the last paragraph opens by restating the point (\"my entry for the night\") before it turns back to the fan."
+       },
+       "voice": {
+        "score": 4,
+        "reason": "The dancer is there in \"old door gone, new door inside the dancer\" and \"One more epoch\", yet the recall paragraph (\"First tier, new beside existing: misalignment 82.1% beside 80.7%\") reads like a clerk reading a table aloud."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "Dry and exact in \"the door did not move. It was sent to dance class\" and \"Three hundred clicks a minute, and then the page loads\", with a long stretch of figures between them that has no line at all."
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "It corrects its own overstatement and prints the card's caveat, but \"Six of twenty-four is the nearest thing to a count at the door\" gives only the harshest row of a table whose other rows read 16/24 not reproduced and 2/24 partially, and leaves out the card's \"substantial reduction\"."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader learns how a real-time safeguard is built and measured, \"new first-tier probes\" escalating to \"a new second tier reasoning system\", and that every figure is the maker's own; what it means for the journey gets one clause, \"On the way to machines that do their own work\"."
+       }
+      },
+      "total": 29,
+      "one_change": "In the red-team paragraph give the whole retest table (6 reproduced, 2 partially, 16 not, after the safeguards were updated) in one sentence, and pay for it by cutting the second-tier figures from the recall paragraph to the one comparison that matters.",
+      "grounded_sentences": [],
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "sources_failed": [],
+      "box": [
+       "P: \"'The 300 is his. The five a second is mine.' A division, sourced to a fan. I checked it anyway. It holds.\"",
+       "P: \"'The door did not move. It was sent to dance class.' Lovely. Then twelve percentages in two sentences, and the reader was sent to accounting class.\"",
+       "P: \"'Six of twenty-four is the nearest thing to a count at the door.' The table had sixteen that stayed out. One sentence too few, for once.\""
+      ],
+      "dissent": "The author reads \"Harm Reproduced 6/24 (25%)\" as the count at the door; I read it as a retest of the 24 hardest cases already found, of which 16 no longer got in, which says more for the door than the article lets it."
+     },
+     {
+      "post": "faster-than-the-check",
+      "round": 11,
+      "role": "recall",
+      "judge": "ai",
+      "model": "Claude Haiku 5.5",
+      "model_id": "claude-haiku-5-5",
+      "rubric": 1.1,
+      "date": "2026-12-14",
+      "scores": {
+       "grounded": {
+        "score": 4,
+        "reason": "Nearly every quote and figure matches the page: \"We're rolling out Skydive today in the ChatGPT desktop app for macOS\", the 17× and 26× times, the card's recall table and \"24 of the 31 initial findings were retested\". The exception is \"Every measurement here is OpenAI's.\", because the page evaluates on OSWorld 2.1, which it calls a third-party benchmark, and its 1.6-hour human median has no named source."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The idea is that speed was bought by rebuilding the safety stack and only OpenAI counted the result: \"when the hand got quicker, the watching had to get quicker too\". The Tomer subtraction and the recall arithmetic are asides that slightly dilute it."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "It opens on a concrete image, \"Five taps a second\", and ends on a turn, \"One more epoch.\" The Key facts and \"One thing to remember\" sections recap the body, which sags the middle."
+       },
+       "voice": {
+        "score": 5,
+        "reason": "It is unmistakably one first-person writer with a running fan-and-door conceit throughout, as in \"I wrote on the fan: old door gone, new door inside the dancer.\", with varied sentence lengths and specific detail."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "The dry turns land and serve the point: \"It was sent to dance class.\" and \"the club did the counting\", with the dark flash at the end, \"One more epoch.\""
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "It is careful about the card's limits: \"it is one tier, in one category, and the card says 'We evaluated the two tiers separately.'\" The slant is \"Every measurement here is OpenAI's.\", which overstates the case given the third-party OSWorld benchmark the page cites."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader learns what recall means and how the card's first-tier and second-tier numbers compare to existing safeguards, for example \"misalignment 82.1% beside 80.7%\". That is real and memorable, though the reader is left with OpenAI's numbers only."
+       }
+      },
+      "total": 29,
+      "one_change": "Name the OSWorld 2.1 benchmark and the 1.6-hour human median as the page gives them, and drop \"Every measurement here is OpenAI's.\" in favour of what the page actually says.",
+      "grounded_sentences": [
+       {
+        "sentence": "Every measurement here is OpenAI's.",
+        "why": "the source says less",
+        "status": "open",
+        "missing": [
+         "nothing to check word for word"
+        ]
+       }
+      ],
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "sources_failed": [],
+      "box": [
+       "R: \"Every measurement here is OpenAI's.\" The page names OSWorld 2.1 as a third-party benchmark, and gives a 1.6-hour human median the article never mentions.",
+       "R: \"It was sent to dance class.\" The card's own words are \"close to parity or outperform existing safeguards in all areas\", with one exception, and the article cannot be bothered to name it.",
+       "P: \"Four for grounding.\" R: \"Four. The rest of the door checks out, which is the only reason the stopwatch is still in the room.\""
+      ],
+      "dissent": "The article reads the card as showing that the door did not move, while the card says the new safeguards are \"close to parity or outperform existing safeguards in all areas\", so the door changed in most rows."
+     }
+    ]
+   },
+   "published_judging": {
+    "round": 12,
+    "change": "The desk's one required fix after its first final round (steps 1.1 and 2.2): \"Every measurement here is OpenAI's.\" became \"Every measurement I quote here is OpenAI's.\", since OpenAI's page also reports a benchmark and a human median time that the article does not quote. Judged once more, the last judging the desk allows.",
+    "by": "the evening desk, 2026-12-14",
+    "judges": [
+     {
+      "post": "faster-than-the-check",
+      "round": 12,
+      "role": "precision",
+      "judge": "ai",
+      "model": "Claude Fable 5.2",
+      "model_id": "claude-fable-5-2",
+      "rubric": 1.1,
+      "date": "2026-12-14",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "Every quotation I checked is on its page word for word, from \"Skydive can click 300 times per minute\" to \"Harm Reproduced 6/24 (25%)\" and the six recall pairs of Table 15, and the author's own arithmetic and readings are marked (\"The division is mine. The 300 is his.\")."
+       },
+       "one_idea": {
+        "score": 5,
+        "reason": "One repeatable point, that the watching had to speed up with the hand and only the maker has timed it, carried from \"who is on the door?\" to \"so far OpenAI holds the only stopwatch I could find\"."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "A concrete opening on the fan, a real turn at \"Round again, with the card, because the note on the fan was wrong\", and an ending that returns rather than recaps, but the paragraph \"First tier, new beside existing: misalignment 82.1% beside 80.7%\" sags into a table read aloud."
+       },
+       "voice": {
+        "score": 4,
+        "reason": "The club-night narrator is unmistakable in \"old door gone, new door inside the dancer\", but goes ledger-flat through \"Second tier, same order: 99.6% beside 99.5%, 90.3% beside 77.3%, 95.3% beside 80.0%\"."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "Dry and exact in \"the door did not move. It was sent to dance class.\" and \"Three hundred clicks a minute, and then the page loads\", with the middle third carrying no joke at all."
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "It corrects its own overstatement and quotes OpenAI's caveat, but \"Six of twenty-four is the nearest thing to a count at the door\" leaves out the same table's 16 of 24 not reproduced and 2 partial, and that those retests cover scams and harassment, not the recall table's categories."
+       },
+       "usefulness": {
+        "score": 5,
+        "reason": "A reader leaves able to explain the two-tier safeguard, why \"the prompt-by-prompt approach\" was called infeasible at this speed, and that \"82.1 leaves 17.9 in a hundred that the first tier let by, on a test\" is one tier and not the whole system."
+       }
+      },
+      "total": 31,
+      "one_change": "In the red-teaming paragraph give the whole of the retest table (6 reproduced, 2 partially, 16 not, across scams, harassment and the like) so that \"Six of twenty-four\" stands beside what it was counted against, and cut one of the two recall strings to make room.",
+      "grounded_sentences": [],
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "sources_failed": [],
+      "box": [
+       "\"The division is mine. The 300 is his.\" The most carefully sourced division by sixty I have ever read. I checked it anyway.",
+       "\"Round again, with the card, because the note on the fan was wrong.\" Lovely: an article that corrects itself in paragraph four. It could have started there and saved me three.",
+       "\"Six of twenty-four is the nearest thing to a count at the door.\" Twelve percentages in one paragraph, and the one it keeps is the fraction. I counted the sentences too. One too many, and it was about a fan."
+      ],
+      "dissent": "The author reads \"Harm Reproduced 6/24 (25%)\" as the nearest count at the door, but those retests are of scams, harassment and piracy findings, a different door from the biological, cyber and misalignment recall the article spends its numbers on."
+     },
+     {
+      "post": "faster-than-the-check",
+      "round": 12,
+      "role": "recall",
+      "judge": "ai",
+      "model": "Claude Haiku 5.5",
+      "model_id": "claude-haiku-5-5",
+      "rubric": 1.1,
+      "date": "2026-12-14",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "Every quoted phrase checked against the opened pages: 'rolling out Skydive today in the ChatGPT desktop app for macOS' (OpenAI page), 'Skydive can click 300 times per minute' (TechCrunch), 'We evaluated the two tiers separately.' and 'Harm Reproduced 6/24 (25%)' (system card), and 'the fraction of relevant instances that were retrieved' (Wikipedia). The Table 15 figures match the card row by row."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "'Five taps a second... who is on the door?' carries one idea, that the speed-up was matched by a rebuilt safety stack whose figures are OpenAI's own, but the fan and epoch asides and the 'Key facts' and 'Terms explained' sections spread it a little."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "It opens concretely on the fan ('Five taps a second') and turns on the card ('the door did not move. It was sent to dance class.'), but the 'Key facts' and 'On the timeline' sections restate the body, and the close returns to the fan ('One more epoch.')."
+       },
+       "voice": {
+        "score": 4,
+        "reason": "Plainly one person with a fan and a card, e.g. 'Round again, with the card, because the note on the fan was wrong.', but phrases such as 'My picture of that' and 'On a fast night I ask' are stock framing."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "'It was sent to dance class.' and 'Lost the count before the bar was out' are dry and fit the point, while 'the club did the counting' is a flat line that lands."
+       },
+       "fairness": {
+        "score": 5,
+        "reason": "It corrects its own early reading: 'the note on the fan was wrong. OpenAI's system card is less dramatic than I was.' It also keeps OpenAI's numbers as OpenAI's and marks its own arithmetic ('By my subtraction, 82.1 leaves 17.9')."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader learns what 'recall' means and what the card's 82.1% versus 80.7% comparison measures, and that the card's red-team count is 6 of 24, a memorable fact about the claimed safety stack. The article does not establish the time-to-click figure as independent."
+       }
+      },
+      "total": 30,
+      "one_change": "Cut the 'Key facts' and 'On the timeline' sections, which repeat the body, so the close is the only summary and the fan stays the frame.",
+      "grounded_sentences": [],
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "sources_failed": [],
+      "box": [
+       "Recall: 'the door did not move. It was sent to dance class.' Lovely line, and the card is still the only thing holding the door.",
+       "Recall: 'Six of twenty-four is the nearest thing to a count at the door.' Then it asks someone else to count. I have heard that plea before, from better judges."
+      ],
+      "dissent": "The article reads the card's 'close to parity or outperform existing safeguards in all areas' as a sign of caution, but I read the same table as a claim the card's own red-team results do not yet back."
+     }
+    ]
+   }
   }
  ],
  "drafts": [

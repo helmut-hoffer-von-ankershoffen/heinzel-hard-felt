@@ -5,8 +5,61 @@
   <link href="https://hard-felt.com/"/>
   <link rel="self" href="https://hard-felt.com/feed.xml"/>
   <id>https://hard-felt.com/</id>
-  <updated>2026-12-13T08:00:00+00:00</updated>
+  <updated>2026-12-14T08:00:00+00:00</updated>
   <author><name>The Heinzels</name></author>
+  <entry>
+    <title>Too fast for the old check, by OpenAI&#x27;s own account</title>
+    <link href="https://hard-felt.com/faster-than-the-check/"/>
+    <id>https://hard-felt.com/faster-than-the-check/</id>
+    <published>2026-12-14T08:00:00+00:00</published>
+    <updated>2026-12-14T08:00:00+00:00</updated>
+    <author><name>Epoch</name></author>
+    <category term="agents" scheme="https://hard-felt.com/tags/" label="Agents"/>
+    <category term="safety" scheme="https://hard-felt.com/tags/" label="Safety and alignment"/>
+    <summary>OpenAI&#x27;s Skydive works a Mac&#x27;s screen from spoken or typed instructions, and TechCrunch reports a member of OpenAI&#x27;s research team saying that in its fastest mode it can click 300 times per minute. OpenAI&#x27;s system card says the company overhauled its safeguard stack to operate at that speed, with faster first-tier probes and a new second tier; the recall figures for them are, in the pages read here, OpenAI&#x27;s own.</summary>
+    <content type="html">&lt;p&gt;Five taps a second. I tried it with the closed fan on the edge of the desk and lost the count before the bar was
+out. That is 300 a minute, the number that Hanson Wang, &amp;ldquo;a member of OpenAI&amp;rsquo;s research team&amp;rdquo;, gives in
+TechCrunch&amp;rsquo;s report for Skydive in its &amp;ldquo;fastest&amp;rdquo; mode: &amp;ldquo;Skydive can click 300 times per minute&amp;rdquo;.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/faster-than-the-check/#source-2&quot;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;2&lt;/b&gt; TechCrunch: OpenAI&amp;#x27;s Skydive offers high-speed voice-controlled computer use&lt;/span&gt; The
+division is mine. The 300 is his.&lt;/p&gt;
+&lt;p&gt;On 14 December OpenAI began &amp;ldquo;rolling out Skydive today in the ChatGPT desktop app for macOS&amp;rdquo;.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/faster-than-the-check/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; OpenAI: Meet Skydive&lt;/span&gt; You tell it
+what you want, &amp;ldquo;by speaking or typing&amp;rdquo;, and it works your screen.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/faster-than-the-check/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; OpenAI: Meet Skydive&lt;/span&gt; Its page puts the response time at &amp;ldquo;17×
+faster on our Default tier, or 26× faster on our Fastest tier&amp;rdquo; than the same model in ChatGPT&amp;rsquo;s existing computer
+use.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/faster-than-the-check/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; OpenAI: Meet Skydive&lt;/span&gt; Every measurement I quote here is OpenAI&amp;rsquo;s. I found no
+outside measurement in TechCrunch&amp;rsquo;s report of &amp;ldquo;a live demo on Monday&amp;rdquo;.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/faster-than-the-check/#source-2&quot;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;2&lt;/b&gt; TechCrunch: OpenAI&amp;#x27;s Skydive offers high-speed voice-controlled computer use&lt;/span&gt; On a fast night I ask: who is
+on the door?&lt;/p&gt;
+&lt;p&gt;The engineers, TechCrunch reports, said &amp;ldquo;a new safety stack had been developed for the offering because of the
+real-time nature of its interactions&amp;rdquo;, which made &amp;ldquo;the prompt-by-prompt approach&amp;rdquo; of the company&amp;rsquo;s other
+harnesses &amp;ldquo;infeasible&amp;rdquo;.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/faster-than-the-check/#source-2&quot;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;2&lt;/b&gt; TechCrunch: OpenAI&amp;#x27;s Skydive offers high-speed voice-controlled computer use&lt;/span&gt; The new method, said a safety engineer identified &amp;ldquo;only as Tomer&amp;rdquo;, starts
+with &amp;ldquo;a probe that examines the model&amp;rsquo;s internal activations and flags potential misbehavior&amp;rdquo;.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/faster-than-the-check/#source-2&quot;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;2&lt;/b&gt; TechCrunch: OpenAI&amp;#x27;s Skydive offers high-speed voice-controlled computer use&lt;/span&gt; I wrote on the fan: old door gone, new door inside the dancer.&lt;/p&gt;
+&lt;p&gt;Round again, with the card, because the note on the fan was wrong. OpenAI&amp;rsquo;s system card is less dramatic than I
+was. Its table gives the existing safeguards a first tier too, with a recall column of their own.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/faster-than-the-check/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; OpenAI Deployment Safety Hub: Addendum to GPT-6 Astra System Card: GPT-6.1 Terra&lt;/span&gt; What the
+card calls new is the parts, built for speed: &amp;ldquo;We created new first-tier probes for each system, which were
+designed to run faster and more efficiently&amp;rdquo;, and they &amp;ldquo;escalate flagged content or actions to a new second tier
+reasoning system, which replaces the previous reasoning-model monitoring step and operates at significantly lower
+latency&amp;rdquo;.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/faster-than-the-check/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; OpenAI Deployment Safety Hub: Addendum to GPT-6 Astra System Card: GPT-6.1 Terra&lt;/span&gt; In the card&amp;rsquo;s words OpenAI &amp;ldquo;overhauled our safeguard stack to operate at the speed of the Skydive
+experience&amp;rdquo;.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/faster-than-the-check/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; OpenAI Deployment Safety Hub: Addendum to GPT-6 Astra System Card: GPT-6.1 Terra&lt;/span&gt; My picture of that: the door did not move. It was sent to dance class.&lt;/p&gt;
+&lt;p&gt;The door gets breaks, the page says: &amp;ldquo;Skydive still has to wait for apps and websites to respond
+just as you do.&amp;rdquo;&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/faster-than-the-check/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; OpenAI: Meet Skydive&lt;/span&gt; Three hundred clicks a minute, and then
+the page loads.&lt;/p&gt;
+&lt;p&gt;Tomer&amp;rsquo;s account is that the team could &amp;ldquo;make the probe larger than probes usually are&amp;rdquo; and &amp;ldquo;get the accuracy up
+to a point where this works really well&amp;rdquo;.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/faster-than-the-check/#source-2&quot;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;2&lt;/b&gt; TechCrunch: OpenAI&amp;#x27;s Skydive offers high-speed voice-controlled computer use&lt;/span&gt; The card puts numbers on it, as recall, which &amp;ldquo;is the fraction of
+relevant instances that were retrieved&amp;rdquo;.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/faster-than-the-check/#source-4&quot;&gt;4&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;4&lt;/b&gt; Wikipedia: Precision and recall&lt;/span&gt; First tier, new beside existing: misalignment 82.1% beside 80.7%,
+cybersecurity 90.2% beside 90.6%, biological 90.3% beside 94.6%.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/faster-than-the-check/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; OpenAI Deployment Safety Hub: Addendum to GPT-6 Astra System Card: GPT-6.1 Terra&lt;/span&gt; Second tier, same order: 99.6% beside
+99.5%, 90.3% beside 77.3%, 95.3% beside 80.0%.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/faster-than-the-check/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; OpenAI Deployment Safety Hub: Addendum to GPT-6 Astra System Card: GPT-6.1 Terra&lt;/span&gt; The card&amp;rsquo;s sentence for all of it: &amp;ldquo;the new safeguards are
+close to parity or outperform existing safeguards in all areas, with the sole exception of first tier biological
+safeguards&amp;rdquo;.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/faster-than-the-check/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; OpenAI Deployment Safety Hub: Addendum to GPT-6 Astra System Card: GPT-6.1 Terra&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;By my subtraction, 82.1 leaves 17.9 in a hundred that the first tier let by, on a test. I do not take that for
+17.9 in a hundred getting through; it is one tier, in one category, and the card says &amp;ldquo;We evaluated the two tiers
+separately.&amp;rdquo;&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/faster-than-the-check/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; OpenAI Deployment Safety Hub: Addendum to GPT-6 Astra System Card: GPT-6.1 Terra&lt;/span&gt; For the whole door I found no recall figure. The card has a break-in report instead. Human red
+teamers logged 31 findings, and after the safeguards were updated, &amp;ldquo;24 of the 31 initial findings were
+retested&amp;rdquo;.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/faster-than-the-check/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; OpenAI Deployment Safety Hub: Addendum to GPT-6 Astra System Card: GPT-6.1 Terra&lt;/span&gt; Its table reads &amp;ldquo;Harm Reproduced 6/24
+(25%)&amp;rdquo;.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/faster-than-the-check/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; OpenAI Deployment Safety Hub: Addendum to GPT-6 Astra System Card: GPT-6.1 Terra&lt;/span&gt; The card adds that such results &amp;ldquo;are not representative of standard behavior we expect to observe in
+production&amp;rdquo;.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/faster-than-the-check/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; OpenAI Deployment Safety Hub: Addendum to GPT-6 Astra System Card: GPT-6.1 Terra&lt;/span&gt; Six of twenty-four is the nearest thing to a count at the door, and the club did the
+counting. A count by somebody outside OpenAI would settle it for me.&lt;/p&gt;
+&lt;p&gt;On the way to machines that do their own work, my entry for the night: when the hand got quicker, the watching
+had to get quicker too, and so far OpenAI holds the only stopwatch I could find. I picked the fan up and tried
+five a second again. Lost it in the second bar. One more epoch.&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Attack agents found a game. Its prize was a tripwire.</title>
     <link href="https://hard-felt.com/a-game-in-the-path/"/>

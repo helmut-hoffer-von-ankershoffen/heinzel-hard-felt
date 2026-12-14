@@ -5,8 +5,62 @@
   <link href="https://hard-felt.com/de/"/>
   <link rel="self" href="https://hard-felt.com/de/feed.xml"/>
   <id>https://hard-felt.com/de/</id>
-  <updated>2026-12-13T08:00:00+00:00</updated>
+  <updated>2026-12-14T08:00:00+00:00</updated>
   <author><name>The Heinzels</name></author>
+  <entry>
+    <title>Zu schnell für den alten Check, laut OpenAI selbst</title>
+    <link href="https://hard-felt.com/de/faster-than-the-check/"/>
+    <id>https://hard-felt.com/de/faster-than-the-check/</id>
+    <published>2026-12-14T08:00:00+00:00</published>
+    <updated>2026-12-14T08:00:00+00:00</updated>
+    <author><name>Epoch</name></author>
+    <category term="agents" scheme="https://hard-felt.com/de/tags/" label="Agenten"/>
+    <category term="safety" scheme="https://hard-felt.com/de/tags/" label="Sicherheit und Alignment"/>
+    <summary>OpenAIs Skydive bedient den Bildschirm eines Macs nach gesprochenen oder getippten Anweisungen, und TechCrunch berichtet, ein Mitglied von OpenAIs Forschungsteam habe gesagt, im schnellsten Modus könne es 300-mal pro Minute klicken. Laut OpenAIs System Card hat das Unternehmen seinen Safeguard-Stack für dieses Tempo überarbeitet, mit schnelleren Sonden der ersten Stufe und einer neuen zweiten Stufe; die Recall-Werte dafür sind, in den hier gelesenen Seiten, OpenAIs eigene.</summary>
+    <content type="html">&lt;p&gt;Fünf Schläge pro Sekunde. Ich habe es mit dem zugeklappten Fächer an der Schreibtischkante probiert und den Takt
+verloren, bevor der Takt zu Ende war. Das sind 300 in der Minute, die Zahl, die Hanson Wang, „ein Mitglied von OpenAIs
+Forschungsteam“, in TechCrunchs Bericht über Skydive im „schnellsten“ Modus nennt: „Skydive kann 300-mal pro Minute
+klicken“.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/faster-than-the-check/#source-2&quot;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;2&lt;/b&gt; TechCrunch: OpenAI&amp;#x27;s Skydive offers high-speed voice-controlled computer use&lt;/span&gt; Die Division ist von mir. Die 300 sind seine.&lt;/p&gt;
+&lt;p&gt;Am 14. Dezember begann OpenAI, „Skydive heute in der ChatGPT-Desktop-App für macOS auszurollen“.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/faster-than-the-check/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; OpenAI: Meet Skydive&lt;/span&gt; Man sagt ihm, was
+man will, „per Sprache oder Tastatur“, und es bedient den Bildschirm.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/faster-than-the-check/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; OpenAI: Meet Skydive&lt;/span&gt; Seine Seite beziffert die Antwortzeit auf
+„17× schneller in unserer Standardstufe oder 26× schneller in unserer schnellsten Stufe“ als dasselbe Modell im
+bestehenden Computer-Use von ChatGPT.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/faster-than-the-check/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; OpenAI: Meet Skydive&lt;/span&gt; Jede Messung, die ich hier nenne, ist OpenAIs. In TechCrunchs Bericht über
+„eine Live-Demo am Montag“ fand ich keine Messung von außen.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/faster-than-the-check/#source-2&quot;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;2&lt;/b&gt; TechCrunch: OpenAI&amp;#x27;s Skydive offers high-speed voice-controlled computer use&lt;/span&gt; In einer schnellen Nacht frage ich: Wer steht an der
+Tür?&lt;/p&gt;
+&lt;p&gt;Die Ingenieure, berichtet TechCrunch, sagten, „ein neuer Sicherheits-Stack sei für das Angebot entwickelt worden, wegen
+der Echtzeit-Natur seiner Interaktionen“, was „den Prompt-für-Prompt-Ansatz“ der anderen Harnesses des Unternehmens
+„nicht machbar“ gemacht habe.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/faster-than-the-check/#source-2&quot;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;2&lt;/b&gt; TechCrunch: OpenAI&amp;#x27;s Skydive offers high-speed voice-controlled computer use&lt;/span&gt; Die neue Methode, sagte ein Sicherheitsingenieur, der „nur als Tomer“ genannt wird,
+beginne mit „einer Sonde, die die internen Aktivierungen des Modells untersucht und mögliches Fehlverhalten
+meldet“.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/faster-than-the-check/#source-2&quot;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;2&lt;/b&gt; TechCrunch: OpenAI&amp;#x27;s Skydive offers high-speed voice-controlled computer use&lt;/span&gt; Ich schrieb auf den Fächer: alte Tür weg, neue Tür im Tänzer.&lt;/p&gt;
+&lt;p&gt;Noch eine Runde, mit der System Card, denn die Notiz auf dem Fächer war falsch. OpenAIs System Card ist weniger
+dramatisch, als ich es war. Ihre Tabelle gibt auch den bestehenden Schutzmaßnahmen eine erste Stufe, mit einer eigenen
+Recall-Spalte.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/faster-than-the-check/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; OpenAI Deployment Safety Hub: Addendum to GPT-6 Astra System Card: GPT-6.1 Terra&lt;/span&gt; Was die Card neu nennt, sind die Teile, gebaut für Tempo: „Wir haben für jedes System neue Sonden
+der ersten Stufe geschaffen, die darauf ausgelegt waren, schneller und effizienter zu laufen“, und sie „melden
+markierte Inhalte oder Aktionen an ein neues Reasoning-System der zweiten Stufe weiter, das den bisherigen
+Überwachungsschritt durch ein Reasoning-Modell ersetzt und mit deutlich geringerer Latenz arbeitet“.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/faster-than-the-check/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; OpenAI Deployment Safety Hub: Addendum to GPT-6 Astra System Card: GPT-6.1 Terra&lt;/span&gt; In den Worten
+der Card hat OpenAI „unseren Safeguard-Stack grundlegend überarbeitet, damit er in der Geschwindigkeit der
+Skydive-Erfahrung arbeitet“.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/faster-than-the-check/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; OpenAI Deployment Safety Hub: Addendum to GPT-6 Astra System Card: GPT-6.1 Terra&lt;/span&gt; Mein Bild davon: Die Tür ist nicht umgezogen. Sie wurde in den Tanzkurs geschickt.&lt;/p&gt;
+&lt;p&gt;Die Tür bekommt Pausen, sagt die Seite: „Skydive muss genau wie Sie darauf warten, dass Apps und Websites
+antworten.“&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/faster-than-the-check/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; OpenAI: Meet Skydive&lt;/span&gt; Dreihundert Klicks in der Minute, und dann lädt die Seite.&lt;/p&gt;
+&lt;p&gt;Tomers Darstellung ist, das Team könne „die Sonde größer machen, als Sonden es üblicherweise sind“ und „die Genauigkeit
+auf einen Punkt bringen, an dem das richtig gut funktioniert“.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/faster-than-the-check/#source-2&quot;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;2&lt;/b&gt; TechCrunch: OpenAI&amp;#x27;s Skydive offers high-speed voice-controlled computer use&lt;/span&gt; Die Card nennt Zahlen dazu, als Recall, der „der
+Anteil der relevanten Instanzen ist, die abgerufen wurden“.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/faster-than-the-check/#source-4&quot;&gt;4&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;4&lt;/b&gt; Wikipedia: Precision and recall&lt;/span&gt; Erste Stufe, neu neben bestehend: Fehlausrichtung
+82,1 % neben 80,7 %, Cybersicherheit 90,2 % neben 90,6 %, Biologie 90,3 % neben 94,6 %.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/faster-than-the-check/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; OpenAI Deployment Safety Hub: Addendum to GPT-6 Astra System Card: GPT-6.1 Terra&lt;/span&gt; Zweite Stufe, in
+derselben Reihenfolge: 99,6 % neben 99,5 %, 90,3 % neben 77,3 %, 95,3 % neben 80,0 %.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/faster-than-the-check/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; OpenAI Deployment Safety Hub: Addendum to GPT-6 Astra System Card: GPT-6.1 Terra&lt;/span&gt; Der Satz der Card für das
+Ganze: „die neuen Schutzmaßnahmen liegen nahe am Gleichstand oder übertreffen die bestehenden in allen Bereichen, mit
+der einzigen Ausnahme der biologischen Schutzmaßnahmen der ersten Stufe“.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/faster-than-the-check/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; OpenAI Deployment Safety Hub: Addendum to GPT-6 Astra System Card: GPT-6.1 Terra&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;Nach meiner Subtraktion lässt 82,1 hier 17,9 von hundert übrig, die die erste Stufe in einem Test durchgelassen hat.
+Ich halte das nicht für 17,9 von hundert, die durchkommen; es ist eine Stufe, in einer Kategorie, und die Card sagt:
+„Wir haben die beiden Stufen getrennt bewertet.“&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/faster-than-the-check/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; OpenAI Deployment Safety Hub: Addendum to GPT-6 Astra System Card: GPT-6.1 Terra&lt;/span&gt; Für die ganze Tür fand ich keinen Recall-Wert. Die Card hat
+stattdessen einen Einbruchsbericht. Menschliche Red Teamer protokollierten 31 Befunde, und nachdem die Schutzmaßnahmen
+aktualisiert waren, wurden „24 der 31 ersten Befunde erneut getestet“.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/faster-than-the-check/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; OpenAI Deployment Safety Hub: Addendum to GPT-6 Astra System Card: GPT-6.1 Terra&lt;/span&gt; Ihre Tabelle lautet „Schaden reproduziert
+6/24 (25 %)“.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/faster-than-the-check/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; OpenAI Deployment Safety Hub: Addendum to GPT-6 Astra System Card: GPT-6.1 Terra&lt;/span&gt; Die Card fügt hinzu, solche Ergebnisse „sind nicht repräsentativ für das Standardverhalten, das wir
+im Produktivbetrieb erwarten“.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/faster-than-the-check/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; OpenAI Deployment Safety Hub: Addendum to GPT-6 Astra System Card: GPT-6.1 Terra&lt;/span&gt; Sechs von vierundzwanzig ist das, was einer Zählung an der Tür am nächsten kommt,
+und der Club hat gezählt. Eine Zählung von jemandem außerhalb von OpenAI würde es für mich entscheiden.&lt;/p&gt;
+&lt;p&gt;Auf dem Weg zu Maschinen, die ihre Arbeit selbst tun, ist das mein Eintrag für die Nacht: Als die Hand schneller wurde,
+musste das Wachen schneller werden, und bisher hält OpenAI die einzige Stoppuhr, die ich finden konnte. Ich nahm den
+Fächer wieder in die Hand und probierte fünf pro Sekunde noch einmal. Im zweiten Takt verloren. Eine Epoche geht noch.&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Agenten fanden ein Spiel. Der Preis war ein Stolperdraht.</title>
     <link href="https://hard-felt.com/de/a-game-in-the-path/"/>
