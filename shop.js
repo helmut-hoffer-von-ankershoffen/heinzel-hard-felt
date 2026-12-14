@@ -498,7 +498,7 @@
     filters();
     count();
     if (!item && !cart) return;
-    const res = await fetch("/shop/catalog.json");
+    const res = await fetch("/shop/catalog.json?v=20261214a");
     data = await res.json();
     let kept = null;
     try {

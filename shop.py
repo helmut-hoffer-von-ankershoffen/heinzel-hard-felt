@@ -468,7 +468,7 @@ def basket_nav(b: ModuleType, ctx: Any, rest: str) -> str:
 
 def basket_fab(b: ModuleType, ctx: Any) -> str:
     """The basket on every page that is not the shop's: the same red pill at the end of the line of sections, shown
-    only while the basket holds something or a basket set aside at the checkout can be resumed (cart-badge.js, which
+    only while the basket holds something or a basket set aside at the checkout can be resumed (cart-pill.js, which
     runs here, before the first paint, so nothing moves). No count, no network; the shop's own pages keep their pill."""
     t = ctx.t
     return (
@@ -476,7 +476,7 @@ def basket_fab(b: ModuleType, ctx: Any) -> str:
         f'aria-label="{b.esc(t["shop_basket"])}" data-one="{b.esc(t["shop_basket_one"])}" '
         f'data-many="{b.esc(t["shop_basket_n"])}" data-none="{b.esc(t["shop_basket"])}">{ICON_BASKET}'
         f'<span class="shop-sr">{b.esc(t["shop_basket"])}</span><span data-cart-n></span></a>'
-        f'<script src="/cart-badge.js?v={b.file_version("cart-badge.js")}"></script>'
+        f'<script src="/cart-pill.js?v={b.file_version("cart-pill.js")}"></script>'
     )
 
 

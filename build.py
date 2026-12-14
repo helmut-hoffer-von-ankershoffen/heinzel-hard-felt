@@ -515,14 +515,19 @@ def long_date(d: date, lang: str) -> str:
     return f"{d.day}{dot} {MONTHS[lang].split()[d.month - 1]} {d.year}"
 
 
+# Mixed into every ?v= address, so that changing it makes every browser fetch every versioned file again (a copy a
+# browser kept from a bad response, for instance 14 December 2026, empty ones, is then never used again).
+ASSET_EPOCH = "20261214a"
+
+
 def file_version(name: str) -> str:
-    """A short hash of a file, so a changed file is fetched again."""
-    return hashlib.sha256((ROOT / name).read_bytes()).hexdigest()[:8]
+    """A short hash of a file (and the asset epoch), so a changed file is fetched again."""
+    return hashlib.sha256(ASSET_EPOCH.encode() + (ROOT / name).read_bytes()).hexdigest()[:8]
 
 
 def style_version() -> str:
     """A short hash of the stylesheet, so a changed style is fetched again."""
-    return hashlib.sha256((ROOT / "style.css").read_bytes()).hexdigest()[:8]
+    return file_version("style.css")
 
 
 @dataclass

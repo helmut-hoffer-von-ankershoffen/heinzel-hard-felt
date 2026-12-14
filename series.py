@@ -731,7 +731,7 @@ class Out:
             path = Path(Path(src).name if Path(src).is_absolute() else src.replace("/", "-"))
             target = f"/shorts/media/{path.stem}-{digest}{path.suffix}"
             self.media[src] = target
-        return self.media[src]
+        return f"{self.media[src]}?v={self.b.ASSET_EPOCH}"  # the address is its content's hash; the epoch drops bad cached copies
 
 
 def poster_name(src: str) -> str:
@@ -1337,7 +1337,7 @@ def write_all(b: ModuleType, ctx: object, data: Data, *, drafts: bool = False) -
     accents = "".join(f".series-{s.slug} {{ --accent: {s.accent}; }}\n" for s in data.series)
     media_seen: dict[str, str] = {}
     pages: list[str] = []
-    version = hashlib.sha256(accents.encode()).hexdigest()[:8]
+    version = hashlib.sha256(b.ASSET_EPOCH.encode() + accents.encode()).hexdigest()[:8]
     for lang in b.LIVE:
         here = b.Ctx(lang=lang, t=chrome[lang], tags=ctx.tags)  # type: ignore[attr-defined]
         o = Out(b, here, localize(data, lang, strict=not drafts), drafts, media_seen)
@@ -1362,7 +1362,7 @@ def write_all(b: ModuleType, ctx: object, data: Data, *, drafts: bool = False) -
 def copy_media(b: ModuleType, o: Out) -> None:
     """Copy every media file the pages named to its address."""
     for src, target in o.media.items():
-        out = b.ROOT / target.lstrip("/")
+        out = b.ROOT / target.lstrip("/").split("?")[0]
         out.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(o.data.base / src, out)
 

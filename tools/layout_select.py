@@ -37,7 +37,7 @@ SCRIPTS = {
     "theme.js": (("bar", "nav", "usage"), None),  # None: every page type
     "analytics.js": (("bar", "listen"), ("/", "/privacy/")),
     "stats.js": ((), ("/",)),
-    "cart-badge.js": (("bar", "nav"), None),  # the basket pill in the line of sections, every page type
+    "cart-pill.js": (("bar", "nav"), None),  # the basket pill in the line of sections, every page type
 }
 # Never drawn: nothing to check for them by themselves (what they build shows in the built pages).
 UNDRAWN = re.compile(

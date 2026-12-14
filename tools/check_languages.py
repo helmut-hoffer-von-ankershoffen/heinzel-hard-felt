@@ -419,7 +419,7 @@ class Urls:
         if not path.startswith("/") or path.startswith("//"):
             return url
         mark = "@" if site else ""
-        if picture := SHORTS_MEDIA.fullmatch(path):
+        if picture := SHORTS_MEDIA.fullmatch(path.partition("?v=")[0]):  # the epoch after it is the same everywhere
             return f"{mark}~media/{picture.group(2)}{picture.group(3)}"
         if path.startswith(SHARED):
             return f"{mark}~{path}"

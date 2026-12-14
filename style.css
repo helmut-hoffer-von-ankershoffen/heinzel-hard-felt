@@ -2358,7 +2358,7 @@ html:has(.shop-bar) { scroll-padding-top: calc(var(--shop-top) + var(--shop-bar-
   .shop-badge:hover { animation: badge-hover .6s ease-in-out infinite; }
 }
 
-/* The basket's pill on the pages that are not the shop's (cart-badge.js): the shop's red pill, shown only while there is
+/* The basket's pill on the pages that are not the shop's (cart-pill.js): the shop's red pill, shown only while there is
    something to pay for or to put back; it sits at the end of the one line of sections and takes no row of its own. */
 .nav-basket-fab { min-width: 40px; margin-left: 8px; padding: 0 10px; gap: 4px; }
 .nav-basket-fab:not([aria-current]) { animation: none; }
