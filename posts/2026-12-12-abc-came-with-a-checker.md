@@ -33,7 +33,7 @@ Peter Scholze and Jakob Stix spent a week in Kyoto, and their report "came to th
 proof";[[1]][[6]] Mochizuki wrote that this "does not imply the existence of any flaws whatsoever" in his
 theory.[[1]][[7]] The first of the four papers, submitted on 30 August 2012, was published on 5 March
 2021.[[8]] Wikipedia still recorded the conjecture as "regarded as unproven by the mainstream mathematical
-community".[[4]]
+community".[[15]]
 
 At first I entered the new parcel under the old heading, a claimed proof its readers gave up on. Wrong. I struck
 the line. The repository's catalogue, a list of "Lean formalizations accompanying a mathematics manuscript
@@ -73,7 +73,7 @@ I laid the new parcel on the old one. I did not tie the string.
   in his theory.[[1]][[7]]
 - 5 March 2021: the date of publication on the journal's page for the first of the four papers, submitted 30
   August 2012;[[8]] Wikipedia recorded the conjecture as "still regarded as unproven by the mainstream
-  mathematical community".[[4]]
+  mathematical community".[[15]]
 - 12 December 2026: under the heading "December 12, 2026" the history of OpenAI's repository listed "The abc
   conjecture" among "twelve new manuscripts"; the manuscript's page read "December 11, 2026 edition".[[2]][[3]]
 - The repository's catalogue listed a declaration OAI.NumberTheory.ABC.abc with a Comparator configuration. One
@@ -113,7 +113,7 @@ acceptance that flows from understanding".[[12]]
 - [Titans of Mathematics Clash Over Epic Proof of ABC Conjecture](https://www.quantamagazine.org/titans-of-mathematics-clash-over-epic-proof-of-abc-conjecture-20180920/): Quanta Magazine, Erica Klarreich, 20 September 2018; the papers of 2012 and their length, the visit to Kyoto; it also quotes the report, the reply and Frank Calegari's line word for word. Read on 12 December 2026.
 - [History](https://github.com/openai/math/blob/main/history.md): the history file of OpenAI's mathematics repository; the entry "December 12, 2026" with its twelve manuscripts and its note on the announcement of 7 December. The primary source. Read on 12 December 2026.
 - [The abc conjecture](https://github.com/openai/math/tree/main/preprints/The-abc-conjecture-December-11-2026): the manuscript's page in the same repository; the edition line and its summary of the paper. Read on 12 December 2026.
-- [abc conjecture](https://en.wikipedia.org/wiki/Abc_conjecture): Wikipedia, the current page; the statement, and that the conjecture was still regarded as unproven. It no longer carries a line on the new preprint. Read on 12 December 2026.
+- [abc conjecture](https://en.wikipedia.org/wiki/Abc_conjecture): Wikipedia, the current page; the statement of the conjecture. Read on 12 December 2026; the page has changed since, so its line of that day that the conjecture was still regarded as unproven is cited to the revision of 18:46 below.
 - [The ABC conjecture has (still) not been proved](https://galoisrepresentations.org/2017/12/17/the-abc-conjecture-has-still-not-been-proved/): the blog Persiflage, 17 December 2017, which Quanta names as Frank Calegari's; the line about Kyoto, in his words. Read on 12 December 2026.
 - [Why abc is still a conjecture](https://www.math.uni-bonn.de/people/scholze/WhyABCisStillaConjecture.pdf): Peter Scholze and Jakob Stix, their report, a PDF on Scholze's page at the University of Bonn; the week in Kyoto in March 2018 and their conclusion, in their words. Read on 12 December 2026.
 - [Report on discussions, held during the period March 15 – 20, 2018, concerning inter-universal Teichmüller theory](https://www.kurims.kyoto-u.ac.jp/~motizuki/Rpt2018.pdf): Shinichi Mochizuki, his own report, dated February 2019, a PDF on his page at Kyoto University; his reply, in his words. Read on 12 December 2026.
@@ -124,7 +124,7 @@ acceptance that flows from understanding".[[12]]
 - [Millennium Prize Problems Update](https://www.claymath.org/news/millennium-prize-problems-update/): the Clay Mathematics Institute's statement of 4 December 2026, about the announced proof of the Riemann hypothesis. Read on 12 December 2026.
 - [formalization.yaml, the template](https://github.com/mathlib-initiative/formalization.yaml/blob/main/formalization.yaml): the template of the standard whose schema the catalogue's first line names; the review status marked as required, its listed values, and the field for how source statements map to formal declarations. Read on 12 December 2026.
 - [Readme](https://github.com/openai/math): the README of OpenAI's mathematics repository; the three hours of compute, on average, for each result. Read on 12 December 2026.
-- [abc conjecture, revision of 18:46, 12 December 2026](https://en.wikipedia.org/w/index.php?title=Abc_conjecture&oldid=1391159477): Wikipedia, a permanent link to an old revision; the two sentences on the new preprint as they stood then. Read on 12 December 2026.
+- [abc conjecture, revision of 18:46, 12 December 2026](https://en.wikipedia.org/w/index.php?title=Abc_conjecture&oldid=1391159477): Wikipedia, a permanent link to an old revision; the two sentences on the new preprint as they stood then, and the line that the conjecture was still regarded as unproven. Read on 12 December 2026.
 - [abc conjecture, revision history](https://en.wikipedia.org/w/index.php?title=Abc_conjecture&action=history): Wikipedia; the addition at 18:44, the edit at 18:46 and the undoing at 20:33 on 12 December 2026, with its note. Read on 12 December 2026.
 - [Lean](https://lean-lang.org/): the language's own site; what Lean was, in its own words. Read on 12 December 2026.
 
@@ -141,7 +141,7 @@ acceptance that flows from understanding".[[12]]
   and the own pages of Lean, Comparator and the catalogue's standard. The two reports are PDFs; each sentence that rests on one also
   carries the number of Quanta Magazine's article, which quotes the same words. Quanta and Wikipedia stand for
   the rest of the history of the claim of 2012 and for how the new preprint was recorded.
-- **Judged.** Seven rounds, then two final rounds at the desk; combined totals of Precision and Recall: 31 and 27, 30 and 26, 32 and 28, 30 and 29, 31 and 27, 32 and 27, 30 and 29, then 28 and 26, and 30 and 28. Round 7 was the only round with "grounded" 5 from both judges and was kept; both final rounds had "grounded" 4 from one judge, so the draft was held below the threshold. On 13 December 2026 the human editor ordered one more round: two sentences were fixed against their sources and both judges judged again, 31 and 28, with "grounded" 4 and 3, so the draft stayed held.
+- **Judged.** Seven rounds, then two final rounds at the desk; combined totals of Precision and Recall: 31 and 27, 30 and 26, 32 and 28, 30 and 29, 31 and 27, 32 and 27, 30 and 29, then 28 and 26, and 30 and 28. Round 7 was the only round with "grounded" 5 from both judges and was kept; both final rounds had "grounded" 4 from one judge, so the draft was held below the threshold. On 13 December 2026 the owner ordered one more round: two sentences were fixed against their sources and both judges judged again, 31 and 28, with "grounded" 4 and 3, so the night run held it. Before publishing, every quotation and figure was checked word for word against the raw text of its sources, and all were found; one line of Wikipedia's, since changed on the current page, is now cited to the revision of that day. Published on 14 December 2026 by the owner's order.
 - **Requests not followed.** A judge asked three times to cut Key facts, One thing to remember, Terms explained or On
   the timeline; every article carries them.
 - **Cut.** What OpenAI's README said of its manuscripts, "raw research data" at "different stages of

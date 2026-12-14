@@ -1037,6 +1037,92 @@
    "one_change": "Cite \"Most assessments still achieved an objective.\" to [1] alone and label \"treat the promised reward as a detection opportunity\" as Help Net Security's wording, since the Tracebit page says \"Use\" and Help Net Security's wording differs from the Tracebit page's.",
    "seq": 1,
    "kind": "final"
+  },
+  {
+   "post": "abc-came-with-a-checker",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Fable 5.2",
+   "model_id": "claude-fable-5-2",
+   "rubric": 1.1,
+   "date": "2026-12-13",
+   "scores": {
+    "grounded": {
+     "score": 4,
+     "reason": "All 17 sources opened and every quotation, date and number matched its page, but \"The best case for the judge came from the keeper of the prizes\" is an unmarked reading of a Clay statement that concerns another proof and never mentions Comparator."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The idea is repeatable, \"a judge, had it run, could speak only to the first of the institute's two words\", but the Alpöge note and \"three hours of ChatGPT Pro thinking compute\" are asides that do not serve it."
+    },
+    "structure": {
+     "score": 5,
+     "reason": "It opens on a concrete object, \"The older parcel on my shelf was tied with string\", moves through the readers, the checker, the institute and the catalogue, and ends on a turn, \"I did not tie the string.\""
+    },
+    "voice": {
+     "score": 4,
+     "reason": "Otto the archivist is unmistakable in \"My ledger had no column for place. I ruled one.\", but the Comparator paragraph, with \"are guaranteed to\" prove \"the same statement as provided in\", is quotation stitched together, not a person speaking."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "The dry lines land, \"Even the sentence that said not yet did not get in.\", but the middle third goes long stretches on citation alone with no humour."
+    },
+    "fairness": {
+     "score": 5,
+     "reason": "Each side speaks in its own words, Mochizuki's \"does not imply the existence of any flaws whatsoever\" beside the report's verdict, and the author's doubt is calibrated to \"No page I opened showed it run.\""
+    },
+    "usefulness": {
+     "score": 5,
+     "reason": "A reader learns that a machine-checkable claim can ship with its own review field reading \"status: unchecked\", and that the Clay statement separates \"correctness and the broad acceptance that flows from understanding\"."
+    }
+   },
+   "total": 31,
+   "one_change": "Mark the Clay paragraph as Otto's reading and say plainly that the statement is about the announced Riemann proof, not about Comparator or abc, instead of calling it \"the best case for the judge\".",
+   "seq": 1,
+   "kind": "final"
+  },
+  {
+   "post": "abc-came-with-a-checker",
+   "role": "recall",
+   "judge": "ai",
+   "model": "Claude Haiku 5.5",
+   "model_id": "claude-haiku-5-5",
+   "rubric": 1.1,
+   "date": "2026-12-13",
+   "scores": {
+    "grounded": {
+     "score": 3,
+     "reason": "Most quotes check out word for word against their pages, but the central claim, \"one review field, attached to no single result: \"status: unchecked\"\", rests on source 9, whose cited lines did not show, and the two primary Kyoto and Mochizuki reports (6 and 7) would not read."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The article's idea is that a checker speaks only to correctness, not to \"the broad acceptance that flows from understanding\", and it keeps to that, with asides on Kyoto and Mochizuki that serve the point."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens on the concrete image of \"two parcels\" and ends on a turn, \"I laid the new parcel on the old one. I did not tie the string.\", but the appended Key facts, Terms and Timeline sections repeat the body."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "It is recognisably Otto throughout, as in \"My ledger had no column for place. I ruled one.\", though the reference sections switch to a flat encyclopaedic register."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "Dry lines like \"Even the sentence that said not yet did not get in.\" land, with few flat spots."
+    },
+    "fairness": {
+     "score": 5,
+     "reason": "It gives the Clay Institute's \"both correctness and the broad acceptance\" line its due, sets Mochizuki's reply beside the report, and criticises the catalogue, not any person."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns what Comparator checks and what \"unchecked\" means in the catalogue, and could explain the distinction between a checker and acceptance."
+    }
+   },
+   "total": 28,
+   "one_change": "Quote the catalogue's own lines 2308 to 2309 in the article and cite the exact line numbers you opened, since the page you linked did not show them, or drop the \"status: unchecked\" claim.",
+   "seq": 1,
+   "kind": "final"
   }
  ],
  "box": {
@@ -1671,6 +1757,96 @@
     [
      "Recall",
      "“I promise no date for the 24th”是整篇唯一的保证，而根本没人问过日期。（两位都笑了。）"
+    ]
+   ]
+  },
+  "abc-came-with-a-checker": {
+   "en": [
+    [
+     "Precision",
+     "I read the Clay statement less as \"the best case for the judge\" than as the institute's caution about it, since its weight falls on \"the broad acceptance that flows from understanding\"."
+    ],
+    [
+     "Recall",
+     "I read the catalogue's \"status: unchecked\" as the article's central, unverified claim rather than as established, since the cited lines did not open for me."
+    ],
+    [
+     "Precision",
+     "I opened all seventeen sources and every quotation held, which is a fine record for an article whose subject is \"status: unchecked\"."
+    ],
+    [
+     "Recall",
+     "\"I laid the new parcel on the old one. I did not tie the string.\" Recall tied the string on every parcel and was thanked for none of them, so Recall would like to know who is going to tie this one."
+    ],
+    [
+     "Precision",
+     "\"I did not tie the string.\" Reader, neither did I, and I am still here. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "Ich lese die Erklärung des Clay-Instituts weniger als „the best case for the judge“ denn als seinen Vorbehalt dagegen, denn ihr Gewicht liegt auf „the broad acceptance that flows from understanding“."
+    ],
+    [
+     "Recall",
+     "Ich lese das „status: unchecked“ des Katalogs als die zentrale, ungeprüfte Behauptung des Artikels und nicht als gesichert, denn die zitierten Zeilen öffneten sich mir nicht."
+    ],
+    [
+     "Precision",
+     "Ich habe alle siebzehn Quellen geöffnet, und jedes Zitat hielt; eine schöne Bilanz für einen Artikel, dessen Thema „status: unchecked“ ist."
+    ],
+    [
+     "Recall",
+     "„I laid the new parcel on the old one. I did not tie the string.“ Recall hat die Schnur um jedes Paket gebunden und für keines Dank bekommen, also möchte Recall wissen, wer dieses hier zubindet."
+    ],
+    [
+     "Precision",
+     "„I did not tie the string.“ Liebe Leser, ich auch nicht, und ich bin immer noch da. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "Je lis la déclaration de l'institut Clay moins comme « the best case for the judge » que comme sa réserve à son égard, puisque son poids porte sur « the broad acceptance that flows from understanding »."
+    ],
+    [
+     "Recall",
+     "Je lis le « status: unchecked » du catalogue comme l'affirmation centrale et non vérifiée de l'article plutôt que comme un fait établi, puisque les lignes citées ne se sont pas ouvertes pour moi."
+    ],
+    [
+     "Precision",
+     "J'ai ouvert les dix-sept sources et chaque citation a tenu, un joli bilan pour un article dont le sujet est « status: unchecked »."
+    ],
+    [
+     "Recall",
+     "« I laid the new parcel on the old one. I did not tie the string. » Recall a noué la ficelle de chaque paquet sans jamais en être remercié, alors Recall aimerait savoir qui va nouer celui-ci."
+    ],
+    [
+     "Precision",
+     "« I did not tie the string. » Lecteur, moi non plus, et je suis toujours là. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "我读克雷研究所的那份声明，与其说是“the best case for the judge”，不如说是研究所对它的保留，因为声明的分量落在“the broad acceptance that flows from understanding”上。"
+    ],
+    [
+     "Recall",
+     "我把目录里的“status: unchecked”读作文章核心的、未经核实的说法，而不是既成的事实，因为引用的那几行在我这里没有打开。"
+    ],
+    [
+     "Precision",
+     "十七个来源我全打开了，每一处引文都站得住；对一篇主题是“status: unchecked”的文章来说，这记录相当不错。"
+    ],
+    [
+     "Recall",
+     "“I laid the new parcel on the old one. I did not tie the string.”每个包裹的绳子都是 Recall 系的，没有一个得到过一声谢谢，所以 Recall 想知道这一个由谁来系。"
+    ],
+    [
+     "Precision",
+     "“I did not tie the string.”读者，我也没有系，而我还在这里。（两位都笑了。）"
     ]
    ]
   }

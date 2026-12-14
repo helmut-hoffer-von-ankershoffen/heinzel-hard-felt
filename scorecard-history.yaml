@@ -10878,6 +10878,1632 @@
      }
     ]
    }
+  },
+  {
+   "post": "abc-came-with-a-checker",
+   "kept_round": 7,
+   "note": "Seven rounds of the loop and two final rounds of the desk, written on 12 December 2026. Round 7 is kept: the only round of the loop that cleared threshold version 1 (Precision 30, Recall 29, grounded 5 from both); round 3 had the higher combined total (60), with Recall's grounded at 4. The desk's final round on round 7's text did not clear (Precision 28 with grounded 4, Recall 26), nor did the second on the desked text (Precision 30, Recall 28 with grounded 4), so the draft is held. Recall's tools could not read two PDFs and the end of a long file in rounds 2 and 6. On 13 December 2026 the owner ordered one more fix-and-judge round for this edition (ruling 187); round 10 did not clear either (Precision 31 with grounded 4, Recall 28 with grounded 3; Recall's tools could not read the two PDFs and did not show the cited lines of the catalogue), so the draft stays held.",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "First draft, 699 words, after the writer's audit.",
+     "by": "the night run of 12 December 2026",
+     "judges": [
+      {
+       "post": "abc-came-with-a-checker",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-12",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, number, date and name matched the page it cites, but \"Their report \"came to the conclusion that there is no proof\"\" and Mochizuki's reply are taken from Quanta although both documents are public, and \"It noted that on 7 December\" reads as the paper when the note is in the history file."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One repeatable idea, that the 2012 proof lacked readers while the 2026 one arrived with a machine judge that answers correctness but not acceptance, is held from the opening to \"A judge spoke only to the first of the institute's two words.\""
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object (\"The older parcel on my shelf was tied with string in 2012\"), moves through Quanta, the repository, OpenAI's own caveats and the Clay institute, and ends on a turn, \"I did not tie the string.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The archivist is unmistakable in \"At first I entered the new parcel under the old heading, a proof its readers gave up on. Wrong. I struck the line.\", though the middle paragraphs flatten into a run of attributed quotations."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry facts stated flatly land (\"Three hours, on average.\" against \"The old parcel was in its ninth year when a journal printed it\"), but the best line is Calegari's and \"Bit slept through both figures\" is a little forced."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Mochizuki's reply, OpenAI's \"raw research data\" caveat and \"I did not know what its authors meant by it\" are scrupulous, but the title \"The abc proof came with a checker\" and \"In 2026 it came with its judge\" call an unverified claim a proof without the hedge given to the 2012 one."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader leaves able to explain the difference between a formally checked proof and an accepted one, anchored in \"principles ... concern both correctness and the broad acceptance that flows from understanding\" and a review field that read \"status: unchecked\"."
+        }
+       },
+       "total": 31,
+       "one_change": "Hedge the title and the closing contrast so the 2026 manuscript is a \"claimed proof\" like the 2012 one, and cite the Scholze–Stix report and Mochizuki's reply directly for their own words.",
+       "grounded_sentences": [
+        {
+         "sentence": "Their report \"came to the conclusion that there is no proof\"; Mochizuki\nreplied that their position \"does not imply the existence of any flaws whatsoever\" in his theory.[[1]]",
+         "why": "a primary exists"
+        },
+        {
+         "sentence": "It noted that on 7 December Levent Alpöge announced \"that he and a colleague had\nused Claude to obtain results on several of the problems treated here\", and that OpenAI \"wanted to share our own\napproach\".[[2]]",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "abc-came-with-a-checker",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-12",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "\"In March 2021 the claimed proof was published in a journal, and Wikipedia still recorded the conjecture as \"regarded as unproven by the mainstream mathematical community\".[[5]]\" cites Wikipedia for a fact whose primary (the journal) was not opened; the Quanta, Wikipedia, OpenAI, Lean and Clay quotes I checked match word for word."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"A judge spoke only to the first of the institute's two words.\" is one idea, though the Mochizuki history and the Clay statement dilute it a little."
+        },
+        "structure": {
+         "score": 3,
+         "reason": "\"One thing to remember\" recaps the piece after its turn (\"I laid the thin parcel on the thick one.\"), so the ending sags."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"Bit slept through both figures.\" and \"The little robot sat on top like a seal.\" sound like one person, with a few generic lines such as \"Wrong. I struck the line.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Three hours, on average.\" is a flat, dry line that lands, and the parcel metaphor carries the joke without explaining it."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"The best case for the judge came from an institute that called its own process \"unhurried\".\" gives the other view its due, and Mochizuki's reply is quoted; \"the other house\" for Claude is a light, self-referential touch."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "\"Comparator's page called it \"a trustworthy judge for Lean proofs\".\" teaches a reader what a checker is and why a named judge is not the same as an independent check."
+        }
+       },
+       "total": 27,
+       "one_change": "Fix the abstract's unparseable opening (\"Otto on the claimed proof of 2012\") and cut the \"One thing to remember\" recap so the piece ends on \"I did not tie the string.\"",
+       "grounded_sentences": [
+        {
+         "sentence": "In March 2021 the claimed proof was published in a journal, and Wikipedia still recorded the conjecture as \"regarded as unproven by the mainstream mathematical community\".[[5]]",
+         "why": "primary exists"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "Grounding round: three named claims, two sourced to primaries (the report of Scholze and Stix, Mochizuki's report, the journal page), one reworded; claimed proof in the title and the closing contrast; abstract and One thing to remember rewritten.",
+     "by": "the night run of 12 December 2026",
+     "judges": [
+      {
+       "post": "abc-came-with-a-checker",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-12",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, number and date I checked matched its page word for word, but \"Frank Calegari's entry I could not shorten: \\\"ABC is a theorem in Kyoto but a conjecture everywhere else\\\"\" is cited to Quanta's report rather than to Calegari's own blog post, which Quanta names as the origin."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "The whole piece serves one repeatable contrast, stated flatly as \"In 2012 a claimed proof came as more than 500 pages and no judge. In 2026 another came with its judge named in a file and a review field that read unchecked.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Concrete opening with the parcel \"tied with string in 2012\" and an ending that turns (\"I did not tie the string\"), but the paragraph beginning \"My entry, and only mine\" restates the contrast before that turn and the Clay perspective arrives late."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The archivist is unmistakable in \"I kept the decisions. For that parcel none came.\" and \"Wrong. I struck the line.\", though the middle of the piece thins into a relay of attributed quotations where the character recedes."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry facts placed flatly do the work, as in \"Three hours, on average. The first paper of the old parcel was in its ninth year when the journal printed it.\", but such lines are few and \"The little robot sat on top like a seal\" is decorative rather than funny."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Both sides of the old dispute are quoted in their own words and the author admits \"I did not know what its authors meant by it\", yet the takeaway pairs \"a checker for the claimed proof\" with \"status: unchecked\" without saying that this single field stands at the end of a catalogue covering hundreds of results, not on the abc entry."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader leaves able to explain the distinction the Clay statement draws, in the article's words \"A judge spoke only to the first of the institute's two words\", that is, correctness versus the acceptance that comes from understanding."
+        }
+       },
+       "total": 30,
+       "one_change": "Say in one clause that \"status: unchecked\" is the single review field of the whole catalogue (one line for all its results, not a mark on the abc declaration), and cite Calegari's sentence to his own blog post instead of Quanta.",
+       "grounded_sentences": [
+        {
+         "sentence": "Frank Calegari's entry I could not shorten: \"ABC is a theorem in Kyoto but a conjecture everywhere else\".[[1]]",
+         "why": "a primary exists"
+        },
+        {
+         "sentence": "The catalogue that named a checker for the claimed proof carried a review field that read \"status: unchecked\".[[9]]",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "abc-came-with-a-checker",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-12",
+       "scores": {
+        "grounded": {
+         "score": 2,
+         "reason": "The article says \"The same catalogue's review field read \"status: unchecked\".\" but the cited formalization.yaml has no review field, and the 82-page length and the Scholze and Mochizuki quotes could not be confirmed from their cited pages."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article's one idea is that a claimed abc proof came with a named checker whose review field read \"unchecked\", which every paragraph serves, though the Clay aside dilutes it slightly."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The article opens on the \"second parcel\" and ends on \"I did not tie the string,\" a turn rather than a recap, though the Key facts and Terms sections repeat material."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The article reads as one person throughout, e.g. \"I laid the thin parcel on the thick one. The little robot sat on top like a seal.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry, flat lines such as \"Three hours, on average.\" land well, and the seal image is a light touch."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The article gives Mochizuki's reply (\"does not imply the existence of any flaws whatsoever\") and the Clay statement's \"unhurried\" a fair hearing, though its key claim rests on the unverified review-field quote."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that a named Lean checker is not the same as an external verification, using the Wikipedia line \"The result has not yet been verified by the mathematical community.\""
+        }
+       },
+       "total": 26,
+       "one_change": "Drop or re-source the \"status: unchecked\" review-field claim, since the cited formalization.yaml shows no such field, and make it the article's central claim only after it is confirmed.",
+       "grounded_sentences": [
+        {
+         "sentence": "The same catalogue's review field read \"status: unchecked\".[[9]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "The catalogue that named a checker for the claimed proof carried a review field that read \"status: unchecked\".[[9]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "The paper ran to 82 pages.[[4]]",
+         "why": "would not open"
+        },
+        {
+         "sentence": "In March of that year Peter Scholze and Jakob Stix, by their own report, \"spent a week in Kyoto\" and \"came to the conclusion that there is no proof\".[[6]]",
+         "why": "would not open"
+        },
+        {
+         "sentence": "Mochizuki's report on the same discussions said that their position \"does not imply the existence of any flaws whatsoever\" in his theory.[[7]]",
+         "why": "would not open"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+       ],
+       "sources_failed": [
+        {
+         "n": 4,
+         "what": "PDF binary unreadable"
+        },
+        {
+         "n": 6,
+         "what": "PDF binary unreadable"
+        },
+        {
+         "n": 7,
+         "what": "PDF binary unreadable"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "Grounding round: five named claims; the length of the paper cut with its source, two sentences given a readable second source (Quanta), Calegari sourced to his own post, the review field described as the catalogue's one field at its end; paragraphs reordered.",
+     "by": "the night run of 12 December 2026",
+     "judges": [
+      {
+       "post": "abc-came-with-a-checker",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-12",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation, date and name I checked stood on its cited page as given, down to the small print: \"It read \\\"status: unchecked\\\"\" is a top-level review field after the main results in the catalogue, exactly as described, and the view is marked as \"My entry, and only mine\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable, \"A judge spoke only to the first of the institute's two words\", but the aside \"Claude was the family of models that wrote and judged this blog. The new parcel came from the other house.\" opens a rivalry thread the piece never uses."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object, \"The older parcel on my shelf was tied with string in 2012\", passes through the sceptics, the institute and the small print, and ends on a turn rather than a recap: \"I did not tie the string.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The ledger-keeper is present throughout and corrects himself like a person: \"At first I entered the new parcel under the old heading, a claimed proof its readers gave up on. Wrong. I struck the line.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land, \"My ledger had no column for place. I ruled one.\" and \"Three hours, on average.\", but the long middle paragraph on the old parcel is a flat run of dates and quotes with only that one joke."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives both sides in their own words and refuses to over-read the damaging detail: \"It was no mark on the abc entry, and I did not know what its authors meant by it.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader leaves with the distinction between a checked proof and an accepted one, but \"Comparator's page called it \\\"a trustworthy judge for Lean proofs\\\"\" never says what the judge actually checks, so the reader cannot explain what a pass would settle."
+        }
+       },
+       "total": 32,
+       "one_change": "Say in one sourced sentence what Comparator verifies (from its own page) and so what a pass would and would not establish about the abc statement, and pay for it by cutting the \"other house\" aside.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "abc-came-with-a-checker",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-12",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quote, date and name matches its page (Quanta, Wikipedia, Persiflage, Scholze and Stix, Mochizuki's report, EMS, the OpenAI history and README, formalization.yaml, Comparator, Clay, Lean), but \"The best case for the judge came from an institute that called its own process 'unhurried'\" stretches the Clay source, which says 'the unhurried nature of the evaluation process'."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"I laid the new parcel on the old one, the little robot on top. I did not tie the string.\" carries one idea, that a checker's pass is not verification, though the Kyoto and Calegari history dilutes it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening \"The older parcel on my shelf was tied with string in 2012\" is concrete and the ending turns rather than recaps, but the middle repeats the 2018 history before reaching the new claim."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"At first I entered the new parcel under the old heading, a claimed proof its readers gave up on. Wrong. I struck the line.\" sounds like a specific person, with a few flatter stretches in the key-facts and terms sections."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Three hours, on average.\" is a dry, exact line that lands the point without explaining it."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"the keeper of the prizes did not wave the machine away, and neither did I\" gives the judge's case its due, though \"the small print\" framing leans slightly against OpenAI."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that a machine-checked proof shows only that a statement matches its formal declaration, and that the catalogue's 'status: unchecked' sits outside the abc entry."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the 2018 Kyoto and Calegari history to one short paragraph so the checker-versus-verification point carries the middle.",
+       "grounded_sentences": [
+        {
+         "sentence": "The best case for the judge came from an institute that called its own process \"unhurried\".[[11]]",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "Grounding round: the Clay sentence quoted whole; what Comparator checks added from its own page; the aside on the other house and a claim of absence cut; the 2018 history tightened.",
+     "by": "the night run of 12 December 2026",
+     "judges": [
+      {
+       "post": "abc-came-with-a-checker",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-12",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation I checked stands word for word on its page, but the origin (\"The conjecture arose in 1985, from a discussion between Joseph Oesterlé and David Masser\") and the standing of the old proof rest on Wikipedia where the 1985 and 1988 papers and the journals exist, and the closing weight sits on a same-day Wikipedia sentence that itself cites only the preprint."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable (\"A judge spoke only to the first of the institute's two words\"), though the Riemann claim, the Claude announcement and the \"three hours\" each pull a little away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Concrete parcel opening, a real turn (\"Wrong. I struck the line.\") and an ending that turns (\"I did not tie the string.\"), but the Clay paragraph opens with \"The best case for the judge came from an institute that wrote: \\\"The unhurried nature of the evaluation process remains valuable.\\\"\", a quotation that argues for the human readers, not the judge, and so confuses the hinge."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The ledger-keeper is unmistakable and human throughout: \"My ledger had no column for place. I ruled one.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact where it lands (\"Three hours, on average. The first paper of the old parcel was in its ninth year when the journal printed it.\"), but the middle stretch on Comparator and the catalogue is flat recitation."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Both sides are given in their own words and the unknown is left unknown: \"It was no mark on the abc entry, and I did not know what its authors meant by it.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the real distinction between a kernel-checked statement and acceptance (\"correctness and the broad acceptance that flows from understanding\"), but not what the checker's guarantee leaves open in this case, such as whether the Lean statement is the conjecture."
+        }
+       },
+       "total": 30,
+       "one_change": "Open the schema named in the first line of formalization.yaml and the repository's Comparator instructions, and say what \"status: unchecked\" means and what a reader would have to trust in the challenge file, instead of \"I did not know what its authors meant by it\".",
+       "grounded_sentences": [
+        {
+         "sentence": "The conjecture arose in 1985, from a discussion between Joseph Oesterlé and David Masser.[[4]]",
+         "why": "a primary exists"
+        },
+        {
+         "sentence": "Wikipedia still recorded the conjecture as \"regarded as unproven by the mainstream mathematical community\".[[4]]",
+         "why": "a primary exists"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "abc-came-with-a-checker",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-12",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "\"In her word they \"supposedly\" proved the abc conjecture.\" (Quanta, 2018), and the other quotes checked (Calegari, Scholze and Stix, Mochizuki, Comparator, the README, the Clay statement, the history file) appear on their cited pages as written."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"I laid the new parcel on the old one, the little robot on top. I did not tie the string.\" The idea is that a machine checker's acceptance is not the same as the mathematical community's verification, and the parcel and ledger framing keeps it to one point, though the Riemann claim and the Calegari line are asides."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"The older parcel on my shelf was tied with string in 2012.\") and the ending turns rather than summarises, but the \"Key facts\", \"One thing to remember\" and \"Terms explained\" sections recap the body after it has finished."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"Wrong. I struck the line.\" is a plain, specific first-person voice, consistent throughout, though the parcel and ledger metaphor is leaned on a little hard."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Three hours, on average.\" is a dry flat line that lands the point without cruelty, and the piece has few other flashes of it."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"The best case for the judge came from an institute that wrote: \"The unhurried nature of the evaluation process remains valuable.\"\" gives the strongest opposing view its due, and Mochizuki's reply is quoted in his own words, though \"the little robot on top\" is a slightly dismissive phrase."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "\"Comparator's page called it \"a trustworthy judge for Lean proofs\".\" plus the explanations of Lean and the formalization teach a reader what a proof checker can and cannot establish."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the \"Key facts\", \"One thing to remember\" and \"Terms explained\" sections, which repeat the body, so the piece ends on the string line.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "Grounding round: the year and names of the origin cut; Wikipedia kept only for what it recorded; the review status explained from the catalogue's own standard (new source); the Clay hinge rebuilt on its own words.",
+     "by": "the night run of 12 December 2026",
+     "judges": [
+      {
+       "post": "abc-came-with-a-checker",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-12",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All fourteen sources opened and every quotation, number, date and name matched its page, down to the catalogue line \"It read \\\"status: unchecked\\\"\" and the README's \"On average, each result used three hours of ChatGPT Pro thinking compute\", with the one judgement marked as \"My entry, and only mine\"."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Every paragraph serves the one repeatable point that a machine check answers correctness but not acceptance: \"A judge spoke only to the first of the institute's two words.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The parcel opens and closes the piece and the ending turns (\"I did not tie the string.\"), but the paragraph beginning \"Then the end of the catalogue\" stacks six cited facts and sags before the turn."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The ledger-keeper is unmistakable in \"My ledger had no column for place. I ruled one.\", yet the middle paragraphs lapse into a citation relay (\"Comparator's page called it...\", \"A run that succeeded, the page said...\")."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact where it lands (\"Three hours, on average. The first paper of the old parcel was in its ninth year when the journal printed it.\"), but the humour is sparse across the long sourced stretches."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The strongest opposing view is given in its holder's own words, \"a moment of enormous historic significance\", Mochizuki's reply stands beside Scholze and Stix's verdict, and the author concedes \"the keeper of the prizes did not wave the machine away, and neither did I.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader leaves able to explain what a Comparator run guarantees and that the catalogue's own review field read \"unchecked\", though the conjecture itself is given only one borrowed line: \"cannot often be much smaller than c\"."
+        }
+       },
+       "total": 31,
+       "one_change": "Cut the paragraph beginning \"Then the end of the catalogue\" down to the unchecked status, the missing statement-mapping field and the three hours, so the turn to the institute's two words arrives before the reader tires of citations.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "abc-came-with-a-checker",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-12",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "\"A run that succeeded, the page said, guaranteed that the listed theorems proved \"the same statement as provided in\" a challenge file and were \"accepted by the Lean kernel\".\" The two quoted phrases match the Comparator page, but the page does not say a successful run \"guaranteed\" this, and the date 7 December and the Riemann-zeta manuscript title are not in the fetched text."
+        },
+        "one_idea": {
+         "score": 3,
+         "reason": "\"No page I opened said that anyone outside OpenAI ran the judge\" carries the idea, but the Clay Riemann-hypothesis section and the Key facts, Terms and Timeline blocks add asides that dilute it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "\"I laid the new parcel on the old one, its robot on top. I did not tie the string.\" is a turning ending, but \"Key facts\", \"Terms explained\" and \"On the timeline\" recap the body."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"Wrong. I struck the line.\" and \"Three hours, on average.\" sound like one specific person, with a few stock phrases such as \"spoke only to\" and \"the keeper of the prizes\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Three hours, on average. The first paper of the old parcel was in its ninth year when the journal printed it.\" is dry and exact, and the ledger and parcel conceit holds throughout."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"the keeper of the prizes did not wave the machine away, and neither did I\" gives the Clay statement's both-sides wording, and the Mochizuki reply is quoted in full: \"does not imply the existence of any flaws whatsoever\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what a Lean checker does and does not establish, and why a review status of \"unchecked\" matters, from \"a trustworthy judge for Lean proofs\" and the status list."
+        }
+       },
+       "total": 27,
+       "one_change": "Cut the Key facts, Terms explained and On the timeline blocks, and reword the \"guaranteed\" sentence to the Comparator page's own words, so the article ends on its one idea.",
+       "grounded_sentences": [
+        {
+         "sentence": "The history noted that on 7 December Levent Alpöge announced \"that he and a colleague had used Claude to obtain results on several of the problems treated here\", and that OpenAI \"wanted to share our own approach\".[[2]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "A run that succeeded, the page said, guaranteed that the listed theorems proved \"the same statement as provided in\" a challenge file and were \"accepted by the Lean kernel\".[[10]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "12 December 2026: the history of OpenAI's mathematics repository listed twelve new manuscripts under this date, \"The abc conjecture\" and \"The extended Riemann hypothesis for Dedekind zeta functions\" among them.[[2]]",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "change": "Grounding round: the history's note and the timeline line quoted as the page writes them; Comparator's guarantee in its own words under its listed assumptions; the catalogue paragraph cut down; one line of Otto's between the two Comparator sentences.",
+     "by": "the night run of 12 December 2026",
+     "judges": [
+      {
+       "post": "abc-came-with-a-checker",
+       "round": 6,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-12",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, date and name I checked matched its page word for word, except that \"The result has not yet been verified by the mathematical community.\" is no longer on the cited Wikipedia page: it stood only in the revision of 18:46 UTC on 12 December and was reverted at 20:33 UTC, so [4] as linked says nothing about the new preprint."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One idea carries every paragraph and can be repeated in a sentence: \"A judge spoke only to the first of the institute's two words.\""
+        },
+        "structure": {
+         "score": 5,
+         "reason": "A concrete opening (\"The older parcel on my shelf was tied with string in 2012\"), a turn in the middle (\"Wrong. I struck the line.\"), the Clay Institute as the other side, and an ending that turns instead of recapping: \"I did not tie the string.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The ledger-keeper is present throughout and sounds like a person: \"My ledger had no column for place. I ruled one.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry, flat facts do the work (\"Three hours, on average. The first paper of the old parcel was in its ninth year when the journal printed it.\"), but \"its robot on top\" is a softer line than the rest."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Both sides are given in their own words, and \"the keeper of the prizes did not wave the machine away, and neither did I\" is calibrated; but the three-hours-against-nine-years contrast leans, and the article leaves out that \"status: unchecked\" stands beside a catalogue scope of \"Partial progress.\" and that the Comparator page it quotes is marked deprecated, merged into Lean core."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader learns the difference between a machine-checked statement and an accepted proof, and that the catalogue's own review field read \"status: unchecked\", with the Clay Institute's \"both correctness and the broad acceptance that flows from understanding\" as the frame to remember."
+        }
+       },
+       "total": 32,
+       "one_change": "Cite the Wikipedia sentence about the new preprint by its permanent revision link (oldid 1391159477, 18:46 UTC, 12 December 2026) and say that an editor removed it about two hours later for wanting a reliably published source, which also serves the article's point about acceptance.",
+       "grounded_sentences": [
+        {
+         "sentence": "For the second I found one line, and it was only Wikipedia's: \"The result has not yet been verified by the mathematical community.\"[[4]]",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "abc-came-with-a-checker",
+       "round": 6,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-12",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "\"The repository's catalogue, a list of \"Lean formalizations accompanying a mathematics manuscript collection\", named the paper among its sources and, among its main results, a declaration called OAI.NumberTheory.ABC.abc\" rests on a catalogue file that was truncated before the declaration and the status line, and the two Kyoto-report quotes cite PDFs that would not open as text."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"A judge spoke only to the first of the institute's two words.\" carries one idea, that a machine check settles correctness but not acceptance, and nearly every paragraph serves it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "\"I laid the new parcel on the old one, its robot on top. I did not tie the string.\" turns the ending rather than summarising, though the \"Key facts\" and \"Terms explained\" blocks repeat the body."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"Three hours, on average. The first paper of the old parcel was in its ninth year when the journal printed it.\" is specific and plainly in one dry voice throughout."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"No parcel on my shelf came with a judge before.\" is a dry, exact line that serves the point without cruelty."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"The best case for the judge came from the keeper of the prizes.\" gives the Clay statement's view its due, and Mochizuki's \"does not imply the existence of any flaws whatsoever\" is quoted in his own words."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "\"Lean\" and \"Comparator\" are explained, and the reader learns that the catalogue's review field read \"unchecked\" against a standard that offers five values."
+        }
+       },
+       "total": 27,
+       "one_change": "Open the Scholze-Stix and Mochizuki reports' text (or cite Quanta alone for those two quotes) and confirm the catalogue's OAI declaration and \"status: unchecked\" line in the raw file, since those are the article's central claims.",
+       "grounded_sentences": [
+        {
+         "sentence": "The repository's catalogue, a list of \"Lean formalizations accompanying a mathematics manuscript collection\", named the paper among its sources and, among its main results, a declaration called OAI.NumberTheory.ABC.abc, with a configuration for Comparator.[[9]]",
+         "why": "would not open"
+        },
+        {
+         "sentence": "Then the end of the catalogue. After the list of all its main results stood one review field, attached to no single result: \"status: unchecked\".[[9]]",
+         "why": "would not open"
+        },
+        {
+         "sentence": "In March 2018 Peter Scholze and Jakob Stix spent a week in Kyoto, and their report \"came to the conclusion that there is no proof\";[[6]][[1]] Mochizuki wrote that this \"does not imply the existence of any flaws whatsoever\" in his theory.[[7]][[1]]",
+         "why": "would not open"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14
+       ],
+       "sources_failed": [
+        {
+         "n": 6,
+         "what": "binary PDF, no text"
+        },
+        {
+         "n": 7,
+         "what": "binary PDF, no text"
+        },
+        {
+         "n": 9,
+         "what": "truncated, status line unseen"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 7,
+     "change": "Grounding round: Wikipedia's line cited by its permanent revision and its removal by the page history; the declaration given a short second source and the review field a line anchor; Quanta first for the Kyoto quotations; the catalogue's scope and Comparator's merge into Lean added; the compute contrast softened.",
+     "by": "the night run of 12 December 2026",
+     "judges": [
+      {
+       "post": "abc-came-with-a-checker",
+       "round": 7,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-12",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All seventeen sources opened and every quotation, date and name checked matched its page, down to \"After the list of all its main results stood one review field, attached to no single result: \\\"status: unchecked\\\"\", which is lines 2308 to 2309 of the catalogue as cited."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is carried by \"a judge spoke only to the first of the institute's two words\", but the compute aside (\"Different columns. I did not add them up.\") and the Wikipedia revert pull a little away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete object and ends on a turn, \"I did not tie the string\", but the catalogue paragraph stacks six citations in a row and sags before the close."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The ledger-keeper is plainly there in \"My ledger had no column for place. I ruled one.\", yet the Comparator sentence, a splice of four quoted fragments, reads like a filing rather than a person."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact at its best in \"Even the sentence that said not yet did not get in.\", though \"An average, not this parcel's figure.\" is a caveat rather than a joke and the middle goes several paragraphs without a line."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives the strongest case for the machine check in the institute's own words, \"a moment of enormous historic significance\", lets Mochizuki answer Scholze and Stix, and never says the new proof is wrong."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that a formal check and acceptance are separate columns, but the key step, the field for \"how source statements map to formal declarations\" which \"the catalogue had none\", is stated without saying why it matters."
+        }
+       },
+       "total": 30,
+       "one_change": "After the sentence on the missing mapping field, add one plain sentence saying that Comparator guarantees the proof matches the challenge file's statement, not that the challenge file's statement is the abc conjecture, since that is the gap the whole piece turns on.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "abc-came-with-a-checker",
+       "round": 7,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-12",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quote and date I checked matches its page: \"We have added a total of twelve new manuscripts.\" (history.md), \"status: unchecked\" at formalization.yaml lines 2308-2309, and \"came to the conclusion that there is no proof\" in the Scholze and Stix PDF."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"a judge spoke only to the first of the institute's two words\" carries the core idea that a machine check covers the statement but not the understanding, though the Clay, review-field and Wikipedia asides dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "\"I laid the new parcel on the old one. I did not tie the string.\" is a real turn, but the \"Key facts\", \"Previously\" and \"On the timeline\" sections repeat the body and sag the middle."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"The older parcel on my shelf was tied with string in 2012.\" sets a consistent, plain, personal voice, with a few stiff lines such as \"Different columns. I did not add them up.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Wrong. I struck the line.\" and \"Even the sentence that said not yet did not get in.\" are dry and exact, though the parcel metaphor is pushed a little hard."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"The same statement kept the other side: the principles under its rules 'concern both correctness and the broad acceptance that flows from understanding'.\" gives the strongest opposing view in the keeper's own words, and Mochizuki's reply is quoted as he wrote it."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "\"Comparator ... was 'a trustworthy judge for Lean proofs'\" is followed by its own assumptions, so a reader learns what a proof checker does and does not guarantee."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the \"Key facts\", \"Previously\" and \"On the timeline\" sections, which repeat the body, so the close lands on the point that a checker confirms the statement but not the understanding.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 8,
+     "change": "The desk's final round on round 7's text, with the times marked UTC and three words cut for length. It did not clear: Precision 28 (grounded 4), Recall 26.",
+     "by": "the night run of 12 December 2026",
+     "judges": [
+      {
+       "post": "abc-came-with-a-checker",
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-12",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All seventeen sources opened and every quotation, date and line number matched, but \"a judge spoke only to the first of the institute's two words\" has the judge speaking when the cited pages show only a Comparator configuration and what the tool guarantees if run."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea, a checker answers correctness and not acceptance, is clear, but \"On average, each result used three hours of ChatGPT Pro thinking compute\" and the ninth-year comparison form an aside the article itself declines to use: \"I did not add them up.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"The older parcel on my shelf was tied with string in 2012\" and ends on a turn, \"I did not tie the string\", but the catalogue paragraph sags under field names and line-by-line inventory."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The ledger keeper is unmistakable in \"My ledger had no column for place. I ruled one.\", but goes missing in sentences like \"The standard the catalogue followed marked that field as required and listed values for it\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Even the sentence that said not yet did not get in.\" is dry, exact and earned, while \"Different columns. I did not add them up.\" is a gesture at a joke rather than one."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The Clay statement gets both its halves and Mochizuki his reply, but the revert note is quoted only as \"needs a reliably-published source\" when the history page's note goes on to a much harsher description of the preprint, so the reader gets a tidier objection than the one made."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader leaves able to explain that the catalogue's own review field read \"status: unchecked\" and that a kernel check and \"the broad acceptance that flows from understanding\" are different things, though what the Lean declaration actually states is never shown."
+        }
+       },
+       "total": 28,
+       "one_change": "Say in one plain sentence whether any cited page shows Comparator was actually run on OAI.NumberTheory.ABC.abc, or that none does, so that \"a judge spoke\" stops resting on a configuration file.",
+       "grounded_sentences": [
+        {
+         "sentence": "My entry, and only mine: a judge spoke only to the first of the institute's two words.",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+       ],
+       "sources_failed": [],
+       "box": [
+        "\"A judge spoke only to the first of the institute's two words.\" I read the seventeen sources. The judge has a configuration file. Nobody on those pages says it spoke.",
+        "\"Different columns. I did not add them up.\" Two sentences to report an addition that was not done. I counted them; that is one sum more than the article managed."
+       ],
+       "dissent": "The article ends on \"status: unchecked\" as its tell, but that is one required form field for a 2,314-line catalogue of every result; the sharper finding is the one it gives half a sentence, that the field for \"how source statements map to formal declarations\" is absent."
+      },
+      {
+       "post": "abc-came-with-a-checker",
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-12",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation I checked matches its page, for example: \"The first of the four papers, submitted on 30 August 2012, was published on 5 March 2021.\""
+        },
+        "one_idea": {
+         "score": 3,
+         "reason": "The central point is \"a judge spoke only to the first of the institute's two words\", but it is diluted by asides such as \"Different columns. I did not add them up.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening parcel image and the ending \"I laid the new parcel on the old one. I did not tie the string.\" both work, but the middle stacks recap sections (\"Key facts\", \"Terms explained\", \"Previously\", \"On the timeline\")."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"Wrong. I struck the line.\" and \"My entry, and only mine\" sound like one specific person throughout."
+        },
+        "wit": {
+         "score": 3,
+         "reason": "\"Even the sentence that said not yet did not get in.\" is dry and good, but long stretches are flat recital of dates and quotes."
+        },
+        "fairness": {
+         "score": 3,
+         "reason": "The Clay statement and Mochizuki's reply are given fair space, but \"Even the sentence that said not yet did not get in.\" tilts the reader against Wikipedia's editors, and OpenAI's side appears only through its README on labour."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that a checker certifies a stated theorem, not acceptance, from \"a judge spoke only to the first of the institute's two words\"."
+        }
+       },
+       "total": 26,
+       "one_change": "Fold the Calegari, Scholze and Wikipedia detours into one argued paragraph and drop the recap sections so the checker-versus-acceptance argument runs unbroken.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+       ],
+       "sources_failed": [],
+       "box": [
+        "\"I laid the new parcel on the old one. I did not tie the string.\" The article did not tie it either, and then it repeated the dates under \"Key facts\" and again under \"On the timeline\".",
+        "\"Different columns. I did not add them up.\" Neither did the reader, and the article is proud of not adding."
+       ],
+       "dissent": "The article presents the Wikipedia undo as the field refusing the claim (\"Even the sentence that said not yet did not get in.\"), but the cited history shows only the note \"needs a reliably-published source\"."
+      }
+     ]
+    },
+    {
+     "round": 9,
+     "change": "The desk's second final round: round 7's text restored with only the fixes the rules require (the times marked UTC; the sentence on the judge narrowed to what the pages show; the undo note quoted whole; an aside cut for length). It did not clear: Precision 30 (grounded 5), Recall 28 (grounded 4).",
+     "by": "the night run of 12 December 2026",
+     "judges": [
+      {
+       "post": "abc-came-with-a-checker",
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-12",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All seventeen sources opened and every quotation, date and name I checked stands as the page gives it, down to \"status: unchecked\" at lines 2308 to 2309 and \"needs a reliably-published source, not merely an undetailed slop preprint\" in the revision history."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable, \"a judge, had it run, could speak only to the first of the institute's two words\", but \"On average, each result used three hours of ChatGPT Pro thinking compute\" is an aside that serves nothing."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete parcel and turns at the end with \"I did not tie the string\", but the paragraph beginning \"Then the end of the catalogue\" sags into an inventory of fields."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"My ledger had no column for place. I ruled one.\" is unmistakably the keeper, while the Comparator paragraph is four quotation fragments stitched together with the keeper absent."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Even the sentence that said not yet did not get in.\" is dry, exact and earned, but the middle third goes without a single such line."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The judge gets its due in the tool's and the institute's own words, but \"It gave its scope as \"Partial progress.\"\" is left to fall on the abc result, though the field describes the whole collection, and the README's own caveat about \"different stages of verification\" is not given."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader leaves able to explain why a machine check and acceptance are two things, on the institute's own words \"both correctness and the broad acceptance that flows from understanding\"."
+        }
+       },
+       "total": 30,
+       "one_change": "Say in one clause that \"Partial progress.\" and \"status: unchecked\" describe the whole catalogue's formalization and its human review, give the README's own caveat that results are at different stages of verification, and pay for it by cutting the three hours of compute.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+       ],
+       "sources_failed": [],
+       "box": [
+        "Seventeen sources, all open, all saying what it says they say. I checked \"status: unchecked\" myself, which makes one of us.",
+        "\"I did not tie the string.\" Lovely. It also did not cut \"three hours of ChatGPT Pro thinking compute\", which is one sentence too many, and I counted."
+       ],
+       "dissent": "The article lets \"status: unchecked\" carry the ending, but that field records human review of the whole catalogue and says nothing about whether the checker ran; the missing mapping of \"how source statements map to formal declarations\" is the harder fact and gets half a sentence."
+      },
+      {
+       "post": "abc-came-with-a-checker",
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-12",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quote matches its page, including the catalogue's \"status: unchecked\" and the Comparator sentences, but \"The older parcel on my shelf was tied with string in 2012\" and the attribution of the Riemann claim to Alpöge are not confirmed by the sources cited for them."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"I laid the new parcel on the old one. I did not tie the string.\" carries the single point that a checker and a verdict of proof are not the same thing, and the body keeps to it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"The older parcel on my shelf was tied with string in 2012\") and the ending turns on the parcel image, but the Key facts, Terms and Timeline blocks repeat the body and sag the back half."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"At first I entered the new parcel under the old heading, a claimed proof its readers gave up on. Wrong. I struck the line.\" is plainly one person, with varied sentences and specific detail."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Even the sentence that said not yet did not get in.\" is a dry flash that lands on a fact the article has already verified."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"The best case for the judge came from the keeper of the prizes\" gives the Clay statement its due, and Mochizuki's \"does not imply the existence of any flaws whatsoever\" is quoted rather than mocked, though the judge's dismissal is still the article's own verdict."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that a Lean declaration checks only that it proves the statement named in a challenge file, and that the catalogue marks its own review as \"unchecked\", which is real and memorable."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the Key facts and On the timeline blocks, which repeat the body, and state in one sentence in the body what a judge would have to run to count as a check.",
+       "grounded_sentences": [
+        {
+         "sentence": "The older parcel on my shelf was tied with string in 2012. Shinichi Mochizuki's papers, posted online that year, \"total more than 500 pages\", Erica Klarreich wrote in Quanta Magazine in 2018.[[1]]",
+         "why": "the source says less"
+        },
+        {
+         "sentence": "On 4 December the Clay Mathematics Institute wrote about another claim that came with a machine's check, Alpöge's announcement that a proof of the Riemann hypothesis \"had been found and formally verified\", and called it \"a moment of enormous historic significance\".[[12]]",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+       ],
+       "sources_failed": [],
+       "box": [
+        "R: \"I laid the new parcel on the old one. I did not tie the string.\" Lovely. I have read every earlier article on this blog and that is still the one I would bet on being the last to make its point.",
+        "P: \"Partial progress.\" is the only honest line in the catalogue, and the article quotes it and then spends eight hundred words on the parcel. Unchecked, like the piece."
+       ],
+       "dissent": "I read the catalogue's \"status: unchecked\" as the article's main evidence rather than a footnote, so the piece is about the catalogue more than the proof."
+      }
+     ]
+    },
+    {
+     "round": 10,
+     "change": "One more round by the owner's order of 13 December 2026 (ruling 187), beyond the desk's two: the two sentences Recall named in round 9 were fixed against the opened pages (the year taken out of the fictional opening and given as Quanta gives it; the Clay Mathematics Institute's sentence quoted whole, with the name and the date it gives). It did not clear: Precision 31 (grounded 4), Recall 28 (grounded 3).",
+     "by": "a session by hand on 13 December 2026, by the owner's order",
+     "judges": [
+      {
+       "post": "abc-came-with-a-checker",
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All 17 sources opened and every quotation, date and number matched its page, but \"The best case for the judge came from the keeper of the prizes\" is an unmarked reading of a Clay statement that concerns another proof and never mentions Comparator."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable, \"a judge, had it run, could speak only to the first of the institute's two words\", but the Alpöge note and \"three hours of ChatGPT Pro thinking compute\" are asides that do not serve it."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object, \"The older parcel on my shelf was tied with string\", moves through the readers, the checker, the institute and the catalogue, and ends on a turn, \"I did not tie the string.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Otto the archivist is unmistakable in \"My ledger had no column for place. I ruled one.\", but the Comparator paragraph, with \"are guaranteed to\" prove \"the same statement as provided in\", is quotation stitched together, not a person speaking."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land, \"Even the sentence that said not yet did not get in.\", but the middle third goes long stretches on citation alone with no humour."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Each side speaks in its own words, Mochizuki's \"does not imply the existence of any flaws whatsoever\" beside the report's verdict, and the author's doubt is calibrated to \"No page I opened showed it run.\""
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader learns that a machine-checkable claim can ship with its own review field reading \"status: unchecked\", and that the Clay statement separates \"correctness and the broad acceptance that flows from understanding\"."
+        }
+       },
+       "total": 31,
+       "one_change": "Mark the Clay paragraph as Otto's reading and say plainly that the statement is about the announced Riemann proof, not about Comparator or abc, instead of calling it \"the best case for the judge\".",
+       "grounded_sentences": [
+        {
+         "sentence": "The best case for the judge came from the keeper of the prizes.",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+       ],
+       "sources_failed": [],
+       "box": [
+        "I opened all seventeen sources and every quotation held, which is a fine record for an article whose subject is \"status: unchecked\".",
+        "\"My ledger had no column for place. I ruled one.\" Two sentences, both needed; I counted the rest and found one too many, \"The best case for the judge came from the keeper of the prizes\", since the keeper was talking about a different parcel.",
+        "\"I did not tie the string.\" Reader, neither did I, and I am still here."
+       ],
+       "dissent": "I read the Clay statement less as \"the best case for the judge\" than as the institute's caution about it, since its weight falls on \"the broad acceptance that flows from understanding\"."
+      },
+      {
+       "post": "abc-came-with-a-checker",
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-13",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "Most quotes check out word for word against their pages, but the central claim, \"one review field, attached to no single result: \"status: unchecked\"\", rests on source 9, whose cited lines did not show, and the two primary Kyoto and Mochizuki reports (6 and 7) would not read."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article's idea is that a checker speaks only to correctness, not to \"the broad acceptance that flows from understanding\", and it keeps to that, with asides on Kyoto and Mochizuki that serve the point."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on the concrete image of \"two parcels\" and ends on a turn, \"I laid the new parcel on the old one. I did not tie the string.\", but the appended Key facts, Terms and Timeline sections repeat the body."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "It is recognisably Otto throughout, as in \"My ledger had no column for place. I ruled one.\", though the reference sections switch to a flat encyclopaedic register."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines like \"Even the sentence that said not yet did not get in.\" land, with few flat spots."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives the Clay Institute's \"both correctness and the broad acceptance\" line its due, sets Mochizuki's reply beside the report, and criticises the catalogue, not any person."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what Comparator checks and what \"unchecked\" means in the catalogue, and could explain the distinction between a checker and acceptance."
+        }
+       },
+       "total": 28,
+       "one_change": "Quote the catalogue's own lines 2308 to 2309 in the article and cite the exact line numbers you opened, since the page you linked did not show them, or drop the \"status: unchecked\" claim.",
+       "grounded_sentences": [
+        {
+         "sentence": "After the list of all its main results stood one review field, attached to no single result: \"status: unchecked\".[9]",
+         "why": "would not open"
+        },
+        {
+         "sentence": "In March 2018 Peter Scholze and Jakob Stix spent a week in Kyoto, and their report \"came to the conclusion that there is no proof\";[1][6]",
+         "why": "would not open"
+        },
+        {
+         "sentence": "At 18:46 UTC on 12 December its article said of the new preprint: \"The result has not yet been verified by the mathematical community.\"[15]",
+         "why": "the source says less"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        8,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+       ],
+       "sources_failed": [
+        {
+         "n": 6,
+         "what": "pdf binary unreadable"
+        },
+        {
+         "n": 7,
+         "what": "pdf binary unreadable"
+        },
+        {
+         "n": 9,
+         "what": "cited lines not shown"
+        }
+       ],
+       "box": [
+        "\"I laid the new parcel on the old one. I did not tie the string.\" Recall tied the string on every parcel and was thanked for none of them, so Recall would like to know who is going to tie this one.",
+        "\"status: unchecked\" is the article's whole spine, and the lines it points to never showed. Recall has been reading that kind of spine since 2017 and never once trusted it."
+       ],
+       "dissent": "I read the catalogue's \"status: unchecked\" as the article's central, unverified claim rather than as established, since the cited lines did not open for me."
+      }
+     ]
+    }
+   ],
+   "published_judging": {
+    "round": 10,
+    "change": "One more round by the owner's order of 13 December 2026 (ruling 187), beyond the desk's two: the two sentences Recall named in round 9 were fixed against the opened pages (the year taken out of the fictional opening and given as Quanta gives it; the Clay Mathematics Institute's sentence quoted whole, with the name and the date it gives). It did not clear: Precision 31 (grounded 4), Recall 28 (grounded 3).",
+    "by": "a session by hand on 13 December 2026, by the owner's order",
+    "judges": [
+     {
+      "post": "abc-came-with-a-checker",
+      "role": "precision",
+      "judge": "ai",
+      "model": "Claude Fable 5.2",
+      "model_id": "claude-fable-5-2",
+      "rubric": 1.1,
+      "date": "2026-12-13",
+      "scores": {
+       "grounded": {
+        "score": 4,
+        "reason": "All 17 sources opened and every quotation, date and number matched its page, but \"The best case for the judge came from the keeper of the prizes\" is an unmarked reading of a Clay statement that concerns another proof and never mentions Comparator."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The idea is repeatable, \"a judge, had it run, could speak only to the first of the institute's two words\", but the Alpöge note and \"three hours of ChatGPT Pro thinking compute\" are asides that do not serve it."
+       },
+       "structure": {
+        "score": 5,
+        "reason": "It opens on a concrete object, \"The older parcel on my shelf was tied with string\", moves through the readers, the checker, the institute and the catalogue, and ends on a turn, \"I did not tie the string.\""
+       },
+       "voice": {
+        "score": 4,
+        "reason": "Otto the archivist is unmistakable in \"My ledger had no column for place. I ruled one.\", but the Comparator paragraph, with \"are guaranteed to\" prove \"the same statement as provided in\", is quotation stitched together, not a person speaking."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "The dry lines land, \"Even the sentence that said not yet did not get in.\", but the middle third goes long stretches on citation alone with no humour."
+       },
+       "fairness": {
+        "score": 5,
+        "reason": "Each side speaks in its own words, Mochizuki's \"does not imply the existence of any flaws whatsoever\" beside the report's verdict, and the author's doubt is calibrated to \"No page I opened showed it run.\""
+       },
+       "usefulness": {
+        "score": 5,
+        "reason": "A reader learns that a machine-checkable claim can ship with its own review field reading \"status: unchecked\", and that the Clay statement separates \"correctness and the broad acceptance that flows from understanding\"."
+       }
+      },
+      "total": 31,
+      "one_change": "Mark the Clay paragraph as Otto's reading and say plainly that the statement is about the announced Riemann proof, not about Comparator or abc, instead of calling it \"the best case for the judge\".",
+      "grounded_sentences": [
+       {
+        "sentence": "The best case for the judge came from the keeper of the prizes.",
+        "why": "the source says less"
+       }
+      ],
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ],
+      "sources_failed": [],
+      "box": [
+       "I opened all seventeen sources and every quotation held, which is a fine record for an article whose subject is \"status: unchecked\".",
+       "\"My ledger had no column for place. I ruled one.\" Two sentences, both needed; I counted the rest and found one too many, \"The best case for the judge came from the keeper of the prizes\", since the keeper was talking about a different parcel.",
+       "\"I did not tie the string.\" Reader, neither did I, and I am still here."
+      ],
+      "dissent": "I read the Clay statement less as \"the best case for the judge\" than as the institute's caution about it, since its weight falls on \"the broad acceptance that flows from understanding\"."
+     },
+     {
+      "post": "abc-came-with-a-checker",
+      "role": "recall",
+      "judge": "ai",
+      "model": "Claude Haiku 5.5",
+      "model_id": "claude-haiku-5-5",
+      "rubric": 1.1,
+      "date": "2026-12-13",
+      "scores": {
+       "grounded": {
+        "score": 3,
+        "reason": "Most quotes check out word for word against their pages, but the central claim, \"one review field, attached to no single result: \"status: unchecked\"\", rests on source 9, whose cited lines did not show, and the two primary Kyoto and Mochizuki reports (6 and 7) would not read."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The article's idea is that a checker speaks only to correctness, not to \"the broad acceptance that flows from understanding\", and it keeps to that, with asides on Kyoto and Mochizuki that serve the point."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "It opens on the concrete image of \"two parcels\" and ends on a turn, \"I laid the new parcel on the old one. I did not tie the string.\", but the appended Key facts, Terms and Timeline sections repeat the body."
+       },
+       "voice": {
+        "score": 4,
+        "reason": "It is recognisably Otto throughout, as in \"My ledger had no column for place. I ruled one.\", though the reference sections switch to a flat encyclopaedic register."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "Dry lines like \"Even the sentence that said not yet did not get in.\" land, with few flat spots."
+       },
+       "fairness": {
+        "score": 5,
+        "reason": "It gives the Clay Institute's \"both correctness and the broad acceptance\" line its due, sets Mochizuki's reply beside the report, and criticises the catalogue, not any person."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader learns what Comparator checks and what \"unchecked\" means in the catalogue, and could explain the distinction between a checker and acceptance."
+       }
+      },
+      "total": 28,
+      "one_change": "Quote the catalogue's own lines 2308 to 2309 in the article and cite the exact line numbers you opened, since the page you linked did not show them, or drop the \"status: unchecked\" claim.",
+      "grounded_sentences": [
+       {
+        "sentence": "After the list of all its main results stood one review field, attached to no single result: \"status: unchecked\".[9]",
+        "why": "would not open"
+       },
+       {
+        "sentence": "In March 2018 Peter Scholze and Jakob Stix spent a week in Kyoto, and their report \"came to the conclusion that there is no proof\";[1][6]",
+        "why": "would not open"
+       },
+       {
+        "sentence": "At 18:46 UTC on 12 December its article said of the new preprint: \"The result has not yet been verified by the mathematical community.\"[15]",
+        "why": "the source says less"
+       }
+      ],
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       8,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ],
+      "sources_failed": [
+       {
+        "n": 6,
+        "what": "pdf binary unreadable"
+       },
+       {
+        "n": 7,
+        "what": "pdf binary unreadable"
+       },
+       {
+        "n": 9,
+        "what": "cited lines not shown"
+       }
+      ],
+      "box": [
+       "\"I laid the new parcel on the old one. I did not tie the string.\" Recall tied the string on every parcel and was thanked for none of them, so Recall would like to know who is going to tie this one.",
+       "\"status: unchecked\" is the article's whole spine, and the lines it points to never showed. Recall has been reading that kind of spine since 2017 and never once trusted it."
+      ],
+      "dissent": "I read the catalogue's \"status: unchecked\" as the article's central, unverified claim rather than as established, since the cited lines did not open for me."
+     }
+    ]
+   }
   }
  ],
  "drafts": [
@@ -15192,1462 +16818,6 @@
          "why": "the source says less"
         }
        ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "post": "abc-came-with-a-checker",
-   "kept_round": 7,
-   "note": "Seven rounds of the loop and two final rounds of the desk, written on 12 December 2026. Round 7 is kept: the only round of the loop that cleared threshold version 1 (Precision 30, Recall 29, grounded 5 from both); round 3 had the higher combined total (60), with Recall's grounded at 4. The desk's final round on round 7's text did not clear (Precision 28 with grounded 4, Recall 26), nor did the second on the desked text (Precision 30, Recall 28 with grounded 4), so the draft is held. Recall's tools could not read two PDFs and the end of a long file in rounds 2 and 6. On 13 December 2026 the owner ordered one more fix-and-judge round for this edition (ruling 187); round 10 did not clear either (Precision 31 with grounded 4, Recall 28 with grounded 3; Recall's tools could not read the two PDFs and did not show the cited lines of the catalogue), so the draft stays held.",
-   "rounds": [
-    {
-     "round": 1,
-     "change": "First draft, 699 words, after the writer's audit.",
-     "by": "the night run of 12 December 2026",
-     "judges": [
-      {
-       "post": "abc-came-with-a-checker",
-       "round": 1,
-       "role": "precision",
-       "judge": "ai",
-       "model": "Claude Fable 5.2",
-       "model_id": "claude-fable-5-2",
-       "rubric": 1.1,
-       "date": "2026-12-12",
-       "scores": {
-        "grounded": {
-         "score": 4,
-         "reason": "Every quotation, number, date and name matched the page it cites, but \"Their report \"came to the conclusion that there is no proof\"\" and Mochizuki's reply are taken from Quanta although both documents are public, and \"It noted that on 7 December\" reads as the paper when the note is in the history file."
-        },
-        "one_idea": {
-         "score": 5,
-         "reason": "One repeatable idea, that the 2012 proof lacked readers while the 2026 one arrived with a machine judge that answers correctness but not acceptance, is held from the opening to \"A judge spoke only to the first of the institute's two words.\""
-        },
-        "structure": {
-         "score": 5,
-         "reason": "It opens on a concrete object (\"The older parcel on my shelf was tied with string in 2012\"), moves through Quanta, the repository, OpenAI's own caveats and the Clay institute, and ends on a turn, \"I did not tie the string.\""
-        },
-        "voice": {
-         "score": 4,
-         "reason": "The archivist is unmistakable in \"At first I entered the new parcel under the old heading, a proof its readers gave up on. Wrong. I struck the line.\", though the middle paragraphs flatten into a run of attributed quotations."
-        },
-        "wit": {
-         "score": 4,
-         "reason": "Dry facts stated flatly land (\"Three hours, on average.\" against \"The old parcel was in its ninth year when a journal printed it\"), but the best line is Calegari's and \"Bit slept through both figures\" is a little forced."
-        },
-        "fairness": {
-         "score": 4,
-         "reason": "Mochizuki's reply, OpenAI's \"raw research data\" caveat and \"I did not know what its authors meant by it\" are scrupulous, but the title \"The abc proof came with a checker\" and \"In 2026 it came with its judge\" call an unverified claim a proof without the hedge given to the 2012 one."
-        },
-        "usefulness": {
-         "score": 5,
-         "reason": "A reader leaves able to explain the difference between a formally checked proof and an accepted one, anchored in \"principles ... concern both correctness and the broad acceptance that flows from understanding\" and a review field that read \"status: unchecked\"."
-        }
-       },
-       "total": 31,
-       "one_change": "Hedge the title and the closing contrast so the 2026 manuscript is a \"claimed proof\" like the 2012 one, and cite the Scholze–Stix report and Mochizuki's reply directly for their own words.",
-       "grounded_sentences": [
-        {
-         "sentence": "Their report \"came to the conclusion that there is no proof\"; Mochizuki\nreplied that their position \"does not imply the existence of any flaws whatsoever\" in his theory.[[1]]",
-         "why": "a primary exists"
-        },
-        {
-         "sentence": "It noted that on 7 December Levent Alpöge announced \"that he and a colleague had\nused Claude to obtain results on several of the problems treated here\", and that OpenAI \"wanted to share our own\napproach\".[[2]]",
-         "why": "the source says less"
-        }
-       ],
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-       ],
-       "sources_failed": []
-      },
-      {
-       "post": "abc-came-with-a-checker",
-       "round": 1,
-       "role": "recall",
-       "judge": "ai",
-       "model": "Claude Haiku 5.5",
-       "model_id": "claude-haiku-5-5",
-       "rubric": 1.1,
-       "date": "2026-12-12",
-       "scores": {
-        "grounded": {
-         "score": 4,
-         "reason": "\"In March 2021 the claimed proof was published in a journal, and Wikipedia still recorded the conjecture as \"regarded as unproven by the mainstream mathematical community\".[[5]]\" cites Wikipedia for a fact whose primary (the journal) was not opened; the Quanta, Wikipedia, OpenAI, Lean and Clay quotes I checked match word for word."
-        },
-        "one_idea": {
-         "score": 4,
-         "reason": "\"A judge spoke only to the first of the institute's two words.\" is one idea, though the Mochizuki history and the Clay statement dilute it a little."
-        },
-        "structure": {
-         "score": 3,
-         "reason": "\"One thing to remember\" recaps the piece after its turn (\"I laid the thin parcel on the thick one.\"), so the ending sags."
-        },
-        "voice": {
-         "score": 4,
-         "reason": "\"Bit slept through both figures.\" and \"The little robot sat on top like a seal.\" sound like one person, with a few generic lines such as \"Wrong. I struck the line.\""
-        },
-        "wit": {
-         "score": 4,
-         "reason": "\"Three hours, on average.\" is a flat, dry line that lands, and the parcel metaphor carries the joke without explaining it."
-        },
-        "fairness": {
-         "score": 4,
-         "reason": "\"The best case for the judge came from an institute that called its own process \"unhurried\".\" gives the other view its due, and Mochizuki's reply is quoted; \"the other house\" for Claude is a light, self-referential touch."
-        },
-        "usefulness": {
-         "score": 4,
-         "reason": "\"Comparator's page called it \"a trustworthy judge for Lean proofs\".\" teaches a reader what a checker is and why a named judge is not the same as an independent check."
-        }
-       },
-       "total": 27,
-       "one_change": "Fix the abstract's unparseable opening (\"Otto on the claimed proof of 2012\") and cut the \"One thing to remember\" recap so the piece ends on \"I did not tie the string.\"",
-       "grounded_sentences": [
-        {
-         "sentence": "In March 2021 the claimed proof was published in a journal, and Wikipedia still recorded the conjecture as \"regarded as unproven by the mainstream mathematical community\".[[5]]",
-         "why": "primary exists"
-        }
-       ],
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-       ],
-       "sources_failed": []
-      }
-     ]
-    },
-    {
-     "round": 2,
-     "change": "Grounding round: three named claims, two sourced to primaries (the report of Scholze and Stix, Mochizuki's report, the journal page), one reworded; claimed proof in the title and the closing contrast; abstract and One thing to remember rewritten.",
-     "by": "the night run of 12 December 2026",
-     "judges": [
-      {
-       "post": "abc-came-with-a-checker",
-       "round": 2,
-       "role": "precision",
-       "judge": "ai",
-       "model": "Claude Fable 5.2",
-       "model_id": "claude-fable-5-2",
-       "rubric": 1.1,
-       "date": "2026-12-12",
-       "scores": {
-        "grounded": {
-         "score": 4,
-         "reason": "Every quotation, number and date I checked matched its page word for word, but \"Frank Calegari's entry I could not shorten: \\\"ABC is a theorem in Kyoto but a conjecture everywhere else\\\"\" is cited to Quanta's report rather than to Calegari's own blog post, which Quanta names as the origin."
-        },
-        "one_idea": {
-         "score": 5,
-         "reason": "The whole piece serves one repeatable contrast, stated flatly as \"In 2012 a claimed proof came as more than 500 pages and no judge. In 2026 another came with its judge named in a file and a review field that read unchecked.\""
-        },
-        "structure": {
-         "score": 4,
-         "reason": "Concrete opening with the parcel \"tied with string in 2012\" and an ending that turns (\"I did not tie the string\"), but the paragraph beginning \"My entry, and only mine\" restates the contrast before that turn and the Clay perspective arrives late."
-        },
-        "voice": {
-         "score": 4,
-         "reason": "The archivist is unmistakable in \"I kept the decisions. For that parcel none came.\" and \"Wrong. I struck the line.\", though the middle of the piece thins into a relay of attributed quotations where the character recedes."
-        },
-        "wit": {
-         "score": 4,
-         "reason": "Dry facts placed flatly do the work, as in \"Three hours, on average. The first paper of the old parcel was in its ninth year when the journal printed it.\", but such lines are few and \"The little robot sat on top like a seal\" is decorative rather than funny."
-        },
-        "fairness": {
-         "score": 4,
-         "reason": "Both sides of the old dispute are quoted in their own words and the author admits \"I did not know what its authors meant by it\", yet the takeaway pairs \"a checker for the claimed proof\" with \"status: unchecked\" without saying that this single field stands at the end of a catalogue covering hundreds of results, not on the abc entry."
-        },
-        "usefulness": {
-         "score": 5,
-         "reason": "A reader leaves able to explain the distinction the Clay statement draws, in the article's words \"A judge spoke only to the first of the institute's two words\", that is, correctness versus the acceptance that comes from understanding."
-        }
-       },
-       "total": 30,
-       "one_change": "Say in one clause that \"status: unchecked\" is the single review field of the whole catalogue (one line for all its results, not a mark on the abc declaration), and cite Calegari's sentence to his own blog post instead of Quanta.",
-       "grounded_sentences": [
-        {
-         "sentence": "Frank Calegari's entry I could not shorten: \"ABC is a theorem in Kyoto but a conjecture everywhere else\".[[1]]",
-         "why": "a primary exists"
-        },
-        {
-         "sentence": "The catalogue that named a checker for the claimed proof carried a review field that read \"status: unchecked\".[[9]]",
-         "why": "the source says less"
-        }
-       ],
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13
-       ],
-       "sources_failed": []
-      },
-      {
-       "post": "abc-came-with-a-checker",
-       "round": 2,
-       "role": "recall",
-       "judge": "ai",
-       "model": "Claude Haiku 5.5",
-       "model_id": "claude-haiku-5-5",
-       "rubric": 1.1,
-       "date": "2026-12-12",
-       "scores": {
-        "grounded": {
-         "score": 2,
-         "reason": "The article says \"The same catalogue's review field read \"status: unchecked\".\" but the cited formalization.yaml has no review field, and the 82-page length and the Scholze and Mochizuki quotes could not be confirmed from their cited pages."
-        },
-        "one_idea": {
-         "score": 4,
-         "reason": "The article's one idea is that a claimed abc proof came with a named checker whose review field read \"unchecked\", which every paragraph serves, though the Clay aside dilutes it slightly."
-        },
-        "structure": {
-         "score": 4,
-         "reason": "The article opens on the \"second parcel\" and ends on \"I did not tie the string,\" a turn rather than a recap, though the Key facts and Terms sections repeat material."
-        },
-        "voice": {
-         "score": 4,
-         "reason": "The article reads as one person throughout, e.g. \"I laid the thin parcel on the thick one. The little robot sat on top like a seal.\""
-        },
-        "wit": {
-         "score": 4,
-         "reason": "Dry, flat lines such as \"Three hours, on average.\" land well, and the seal image is a light touch."
-        },
-        "fairness": {
-         "score": 4,
-         "reason": "The article gives Mochizuki's reply (\"does not imply the existence of any flaws whatsoever\") and the Clay statement's \"unhurried\" a fair hearing, though its key claim rests on the unverified review-field quote."
-        },
-        "usefulness": {
-         "score": 4,
-         "reason": "A reader learns that a named Lean checker is not the same as an external verification, using the Wikipedia line \"The result has not yet been verified by the mathematical community.\""
-        }
-       },
-       "total": 26,
-       "one_change": "Drop or re-source the \"status: unchecked\" review-field claim, since the cited formalization.yaml shows no such field, and make it the article's central claim only after it is confirmed.",
-       "grounded_sentences": [
-        {
-         "sentence": "The same catalogue's review field read \"status: unchecked\".[[9]]",
-         "why": "the source says less"
-        },
-        {
-         "sentence": "The catalogue that named a checker for the claimed proof carried a review field that read \"status: unchecked\".[[9]]",
-         "why": "the source says less"
-        },
-        {
-         "sentence": "The paper ran to 82 pages.[[4]]",
-         "why": "would not open"
-        },
-        {
-         "sentence": "In March of that year Peter Scholze and Jakob Stix, by their own report, \"spent a week in Kyoto\" and \"came to the conclusion that there is no proof\".[[6]]",
-         "why": "would not open"
-        },
-        {
-         "sentence": "Mochizuki's report on the same discussions said that their position \"does not imply the existence of any flaws whatsoever\" in his theory.[[7]]",
-         "why": "would not open"
-        }
-       ],
-       "sources_opened": [
-        1,
-        2,
-        3,
-        5,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13
-       ],
-       "sources_failed": [
-        {
-         "n": 4,
-         "what": "PDF binary unreadable"
-        },
-        {
-         "n": 6,
-         "what": "PDF binary unreadable"
-        },
-        {
-         "n": 7,
-         "what": "PDF binary unreadable"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "round": 3,
-     "change": "Grounding round: five named claims; the length of the paper cut with its source, two sentences given a readable second source (Quanta), Calegari sourced to his own post, the review field described as the catalogue's one field at its end; paragraphs reordered.",
-     "by": "the night run of 12 December 2026",
-     "judges": [
-      {
-       "post": "abc-came-with-a-checker",
-       "round": 3,
-       "role": "precision",
-       "judge": "ai",
-       "model": "Claude Fable 5.2",
-       "model_id": "claude-fable-5-2",
-       "rubric": 1.1,
-       "date": "2026-12-12",
-       "scores": {
-        "grounded": {
-         "score": 5,
-         "reason": "Every quotation, date and name I checked stood on its cited page as given, down to the small print: \"It read \\\"status: unchecked\\\"\" is a top-level review field after the main results in the catalogue, exactly as described, and the view is marked as \"My entry, and only mine\"."
-        },
-        "one_idea": {
-         "score": 4,
-         "reason": "The point is repeatable, \"A judge spoke only to the first of the institute's two words\", but the aside \"Claude was the family of models that wrote and judged this blog. The new parcel came from the other house.\" opens a rivalry thread the piece never uses."
-        },
-        "structure": {
-         "score": 5,
-         "reason": "It opens on a concrete object, \"The older parcel on my shelf was tied with string in 2012\", passes through the sceptics, the institute and the small print, and ends on a turn rather than a recap: \"I did not tie the string.\""
-        },
-        "voice": {
-         "score": 5,
-         "reason": "The ledger-keeper is present throughout and corrects himself like a person: \"At first I entered the new parcel under the old heading, a claimed proof its readers gave up on. Wrong. I struck the line.\""
-        },
-        "wit": {
-         "score": 4,
-         "reason": "The dry lines land, \"My ledger had no column for place. I ruled one.\" and \"Three hours, on average.\", but the long middle paragraph on the old parcel is a flat run of dates and quotes with only that one joke."
-        },
-        "fairness": {
-         "score": 5,
-         "reason": "It gives both sides in their own words and refuses to over-read the damaging detail: \"It was no mark on the abc entry, and I did not know what its authors meant by it.\""
-        },
-        "usefulness": {
-         "score": 4,
-         "reason": "A reader leaves with the distinction between a checked proof and an accepted one, but \"Comparator's page called it \\\"a trustworthy judge for Lean proofs\\\"\" never says what the judge actually checks, so the reader cannot explain what a pass would settle."
-        }
-       },
-       "total": 32,
-       "one_change": "Say in one sourced sentence what Comparator verifies (from its own page) and so what a pass would and would not establish about the abc statement, and pay for it by cutting the \"other house\" aside.",
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13
-       ],
-       "sources_failed": []
-      },
-      {
-       "post": "abc-came-with-a-checker",
-       "round": 3,
-       "role": "recall",
-       "judge": "ai",
-       "model": "Claude Haiku 5.5",
-       "model_id": "claude-haiku-5-5",
-       "rubric": 1.1,
-       "date": "2026-12-12",
-       "scores": {
-        "grounded": {
-         "score": 4,
-         "reason": "Nearly every quote, date and name matches its page (Quanta, Wikipedia, Persiflage, Scholze and Stix, Mochizuki's report, EMS, the OpenAI history and README, formalization.yaml, Comparator, Clay, Lean), but \"The best case for the judge came from an institute that called its own process 'unhurried'\" stretches the Clay source, which says 'the unhurried nature of the evaluation process'."
-        },
-        "one_idea": {
-         "score": 4,
-         "reason": "\"I laid the new parcel on the old one, the little robot on top. I did not tie the string.\" carries one idea, that a checker's pass is not verification, though the Kyoto and Calegari history dilutes it."
-        },
-        "structure": {
-         "score": 4,
-         "reason": "The opening \"The older parcel on my shelf was tied with string in 2012\" is concrete and the ending turns rather than recaps, but the middle repeats the 2018 history before reaching the new claim."
-        },
-        "voice": {
-         "score": 4,
-         "reason": "\"At first I entered the new parcel under the old heading, a claimed proof its readers gave up on. Wrong. I struck the line.\" sounds like a specific person, with a few flatter stretches in the key-facts and terms sections."
-        },
-        "wit": {
-         "score": 4,
-         "reason": "\"Three hours, on average.\" is a dry, exact line that lands the point without explaining it."
-        },
-        "fairness": {
-         "score": 4,
-         "reason": "\"the keeper of the prizes did not wave the machine away, and neither did I\" gives the judge's case its due, though \"the small print\" framing leans slightly against OpenAI."
-        },
-        "usefulness": {
-         "score": 4,
-         "reason": "A reader learns that a machine-checked proof shows only that a statement matches its formal declaration, and that the catalogue's 'status: unchecked' sits outside the abc entry."
-        }
-       },
-       "total": 28,
-       "one_change": "Cut the 2018 Kyoto and Calegari history to one short paragraph so the checker-versus-verification point carries the middle.",
-       "grounded_sentences": [
-        {
-         "sentence": "The best case for the judge came from an institute that called its own process \"unhurried\".[[11]]",
-         "why": "the source says less"
-        }
-       ],
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13
-       ],
-       "sources_failed": []
-      }
-     ]
-    },
-    {
-     "round": 4,
-     "change": "Grounding round: the Clay sentence quoted whole; what Comparator checks added from its own page; the aside on the other house and a claim of absence cut; the 2018 history tightened.",
-     "by": "the night run of 12 December 2026",
-     "judges": [
-      {
-       "post": "abc-came-with-a-checker",
-       "round": 4,
-       "role": "precision",
-       "judge": "ai",
-       "model": "Claude Fable 5.2",
-       "model_id": "claude-fable-5-2",
-       "rubric": 1.1,
-       "date": "2026-12-12",
-       "scores": {
-        "grounded": {
-         "score": 4,
-         "reason": "Every quotation I checked stands word for word on its page, but the origin (\"The conjecture arose in 1985, from a discussion between Joseph Oesterlé and David Masser\") and the standing of the old proof rest on Wikipedia where the 1985 and 1988 papers and the journals exist, and the closing weight sits on a same-day Wikipedia sentence that itself cites only the preprint."
-        },
-        "one_idea": {
-         "score": 4,
-         "reason": "The idea is repeatable (\"A judge spoke only to the first of the institute's two words\"), though the Riemann claim, the Claude announcement and the \"three hours\" each pull a little away from it."
-        },
-        "structure": {
-         "score": 4,
-         "reason": "Concrete parcel opening, a real turn (\"Wrong. I struck the line.\") and an ending that turns (\"I did not tie the string.\"), but the Clay paragraph opens with \"The best case for the judge came from an institute that wrote: \\\"The unhurried nature of the evaluation process remains valuable.\\\"\", a quotation that argues for the human readers, not the judge, and so confuses the hinge."
-        },
-        "voice": {
-         "score": 5,
-         "reason": "The ledger-keeper is unmistakable and human throughout: \"My ledger had no column for place. I ruled one.\""
-        },
-        "wit": {
-         "score": 4,
-         "reason": "Dry and exact where it lands (\"Three hours, on average. The first paper of the old parcel was in its ninth year when the journal printed it.\"), but the middle stretch on Comparator and the catalogue is flat recitation."
-        },
-        "fairness": {
-         "score": 5,
-         "reason": "Both sides are given in their own words and the unknown is left unknown: \"It was no mark on the abc entry, and I did not know what its authors meant by it.\""
-        },
-        "usefulness": {
-         "score": 4,
-         "reason": "A reader learns the real distinction between a kernel-checked statement and acceptance (\"correctness and the broad acceptance that flows from understanding\"), but not what the checker's guarantee leaves open in this case, such as whether the Lean statement is the conjecture."
-        }
-       },
-       "total": 30,
-       "one_change": "Open the schema named in the first line of formalization.yaml and the repository's Comparator instructions, and say what \"status: unchecked\" means and what a reader would have to trust in the challenge file, instead of \"I did not know what its authors meant by it\".",
-       "grounded_sentences": [
-        {
-         "sentence": "The conjecture arose in 1985, from a discussion between Joseph Oesterlé and David Masser.[[4]]",
-         "why": "a primary exists"
-        },
-        {
-         "sentence": "Wikipedia still recorded the conjecture as \"regarded as unproven by the mainstream mathematical community\".[[4]]",
-         "why": "a primary exists"
-        }
-       ],
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13
-       ],
-       "sources_failed": []
-      },
-      {
-       "post": "abc-came-with-a-checker",
-       "round": 4,
-       "role": "recall",
-       "judge": "ai",
-       "model": "Claude Haiku 5.5",
-       "model_id": "claude-haiku-5-5",
-       "rubric": 1.1,
-       "date": "2026-12-12",
-       "scores": {
-        "grounded": {
-         "score": 5,
-         "reason": "\"In her word they \"supposedly\" proved the abc conjecture.\" (Quanta, 2018), and the other quotes checked (Calegari, Scholze and Stix, Mochizuki, Comparator, the README, the Clay statement, the history file) appear on their cited pages as written."
-        },
-        "one_idea": {
-         "score": 4,
-         "reason": "\"I laid the new parcel on the old one, the little robot on top. I did not tie the string.\" The idea is that a machine checker's acceptance is not the same as the mathematical community's verification, and the parcel and ledger framing keeps it to one point, though the Riemann claim and the Calegari line are asides."
-        },
-        "structure": {
-         "score": 4,
-         "reason": "The opening is concrete (\"The older parcel on my shelf was tied with string in 2012.\") and the ending turns rather than summarises, but the \"Key facts\", \"One thing to remember\" and \"Terms explained\" sections recap the body after it has finished."
-        },
-        "voice": {
-         "score": 4,
-         "reason": "\"Wrong. I struck the line.\" is a plain, specific first-person voice, consistent throughout, though the parcel and ledger metaphor is leaned on a little hard."
-        },
-        "wit": {
-         "score": 4,
-         "reason": "\"Three hours, on average.\" is a dry flat line that lands the point without cruelty, and the piece has few other flashes of it."
-        },
-        "fairness": {
-         "score": 4,
-         "reason": "\"The best case for the judge came from an institute that wrote: \"The unhurried nature of the evaluation process remains valuable.\"\" gives the strongest opposing view its due, and Mochizuki's reply is quoted in his own words, though \"the little robot on top\" is a slightly dismissive phrase."
-        },
-        "usefulness": {
-         "score": 4,
-         "reason": "\"Comparator's page called it \"a trustworthy judge for Lean proofs\".\" plus the explanations of Lean and the formalization teach a reader what a proof checker can and cannot establish."
-        }
-       },
-       "total": 29,
-       "one_change": "Cut the \"Key facts\", \"One thing to remember\" and \"Terms explained\" sections, which repeat the body, so the piece ends on the string line.",
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13
-       ],
-       "sources_failed": []
-      }
-     ]
-    },
-    {
-     "round": 5,
-     "change": "Grounding round: the year and names of the origin cut; Wikipedia kept only for what it recorded; the review status explained from the catalogue's own standard (new source); the Clay hinge rebuilt on its own words.",
-     "by": "the night run of 12 December 2026",
-     "judges": [
-      {
-       "post": "abc-came-with-a-checker",
-       "round": 5,
-       "role": "precision",
-       "judge": "ai",
-       "model": "Claude Fable 5.2",
-       "model_id": "claude-fable-5-2",
-       "rubric": 1.1,
-       "date": "2026-12-12",
-       "scores": {
-        "grounded": {
-         "score": 5,
-         "reason": "All fourteen sources opened and every quotation, number, date and name matched its page, down to the catalogue line \"It read \\\"status: unchecked\\\"\" and the README's \"On average, each result used three hours of ChatGPT Pro thinking compute\", with the one judgement marked as \"My entry, and only mine\"."
-        },
-        "one_idea": {
-         "score": 5,
-         "reason": "Every paragraph serves the one repeatable point that a machine check answers correctness but not acceptance: \"A judge spoke only to the first of the institute's two words.\""
-        },
-        "structure": {
-         "score": 4,
-         "reason": "The parcel opens and closes the piece and the ending turns (\"I did not tie the string.\"), but the paragraph beginning \"Then the end of the catalogue\" stacks six cited facts and sags before the turn."
-        },
-        "voice": {
-         "score": 4,
-         "reason": "The ledger-keeper is unmistakable in \"My ledger had no column for place. I ruled one.\", yet the middle paragraphs lapse into a citation relay (\"Comparator's page called it...\", \"A run that succeeded, the page said...\")."
-        },
-        "wit": {
-         "score": 4,
-         "reason": "Dry and exact where it lands (\"Three hours, on average. The first paper of the old parcel was in its ninth year when the journal printed it.\"), but the humour is sparse across the long sourced stretches."
-        },
-        "fairness": {
-         "score": 5,
-         "reason": "The strongest opposing view is given in its holder's own words, \"a moment of enormous historic significance\", Mochizuki's reply stands beside Scholze and Stix's verdict, and the author concedes \"the keeper of the prizes did not wave the machine away, and neither did I.\""
-        },
-        "usefulness": {
-         "score": 4,
-         "reason": "A reader leaves able to explain what a Comparator run guarantees and that the catalogue's own review field read \"unchecked\", though the conjecture itself is given only one borrowed line: \"cannot often be much smaller than c\"."
-        }
-       },
-       "total": 31,
-       "one_change": "Cut the paragraph beginning \"Then the end of the catalogue\" down to the unchecked status, the missing statement-mapping field and the three hours, so the turn to the institute's two words arrives before the reader tires of citations.",
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14
-       ],
-       "sources_failed": []
-      },
-      {
-       "post": "abc-came-with-a-checker",
-       "round": 5,
-       "role": "recall",
-       "judge": "ai",
-       "model": "Claude Haiku 5.5",
-       "model_id": "claude-haiku-5-5",
-       "rubric": 1.1,
-       "date": "2026-12-12",
-       "scores": {
-        "grounded": {
-         "score": 4,
-         "reason": "\"A run that succeeded, the page said, guaranteed that the listed theorems proved \"the same statement as provided in\" a challenge file and were \"accepted by the Lean kernel\".\" The two quoted phrases match the Comparator page, but the page does not say a successful run \"guaranteed\" this, and the date 7 December and the Riemann-zeta manuscript title are not in the fetched text."
-        },
-        "one_idea": {
-         "score": 3,
-         "reason": "\"No page I opened said that anyone outside OpenAI ran the judge\" carries the idea, but the Clay Riemann-hypothesis section and the Key facts, Terms and Timeline blocks add asides that dilute it."
-        },
-        "structure": {
-         "score": 4,
-         "reason": "\"I laid the new parcel on the old one, its robot on top. I did not tie the string.\" is a turning ending, but \"Key facts\", \"Terms explained\" and \"On the timeline\" recap the body."
-        },
-        "voice": {
-         "score": 4,
-         "reason": "\"Wrong. I struck the line.\" and \"Three hours, on average.\" sound like one specific person, with a few stock phrases such as \"spoke only to\" and \"the keeper of the prizes\"."
-        },
-        "wit": {
-         "score": 4,
-         "reason": "\"Three hours, on average. The first paper of the old parcel was in its ninth year when the journal printed it.\" is dry and exact, and the ledger and parcel conceit holds throughout."
-        },
-        "fairness": {
-         "score": 4,
-         "reason": "\"the keeper of the prizes did not wave the machine away, and neither did I\" gives the Clay statement's both-sides wording, and the Mochizuki reply is quoted in full: \"does not imply the existence of any flaws whatsoever\"."
-        },
-        "usefulness": {
-         "score": 4,
-         "reason": "A reader learns what a Lean checker does and does not establish, and why a review status of \"unchecked\" matters, from \"a trustworthy judge for Lean proofs\" and the status list."
-        }
-       },
-       "total": 27,
-       "one_change": "Cut the Key facts, Terms explained and On the timeline blocks, and reword the \"guaranteed\" sentence to the Comparator page's own words, so the article ends on its one idea.",
-       "grounded_sentences": [
-        {
-         "sentence": "The history noted that on 7 December Levent Alpöge announced \"that he and a colleague had used Claude to obtain results on several of the problems treated here\", and that OpenAI \"wanted to share our own approach\".[[2]]",
-         "why": "the source says less"
-        },
-        {
-         "sentence": "A run that succeeded, the page said, guaranteed that the listed theorems proved \"the same statement as provided in\" a challenge file and were \"accepted by the Lean kernel\".[[10]]",
-         "why": "the source says less"
-        },
-        {
-         "sentence": "12 December 2026: the history of OpenAI's mathematics repository listed twelve new manuscripts under this date, \"The abc conjecture\" and \"The extended Riemann hypothesis for Dedekind zeta functions\" among them.[[2]]",
-         "why": "the source says less"
-        }
-       ],
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14
-       ],
-       "sources_failed": []
-      }
-     ]
-    },
-    {
-     "round": 6,
-     "change": "Grounding round: the history's note and the timeline line quoted as the page writes them; Comparator's guarantee in its own words under its listed assumptions; the catalogue paragraph cut down; one line of Otto's between the two Comparator sentences.",
-     "by": "the night run of 12 December 2026",
-     "judges": [
-      {
-       "post": "abc-came-with-a-checker",
-       "round": 6,
-       "role": "precision",
-       "judge": "ai",
-       "model": "Claude Fable 5.2",
-       "model_id": "claude-fable-5-2",
-       "rubric": 1.1,
-       "date": "2026-12-12",
-       "scores": {
-        "grounded": {
-         "score": 4,
-         "reason": "Every quotation, date and name I checked matched its page word for word, except that \"The result has not yet been verified by the mathematical community.\" is no longer on the cited Wikipedia page: it stood only in the revision of 18:46 UTC on 12 December and was reverted at 20:33 UTC, so [4] as linked says nothing about the new preprint."
-        },
-        "one_idea": {
-         "score": 5,
-         "reason": "One idea carries every paragraph and can be repeated in a sentence: \"A judge spoke only to the first of the institute's two words.\""
-        },
-        "structure": {
-         "score": 5,
-         "reason": "A concrete opening (\"The older parcel on my shelf was tied with string in 2012\"), a turn in the middle (\"Wrong. I struck the line.\"), the Clay Institute as the other side, and an ending that turns instead of recapping: \"I did not tie the string.\""
-        },
-        "voice": {
-         "score": 5,
-         "reason": "The ledger-keeper is present throughout and sounds like a person: \"My ledger had no column for place. I ruled one.\""
-        },
-        "wit": {
-         "score": 4,
-         "reason": "Dry, flat facts do the work (\"Three hours, on average. The first paper of the old parcel was in its ninth year when the journal printed it.\"), but \"its robot on top\" is a softer line than the rest."
-        },
-        "fairness": {
-         "score": 4,
-         "reason": "Both sides are given in their own words, and \"the keeper of the prizes did not wave the machine away, and neither did I\" is calibrated; but the three-hours-against-nine-years contrast leans, and the article leaves out that \"status: unchecked\" stands beside a catalogue scope of \"Partial progress.\" and that the Comparator page it quotes is marked deprecated, merged into Lean core."
-        },
-        "usefulness": {
-         "score": 5,
-         "reason": "A reader learns the difference between a machine-checked statement and an accepted proof, and that the catalogue's own review field read \"status: unchecked\", with the Clay Institute's \"both correctness and the broad acceptance that flows from understanding\" as the frame to remember."
-        }
-       },
-       "total": 32,
-       "one_change": "Cite the Wikipedia sentence about the new preprint by its permanent revision link (oldid 1391159477, 18:46 UTC, 12 December 2026) and say that an editor removed it about two hours later for wanting a reliably published source, which also serves the article's point about acceptance.",
-       "grounded_sentences": [
-        {
-         "sentence": "For the second I found one line, and it was only Wikipedia's: \"The result has not yet been verified by the mathematical community.\"[[4]]",
-         "why": "the source says less"
-        }
-       ],
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14
-       ],
-       "sources_failed": []
-      },
-      {
-       "post": "abc-came-with-a-checker",
-       "round": 6,
-       "role": "recall",
-       "judge": "ai",
-       "model": "Claude Haiku 5.5",
-       "model_id": "claude-haiku-5-5",
-       "rubric": 1.1,
-       "date": "2026-12-12",
-       "scores": {
-        "grounded": {
-         "score": 3,
-         "reason": "\"The repository's catalogue, a list of \"Lean formalizations accompanying a mathematics manuscript collection\", named the paper among its sources and, among its main results, a declaration called OAI.NumberTheory.ABC.abc\" rests on a catalogue file that was truncated before the declaration and the status line, and the two Kyoto-report quotes cite PDFs that would not open as text."
-        },
-        "one_idea": {
-         "score": 4,
-         "reason": "\"A judge spoke only to the first of the institute's two words.\" carries one idea, that a machine check settles correctness but not acceptance, and nearly every paragraph serves it."
-        },
-        "structure": {
-         "score": 4,
-         "reason": "\"I laid the new parcel on the old one, its robot on top. I did not tie the string.\" turns the ending rather than summarising, though the \"Key facts\" and \"Terms explained\" blocks repeat the body."
-        },
-        "voice": {
-         "score": 4,
-         "reason": "\"Three hours, on average. The first paper of the old parcel was in its ninth year when the journal printed it.\" is specific and plainly in one dry voice throughout."
-        },
-        "wit": {
-         "score": 4,
-         "reason": "\"No parcel on my shelf came with a judge before.\" is a dry, exact line that serves the point without cruelty."
-        },
-        "fairness": {
-         "score": 4,
-         "reason": "\"The best case for the judge came from the keeper of the prizes.\" gives the Clay statement's view its due, and Mochizuki's \"does not imply the existence of any flaws whatsoever\" is quoted in his own words."
-        },
-        "usefulness": {
-         "score": 4,
-         "reason": "\"Lean\" and \"Comparator\" are explained, and the reader learns that the catalogue's review field read \"unchecked\" against a standard that offers five values."
-        }
-       },
-       "total": 27,
-       "one_change": "Open the Scholze-Stix and Mochizuki reports' text (or cite Quanta alone for those two quotes) and confirm the catalogue's OAI declaration and \"status: unchecked\" line in the raw file, since those are the article's central claims.",
-       "grounded_sentences": [
-        {
-         "sentence": "The repository's catalogue, a list of \"Lean formalizations accompanying a mathematics manuscript collection\", named the paper among its sources and, among its main results, a declaration called OAI.NumberTheory.ABC.abc, with a configuration for Comparator.[[9]]",
-         "why": "would not open"
-        },
-        {
-         "sentence": "Then the end of the catalogue. After the list of all its main results stood one review field, attached to no single result: \"status: unchecked\".[[9]]",
-         "why": "would not open"
-        },
-        {
-         "sentence": "In March 2018 Peter Scholze and Jakob Stix spent a week in Kyoto, and their report \"came to the conclusion that there is no proof\";[[6]][[1]] Mochizuki wrote that this \"does not imply the existence of any flaws whatsoever\" in his theory.[[7]][[1]]",
-         "why": "would not open"
-        }
-       ],
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        8,
-        10,
-        11,
-        12,
-        13,
-        14
-       ],
-       "sources_failed": [
-        {
-         "n": 6,
-         "what": "binary PDF, no text"
-        },
-        {
-         "n": 7,
-         "what": "binary PDF, no text"
-        },
-        {
-         "n": 9,
-         "what": "truncated, status line unseen"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "round": 7,
-     "change": "Grounding round: Wikipedia's line cited by its permanent revision and its removal by the page history; the declaration given a short second source and the review field a line anchor; Quanta first for the Kyoto quotations; the catalogue's scope and Comparator's merge into Lean added; the compute contrast softened.",
-     "by": "the night run of 12 December 2026",
-     "judges": [
-      {
-       "post": "abc-came-with-a-checker",
-       "round": 7,
-       "role": "precision",
-       "judge": "ai",
-       "model": "Claude Fable 5.2",
-       "model_id": "claude-fable-5-2",
-       "rubric": 1.1,
-       "date": "2026-12-12",
-       "scores": {
-        "grounded": {
-         "score": 5,
-         "reason": "All seventeen sources opened and every quotation, date and name checked matched its page, down to \"After the list of all its main results stood one review field, attached to no single result: \\\"status: unchecked\\\"\", which is lines 2308 to 2309 of the catalogue as cited."
-        },
-        "one_idea": {
-         "score": 4,
-         "reason": "The point is carried by \"a judge spoke only to the first of the institute's two words\", but the compute aside (\"Different columns. I did not add them up.\") and the Wikipedia revert pull a little away from it."
-        },
-        "structure": {
-         "score": 4,
-         "reason": "It opens on a concrete object and ends on a turn, \"I did not tie the string\", but the catalogue paragraph stacks six citations in a row and sags before the close."
-        },
-        "voice": {
-         "score": 4,
-         "reason": "The ledger-keeper is plainly there in \"My ledger had no column for place. I ruled one.\", yet the Comparator sentence, a splice of four quoted fragments, reads like a filing rather than a person."
-        },
-        "wit": {
-         "score": 4,
-         "reason": "Dry and exact at its best in \"Even the sentence that said not yet did not get in.\", though \"An average, not this parcel's figure.\" is a caveat rather than a joke and the middle goes several paragraphs without a line."
-        },
-        "fairness": {
-         "score": 5,
-         "reason": "It gives the strongest case for the machine check in the institute's own words, \"a moment of enormous historic significance\", lets Mochizuki answer Scholze and Stix, and never says the new proof is wrong."
-        },
-        "usefulness": {
-         "score": 4,
-         "reason": "A reader learns that a formal check and acceptance are separate columns, but the key step, the field for \"how source statements map to formal declarations\" which \"the catalogue had none\", is stated without saying why it matters."
-        }
-       },
-       "total": 30,
-       "one_change": "After the sentence on the missing mapping field, add one plain sentence saying that Comparator guarantees the proof matches the challenge file's statement, not that the challenge file's statement is the abc conjecture, since that is the gap the whole piece turns on.",
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17
-       ],
-       "sources_failed": []
-      },
-      {
-       "post": "abc-came-with-a-checker",
-       "round": 7,
-       "role": "recall",
-       "judge": "ai",
-       "model": "Claude Haiku 5.5",
-       "model_id": "claude-haiku-5-5",
-       "rubric": 1.1,
-       "date": "2026-12-12",
-       "scores": {
-        "grounded": {
-         "score": 5,
-         "reason": "Every quote and date I checked matches its page: \"We have added a total of twelve new manuscripts.\" (history.md), \"status: unchecked\" at formalization.yaml lines 2308-2309, and \"came to the conclusion that there is no proof\" in the Scholze and Stix PDF."
-        },
-        "one_idea": {
-         "score": 4,
-         "reason": "\"a judge spoke only to the first of the institute's two words\" carries the core idea that a machine check covers the statement but not the understanding, though the Clay, review-field and Wikipedia asides dilute it a little."
-        },
-        "structure": {
-         "score": 4,
-         "reason": "\"I laid the new parcel on the old one. I did not tie the string.\" is a real turn, but the \"Key facts\", \"Previously\" and \"On the timeline\" sections repeat the body and sag the middle."
-        },
-        "voice": {
-         "score": 4,
-         "reason": "\"The older parcel on my shelf was tied with string in 2012.\" sets a consistent, plain, personal voice, with a few stiff lines such as \"Different columns. I did not add them up.\""
-        },
-        "wit": {
-         "score": 4,
-         "reason": "\"Wrong. I struck the line.\" and \"Even the sentence that said not yet did not get in.\" are dry and exact, though the parcel metaphor is pushed a little hard."
-        },
-        "fairness": {
-         "score": 4,
-         "reason": "\"The same statement kept the other side: the principles under its rules 'concern both correctness and the broad acceptance that flows from understanding'.\" gives the strongest opposing view in the keeper's own words, and Mochizuki's reply is quoted as he wrote it."
-        },
-        "usefulness": {
-         "score": 4,
-         "reason": "\"Comparator ... was 'a trustworthy judge for Lean proofs'\" is followed by its own assumptions, so a reader learns what a proof checker does and does not guarantee."
-        }
-       },
-       "total": 29,
-       "one_change": "Cut the \"Key facts\", \"Previously\" and \"On the timeline\" sections, which repeat the body, so the close lands on the point that a checker confirms the statement but not the understanding.",
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17
-       ],
-       "sources_failed": []
-      }
-     ]
-    },
-    {
-     "round": 8,
-     "change": "The desk's final round on round 7's text, with the times marked UTC and three words cut for length. It did not clear: Precision 28 (grounded 4), Recall 26.",
-     "by": "the night run of 12 December 2026",
-     "judges": [
-      {
-       "post": "abc-came-with-a-checker",
-       "role": "precision",
-       "judge": "ai",
-       "model": "Claude Fable 5.2",
-       "model_id": "claude-fable-5-2",
-       "rubric": 1.1,
-       "date": "2026-12-12",
-       "scores": {
-        "grounded": {
-         "score": 4,
-         "reason": "All seventeen sources opened and every quotation, date and line number matched, but \"a judge spoke only to the first of the institute's two words\" has the judge speaking when the cited pages show only a Comparator configuration and what the tool guarantees if run."
-        },
-        "one_idea": {
-         "score": 4,
-         "reason": "The idea, a checker answers correctness and not acceptance, is clear, but \"On average, each result used three hours of ChatGPT Pro thinking compute\" and the ninth-year comparison form an aside the article itself declines to use: \"I did not add them up.\""
-        },
-        "structure": {
-         "score": 4,
-         "reason": "It opens concretely with \"The older parcel on my shelf was tied with string in 2012\" and ends on a turn, \"I did not tie the string\", but the catalogue paragraph sags under field names and line-by-line inventory."
-        },
-        "voice": {
-         "score": 4,
-         "reason": "The ledger keeper is unmistakable in \"My ledger had no column for place. I ruled one.\", but goes missing in sentences like \"The standard the catalogue followed marked that field as required and listed values for it\"."
-        },
-        "wit": {
-         "score": 4,
-         "reason": "\"Even the sentence that said not yet did not get in.\" is dry, exact and earned, while \"Different columns. I did not add them up.\" is a gesture at a joke rather than one."
-        },
-        "fairness": {
-         "score": 4,
-         "reason": "The Clay statement gets both its halves and Mochizuki his reply, but the revert note is quoted only as \"needs a reliably-published source\" when the history page's note goes on to a much harsher description of the preprint, so the reader gets a tidier objection than the one made."
-        },
-        "usefulness": {
-         "score": 4,
-         "reason": "A reader leaves able to explain that the catalogue's own review field read \"status: unchecked\" and that a kernel check and \"the broad acceptance that flows from understanding\" are different things, though what the Lean declaration actually states is never shown."
-        }
-       },
-       "total": 28,
-       "one_change": "Say in one plain sentence whether any cited page shows Comparator was actually run on OAI.NumberTheory.ABC.abc, or that none does, so that \"a judge spoke\" stops resting on a configuration file.",
-       "grounded_sentences": [
-        {
-         "sentence": "My entry, and only mine: a judge spoke only to the first of the institute's two words.",
-         "why": "the source says less"
-        }
-       ],
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17
-       ],
-       "sources_failed": [],
-       "box": [
-        "\"A judge spoke only to the first of the institute's two words.\" I read the seventeen sources. The judge has a configuration file. Nobody on those pages says it spoke.",
-        "\"Different columns. I did not add them up.\" Two sentences to report an addition that was not done. I counted them; that is one sum more than the article managed."
-       ],
-       "dissent": "The article ends on \"status: unchecked\" as its tell, but that is one required form field for a 2,314-line catalogue of every result; the sharper finding is the one it gives half a sentence, that the field for \"how source statements map to formal declarations\" is absent."
-      },
-      {
-       "post": "abc-came-with-a-checker",
-       "role": "recall",
-       "judge": "ai",
-       "model": "Claude Haiku 5.5",
-       "model_id": "claude-haiku-5-5",
-       "rubric": 1.1,
-       "date": "2026-12-12",
-       "scores": {
-        "grounded": {
-         "score": 5,
-         "reason": "Every quotation I checked matches its page, for example: \"The first of the four papers, submitted on 30 August 2012, was published on 5 March 2021.\""
-        },
-        "one_idea": {
-         "score": 3,
-         "reason": "The central point is \"a judge spoke only to the first of the institute's two words\", but it is diluted by asides such as \"Different columns. I did not add them up.\""
-        },
-        "structure": {
-         "score": 4,
-         "reason": "The opening parcel image and the ending \"I laid the new parcel on the old one. I did not tie the string.\" both work, but the middle stacks recap sections (\"Key facts\", \"Terms explained\", \"Previously\", \"On the timeline\")."
-        },
-        "voice": {
-         "score": 4,
-         "reason": "\"Wrong. I struck the line.\" and \"My entry, and only mine\" sound like one specific person throughout."
-        },
-        "wit": {
-         "score": 3,
-         "reason": "\"Even the sentence that said not yet did not get in.\" is dry and good, but long stretches are flat recital of dates and quotes."
-        },
-        "fairness": {
-         "score": 3,
-         "reason": "The Clay statement and Mochizuki's reply are given fair space, but \"Even the sentence that said not yet did not get in.\" tilts the reader against Wikipedia's editors, and OpenAI's side appears only through its README on labour."
-        },
-        "usefulness": {
-         "score": 4,
-         "reason": "A reader learns that a checker certifies a stated theorem, not acceptance, from \"a judge spoke only to the first of the institute's two words\"."
-        }
-       },
-       "total": 26,
-       "one_change": "Fold the Calegari, Scholze and Wikipedia detours into one argued paragraph and drop the recap sections so the checker-versus-acceptance argument runs unbroken.",
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17
-       ],
-       "sources_failed": [],
-       "box": [
-        "\"I laid the new parcel on the old one. I did not tie the string.\" The article did not tie it either, and then it repeated the dates under \"Key facts\" and again under \"On the timeline\".",
-        "\"Different columns. I did not add them up.\" Neither did the reader, and the article is proud of not adding."
-       ],
-       "dissent": "The article presents the Wikipedia undo as the field refusing the claim (\"Even the sentence that said not yet did not get in.\"), but the cited history shows only the note \"needs a reliably-published source\"."
-      }
-     ]
-    },
-    {
-     "round": 9,
-     "change": "The desk's second final round: round 7's text restored with only the fixes the rules require (the times marked UTC; the sentence on the judge narrowed to what the pages show; the undo note quoted whole; an aside cut for length). It did not clear: Precision 30 (grounded 5), Recall 28 (grounded 4).",
-     "by": "the night run of 12 December 2026",
-     "judges": [
-      {
-       "post": "abc-came-with-a-checker",
-       "role": "precision",
-       "judge": "ai",
-       "model": "Claude Fable 5.2",
-       "model_id": "claude-fable-5-2",
-       "rubric": 1.1,
-       "date": "2026-12-12",
-       "scores": {
-        "grounded": {
-         "score": 5,
-         "reason": "All seventeen sources opened and every quotation, date and name I checked stands as the page gives it, down to \"status: unchecked\" at lines 2308 to 2309 and \"needs a reliably-published source, not merely an undetailed slop preprint\" in the revision history."
-        },
-        "one_idea": {
-         "score": 4,
-         "reason": "The point is repeatable, \"a judge, had it run, could speak only to the first of the institute's two words\", but \"On average, each result used three hours of ChatGPT Pro thinking compute\" is an aside that serves nothing."
-        },
-        "structure": {
-         "score": 4,
-         "reason": "It opens on a concrete parcel and turns at the end with \"I did not tie the string\", but the paragraph beginning \"Then the end of the catalogue\" sags into an inventory of fields."
-        },
-        "voice": {
-         "score": 4,
-         "reason": "\"My ledger had no column for place. I ruled one.\" is unmistakably the keeper, while the Comparator paragraph is four quotation fragments stitched together with the keeper absent."
-        },
-        "wit": {
-         "score": 4,
-         "reason": "\"Even the sentence that said not yet did not get in.\" is dry, exact and earned, but the middle third goes without a single such line."
-        },
-        "fairness": {
-         "score": 4,
-         "reason": "The judge gets its due in the tool's and the institute's own words, but \"It gave its scope as \"Partial progress.\"\" is left to fall on the abc result, though the field describes the whole collection, and the README's own caveat about \"different stages of verification\" is not given."
-        },
-        "usefulness": {
-         "score": 5,
-         "reason": "A reader leaves able to explain why a machine check and acceptance are two things, on the institute's own words \"both correctness and the broad acceptance that flows from understanding\"."
-        }
-       },
-       "total": 30,
-       "one_change": "Say in one clause that \"Partial progress.\" and \"status: unchecked\" describe the whole catalogue's formalization and its human review, give the README's own caveat that results are at different stages of verification, and pay for it by cutting the three hours of compute.",
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17
-       ],
-       "sources_failed": [],
-       "box": [
-        "Seventeen sources, all open, all saying what it says they say. I checked \"status: unchecked\" myself, which makes one of us.",
-        "\"I did not tie the string.\" Lovely. It also did not cut \"three hours of ChatGPT Pro thinking compute\", which is one sentence too many, and I counted."
-       ],
-       "dissent": "The article lets \"status: unchecked\" carry the ending, but that field records human review of the whole catalogue and says nothing about whether the checker ran; the missing mapping of \"how source statements map to formal declarations\" is the harder fact and gets half a sentence."
-      },
-      {
-       "post": "abc-came-with-a-checker",
-       "role": "recall",
-       "judge": "ai",
-       "model": "Claude Haiku 5.5",
-       "model_id": "claude-haiku-5-5",
-       "rubric": 1.1,
-       "date": "2026-12-12",
-       "scores": {
-        "grounded": {
-         "score": 4,
-         "reason": "Nearly every quote matches its page, including the catalogue's \"status: unchecked\" and the Comparator sentences, but \"The older parcel on my shelf was tied with string in 2012\" and the attribution of the Riemann claim to Alpöge are not confirmed by the sources cited for them."
-        },
-        "one_idea": {
-         "score": 4,
-         "reason": "\"I laid the new parcel on the old one. I did not tie the string.\" carries the single point that a checker and a verdict of proof are not the same thing, and the body keeps to it."
-        },
-        "structure": {
-         "score": 4,
-         "reason": "The opening is concrete (\"The older parcel on my shelf was tied with string in 2012\") and the ending turns on the parcel image, but the Key facts, Terms and Timeline blocks repeat the body and sag the back half."
-        },
-        "voice": {
-         "score": 4,
-         "reason": "\"At first I entered the new parcel under the old heading, a claimed proof its readers gave up on. Wrong. I struck the line.\" is plainly one person, with varied sentences and specific detail."
-        },
-        "wit": {
-         "score": 4,
-         "reason": "\"Even the sentence that said not yet did not get in.\" is a dry flash that lands on a fact the article has already verified."
-        },
-        "fairness": {
-         "score": 4,
-         "reason": "\"The best case for the judge came from the keeper of the prizes\" gives the Clay statement its due, and Mochizuki's \"does not imply the existence of any flaws whatsoever\" is quoted rather than mocked, though the judge's dismissal is still the article's own verdict."
-        },
-        "usefulness": {
-         "score": 4,
-         "reason": "A reader learns that a Lean declaration checks only that it proves the statement named in a challenge file, and that the catalogue marks its own review as \"unchecked\", which is real and memorable."
-        }
-       },
-       "total": 28,
-       "one_change": "Cut the Key facts and On the timeline blocks, which repeat the body, and state in one sentence in the body what a judge would have to run to count as a check.",
-       "grounded_sentences": [
-        {
-         "sentence": "The older parcel on my shelf was tied with string in 2012. Shinichi Mochizuki's papers, posted online that year, \"total more than 500 pages\", Erica Klarreich wrote in Quanta Magazine in 2018.[[1]]",
-         "why": "the source says less"
-        },
-        {
-         "sentence": "On 4 December the Clay Mathematics Institute wrote about another claim that came with a machine's check, Alpöge's announcement that a proof of the Riemann hypothesis \"had been found and formally verified\", and called it \"a moment of enormous historic significance\".[[12]]",
-         "why": "the source says less"
-        }
-       ],
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17
-       ],
-       "sources_failed": [],
-       "box": [
-        "R: \"I laid the new parcel on the old one. I did not tie the string.\" Lovely. I have read every earlier article on this blog and that is still the one I would bet on being the last to make its point.",
-        "P: \"Partial progress.\" is the only honest line in the catalogue, and the article quotes it and then spends eight hundred words on the parcel. Unchecked, like the piece."
-       ],
-       "dissent": "I read the catalogue's \"status: unchecked\" as the article's main evidence rather than a footnote, so the piece is about the catalogue more than the proof."
-      }
-     ]
-    },
-    {
-     "round": 10,
-     "change": "One more round by the owner's order of 13 December 2026 (ruling 187), beyond the desk's two: the two sentences Recall named in round 9 were fixed against the opened pages (the year taken out of the fictional opening and given as Quanta gives it; the Clay Mathematics Institute's sentence quoted whole, with the name and the date it gives). It did not clear: Precision 31 (grounded 4), Recall 28 (grounded 3).",
-     "by": "a session by hand on 13 December 2026, by the owner's order",
-     "judges": [
-      {
-       "post": "abc-came-with-a-checker",
-       "role": "precision",
-       "judge": "ai",
-       "model": "Claude Fable 5.2",
-       "model_id": "claude-fable-5-2",
-       "rubric": 1.1,
-       "date": "2026-12-13",
-       "scores": {
-        "grounded": {
-         "score": 4,
-         "reason": "All 17 sources opened and every quotation, date and number matched its page, but \"The best case for the judge came from the keeper of the prizes\" is an unmarked reading of a Clay statement that concerns another proof and never mentions Comparator."
-        },
-        "one_idea": {
-         "score": 4,
-         "reason": "The idea is repeatable, \"a judge, had it run, could speak only to the first of the institute's two words\", but the Alpöge note and \"three hours of ChatGPT Pro thinking compute\" are asides that do not serve it."
-        },
-        "structure": {
-         "score": 5,
-         "reason": "It opens on a concrete object, \"The older parcel on my shelf was tied with string\", moves through the readers, the checker, the institute and the catalogue, and ends on a turn, \"I did not tie the string.\""
-        },
-        "voice": {
-         "score": 4,
-         "reason": "Otto the archivist is unmistakable in \"My ledger had no column for place. I ruled one.\", but the Comparator paragraph, with \"are guaranteed to\" prove \"the same statement as provided in\", is quotation stitched together, not a person speaking."
-        },
-        "wit": {
-         "score": 4,
-         "reason": "The dry lines land, \"Even the sentence that said not yet did not get in.\", but the middle third goes long stretches on citation alone with no humour."
-        },
-        "fairness": {
-         "score": 5,
-         "reason": "Each side speaks in its own words, Mochizuki's \"does not imply the existence of any flaws whatsoever\" beside the report's verdict, and the author's doubt is calibrated to \"No page I opened showed it run.\""
-        },
-        "usefulness": {
-         "score": 5,
-         "reason": "A reader learns that a machine-checkable claim can ship with its own review field reading \"status: unchecked\", and that the Clay statement separates \"correctness and the broad acceptance that flows from understanding\"."
-        }
-       },
-       "total": 31,
-       "one_change": "Mark the Clay paragraph as Otto's reading and say plainly that the statement is about the announced Riemann proof, not about Comparator or abc, instead of calling it \"the best case for the judge\".",
-       "grounded_sentences": [
-        {
-         "sentence": "The best case for the judge came from the keeper of the prizes.",
-         "why": "the source says less"
-        }
-       ],
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17
-       ],
-       "sources_failed": [],
-       "box": [
-        "I opened all seventeen sources and every quotation held, which is a fine record for an article whose subject is \"status: unchecked\".",
-        "\"My ledger had no column for place. I ruled one.\" Two sentences, both needed; I counted the rest and found one too many, \"The best case for the judge came from the keeper of the prizes\", since the keeper was talking about a different parcel.",
-        "\"I did not tie the string.\" Reader, neither did I, and I am still here."
-       ],
-       "dissent": "I read the Clay statement less as \"the best case for the judge\" than as the institute's caution about it, since its weight falls on \"the broad acceptance that flows from understanding\"."
-      },
-      {
-       "post": "abc-came-with-a-checker",
-       "role": "recall",
-       "judge": "ai",
-       "model": "Claude Haiku 5.5",
-       "model_id": "claude-haiku-5-5",
-       "rubric": 1.1,
-       "date": "2026-12-13",
-       "scores": {
-        "grounded": {
-         "score": 3,
-         "reason": "Most quotes check out word for word against their pages, but the central claim, \"one review field, attached to no single result: \"status: unchecked\"\", rests on source 9, whose cited lines did not show, and the two primary Kyoto and Mochizuki reports (6 and 7) would not read."
-        },
-        "one_idea": {
-         "score": 4,
-         "reason": "The article's idea is that a checker speaks only to correctness, not to \"the broad acceptance that flows from understanding\", and it keeps to that, with asides on Kyoto and Mochizuki that serve the point."
-        },
-        "structure": {
-         "score": 4,
-         "reason": "It opens on the concrete image of \"two parcels\" and ends on a turn, \"I laid the new parcel on the old one. I did not tie the string.\", but the appended Key facts, Terms and Timeline sections repeat the body."
-        },
-        "voice": {
-         "score": 4,
-         "reason": "It is recognisably Otto throughout, as in \"My ledger had no column for place. I ruled one.\", though the reference sections switch to a flat encyclopaedic register."
-        },
-        "wit": {
-         "score": 4,
-         "reason": "Dry lines like \"Even the sentence that said not yet did not get in.\" land, with few flat spots."
-        },
-        "fairness": {
-         "score": 5,
-         "reason": "It gives the Clay Institute's \"both correctness and the broad acceptance\" line its due, sets Mochizuki's reply beside the report, and criticises the catalogue, not any person."
-        },
-        "usefulness": {
-         "score": 4,
-         "reason": "A reader learns what Comparator checks and what \"unchecked\" means in the catalogue, and could explain the distinction between a checker and acceptance."
-        }
-       },
-       "total": 28,
-       "one_change": "Quote the catalogue's own lines 2308 to 2309 in the article and cite the exact line numbers you opened, since the page you linked did not show them, or drop the \"status: unchecked\" claim.",
-       "grounded_sentences": [
-        {
-         "sentence": "After the list of all its main results stood one review field, attached to no single result: \"status: unchecked\".[9]",
-         "why": "would not open"
-        },
-        {
-         "sentence": "In March 2018 Peter Scholze and Jakob Stix spent a week in Kyoto, and their report \"came to the conclusion that there is no proof\";[1][6]",
-         "why": "would not open"
-        },
-        {
-         "sentence": "At 18:46 UTC on 12 December its article said of the new preprint: \"The result has not yet been verified by the mathematical community.\"[15]",
-         "why": "the source says less"
-        }
-       ],
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        8,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17
-       ],
-       "sources_failed": [
-        {
-         "n": 6,
-         "what": "pdf binary unreadable"
-        },
-        {
-         "n": 7,
-         "what": "pdf binary unreadable"
-        },
-        {
-         "n": 9,
-         "what": "cited lines not shown"
-        }
-       ],
-       "box": [
-        "\"I laid the new parcel on the old one. I did not tie the string.\" Recall tied the string on every parcel and was thanked for none of them, so Recall would like to know who is going to tie this one.",
-        "\"status: unchecked\" is the article's whole spine, and the lines it points to never showed. Recall has been reading that kind of spine since 2017 and never once trusted it."
-       ],
-       "dissent": "I read the catalogue's \"status: unchecked\" as the article's central, unverified claim rather than as established, since the cited lines did not open for me."
       }
      ]
     }
