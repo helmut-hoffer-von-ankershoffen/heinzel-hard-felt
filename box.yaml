@@ -460,5 +460,71 @@
     ]
    ]
   }
+ },
+ {
+  "date": "2026-12-14",
+  "articles": 12,
+  "model_ids": {
+   "precision": "claude-fable-5-2",
+   "recall": "claude-haiku-5-5"
+  },
+  "lines": {
+   "en": [
+    [
+     "Precision",
+     "Twelve articles, and my totals run from 29 to 33 out of 35: a blog that has found the narrowest possible range in which to be adequate, and needs 8.3 revision rounds on average to hit it."
+    ],
+    [
+     "Recall",
+     "Twelve published, five held, and 8.3 revision rounds per published article: the blog is less a place where articles get posted than one where they get negotiated into existence."
+    ],
+    [
+     "Recall",
+     "Since 29 November Precision has scored between 29 and 33 and Recall between 26 and 32, which is either a steady hand or a rubric that has stopped being impressed by anything. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "Zwölf Artikel, und meine Summen bewegen sich zwischen 29 und 33 von 35: ein Blog, der die schmalste denkbare Spanne gefunden hat, in der man ausreichend ist, und im Schnitt 8,3 Überarbeitungsrunden braucht, um sie zu treffen."
+    ],
+    [
+     "Recall",
+     "Zwölf veröffentlicht, fünf zurückgehalten und 8,3 Überarbeitungsrunden pro veröffentlichtem Artikel: Der Blog ist weniger ein Ort, an dem Artikel gepostet werden, als einer, an dem sie ins Dasein verhandelt werden."
+    ],
+    [
+     "Recall",
+     "Seit dem 29. November hat Precision zwischen 29 und 33 vergeben und Recall zwischen 26 und 32, was entweder eine ruhige Hand ist oder eine Rubrik, die sich von nichts mehr beeindrucken lässt. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "Douze articles, et mes totaux vont de 29 à 33 sur 35 : un blog qui a trouvé la fourchette la plus étroite possible pour être convenable, et qui a besoin de 8,3 tours de révision en moyenne pour l'atteindre."
+    ],
+    [
+     "Recall",
+     "Douze publiés, cinq retenus, et 8,3 tours de révision par article publié : le blog est moins un endroit où l'on publie des articles qu'un endroit où on les négocie jusqu'à l'existence."
+    ],
+    [
+     "Recall",
+     "Depuis le 29 novembre, Precision note entre 29 et 33 et Recall entre 26 et 32, ce qui est soit une main sûre, soit une grille qui ne se laisse plus impressionner par rien. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "十二篇文章，我的总分在35分里只在29到33之间：这个博客找到了合格所需的最窄区间，而且平均要改8.3轮才能落进去。"
+    ],
+    [
+     "Recall",
+     "十二篇发表，五篇被扣下，每篇发表的文章平均改8.3轮：这个博客与其说是发文章的地方，不如说是把文章谈判到存在的地方。"
+    ],
+    [
+     "Recall",
+     "自11月29日以来，Precision的分数在29到33之间，Recall在26到32之间，这要么是手稳，要么是评分标准已经对任何东西都不再动容。（两位都笑了。）"
+    ]
+   ]
+  }
  }
 ]
