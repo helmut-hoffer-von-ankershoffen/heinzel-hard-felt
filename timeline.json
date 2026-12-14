@@ -6022,6 +6022,73 @@
      "text": "2026年12月12日，OpenAI将一个未发布的内部模型撰写的十二份手稿加入其公开的数学仓库，其中包括声称的abc猜想证明，以及针对戴德金zeta函数的扩展黎曼猜想的声称证明。仓库称其结果处于不同的验证阶段；abc的主张有待数学界检验。"
     }
    }
+  },
+  {
+   "id": "epoch-datacenter-build-times",
+   "date": "2026-12-14",
+   "headline": "Epoch AI: large AI data centers take a median 31 months to reach 100 MW",
+   "text": "Epoch AI published an estimate on 14 December 2026, from 65 facilities mostly in the United States: a large AI data center begun since 2022 takes a median of 31 months, about 2.5 years, from first construction to 100 MW of IT power, and about four in ten sites are at least a year faster or slower than that. The fastest, Colossus 1 in Tennessee, took about four months.",
+   "tags": [
+    "compute-and-money"
+   ],
+   "sources": [
+    {
+     "title": "Large AI data centers reach 100 MW in a median of 2.5 years, but timelines vary widely, Epoch AI",
+     "url": "https://epoch.ai/data-insights/ai-data-center-build-times"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-epoch-datacenter-build-times",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "Epoch AI: Große KI-Rechenzentren brauchen im Median 31 Monate bis 100 MW",
+     "text": "Epoch AI veröffentlichte am 14. Dezember 2026 eine Schätzung auf Grundlage von 65 Anlagen, überwiegend in den Vereinigten Staaten: Ein seit 2022 begonnenes großes KI-Rechenzentrum braucht im Median 31 Monate, etwa 2,5 Jahre, vom ersten Bau bis zu 100 MW IT-Leistung, und etwa vier von zehn Standorten liegen mindestens ein Jahr darüber oder darunter. Am schnellsten war Colossus 1 in Tennessee mit etwa vier Monaten."
+    },
+    "fr": {
+     "headline": "Epoch AI : les grands centres de données d'IA mettent en médiane 31 mois pour atteindre 100 MW",
+     "text": "Epoch AI a publié le 14 décembre 2026 une estimation fondée sur 65 sites, surtout aux États-Unis : un grand centre de données d'IA lancé depuis 2022 met en médiane 31 mois, soit environ 2,5 ans, entre le début de la construction et 100 MW de puissance informatique, et environ quatre sites sur dix sont plus rapides ou plus lents d'au moins un an. Le plus rapide, Colossus 1 dans le Tennessee, a pris environ quatre mois."
+    },
+    "zh": {
+     "headline": "Epoch AI：大型AI数据中心达到100 MW的耗时中位数为31个月",
+     "text": "Epoch AI于2026年12月14日发布了一项估算，样本为65个设施，大多位于美国：2022年以来开工的大型AI数据中心，从开始施工到达到100 MW的IT功率，耗时中位数为31个月，约2.5年，约十分之四的站点比这一数字快或慢至少一年。最快的是田纳西州的Colossus 1，约用时四个月。"
+    }
+   }
+  },
+  {
+   "id": "openai-skydive-voice-computer-control",
+   "date": "2026-12-14",
+   "headline": "OpenAI releases Skydive, a voice and typed control of the Mac",
+   "text": "On 14 December 2026 OpenAI began rolling out Skydive in the ChatGPT desktop app for macOS. A user types or speaks, and the model watches the screen and clicks and types in the user's apps. OpenAI says it answers 17 to 26 times faster than its existing computer use and checks the model's actions in real time with a probe on its internal activations; TechCrunch notes that these claims come from OpenAI and were not tested independently.",
+   "tags": [
+    "agents",
+    "safety"
+   ],
+   "sources": [
+    {
+     "title": "Meet Skydive, OpenAI",
+     "url": "https://openai.com/index/meet-skydive/"
+    },
+    {
+     "title": "OpenAI's Skydive offers high-speed voice-controlled computer use, TechCrunch",
+     "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-openai-skydive-voice-computer-control",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "OpenAI veröffentlicht Skydive, eine Sprach- und Texteingabe-Steuerung des Mac",
+     "text": "Am 14. Dezember 2026 begann OpenAI, Skydive in der ChatGPT-Desktop-App für macOS auszurollen. Ein Nutzer tippt oder spricht, und das Modell beobachtet den Bildschirm und klickt und tippt in den Apps des Nutzers. OpenAI sagt, es antworte 17- bis 26-mal schneller als die bisherige Computernutzung und prüfe die Aktionen des Modells in Echtzeit mit einer Sonde auf dessen internen Aktivierungen; TechCrunch merkt an, dass diese Angaben von OpenAI stammen und nicht unabhängig getestet wurden."
+    },
+    "fr": {
+     "headline": "OpenAI lance Skydive, une commande du Mac par la voix ou au clavier",
+     "text": "Le 14 décembre 2026, OpenAI a commencé à déployer Skydive dans l'application de bureau ChatGPT pour macOS. L'utilisateur écrit ou parle, et le modèle observe l'écran, clique et saisit du texte dans les applications de l'utilisateur. OpenAI affirme qu'il répond 17 à 26 fois plus vite que son utilisation d'ordinateur actuelle et contrôle en temps réel les actions du modèle grâce à une sonde sur ses activations internes ; TechCrunch note que ces affirmations viennent d'OpenAI et n'ont pas été testées de façon indépendante."
+    },
+    "zh": {
+     "headline": "OpenAI发布Skydive，可用语音和文字控制Mac",
+     "text": "2026年12月14日，OpenAI开始在macOS版ChatGPT桌面应用中推出Skydive。用户输入文字或说话，模型会观察屏幕，并在用户的应用中点击和输入。OpenAI称其响应速度比现有的计算机使用功能快17至26倍，并通过对模型内部激活的探针实时检查模型的操作；TechCrunch指出，这些说法来自OpenAI，未经独立测试。"
+    }
+   }
   }
  ]
 }
