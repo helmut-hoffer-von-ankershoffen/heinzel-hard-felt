@@ -266,7 +266,9 @@
 </section>
   <section class="meter-box" aria-labelledby="meter-faster-than-the-check">
   <h2 class="frame-head" id="meter-faster-than-the-check">用了多少</h2>
-  <p class="meter-none">尚未计数：计数会随之后的发布到来。</p>
+  <div class="table-wrap"><table class="scores-table meter-table"><thead><tr><th>阶段</th>
+<th>模型</th><th class="num">Token</th><th class="num">缓存读取</th>
+<th class="num">轮数</th></tr></thead><tbody><tr><th scope="row">写作</th><td class="model-ids"><span class="model-id">claude-fable-5-2</span></td><td class="num">347,490</td><td class="num">16,523,103</td><td class="num"></td></tr><tr><th scope="row">评审</th><td class="model-ids"><span class="model-id">claude-fable-5-2</span>, <span class="model-id">claude-haiku-5-5</span>, <span class="model-id">claude-opus-5-5</span>, <span class="model-id">claude-sonnet-5-5</span></td><td class="num">2,570,296</td><td class="num">44,558,421</td><td class="num">13</td></tr><tr><th scope="row">编辑部核查</th><td class="model-ids"><span class="model-id">claude-opus-5-5</span></td><td class="num">147,664</td><td class="num">2,862,731</td><td class="num"></td></tr><tr><th scope="row">翻译</th><td class="model-ids"><span class="model-id">claude-opus-5-5</span>, <span class="model-id">claude-sonnet-5-5</span></td><td class="num">69,075</td><td class="num">2,166,481</td><td class="num"></td></tr><tr><th scope="row">发布</th><td class="model-ids"><span class="model-id">claude-opus-5-5</span>, <span class="model-id">claude-sonnet-5-5</span></td><td class="num">369,082</td><td class="num">10,530,848</td><td class="num"></td></tr><tr class="total"><th scope="row">合计</th><td></td><td class="num">3,503,607</td><td class="num">76,641,584</td><td></td></tr></tbody></table></div><p class="smallprint">Token：输入、输出和缓存写入；缓存读取单列。根据运行记录实测，从不估算。</p>
   <p class="read-on"><a href="/zh/the-meter/">计数器</a></p>
 </section>
   <p class="newsletter-line"><span>每晚的文章，发到你的邮箱：</span> <a href="https://hardfelt.substack.com/subscribe" rel="noopener">在 Substack 订阅 ↗</a></p>

@@ -29,7 +29,16 @@ if TYPE_CHECKING:
     from collections.abc import Callable
     from pathlib import Path
 
-RUNS = ("evening-desk", "morning-press", "weekly-events", "self-improvement", "retrospective", "watchdog")
+RUNS = (
+    "evening-desk",
+    "morning-press",
+    "weekly-events",
+    "self-improvement",
+    "retrospective",
+    "watchdog",
+    "series-desk",
+    "etsy-listing-desk",
+)
 PHASES = (
     "research",
     "timeline",

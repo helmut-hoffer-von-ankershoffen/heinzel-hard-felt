@@ -175,7 +175,7 @@ from `data/usage.yaml`, which the evening desk and the morning press write with 
              "cache_read_tokens": 0, "cache_write_tokens": 0, "rounds": 3, "judge": "precision"}]}
 ```
 
-`run`: `evening-desk`, `morning-press`, `weekly-events`, `self-improvement`, `retrospective`, `watchdog`, or null
+`run`: `evening-desk`, `morning-press`, `weekly-events`, `self-improvement`, `retrospective`, `watchdog`, `series-desk`, `etsy-listing-desk`, or null
 only on an entry that was not measured. `phase`: `research`, `timeline`, `worry-or-sweep`, `writing`, `judging`,
 `desk`, `translation`, `letters`, `publishing`, `improvement`, `retrospective`, `watchdog`. `rounds` and `judge`
 (`precision` or `recall`) on judging phases only. `recorded: false` with empty `phases` is shown as not recorded,
