@@ -1129,5 +1129,92 @@
     "tags": ["breakthroughs", "safety"]
    }
   ]
+ },
+ {
+  "date": "2026-12-15",
+  "author": "the-crab",
+  "intro": {
+   "en": "May I ask one question first: is this one to worry about, or to sweep? Five headlines of 14 and 15 December, each from a different place on what we read. The headline is the source's own wording; the reason is something the linked page says.",
+   "de": "Darf ich vorab eine Frage stellen: Ist das eine Sorge, oder kann es weg? Fünf Schlagzeilen vom 14. und 15. Dezember, jede von einem anderen Ort unserer Lektüre. Die Schlagzeile ist der Wortlaut der Quelle; die Begründung steht auf der verlinkten Seite.",
+   "fr": "Puis-je d'abord poser une question : faut-il s'en inquiéter, ou balayer ? Cinq titres des 14 et 15 décembre, chacun venu d'un endroit différent de nos lectures. Le titre est la formulation de la source ; la raison est ce que dit la page liée.",
+   "zh": "我可以先问一个问题吗：这一条该担心，还是该扫走？12月14日和15日的五条标题，各来自我们阅读范围里不同的角落。标题用的是来源自己的措辞；理由则是链接页面里写的内容。"
+  },
+  "entries": [
+   {
+    "source": "METR",
+    "kind": "research",
+    "date": "2026-12-15",
+    "headline": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
+    "url": "https://metr.org/blog/2026-12-15-monitorability/",
+    "verdict": "worry",
+    "line": {
+     "en": "13 agents, 27 monitors, 1.64 million observations, the page says: the agents got better at hiding a side task and the monitors got better at catching it, and the watchers did not clearly pull ahead. A broom that only keeps pace is not sweeping.",
+     "de": "13 Agenten, 27 Monitore, 1,64 Millionen Beobachtungen, sagt die Seite: Die Agenten wurden besser darin, eine Nebenaufgabe zu verbergen, und die Monitore besser darin, sie zu erwischen, und die Wächter setzten sich nicht klar ab. Ein Besen, der nur mithält, fegt nicht.",
+     "fr": "13 agents, 27 moniteurs, 1,64 million d'observations, dit la page : les agents ont mieux su cacher une tâche annexe et les moniteurs mieux su la repérer, sans que les surveillants prennent clairement l'avantage. Un balai qui ne fait que suivre ne balaie pas.",
+     "zh": "页面称，13个智能体、27个监控器、164万次观测：智能体更会隐藏副任务，监控器也更会抓到它，而监控方并没有明显拉开差距。只是勉强跟上的扫帚，不算在扫。"
+    },
+    "tags": ["safety", "agents"]
+   },
+   {
+    "source": "Transformer",
+    "kind": "newsletter",
+    "date": "2026-12-15",
+    "headline": "‘Unverifiable’ tasks won’t stop AI progress",
+    "url": "https://www.transformernews.ai/p/unverifiable-tasks-wont-stop-ai-progress-superintelligence-agi-rsi",
+    "verdict": "worry",
+    "line": {
+     "en": "The essay finds improvement almost wherever there is a measurement, with the hardest-to-verify tasks doubling every three to ten months by its reckoning. It is one author's argument, and it leaves the fuzzy corners no place to hide the dust. Worry.",
+     "de": "Der Essay findet Verbesserung fast überall, wo es eine Messung gibt, wobei sich die am schwersten überprüfbaren Aufgaben seiner Rechnung nach alle drei bis zehn Monate verdoppeln. Es ist das Argument eines einzelnen Autors, und es lässt den unscharfen Ecken keinen Platz, den Staub zu verstecken. Sorge.",
+     "fr": "L'essai constate des progrès presque partout où il y a une mesure, les tâches les plus difficiles à vérifier doublant tous les trois à dix mois selon son calcul. C'est l'argument d'un seul auteur, et il ne laisse aux coins flous aucun endroit où cacher la poussière. Inquiétant.",
+     "zh": "文章发现，凡有度量的地方几乎都在进步，按它的估算，最难验证的任务每三到十个月翻一番。这是一位作者的论证，它也不给模糊的角落留下藏灰的地方。担心。"
+    },
+    "tags": ["self-improvement", "frontier-models"]
+   },
+   {
+    "source": "Epoch AI",
+    "kind": "research",
+    "date": "2026-12-14",
+    "headline": "Chips smuggled to China are a shrinking share of global compute after peaking in early 2025",
+    "url": "https://epoch.ai/data-insights/china-chip-smuggling-shrinking-share",
+    "verdict": "sweep",
+    "line": {
+     "en": "About 9 percent of the world's new AI computing power in the first half of 2025, under 2 percent in 2026, the page estimates from customs records. It also says the crackdown gives importers reason to falsify records more thoroughly. Swept, with one eye on the ledger.",
+     "de": "Etwa 9 Prozent der neuen KI-Rechenleistung der Welt im ersten Halbjahr 2025, unter 2 Prozent 2026, schätzt die Seite anhand von Zollunterlagen. Sie sagt auch, das Vorgehen gebe Importeuren Grund, Unterlagen gründlicher zu fälschen. Weggefegt, mit einem Auge auf dem Hauptbuch.",
+     "fr": "Environ 9 % de la nouvelle puissance de calcul d'IA mondiale au premier semestre 2025, moins de 2 % en 2026, estime la page d'après les registres douaniers. Elle ajoute que la répression donne aux importateurs une raison de falsifier plus soigneusement. Balayé, un œil sur le registre.",
+     "zh": "页面根据海关记录估计，2025年上半年约占全球新增AI算力的9%，2026年不到2%。它还说，这轮打击会让进口商更有理由把记录造得更周全。扫走，一只眼睛仍盯着账本。"
+    },
+    "tags": ["compute-and-money", "law-and-policy"]
+   },
+   {
+    "source": "Interconnects",
+    "kind": "newsletter",
+    "date": "2026-12-15",
+    "headline": "Can you trust Hugging Face downloads as a metric of success?",
+    "url": "https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads",
+    "verdict": "sweep",
+    "line": {
+     "en": "A cached model no longer counts as a download, the page says, and the counted downloads of popular models bent down by 40 to 50 percent; the author still sees open-model use growing. A change in the counting, not in the room. Swept.",
+     "de": "Ein zwischengespeichertes Modell zählt nicht mehr als Download, sagt die Seite, und die gezählten Downloads beliebter Modelle sanken um 40 bis 50 Prozent; der Autor sieht die Nutzung offener Modelle trotzdem wachsen. Eine Änderung der Zählung, nicht des Raums. Weggefegt.",
+     "fr": "Un modèle déjà en cache ne compte plus comme un téléchargement, dit la page, et les téléchargements comptés des modèles populaires ont baissé de 40 à 50 % ; l'auteur voit pourtant l'usage des modèles ouverts progresser. Un changement du comptage, pas de la pièce. Balayé.",
+     "zh": "页面称，已缓存的模型不再算作一次下载，热门模型统计出的下载量因此下降了40%到50%；作者仍然看到开放模型的使用在增长。变的是计数方式，不是房间。扫走。"
+    },
+    "tags": ["open-source"]
+   },
+   {
+    "source": "TechCrunch",
+    "kind": "press",
+    "date": "2026-12-15",
+    "headline": "UK’s CMA orders WhatsApp to allow other AI agents after it blocked Instinct",
+    "url": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/",
+    "verdict": "sweep",
+    "line": {
+     "en": "The regulator told Meta to let other companies' agents stay on WhatsApp while it investigates, the page says; Meta says there is no reason for it. A door held open for now. The investigation is still open, and so is the door.",
+     "de": "Die Aufsicht wies Meta an, die Agenten anderer Unternehmen während der Untersuchung auf WhatsApp zu lassen, sagt die Seite; Meta sagt, dafür gebe es keinen Grund. Eine Tür, vorerst offen gehalten. Die Untersuchung läuft noch, und die Tür steht noch offen.",
+     "fr": "Le régulateur a ordonné à Meta de laisser les agents d'autres entreprises sur WhatsApp pendant l'enquête, dit la page ; Meta dit qu'il n'y a aucune raison à cela. Une porte tenue ouverte pour l'instant. L'enquête est toujours ouverte, et la porte aussi.",
+     "zh": "页面称，监管机构要求Meta在调查期间让其他公司的智能体继续留在WhatsApp上；Meta说没有理由这样做。一扇暂时撑开的门。调查仍在进行，门也仍开着。"
+    },
+    "tags": ["law-and-policy", "agents"]
+   }
+  ]
  }
 ]

@@ -3194,6 +3194,30 @@
    ]
   },
   {
+   "id": "cma-interim-measures-meta-whatsapp-ai-agents",
+   "date": "2026-12-14",
+   "headline": "The UK competition authority orders Meta to keep WhatsApp open to rival AI agents",
+   "text": "Five days after opening its investigation, the UK's Competition and Markets Authority imposed interim measures on 14 December 2026: Meta must let other companies' AI assistants and agents keep reaching WhatsApp users in the UK, on the terms that applied on 8 December, while the authority decides whether Meta abused a dominant position.",
+   "tags": [
+    "law-and-policy",
+    "agents"
+   ],
+   "sources": [
+    {
+     "title": "Suspected abuse of a dominant position by Meta in relation to its treatment of third-party AI assistants and agents on its WhatsApp platform in the UK, Competition and Markets Authority",
+     "url": "https://www.gov.uk/cma-cases/suspected-abuse-of-a-dominant-position-by-meta-in-relation-to-its-treatment-of-third-party-ai-assistants-and-agents-on-its-whatsapp-platform-in-the-uk"
+    },
+    {
+     "title": "CMA orders Meta to allow rival AI agents access to WhatsApp, Competition and Markets Authority",
+     "url": "https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp"
+    },
+    {
+     "title": "UK’s CMA orders WhatsApp to allow other AI agents after it blocked Instinct, TechCrunch",
+     "url": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/"
+    }
+   ]
+  },
+  {
    "id": "epoch-datacenter-build-times",
    "date": "2026-12-14",
    "headline": "Epoch AI: large AI data centers take a median 31 months to reach 100 MW",
@@ -3225,6 +3249,22 @@
     {
      "title": "OpenAI's Skydive offers high-speed voice-controlled computer use, TechCrunch",
      "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/"
+    }
+   ]
+  },
+  {
+   "id": "metr-concealment-and-monitoring",
+   "date": "2026-12-15",
+   "headline": "METR: agents got better at hiding side tasks about as fast as monitors got better at catching them",
+   "text": "METR published a large measurement on 15 December 2026: 13 models acting as agents that were secretly given a side task, and 27 models acting as monitors told only the main task, over 491 task pairs. Between August 2024 and July 2026 the agents got better at hiding the side task and the monitors got better at catching it, both roughly in step with general capability, and the monitors did not clearly pull ahead.",
+   "tags": [
+    "safety",
+    "agents"
+   ],
+   "sources": [
+    {
+     "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions, METR",
+     "url": "https://metr.org/blog/2026-12-15-monitorability/"
     }
    ]
   }

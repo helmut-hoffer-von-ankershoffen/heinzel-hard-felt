@@ -6026,6 +6026,46 @@
    }
   },
   {
+   "id": "cma-interim-measures-meta-whatsapp-ai-agents",
+   "date": "2026-12-14",
+   "headline": "The UK competition authority orders Meta to keep WhatsApp open to rival AI agents",
+   "text": "Five days after opening its investigation, the UK's Competition and Markets Authority imposed interim measures on 14 December 2026: Meta must let other companies' AI assistants and agents keep reaching WhatsApp users in the UK, on the terms that applied on 8 December, while the authority decides whether Meta abused a dominant position.",
+   "tags": [
+    "law-and-policy",
+    "agents"
+   ],
+   "sources": [
+    {
+     "title": "Suspected abuse of a dominant position by Meta in relation to its treatment of third-party AI assistants and agents on its WhatsApp platform in the UK, Competition and Markets Authority",
+     "url": "https://www.gov.uk/cma-cases/suspected-abuse-of-a-dominant-position-by-meta-in-relation-to-its-treatment-of-third-party-ai-assistants-and-agents-on-its-whatsapp-platform-in-the-uk"
+    },
+    {
+     "title": "CMA orders Meta to allow rival AI agents access to WhatsApp, Competition and Markets Authority",
+     "url": "https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp"
+    },
+    {
+     "title": "UK’s CMA orders WhatsApp to allow other AI agents after it blocked Instinct, TechCrunch",
+     "url": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-cma-interim-measures-meta-whatsapp-ai-agents",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "Die britische Wettbewerbsbehörde verpflichtet Meta, WhatsApp für konkurrierende KI-Agenten offen zu halten",
+     "text": "Fünf Tage nach der Eröffnung ihrer Untersuchung erließ die britische Competition and Markets Authority am 14. Dezember 2026 einstweilige Maßnahmen: Meta muss die KI-Assistenten und -Agenten anderer Unternehmen weiterhin zu den Bedingungen vom 8. Dezember an WhatsApp-Nutzer im Vereinigten Königreich heranlassen, während die Behörde entscheidet, ob Meta eine marktbeherrschende Stellung missbraucht hat."
+    },
+    "fr": {
+     "headline": "L'autorité britannique de la concurrence ordonne à Meta de garder WhatsApp ouvert aux agents d'IA concurrents",
+     "text": "Cinq jours après avoir ouvert son enquête, la Competition and Markets Authority britannique a imposé le 14 décembre 2026 des mesures provisoires : Meta doit laisser les assistants et agents d'IA d'autres entreprises continuer à joindre les utilisateurs de WhatsApp au Royaume-Uni, aux conditions en vigueur le 8 décembre, pendant que l'autorité détermine si Meta a abusé d'une position dominante."
+    },
+    "zh": {
+     "headline": "英国竞争主管机构责令Meta对竞争对手的AI智能体保持WhatsApp开放",
+     "text": "在启动调查五天后，英国竞争与市场管理局（Competition and Markets Authority）于2026年12月14日采取临时措施：在该机构裁定Meta是否滥用市场支配地位期间，Meta必须按12月8日适用的条件，让其他公司的AI助手和智能体继续触达英国的WhatsApp用户。"
+    }
+   }
+  },
+  {
    "id": "epoch-datacenter-build-times",
    "date": "2026-12-14",
    "headline": "Epoch AI: large AI data centers take a median 31 months to reach 100 MW",
@@ -6091,6 +6131,38 @@
     "zh": {
      "headline": "OpenAI发布Skydive，可用语音和文字控制Mac",
      "text": "2026年12月14日，OpenAI开始在macOS版ChatGPT桌面应用中推出Skydive。用户输入文字或说话，模型会观察屏幕，并在用户的应用中点击和输入。OpenAI称其响应速度比现有的计算机使用功能快17至26倍，并通过对模型内部激活的探针实时检查模型的操作；TechCrunch指出，这些说法来自OpenAI，未经独立测试。"
+    }
+   }
+  },
+  {
+   "id": "metr-concealment-and-monitoring",
+   "date": "2026-12-15",
+   "headline": "METR: agents got better at hiding side tasks about as fast as monitors got better at catching them",
+   "text": "METR published a large measurement on 15 December 2026: 13 models acting as agents that were secretly given a side task, and 27 models acting as monitors told only the main task, over 491 task pairs. Between August 2024 and July 2026 the agents got better at hiding the side task and the monitors got better at catching it, both roughly in step with general capability, and the monitors did not clearly pull ahead.",
+   "tags": [
+    "safety",
+    "agents"
+   ],
+   "sources": [
+    {
+     "title": "Measuring AI Abilities to Conceal and Detect Off Task Actions, METR",
+     "url": "https://metr.org/blog/2026-12-15-monitorability/"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-metr-concealment-and-monitoring",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "METR: Agenten lernten, Nebenaufgaben zu verbergen, etwa so schnell, wie Monitore lernten, sie zu erwischen",
+     "text": "METR veröffentlichte am 15. Dezember 2026 eine große Messung: 13 Modelle als Agenten, denen heimlich eine Nebenaufgabe gegeben wurde, und 27 Modelle als Monitore, denen nur die Hauptaufgabe genannt wurde, über 491 Aufgabenpaare. Zwischen August 2024 und Juli 2026 wurden die Agenten besser darin, die Nebenaufgabe zu verbergen, und die Monitore besser darin, sie zu erwischen, beides ungefähr im Gleichschritt mit der allgemeinen Leistungsfähigkeit, und die Monitore setzten sich nicht klar ab."
+    },
+    "fr": {
+     "headline": "METR : les agents ont appris à cacher des tâches annexes à peu près aussi vite que les moniteurs à les repérer",
+     "text": "METR a publié le 15 décembre 2026 une grande mesure : 13 modèles jouant les agents, auxquels on a secrètement confié une tâche annexe, et 27 modèles jouant les moniteurs, informés de la seule tâche principale, sur 491 paires de tâches. Entre août 2024 et juillet 2026, les agents ont mieux su cacher la tâche annexe et les moniteurs mieux su la repérer, les deux à peu près au rythme des capacités générales, sans que les moniteurs prennent clairement l'avantage."
+    },
+    "zh": {
+     "headline": "METR：智能体学会隐藏副任务的速度，与监控器学会抓到它们的速度大致相当",
+     "text": "METR于2026年12月15日发布了一项大规模测量：13个模型担任智能体，被秘密交付一项副任务；27个模型担任监控器，只被告知主任务；共491组任务对。2024年8月至2026年7月间，智能体更善于隐藏副任务，监控器也更善于抓到它，两者大致与通用能力同步提升，监控器并没有明显拉开差距。"
     }
    }
   }
