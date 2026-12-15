@@ -28,7 +28,7 @@
       .then(function (r) { return r.ok ? r.blob() : null; })
       .then(function (b) {
         if (!b) { delete files[src]; return; }
-        var name = src.split("/").pop().replace(/-[0-9a-f]{8}(\.\w+)$/, "$1");
+        var name = src.split(/[?#]/)[0].split("/").pop().replace(/-[0-9a-f]{8}(\.\w+)$/, "$1"); // no ?v= cache mark in the name
         files[src] = new File([b], name, { type: b.type || "image/jpeg" });
       })
       .catch(function () { delete files[src]; });
