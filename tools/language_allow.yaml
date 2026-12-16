@@ -171,6 +171,14 @@
   {
    "selector": "text.sc-label",
    "reason": "months on the small chart: initials in three languages, numerals in Chinese"
+  },
+  {
+   "selector": "span.tt-head",
+   "reason": "a timeline entry's headline on the front page's timeline teaser: 1 billion is 10 亿 in Chinese"
+  },
+  {
+   "selector": "a.wos-headline",
+   "reason": "an outside headline of p(doom), translated: 1 billion is 10 亿 in Chinese"
   }
  ]
 }

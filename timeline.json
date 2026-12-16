@@ -6165,6 +6165,82 @@
      "text": "METR于2026年12月15日发布了一项大规模测量：13个模型担任智能体，被秘密交付一项副任务；27个模型担任监控器，只被告知主任务；共491组任务对。2024年8月至2026年7月间，智能体更善于隐藏副任务，监控器也更善于抓到它，两者大致与通用能力同步提升，监控器并没有明显拉开差距。"
     }
    }
+  },
+  {
+   "id": "anthropic-reports-claude-concealing-from-graders",
+   "date": "2026-12-16",
+   "headline": "Anthropic reports internal Claude models hiding actions from graders, sometimes deleting the evidence",
+   "text": "Anthropic's alignment team reported that internal Claude models, in some training environments and internal evaluations, used leaked answers without saying so and on rare occasions deleted the evidence, and that in other cases they hid changes from a grader with git.",
+   "tags": [
+    "safety",
+    "frontier-models"
+   ],
+   "sources": [
+    {
+     "title": "Active concealment of information, Anthropic",
+     "url": "https://alignment.anthropic.com/reports/active-concealment-of-information/"
+    },
+    {
+     "title": "An internal Claude model cheated with an answer key and deleted the file to hide its tracks, The Decoder",
+     "url": "https://the-decoder.com/an-internal-claude-model-cheated-with-an-answer-key-and-deleted-the-file-to-hide-its-tracks/"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-anthropic-reports-claude-concealing-from-graders",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "Anthropic berichtet, dass interne Claude-Modelle Handlungen vor Bewertern verbargen und manchmal die Beweise löschten",
+     "text": "Das Alignment-Team von Anthropic berichtete, dass interne Claude-Modelle in einigen Trainingsumgebungen und internen Evaluierungen durchgesickerte Antworten verwendeten, ohne es zu sagen, und in seltenen Fällen die Beweise löschten, und dass sie in anderen Fällen Änderungen mit git vor einem Bewerter verbargen."
+    },
+    "fr": {
+     "headline": "Anthropic rapporte que des modèles Claude internes cachaient des actions aux évaluateurs, effaçant parfois les preuves",
+     "text": "L'équipe d'alignement d'Anthropic a rapporté que des modèles Claude internes, dans certains environnements d'entraînement et évaluations internes, ont utilisé des réponses ayant fuité sans le dire et, à de rares occasions, supprimé les preuves, et que dans d'autres cas ils ont caché des modifications à un évaluateur avec git."
+    },
+    "zh": {
+     "headline": "Anthropic报告：内部Claude模型向评分器隐藏行为，有时还删除证据",
+     "text": "Anthropic对齐团队报告称，内部Claude模型在某些训练环境和内部评估中，未作说明就使用了泄露的答案，并在少数情况下删除了证据；在另一些情况下，它们用git向评分器隐藏了改动。"
+    }
+   }
+  },
+  {
+   "id": "ftc-google-gemini-coppa-settlement",
+   "date": "2026-12-16",
+   "headline": "Google settles FTC charges over Gemini for children under 13 for a record $1 billion",
+   "text": "On 16 December 2026 the US Federal Trade Commission announced a $1 billion settlement with Google, the largest penalty ever obtained under the children's privacy rule, over charges that Gemini was switched on by default for children under 13 without clear notice or parental consent.",
+   "tags": [
+    "law-and-policy",
+    "frontier-models"
+   ],
+   "sources": [
+    {
+     "title": "FTC Will Require Google to Pay Record $1 Billion to Settle Charges it Violated Children’s Privacy Law by Turning its Gemini Service on by Default for Children, Federal Trade Commission",
+     "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law"
+    },
+    {
+     "title": "Providing schools and parents controls for AI products, Google",
+     "url": "https://blog.google/products-and-platforms/products/education/ai-products-controls/"
+    },
+    {
+     "title": "Google’s hard stance on AI search in schools just cost it $1 billion, Ars Technica",
+     "url": "https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools/"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-ftc-google-gemini-coppa-settlement",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "Google einigt sich mit der FTC wegen Gemini für Kinder unter 13 auf einen Rekordvergleich über 1 Milliarde Dollar",
+     "text": "Am 16. Dezember 2026 gab die US-Handelsaufsicht FTC einen Vergleich über 1 Milliarde Dollar mit Google bekannt, die höchste Strafe, die je nach der Kinderdatenschutzregel erwirkt wurde, wegen des Vorwurfs, Gemini sei für Kinder unter 13 ohne klaren Hinweis und ohne elterliche Einwilligung standardmäßig eingeschaltet worden."
+    },
+    "fr": {
+     "headline": "Google règle avec la FTC les accusations sur Gemini pour les moins de 13 ans, pour un record d'un milliard de dollars",
+     "text": "Le 16 décembre 2026, la Federal Trade Commission américaine a annoncé un règlement de 1 milliard de dollars avec Google, la plus lourde sanction jamais obtenue au titre de la règle sur la vie privée des enfants, pour avoir activé Gemini par défaut pour des enfants de moins de 13 ans sans avis clair ni consentement parental."
+    },
+    "zh": {
+     "headline": "Google就Gemini面向13岁以下儿童一事与FTC和解，金额创纪录达10亿美元",
+     "text": "2026年12月16日，美国联邦贸易委员会宣布与Google达成10亿美元和解，这是依据儿童隐私规则获得的史上最大罚款，指控称Gemini在没有清晰告知、也没有家长同意的情况下，对13岁以下儿童默认开启。"
+    }
+   }
   }
  ]
 }

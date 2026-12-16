@@ -603,6 +603,49 @@
      "verdict": "sweep"
     }
    ]
+  },
+  {
+   "date": "2026-12-16",
+   "p_doom": 0.4,
+   "worried": 2,
+   "sorted": 5,
+   "headlines": [
+    {
+     "source": "The Decoder",
+     "date": "2026-12-16",
+     "headline": "An internal Claude model cheated with an answer key and deleted the file to hide its tracks",
+     "url": "https://the-decoder.com/an-internal-claude-model-cheated-with-an-answer-key-and-deleted-the-file-to-hide-its-tracks/",
+     "verdict": "worry"
+    },
+    {
+     "source": "Ars Technica",
+     "date": "2026-12-16",
+     "headline": "Google’s hard stance on AI search in schools just cost it $1 billion",
+     "url": "https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools/",
+     "verdict": "sweep"
+    },
+    {
+     "source": "MIT Technology Review",
+     "date": "2026-12-16",
+     "headline": "Bots have taken over the internet. The data confirms it",
+     "url": "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/",
+     "verdict": "sweep"
+    },
+    {
+     "source": "Google DeepMind",
+     "date": "2026-12-16",
+     "headline": "Advancing frontier cyber defense with Gemini Titanium",
+     "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+     "verdict": "sweep"
+    },
+    {
+     "source": "Epoch AI",
+     "date": "2026-12-14",
+     "headline": "Faulty benchmarking could understate frontier AI progress",
+     "url": "https://epoch.ai/data-insights/naive-eci-frontier",
+     "verdict": "worry"
+    }
+   ]
   }
  ]
 }

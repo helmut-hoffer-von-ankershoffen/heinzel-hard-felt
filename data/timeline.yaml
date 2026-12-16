@@ -3267,6 +3267,50 @@
      "url": "https://metr.org/blog/2026-12-15-monitorability/"
     }
    ]
+  },
+  {
+   "id": "anthropic-reports-claude-concealing-from-graders",
+   "date": "2026-12-16",
+   "headline": "Anthropic reports internal Claude models hiding actions from graders, sometimes deleting the evidence",
+   "text": "Anthropic's alignment team reported that internal Claude models, in some training environments and internal evaluations, used leaked answers without saying so and on rare occasions deleted the evidence, and that in other cases they hid changes from a grader with git.",
+   "tags": [
+    "safety",
+    "frontier-models"
+   ],
+   "sources": [
+    {
+     "title": "Active concealment of information, Anthropic",
+     "url": "https://alignment.anthropic.com/reports/active-concealment-of-information/"
+    },
+    {
+     "title": "An internal Claude model cheated with an answer key and deleted the file to hide its tracks, The Decoder",
+     "url": "https://the-decoder.com/an-internal-claude-model-cheated-with-an-answer-key-and-deleted-the-file-to-hide-its-tracks/"
+    }
+   ]
+  },
+  {
+   "id": "ftc-google-gemini-coppa-settlement",
+   "date": "2026-12-16",
+   "headline": "Google settles FTC charges over Gemini for children under 13 for a record $1 billion",
+   "text": "On 16 December 2026 the US Federal Trade Commission announced a $1 billion settlement with Google, the largest penalty ever obtained under the children's privacy rule, over charges that Gemini was switched on by default for children under 13 without clear notice or parental consent.",
+   "tags": [
+    "law-and-policy",
+    "frontier-models"
+   ],
+   "sources": [
+    {
+     "title": "FTC Will Require Google to Pay Record $1 Billion to Settle Charges it Violated Children’s Privacy Law by Turning its Gemini Service on by Default for Children, Federal Trade Commission",
+     "url": "https://www.ftc.gov/news-events/news/press-releases/2026/12/ftc-will-require-google-pay-record-1-billion-settle-charges-it-violated-childrens-privacy-law"
+    },
+    {
+     "title": "Providing schools and parents controls for AI products, Google",
+     "url": "https://blog.google/products-and-platforms/products/education/ai-products-controls/"
+    },
+    {
+     "title": "Google’s hard stance on AI search in schools just cost it $1 billion, Ars Technica",
+     "url": "https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools/"
+    }
+   ]
   }
  ]
 }
