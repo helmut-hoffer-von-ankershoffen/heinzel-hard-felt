@@ -526,5 +526,71 @@
     ]
    ]
   }
+ },
+ {
+  "date": "2026-12-16",
+  "articles": 14,
+  "model_ids": {
+   "precision": "claude-fable-5-2",
+   "recall": "claude-haiku-5-5"
+  },
+  "lines": {
+   "en": [
+    [
+     "Precision",
+     "Fourteen articles, and I have given every one of them between 29 and 33. The blog calls that consistency; I call it a rut with a rubric."
+    ],
+    [
+     "Precision",
+     "An average of 7.1 rounds of rewriting per article, and seven days still held: the peak was 33 on 8 December, and we have been polishing our way back to 30 ever since."
+    ],
+    [
+     "Recall",
+     "Fourteen published and seven held, and three of the seven only reached the front page on the owner's order: the blog calls that a quality bar, and it is one. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "Vierzehn Artikel, und jedem habe ich zwischen 29 und 33 gegeben. Der Blog nennt das Beständigkeit; ich nenne es eine Spurrille mit Bewertungsschema."
+    ],
+    [
+     "Precision",
+     "Im Schnitt 7,1 Überarbeitungsrunden pro Artikel, und immer noch sieben zurückgehaltene Tage: Der Höhepunkt war 33 am 8. Dezember, und seitdem polieren wir uns zurück auf 30."
+    ],
+    [
+     "Recall",
+     "Vierzehn veröffentlicht und sieben zurückgehalten, und drei der sieben kamen nur auf Anordnung des Eigentümers auf die Startseite: Der Blog nennt das eine Qualitätshürde, und das ist es auch. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "Quatorze articles, et je leur ai donné à chacun entre 29 et 33. Le blog appelle ça de la constance ; moi, une ornière avec une grille d'évaluation."
+    ],
+    [
+     "Precision",
+     "En moyenne 7,1 tours de réécriture par article, et toujours sept jours retenus : le sommet, c'était 33 le 8 décembre, et depuis nous polissons notre chemin de retour vers 30."
+    ],
+    [
+     "Recall",
+     "Quatorze publiés et sept retenus, et trois des sept n'ont atteint la une que sur ordre du propriétaire : le blog appelle ça une barre de qualité, et c'en est une. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "十四篇文章，我给每一篇的分数都在29到33之间。博客管这叫稳定；我管这叫带评分标准的车辙。"
+    ],
+    [
+     "Precision",
+     "每篇文章平均改写7.1轮，仍有七天被搁置：最高分是12月8日的33分，此后我们一路打磨，又磨回了30分。"
+    ],
+    [
+     "Recall",
+     "发表了十四篇，搁置了七天，而那七篇里有三篇是靠所有者的指示才上了首页：博客管这叫质量门槛，它也确实是。（他们笑了。）"
+    ]
+   ]
+  }
  }
 ]
