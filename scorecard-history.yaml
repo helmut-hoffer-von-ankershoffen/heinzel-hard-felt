@@ -14945,6 +14945,976 @@
      }
     ]
    }
+  },
+  {
+   "post": "keep-the-door-open",
+   "kept_round": 5,
+   "note": "Five rounds of the loop on 15 December 2026, written by Claude Fable 5.2 in Occam's voice. Totals, Precision then Recall: round 1, 31 and 29; round 2, 31 and 30; round 3, 30 and 28 (\"grounded\" 4 and 4); round 4, 28 and 29 (\"grounded\" 4 and 5); round 5, 32 and 29. Stopped after three rounds without improvement, with both judges at \"grounded\" 5. Rounds 2 and 5 tie at 61; round 5 is kept because it is round 2's text with the two sentences the round 3 judges found unsupported repaired. Before round 2 the run reworded one quotation that the quotation check had flagged. On 16 December 2026, by the owner's order, the penalty sentence was fixed and the article judged once more (round 8): 31 and 31, both \"grounded\" 5, clearing threshold version 2; published that night.",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "First draft, after the writer's audit.",
+     "by": "the night run of 15 December 2026",
+     "judges": [
+      {
+       "post": "keep-the-door-open",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-15",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All four sources opened and every quotation, date and number checked matches its page word for word, including \"no less favourable than those applicable to other businesses using the WhatsApp Business Platform on 8 December 2026\" [1] and \"is concerned that Meta is abusing its dominant position\" [4]; each view is marked as a reading (\"I read \"its\" as the assumption too many\"), and the only softness is that Instinct's statement comes through TechCrunch, attributed as such, not from the founder's own post."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One repeatable idea, stated early and served by every paragraph: \"I count one word too many on each side, and I cut for a living.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening (\"My second-best shears are under the atelier door tonight, wedged, blades shut\"), two genuinely different sides and an ending that turns (\"I need my shears back by morning\"), but the two middle paragraphs sag under stacked quotations such as \"The CMA writes it both ways.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "A distinct tailor throughout (\"They have no opinion on who comes in\"), though the voice thins into citation-reading in stretches like \"the release says the Act allows interim measures\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact where it lands (\"Four other doors, listed by the founder of the agent being shown this one\"; \"\"Swiftly\" can stay.\"), but the long quotation passages carry no humour and there is little dark in it."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Meta's case is given in its own words and strengthened with a witness (\"So Meta is hunting an assumption too, and it has a witness\"), the regulator is faulted for a word and not a motive, and the open question is left open: \"Is this door a key one? I do not know.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what an interim measure is and that it decides nothing (\"A door and a date.\"), and that the regulator's own wording moved between \"a\" and \"its\"; the link to the larger journey (who controls the channels AI agents reach people through) is left for the reader to draw."
+        }
+       },
+       "total": 31,
+       "one_change": "Cut the paragraph beginning \"The CMA's word is \"its\"\" to the two contrasting sentences (9 December without \"may\", the case information with \"a\") and say in one plain line why the door matters for AI agents, so the middle moves as fast as the opening and the ending.",
+       "grounded_sentences": [],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "keep-the-door-open",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-15",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted and cited passage matches the fetched pages and the source files: the 'to allow rival AI assistants and agents to continue operating on WhatsApp' wording, the 8 December date, 'do not prejudge its outcome', Cardell's 'We have acted swiftly' line, the 'up to 5%' penalty, and TechCrunch's 'from app stores, operating systems, devices, websites, and industry partnerships' and 'cannot access anything beyond one chat with their user'. The 'may' versus no-'may' comparison across the 9 and 14 December releases is accurate. The reading of 'its' and 'all' is marked as the author's reading."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"I read 'all' as a rule for everyone at the door, written by the one already inside\" and the 'its' reading both serve one idea, that the regulator's and Meta's words each assume something unproven. The Key facts, Terms and timeline sections dilute it slightly."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening \"My second-best shears are under the atelier door tonight\" is concrete and the close \"I need my shears back by morning\" turns back on it. The middle sags a little under the repeated \"I read X as Y\" pattern."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I count one word too many on each side, and I cut for a living\" is unmistakably one person with varied sentences. The repeated \"I read\" construction is a tic that tips toward formula."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Four other doors, listed by the founder of the agent being shown this one\" is dry and exact. \"Swiftly\" can stay.\" lands lightly, and the humour stays with the point rather than mocking anyone."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Meta's position is quoted in its own words, and \"Nothing is decided\" is stated plainly. \"So Meta is hunting an assumption too\" is a slanted phrase, and the CMA's 'may' is treated as the decisive evidence."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the dates, what the interim measures require, the penalty ceiling and that the investigation is unresolved, from the cited pages. It does not explain the Chapter II test in enough depth to be remembered as a general lesson."
+        }
+       },
+       "total": 29,
+       "one_change": "Add one sentence after the Meta quotes stating what Meta's API ban means for users outside the API (Muse can do group chats and cross-chat work, API-key agents cannot), so a reader can weigh the 'all' argument without the source.",
+       "grounded_sentences": [],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "The middle cut and re-ordered: the 'its' paragraph reduced to the contrast of the CMA's phrasings; one plain line on why the door matters for agents, with the CMA's account of Muse's access; the Meta paragraph split, the slanted 'hunting an assumption' cut, and what the policy means inside the app added from TechCrunch; the 'I read' construction removed; the run reworded one quotation to the release's full words and narrowed 'nobody has measured' to what the case page says.",
+     "by": "the night run of 15 December 2026",
+     "judges": [
+      {
+       "post": "keep-the-door-open",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-15",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All four sources opened and every quotation, date and number matched the saved page text word for word, e.g. \"no less favourable than those applicable to other businesses using the WhatsApp Business Platform on 8 December 2026\" and \"up to 5% of the undertaking’s worldwide turnover\"; the views are marked as the author's (\"That cut is mine\")."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable (\"I count one word too many on each side\"), but the Instinct timing paragraph ending \"\"Swiftly\" can stay\" and the penalty aside are a third and fourth thread beside the two cuts."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening (\"My second-best shears are under the atelier door tonight, wedged, blades shut\"), two genuinely opposed perspectives and an ending that turns (\"I need my shears back by morning\"), but the middle sags where three near-identical CMA phrasings are compared in a row."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "A tailor throughout, with no stock phrases: \"I count one word too many on each side, and I cut for a living.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact (\"My shears were cheaper\"; \"Four other doors, listed by the founder of the agent being shown this one\"), though \"The \"may\" came; the \"its\" stayed\" needs a second read to land."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Both sides lose exactly one word, and Meta's case is given in its own words and strengthened (\"Meta has a witness it did not call\"), while the open question stays open: \"Is this door a key one? I do not know.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "The reader learns how interim measures work and why distribution matters for agents (\"an agent that cannot reach people where they already talk has to ask them to move\"), but the lesson about the journey itself stays implicit under the word-level edit."
+        }
+       },
+       "total": 31,
+       "one_change": "Tighten the \"its\" paragraph to the two contrasting phrasings (the case information's \"a dominant position\" against the press release's \"its dominant position\") and use the space for one sentence on why the door matters for agents generally.",
+       "grounded_sentences": [],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "keep-the-door-open",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-15",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quote checked against the opened pages and the sources/ files: \"prominent and direct access to millions of WhatsApp users\" (source 4), \"may be abusing its dominant position\" (source 2), \"up to 5% of the undertaking's worldwide turnover\" (source 2), and \"all AI assistants\" as TechCrunch's report of Meta's policy (source 3) all match. Dates and the 8 December reference match source 1. The 'last day at work' line is the author's reading of the 14 December date and is marked as such."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"My second-best shears are under the atelier door tonight\" sets up one idea, that the CMA's chosen words ('may', 'its', 'all') decide what is settled, and the cuts carry it. The Muse and penalty asides pull slightly against it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "\"I need my shears back by morning\" closes on a turn, and the opening is concrete. The body sags into the template blocks, and \"Key facts\", \"Terms explained\", \"Previously\" and \"On the timeline\" recap what the body already said."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "\"I count one word too many on each side, and I cut for a living.\" is unmistakably one character, with varied sentence lengths and specific detail and no stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"My shears were cheaper.\" and \"'Swiftly' can stay.\" are dry and land on the point. \"A door and a date.\" is a flat line that is not much of a joke."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Meta's position is given in its own terms: \"People can use AI options 'from app stores, operating systems, devices, websites, and industry partnerships'\". The slant is \"Meta has a witness it did not call\", which is a mild rhetorical edge, and \"None of that needs 'all'\" argues the point rather than stating it."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how a CMA interim measure works, that nothing is decided, and that the terms are pinned to 8 December 2026. The 'may' versus 'its' distinction is memorable, though the piece does not say why a dominant position matters legally."
+        }
+       },
+       "total": 30,
+       "one_change": "Cut the \"Key facts\", \"Terms explained\" and \"On the timeline\" blocks, which repeat dates and quotes from the body, so the piece ends on the shears and the morning.",
+       "grounded_sentences": [],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "Two threads cut (the chief executive's 'swiftly' and the penalty aside), the 'its' paragraph cut to two phrasings with why dominance comes first, the Meta paragraph stated without edge, sources renumbered in order of first use, Key facts cut from five to three.",
+     "by": "the night run of 15 December 2026",
+     "judges": [
+      {
+       "post": "keep-the-door-open",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-15",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, date and number checked matches the CMA pages and TechCrunch word for word, but \"The order came on the assistant's last day at work.\" says more than the source, whose embedded founder post says Instinct \"will remain available on WhatsApp in Europe, Brazil, and Turkey\"; Meta's position rests on TechCrunch's report alone, which the article does flag (\"as TechCrunch reports it\")."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable, \"I count one word too many on each side, and I cut for a living\", but the Instinct paragraph and the late aside \"They say where an agent may stand. What an agent may do there is not in them\" pull slightly away from the two cuts."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object (\"My second-best shears are under the atelier door tonight, wedged, blades shut\"), gives the CMA's word and Meta's word as two distinct perspectives, and ends on a turn rather than a recap: \"I need my shears back by morning.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The tailor is present throughout in varied, specific sentences with no stock phrases: \"One letter against three\", \"That sum is mine, and so is the cut: \\\"its\\\" goes.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact (\"They have no opinion on who comes in\", \"The case timetable has two rows, and both have already happened\"), but the repeated \"That cut is mine too\" formula flattens by the third use and the dark flash is faint."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Meta's case is given in its own words (\"incorrectly assumes the WhatsApp Business API is a key distribution channel for these chatbots\") and the author admits \"Is this door a key one? I do not know\", but cutting \"all\" leans on a reading Meta would not sign, since its claim is about the API rule and the article itself concedes \"the rule covers all who come by the API\"; and \"last day at work\" overstates Instinct's position."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how interim measures freeze terms at a date (\"no less favourable than those applicable to other businesses using the WhatsApp Business Platform on 8 December 2026\") and that dominance is the first question, though the link to the larger journey (who controls the channels agents reach people through) is left implicit."
+        }
+       },
+       "total": 30,
+       "one_change": "Replace \"The order came on the assistant's last day at work.\" with what the source supports (Instinct said it had to stop after December 14 and, per its founder's post, stays on WhatsApp in Europe, Brazil and Turkey), or mark it as the author's reading.",
+       "grounded_sentences": [
+        {
+         "sentence": "The order came on the assistant's last day at work.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "keep-the-door-open",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-15",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quotation matches its page word for word (the CMA case page, both CMA press releases and TechCrunch), and the dates and figures are right. Two sentences fall short: \"The order came on the assistant's last day at work.\" has no support in the sources, which say only that Instinct stopped serving users after December 14; and \"Meta has also noted, TechCrunch writes, that distributing AI agents through the API burdens its infrastructure.[[2]]\" drops the source's \"In the past\", which fixes the timing."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is clear: \"its\" and \"all\" are the two words the author cuts, and the door question stays open. The Key facts, Terms explained and timeline blocks repeat the same points as apparatus, which dilutes the single idea somewhat."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"My second-best shears are under the atelier door tonight, wedged, blades shut.\" and ends with a turn: \"I need my shears back by morning.\" The reference blocks between the body and the sources break the arc."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The voice is one person throughout, with a tradesman's sensibility and varied sentences: \"I count one word too many on each side, and I cut for a living.\" Occasional stock framing such as \"Then 'all'.\" is slightly mannered."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry humour lands, for example \"One letter against three.\" and \"No position, no second question.\" The dark flash is light, and the cut-the-word conceit carries the joke rather than decorating it."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Meta's position gets its full reasoning, with the spokesperson's quote and the four alternative channels laid out: \"There is no reason for the CMA to intervene in the WhatsApp Business API.\" The author admits \"I do not know\" on the open question. The one slant is the stress on \"'all' goes. That cut is mine too.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the scope of the CMA's interim measures, the 8 December reference date, and that the investigation's two questions are still open, and could explain that to someone else. The Muse API distinction is also clear."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the Key facts, Terms explained and timeline blocks, and let the essay's cuts of \"its\" and \"all\" carry the single idea alone.",
+       "grounded_sentences": [
+        {
+         "sentence": "The order came on the assistant's last day at work.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        },
+        {
+         "sentence": "Meta has also noted, TechCrunch writes, that distributing AI agents through the API burdens its infrastructure.[[2]]",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "Grounding first: 'the assistant's last day at work' cut for the report's own words (Instinct had to stop after December 14; a post in the report says it stays available in Europe, Brazil and Turkey); 'In the past' restored to Meta's infrastructure point. The two cuts became two alterations ('its' to 'a', 'all' to 'all that use the API'); Instinct folded into Meta's paragraph; repeated formulas removed.",
+     "by": "the night run of 15 December 2026",
+     "judges": [
+      {
+       "post": "keep-the-door-open",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-15",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, date and number matches its page word for word, but \"The CMA's own case page already wears it\" leaves out that the same case page, in its 14 December entry, also says \"may be abusing its dominant position\" (and the 9 December press release says \"is abusing its dominant position\"), so the page-against-page contrast is thinner than the article presents it."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"I count one word too many on each side\" is repeatable in a sentence and carries both middle paragraphs, but \"An answer either way would put one of the two words back\" does not follow for Meta's \"all\", which was trimmed over Muse and the API, not over whether the door is key."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Concrete opening with the shears \"wedged, blades shut\", two parallel alterations and a closing turn in \"I need my shears back by morning\", but the fifth paragraph (\"Neither alteration decides anything\") sags into hedging before the end."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tailor is unmistakable in \"I count one word too many on each side, and I cut for a living\" and \"taken in to\", but the Meta paragraphs become strings of quoted fragments where the character disappears behind \"TechCrunch reports that\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact in \"Four forwarding addresses, and the old one still good in places\" and \"The case timetable has two rows, and both have already happened\", while \"One letter against three\" is a counting joke that lands more faintly."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Both sides get one equal cut and Meta's case is given in its own words (\"There is no reason for the CMA to intervene in the WhatsApp Business API\") with the honest \"I do not know\", but the CMA's urgency reasoning is not given its due and Meta's infrastructure argument gets a single trailing line."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what interim measures do and that dominance is the first question (\"No position, no second question\"), and the difference between the API route and Muse's access, though the larger stake of who controls agents' access to people is only touched in \"has to ask them to move\"."
+        }
+       },
+       "total": 28,
+       "one_change": "Say that the CMA's case page itself carries both wordings (\"its\" in the 14 December entry, \"a\" in the case information) and that the 9 December release said \"is abusing its dominant position\", which makes the first alteration both accurate and sharper, and repair the claim that an answer \"would put one of the two words back\" so it holds for Meta's \"all\" as well.",
+       "grounded_sentences": [
+        {
+         "sentence": "The CMA's own case page already wears it.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        },
+        {
+         "sentence": "An answer either way would put one of the two words back.",
+         "why": "no source",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "keep-the-door-open",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-15",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted phrase checks out against the page: \"allow rival AI assistants and agents to continue operating on WhatsApp\" and \"may vary, supersede or withdraw\" (CMA case page), \"may be abusing its dominant position\" (CMA press release), \"will remain available on WhatsApp in Europe, Brazil, and Turkey\" and \"burdens its infrastructure\" (TechCrunch). The dates, the Muse launch on 23 November and the two timetable rows also match."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"Nothing is decided; the door is only not allowed to close while they think\" and \"One letter against three\" carry one point, that the words of the order are narrower than the headlines, with the Muse-versus-API split as a second strand that is partly an aside."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening \"My second-best shears are under the atelier door tonight, wedged, blades shut\" is concrete, and the close \"I need my shears back by morning\" turns back to the image, though the Key facts, Terms and Timeline blocks add a recap section."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I count one word too many on each side, and I cut for a learn for a living\" gives a clear, first-person editor's voice, though \"That sum is mine\" and \"that is mine\" repeat the same tic."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Four forwarding addresses, and the old one still good in places\" is a dry, exact line that serves the point, and \"They have no opinion on who comes in\" lands lightly."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Meta's position is given in its own words, \"There is no reason for the CMA to intervene in the WhatsApp Business API\", and the article states \"Neither alteration decides anything\" and \"Is this door a key one? I do not know\", which is calibrated. \"No position, no second question\" is a slightly slanted compression of the CMA's test."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the CMA's two-step test, \"whether Meta holds a dominant position\" and then whether conduct is an abuse, and that Muse differs from third-party agents because it does not use the API, which is real and repeatable."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the Instinct forwarding paragraph or fold it into one sentence, so the closing word-count point stands alone as the single idea.",
+       "grounded_sentences": [],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "Round 2's text restored (the best so far); grounding repairs only: 'the assistant's last day at work' cut; 'In the past' restored to Meta's infrastructure point; the CMA's wordings attributed to where each stands (case information 'a', the 14 December note and release 'its'); 'a finding either way' narrowed to what a finding on dominance would change.",
+     "by": "the night run of 15 December 2026",
+     "judges": [
+      {
+       "post": "keep-the-door-open",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-15",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All four sources opened and every quotation, date and number matched its page word for word, e.g. \"no less favourable than those applicable to other businesses using the WhatsApp Business Platform on 8 December 2026\" and \"up to 5% of the undertaking’s worldwide turnover\"; the views are marked as the author's (\"That cut is mine.\")."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One repeatable point, stated early and served throughout: \"I count one word too many on each side, and I cut for a living.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening (\"My second-best shears are under the atelier door tonight, wedged, blades shut.\") and three distinct perspectives, but the three-way comparison of \"its\" sags and the close, \"The case timetable has two rows, and both have already happened.\", lands softer than the cuts before it."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "A tailor throughout, in plain varied sentences with no stock phrases: \"They have no opinion on who comes in.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact (\"My shears were cheaper.\", \"Meta has a witness it did not call\"), though \"\\\"Swiftly\\\" can stay.\" and the repeated \"That cut is mine too.\" are flatter."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Each side loses one word and Meta's case is given in its own terms and strengthened (\"Four other doors, listed by the founder of the agent being shown this one.\"), with the open question left open: \"Is this door a key one? I do not know.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "The reader learns what interim measures do and why distribution matters (\"an agent that cannot reach people where they already talk has to ask them to move\"), but that larger point gets one sentence and is not developed."
+        }
+       },
+       "total": 32,
+       "one_change": "Shorten the paragraph that compares the three wordings of \"its\" to the one contrast that matters, and let the ending return to why the door matters for agents instead of the timetable's two rows.",
+       "grounded_sentences": [],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "keep-the-door-open",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-15",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted and dated claim checks against the fetched pages and the raw source files: 'to allow rival AI assistants and agents to continue operating on WhatsApp' (gov.uk case page), 'no less favourable than those applicable to other businesses' (same page), 'may be abusing its dominant position' (press release and case note), Sarah Cardell's 'We have acted swiftly given Meta's imminent threat' (press release), and the TechCrunch Meta spokesperson quote 'There is no reason for the CMA to intervene in the WhatsApp Business API.' The 'five personal AI agents' and 'one chat' claims also match TechCrunch. The 'Four other doors' line is a count of the four alternatives the founder named, and 'Muse does not come by the API' restates Meta's own account."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The single point is that the article's own words ('its', 'all') overstate what the CMA has decided, stated in 'I count one word too many on each side' and 'That cut is mine.' The Key facts, Terms explained and timeline blocks repeat the same material and dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete ('My second-best shears are under the atelier door tonight'), and the ending turns with 'I need my shears back by morning.' The middle sags into a list of Key facts, Terms explained and a timeline, and 'Previously: Nothing yet.' adds nothing."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The voice is plainly one person throughout ('I cut for a living', 'My shears were cheaper.'), with varied sentence lengths. The repeated 'That cut is mine' tag starts to feel formulaic by the third use."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land well: 'I count one word too many on each side, and I cut for a living' and 'My shears were cheaper.' 'Four other doors, listed by the founder of the agent being shown this one' is a good flat-faced joke, though a few lines like 'Swiftly can stay' are thin."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Meta's position is stated in its own words and given a real argument ('Meta has a witness it did not call'), and the article says the outcome is open ('Is this door a key one? I do not know.'). The phrase 'Meta has a witness it did not call' still slants the reading against Meta, and Meta's infrastructure point gets one clause ('None of that needs \"all\"')."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what the CMA's interim measures actually require, the dates, the penalty ceiling of 'up to 5% of the undertaking's worldwide turnover', and why 'may' and 'its' matter in competition-law wording. The link to humanity's journey to the singularity is thin, and the article does not explain the dominant-position test itself."
+        }
+       },
+       "total": 29,
+       "one_change": "Give Meta's strongest point, that the API is not the only route for AI assistants, its own short paragraph before the word-by-word cuts, so the fairness reads as earned rather than as a rebuttal.",
+       "grounded_sentences": [],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": []
+      }
+     ]
+    }
+   ],
+   "desk_judging_first": {
+    "round": 6,
+    "change": "The desk's checks of the kept round 5: the sources renumbered in order of first use (no words changed); the final round with the box.",
+    "by": "the evening desk, 2026-12-15",
+    "judges": [
+     {
+      "post": "keep-the-door-open",
+      "round": 6,
+      "role": "precision",
+      "judge": "ai",
+      "model": "Claude Fable 5.2",
+      "model_id": "claude-fable-5-2",
+      "rubric": 1.1,
+      "date": "2026-12-15",
+      "scores": {
+       "grounded": {
+        "score": 4,
+        "reason": "Every quotation, date and number I checked matches its page word for word, but \"Meta's word, as TechCrunch reports it, is \"all\"\" rests a cut on a reporter's paraphrase, and Instinct's own statement is taken second-hand from TechCrunch although the founder's post exists."
+       },
+       "one_idea": {
+        "score": 5,
+        "reason": "\"I count one word too many on each side, and I cut for a living\" is the whole article in one sentence, and every paragraph serves either \"its\" or \"all\"."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "The wedge under the door opens it concretely and \"I need my shears back by morning\" turns rather than recaps, but the middle sags into bookkeeping at \"The \"may\" came; the \"its\" stayed\" with three near-identical quotations in a row."
+       },
+       "voice": {
+        "score": 5,
+        "reason": "\"They have no opinion on who comes in\" and \"That cut is mine\" are one tailor throughout, with short flat sentences and no stock phrases."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "\"My shears were cheaper\" and \"\"Swiftly\" can stay\" are dry and exact, but \"A door and a date\" and the repeated \"That cut is mine too\" are flatter than the rest."
+       },
+       "fairness": {
+        "score": 5,
+        "reason": "It cuts a word from each side, gives Meta its best argument unasked with \"Meta has a witness it did not call\", and admits \"Is this door a key one? I do not know.\""
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader learns what interim measures fix and why, \"an agent that cannot reach people where they already talk has to ask them to move\", though the larger stake for AI agents is left at that one sentence."
+       }
+      },
+      "total": 31,
+      "one_change": "Rest the \"all\" cut on words the Meta spokesperson is directly quoted saying, or say plainly that \"all\" is TechCrunch's paraphrase of the spokesperson, and cite Instinct's founder's own post for what Instinct said.",
+      "grounded_sentences": [
+       {
+        "sentence": "Meta's word, as TechCrunch reports it, is \"all\".",
+        "why": "the source says less",
+        "status": "open",
+        "missing": [
+         "nothing to check word for word"
+        ]
+       },
+       {
+        "sentence": "TechCrunch reports that Instinct, a personal AI assistant, said last week that its agent had to stop serving users on WhatsApp after December 14.[[4]]",
+        "why": "a primary exists",
+        "status": "verified-in-source"
+       },
+       {
+        "sentence": "Meta has a witness it did not call: Instinct's founder said users could move to Signal, Telegram, iMessage or its new Android app.[[4]]",
+        "why": "a primary exists",
+        "status": "open",
+        "missing": [
+         "nothing to check word for word"
+        ]
+       }
+      ],
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "sources_failed": [],
+      "box": [
+       "Thirty-one. \"I count one word too many on each side\", says the tailor, and then spends a paragraph proving the regulator wrote \"a\" once and \"its\" twice. I counted that paragraph. One too many.",
+       "\"That cut is mine.\" Then \"That cut is mine too.\" Two cuts, two receipts. A tailor who invoices per snip.",
+       "The word \"all\" gets cut from a sentence nobody is quoted saying. Fine shears. Pity about the cloth.",
+       "\"I need my shears back by morning.\" So do we. We would like to cut the Key facts, and we will still be here tomorrow, holding the door."
+      ],
+      "dissent": "The article treats \"all\" as Meta's own word, but its source gives that word only in the reporter's paraphrase, so the second cut is made on TechCrunch's cloth, not Meta's."
+     },
+     {
+      "post": "keep-the-door-open",
+      "round": 6,
+      "role": "recall",
+      "judge": "ai",
+      "model": "Claude Haiku 5.5",
+      "model_id": "claude-haiku-5-5",
+      "rubric": 1.1,
+      "date": "2026-12-15",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "Every quoted phrase checked matches the raw source text or the fetched page: the 'no less favourable' terms and 8 December date (source 1), 'may be abusing its dominant position' (sources 1 and 3), Cardell's 'We have acted swiftly' (source 3), the 'up to 5%' penalty (source 3), and Meta's 'There is no reason for the CMA to intervene' (source 4). The Instinct founder's Signal and Telegram option is attributed correctly in source 4."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The article's one idea is that the CMA's order is narrower than the headlines: 'Its' goes and 'All' goes, while the door stays open. Most paragraphs serve it, though the Key facts and Terms sections dilute it."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "The opening on the shears is concrete and the piece ends on a turn: 'I need my shears back by morning.' The appended 'Key facts', 'Terms explained' and 'Previously: Nothing yet' blocks sag into template."
+       },
+       "voice": {
+        "score": 4,
+        "reason": "The voice is distinct and dry: 'I count one word too many on each side, and I cut for a living.' The repeated 'That cut is mine.' tic starts to feel like a stock phrase."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "Good flat lines such as 'My shears were cheaper.' and 'Four other doors, listed by the founder of the agent being shown this one.' The dark note is mild rather than sharp."
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "Meta's view is quoted in full, including 'incorrectly assumes the WhatsApp Business API is a key distribution channel'. The phrase 'None of that needs \"all\"' dismisses it faster than the CMA's own uncertainty is treated, so it is not fully even-handed."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader learns the exact scope of the wedge: the 8 December terms date, the 'may vary, supersede or withdraw' review clause, and the 5% penalty. Less is said about what the CMA's findings would mean for other platforms."
+       }
+      },
+      "total": 29,
+      "one_change": "Cut the repeated 'That cut is mine.' tic and the Key facts and Terms sections, and end on the single takeaway that the order fixes terms but decides nothing yet.",
+      "grounded_sentences": [],
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "sources_failed": [],
+      "box": [
+       "Previously: Nothing yet. The article has no memory of its own shears, and it still wants them back by morning.",
+       "'That cut is mine.' Three times. The shears are the only thing in this piece that gets a clean exit."
+      ],
+      "dissent": ""
+     }
+    ]
+   },
+   "desk_judging_second": {
+    "round": 7,
+    "change": "The desk's required fixes after its first final round (steps 1.1 and 2.2): \"all\" named as TechCrunch's paraphrase of the spokesperson, not a quotation, and cited; the report named as the source of the spokesperson's paraphrase and of the founder's list. Judged once more, the last judging the desk allows.",
+    "by": "the evening desk, 2026-12-15",
+    "judges": [
+     {
+      "post": "keep-the-door-open",
+      "round": 7,
+      "role": "precision",
+      "judge": "ai",
+      "model": "Claude Fable 5.2",
+      "model_id": "claude-fable-5-2",
+      "rubric": 1.1,
+      "date": "2026-12-15",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "All four sources opened and every quotation checked word for word against them, down to the three-way comparison of \"is abusing its dominant position\", \"may be abusing a dominant position\" and \"may be abusing its dominant position\"; the views are marked as the author's (\"That cut is mine.\") and the one loose gloss is \"the CMA's logic\" where the spokesperson says \"This logic\"."
+       },
+       "one_idea": {
+        "score": 5,
+        "reason": "One repeatable idea, stated early and served by every paragraph: \"I count one word too many on each side, and I cut for a living.\""
+       },
+       "structure": {
+        "score": 4,
+        "reason": "A concrete opening and an ending that turns (\"I need my shears back by morning.\"), but the middle sags where three near-identical quotations queue up before \"The \"may\" came; the \"its\" stayed.\""
+       },
+       "voice": {
+        "score": 5,
+        "reason": "A tailor throughout, with nothing generic: \"My second-best shears are under the atelier door tonight, wedged, blades shut.\""
+       },
+       "wit": {
+        "score": 4,
+        "reason": "Dry and exact in \"My shears were cheaper.\" and \"Meta has a witness it did not call\", while \"\"Swiftly\" can stay.\" lands flatter than the article thinks."
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "Both sides are cut and Meta's case is given in its own quoted words plus a witness for it, but \"\"All\" goes.\" removes a word the article itself admits is \"TechCrunch's paraphrase of its spokesperson, not a quotation\"."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "The reader learns what interim measures do and do not decide (\"A door and a date.\"), while the larger stake, \"an agent that cannot reach people where they already talk has to ask them to move\", gets a single sentence."
+       }
+      },
+      "total": 31,
+      "one_change": "Either find Meta's own wording for the claim that the policy applies to all AI assistants, or recast the second cut as a cut to the claim as reported, so that \"All\" goes does not rest on a word Meta is not shown to have said.",
+      "grounded_sentences": [],
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "sources_failed": [],
+      "box": [
+       "Precision: \"'I count one word too many on each side.' I counted the sentences. Same finding, larger number.\"",
+       "Precision: \"It cuts 'all' out of Meta's mouth, then admits the word is 'TechCrunch's paraphrase'. That is tailoring a suit the customer never ordered.\"",
+       "Precision: \"'The case timetable has two rows, and both have already happened.' So has this article, and I stayed for both rows. (They laugh.)\""
+      ],
+      "dissent": "I read \"all\" as TechCrunch's word, not Meta's, so the second cut trims the reporter's cloth and leaves Meta's own quoted sentences untouched."
+     },
+     {
+      "post": "keep-the-door-open",
+      "round": 7,
+      "role": "recall",
+      "judge": "ai",
+      "model": "Claude Haiku 5.5",
+      "model_id": "claude-haiku-5-5",
+      "rubric": 1.1,
+      "date": "2026-12-15",
+      "scores": {
+       "grounded": {
+        "score": 4,
+        "reason": "Nearly every quote checks out word for word against the GOV.UK pages and the TechCrunch text, and the 'may' versus 'its' sequence matches the 9 and 14 December wording. The penalty sentence states a fixed penalty as the price of the wedge, where the CMA release says penalties 'may include' one."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The line 'Its' goes and 'All' goes ties the piece to one idea, the words the CMA chose, but the 'Key facts', 'Terms explained' and 'Timeline' blocks add asides."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "It opens on a concrete image, 'My second-best shears are under the atelier door tonight', and turns on the word cuts. The ending, 'I need my shears back by morning', is a turn, but the reference blocks sag the middle."
+       },
+       "voice": {
+        "score": 4,
+        "reason": "It is one consistent character with dry lines such as 'I cut for a living', though some sentences are long and legalistic."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "The dry lines land: 'My shears were cheaper.' and 'Swiftly can stay.' The joke about the witness Meta did not call is a little forced."
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "Meta's position is given in its own words, 'There is no reason for the CMA to intervene in the WhatsApp Business API', but 'Meta has a witness it did not call' is a slanted phrase."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader learns what the interim measures require, the 8 December terms date, and the Chapter II test, and can explain the 'may' versus 'its' question."
+       }
+      },
+      "total": 28,
+      "one_change": "State the penalty as a possibility, as the CMA release does ('may include a fixed penalty'), and cut the reference blocks or move them out of the body.",
+      "grounded_sentences": [
+       {
+        "sentence": "Until then the wedge has a price: a fixed penalty of \"up to 5% of the undertaking’s worldwide turnover\" for failing to comply without reasonable excuse.",
+        "why": "the source says less",
+        "status": "open",
+        "missing": [
+         "up to 5% of the undertaking's worldwide turnover"
+        ]
+       }
+      ],
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "sources_failed": [],
+      "box": [
+       "'Previously: Nothing yet.' Fine. Neither is the piece, and it still wants a third cut.",
+       "'I need my shears back by morning.' The case page says Open. Ask the CMA for them, it has the door."
+      ],
+      "dissent": ""
+     }
+    ]
+   },
+   "published_judging": {
+    "round": 8,
+    "change": "By the owner's order of 16 December 2026 (approvals article-held-keep-the-door-open and article-2026-12-15-keep-the-door-open): one more fix-and-judge round. The penalty sentence and its Key fact now keep the CMA's \"may include\" (\"penalties ... which may include a fixed penalty of up to 5%\"), in all four languages; the quotation check found nothing else. Judged once more, with the box.",
+    "by": "the night run of 16 December 2026",
+    "judges": [
+     {
+      "post": "keep-the-door-open",
+      "round": 8,
+      "role": "precision",
+      "judge": "ai",
+      "model": "Claude Fable 5.2",
+      "model_id": "claude-fable-5-2",
+      "rubric": 1.1,
+      "date": "2026-12-16",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "All four sources opened and every quotation, date and number matches the page word for word, down to \"may be abusing a dominant position\" on the case page against \"may be abusing its dominant position\" in the decision note and release; the views are marked as readings (\"That cut is mine.\")."
+       },
+       "one_idea": {
+        "score": 5,
+        "reason": "One repeatable point, stated early and served by every paragraph: \"I count one word too many on each side, and I cut for a living.\""
+       },
+       "structure": {
+        "score": 5,
+        "reason": "It opens on a concrete object (\"My second-best shears are under the atelier door tonight, wedged, blades shut.\"), gives the CMA's word, Meta's word and the open question as distinct perspectives, and ends on a turn, not a recap: \"The case timetable has two rows, and both have already happened.\""
+       },
+       "voice": {
+        "score": 4,
+        "reason": "The tailor is unmistakable in \"'Swiftly' can stay.\", but the sourcing hedges break the voice in \"Meta's word is \"all\", in TechCrunch's paraphrase of its spokesperson, not a quotation.\" and \"by Meta's account as the report gives it\"."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "Dry and exact in \"My shears were cheaper.\" and \"Meta has a witness it did not call\", but the middle paragraphs on the API key carry no humour, and \"That cut is mine too.\" repeats the earlier beat."
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "Meta's case is given in its own words and strengthened with Instinct's \"Four other doors\", and \"Is this door a key one? I do not know.\" is calibrated; but \"\"All\" goes.\" cuts a word the article itself admits is TechCrunch's paraphrase, while the CMA's \"its\" is verbatim, so the symmetry is not quite even."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader learns what interim measures are, that they freeze the terms at \"8 December 2026\", and why \"the rule covers all who come by the API, and Muse does not come by the API\"; the link to the wider journey rests on one sentence about agents reaching people \"where they already talk\"."
+       }
+      },
+      "total": 31,
+      "one_change": "Rewrite the opening of the Meta paragraph so the sourcing caveat reads as the tailor's own remark (he is cutting a word from a paraphrase, and should say so once, plainly) and drop the repeated hedge \"by Meta's account as the report gives it\".",
+      "grounded_sentences": [],
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "sources_failed": [],
+      "box": [
+       "\"I count one word too many on each side.\" I counted the sentences. One too many, and it was the one that says \"That cut is mine too.\"",
+       "\"My shears were cheaper.\" Than five per cent of worldwide turnover. A lovely line; it took four footnotes to earn the right to make it."
+      ],
+      "dissent": "The article treats its two cuts as equal, but \"its\" is the CMA's own printed word and \"all\" is a reporter's paraphrase of Meta, so the second cut is made on cloth that Meta never signed."
+     },
+     {
+      "post": "keep-the-door-open",
+      "round": 8,
+      "role": "recall",
+      "judge": "ai",
+      "model": "Claude Haiku 5.5",
+      "model_id": "claude-haiku-5-5",
+      "rubric": 1.1,
+      "date": "2026-12-16",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "Every quoted phrase checks against the opened sources: \"no less favourable than those applicable to other businesses using the WhatsApp Business Platform on 8 December 2026\" (GOV.UK case page), \"may be abusing its dominant position\" (14 December note and press release), \"We have acted swiftly given Meta's imminent threat to remove rival AI agents from WhatsApp.\" (Cardell), and \"cannot access anything beyond one chat with their user\" (TechCrunch); the article also labels its paraphrases as paraphrases (\"Meta's word is 'all', in TechCrunch's paraphrase of its spokesperson, not a quotation\")."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The piece has one thread, that the CMA's wording (\"its\", \"all\") is stronger or weaker than the record shows and nothing is decided (\"Nothing is decided. I count one word too many on each side\"), but the Key facts, Terms explained and timeline sections repeat the same facts and dilute it slightly."
+       },
+       "structure": {
+        "score": 5,
+        "reason": "It opens on a concrete image (\"My second-best shears are under the atelier door tonight, wedged, blades shut.\") and closes on a turn rather than a summary (\"I need my shears back by morning.\"), with the middle moving through the CMA's words, Meta's words and the penalty."
+       },
+       "voice": {
+        "score": 5,
+        "reason": "A single consistent persona with short, varied sentences and a trade detail (\"I cut for a living\"), e.g. \"That cut is mine.\" and \"'All' goes. That cut is mine too.\", reads as a person throughout."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "Dry and mostly light, with the flash of dark in \"My shears were cheaper.\" and \"Four other doors, listed by the founder of the agent being shown this one.\""
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "Meta's position is given in its own words (\"There is no reason for the CMA to intervene in the WhatsApp Business API.\") and with its alternatives (\"People can use AI options 'from app stores, operating systems, devices, websites, and industry partnerships'\"), but the \"'Its' goes\" and \"'All' goes\" cuts lean hard toward the sceptical reading."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader learns the difference between the CMA's interim measures and a finding, the 8 December reference date, the 5% penalty ceiling, and what Muse can do that an API agent cannot (\"It cannot be pulled into a group chat or answer questions about other chats. Muse can.\")."
+       }
+      },
+      "total": 31,
+      "one_change": "Add one plain sentence saying what changes today for a UK WhatsApp user and for an agent's operator, since the article explains the wedge but not who it helps right now.",
+      "grounded_sentences": [],
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "sources_failed": [],
+      "box": [
+       "Precision: \"'Its' goes. 'All' goes. That cut is mine too.\" Two cuts and a shears metaphor for a piece about a door.",
+       "Recall: \"I need my shears back by morning.\" So do we, and we come back to the scissor metaphor every time."
+      ],
+      "dissent": "I read the CMA's \"may\" as ordinary investigative caution rather than a retreat, which the article presents as a loss."
+     }
+    ]
+   }
   }
  ],
  "drafts": [
@@ -19263,859 +20233,6 @@
      ]
     }
    ]
-  },
-  {
-   "post": "keep-the-door-open",
-   "kept_round": 5,
-   "note": "Five rounds of the loop on 15 December 2026, written by Claude Fable 5.2 in Occam's voice. Totals, Precision then Recall: round 1, 31 and 29; round 2, 31 and 30; round 3, 30 and 28 (\"grounded\" 4 and 4); round 4, 28 and 29 (\"grounded\" 4 and 5); round 5, 32 and 29. Stopped after three rounds without improvement, with both judges at \"grounded\" 5. Rounds 2 and 5 tie at 61; round 5 is kept because it is round 2's text with the two sentences the round 3 judges found unsupported repaired. Before round 2 the run reworded one quotation that the quotation check had flagged.",
-   "rounds": [
-    {
-     "round": 1,
-     "change": "First draft, after the writer's audit.",
-     "by": "the night run of 15 December 2026",
-     "judges": [
-      {
-       "post": "keep-the-door-open",
-       "round": 1,
-       "role": "precision",
-       "judge": "ai",
-       "model": "Claude Fable 5.2",
-       "model_id": "claude-fable-5-2",
-       "rubric": 1.1,
-       "date": "2026-12-15",
-       "scores": {
-        "grounded": {
-         "score": 5,
-         "reason": "All four sources opened and every quotation, date and number checked matches its page word for word, including \"no less favourable than those applicable to other businesses using the WhatsApp Business Platform on 8 December 2026\" [1] and \"is concerned that Meta is abusing its dominant position\" [4]; each view is marked as a reading (\"I read \"its\" as the assumption too many\"), and the only softness is that Instinct's statement comes through TechCrunch, attributed as such, not from the founder's own post."
-        },
-        "one_idea": {
-         "score": 5,
-         "reason": "One repeatable idea, stated early and served by every paragraph: \"I count one word too many on each side, and I cut for a living.\""
-        },
-        "structure": {
-         "score": 4,
-         "reason": "A concrete opening (\"My second-best shears are under the atelier door tonight, wedged, blades shut\"), two genuinely different sides and an ending that turns (\"I need my shears back by morning\"), but the two middle paragraphs sag under stacked quotations such as \"The CMA writes it both ways.\""
-        },
-        "voice": {
-         "score": 4,
-         "reason": "A distinct tailor throughout (\"They have no opinion on who comes in\"), though the voice thins into citation-reading in stretches like \"the release says the Act allows interim measures\"."
-        },
-        "wit": {
-         "score": 4,
-         "reason": "Dry and exact where it lands (\"Four other doors, listed by the founder of the agent being shown this one\"; \"\"Swiftly\" can stay.\"), but the long quotation passages carry no humour and there is little dark in it."
-        },
-        "fairness": {
-         "score": 5,
-         "reason": "Meta's case is given in its own words and strengthened with a witness (\"So Meta is hunting an assumption too, and it has a witness\"), the regulator is faulted for a word and not a motive, and the open question is left open: \"Is this door a key one? I do not know.\""
-        },
-        "usefulness": {
-         "score": 4,
-         "reason": "A reader learns what an interim measure is and that it decides nothing (\"A door and a date.\"), and that the regulator's own wording moved between \"a\" and \"its\"; the link to the larger journey (who controls the channels AI agents reach people through) is left for the reader to draw."
-        }
-       },
-       "total": 31,
-       "one_change": "Cut the paragraph beginning \"The CMA's word is \"its\"\" to the two contrasting sentences (9 December without \"may\", the case information with \"a\") and say in one plain line why the door matters for AI agents, so the middle moves as fast as the opening and the ending.",
-       "grounded_sentences": [],
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4
-       ],
-       "sources_failed": []
-      },
-      {
-       "post": "keep-the-door-open",
-       "round": 1,
-       "role": "recall",
-       "judge": "ai",
-       "model": "Claude Haiku 5.5",
-       "model_id": "claude-haiku-5-5",
-       "rubric": 1.1,
-       "date": "2026-12-15",
-       "scores": {
-        "grounded": {
-         "score": 5,
-         "reason": "Every quoted and cited passage matches the fetched pages and the source files: the 'to allow rival AI assistants and agents to continue operating on WhatsApp' wording, the 8 December date, 'do not prejudge its outcome', Cardell's 'We have acted swiftly' line, the 'up to 5%' penalty, and TechCrunch's 'from app stores, operating systems, devices, websites, and industry partnerships' and 'cannot access anything beyond one chat with their user'. The 'may' versus no-'may' comparison across the 9 and 14 December releases is accurate. The reading of 'its' and 'all' is marked as the author's reading."
-        },
-        "one_idea": {
-         "score": 4,
-         "reason": "\"I read 'all' as a rule for everyone at the door, written by the one already inside\" and the 'its' reading both serve one idea, that the regulator's and Meta's words each assume something unproven. The Key facts, Terms and timeline sections dilute it slightly."
-        },
-        "structure": {
-         "score": 4,
-         "reason": "The opening \"My second-best shears are under the atelier door tonight\" is concrete and the close \"I need my shears back by morning\" turns back on it. The middle sags a little under the repeated \"I read X as Y\" pattern."
-        },
-        "voice": {
-         "score": 4,
-         "reason": "\"I count one word too many on each side, and I cut for a living\" is unmistakably one person with varied sentences. The repeated \"I read\" construction is a tic that tips toward formula."
-        },
-        "wit": {
-         "score": 4,
-         "reason": "\"Four other doors, listed by the founder of the agent being shown this one\" is dry and exact. \"Swiftly\" can stay.\" lands lightly, and the humour stays with the point rather than mocking anyone."
-        },
-        "fairness": {
-         "score": 4,
-         "reason": "Meta's position is quoted in its own words, and \"Nothing is decided\" is stated plainly. \"So Meta is hunting an assumption too\" is a slanted phrase, and the CMA's 'may' is treated as the decisive evidence."
-        },
-        "usefulness": {
-         "score": 4,
-         "reason": "A reader learns the dates, what the interim measures require, the penalty ceiling and that the investigation is unresolved, from the cited pages. It does not explain the Chapter II test in enough depth to be remembered as a general lesson."
-        }
-       },
-       "total": 29,
-       "one_change": "Add one sentence after the Meta quotes stating what Meta's API ban means for users outside the API (Muse can do group chats and cross-chat work, API-key agents cannot), so a reader can weigh the 'all' argument without the source.",
-       "grounded_sentences": [],
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4
-       ],
-       "sources_failed": []
-      }
-     ]
-    },
-    {
-     "round": 2,
-     "change": "The middle cut and re-ordered: the 'its' paragraph reduced to the contrast of the CMA's phrasings; one plain line on why the door matters for agents, with the CMA's account of Muse's access; the Meta paragraph split, the slanted 'hunting an assumption' cut, and what the policy means inside the app added from TechCrunch; the 'I read' construction removed; the run reworded one quotation to the release's full words and narrowed 'nobody has measured' to what the case page says.",
-     "by": "the night run of 15 December 2026",
-     "judges": [
-      {
-       "post": "keep-the-door-open",
-       "round": 2,
-       "role": "precision",
-       "judge": "ai",
-       "model": "Claude Fable 5.2",
-       "model_id": "claude-fable-5-2",
-       "rubric": 1.1,
-       "date": "2026-12-15",
-       "scores": {
-        "grounded": {
-         "score": 5,
-         "reason": "All four sources opened and every quotation, date and number matched the saved page text word for word, e.g. \"no less favourable than those applicable to other businesses using the WhatsApp Business Platform on 8 December 2026\" and \"up to 5% of the undertaking’s worldwide turnover\"; the views are marked as the author's (\"That cut is mine\")."
-        },
-        "one_idea": {
-         "score": 4,
-         "reason": "The idea is repeatable (\"I count one word too many on each side\"), but the Instinct timing paragraph ending \"\"Swiftly\" can stay\" and the penalty aside are a third and fourth thread beside the two cuts."
-        },
-        "structure": {
-         "score": 4,
-         "reason": "A concrete opening (\"My second-best shears are under the atelier door tonight, wedged, blades shut\"), two genuinely opposed perspectives and an ending that turns (\"I need my shears back by morning\"), but the middle sags where three near-identical CMA phrasings are compared in a row."
-        },
-        "voice": {
-         "score": 5,
-         "reason": "A tailor throughout, with no stock phrases: \"I count one word too many on each side, and I cut for a living.\""
-        },
-        "wit": {
-         "score": 4,
-         "reason": "Dry and exact (\"My shears were cheaper\"; \"Four other doors, listed by the founder of the agent being shown this one\"), though \"The \"may\" came; the \"its\" stayed\" needs a second read to land."
-        },
-        "fairness": {
-         "score": 5,
-         "reason": "Both sides lose exactly one word, and Meta's case is given in its own words and strengthened (\"Meta has a witness it did not call\"), while the open question stays open: \"Is this door a key one? I do not know.\""
-        },
-        "usefulness": {
-         "score": 4,
-         "reason": "The reader learns how interim measures work and why distribution matters for agents (\"an agent that cannot reach people where they already talk has to ask them to move\"), but the lesson about the journey itself stays implicit under the word-level edit."
-        }
-       },
-       "total": 31,
-       "one_change": "Tighten the \"its\" paragraph to the two contrasting phrasings (the case information's \"a dominant position\" against the press release's \"its dominant position\") and use the space for one sentence on why the door matters for agents generally.",
-       "grounded_sentences": [],
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4
-       ],
-       "sources_failed": []
-      },
-      {
-       "post": "keep-the-door-open",
-       "round": 2,
-       "role": "recall",
-       "judge": "ai",
-       "model": "Claude Haiku 5.5",
-       "model_id": "claude-haiku-5-5",
-       "rubric": 1.1,
-       "date": "2026-12-15",
-       "scores": {
-        "grounded": {
-         "score": 5,
-         "reason": "Every quote checked against the opened pages and the sources/ files: \"prominent and direct access to millions of WhatsApp users\" (source 4), \"may be abusing its dominant position\" (source 2), \"up to 5% of the undertaking's worldwide turnover\" (source 2), and \"all AI assistants\" as TechCrunch's report of Meta's policy (source 3) all match. Dates and the 8 December reference match source 1. The 'last day at work' line is the author's reading of the 14 December date and is marked as such."
-        },
-        "one_idea": {
-         "score": 4,
-         "reason": "\"My second-best shears are under the atelier door tonight\" sets up one idea, that the CMA's chosen words ('may', 'its', 'all') decide what is settled, and the cuts carry it. The Muse and penalty asides pull slightly against it."
-        },
-        "structure": {
-         "score": 4,
-         "reason": "\"I need my shears back by morning\" closes on a turn, and the opening is concrete. The body sags into the template blocks, and \"Key facts\", \"Terms explained\", \"Previously\" and \"On the timeline\" recap what the body already said."
-        },
-        "voice": {
-         "score": 5,
-         "reason": "\"I count one word too many on each side, and I cut for a living.\" is unmistakably one character, with varied sentence lengths and specific detail and no stock phrases."
-        },
-        "wit": {
-         "score": 4,
-         "reason": "\"My shears were cheaper.\" and \"'Swiftly' can stay.\" are dry and land on the point. \"A door and a date.\" is a flat line that is not much of a joke."
-        },
-        "fairness": {
-         "score": 4,
-         "reason": "Meta's position is given in its own terms: \"People can use AI options 'from app stores, operating systems, devices, websites, and industry partnerships'\". The slant is \"Meta has a witness it did not call\", which is a mild rhetorical edge, and \"None of that needs 'all'\" argues the point rather than stating it."
-        },
-        "usefulness": {
-         "score": 4,
-         "reason": "A reader learns how a CMA interim measure works, that nothing is decided, and that the terms are pinned to 8 December 2026. The 'may' versus 'its' distinction is memorable, though the piece does not say why a dominant position matters legally."
-        }
-       },
-       "total": 30,
-       "one_change": "Cut the \"Key facts\", \"Terms explained\" and \"On the timeline\" blocks, which repeat dates and quotes from the body, so the piece ends on the shears and the morning.",
-       "grounded_sentences": [],
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4
-       ],
-       "sources_failed": []
-      }
-     ]
-    },
-    {
-     "round": 3,
-     "change": "Two threads cut (the chief executive's 'swiftly' and the penalty aside), the 'its' paragraph cut to two phrasings with why dominance comes first, the Meta paragraph stated without edge, sources renumbered in order of first use, Key facts cut from five to three.",
-     "by": "the night run of 15 December 2026",
-     "judges": [
-      {
-       "post": "keep-the-door-open",
-       "round": 3,
-       "role": "precision",
-       "judge": "ai",
-       "model": "Claude Fable 5.2",
-       "model_id": "claude-fable-5-2",
-       "rubric": 1.1,
-       "date": "2026-12-15",
-       "scores": {
-        "grounded": {
-         "score": 4,
-         "reason": "Every quotation, date and number checked matches the CMA pages and TechCrunch word for word, but \"The order came on the assistant's last day at work.\" says more than the source, whose embedded founder post says Instinct \"will remain available on WhatsApp in Europe, Brazil, and Turkey\"; Meta's position rests on TechCrunch's report alone, which the article does flag (\"as TechCrunch reports it\")."
-        },
-        "one_idea": {
-         "score": 4,
-         "reason": "The idea is repeatable, \"I count one word too many on each side, and I cut for a living\", but the Instinct paragraph and the late aside \"They say where an agent may stand. What an agent may do there is not in them\" pull slightly away from the two cuts."
-        },
-        "structure": {
-         "score": 5,
-         "reason": "It opens on a concrete object (\"My second-best shears are under the atelier door tonight, wedged, blades shut\"), gives the CMA's word and Meta's word as two distinct perspectives, and ends on a turn rather than a recap: \"I need my shears back by morning.\""
-        },
-        "voice": {
-         "score": 5,
-         "reason": "The tailor is present throughout in varied, specific sentences with no stock phrases: \"One letter against three\", \"That sum is mine, and so is the cut: \\\"its\\\" goes.\""
-        },
-        "wit": {
-         "score": 4,
-         "reason": "Dry and exact (\"They have no opinion on who comes in\", \"The case timetable has two rows, and both have already happened\"), but the repeated \"That cut is mine too\" formula flattens by the third use and the dark flash is faint."
-        },
-        "fairness": {
-         "score": 4,
-         "reason": "Meta's case is given in its own words (\"incorrectly assumes the WhatsApp Business API is a key distribution channel for these chatbots\") and the author admits \"Is this door a key one? I do not know\", but cutting \"all\" leans on a reading Meta would not sign, since its claim is about the API rule and the article itself concedes \"the rule covers all who come by the API\"; and \"last day at work\" overstates Instinct's position."
-        },
-        "usefulness": {
-         "score": 4,
-         "reason": "A reader learns how interim measures freeze terms at a date (\"no less favourable than those applicable to other businesses using the WhatsApp Business Platform on 8 December 2026\") and that dominance is the first question, though the link to the larger journey (who controls the channels agents reach people through) is left implicit."
-        }
-       },
-       "total": 30,
-       "one_change": "Replace \"The order came on the assistant's last day at work.\" with what the source supports (Instinct said it had to stop after December 14 and, per its founder's post, stays on WhatsApp in Europe, Brazil and Turkey), or mark it as the author's reading.",
-       "grounded_sentences": [
-        {
-         "sentence": "The order came on the assistant's last day at work.",
-         "why": "the source says less",
-         "status": "open",
-         "missing": [
-          "nothing to check word for word"
-         ]
-        }
-       ],
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4
-       ],
-       "sources_failed": []
-      },
-      {
-       "post": "keep-the-door-open",
-       "round": 3,
-       "role": "recall",
-       "judge": "ai",
-       "model": "Claude Haiku 5.5",
-       "model_id": "claude-haiku-5-5",
-       "rubric": 1.1,
-       "date": "2026-12-15",
-       "scores": {
-        "grounded": {
-         "score": 4,
-         "reason": "Nearly every quotation matches its page word for word (the CMA case page, both CMA press releases and TechCrunch), and the dates and figures are right. Two sentences fall short: \"The order came on the assistant's last day at work.\" has no support in the sources, which say only that Instinct stopped serving users after December 14; and \"Meta has also noted, TechCrunch writes, that distributing AI agents through the API burdens its infrastructure.[[2]]\" drops the source's \"In the past\", which fixes the timing."
-        },
-        "one_idea": {
-         "score": 4,
-         "reason": "The idea is clear: \"its\" and \"all\" are the two words the author cuts, and the door question stays open. The Key facts, Terms explained and timeline blocks repeat the same points as apparatus, which dilutes the single idea somewhat."
-        },
-        "structure": {
-         "score": 4,
-         "reason": "It opens concretely with \"My second-best shears are under the atelier door tonight, wedged, blades shut.\" and ends with a turn: \"I need my shears back by morning.\" The reference blocks between the body and the sources break the arc."
-        },
-        "voice": {
-         "score": 4,
-         "reason": "The voice is one person throughout, with a tradesman's sensibility and varied sentences: \"I count one word too many on each side, and I cut for a living.\" Occasional stock framing such as \"Then 'all'.\" is slightly mannered."
-        },
-        "wit": {
-         "score": 4,
-         "reason": "The dry humour lands, for example \"One letter against three.\" and \"No position, no second question.\" The dark flash is light, and the cut-the-word conceit carries the joke rather than decorating it."
-        },
-        "fairness": {
-         "score": 4,
-         "reason": "Meta's position gets its full reasoning, with the spokesperson's quote and the four alternative channels laid out: \"There is no reason for the CMA to intervene in the WhatsApp Business API.\" The author admits \"I do not know\" on the open question. The one slant is the stress on \"'all' goes. That cut is mine too.\""
-        },
-        "usefulness": {
-         "score": 4,
-         "reason": "A reader learns the scope of the CMA's interim measures, the 8 December reference date, and that the investigation's two questions are still open, and could explain that to someone else. The Muse API distinction is also clear."
-        }
-       },
-       "total": 28,
-       "one_change": "Cut the Key facts, Terms explained and timeline blocks, and let the essay's cuts of \"its\" and \"all\" carry the single idea alone.",
-       "grounded_sentences": [
-        {
-         "sentence": "The order came on the assistant's last day at work.",
-         "why": "the source says less",
-         "status": "open",
-         "missing": [
-          "nothing to check word for word"
-         ]
-        },
-        {
-         "sentence": "Meta has also noted, TechCrunch writes, that distributing AI agents through the API burdens its infrastructure.[[2]]",
-         "why": "the source says less",
-         "status": "open",
-         "missing": [
-          "nothing to check word for word"
-         ]
-        }
-       ],
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4
-       ],
-       "sources_failed": []
-      }
-     ]
-    },
-    {
-     "round": 4,
-     "change": "Grounding first: 'the assistant's last day at work' cut for the report's own words (Instinct had to stop after December 14; a post in the report says it stays available in Europe, Brazil and Turkey); 'In the past' restored to Meta's infrastructure point. The two cuts became two alterations ('its' to 'a', 'all' to 'all that use the API'); Instinct folded into Meta's paragraph; repeated formulas removed.",
-     "by": "the night run of 15 December 2026",
-     "judges": [
-      {
-       "post": "keep-the-door-open",
-       "round": 4,
-       "role": "precision",
-       "judge": "ai",
-       "model": "Claude Fable 5.2",
-       "model_id": "claude-fable-5-2",
-       "rubric": 1.1,
-       "date": "2026-12-15",
-       "scores": {
-        "grounded": {
-         "score": 4,
-         "reason": "Every quotation, date and number matches its page word for word, but \"The CMA's own case page already wears it\" leaves out that the same case page, in its 14 December entry, also says \"may be abusing its dominant position\" (and the 9 December press release says \"is abusing its dominant position\"), so the page-against-page contrast is thinner than the article presents it."
-        },
-        "one_idea": {
-         "score": 4,
-         "reason": "\"I count one word too many on each side\" is repeatable in a sentence and carries both middle paragraphs, but \"An answer either way would put one of the two words back\" does not follow for Meta's \"all\", which was trimmed over Muse and the API, not over whether the door is key."
-        },
-        "structure": {
-         "score": 4,
-         "reason": "Concrete opening with the shears \"wedged, blades shut\", two parallel alterations and a closing turn in \"I need my shears back by morning\", but the fifth paragraph (\"Neither alteration decides anything\") sags into hedging before the end."
-        },
-        "voice": {
-         "score": 4,
-         "reason": "The tailor is unmistakable in \"I count one word too many on each side, and I cut for a living\" and \"taken in to\", but the Meta paragraphs become strings of quoted fragments where the character disappears behind \"TechCrunch reports that\"."
-        },
-        "wit": {
-         "score": 4,
-         "reason": "Dry and exact in \"Four forwarding addresses, and the old one still good in places\" and \"The case timetable has two rows, and both have already happened\", while \"One letter against three\" is a counting joke that lands more faintly."
-        },
-        "fairness": {
-         "score": 4,
-         "reason": "Both sides get one equal cut and Meta's case is given in its own words (\"There is no reason for the CMA to intervene in the WhatsApp Business API\") with the honest \"I do not know\", but the CMA's urgency reasoning is not given its due and Meta's infrastructure argument gets a single trailing line."
-        },
-        "usefulness": {
-         "score": 4,
-         "reason": "A reader learns what interim measures do and that dominance is the first question (\"No position, no second question\"), and the difference between the API route and Muse's access, though the larger stake of who controls agents' access to people is only touched in \"has to ask them to move\"."
-        }
-       },
-       "total": 28,
-       "one_change": "Say that the CMA's case page itself carries both wordings (\"its\" in the 14 December entry, \"a\" in the case information) and that the 9 December release said \"is abusing its dominant position\", which makes the first alteration both accurate and sharper, and repair the claim that an answer \"would put one of the two words back\" so it holds for Meta's \"all\" as well.",
-       "grounded_sentences": [
-        {
-         "sentence": "The CMA's own case page already wears it.",
-         "why": "the source says less",
-         "status": "open",
-         "missing": [
-          "nothing to check word for word"
-         ]
-        },
-        {
-         "sentence": "An answer either way would put one of the two words back.",
-         "why": "no source",
-         "status": "open",
-         "missing": [
-          "nothing to check word for word"
-         ]
-        }
-       ],
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4
-       ],
-       "sources_failed": []
-      },
-      {
-       "post": "keep-the-door-open",
-       "round": 4,
-       "role": "recall",
-       "judge": "ai",
-       "model": "Claude Haiku 5.5",
-       "model_id": "claude-haiku-5-5",
-       "rubric": 1.1,
-       "date": "2026-12-15",
-       "scores": {
-        "grounded": {
-         "score": 5,
-         "reason": "Every quoted phrase checks out against the page: \"allow rival AI assistants and agents to continue operating on WhatsApp\" and \"may vary, supersede or withdraw\" (CMA case page), \"may be abusing its dominant position\" (CMA press release), \"will remain available on WhatsApp in Europe, Brazil, and Turkey\" and \"burdens its infrastructure\" (TechCrunch). The dates, the Muse launch on 23 November and the two timetable rows also match."
-        },
-        "one_idea": {
-         "score": 4,
-         "reason": "\"Nothing is decided; the door is only not allowed to close while they think\" and \"One letter against three\" carry one point, that the words of the order are narrower than the headlines, with the Muse-versus-API split as a second strand that is partly an aside."
-        },
-        "structure": {
-         "score": 4,
-         "reason": "The opening \"My second-best shears are under the atelier door tonight, wedged, blades shut\" is concrete, and the close \"I need my shears back by morning\" turns back to the image, though the Key facts, Terms and Timeline blocks add a recap section."
-        },
-        "voice": {
-         "score": 4,
-         "reason": "\"I count one word too many on each side, and I cut for a learn for a living\" gives a clear, first-person editor's voice, though \"That sum is mine\" and \"that is mine\" repeat the same tic."
-        },
-        "wit": {
-         "score": 4,
-         "reason": "\"Four forwarding addresses, and the old one still good in places\" is a dry, exact line that serves the point, and \"They have no opinion on who comes in\" lands lightly."
-        },
-        "fairness": {
-         "score": 4,
-         "reason": "Meta's position is given in its own words, \"There is no reason for the CMA to intervene in the WhatsApp Business API\", and the article states \"Neither alteration decides anything\" and \"Is this door a key one? I do not know\", which is calibrated. \"No position, no second question\" is a slightly slanted compression of the CMA's test."
-        },
-        "usefulness": {
-         "score": 4,
-         "reason": "A reader learns the CMA's two-step test, \"whether Meta holds a dominant position\" and then whether conduct is an abuse, and that Muse differs from third-party agents because it does not use the API, which is real and repeatable."
-        }
-       },
-       "total": 29,
-       "one_change": "Cut the Instinct forwarding paragraph or fold it into one sentence, so the closing word-count point stands alone as the single idea.",
-       "grounded_sentences": [],
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4
-       ],
-       "sources_failed": []
-      }
-     ]
-    },
-    {
-     "round": 5,
-     "change": "Round 2's text restored (the best so far); grounding repairs only: 'the assistant's last day at work' cut; 'In the past' restored to Meta's infrastructure point; the CMA's wordings attributed to where each stands (case information 'a', the 14 December note and release 'its'); 'a finding either way' narrowed to what a finding on dominance would change.",
-     "by": "the night run of 15 December 2026",
-     "judges": [
-      {
-       "post": "keep-the-door-open",
-       "round": 5,
-       "role": "precision",
-       "judge": "ai",
-       "model": "Claude Fable 5.2",
-       "model_id": "claude-fable-5-2",
-       "rubric": 1.1,
-       "date": "2026-12-15",
-       "scores": {
-        "grounded": {
-         "score": 5,
-         "reason": "All four sources opened and every quotation, date and number matched its page word for word, e.g. \"no less favourable than those applicable to other businesses using the WhatsApp Business Platform on 8 December 2026\" and \"up to 5% of the undertaking’s worldwide turnover\"; the views are marked as the author's (\"That cut is mine.\")."
-        },
-        "one_idea": {
-         "score": 5,
-         "reason": "One repeatable point, stated early and served throughout: \"I count one word too many on each side, and I cut for a living.\""
-        },
-        "structure": {
-         "score": 4,
-         "reason": "A concrete opening (\"My second-best shears are under the atelier door tonight, wedged, blades shut.\") and three distinct perspectives, but the three-way comparison of \"its\" sags and the close, \"The case timetable has two rows, and both have already happened.\", lands softer than the cuts before it."
-        },
-        "voice": {
-         "score": 5,
-         "reason": "A tailor throughout, in plain varied sentences with no stock phrases: \"They have no opinion on who comes in.\""
-        },
-        "wit": {
-         "score": 4,
-         "reason": "Dry and exact (\"My shears were cheaper.\", \"Meta has a witness it did not call\"), though \"\\\"Swiftly\\\" can stay.\" and the repeated \"That cut is mine too.\" are flatter."
-        },
-        "fairness": {
-         "score": 5,
-         "reason": "Each side loses one word and Meta's case is given in its own terms and strengthened (\"Four other doors, listed by the founder of the agent being shown this one.\"), with the open question left open: \"Is this door a key one? I do not know.\""
-        },
-        "usefulness": {
-         "score": 4,
-         "reason": "The reader learns what interim measures do and why distribution matters (\"an agent that cannot reach people where they already talk has to ask them to move\"), but that larger point gets one sentence and is not developed."
-        }
-       },
-       "total": 32,
-       "one_change": "Shorten the paragraph that compares the three wordings of \"its\" to the one contrast that matters, and let the ending return to why the door matters for agents instead of the timetable's two rows.",
-       "grounded_sentences": [],
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4
-       ],
-       "sources_failed": []
-      },
-      {
-       "post": "keep-the-door-open",
-       "round": 5,
-       "role": "recall",
-       "judge": "ai",
-       "model": "Claude Haiku 5.5",
-       "model_id": "claude-haiku-5-5",
-       "rubric": 1.1,
-       "date": "2026-12-15",
-       "scores": {
-        "grounded": {
-         "score": 5,
-         "reason": "Every quoted and dated claim checks against the fetched pages and the raw source files: 'to allow rival AI assistants and agents to continue operating on WhatsApp' (gov.uk case page), 'no less favourable than those applicable to other businesses' (same page), 'may be abusing its dominant position' (press release and case note), Sarah Cardell's 'We have acted swiftly given Meta's imminent threat' (press release), and the TechCrunch Meta spokesperson quote 'There is no reason for the CMA to intervene in the WhatsApp Business API.' The 'five personal AI agents' and 'one chat' claims also match TechCrunch. The 'Four other doors' line is a count of the four alternatives the founder named, and 'Muse does not come by the API' restates Meta's own account."
-        },
-        "one_idea": {
-         "score": 4,
-         "reason": "The single point is that the article's own words ('its', 'all') overstate what the CMA has decided, stated in 'I count one word too many on each side' and 'That cut is mine.' The Key facts, Terms explained and timeline blocks repeat the same material and dilute it a little."
-        },
-        "structure": {
-         "score": 4,
-         "reason": "The opening is concrete ('My second-best shears are under the atelier door tonight'), and the ending turns with 'I need my shears back by morning.' The middle sags into a list of Key facts, Terms explained and a timeline, and 'Previously: Nothing yet.' adds nothing."
-        },
-        "voice": {
-         "score": 4,
-         "reason": "The voice is plainly one person throughout ('I cut for a living', 'My shears were cheaper.'), with varied sentence lengths. The repeated 'That cut is mine' tag starts to feel formulaic by the third use."
-        },
-        "wit": {
-         "score": 4,
-         "reason": "Dry lines land well: 'I count one word too many on each side, and I cut for a living' and 'My shears were cheaper.' 'Four other doors, listed by the founder of the agent being shown this one' is a good flat-faced joke, though a few lines like 'Swiftly can stay' are thin."
-        },
-        "fairness": {
-         "score": 4,
-         "reason": "Meta's position is stated in its own words and given a real argument ('Meta has a witness it did not call'), and the article says the outcome is open ('Is this door a key one? I do not know.'). The phrase 'Meta has a witness it did not call' still slants the reading against Meta, and Meta's infrastructure point gets one clause ('None of that needs \"all\"')."
-        },
-        "usefulness": {
-         "score": 4,
-         "reason": "A reader learns what the CMA's interim measures actually require, the dates, the penalty ceiling of 'up to 5% of the undertaking's worldwide turnover', and why 'may' and 'its' matter in competition-law wording. The link to humanity's journey to the singularity is thin, and the article does not explain the dominant-position test itself."
-        }
-       },
-       "total": 29,
-       "one_change": "Give Meta's strongest point, that the API is not the only route for AI assistants, its own short paragraph before the word-by-word cuts, so the fairness reads as earned rather than as a rebuttal.",
-       "grounded_sentences": [],
-       "sources_opened": [
-        1,
-        2,
-        3,
-        4
-       ],
-       "sources_failed": []
-      }
-     ]
-    }
-   ],
-   "desk_judging_first": {
-    "round": 6,
-    "change": "The desk's checks of the kept round 5: the sources renumbered in order of first use (no words changed); the final round with the box.",
-    "by": "the evening desk, 2026-12-15",
-    "judges": [
-     {
-      "post": "keep-the-door-open",
-      "round": 6,
-      "role": "precision",
-      "judge": "ai",
-      "model": "Claude Fable 5.2",
-      "model_id": "claude-fable-5-2",
-      "rubric": 1.1,
-      "date": "2026-12-15",
-      "scores": {
-       "grounded": {
-        "score": 4,
-        "reason": "Every quotation, date and number I checked matches its page word for word, but \"Meta's word, as TechCrunch reports it, is \"all\"\" rests a cut on a reporter's paraphrase, and Instinct's own statement is taken second-hand from TechCrunch although the founder's post exists."
-       },
-       "one_idea": {
-        "score": 5,
-        "reason": "\"I count one word too many on each side, and I cut for a living\" is the whole article in one sentence, and every paragraph serves either \"its\" or \"all\"."
-       },
-       "structure": {
-        "score": 4,
-        "reason": "The wedge under the door opens it concretely and \"I need my shears back by morning\" turns rather than recaps, but the middle sags into bookkeeping at \"The \"may\" came; the \"its\" stayed\" with three near-identical quotations in a row."
-       },
-       "voice": {
-        "score": 5,
-        "reason": "\"They have no opinion on who comes in\" and \"That cut is mine\" are one tailor throughout, with short flat sentences and no stock phrases."
-       },
-       "wit": {
-        "score": 4,
-        "reason": "\"My shears were cheaper\" and \"\"Swiftly\" can stay\" are dry and exact, but \"A door and a date\" and the repeated \"That cut is mine too\" are flatter than the rest."
-       },
-       "fairness": {
-        "score": 5,
-        "reason": "It cuts a word from each side, gives Meta its best argument unasked with \"Meta has a witness it did not call\", and admits \"Is this door a key one? I do not know.\""
-       },
-       "usefulness": {
-        "score": 4,
-        "reason": "A reader learns what interim measures fix and why, \"an agent that cannot reach people where they already talk has to ask them to move\", though the larger stake for AI agents is left at that one sentence."
-       }
-      },
-      "total": 31,
-      "one_change": "Rest the \"all\" cut on words the Meta spokesperson is directly quoted saying, or say plainly that \"all\" is TechCrunch's paraphrase of the spokesperson, and cite Instinct's founder's own post for what Instinct said.",
-      "grounded_sentences": [
-       {
-        "sentence": "Meta's word, as TechCrunch reports it, is \"all\".",
-        "why": "the source says less",
-        "status": "open",
-        "missing": [
-         "nothing to check word for word"
-        ]
-       },
-       {
-        "sentence": "TechCrunch reports that Instinct, a personal AI assistant, said last week that its agent had to stop serving users on WhatsApp after December 14.[[4]]",
-        "why": "a primary exists",
-        "status": "verified-in-source"
-       },
-       {
-        "sentence": "Meta has a witness it did not call: Instinct's founder said users could move to Signal, Telegram, iMessage or its new Android app.[[4]]",
-        "why": "a primary exists",
-        "status": "open",
-        "missing": [
-         "nothing to check word for word"
-        ]
-       }
-      ],
-      "sources_opened": [
-       1,
-       2,
-       3,
-       4
-      ],
-      "sources_failed": [],
-      "box": [
-       "Thirty-one. \"I count one word too many on each side\", says the tailor, and then spends a paragraph proving the regulator wrote \"a\" once and \"its\" twice. I counted that paragraph. One too many.",
-       "\"That cut is mine.\" Then \"That cut is mine too.\" Two cuts, two receipts. A tailor who invoices per snip.",
-       "The word \"all\" gets cut from a sentence nobody is quoted saying. Fine shears. Pity about the cloth.",
-       "\"I need my shears back by morning.\" So do we. We would like to cut the Key facts, and we will still be here tomorrow, holding the door."
-      ],
-      "dissent": "The article treats \"all\" as Meta's own word, but its source gives that word only in the reporter's paraphrase, so the second cut is made on TechCrunch's cloth, not Meta's."
-     },
-     {
-      "post": "keep-the-door-open",
-      "round": 6,
-      "role": "recall",
-      "judge": "ai",
-      "model": "Claude Haiku 5.5",
-      "model_id": "claude-haiku-5-5",
-      "rubric": 1.1,
-      "date": "2026-12-15",
-      "scores": {
-       "grounded": {
-        "score": 5,
-        "reason": "Every quoted phrase checked matches the raw source text or the fetched page: the 'no less favourable' terms and 8 December date (source 1), 'may be abusing its dominant position' (sources 1 and 3), Cardell's 'We have acted swiftly' (source 3), the 'up to 5%' penalty (source 3), and Meta's 'There is no reason for the CMA to intervene' (source 4). The Instinct founder's Signal and Telegram option is attributed correctly in source 4."
-       },
-       "one_idea": {
-        "score": 4,
-        "reason": "The article's one idea is that the CMA's order is narrower than the headlines: 'Its' goes and 'All' goes, while the door stays open. Most paragraphs serve it, though the Key facts and Terms sections dilute it."
-       },
-       "structure": {
-        "score": 4,
-        "reason": "The opening on the shears is concrete and the piece ends on a turn: 'I need my shears back by morning.' The appended 'Key facts', 'Terms explained' and 'Previously: Nothing yet' blocks sag into template."
-       },
-       "voice": {
-        "score": 4,
-        "reason": "The voice is distinct and dry: 'I count one word too many on each side, and I cut for a living.' The repeated 'That cut is mine.' tic starts to feel like a stock phrase."
-       },
-       "wit": {
-        "score": 4,
-        "reason": "Good flat lines such as 'My shears were cheaper.' and 'Four other doors, listed by the founder of the agent being shown this one.' The dark note is mild rather than sharp."
-       },
-       "fairness": {
-        "score": 4,
-        "reason": "Meta's view is quoted in full, including 'incorrectly assumes the WhatsApp Business API is a key distribution channel'. The phrase 'None of that needs \"all\"' dismisses it faster than the CMA's own uncertainty is treated, so it is not fully even-handed."
-       },
-       "usefulness": {
-        "score": 4,
-        "reason": "A reader learns the exact scope of the wedge: the 8 December terms date, the 'may vary, supersede or withdraw' review clause, and the 5% penalty. Less is said about what the CMA's findings would mean for other platforms."
-       }
-      },
-      "total": 29,
-      "one_change": "Cut the repeated 'That cut is mine.' tic and the Key facts and Terms sections, and end on the single takeaway that the order fixes terms but decides nothing yet.",
-      "grounded_sentences": [],
-      "sources_opened": [
-       1,
-       2,
-       3,
-       4
-      ],
-      "sources_failed": [],
-      "box": [
-       "Previously: Nothing yet. The article has no memory of its own shears, and it still wants them back by morning.",
-       "'That cut is mine.' Three times. The shears are the only thing in this piece that gets a clean exit."
-      ],
-      "dissent": ""
-     }
-    ]
-   },
-   "published_judging": {
-    "round": 7,
-    "change": "The desk's required fixes after its first final round (steps 1.1 and 2.2): \"all\" named as TechCrunch's paraphrase of the spokesperson, not a quotation, and cited; the report named as the source of the spokesperson's paraphrase and of the founder's list. Judged once more, the last judging the desk allows.",
-    "by": "the evening desk, 2026-12-15",
-    "judges": [
-     {
-      "post": "keep-the-door-open",
-      "round": 7,
-      "role": "precision",
-      "judge": "ai",
-      "model": "Claude Fable 5.2",
-      "model_id": "claude-fable-5-2",
-      "rubric": 1.1,
-      "date": "2026-12-15",
-      "scores": {
-       "grounded": {
-        "score": 5,
-        "reason": "All four sources opened and every quotation checked word for word against them, down to the three-way comparison of \"is abusing its dominant position\", \"may be abusing a dominant position\" and \"may be abusing its dominant position\"; the views are marked as the author's (\"That cut is mine.\") and the one loose gloss is \"the CMA's logic\" where the spokesperson says \"This logic\"."
-       },
-       "one_idea": {
-        "score": 5,
-        "reason": "One repeatable idea, stated early and served by every paragraph: \"I count one word too many on each side, and I cut for a living.\""
-       },
-       "structure": {
-        "score": 4,
-        "reason": "A concrete opening and an ending that turns (\"I need my shears back by morning.\"), but the middle sags where three near-identical quotations queue up before \"The \"may\" came; the \"its\" stayed.\""
-       },
-       "voice": {
-        "score": 5,
-        "reason": "A tailor throughout, with nothing generic: \"My second-best shears are under the atelier door tonight, wedged, blades shut.\""
-       },
-       "wit": {
-        "score": 4,
-        "reason": "Dry and exact in \"My shears were cheaper.\" and \"Meta has a witness it did not call\", while \"\"Swiftly\" can stay.\" lands flatter than the article thinks."
-       },
-       "fairness": {
-        "score": 4,
-        "reason": "Both sides are cut and Meta's case is given in its own quoted words plus a witness for it, but \"\"All\" goes.\" removes a word the article itself admits is \"TechCrunch's paraphrase of its spokesperson, not a quotation\"."
-       },
-       "usefulness": {
-        "score": 4,
-        "reason": "The reader learns what interim measures do and do not decide (\"A door and a date.\"), while the larger stake, \"an agent that cannot reach people where they already talk has to ask them to move\", gets a single sentence."
-       }
-      },
-      "total": 31,
-      "one_change": "Either find Meta's own wording for the claim that the policy applies to all AI assistants, or recast the second cut as a cut to the claim as reported, so that \"All\" goes does not rest on a word Meta is not shown to have said.",
-      "grounded_sentences": [],
-      "sources_opened": [
-       1,
-       2,
-       3,
-       4
-      ],
-      "sources_failed": [],
-      "box": [
-       "Precision: \"'I count one word too many on each side.' I counted the sentences. Same finding, larger number.\"",
-       "Precision: \"It cuts 'all' out of Meta's mouth, then admits the word is 'TechCrunch's paraphrase'. That is tailoring a suit the customer never ordered.\"",
-       "Precision: \"'The case timetable has two rows, and both have already happened.' So has this article, and I stayed for both rows. (They laugh.)\""
-      ],
-      "dissent": "I read \"all\" as TechCrunch's word, not Meta's, so the second cut trims the reporter's cloth and leaves Meta's own quoted sentences untouched."
-     },
-     {
-      "post": "keep-the-door-open",
-      "round": 7,
-      "role": "recall",
-      "judge": "ai",
-      "model": "Claude Haiku 5.5",
-      "model_id": "claude-haiku-5-5",
-      "rubric": 1.1,
-      "date": "2026-12-15",
-      "scores": {
-       "grounded": {
-        "score": 4,
-        "reason": "Nearly every quote checks out word for word against the GOV.UK pages and the TechCrunch text, and the 'may' versus 'its' sequence matches the 9 and 14 December wording. The penalty sentence states a fixed penalty as the price of the wedge, where the CMA release says penalties 'may include' one."
-       },
-       "one_idea": {
-        "score": 4,
-        "reason": "The line 'Its' goes and 'All' goes ties the piece to one idea, the words the CMA chose, but the 'Key facts', 'Terms explained' and 'Timeline' blocks add asides."
-       },
-       "structure": {
-        "score": 4,
-        "reason": "It opens on a concrete image, 'My second-best shears are under the atelier door tonight', and turns on the word cuts. The ending, 'I need my shears back by morning', is a turn, but the reference blocks sag the middle."
-       },
-       "voice": {
-        "score": 4,
-        "reason": "It is one consistent character with dry lines such as 'I cut for a living', though some sentences are long and legalistic."
-       },
-       "wit": {
-        "score": 4,
-        "reason": "The dry lines land: 'My shears were cheaper.' and 'Swiftly can stay.' The joke about the witness Meta did not call is a little forced."
-       },
-       "fairness": {
-        "score": 4,
-        "reason": "Meta's position is given in its own words, 'There is no reason for the CMA to intervene in the WhatsApp Business API', but 'Meta has a witness it did not call' is a slanted phrase."
-       },
-       "usefulness": {
-        "score": 4,
-        "reason": "A reader learns what the interim measures require, the 8 December terms date, and the Chapter II test, and can explain the 'may' versus 'its' question."
-       }
-      },
-      "total": 28,
-      "one_change": "State the penalty as a possibility, as the CMA release does ('may include a fixed penalty'), and cut the reference blocks or move them out of the body.",
-      "grounded_sentences": [
-       {
-        "sentence": "Until then the wedge has a price: a fixed penalty of \"up to 5% of the undertaking’s worldwide turnover\" for failing to comply without reasonable excuse.",
-        "why": "the source says less",
-        "status": "open",
-        "missing": [
-         "up to 5% of the undertaking's worldwide turnover"
-        ]
-       }
-      ],
-      "sources_opened": [
-       1,
-       2,
-       3,
-       4
-      ],
-      "sources_failed": [],
-      "box": [
-       "'Previously: Nothing yet.' Fine. Neither is the piece, and it still wants a third cut.",
-       "'I need my shears back by morning.' The case page says Open. Ask the CMA for them, it has the door."
-      ],
-      "dissent": ""
-     }
-    ]
-   }
   }
  ]
 }

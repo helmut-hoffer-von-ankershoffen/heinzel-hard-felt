@@ -1295,6 +1295,92 @@
    "one_change": "Open the full complaint and quote its own paragraphs for the Search and Gemini-switch claims, instead of resting them on the release and a few excerpted paragraphs.",
    "seq": 1,
    "kind": "final"
+  },
+  {
+   "post": "keep-the-door-open",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Fable 5.2",
+   "model_id": "claude-fable-5-2",
+   "rubric": 1.1,
+   "date": "2026-12-16",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "All four sources opened and every quotation, date and number matches the page word for word, down to \"may be abusing a dominant position\" on the case page against \"may be abusing its dominant position\" in the decision note and release; the views are marked as readings (\"That cut is mine.\")."
+    },
+    "one_idea": {
+     "score": 5,
+     "reason": "One repeatable point, stated early and served by every paragraph: \"I count one word too many on each side, and I cut for a living.\""
+    },
+    "structure": {
+     "score": 5,
+     "reason": "It opens on a concrete object (\"My second-best shears are under the atelier door tonight, wedged, blades shut.\"), gives the CMA's word, Meta's word and the open question as distinct perspectives, and ends on a turn, not a recap: \"The case timetable has two rows, and both have already happened.\""
+    },
+    "voice": {
+     "score": 4,
+     "reason": "The tailor is unmistakable in \"'Swiftly' can stay.\", but the sourcing hedges break the voice in \"Meta's word is \"all\", in TechCrunch's paraphrase of its spokesperson, not a quotation.\" and \"by Meta's account as the report gives it\"."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "Dry and exact in \"My shears were cheaper.\" and \"Meta has a witness it did not call\", but the middle paragraphs on the API key carry no humour, and \"That cut is mine too.\" repeats the earlier beat."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "Meta's case is given in its own words and strengthened with Instinct's \"Four other doors\", and \"Is this door a key one? I do not know.\" is calibrated; but \"\"All\" goes.\" cuts a word the article itself admits is TechCrunch's paraphrase, while the CMA's \"its\" is verbatim, so the symmetry is not quite even."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns what interim measures are, that they freeze the terms at \"8 December 2026\", and why \"the rule covers all who come by the API, and Muse does not come by the API\"; the link to the wider journey rests on one sentence about agents reaching people \"where they already talk\"."
+    }
+   },
+   "total": 31,
+   "one_change": "Rewrite the opening of the Meta paragraph so the sourcing caveat reads as the tailor's own remark (he is cutting a word from a paraphrase, and should say so once, plainly) and drop the repeated hedge \"by Meta's account as the report gives it\".",
+   "seq": 1,
+   "kind": "final"
+  },
+  {
+   "post": "keep-the-door-open",
+   "role": "recall",
+   "judge": "ai",
+   "model": "Claude Haiku 5.5",
+   "model_id": "claude-haiku-5-5",
+   "rubric": 1.1,
+   "date": "2026-12-16",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every quoted phrase checks against the opened sources: \"no less favourable than those applicable to other businesses using the WhatsApp Business Platform on 8 December 2026\" (GOV.UK case page), \"may be abusing its dominant position\" (14 December note and press release), \"We have acted swiftly given Meta's imminent threat to remove rival AI agents from WhatsApp.\" (Cardell), and \"cannot access anything beyond one chat with their user\" (TechCrunch); the article also labels its paraphrases as paraphrases (\"Meta's word is 'all', in TechCrunch's paraphrase of its spokesperson, not a quotation\")."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The piece has one thread, that the CMA's wording (\"its\", \"all\") is stronger or weaker than the record shows and nothing is decided (\"Nothing is decided. I count one word too many on each side\"), but the Key facts, Terms explained and timeline sections repeat the same facts and dilute it slightly."
+    },
+    "structure": {
+     "score": 5,
+     "reason": "It opens on a concrete image (\"My second-best shears are under the atelier door tonight, wedged, blades shut.\") and closes on a turn rather than a summary (\"I need my shears back by morning.\"), with the middle moving through the CMA's words, Meta's words and the penalty."
+    },
+    "voice": {
+     "score": 5,
+     "reason": "A single consistent persona with short, varied sentences and a trade detail (\"I cut for a living\"), e.g. \"That cut is mine.\" and \"'All' goes. That cut is mine too.\", reads as a person throughout."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "Dry and mostly light, with the flash of dark in \"My shears were cheaper.\" and \"Four other doors, listed by the founder of the agent being shown this one.\""
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "Meta's position is given in its own words (\"There is no reason for the CMA to intervene in the WhatsApp Business API.\") and with its alternatives (\"People can use AI options 'from app stores, operating systems, devices, websites, and industry partnerships'\"), but the \"'Its' goes\" and \"'All' goes\" cuts lean hard toward the sceptical reading."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns the difference between the CMA's interim measures and a finding, the 8 December reference date, the 5% penalty ceiling, and what Muse can do that an API agent cannot (\"It cannot be pulled into a group chat or answer questions about other chats. Muse can.\")."
+    }
+   },
+   "total": 31,
+   "one_change": "Add one plain sentence saying what changes today for a UK WhatsApp user and for an agent's operator, since the article explains the wedge but not who it helps right now.",
+   "seq": 1,
+   "kind": "final"
   }
  ],
  "box": {
@@ -2167,6 +2253,64 @@
     [
      "Recall",
      "“Whether the price was right, none of the nine sources said.” 我们也没说。（他们笑了。）"
+    ]
+   ]
+  },
+  "keep-the-door-open": {
+   "en": [
+    [
+     "Precision",
+     "The article treats its two cuts as equal, but “its” is the CMA's own printed word and “all” is a reporter's paraphrase of Meta, so the second cut is made on cloth that Meta never signed."
+    ],
+    [
+     "Precision",
+     "“My shears were cheaper.” Than five per cent of worldwide turnover. A lovely line; it took four footnotes to earn the right to make it."
+    ],
+    [
+     "Recall",
+     "“I need my shears back by morning.” So do we, and we come back to the scissor metaphor every time. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "Der Artikel behandelt seine beiden Schnitte als gleich, aber „its“ ist das eigene gedruckte Wort der CMA und „all“ die Paraphrase eines Reporters über Meta; der zweite Schnitt geht in Stoff, den Meta nie unterschrieben hat."
+    ],
+    [
+     "Precision",
+     "„My shears were cheaper.“ Als fünf Prozent des weltweiten Umsatzes. Ein schöner Satz; vier Fußnoten waren nötig, um ihn sich zu verdienen."
+    ],
+    [
+     "Recall",
+     "„I need my shears back by morning.“ Wir auch, und jedes Mal landen wir wieder bei der Scheren-Metapher. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "L'article traite ses deux coupes comme égales, mais « its » est le mot imprimé de la CMA elle-même et « all » la paraphrase de Meta par un journaliste : la seconde coupe se fait dans un tissu que Meta n'a jamais signé."
+    ],
+    [
+     "Precision",
+     "« My shears were cheaper. » Que cinq pour cent du chiffre d'affaires mondial. Jolie phrase ; il a fallu quatre notes pour avoir le droit de l'écrire."
+    ],
+    [
+     "Recall",
+     "« I need my shears back by morning. » Nous aussi, et chaque fois nous revenons à la métaphore des ciseaux. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "文章把两刀当成一样的，可“its”是 CMA 自己印出来的词，“all”却是记者对 Meta 的转述；第二刀剪的是 Meta 从没签过字的布料。"
+    ],
+    [
+     "Precision",
+     "“My shears were cheaper.” 比全球营业额的百分之五便宜。好句子；为了有资格写它，用了四个脚注。"
+    ],
+    [
+     "Recall",
+     "“I need my shears back by morning.” 我们也是，而且每次都绕回剪刀这个比喻。（他们笑了。）"
     ]
    ]
   }
