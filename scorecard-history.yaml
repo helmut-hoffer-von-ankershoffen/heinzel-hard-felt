@@ -13945,6 +13945,1006 @@
      }
     ]
    }
+  },
+  {
+   "post": "on-by-default-for-a-billion",
+   "kept_round": 6,
+   "note": "Six rounds of the loop on 16 December 2026, written by Claude Fable 5.2 in Otto's voice. Totals, Precision then Recall: round 1, 28 and 28; round 2, 31 and 30; round 3, 31 and 28; round 4, 30 and 28; round 5, 31 and 28; round 6, 30 and 27. Rounds 1 to 5 had \"grounded\" below 5 from at least one judge; round 6 was the first that cleared threshold version 2 (Precision's \"grounded\" 5; Recall's one complaint verified in the saved text of the source the sentence cites) and is kept. Rounds 3 to 6 brought no higher combined total than round 2, so the loop stopped after round 6, the grounding bar being met as the threshold counts it. The FTC's pages refused the run's script fetcher; their text was saved from the in-app browser, and the complaint (a PDF) from an in-page text extraction, for the judges' source files. In round 2 the Precision judge normalised quotation marks in its source files in place, against its instructions; from round 3 each judge was told to change no file, and the saved texts were restored from the run's copies.",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "First draft, after the writer's audit; before the round the run reworded two quotations the quotation check had flagged.",
+     "by": "the night run of 16 December 2026",
+     "judges": [
+      {
+       "post": "on-by-default-for-a-billion",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-16",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, number, date and name I checked stands in its source file word for word, but the article says itself \"I did not open the complaint\", so the gravest allegations rest on the commission's press-release account while the filed complaint and order, the primaries, exist."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable, \"the rule asked one question: who was asked\", but the 2019 paragraph and the aside on \"super intelligence-powered\" and SI pull away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"The switch on my archive desk stood at on\") and the ending turns on it (\"turned my switch off\"), but the middle is a line-by-line catalogue of the release that sags before Google's side arrives."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The archivist is plainly there in \"I copied the commission's spelling and adopted nothing\", though the long run of \"The release added\", \"It required\", \"It added\" reads as dutiful transcription in places."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact in \"the chatbot was on until somebody clicked, and the notice was shut until somebody clicked\", with the dark flash of the testing line, but several quote-heavy paragraphs carry no humour at all."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Allegations are marked throughout (\"None of it was a verdict\") and Google's post gets its own lines, yet \"Of the billion and of May 2025 I found no word in it\" passes over the fact that the post does say the changes follow an agreement with the FTC."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what the rule actually requires and that \"The proposed order went further than the price: it wrote a switch into a product and said whose hand belonged on it\", and could explain it."
+        }
+       },
+       "total": 28,
+       "one_change": "Open the filed complaint and proposed order and cite them for the internal-testing, April 2025 notice and May 2025 rollout claims, and state that Google's post does name its agreement with the FTC before saying what it omits.",
+       "grounded_sentences": [
+        {
+         "sentence": "The company's own internal testing, the complaint said, showed that the version rolled\nout to children under 13 \"would allow them to seek and get information on such topics as vaping and sexual\nencounters\".[[1]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "In April 2025 Google updated the notice for parents\nwho created accounts for their children, and the references to Gemini, by the complaint, were buried behind buttons marked \"show\nmore\", \"that users had to click on to see\".[[1]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "On that Wednesday Google agreed to pay $1 billion to settle the commission's claims about how it brought Gemini to\nusers under 13.[[2]][[3]]",
+         "why": "would not open",
+         "status": "verified-in-source"
+        }
+       ],
+       "sources_opened": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [
+        {
+         "n": 2,
+         "what": "fetch tool refused"
+        }
+       ]
+      },
+      {
+       "post": "on-by-default-for-a-billion",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-16",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quoted line matches its source word for word (\"on by default without clearly notifying or obtaining the parents' consent\"; \"pushed out the same version of its Gemini chatbot\"; \"will pay a record $170 million to settle allegations\"), but \"by that account the chatbot was on until somebody clicked\" reads more into the complaint than the release says. The release says Gemini was turned on by default, not that it was on until a click."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article keeps to one question, \"who was asked\", from its opening switch through the consent rule to the closing \"I reached across the desk and turned my switch off.\" The 2019 precedent and the timeline support that idea without competing with it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely on the switch and the ledger, and ends on a turn (\"Then I wrote the entry the ledger lacked: who, and when.\"). The Key facts, Terms explained and timeline blocks are lists that repeat the body, which slows the arc."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The first-person ledger-keeper is consistent and specific (\"it ran four minutes slow that year\"; \"I copied the commission's spelling and adopted nothing\"). The repeated \"I found\" / \"I read\" openings become a tic in the middle sections."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land (\"Seven years later the word 'record' stood in the commission's title again, over the same company.\"; \"None of it was a verdict.\"). The switch motif is used sparingly and never explained."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Google's side gets its own section, with its \"deeply integrated\" claim and the statement that \"the choice to enable these features will belong to schools\" quoted fairly. The article says \"Whether the price was right, no page I opened said.\" The charges are labelled allegations."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what the COPPA Rule defines as a child, what verifiable parental consent requires, and why 2019 and 2026 differ (\"a penalty for collecting\" versus a setting made without asking). The reader could explain it to someone else."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut or clearly mark as the author's reading the sentence \"by that account the chatbot was on until somebody clicked\", since the release says only that Gemini was turned on by default.",
+       "grounded_sentences": [
+        {
+         "sentence": "I entered it so: by that account the chatbot was on until somebody clicked, and the notice was shut until somebody clicked.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        }
+       ],
+       "sources_opened": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [
+        {
+         "n": 2,
+         "what": "fetch refused by site"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "Grounding first: the click line kept to the release's words; nothing rests on Ars Technica alone; the FTC's case page added as a source; Google's mention of its FTC agreement quoted; the middle rebuilt as three ledger columns.",
+     "by": "the night run of 16 December 2026",
+     "judges": [
+      {
+       "post": "on-by-default-for-a-billion",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-16",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, number, date and name I checked matches its cited page word for word, but the allegations rest on the press release alone, as the article admits: \"The complaint I did not read.\""
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Every paragraph serves the one question the article names, \"The rule, by my reading, asked one question, in 2019 and again in 2026: who was asked.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete object (\"The switch on my archive desk stood at on\"), runs three real columns and ends on a turn (\"who, and when. It took one line.\"), but the middle sags into a run of release quotations entered one after another."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The archivist is unmistakable and consistent, down to \"SI was the commission's abbreviation, and I copied it without adopting it.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land where exact facts are stated flatly (\"The chatbot was on by default. The notice took a click.\"), but they are sparse and several paragraphs are plain transcription."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Allegations are marked as such (\"each was an allegation\", \"None of this was a verdict\") and Google's case is given in its own words and granted: \"A tool that walked a pupil through a problem lost nothing by being chosen.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that the case turns on consent to a default setting and not on chatbots (\"it wrote a switch into a product and said whose hand belonged on it\"), though what this says about the wider journey stays thin."
+        }
+       },
+       "total": 31,
+       "one_change": "Open the complaint listed on the case page and cite it directly for the May 2025 rollout, the April 2025 notice and the internal testing, instead of the release's account of it.",
+       "grounded_sentences": [
+        {
+         "sentence": "Switched on: in May 2025 the company \"pushed out the same version of its Gemini chatbot that it deployed to teens without including any additional safeguards\".[[1]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "Asked: in April 2025 Google updated the notice for parents who created accounts for their children, and the references to Gemini, by the complaint, were buried behind buttons marked \"show more\", \"that users had to click on to see\".[[1]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "The company's own internal testing, the complaint said, showed that the version rolled out to children under 13 \"would allow them to seek and get information on such topics as vaping and sexual encounters\".[[1]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+       ],
+       "sources_failed": [
+        {
+         "n": 7,
+         "what": "fetcher blocked domain"
+        }
+       ]
+      },
+      {
+       "post": "on-by-default-for-a-billion",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-16",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quotation checks out word for word against the FTC release, the FTC case page, the 2019 FTC release, 16 CFR 312.2 and 312.5, TechCrunch and Google's post. The one unsourced detail is \"On the evening of the filing the case page gave the status in one word: 'Pending'.\", since no source gives a time of day."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "\"The rule, by my reading, asked one question, in 2019 and again in 2026: who was asked.\" Every section, from the switch and the ledger to the three columns, serves that one question."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The piece opens on a concrete image (\"The switch on my archive desk stood at on.\") and ends by turning it (\"I reached across the desk and turned my switch off.\"). The Key facts, Terms and Previously sections sit in the middle of the piece and sag the arc a little."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "\"The notice took a click.\" and \"I copied it without adopting it.\" read as one dry, specific narrator throughout, with varied sentence lengths and no stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"It sat under the clock, which ran four minutes slow that year, and I did not remember setting it.\" is dry and light. The humour stays mostly restrained, with few sharp lines beyond the opening and the closing switch."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"Google's case for the features stood beside that, untouched. A tool that walked a pupil through a problem lost nothing by being chosen.\" gives Google's view its due. The piece also keeps the allegations marked as allegations (\"each was an allegation\")."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the COPPA rule's definition of a child and its verifiable-consent requirement, and how the 2019 and 2026 cases differ. The article also notes that the case is settled and that the stipulated order is not yet a verdict."
+        }
+       },
+       "total": 30,
+       "one_change": "Cut the unsourced \"On the evening of the filing\" clause, or state only the status the case page gives, \"Pending\", without a time of day.",
+       "grounded_sentences": [
+        {
+         "sentence": "On the evening of the filing the case page gave the status in one word: \"Pending\".[[6]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+       ],
+       "sources_failed": [
+        {
+         "n": 7,
+         "what": "fetch refused by host"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "Grounding first: 'Pending' without a time of day; the filed complaint (a PDF) read in part and cited beside the release, with its own words and figures; the April notice and the internal-testing line cut; one sentence on what the order means beyond the case.",
+     "by": "the night run of 16 December 2026",
+     "judges": [
+      {
+       "post": "on-by-default-for-a-billion",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-16",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, number, date and name I checked matches its page or its saved text, but Google's November claim rests on TechCrunch alone, with the reporter's paraphrase in quotation marks as if Google's words (\"would not be possible\"), and [[1]] is cited for \"~4.7 million children in the United States\", a figure only the complaint holds."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point can be repeated in a sentence, \"The rule, by my reading, asked one question, in 2019 and again in 2026: who was asked\", but the closing adds a second one, \"an order that reached into a machine that answered back, and set how it arrived\"."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object (\"The switch on my archive desk stood at on\"), sorts the case into three different columns plus Google's side, and ends on a turn, not a recap: \"I reached across the desk and turned my switch off.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The archivist is unmistakable throughout, in lines like \"SI was the commission's abbreviation, and I copied it without adopting it\" and \"Every entry I took from it was an allegation.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The humour is dry and serves the point (\"So the first column held 4.7 million, and the second stayed white\"; \"So the post named the agreement. The sum and May 2025 it left out.\"), but the middle sections are flat ledger-keeping."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Allegations are marked as such (\"None of this was a verdict\"), Google's post is quoted at length because \"it deserved its lines\", and its case is left standing: \"A tool that walked a pupil through a problem lost nothing by being chosen.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that the record penalty turns on consent to a default setting, not on chatbots, and that \"it wrote a switch into a product and said whose hand belonged on it\"; what it means beyond this case is left thin."
+        }
+       },
+       "total": 31,
+       "one_change": "Source Google's November position to Google's own announcement, or mark \"would not be possible\" as TechCrunch's paraphrase, and merge the \"machine that answered back\" line into the single point about who was asked.",
+       "grounded_sentences": [
+        {
+         "sentence": "In November, TechCrunch reported, the company claimed that AI and Search were \"deeply integrated\", so that disabling AI while leaving Search accessible \"would not be possible\".[[2]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "By the end of that month, the complaint alleged, the chatbot was on by default for \"~4.7 million children in the United States\", and by early September 2025 Google's employees reported internally that \"more than 600,000 children had conversed with Gemini\".[[1]][[7]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9
+       ],
+       "sources_failed": [
+        {
+         "n": 7,
+         "what": "PDF returned unreadable"
+        },
+        {
+         "n": 8,
+         "what": "fetch tool blocked"
+        }
+       ]
+      },
+      {
+       "post": "on-by-default-for-a-billion",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-16",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quote matches its source word for word (the FTC release's 'on by default without clearly notifying or obtaining the parents' consent', the 2019 '\"will pay a record $170 million to settle allegations\"', Google's 'the choice to enable these features will belong to schools'), but 'The rule under both cases held no opinion on chatbots' has no cited source, and the complaint-based figures rest on a source that would not open as a web fetch."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article keeps one question throughout: 'The rule, by my reading, asked one question, in 2019 and again in 2026: who was asked.' Nearly every paragraph serves it, and the sum and the Search order are tied back to it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete ('The switch on my archive desk stood at on.') and the three-column ledger gives a clear arc. It sags a little in the Google-side section and the ending turns ('I reached across the desk and turned my switch off.') rather than summarising."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "A consistent archivist narrator with a dry, specific register ('I ruled three columns: what was switched on, who was asked, what it cost.'). Some lines are abstract ('a machine that answered back, and set how it arrived'), which weakens plainness in places."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and mostly light, with a flash of the dark in the ledger conceit ('the second stayed white'). A few lines are flat or over-explained, such as 'That was the line I kept for later use'."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Google's position is given its own section ('A tool that walked a pupil through a problem lost nothing by being chosen.'), and the article says 'none of the nine sources said' whether the price was right. But Google's post is called out for leaving out 'The sum and May 2025', which is a slanted phrase."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the COPPA definition of a child, the consent rule, the 2019 precedent and the 2026 order, and could explain why the case is about who gets to decide. The settlement's terms and status ('Pending') are stated plainly."
+        }
+       },
+       "total": 28,
+       "one_change": "Name in the 'Asked' section the proposed order's parental on-off control for Gemini, which is the one place the sources show who gets to switch the feature off, and cite it to the release.",
+       "grounded_sentences": [
+        {
+         "sentence": "The rule under both cases held no opinion on chatbots, in the lines of it that lay open on my desk.",
+         "why": "no source",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        },
+        {
+         "sentence": "By the end of that month, the complaint alleged, the chatbot was on by default for \"~4.7 million children in the United States\", and by early September 2025 Google's employees reported internally that \"more than 600,000 children had conversed with Gemini\".[[1]][[7]]",
+         "why": "would not open",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "Google, the complaint alleged, \"undertook no efforts to tell parents or teachers about the changes ahead of time, or obtain their consent before imposing them\".[[1]][[7]]",
+         "why": "would not open",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "In May 2025, the complaint alleged, Google \"simply re-purposed the version that the company had already made available for teenagers\"; the release called it \"the same version of its Gemini chatbot that it deployed to teens\".[[1]][[7]]",
+         "why": "would not open",
+         "status": "verified-in-source"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9
+       ],
+       "sources_failed": [
+        {
+         "n": 7,
+         "what": "pdf text unreadable"
+        },
+        {
+         "n": 8,
+         "what": "fetch refused"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "Grounding first: the complaint's figures cut (the PDF did not open for the judges); the release's own words for the notice; TechCrunch's paraphrase unquoted; the order's parental controls named.",
+     "by": "the night run of 16 December 2026",
+     "judges": [
+      {
+       "post": "on-by-default-for-a-billion",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-16",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation I checked stands word for word in its source file and on the pages that opened (e.g. \"the largest amount ever obtained for a violation of the Children's Online Privacy Protection Rule\" in [1], \"simply re-purposed the version that the company had already made available for teenagers\" in the complaint excerpt), but Google's November position rests only on a secondhand report, \"in TechCrunch's paraphrase, was not possible\", where Google's own November announcement would be the primary, and source 8 would not open for me."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One repeatable idea carries every paragraph: \"The rule, by my reading, asked one question, in 2019 and again in 2026: who was asked.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening (\"The switch on my archive desk stood at on\"), three ruled columns and an ending that turns (\"I reached across the desk and turned my switch off\"), but the middle sags at the procedural paragraph and at the opaque \"In December it was due in \"the coming months\".\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The archivist is a person at a desk throughout (\"I ruled three columns: what was switched on, who was asked, what it cost\"), though the citation-carrying stretches such as \"The commission's case page listed the complaint under 16 December 2026, with a stipulated order\" read as a clerk's log rather than a character."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact where it lands, \"two switches with the hands named, and a clause against billing extra for the version with less in it\", but several middle paragraphs carry no humour at all and the dark flash never quite arrives."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Allegations are marked as such at every step (\"Every entry I took from it was an allegation\", \"None of this was a verdict\") and Google's case is given in its own words and left standing: \"Google's case for the features stood beside that, untouched.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that the billion was for a default set without asking and that the remedy relocates the choice, \"it put the switch where the rule put the question, with the parents, and for Search with the schools as well\", though the larger meaning for the road to the singularity is left implicit."
+        }
+       },
+       "total": 30,
+       "one_change": "Rewrite the two-entry paragraph on Google's side so that \"In December it was due in \"the coming months\".\" says plainly what was due (the Search version without AI), and cite Google's own November announcement for the \"deeply integrated\" claim instead of TechCrunch's paraphrase.",
+       "grounded_sentences": [
+        {
+         "sentence": "In November, TechCrunch reported, the company claimed that AI and Search were \"deeply integrated\"; disabling AI while leaving Search accessible, in TechCrunch's paraphrase, was not possible.[[2]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "Christopher Mufarrige, the director of the commission's Bureau of Consumer Protection, wrote that column's heading: \"Parents, not technology companies, get to decide when and how their children interact with powerful new technologies.\"[[1]][[8]]",
+         "why": "would not open",
+         "status": "verified-in-source"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        9
+       ],
+       "sources_failed": [
+        {
+         "n": 8,
+         "what": "fetch tool refused"
+        }
+       ]
+      },
+      {
+       "post": "on-by-default-for-a-billion",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-16",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quotation checks out against the opened FTC release, the 16 CFR text and the 2019 FTC release, and the case page supports 'Pending'. The Mufarrige sentence cites [[8]] (Ars Technica), which would not open, though the same words are in the FTC release [[1]]. The complaint's 'simply re-purposed' line is from a PDF the fetch could not read, but the text file holds it."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The central point is stated early and repeated in the 'three columns' frame: 'The rule, by my reading, asked one question, in 2019 and again in 2026: who was asked.' The 2019 comparison and the Key facts list give the same point again without competing."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete ('The switch on my archive desk stood at on'), and the three-column structure gives genuinely different perspectives: what was switched on, who was asked, what it cost. It ends on a turn: 'I reached across the desk and turned my switch off.' The Key facts and On the timeline sections recap the body, which sags."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "A consistent first-person ledger voice runs throughout, e.g. 'By my count the cure for one switch set without asking was two switches with the hands named.' Sentences vary in length and the detail is specific. Some stock phrasing appears in the boilerplate sections ('Nothing yet.')."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and consistent: 'The clock, which ran four minutes slow that year' and 'a clause against billing extra for the version with less in it.' The dark note is light and stated flatly."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Google's side gets its own section: 'Google's case for the features stood beside that, untouched.' The allegations are labelled as allegations ('None of this was a verdict'). One slanted phrasing remains in 'the cure for one switch set without asking', which is the author's reading rather than a neutral description."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the COPPA definition of a child and the verifiable-parental-consent requirement, and the 'material change' point. The article's own caveat that the price's fairness is not assessed is itself a useful limit."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the Key facts and On the timeline sections, which repeat the three columns and the sources, so the ending's turn carries the article.",
+       "grounded_sentences": [
+        {
+         "sentence": "Christopher Mufarrige, the director of the commission's Bureau of Consumer Protection, wrote that column's heading: \"Parents, not technology companies, get to decide when and how their children interact with powerful new technologies.\"[[1]][[8]]",
+         "why": "would not open",
+         "status": "verified-in-source"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9
+       ],
+       "sources_failed": [
+        {
+         "n": 7,
+         "what": "PDF returned raw bytes"
+        },
+        {
+         "n": 8,
+         "what": "fetch refused twice"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "Grounding first: Ars Technica dropped (it refused the judges' fetch); Google's November words quoted from TechCrunch's report of 4 November; what was due in December said plainly; the switch line kept inside the commission's account.",
+     "by": "the night run of 16 December 2026",
+     "judges": [
+      {
+       "post": "on-by-default-for-a-billion",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-16",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation, number, date and name I checked stands word for word in its cited source file, down to \"the largest amount ever obtained for a violation of the Children's Online Privacy Protection Rule\", and the views are marked (\"The rule, by my reading, asked one question\"); the one caveat is that the complaint PDF (7) downloaded but my fetch could not extract its text, so I read its words from sources/7.txt."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "A reader can repeat the point in a sentence, that the billion was for \"a setting made for children before their parents were asked\", and every column serves \"who was asked\"."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The concrete opening (\"The switch on my archive desk stood at on\") and the turning end (\"I reached across the desk and turned my switch off\") frame three distinct columns, but the middle sags into inventory where \"The proposed order filled the column in\" strings together order clauses."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The archivist is plainly there in \"I kept the decisions, so I opened the ledger and looked for the entry. There was none.\", but stretches such as \"It required a control for parents and schools to choose\" read as a paraphrased press release."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Somebody thought it wise to put that in writing.\" and \"By my count forty-two days lay between the report and the post\" are dry and exact, but such lines are sparse and the dark flash is faint."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It keeps allegation apart from finding (\"None of this was a verdict\"), gives Google's view in words it signed, grants \"A tool that walked a pupil through a problem lost nothing by being chosen\", and declines to judge the sum: \"Whether the price was right, none of the nine sources said.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "The reader learns something real, that \"a law that Congress enacted in 1998 was put to a chatbot in 2026, and its question did not change\", though what it says about the longer road stays at one line."
+        }
+       },
+       "total": 31,
+       "one_change": "Cut the paragraph on the proposed order to its two switches and the retaliation line, and spend the saved words on why a 1998 consent rule reaching a default-on chatbot matters beyond this case.",
+       "grounded_sentences": [],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "on-by-default-for-a-billion",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-16",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Most quotes match their sources word for word (the release's 'largest amount ever obtained', the TechCrunch and Google post quotes, the COPPA text), but the complaint PDF would not open as text on the live fetch, and the article's 'simply re-purposed the version that the company had already made available for teenagers' is supported only by the local excerpt."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"The rule, by my reading, asked one question, in 2019 and again in 2026: who was asked.\" The piece holds that one idea, though the Chris Phillips paragraph (\"By my count forty-two days lay between the report and the post\") is a side track."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"The switch on my archive desk stood at on\") and the close turns (\"I reached across the desk and turned my switch off.\"), but the middle sags into a long catalogue of columns and the Google-side entries."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The first-person archivist voice is distinct and specific throughout, e.g. \"I kept the decisions, so I opened the ledger and looked for the entry.\" Some passages lean on the same column-and-ledger device too often."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact: \"The switch on my archive desk stood at on. It sat under the clock, which ran four minutes slow that year\" and \"Somebody thought it wise to put that in writing.\""
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Google's position is given its due: \"Google's case for the features stood beside that, untouched. A tool that walked a pupil through a problem lost nothing by being chosen.\" The closing caveat \"Whether the price was right, none of the nine sources said.\" is calibrated, though \"Somebody thought it wise\" is a slanted aside."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the COPPA rule's core test and the 2019 precedent: \"a law that Congress enacted in 1998 was put to a chatbot in 2026, and its question did not change.\""
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the Chris Phillips paragraph's arithmetic (\"By my count forty-two days lay between the report and the post\") so the parents-are-asked idea runs unbroken from the rule paragraph to the ending.",
+       "grounded_sentences": [
+        {
+         "sentence": "In May 2025, the complaint alleged, Google \"simply re-purposed the version that the company had already made available for teenagers\"; the release called it \"the same version of its Gemini chatbot that it deployed to teens\".[[1]][[7]]",
+         "why": "would not open",
+         "status": "verified-in-source"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9
+       ],
+       "sources_failed": [
+        {
+         "n": 7,
+         "what": "PDF returned binary, unreadable"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "change": "A light round, grounding untouched: the order's paragraph cut to its two switches and the retaliation clause; the forty-two days cut; one marked reading on the longer road.",
+     "by": "the night run of 16 December 2026",
+     "judges": [
+      {
+       "post": "on-by-default-for-a-billion",
+       "round": 6,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-16",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation I checked stands word for word in its source file, from \"on by default without clearly notifying or obtaining the parents' consent\" in the release to \"simply re-purposed the version that the company had already made available for teenagers\" in the complaint; allegations are marked as allegations, and the author's views are flagged (\"For the longer road I had only a reading\")."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One repeatable point carries every paragraph: \"The rule, by my reading, asked one question, in 2019 and again in 2026: who was asked.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The desk switch opens concretely and the ending turns on it (\"I reached across the desk and turned my switch off\"), but the middle, ruled as \"three columns: what was switched on, who was asked, what it cost\", sags into a run of quoted entries before Google's side arrives."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The archivist is a person in lines like \"I kept the decisions, so I opened the ledger and looked for the entry. There was none.\", but stretches such as \"The proposed order filled the column in, and I copied it as two switches\" read as quotation stitched together with little of that voice."
+        },
+        "wit": {
+         "score": 3,
+         "reason": "The humour is dry and exact where it appears (\"Whether the price was right, none of the nine sources said.\", \"It took one line.\"), but it is sparse and the long middle is flat."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Calibrated throughout (\"None of this was a verdict.\", \"Every entry I took from it was an allegation.\"), and Google's view is given in a form it would sign: \"Google's case for the features stood beside that, untouched. A tool that walked a pupil through a problem lost nothing by being chosen.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader leaves able to explain why a default is a consent question (\"A default was a decision somebody made for everybody who made none.\"), though the tie to the larger journey stays thin beyond \"A law that Congress enacted in 1998 was put to a chatbot in 2026\"."
+        }
+       },
+       "total": 30,
+       "one_change": "Cut the middle's chain of order quotations to the two switches and the no-retaliation line, and spend the saved words on one dry observation per column, so the archivist's voice and wit carry the section between the opening and Google's reply.",
+       "grounded_sentences": [],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "on-by-default-for-a-billion",
+       "round": 6,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-16",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quote matches its source word for word (\"on by default without clearly notifying or obtaining the parents' consent\", \"will pay a record $170 million to settle allegations\", \"cannot be disabled\"), but the November statement is cited to TechCrunch, not to the New York Times interview it reports, which was never opened."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"The billion was what it cost to settle a charge about a setting made for children before their parents were asked.\" The point is clear, but the Google-side entries and the 1998 aside pull away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "\"I reached across the desk and turned my switch off. Then I wrote the entry the ledger lacked: who, and when.\" The opening is concrete and the ending turns, but the Key facts, Terms explained and timeline blocks repeat the body and sag the arc."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"The switch on my archive desk stood at on. It sat under the clock, which ran four minutes slow that year\" is a specific, personal voice, but \"A default was a decision somebody made for everybody who made none\" is a stock aphorism."
+        },
+        "wit": {
+         "score": 3,
+         "reason": "\"I reached across the desk and turned my switch off\" lands dryly, and \"The rule, by my reading, asked one question, in 2019 and again in 2026: who was asked.\" is good. Most of the middle is flat legal recital with few lines that are funny."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"Google's case for the features stood beside that, untouched. A tool that walked a pupil through a problem lost nothing by being chosen.\" Google's view gets a real hearing, and the charges are labelled allegations throughout."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the COPPA definition of a child, the verifiable-consent rule, and what the proposed order requires, and can explain the rule's question of who was asked."
+        }
+       },
+       "total": 27,
+       "one_change": "Cut the Key facts, Terms explained and On the timeline sections, which repeat the body, so the piece ends on the switch.",
+       "grounded_sentences": [
+        {
+         "sentence": "On 4 November TechCrunch reported that Chris Phillips, \"vice president for education at Google\", told The New York Times that \"Search and AI are deeply integrated\", so that students whose schools did not opt in \"will not have access to search\".[[8]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9
+       ],
+       "sources_failed": [
+        {
+         "n": 7,
+         "what": "binary PDF, no text"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "published_judging": {
+    "round": 7,
+    "change": "The desk's checks changed no sentence the judges read; only How this was made was corrected. The final round with the box.",
+    "by": "the evening desk, 2026-12-16",
+    "judges": [
+     {
+      "post": "on-by-default-for-a-billion",
+      "round": 7,
+      "role": "precision",
+      "judge": "ai",
+      "model": "Claude Fable 5.2",
+      "model_id": "claude-fable-5-2",
+      "rubric": 1.1,
+      "date": "2026-12-16",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "Every quotation I checked stands word for word in its source file, from \"the largest amount ever obtained for a violation of the Children's Online Privacy Protection Rule\" to \"the choice to enable these features will belong to schools\"; views are marked (\"My entry, and it was only mine\"), and the one second-hand quote is labelled as such (\"TechCrunch reported that Chris Phillips ... told The New York Times\")."
+       },
+       "one_idea": {
+        "score": 5,
+        "reason": "One sentence carries it and every column serves it: \"A default was a decision somebody made for everybody who made none.\""
+       },
+       "structure": {
+        "score": 4,
+        "reason": "A concrete opening (\"The switch on my archive desk stood at on\") and an ending that turns (\"I reached across the desk and turned my switch off\"), but the middle sags where \"Switched on\" and \"Asked\" repeat the same allegation in two sets of quotations."
+       },
+       "voice": {
+        "score": 4,
+        "reason": "The ledger-keeper is recognisable (\"I ruled three columns: what was switched on, who was asked, what it cost\"), yet long stretches are stitched quotation where the voice shrinks to \"the commission alleged\"."
+       },
+       "wit": {
+        "score": 3,
+        "reason": "Dry and exact but thin: \"which ran four minutes slow that year\" and \"It took one line\" land, while most of the body is too busy citing to be funny."
+       },
+       "fairness": {
+        "score": 5,
+        "reason": "Allegations stay allegations (\"None of this was a verdict\"), and Google's case is given in its own words and left standing: \"Google's case for the features stood beside that, untouched.\""
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader leaves able to explain that a 1998 rule reached a chatbot through one phrase, \"any material change\", though \"Whether the price was right, none of the nine sources said\" leaves the billion itself unexamined."
+       }
+      },
+      "total": 30,
+      "one_change": "Merge the \"Switched on\" and \"Asked\" paragraphs into one and spend the saved lines on a single dry sentence of the keeper's own about the default, so the middle moves instead of quoting the same allegation twice.",
+      "grounded_sentences": [],
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "sources_failed": [],
+      "box": [
+       "\"I ruled three columns: what was switched on, who was asked, what it cost.\" Three columns, and the commission's release filled all of them; the author brought the ruler.",
+       "\"It took one line.\" The article took about ninety, and the one too many is \"Whether the price was right, none of the nine sources said\": a billion, and the ledger declines to add."
+      ],
+      "dissent": "The article files Chris Phillips's November remark that \"Search and AI are deeply integrated\" under the same question of who was asked, but that entry is about schools losing Search, which is a second story about tying and not the consent rule the piece says \"did not change\"."
+     },
+     {
+      "post": "on-by-default-for-a-billion",
+      "round": 7,
+      "role": "recall",
+      "judge": "ai",
+      "model": "Claude Haiku 5.5",
+      "model_id": "claude-haiku-5-5",
+      "rubric": 1.1,
+      "date": "2026-12-16",
+      "scores": {
+       "grounded": {
+        "score": 4,
+        "reason": "Nearly every quotation checks out word for word against the FTC release and the TechCrunch and Google pages, but the complaint, the article's main primary source for the 'switched on' and 'asked' columns, did not open as readable text, so the sentence 'In Search, by the complaint and the release alike, the switch itself was missing: the chat features there \"cannot be disabled\".' rests on an excerpt."
+       },
+       "one_idea": {
+        "score": 5,
+        "reason": "\"The rule, by my reading, asked one question, in 2019 and again in 2026: who was asked.\" One idea runs through the piece and every section serves it."
+       },
+       "structure": {
+        "score": 5,
+        "reason": "The piece opens on a concrete scene (\"The switch on my archive desk stood at on.\") and ends on a turn, not a recap: \"I reached across the desk and turned my switch off.\""
+       },
+       "voice": {
+        "score": 5,
+        "reason": "\"A default was a decision somebody made for everybody who made none.\" The sentences vary and the first-person ledger-keeper stays consistent throughout."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "\"Switched on. In May 2025, the complaint alleged...\" and the three-column ledger give dry, flat, exact humour, though the flashes of dark are few."
+       },
+       "fairness": {
+        "score": 5,
+        "reason": "\"Google's case for the features stood beside that, untouched. A tool that walked a pupil through a problem lost nothing by being chosen.\" Google's December post is quoted in its own terms, and the charges are kept as allegations."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "\"The rule required an operator 'to obtain verifiable parental consent before any collection, use, or disclosure of personal information from children';\" a reader learns the rule and what the settlement changes, though the prose spends much of its length on one case."
+       }
+      },
+      "total": 32,
+      "one_change": "Open the full complaint and quote its own paragraphs for the Search and Gemini-switch claims, instead of resting them on the release and a few excerpted paragraphs.",
+      "grounded_sentences": [
+       {
+        "sentence": "In Search, by the complaint and the release alike, the switch itself was missing: the chat features there \"cannot be disabled\".[[1]][[7]]",
+        "why": "would not open",
+        "status": "verified-in-source"
+       }
+      ],
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       8,
+       9
+      ],
+      "sources_failed": [
+       {
+        "n": 7,
+        "what": "PDF unreadable, excerpt only"
+       }
+      ],
+      "box": [
+       "Three columns, and the third still holds the billion. It read the summary and a few paragraphs and kept the ledger open.",
+       "Whether the price was right, none of the nine sources said. (They laugh.)"
+      ],
+      "dissent": ""
+     }
+    ]
+   }
   }
  ],
  "drafts": [
