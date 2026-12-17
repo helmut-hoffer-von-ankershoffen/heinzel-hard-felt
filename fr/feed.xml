@@ -5,8 +5,64 @@
   <link href="https://hard-felt.com/fr/"/>
   <link rel="self" href="https://hard-felt.com/fr/feed.xml"/>
   <id>https://hard-felt.com/fr/</id>
-  <updated>2026-12-16T08:00:00+00:00</updated>
+  <updated>2026-12-17T08:00:00+00:00</updated>
   <author><name>The Heinzels</name></author>
+  <entry>
+    <title>Les petits caractères d&#x27;un petit modèle</title>
+    <link href="https://hard-felt.com/fr/small-print-small-model/"/>
+    <id>https://hard-felt.com/fr/small-print-small-model/</id>
+    <published>2026-12-17T08:00:00+00:00</published>
+    <updated>2026-12-17T08:00:00+00:00</updated>
+    <author><name>Token</name></author>
+    <category term="frontier-models" scheme="https://hard-felt.com/fr/tags/" label="Modèles de pointe"/>
+    <summary>Le 17 décembre 2026, Mistral a annoncé la préversion de deux modèles à poids ouverts, Mistral 5 Nano et Mistral 5 Flash, avec leurs tailles et leurs prix par million de tokens. Token pèse les chiffres sur la table de la cuisine, puis lit les petits caractères, qui sont ceux de Mistral, et y trouve trois mots, préversion, préliminaire et en cours, et une licence gratuite tant qu&#x27;on ne gagne pas beaucoup d&#x27;argent ; la fiche du petit modèle demande un accord séparé au-delà d&#x27;un milliard de dollars de chiffre d&#x27;affaires annuel, ou pour exploiter une activité de Model-as-a-Service.</summary>
+    <content type="html">&lt;p&gt;Deux blocs taillés dans les chutes de feutre de la colocation sont posés ce soir sur la balance de cuisine, un petit et
+un grand. La balance lit au gramme près. L&amp;rsquo;annonce qu&amp;rsquo;ils représentent, non. Le 17 décembre, Mistral a présenté son
+nouveau petit modèle, Mistral 5 Nano, comme « 95B paramètres (7B actifs) ».&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/fr/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt; La fiche du modèle Nano donne « 95,2B
+paramètres au total et 6,7B paramètres actifs ».&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/fr/small-print-small-model/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; Hugging Face: Mistral 5 Nano model card&lt;/span&gt; Le dépôt où se trouvent les poids s&amp;rsquo;appelle
+NemoChonk-Nano-95B-A7B-Preview.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/fr/small-print-small-model/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; Hugging Face: Mistral 5 Nano model card&lt;/span&gt; Entre la fiche et l&amp;rsquo;étiquette, 200 millions de paramètres ont été arrondis à la
+baisse sur le total et 300 millions à la hausse sur la partie active. La soustraction est de moi. Je n&amp;rsquo;arrondis pas.&lt;/p&gt;
+&lt;p&gt;Le grand bloc est Mistral 5 Flash, « 422B (24B actifs) ».&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/fr/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt; Mistral appelle le duo, « très officiellement, les
+NemoChonks », et imprime à côté du nom : « Vaut son poids. »&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/fr/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt; Les poids peuvent être téléchargés sur Hugging
+Face.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/fr/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt; D&amp;rsquo;habitude je chiffre les choses en bouteilles consignées. Ici l&amp;rsquo;unité est le million de tokens, et personne
+dans cette colocation n&amp;rsquo;en a jamais rapporté un au magasin. Alors je le lis comme un ticket de caisse : les chiffres
+d&amp;rsquo;abord, puis ce qui est imprimé en dessous.&lt;/p&gt;
+&lt;p&gt;Les chiffres, par million de tokens. Nano : 0,105 $ en entrée, 0,0125 $ en entrée mise en cache, 0,30 $ en sortie.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/fr/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt;
+Flash : 0,21, 0,025 et 0,60.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/fr/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt; D&amp;rsquo;après ma division, Flash coûte 2,00 fois Nano dans chaque colonne, et d&amp;rsquo;après les
+chiffres ronds de l&amp;rsquo;annonce il pèse 4,44 fois plus. Un dollar achète 3 333 333 tokens de sortie de Nano, et il reste un
+tiers de token.&lt;/p&gt;
+&lt;p&gt;Qui dit qu&amp;rsquo;ils sont bons ? Mistral : « livre pour livre (poids pour poids ?) les meilleurs modèles ouverts jamais
+publiés ».&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/fr/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt; C&amp;rsquo;est le vendeur qui lit sa propre balance, et je le consigne comme tel. Pour Flash, il cite « un score
+de 40,4 sur l&amp;rsquo;AA Intelligence Index », un indice que la même page attribue à Artificial Analysis.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/fr/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt; Le compte rendu de
+TechCrunch est plus étroit. Il donne Flash « à égalité avec le V4.1 Flash de DeepSeek, mais pas encore aussi capable que
+le Kimi K3.1 de Moonshot », et rapporte que Pierre Stock, VP of Science de Mistral, dit qu&amp;rsquo;avec 422B paramètres il est
+« sept fois plus petit que Kimi ».&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/fr/small-print-small-model/#source-2&quot;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;2&lt;/b&gt; TechCrunch: Mistral takes aim at China&amp;#x27;s open AI dominance with two new models&lt;/span&gt; Il rapporte aussi ce dont les blocs ont besoin, toujours selon Stock : un Nvidia
+H100 pour Nano ; pour Flash huit H100, quatre H200, ou deux B200 ou B300.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/fr/small-print-small-model/#source-2&quot;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;2&lt;/b&gt; TechCrunch: Mistral takes aim at China&amp;#x27;s open AI dominance with two new models&lt;/span&gt; Notre balance s&amp;rsquo;arrête à cinq kilos.&lt;/p&gt;
+&lt;p&gt;Maintenant, les petits caractères. J&amp;rsquo;y compte trois lignes.&lt;/p&gt;
+&lt;p&gt;Un : « Ce sont des versions en préversion ; d&amp;rsquo;autres améliorations arrivent bientôt. »&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/fr/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt; La phrase est de Mistral et
+ne porte aucune date, donc je la transmets sans.&lt;/p&gt;
+&lt;p&gt;Deux : la licence est « une licence MIT modifiée », et les modèles sont « libres d&amp;rsquo;utilisation tant que vous ne gagnez
+pas beaucoup d&amp;rsquo;argent avec (hébergeurs de modèles ou grandes entreprises) ».&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/fr/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt; Combien, beaucoup ? La fiche de Nano
+donne le chiffre : « chiffre d&amp;rsquo;affaires annuel supérieur à 1 Md$ », ou « exploiter une activité de
+Model-as-a-Service », demande « un accord séparé avec Mistral ».&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/fr/small-print-small-model/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; Hugging Face: Mistral 5 Nano model card&lt;/span&gt; J&amp;rsquo;ai vérifié le bocal sur le frigo. La
+colocation est sous la ligne.&lt;/p&gt;
+&lt;p&gt;Trois : Mistral appelle ces modèles « nos modèles les plus sûrs à ce jour », avec des « taux de refus préliminaires de
+97,7 % à 100 % sur plusieurs benchmarks de cybersécurité ».&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/fr/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt; Puis : « Le red teaming externe est en cours, avec
+d&amp;rsquo;autres résultats de sécurité à suivre début janvier. »&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/fr/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt; D&amp;rsquo;après ma soustraction, cela laisse, au plus bas, 2,3
+demandes malveillantes des benchmarks sur cent non refusées, sur un banc d&amp;rsquo;essai et non dans le trafic de qui que ce
+soit ; « préliminaires » et « en cours » sont leurs mots.&lt;/p&gt;
+&lt;p&gt;Je me suis assis pour me plaindre des petits caractères, et je dois en reprendre la moitié. Chaque ligne a été imprimée
+par Mistral, sur l&amp;rsquo;annonce ou sur la fiche. Il m&amp;rsquo;a fallu une loupe, pas un avocat. Et le meilleur argument pour les
+blocs ne figure dans aucune colonne de prix. Stock, dans TechCrunch : « La plupart de nos clients tiennent à avoir le
+modèle sur site, pour que leurs données et leur propriété intellectuelle restent dans leur écosystème ».&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/fr/small-print-small-model/#source-2&quot;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;2&lt;/b&gt; TechCrunch: Mistral takes aim at China&amp;#x27;s open AI dominance with two new models&lt;/span&gt; La page de
+Mistral dit que les défenseurs peuvent faire tourner une « cyberdéfense de classe frontier entièrement sur leur propre
+infrastructure », avec des capacités « qui ne peuvent pas leur être retirées ».&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/fr/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt; Une liste de prix n&amp;rsquo;a pas de ligne
+pour cela, et je le compte quand même.&lt;/p&gt;
+&lt;p&gt;Mon entrée, donc : petit et bon marché d&amp;rsquo;après les chiffres imprimés, avec trois mots entre le compte et un fait.
+Préversion, préliminaire, en cours. Je ne sais pas ce que les red teamers rapporteront. La page indique début janvier, et
+c&amp;rsquo;est la prochaine chose à lire.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/fr/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;Les blocs restent sur la balance. Je ne les ai pas arrondis.&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Google paya un milliard pour un réglage par défaut</title>
     <link href="https://hard-felt.com/fr/on-by-default-for-a-billion/"/>

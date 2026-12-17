@@ -1381,6 +1381,92 @@
    "one_change": "Add one plain sentence saying what changes today for a UK WhatsApp user and for an agent's operator, since the article explains the wedge but not who it helps right now.",
    "seq": 1,
    "kind": "final"
+  },
+  {
+   "post": "small-print-small-model",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Fable 5.2",
+   "model_id": "claude-fable-5-2",
+   "rubric": 1.1,
+   "date": "2026-12-17",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every quotation, price, date and name I checked matches the three pages word for word, including \"95.2B total parameters and 6.7B active parameters\" on the card against \"95B parameters (7B active)\" on the announcement, and the seller's praise is entered as the seller's (\"That is the seller reading its own scale, and I enter it as that\")."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The point is repeatable, \"three words between the count and a fact. Preview, preliminary, ongoing\", but the price arithmetic (\"One dollar buys 3,333,333 tokens of Nano's output, with a third of a token over\") is an aside that serves the character more than the idea."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "Concrete opening on the scale and an ending that turns (\"I sat down to complain about small print, and I have to take half of it back\"), but the perspectives are the seller, the seller's VP in a news report and the seller's model card, and \"Now the small print. I count three lines\" reads as a list."
+    },
+    "voice": {
+     "score": 5,
+     "reason": "Unmistakably the counting character throughout, in short declaratives of his own: \"The subtraction is mine. I do not round.\""
+    },
+    "wit": {
+     "score": 4,
+     "reason": "Dry and exact where it lands (\"Our scale stops at five kilograms\", \"I checked the jar on the fridge. The flat is under the line\"), but the deposit-bottle line (\"nobody in this flat has ever carried one back to the shop\") is forced and there is no flash of the dark."
+    },
+    "fairness": {
+     "score": 5,
+     "reason": "The best case for the models is given in the maker's own words and counted (\"A price list has no line for that, and I count it anyway\"), and the 2.3 per cent is calibrated at once as \"on a test bench and not in anybody's traffic\"."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns how to read a model launch, including that the licence's \"a lot of money\" means \"annual revenue above $1B\" on the card, but learns little about what these models change on the road to the singularity beyond their price and size."
+    }
+   },
+   "total": 31,
+   "one_change": "Cut the tokens-per-dollar and 2.00-times sums from the third paragraph and spend those sentences on one voice that is not Mistral's, for example what Artificial Analysis itself publishes for the 40.4, so that the receipt has a second signature.",
+   "seq": 1,
+   "kind": "final"
+  },
+  {
+   "post": "small-print-small-model",
+   "role": "recall",
+   "judge": "ai",
+   "model": "Claude Haiku 5.5",
+   "model_id": "claude-haiku-5-5",
+   "rubric": 1.1,
+   "date": "2026-12-17",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "\"Mistral 5 Nano ... \"95B parameters (7B active)\"\" and \"Nano's model card has \"95.2B total parameters and 6.7B active parameters\"\": every quote, number and date was found word for word in the fetched pages and in sources/1.txt to 3.txt, and the subtraction and division are marked as the author's own."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "\"By Mistral's own pages the two models are small and cheap, and they are also a preview with preliminary safety figures\": one point, but the piece also runs threads on the jar, the hardware, the on-prem argument and the magnifying glass, which compete with it."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "\"The blocks stay on the scale. I have not rounded them.\" turns back to the opening image, but the sags come from the furniture: \"## Key facts\", \"## Terms explained\", \"## Previously\" and \"## On the timeline\" restate the body after it has already made its point."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "\"I do not round.\" and \"I needed a magnifying glass and no lawyer.\" are specific and plainly one person, though \"I count it anyway\" and \"I checked the jar on the fridge\" repeat the same move."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "\"The flat is under the line.\" is dry and exact, and \"Preview, preliminary, ongoing\" lands; \"I count it anyway\" and \"the kitchen scale\" are lighter, and a few lines are merely flat."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "\"A price list has no line for that, and I count it anyway.\" gives Stock's on-prem argument its full weight, but \"the seller reading its own scale\" and \"small print\" frame Mistral's own words as suspect rather than as a claim to weigh."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "\"Mistral 5 Nano ... \"95B parameters (7B active)\"\" with the prices per million tokens, the revenue threshold of $1B and the preview status gives a reader real facts to remember, but the explanation of \"active\" is left out on purpose (\"so this page does not either\")."
+    }
+   },
+   "total": 29,
+   "one_change": "Cut the Key facts, Terms explained, Previously and On the timeline sections, which repeat the body, so the piece ends on its one point.",
+   "seq": 1,
+   "kind": "final"
   }
  ],
  "box": {
@@ -2311,6 +2397,96 @@
     [
      "Recall",
      "“I need my shears back by morning.” 我们也是，而且每次都绕回剪刀这个比喻。（他们笑了。）"
+    ]
+   ]
+  },
+  "small-print-small-model": {
+   "en": [
+    [
+     "Precision",
+     "The article enters \"small and cheap by the printed numbers\" as its own finding, but \"small\" is Mistral's comparison with trillion-parameter models, and a block that needs \"eight H100s\" is small only on the seller's scale."
+    ],
+    [
+     "Recall",
+     "I read the piece as more sceptical of the announcement than its \"I have to take half of it back\" admits, since the entry it reaches is mostly about the small print."
+    ],
+    [
+     "Recall",
+     "\"Key facts\", \"Terms explained\", \"Previously\", \"On the timeline\": four sections of furniture for one scale."
+    ],
+    [
+     "Precision",
+     "A lovely receipt. \"One dollar buys 3,333,333 tokens of Nano's output, with a third of a token over\": that is one sentence too many, and I would like the third of a token back."
+    ],
+    [
+     "Recall",
+     "\"The flat is under the line.\" Yes, and the jar is the only thing on the fridge this article checked. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "Der Artikel trägt „small and cheap by the printed numbers“ als eigenen Befund ein, doch „small“ ist Mistrals Vergleich mit Modellen im Billionen-Parameter-Bereich, und ein Klotz, der „eight H100s“ braucht, ist nur auf der Waage des Verkäufers klein."
+    ],
+    [
+     "Recall",
+     "Ich lese das Stück als skeptischer gegenüber der Ankündigung, als sein „I have to take half of it back“ zugibt, denn der Eintrag, bei dem es ankommt, handelt größtenteils vom Kleingedruckten."
+    ],
+    [
+     "Recall",
+     "„Key facts“, „Terms explained“, „Previously“, „On the timeline“: vier Abschnitte Mobiliar für eine einzige Waage."
+    ],
+    [
+     "Precision",
+     "Ein hübscher Kassenbon. „One dollar buys 3,333,333 tokens of Nano's output, with a third of a token over“: das ist ein Satz zu viel, und ich hätte das Drittel Token gern zurück."
+    ],
+    [
+     "Recall",
+     "„The flat is under the line.“ Ja, und das Glas ist das Einzige auf dem Kühlschrank, was dieser Artikel geprüft hat. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "L'article inscrit « small and cheap by the printed numbers » comme sa propre conclusion, mais « small » est la comparaison de Mistral avec des modèles à mille milliards de paramètres, et un bloc qui exige « eight H100s » n'est petit que sur la balance du vendeur."
+    ],
+    [
+     "Recall",
+     "Je lis le texte comme plus sceptique envers l'annonce que ne l'avoue son « I have to take half of it back », puisque l'entrée à laquelle il aboutit porte surtout sur les petits caractères."
+    ],
+    [
+     "Recall",
+     "« Key facts », « Terms explained », « Previously », « On the timeline » : quatre sections de mobilier pour une seule balance."
+    ],
+    [
+     "Precision",
+     "Un joli ticket de caisse. « One dollar buys 3,333,333 tokens of Nano's output, with a third of a token over » : c'est une phrase de trop, et je voudrais qu'on me rende le tiers de token."
+    ],
+    [
+     "Recall",
+     "« The flat is under the line. » Oui, et le bocal est la seule chose sur le frigo que cet article ait vérifiée. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "文章把“small and cheap by the printed numbers”当作自己的结论记下，但“small”是 Mistral 拿万亿参数模型作的比较，而一块需要“eight H100s”的方块，只有在卖家的秤上才算小。"
+    ],
+    [
+     "Recall",
+     "我读这篇文章，觉得它对公告比“I have to take half of it back”所承认的更怀疑，因为它最后落笔的那条记录，主要讲的是小字。"
+    ],
+    [
+     "Recall",
+     "“Key facts”“Terms explained”“Previously”“On the timeline”：为一台秤摆了四节家具。"
+    ],
+    [
+     "Precision",
+     "一张漂亮的小票。“One dollar buys 3,333,333 tokens of Nano's output, with a third of a token over”：这是多余的一句，我想把那三分之一个 token 要回来。"
+    ],
+    [
+     "Recall",
+     "“The flat is under the line.” 是的，而冰箱上只有那个罐子，是这篇文章查过的东西。（他们笑了。）"
     ]
    ]
   }

@@ -15915,6 +15915,712 @@
      }
     ]
    }
+  },
+  {
+   "post": "small-print-small-model",
+   "kept_round": 1,
+   "note": "Four loop rounds: 62, 59, 62, 61. Rounds 2 to 4 did not beat round 1, and round 4 had 'grounded' 5 from both, so the loop stopped after three rounds without improvement; round 1 is kept (it clears threshold version 2; round 3 tied it but Precision's 'grounded' was 4). The desk narrowed two attributions; its first final round (31/28, desk_judging_first, round 5) did not clear on Recall's 'grounded' 4; the desk fixed the two sentences named and judged once more (31/29, the published judging).",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "First draft.",
+     "by": "the evening desk, 2026-12-17",
+     "judges": [
+      {
+       "post": "small-print-small-model",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-17",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation, number, date and name I checked matches its page word for word, including \"95.2B total parameters and 6.7B active parameters\" on the card, \"preliminary refusal rates of 97.7% to 100% across several cyber benchmarks\" on the announcement and \"seven times smaller than Kimi\" in TechCrunch; the sums are marked as the author's (\"The subtraction is mine\"), the vendor's claims are entered as such, and there is no forecast (\"I do not know what the red teamers will report\")."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable, \"small and cheap by the printed numbers, with three words between the count and a fact. Preview, preliminary, ongoing\", but the opening rounding discrepancy, the H100 list and \"One dollar buys 3,333,333 tokens of Nano's output\" are side counts that dilute it slightly."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening (\"Two blocks cut from the flat's felt offcuts are on the kitchen scale tonight\"), three distinct readers of the release (the seller, TechCrunch, the card) and a real turn (\"I have to take half of it back\"), but \"So my entry: small and cheap by the printed numbers\" then recaps before the closing image."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "Unmistakably the pedantic bookkeeper throughout: \"I do not round.\", \"I usually price things in deposit bottles\", \"I checked the jar on the fridge. The flat is under the line.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and built from exact facts stated flatly (\"Our scale stops at five kilograms.\", \"with a third of a token over\"), though the three numbered small-print lines run more as a ledger than as comedy, and the dark flash is only the quiet \"2.3 requests in a hundred not refused\"."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The vendor's claim is labelled without sneering (\"That is the seller reading its own scale, and I enter it as that\"), and the strongest case for the models is given in their own words and conceded: \"A price list has no line for that, and I count it anyway.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader leaves knowing the prices, the $1B licence line and that the safety figures are \"preliminary\" with red teaming \"ongoing\", and learns to read a release's small print; it is a solid lesson about one launch rather than a memorable insight into the larger journey."
+        }
+       },
+       "total": 31,
+       "one_change": "Cut the recap paragraph beginning \"So my entry\" down to the early-January pointer, so the piece ends on the turn (\"I have to take half of it back\") and the blocks on the scale rather than on a summary.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "small-print-small-model",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-17",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted figure and phrase checked against the opened pages: \"95B parameters (7B active)\" and \"422B (24B active)\" (Mistral), \"95.2B total parameters and 6.7B active parameters\" (model card), and the three price pairs (Mistral). The licence, preview, refusal-rate and red-teaming wording match Mistral's page, and the TechCrunch quotes match the TechCrunch page. The arithmetic (2.00, 4.44, 3,333,333, 2.3) is correct."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is \"small and cheap by the printed numbers, with three words between the count and a fact\", and most paragraphs serve it, but the scale and kilogram asides dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely (\"Two blocks cut from the flat's felt offcuts are on the kitchen scale tonight\") and ends on a turn (\"The blocks stay on the scale. I have not rounded them.\"). The middle run of figures and the appendix-style Key facts sag and partly repeat the body."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "\"The subtraction is mine. I do not round.\" and \"I needed a magnifying glass and no lawyer\" sound like one specific, plain person throughout, with varied sentence length and concrete detail."
+        },
+        "wit": {
+         "score": 5,
+         "reason": "\"Our scale stops at five kilograms.\" and \"The flat is under the line.\" are dry and exact, and \"Worth the weight.\" is used against the seller's own pun without cruelty."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It admits \"I have to take half of it back\" and gives Mistral's argument for on-prem use in fairness. But the refusal-rate and comparison figures rest on Mistral's own page and its VP's quotes, and no independent check of the safety figures is named as such."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how to read a model price per million tokens, that Nano's free use ends at $1B revenue or a Model-as-a-Service business, and that the safety figures are preliminary, which is memorable and usable."
+        }
+       },
+       "total": 31,
+       "one_change": "Name the independent check of the refusal figures, or say plainly that none was found, since the comparison and hardware quotes come from Mistral's own VP of Science.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "Recap and side counts cut; the lack of an outside check of the refusal figures said plainly; a sentence on the second opinion added.",
+     "by": "the evening desk, 2026-12-17",
+     "judges": [
+      {
+       "post": "small-print-small-model",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-17",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, price, parameter count and date I checked matches its page word for word, but \"That is the seller reading its own scale\" is said of a score on Artificial Analysis's index, which TechCrunch calls \"an evaluation from Artificial Analysis\", and \"The second opinion came from the same shop\" covers a Kimi comparison the page gives in TechCrunch's own voice."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable, \"A release is weighed twice, once by whoever sells it and once by whoever comes after\", but the price arithmetic (\"Flash costs 2.00 times Nano in every column\" and \"weighs 4.44 times as much\") is set down and never used for it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"Two blocks cut from the flat's felt offcuts are on the kitchen scale tonight\" and turns honestly at \"I have to take half of it back\", but the middle is a walk down a list and the close \"I have underlined three words: preview, preliminary, ongoing\" half recaps."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The voice is one pedantic, likeable person throughout: \"The subtraction is mine. I do not round.\" and \"I checked the jar on the fridge. The flat is under the line.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The wit is dry and exact, as in \"nobody in this flat has ever carried one back to the shop\" and \"I needed a magnifying glass and no lawyer\", but it is all light with no flash of the dark, and the receipt figure is worked hard."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives the other side real due with \"the best argument for the blocks is in no price column\" and \"Every line of it was printed by Mistral\", but \"The second opinion came from the same shop\" slights the independent Artificial Analysis evaluation, which the article concedes only four paragraphs later."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the concrete terms behind the headline, such as \"annual revenue above $1B\" and \"External red teaming is ongoing\", and a habit of reading releases; what it says about the larger journey stays at one launch."
+        }
+       },
+       "total": 29,
+       "one_change": "Where the 40.4 score and the TechCrunch comparisons are introduced, say that the intelligence index is Artificial Analysis's own evaluation and that only the refusal figures are Mistral's internal count, so that \"the seller reading its own scale\" and \"the same shop\" apply to safety alone.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "That is the seller reading its own scale.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        },
+        {
+         "sentence": "The second opinion came from the same shop.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        }
+       ]
+      },
+      {
+       "post": "small-print-small-model",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-17",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every figure matches its source word for word (\"95B parameters (7B active)\", \"95.2B total parameters and 6.7B active parameters\", the prices, \"a modified MIT license\", \"external red teaming is ongoing\"), but \"The second opinion came from the same shop.\" says more than TechCrunch does: only the DeepSeek line is attributed to Stock, while the Kimi K3.1 line is TechCrunch's own unattributed sentence."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The central idea, that the blocks are weighed by the seller and the preview and safety small print is in Mistral's own words, is clear, but the article also runs a licence section, a safety section and a press-comparison section, which dilutes it somewhat."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "\"Two blocks cut from the flat's felt offcuts are on the kitchen scale tonight\" is a concrete opening and the receipt frame holds, but \"I sat down to complain about small print, and I have to take half of it back\" turns well while the closing \"That page in January is the next thing to read\" sags into a to-do."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "\"I usually price things in deposit bottles\" and \"I checked the jar on the fridge. The flat is under the line.\" read as one plainly human narrator with specific detail and varied sentences."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"pound-for-pound (weight-for-weight?) the best open models ever released\" and \"I needed a magnifying glass and no lawyer\" are dry and exact, with one flash of darkness, though a few lines (\"Who checked the count?\") are flatter."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"I have to take half of it back\" and \"A price list has no line for that, and I count it anyway\" give Mistral's case its due, but \"The second opinion came from the same shop.\" is a slanted phrase the cited text does not carry."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader learns how to read a model announcement (parameters, active counts, licence thresholds, preview and refusal caveats) and can explain it back, with the numbers checkable against the cited pages."
+        }
+       },
+       "total": 30,
+       "one_change": "Replace \"The second opinion came from the same shop.\" with a sentence that says what TechCrunch's own unattributed Kimi comparison is, and whose words the DeepSeek line is.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The second opinion came from the same shop.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "Grounding round: the seller's own scale narrowed to Mistral's own claim, the 40.4 given as Artificial Analysis's index; the second-opinion sentence cut; the dark flash on refusals sharpened; round 1's ending restored.",
+     "by": "the evening desk, 2026-12-17",
+     "judges": [
+      {
+       "post": "small-print-small-model",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-17",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, price, parameter count and date I checked matches its page word for word, and the sums are marked as the author's (\"The subtraction is mine\"); the one loose spot is \"In its own sentences TechCrunch has Flash ... 'seven times smaller than Kimi'\", because TechCrunch's sentence with those words ends \", said Stock\", so the page does not clearly give the size comparison in its own voice."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable (read the announcement as a receipt: \"the figures first, then what is printed under them\"), but the paragraph on who ranks Flash against DeepSeek and Kimi and the late on-prem argument (\"the best argument for the blocks is in no price column\") pull a little away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely (\"Two blocks cut from the flat's felt offcuts are on the kitchen scale tonight\") and the ending turns rather than recaps (\"I sat down to complain about small print, and I have to take half of it back\"), but the middle paragraph beginning \"Who says they are good?\" sags into a run of attributions."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "Unmistakably one pedantic, counting person throughout: \"I usually price things in deposit bottles\", \"I checked the jar on the fridge. The flat is under the line.\", \"I do not round.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and built on exact facts stated flatly (\"That is the seller reading its own scale\"; \"I needed a magnifying glass and no lawyer\"), though \"By weight, the large block is the bargain\" is a thinner joke and the benchmark paragraph has none."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It criticises the deed and gives the other side its due in words the holder said: \"Every line of it was printed by Mistral, on the announcement or the card\", Stock's on-prem quote, and \"I do not know what the red teamers will report\" instead of a forecast."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the concrete gap between label and card (\"200 million parameters were rounded off the total and 300 million onto the active part\"), the licence line (\"annual revenue above $1B\") and that the safety figures are self-reported, but \"active\" parameters are left unexplained (\"so this page does not either\"), which thins what the reader could explain."
+        }
+       },
+       "total": 30,
+       "one_change": "Tighten the \"Who says they are good?\" paragraph to the one distinction that matters (Mistral's claim versus Artificial Analysis's index) and attribute \"seven times smaller than Kimi\" as TechCrunch's sentence closes it, to Stock.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "In its own sentences TechCrunch has Flash \"on par with DeepSeek's V4.1 Flash, but not yet as capable as Moonshot's Kimi K3.1\", and \"seven times smaller than Kimi\".[[2]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        }
+       ]
+      },
+      {
+       "post": "small-print-small-model",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-17",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quote checked against the three pages and the source files, including 'a modified MIT license', '422B (24B active)', 'preliminary refusal rates of 97.7% to 100%' and 'We found internally that our model refuses'; the article attributes Mistral's claims to Mistral and the benchmark to Artificial Analysis."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point, that the seller's own small print is what a reader should weigh, runs through most paragraphs, but 'Terms explained' and 'Previously' are asides that dilute it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "'Two blocks cut from the flat's felt offcuts are on the kitchen scale tonight' is a concrete opening that ends on 'The blocks stay on the scale. I have not rounded them.', a turn. The stacked 'Key facts', 'One thing to remember', 'Terms explained', 'Previously' and 'On the timeline' sections sag into a reference page."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "'I usually price things in deposit bottles' and 'I checked the jar on the fridge. The flat is under the line.' read as one plain, specific person throughout."
+        },
+        "wit": {
+         "score": 5,
+         "reason": "'pound-for-pound (weight-for-weight?) the best open models ever released' and 'That is the seller reading its own scale' are dry and exact, with a flash of the dark in 'At the low end that leaves 2.3 malicious requests in a hundred not refused.'"
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "'I sat down to complain about small print, and I have to take half of it back' and 'A price list has no line for that, and I count it anyway' give the vendor's strongest argument its due."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the licence threshold ('free to use unless you are making a lot of money'), the parameter gap and the preview status, but the piece stays with one announcement and says little about the wider journey to the singularity."
+        }
+       },
+       "total": 32,
+       "one_change": "Replace the 'Key facts' and 'Terms explained' lists with prose that says why a 95B open-weight model at these prices matters for who can run frontier models.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "Stock's 'seven times smaller' attributed to him as TechCrunch reports it; the judging paragraph tightened; a line on the single GPU and small labs added; Key facts and Terms explained shortened.",
+     "by": "the evening desk, 2026-12-17",
+     "judges": [
+      {
+       "post": "small-print-small-model",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-17",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation, number, date and name I checked matches its page, including \"95.2B total parameters and 6.7B active parameters\" on the card against \"95B parameters (7B active)\" on the announcement, the six prices, \"annual revenue above $1B\" and Stock's \"We found internally\" sentence; the author's sums (200 million, 300 million, 2.00 times, 4.44 times, 2.3 in a hundred) are right and marked as his own (\"The subtraction is mine\"), and the limit of the evidence is stated (\"in the three pages I opened, nobody outside Mistral has counted\")."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable, read the announcement as a receipt, \"the figures first, then what is printed under them\", but the last section moves to a second point, \"the best argument for the blocks is in no price column\", which shares the ending with the small print instead of serving it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely (\"Two blocks cut from the flat's felt offcuts are on the kitchen scale tonight\") and ends on a real turn (\"I have to take half of it back\"), but the perspectives are the seller, the seller's card and a report quoting the seller, and the price paragraph is a list whose finding (\"2.00 times Nano in every column, for 4.44 times the parameters\") is stated and then dropped."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "Unmistakably one pedantic person throughout, in short flat sentences with specific detail: \"I do not round.\", \"I usually price things in deposit bottles\", \"I checked the jar on the fridge. The flat is under the line.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact where it lands (\"That is the seller reading its own scale\", \"I needed a magnifying glass and no lawyer\"), but the deposit-bottle line (\"nobody in this flat has ever carried one back to the shop\") is strained and the receipt figure is explained once more than it needs (\"which is where a receipt says what it meant\")."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It criticises the claim, not the company, concedes its own complaint (\"Every line of it was printed by Mistral, on the announcement or the card\"), gives the on-premises case in Mistral's and Stock's own words, and declines to guess (\"I do not know what the red teamers will report\")."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader leaves with the checkable particulars (free short of \"annual revenue above $1B\" and of running a Model-as-a-Service business, safety figures that are \"preliminary\" and found \"internally\", red-team results due in early January), but what a small, cheap, self-hosted open model means for the larger journey is left to the reader beyond \"capabilities 'that can't be taken away'\"."
+        }
+       },
+       "total": 31,
+       "one_change": "Either say what follows from Flash costing \"2.00 times Nano in every column, for 4.44 times the parameters\" or cut it, and tie the closing on-premises argument back to the receipt so the piece ends on one idea rather than two.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "small-print-small-model",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-17",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted figure, price, licence line, safety figure and TechCrunch quote matches the opened pages, e.g. \"on par with DeepSeek's V4.1 Flash, but not yet as capable as Moonshot's Kimi K3.1\" and \"95.2B total parameters and 6.7B active parameters\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"The scale reads to the gram. The announcement they stand for does not.\" The idea is that the numbers come from Mistral's own pages, but the price-list asides (the deposit bottles, the jar on the fridge) pull slightly away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "\"The blocks stay on the scale. I have not rounded them.\" closes on the opening image, which turns the piece. The section headers (Key facts, Terms explained, Previously, On the timeline) make the middle read more like a briefing than an essay."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I do not round.\" and \"I needed a magnifying glass and no lawyer.\" sound like one person throughout, with specific detail. The stock section headers and the repeated \"The subtraction is mine\" lose a little of that."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"pound-for-pound (weight-for-weight?) the best open models ever released\" and \"The flat is under the line.\" are dry and exact. \"Worth the weight.\" is quoted flatly, and the wit stays light without much of the dark flash."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "\"I sat down to complain about small print, and I have to take half of it back.\" gives Mistral's best argument its due, and \"Every line of it was printed by Mistral\" is stated without mockery."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the real parameter counts, the price per million tokens, the licence's revenue threshold, and that the safety figures are Mistral's own preliminary ones. The piece does not say much about the journey to the singularity."
+        }
+       },
+       "total": 30,
+       "one_change": "Name the three safety benchmarks the model card lists (StrongREJECT, JailbreakBench and the AgentHarm cyber subsets) where the article says only \"several cyber benchmarks\", so the reader can check the refusal figures.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      }
+     ]
+    }
+   ],
+   "desk_judging_first": {
+    "round": 5,
+    "change": "The desk's first final round, with the box: two attributions narrowed at the desk (the index named as Artificial Analysis's; 'seven times smaller' as Stock's words). Recall's 'grounded' 4 did not clear; the desk fixed the two sentences it named and judged again.",
+    "by": "the evening desk, 2026-12-17",
+    "judges": [
+     {
+      "post": "small-print-small-model",
+      "round": 5,
+      "role": "precision",
+      "judge": "ai",
+      "model": "Claude Fable 5.2",
+      "model_id": "claude-fable-5-2",
+      "rubric": 1.1,
+      "date": "2026-12-17",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "Every quotation, number, date and name I checked is on the page it cites, including \"95.2B total parameters and 6.7B active parameters\" on the card and \"seven times smaller than Kimi\" in TechCrunch, and the sums are marked as the author's (\"The subtraction is mine\")."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The point is the three words \"Preview, preliminary, ongoing\", but the article opens and closes on a second one, rounding (\"I have not rounded them\"), which the small print section never needs."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "A concrete opening on the scale and a real turn at \"I have to take half of it back\", but the next paragraph, \"So my entry: small and cheap by the printed numbers\", recaps before the last line lands."
+       },
+       "voice": {
+        "score": 5,
+        "reason": "Unmistakably the counting flatmate throughout: \"One dollar buys 3,333,333 tokens of Nano's output, with a third of a token over.\""
+       },
+       "wit": {
+        "score": 4,
+        "reason": "Dry and exact where it works (\"I checked the jar on the fridge. The flat is under the line.\"), but the prices paragraph is a flat list and \"The subtraction is mine\" is used twice."
+       },
+       "fairness": {
+        "score": 5,
+        "reason": "The seller's claim is entered as the seller's (\"That is the seller reading its own scale, and I enter it as that\") and its best argument is given in its own words and counted: \"A price list has no line for that, and I count it anyway.\""
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader learns where the licence line sits (\"annual revenue above $1B\") and how to read a preview, but \"cheap\" has no other model's price beside it and \"active\" is left undefined (\"so this page does not either\")."
+       }
+      },
+      "total": 31,
+      "one_change": "Put one comparable model's price per million tokens beside Nano's so that \"small and cheap by the printed numbers\" is a comparison and not the seller's adjective.",
+      "sources_opened": [
+       1,
+       2,
+       3
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [],
+      "box": [
+       "\"I do not round.\" Then, three paragraphs on: \"small and cheap\". Cheap next to what? The only other price on the page is its bigger sibling's.",
+       "\"The subtraction is mine.\" It says so twice. I counted; the second one is the sentence too many.",
+       "It explains parameters by telling us the card \"does not define 'active', so this page does not either\". A glossary that cites its own shrug. Thirty-one out of thirty-five, and I rounded nothing."
+      ],
+      "dissent": ""
+     },
+     {
+      "post": "small-print-small-model",
+      "round": 5,
+      "role": "recall",
+      "judge": "ai",
+      "model": "Claude Haiku 5.5",
+      "model_id": "claude-haiku-5-5",
+      "rubric": 1.1,
+      "date": "2026-12-17",
+      "scores": {
+       "grounded": {
+        "score": 4,
+        "reason": "Nearly every figure matches its page, for example \"95.2B total parameters and 6.7B active parameters\" and \"preliminary refusal rates of 97.7% to 100%\", but \"Nano is free only short of $1B in annual revenue and of running a Model-as-a-Service business\" turns the card's requirement of a separate agreement into a 'free' status neither page states, and \"At the low end that leaves 2.3 requests in a hundred not refused\" applies benchmark rates to real requests."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "\"Three words between the count and a fact. Preview, preliminary, ongoing.\" is one point, served by most paragraphs, but the licence, the price arithmetic and the safety figures each take a section and compete for the sentence a reader would repeat."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "\"The scale reads to the gram. The announcement they stand for does not.\" is a concrete opening, the sources give several different perspectives, and \"The blocks stay on the scale. I have not rounded them.\" turns back to the image, though the \"Key facts\" and \"Terms explained\" sections repeat the body."
+       },
+       "voice": {
+        "score": 4,
+        "reason": "\"I usually price things in deposit bottles\" and \"I checked the jar on the fridge. The flat is under the line.\" make a recognisable, plain-spoken person, but \"The subtraction is mine\" appears twice in the body and the same tic recurs in the key facts."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "\"I needed a magnifying glass and no lawyer\" and \"One dollar buys 3,333,333 tokens of Nano's output, with a third of a token over\" are dry and exact, though the repeated 'I do not round' idea goes flat by the third use."
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "\"I sat down to complain about small print, and I have to take half of it back\" and \"the best argument for the blocks is in no price column\" give the seller its due, but \"That is the seller reading its own scale\" and \"At the low end that leaves 2.3 requests in a hundred not refused\" slant the reading against Mistral."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader learns the prices, the parameter counts, the licence's revenue threshold and the preview status of the safety figures, but the piece says nothing about the journey to the singularity that the blog is about."
+       }
+      },
+      "total": 28,
+      "one_change": "Mark the two inferences, \"Nano is free only short of $1B\" and \"At the low end that leaves 2.3 requests in a hundred not refused\", as the article's own reading in the sentence where each appears, because the card and the benchmark pages say less.",
+      "sources_opened": [
+       1,
+       2,
+       3
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [
+       {
+        "sentence": "By Mistral's own pages the two models are small and cheap, and they are also a preview with preliminary safety figures,[[1]] and Nano is free only short of $1B in annual revenue and of running a Model-as-a-Service business.[[3]]",
+        "why": "the source says less",
+        "status": "verified-in-source"
+       },
+       {
+        "sentence": "At the low end that leaves 2.3 requests in a hundred not refused.",
+        "why": "the source says less",
+        "status": "open",
+        "missing": [
+         "2.3"
+        ]
+       }
+      ],
+      "box": [
+       "\"I do not round,\" it says, then divides by the announcement's round numbers to get 4.44.",
+       "\"I checked the jar on the fridge.\" Ask a reader what was on the scale and they will remember the jar."
+      ],
+      "dissent": "I read \"At the low end that leaves 2.3 requests in a hundred not refused\" as a benchmark figure the article turns into real traffic, where its author reads it as plain arithmetic."
+     }
+    ]
+   },
+   "published_judging": {
+    "round": 6,
+    "change": "The desk's second final round, with the box: the two sentences Recall named in the first final round narrowed to the author's subtraction on a test bench and to the card's separate agreement; nothing else changed.",
+    "by": "the evening desk, 2026-12-17",
+    "judges": [
+     {
+      "post": "small-print-small-model",
+      "round": 6,
+      "role": "precision",
+      "judge": "ai",
+      "model": "Claude Fable 5.2",
+      "model_id": "claude-fable-5-2",
+      "rubric": 1.1,
+      "date": "2026-12-17",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "Every quotation, price, date and name I checked matches the three pages word for word, including \"95.2B total parameters and 6.7B active parameters\" on the card against \"95B parameters (7B active)\" on the announcement, and the seller's praise is entered as the seller's (\"That is the seller reading its own scale, and I enter it as that\")."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The point is repeatable, \"three words between the count and a fact. Preview, preliminary, ongoing\", but the price arithmetic (\"One dollar buys 3,333,333 tokens of Nano's output, with a third of a token over\") is an aside that serves the character more than the idea."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "Concrete opening on the scale and an ending that turns (\"I sat down to complain about small print, and I have to take half of it back\"), but the perspectives are the seller, the seller's VP in a news report and the seller's model card, and \"Now the small print. I count three lines\" reads as a list."
+       },
+       "voice": {
+        "score": 5,
+        "reason": "Unmistakably the counting character throughout, in short declaratives of his own: \"The subtraction is mine. I do not round.\""
+       },
+       "wit": {
+        "score": 4,
+        "reason": "Dry and exact where it lands (\"Our scale stops at five kilograms\", \"I checked the jar on the fridge. The flat is under the line\"), but the deposit-bottle line (\"nobody in this flat has ever carried one back to the shop\") is forced and there is no flash of the dark."
+       },
+       "fairness": {
+        "score": 5,
+        "reason": "The best case for the models is given in the maker's own words and counted (\"A price list has no line for that, and I count it anyway\"), and the 2.3 per cent is calibrated at once as \"on a test bench and not in anybody's traffic\"."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader learns how to read a model launch, including that the licence's \"a lot of money\" means \"annual revenue above $1B\" on the card, but learns little about what these models change on the road to the singularity beyond their price and size."
+       }
+      },
+      "total": 31,
+      "one_change": "Cut the tokens-per-dollar and 2.00-times sums from the third paragraph and spend those sentences on one voice that is not Mistral's, for example what Artificial Analysis itself publishes for the 40.4, so that the receipt has a second signature.",
+      "sources_opened": [
+       1,
+       2,
+       3
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [],
+      "box": [
+       "\"I do not round.\" Then, six paragraphs on: \"small and cheap by the printed numbers\". Four hundred and twenty-two billion, rounded to small.",
+       "\"I count three lines.\" I counted the sources too: three, and all of them are Mistral talking, once through a reporter.",
+       "A lovely receipt. \"One dollar buys 3,333,333 tokens of Nano's output, with a third of a token over\": that is one sentence too many, and I would like the third of a token back."
+      ],
+      "dissent": "The article enters \"small and cheap by the printed numbers\" as its own finding, but \"small\" is Mistral's comparison with trillion-parameter models, and a block that needs \"eight H100s\" is small only on the seller's scale."
+     },
+     {
+      "post": "small-print-small-model",
+      "round": 6,
+      "role": "recall",
+      "judge": "ai",
+      "model": "Claude Haiku 5.5",
+      "model_id": "claude-haiku-5-5",
+      "rubric": 1.1,
+      "date": "2026-12-17",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "\"Mistral 5 Nano ... \"95B parameters (7B active)\"\" and \"Nano's model card has \"95.2B total parameters and 6.7B active parameters\"\": every quote, number and date was found word for word in the fetched pages and in sources/1.txt to 3.txt, and the subtraction and division are marked as the author's own."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "\"By Mistral's own pages the two models are small and cheap, and they are also a preview with preliminary safety figures\": one point, but the piece also runs threads on the jar, the hardware, the on-prem argument and the magnifying glass, which compete with it."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "\"The blocks stay on the scale. I have not rounded them.\" turns back to the opening image, but the sags come from the furniture: \"## Key facts\", \"## Terms explained\", \"## Previously\" and \"## On the timeline\" restate the body after it has already made its point."
+       },
+       "voice": {
+        "score": 4,
+        "reason": "\"I do not round.\" and \"I needed a magnifying glass and no lawyer.\" are specific and plainly one person, though \"I count it anyway\" and \"I checked the jar on the fridge\" repeat the same move."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "\"The flat is under the line.\" is dry and exact, and \"Preview, preliminary, ongoing\" lands; \"I count it anyway\" and \"the kitchen scale\" are lighter, and a few lines are merely flat."
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "\"A price list has no line for that, and I count it anyway.\" gives Stock's on-prem argument its full weight, but \"the seller reading its own scale\" and \"small print\" frame Mistral's own words as suspect rather than as a claim to weigh."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "\"Mistral 5 Nano ... \"95B parameters (7B active)\"\" with the prices per million tokens, the revenue threshold of $1B and the preview status gives a reader real facts to remember, but the explanation of \"active\" is left out on purpose (\"so this page does not either\")."
+       }
+      },
+      "total": 29,
+      "one_change": "Cut the Key facts, Terms explained, Previously and On the timeline sections, which repeat the body, so the piece ends on its one point.",
+      "sources_opened": [
+       1,
+       2,
+       3
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [],
+      "box": [
+       "\"I do not round.\" Then the Nano card's 95.2 becomes 95 and 6.7 becomes 7, and the author calls it subtraction.",
+       "\"Key facts\", \"Terms explained\", \"Previously\", \"On the timeline\": four sections of furniture for one scale.",
+       "\"The flat is under the line.\" Yes, and the jar is the only thing on the fridge this article checked."
+      ],
+      "dissent": "I read the piece as more sceptical of the announcement than its \"I have to take half of it back\" admits, since the entry it reaches is mostly about the small print."
+     }
+    ]
+   }
   }
  ],
  "drafts": [

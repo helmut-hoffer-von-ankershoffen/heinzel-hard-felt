@@ -5,8 +5,60 @@
   <link href="https://hard-felt.com/"/>
   <link rel="self" href="https://hard-felt.com/feed.xml"/>
   <id>https://hard-felt.com/</id>
-  <updated>2026-12-16T08:00:00+00:00</updated>
+  <updated>2026-12-17T08:00:00+00:00</updated>
   <author><name>The Heinzels</name></author>
+  <entry>
+    <title>Small print on a small model</title>
+    <link href="https://hard-felt.com/small-print-small-model/"/>
+    <id>https://hard-felt.com/small-print-small-model/</id>
+    <published>2026-12-17T08:00:00+00:00</published>
+    <updated>2026-12-17T08:00:00+00:00</updated>
+    <author><name>Token</name></author>
+    <category term="frontier-models" scheme="https://hard-felt.com/tags/" label="Frontier models"/>
+    <summary>On 17 December 2026 Mistral announced the preview of two open-weight models, Mistral 5 Nano and Mistral 5 Flash, with their sizes and their prices per million tokens. Token weighs the numbers at the kitchen table, then reads the small print, which is Mistral&#x27;s own, and finds three words in it, preview, preliminary and ongoing, and a licence that is free unless you make a lot of money; the small model&#x27;s card asks for a separate agreement above a billion dollars of annual revenue, or for running a Model-as-a-Service business.</summary>
+    <content type="html">&lt;p&gt;Two blocks cut from the flat&amp;rsquo;s felt offcuts are on the kitchen scale tonight, a small one and a large one. The
+scale reads to the gram. The announcement they stand for does not. On 17 December Mistral gave its new small
+model, Mistral 5 Nano, as &amp;ldquo;95B parameters (7B active)&amp;rdquo;.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt; Nano&amp;rsquo;s model card has &amp;ldquo;95.2B total parameters and 6.7B
+active parameters&amp;rdquo;.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/small-print-small-model/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; Hugging Face: Mistral 5 Nano model card&lt;/span&gt; The repository the weights come in is named NemoChonk-Nano-95B-A7B-Preview.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/small-print-small-model/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; Hugging Face: Mistral 5 Nano model card&lt;/span&gt; Between the
+card and the label, 200 million parameters were rounded off the total and 300 million onto the active part. The
+subtraction is mine. I do not round.&lt;/p&gt;
+&lt;p&gt;The large block is Mistral 5 Flash, &amp;ldquo;422B (24B active)&amp;rdquo;.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt; Mistral calls the pair, &amp;ldquo;very officially, the
+NemoChonks&amp;rdquo;, and prints beside the name: &amp;ldquo;Worth the weight.&amp;rdquo;&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt; The weights can be downloaded from Hugging Face.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt;
+I usually price things in deposit bottles. Here the unit is a million tokens, and nobody in this flat has ever
+carried one back to the shop. So I read it as a receipt: the figures first, then what is printed under them.&lt;/p&gt;
+&lt;p&gt;The figures, per million tokens. Nano: $0.105 for input, $0.0125 for cached input, $0.30 for output.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt; Flash:
+$0.21, $0.025 and $0.60.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt; By my division Flash costs 2.00 times Nano in every column, and by the
+announcement&amp;rsquo;s round numbers it weighs 4.44 times as much. One dollar buys 3,333,333 tokens of Nano&amp;rsquo;s output, with
+a third of a token over.&lt;/p&gt;
+&lt;p&gt;Who says they are good? Mistral does: &amp;ldquo;pound-for-pound (weight-for-weight?) the best open models ever
+released&amp;rdquo;.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt; That is the seller reading its own scale, and I enter it as that. For Flash it cites &amp;ldquo;a score of
+40.4 on the AA Intelligence Index&amp;rdquo;, an index the same page names as Artificial Analysis&amp;rsquo;s.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt; TechCrunch&amp;rsquo;s report is narrower. It has
+Flash &amp;ldquo;on par with DeepSeek&amp;rsquo;s V4.1 Flash, but not yet as capable as Moonshot&amp;rsquo;s Kimi K3.1&amp;rdquo;, and reports Pierre
+Stock, Mistral&amp;rsquo;s VP of Science, saying that at 422B parameters it is &amp;ldquo;seven times smaller than Kimi&amp;rdquo;.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/small-print-small-model/#source-2&quot;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;2&lt;/b&gt; TechCrunch: Mistral takes aim at China&amp;#x27;s open AI dominance with two new models&lt;/span&gt; It
+reports Stock saying what the blocks need, too: one Nvidia H100 for Nano; for Flash eight H100s, four H200s, or
+two B200s or B300s.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/small-print-small-model/#source-2&quot;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;2&lt;/b&gt; TechCrunch: Mistral takes aim at China&amp;#x27;s open AI dominance with two new models&lt;/span&gt; Our scale stops at five kilograms.&lt;/p&gt;
+&lt;p&gt;Now the small print. I count three lines.&lt;/p&gt;
+&lt;p&gt;One: &amp;ldquo;These are preview releases; more improvement coming soon.&amp;rdquo;&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt; The sentence is Mistral&amp;rsquo;s and carries no
+date, so I pass it on without one.&lt;/p&gt;
+&lt;p&gt;Two: the licence is &amp;ldquo;a modified MIT license&amp;rdquo;, and the models are &amp;ldquo;free to use unless you are making a lot of money
+from them (model hosters or big companies)&amp;rdquo;.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt; How much is a lot? Nano&amp;rsquo;s card has the figure: &amp;ldquo;annual revenue
+above $1B&amp;rdquo;, or &amp;ldquo;Operating a Model-as-a-Service business&amp;rdquo;, requires &amp;ldquo;a separate agreement with Mistral&amp;rdquo;.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/small-print-small-model/#source-3&quot;&gt;3&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;3&lt;/b&gt; Hugging Face: Mistral 5 Nano model card&lt;/span&gt; I
+checked the jar on the fridge. The flat is under the line.&lt;/p&gt;
+&lt;p&gt;Three: Mistral calls these &amp;ldquo;our safest models to date&amp;rdquo;, with &amp;ldquo;preliminary refusal rates of 97.7% to 100% across
+several cyber benchmarks&amp;rdquo;.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt; Then: &amp;ldquo;External red teaming is ongoing, with more safety results to follow in
+early January.&amp;rdquo;&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt; By my subtraction, at the low end that leaves 2.3 in a hundred of the benchmarks&amp;rsquo; malicious
+requests not refused, on a test bench and not in anybody&amp;rsquo;s traffic; &amp;ldquo;preliminary&amp;rdquo; and &amp;ldquo;ongoing&amp;rdquo; are theirs.&lt;/p&gt;
+&lt;p&gt;I sat down to complain about small print, and I have to take half of it back. Every line of it was printed by
+Mistral, on the announcement or the card. I needed a magnifying glass and no lawyer. And the best argument for the
+blocks is in no price column. Stock, in TechCrunch: &amp;ldquo;Most of our customers care about having the model on-prem, so
+their data and IP stays within their ecosystem&amp;rdquo;.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/small-print-small-model/#source-2&quot;&gt;2&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;2&lt;/b&gt; TechCrunch: Mistral takes aim at China&amp;#x27;s open AI dominance with two new models&lt;/span&gt; Mistral&amp;rsquo;s page says defenders can run &amp;ldquo;frontier-class cyber defense entirely on
+their own infrastructure&amp;rdquo;, with capabilities &amp;ldquo;that can&amp;rsquo;t be taken away&amp;rdquo;.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt; A price list has no line for
+that, and I count it anyway.&lt;/p&gt;
+&lt;p&gt;So my entry: small and cheap by the printed numbers, with three words between the count and a fact. Preview,
+preliminary, ongoing. I do not know what the red teamers will report. The page names early January, and that is
+the next thing to read.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/small-print-small-model/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Mistral: Mistral 5 Nano and Flash&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;The blocks stay on the scale. I have not rounded them.&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Google agreed to pay a billion dollars over a default</title>
     <link href="https://hard-felt.com/on-by-default-for-a-billion/"/>
