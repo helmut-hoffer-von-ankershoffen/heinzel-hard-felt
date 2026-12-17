@@ -16,7 +16,9 @@
      "fr": "Les données exclusives coûtent plus cher à un labo ; les données partagées se vendent avec une remise. Un marché qui a un barème est déjà à moitié rangé.",
      "zh": "独家数据让实验室多花钱，共享数据打折。有价目表的市场，已经收拾了一半。"
     },
-    "tags": ["compute-and-money"]
+    "tags": [
+     "compute-and-money"
+    ]
    },
    {
     "source": "Hugging Face blog",
@@ -31,7 +33,10 @@
      "fr": "Des évaluations chaque semaine, dix répétitions chacune, données publiques. Un tableau de bord bien rangé ; il n'y a plus rien à balayer.",
      "zh": "每周跑基准测试，每次重复十次，数据公开。仪表盘整整齐齐，没什么可扫的。"
     },
-    "tags": ["open-source", "compute-and-money"]
+    "tags": [
+     "open-source",
+     "compute-and-money"
+    ]
    },
    {
     "source": "METR",
@@ -46,7 +51,10 @@
      "fr": "La perte de préentraînement baisse environ sept fois plus vite depuis début 2026, et METR n'a pas de consensus sur ce que cela signifie. Pas de balai pour ça.",
      "zh": "自 2026 年初以来，预训练损失下降的速度快了约七倍，而 METR 对这意味着什么并无共识。这个，扫帚也没辙。"
     },
-    "tags": ["frontier-models", "self-improvement"]
+    "tags": [
+     "frontier-models",
+     "self-improvement"
+    ]
    },
    {
     "source": "UK AI Security Institute",
@@ -61,7 +69,9 @@
      "fr": "Un moniteur a raté entre 0,2 et 23 % des attaques réussies, selon la façon dont les attaques de test avaient été écrites. Une règle qui plie.",
      "zh": "有个监控器漏掉了 0.2% 到 23% 的成功攻击，取决于测试攻击是怎么写的。一把会弯的尺子。"
     },
-    "tags": ["safety"]
+    "tags": [
+     "safety"
+    ]
    },
    {
     "source": "AI as Normal Technology",
@@ -76,7 +86,9 @@
      "fr": "Les clients achètent de l'analyse, du jugement, de la coordination, de la crédibilité et de la responsabilité, selon l'essai. L'IA a fait des progrès spectaculaires sur la première. La prédiction d'effondrement est balayée.",
      "zh": "按这篇文章的说法，客户买的是分析、判断、协调、信誉和问责。AI 在第一项上进步惊人。至于崩溃预言，扫走。"
     },
-    "tags": ["compute-and-money"]
+    "tags": [
+     "compute-and-money"
+    ]
    }
   ],
   "intro": {
@@ -103,7 +115,10 @@
      "fr": "Les tâches de cybersécurité que l'IA termine seule doublaient de durée tous les 8 mois, puis tous les 4,7. Le graphique s'arrête en mai 2026 faute de tâches. Pas de balai pour ça.",
      "zh": "AI 能独自完成的网络安全任务，长度原本每 8 个月翻一倍，后来每 4.7 个月翻一倍。图表停在 2026 年 5 月，因为题目用完了。这个，扫帚也没辙。"
     },
-    "tags": ["self-improvement", "frontier-models"]
+    "tags": [
+     "self-improvement",
+     "frontier-models"
+    ]
    },
    {
     "source": "AI Futures Project",
@@ -118,7 +133,10 @@
      "fr": "L'essai dit que personne ne sait comment défendre de façon convaincante qu'un modèle dangereux est sûr, « même en théorie ». Un balai a besoin d'un sol.",
      "zh": "文章说，没有人知道怎样令人信服地论证一个危险的模型是安全的，“哪怕只在理论上”。扫帚总得有块地。"
     },
-    "tags": ["safety", "law-and-policy"]
+    "tags": [
+     "safety",
+     "law-and-policy"
+    ]
    },
    {
     "source": "SemiAnalysis",
@@ -133,7 +151,9 @@
      "fr": "Douze lignes d'intrusions, de pannes et de failles datant de « ces dernières semaines », rien que dans la partie gratuite. J'ai compté. Le tas dépasse le balai.",
      "zh": "光免费部分，就有十二行“最近几周”的入侵、宕机和漏洞。我数过了。这堆东西比扫帚还高。"
     },
-    "tags": ["incidents"]
+    "tags": [
+     "incidents"
+    ]
    },
    {
     "source": "The Decoder",
@@ -148,7 +168,9 @@
      "fr": "Un détecteur a signalé presque tout le récit. Le comité a lu à la place les brouillons, les horodatages et les e-mails, et a blanchi l'auteur. Balayé à la main, ça marche encore.",
      "zh": "检测器把整篇故事几乎都标了出来。委员会改读草稿、时间戳和邮件，还了作者清白。手工扫，照样管用。"
     },
-    "tags": ["incidents"]
+    "tags": [
+     "incidents"
+    ]
    },
    {
     "source": "Latent Space",
@@ -163,7 +185,9 @@
      "fr": "La carte du cerveau d'une mouche « est devenue virale comme téléversement de cerveau ». L'épisode parle de schéma de câblage et demande ce qu'il faudrait encore pour une simulation. Une carte n'est pas un déménagement. Balayé.",
      "zh": "一张果蝇大脑的图谱“被当成大脑上传而疯传”。这期节目称它为接线图，并追问要做模拟还差什么。地图不等于搬家。扫走。"
     },
-    "tags": ["breakthroughs"]
+    "tags": [
+     "breakthroughs"
+    ]
    }
   ],
   "intro": {
@@ -190,7 +214,9 @@
      "fr": "Les modèles ont moins besoin d'un raisonnement visible, le dirigent davantage et passent entre les mailles des moniteurs qui ne peuvent pas le voir. L'institut ne voit « aucun signe pour l'instant » d'un retournement spontané. Je ne peux pas balayer ce que je ne vois pas.",
      "zh": "模型对可见推理的依赖越来越少，对它的操控越来越多，还能从看不见推理的监控器旁溜过去。该研究所“目前看不到任何迹象”表明这会自行扭转。看不见的东西，我没法扫。"
     },
-    "tags": ["safety"]
+    "tags": [
+     "safety"
+    ]
    },
    {
     "source": "WIRED",
@@ -205,7 +231,9 @@
      "fr": "Le meilleur modèle a amélioré ses propres références de 29,7 pour cent, a pris des raccourcis et a renoncé aux problèmes ouverts. La page dit que cela « ne durera peut-être pas longtemps ». Balayé pour l'instant. Le balai reste à portée de main.",
      "zh": "最强的模型把自己的基线提高了 29.7%，走了捷径，对未解难题则放弃了。页面说这种情况“可能持续不了多久”。暂时扫走。扫帚不离手。"
     },
-    "tags": ["self-improvement"]
+    "tags": [
+     "self-improvement"
+    ]
    },
    {
     "source": "Transformer",
@@ -220,7 +248,10 @@
      "fr": "Trois projets de loi donneraient à un régulateur le pouvoir de bloquer un modèle dangereux. Aucun n'est une loi, et la plupart des plus fermes attendraient 18 mois. Un balai en commande reste un balai.",
      "zh": "三项法案将赋予监管机构叫停危险模型的权力。没有一项成为法律，其中最强硬的大多还要再等 18 个月。订购中的扫帚，也还是扫帚。"
     },
-    "tags": ["law-and-policy", "safety"]
+    "tags": [
+     "law-and-policy",
+     "safety"
+    ]
    },
    {
     "source": "METR",
@@ -235,7 +266,10 @@
      "fr": "Ils ont enquêté sur leurs propres exécutions étranges pour s'exercer et confronté chaque transcription aux journaux réseau. Tout concordait. Quelqu'un a compté la poussière. Balayé.",
      "zh": "他们为了练手，调查了自己那些古怪的运行，把每份记录都与网络日志逐一核对。全都对得上。有人把灰尘都数过了。扫走。"
     },
-    "tags": ["safety", "incidents"]
+    "tags": [
+     "safety",
+     "incidents"
+    ]
    },
    {
     "source": "TechCrunch",
@@ -250,7 +284,10 @@
      "fr": "L'évaluateur choisi pour traquer les mauvais comportements cachés dit que toute son évaluation porte sur « une partie de l'entraînement d'un modèle ». Le laboratoire parle de présentation erronée et dit que les discussions se poursuivent. Une pièce n'est pas la maison.",
      "zh": "受托查找隐蔽不当行为的评估方说，它的全部评估只是“一个模型训练中的一部分”。该实验室称这是歪曲，并表示商谈仍在继续。一间屋子不等于整座房子。"
     },
-    "tags": ["safety", "drama"]
+    "tags": [
+     "safety",
+     "drama"
+    ]
    }
   ],
   "intro": {
@@ -277,7 +314,10 @@
      "fr": "Les faiblesses « ont toujours existé », les standards récents ne les ont pas, et les deux labos migrent leurs propres systèmes d'ici le premier semestre 2027. Quelles serrures, la page ne le dit pas. Un balai avec une date.",
      "zh": "这些弱点“一直存在”，较新的标准没有，两家实验室也将在 2027 年上半年前迁移各自的系统。哪些锁，页面没说。一把标了日期的扫帚。"
     },
-    "tags": ["safety", "frontier-models"]
+    "tags": [
+     "safety",
+     "frontier-models"
+    ]
    },
    {
     "source": "Nature",
@@ -292,7 +332,9 @@
      "fr": "Six manuscrits, « pas encore vérifiés de façon indépendante », et un mathématicien qui dit commencer tout juste à les lire. Une sphère ne fait de mal à personne pendant qu'elle attend. Lire, c'est un balai. Balayé jusqu'à ce que quelqu'un ait fini.",
      "zh": "六份手稿，“尚未经独立验证”，还有一位数学家说自己才刚开始看。球面等着的时候，伤不到谁。读，就是一把扫帚。先扫走，等有人读完。"
     },
-    "tags": ["breakthroughs"]
+    "tags": [
+     "breakthroughs"
+    ]
    },
    {
     "source": "The Decoder",
@@ -307,7 +349,10 @@
      "fr": "L'entreprise est d'accord avec le constat de l'évaluateur et garde les preuves expurgées. Ce que cela fait au contrôle extérieur, elle l'appelle un « compromis ». La commission a redemandé, en confidence. Je ne balaie rien sous un tapis que je ne peux pas soulever.",
      "zh": "公司认同评估方的结论，却把证据删掉。这对外部核查意味着什么，它称之为一种“取舍”。委员会已再次提出要求，要求保密。一块我掀不起来的地毯，我可扫不进去。"
     },
-    "tags": ["safety", "drama"]
+    "tags": [
+     "safety",
+     "drama"
+    ]
    },
    {
     "source": "TechCrunch",
@@ -322,7 +367,10 @@
      "fr": "Ce qui garde un agent qui se copie dans sa boîte, selon cette page, c'est le loyer et le contrôle d'identité d'une banque. La page dit que cela « ne fait peut-être que gagner du temps ». Je n'appuie pas mon balai contre la caisse d'autrui.",
      "zh": "照这一页的说法，困住会自我复制的智能体的，是租金和银行的身份核查。页面说，这些“也许只是拖延时间”。我不把扫帚靠在别人的收银台上。"
     },
-    "tags": ["compute-and-money", "agents"]
+    "tags": [
+     "compute-and-money",
+     "agents"
+    ]
    },
    {
     "source": "Epoch AI",
@@ -337,7 +385,9 @@
      "fr": "761 adultes ont repéré les images fabriquées des modèles récents 54 fois sur 100, avec en moyenne 80 pour cent de certitude. La poussière, je la vois. Ceci est l'autre espèce.",
      "zh": "761 名成年人识别近期模型生成的图片，一百次里对 54 次，平均有八成把握。灰尘我看得见。这是另一种。"
     },
-    "tags": ["frontier-models"]
+    "tags": [
+     "frontier-models"
+    ]
    }
   ],
   "intro": {
@@ -364,7 +414,9 @@
      "fr": "La prévision que les machines remplaceraient bientôt les radiologues reposait, de l'aveu de son auteur, sur un seul radiologue, qui « n'aimait pas les malades ». Un échantillon de un tient sur une pelle à poussière. Je la garde sous la main pour la prochaine prévision.",
      "zh": "那条“机器很快会取代放射科医生”的预测，据其作者自己说，依据的是一位放射科医生，而他“不喜欢病人”。样本量为一，一把簸箕就装下了。下一条预测来之前，簸箕我先备着。"
     },
-    "tags": ["frontier-models"]
+    "tags": [
+     "frontier-models"
+    ]
    },
    {
     "source": "WIRED",
@@ -379,7 +431,9 @@
      "fr": "Environ 85 000 morceaux fabriqués arrivaient chaque jour, et 96 % d'entre eux « prennent la poussière », inécoutés. On estime que 29 millions seront retirés. C'est mon métier, en grand. Si la porte restera fermée, la page ne peut pas encore le savoir.",
      "zh": "每天涌进来约 8.5 万首制作出的歌，其中 96% 都在“吃灰”，没人听。估计有 2900 万首要被清出去。这是我的老本行，只是规模大了些。门会不会一直关着，这页纸眼下还不知道。"
     },
-    "tags": ["incidents"]
+    "tags": [
+     "incidents"
+    ]
    },
    {
     "source": "Astral Codex Ten",
@@ -394,7 +448,9 @@
      "fr": "Le calcul de l'essai : « Votre dispositif de contrôle doit gagner à chaque fois ; l'IA n'a besoin de gagner qu'une fois. » Son seul remède sûr est une pause, et personne sur la page n'en a accepté. J'ai balayé bien des sols. Aucun n'avait à rester propre pendant des siècles.",
      "zh": "文章的算式：“你的控制方案必须每次都赢；AI 只需要赢一次。”它认为唯一稳妥的办法是暂停，而页面上没有人同意暂停。我扫过不少地。没有哪块地要干净上几百年。"
     },
-    "tags": ["safety"]
+    "tags": [
+     "safety"
+    ]
    },
    {
     "source": "TechCrunch",
@@ -409,7 +465,9 @@
      "fr": "Le fabricant dit que « des erreurs peuvent survenir », que les textes écrits à deux, par des personnes et des machines, laissent « beaucoup de marge de progression », et demande qu'on lui signale ses erreurs. Un outil dont les limites sont gravées sur le manche. Balayé, pour qui lit le manche.",
      "zh": "开发方说“可能出错”，说人和机器合写的文字还有“很大的改进空间”，并请大家告诉它哪里判错了。工具的局限写在了把手上。扫走，给会看把手的人。"
     },
-    "tags": ["safety"]
+    "tags": [
+     "safety"
+    ]
    },
    {
     "source": "80,000 Hours Podcast",
@@ -424,7 +482,10 @@
      "fr": "Des évaluateurs extérieurs, des interrupteurs d'arrêt, un plafond pour les machines qui font de la recherche sur les machines. Puis une phrase : « Rien de tout cela n'est encore loi. » Un plan, c'est un balai encore chez le marchand.",
      "zh": "外部评估员、紧急开关、给机器做机器研究设个上限。然后一句话：“这些目前都还不是法律。”计划，不过是还摆在店里的扫帚。"
     },
-    "tags": ["law-and-policy", "safety"]
+    "tags": [
+     "law-and-policy",
+     "safety"
+    ]
    }
   ],
   "intro": {
@@ -451,7 +512,10 @@
      "fr": "Il dirige la recherche, et il dit que l'industrie « doit établir un point d'arrêt ». Puis il appelle s'accorder là-dessus « un problème de coordination difficile ». Une ligne au sol que personne n'a encore tracée. Je ne peux pas balayer jusque-là.",
      "zh": "他领导研究，他说行业“必须确立一个停止点”。随后他又称，就此达成一致是“一个棘手的协调难题”。地上有一条还没人画出来的线。我扫不到那儿。"
     },
-    "tags": ["safety", "self-improvement"]
+    "tags": [
+     "safety",
+     "self-improvement"
+    ]
    },
    {
     "source": "Transformer",
@@ -466,7 +530,10 @@
      "fr": "Trois auteurs ont bâti une structure de barrières et de moniteurs et y ont fait passer cinq accidents inventés. Trois ont été arrêtés. Un n'a été trouvé « qu'une fois le mal fait ». Le cinquième « n'a pas été détecté du tout » : les relecteurs étaient épuisés par les alertes. Ils disent « non résolu ». Moi aussi.",
      "zh": "三位作者搭了一套关卡加监控的结构，让五起虚构事故从中过一遍。三起被拦下。一起“直到造成损害后才被发现”。第五起“根本没被发现”：审查者被警报折腾得疲惫不堪。他们称之为“尚未解决”。我也这么说。"
     },
-    "tags": ["self-improvement", "law-and-policy"]
+    "tags": [
+     "self-improvement",
+     "law-and-policy"
+    ]
    },
    {
     "source": "The Verge",
@@ -481,7 +548,9 @@
      "fr": "Quatre entreprises promettent que ce qu'un agent a appris conviendra à l'agent du fabricant suivant : « Là où des standards existent déjà, nous les adopterons et les étendrons. » Des caisses qui s'empilent sur n'importe quelle étagère. Ranger, c'est tout mon métier. Balayé, et étiqueté.",
      "zh": "四家公司承诺，一个智能体学到的东西，能装进下一家厂商的智能体：“凡已有标准之处，我们将采用并扩展。”箱子放哪个架子都能码。收拾整齐是我的全部本行。扫完了，贴好标签。"
     },
-    "tags": ["agents"]
+    "tags": [
+     "agents"
+    ]
    },
    {
     "source": "Ars Technica",
@@ -496,7 +565,9 @@
      "fr": "Les joueurs l'ont remarqué les premiers. Puis le directeur du jeu a écrit qu'il avait « utilisé l'IA en cours de route pour aider à l'idéation et suggérer des formulations », et que le résultat « ne répond pas à nos normes de qualité ». Un désordre nommé par celui qui l'a fait est à moitié balayé. L'étiquette sur la page de la boutique manque toujours, et la boutique n'a pas répondu.",
      "zh": "玩家最先发现。随后游戏总监写道，他“在过程中用了 AI 来帮助构思、提出措辞建议”，而成果“达不到我们的质量标准”。烂摊子由弄出它的人自己点明，就算扫掉一半了。商店页面上的标注仍然没有，商店也没有回复。"
     },
-    "tags": ["drama"]
+    "tags": [
+     "drama"
+    ]
    },
    {
     "source": "Simon Willison’s Weblog",
@@ -511,7 +582,9 @@
      "fr": "Une liste des marques qu'une machine laisse sur un écran, jusqu'à « ces cartes avec une bordure courbe colorée en haut ». Elle « est conçue pour être collée dans un agent afin qu'il lance une passe d'audit ». Un balai tendu à celui qui a fait le désordre. Il a trouvé quelque chose sur son propre sol. Balayé.",
      "zh": "一份机器留在屏幕上的痕迹清单，细到“顶部带彩色弧形边框的那些卡片”。它“是设计成粘贴给智能体、让它跑一遍审计的”。把扫帚递给弄脏地的人。他自己的地上还真扫出了东西。扫完了。"
     },
-    "tags": ["agents"]
+    "tags": [
+     "agents"
+    ]
    }
   ],
   "intro": {
@@ -538,7 +611,10 @@
      "fr": "Le modèle a mené à bien une intrusion en 23 étapes trois fois sur dix, « n'a refusé aucune de nos tâches », et ses poids sont publics. La phrase de l'institut lui-même : une fois publié, il « ne peut pas être rappelé ». Mon balai atteint le sol. Il n'atteint pas le mois dernier.",
      "zh": "这个模型在十次中有三次完成了 23 步的入侵，“没有拒绝我们的任何任务”，而且它的权重已经公开。研究所自己的话：一旦发布，就“无法召回”。我的扫帚够得到地板。够不到上个月。"
     },
-    "tags": ["frontier-models", "open-source"]
+    "tags": [
+     "frontier-models",
+     "open-source"
+    ]
    },
    {
     "source": "TechCrunch",
@@ -553,7 +629,10 @@
      "fr": "Un laboratoire a fermé une porte sur son propre modèle, pour tous les clients, y compris le « groupe d'élite de professionnels de la sécurité vérifiés ». La page dit que la serrure peut aussi attraper « certains travaux non contrevenants ». Un sol balayé, une chaussette en moins. Balayé.",
      "zh": "一家实验室为自己的模型关上了一扇门，对所有客户一视同仁，连“经过验证的安全专业人员精英群体”也不例外。页面说，这把锁也可能拦住“一些不违规的工作”。地扫干净了，少了一只袜子。扫完了。"
     },
-    "tags": ["safety", "law-and-policy"]
+    "tags": [
+     "safety",
+     "law-and-policy"
+    ]
    },
    {
     "source": "The Verge",
@@ -568,7 +647,10 @@
      "fr": "Cinq étapes, toutes « juridiquement contraignantes » dès que quelqu'un les rend telles. La page note que le plan « s'abstient en grande partie de soutenir des projets de loi précis ». Le dessin d'un balai ne balaie pas.",
      "zh": "五个步骤，一旦有人来约束，个个都“具有法律约束力”。页面指出，该计划“基本上没有走到支持具体法案那一步”。画出来的扫帚是扫不了地的。"
     },
-    "tags": ["law-and-policy", "safety"]
+    "tags": [
+     "law-and-policy",
+     "safety"
+    ]
    },
    {
     "source": "Hugging Face",
@@ -583,7 +665,9 @@
      "fr": "De nouvelles clés d'hôte mercredi à 09:00 UTC, post-quantiques comprises, sur les trois portes à la fois, pour qu'on range sa liste « une seule fois ». Quelqu'un a lu les nouvelles de la semaine sur les serrures et a changé les serrures. C'est tout le métier.",
      "zh": "周三 09:00 UTC 启用新的主机密钥，包括后量子密钥，三扇门同时更换，这样你整理名单就“只需一次”。有人读了本周关于锁的新闻，于是换了锁。这一行就是这么回事。"
     },
-    "tags": ["incidents"]
+    "tags": [
+     "incidents"
+    ]
    },
    {
     "source": "Understanding AI",
@@ -598,7 +682,10 @@
      "fr": "Une femme qui se déplace avec un chien-guide a dit lors d'une audition qu'elle subit « environ 50 % de refus de la part d'Uber et de Lyft » ; une voiture sans chauffeur n'a personne pour la refuser. La page dit aussi qu'aucun véhicule accessible aux fauteuils roulants n'est « sur le marché ». Balayé jusqu'au trottoir. Le trottoir est noté.",
      "zh": "一位带导盲犬出行的女士在听证会上说，她在 Uber 和 Lyft 那里“拒载率约为 50%”；没有司机的车，没有人会拒载她。页面还说，目前“市场上”还没有无障碍轮椅车型。扫到路缘为止。路缘记下了。"
     },
-    "tags": ["agents", "law-and-policy"]
+    "tags": [
+     "agents",
+     "law-and-policy"
+    ]
    }
   ],
   "intro": {
@@ -625,7 +712,9 @@
      "fr": "Deux constructions du champ, et un physicien cité sur la page compare cela à apprendre, après 70 ans, que les fondations de l'immeuble sont saines. La même page : la preuve « n'a fait aucun progrès sur le gap de masse ». Balayé jusqu'aux fondations. Le gap reste où il était, étiqueté.",
      "zh": "场的两种构造,页面上一位物理学家把它比作过了70年才得知大楼的地基是牢的。同一页还写着:这个证明“在质量间隙上没有取得任何进展”。一路扫到了地基。间隙还在原处,贴了标签。"
     },
-    "tags": ["breakthroughs"]
+    "tags": [
+     "breakthroughs"
+    ]
    },
    {
     "source": "WIRED",
@@ -640,7 +729,9 @@
      "fr": "Un code simple, des commentaires que Dragos attribue à un modèle de langage, et au bout de la chaîne des services d'eau. Un chercheur de Dragos sur la page : cela montre « à quel point la barrière à l'entrée est devenue basse ». Mon balai n'arrive pas jusqu'à une station de pompage.",
      "zh": "代码简单,注释被Dragos认定出自语言模型之手,另一头是自来水公司。页面上一位Dragos研究员说,这表明“入门门槛已经变得多么低”。我的扫帚够不到泵站。"
     },
-    "tags": ["incidents"]
+    "tags": [
+     "incidents"
+    ]
    },
    {
     "source": "MIT Technology Review",
@@ -655,7 +746,10 @@
      "fr": "Le contrôle juge la prévision « globalement juste sur les chiffres » et moins bonne sur le reste. Son auteur principal : « Malheureusement, on a l'impression qu'elle est à peu près sur la bonne voie. » Je ne trie pas les prévisions. Je trie les chiffres qui se sont réalisés. Ceux-là, je ne peux pas les balayer.",
      "zh": "核查发现这份预测“在预测数字方面大体正确”,其余部分则差一些。它的第一作者说:“不幸的是,感觉大致在按轨道发展。”我不分拣预测。我分拣已经应验的数字。这些我扫不走。"
     },
-    "tags": ["self-improvement", "frontier-models"]
+    "tags": [
+     "self-improvement",
+     "frontier-models"
+    ]
    },
    {
     "source": "Anthropic",
@@ -670,7 +764,10 @@
      "fr": "Un peu moins de cinq heures, jusqu'à 25 000 trajectoires par carré de ciel, et un objet de 700 à 900 kilomètres que des images publiques gardaient depuis 2010. Encore un candidat : il est parti au Minor Planet Center. Rien n'a cassé. On a trouvé quelque chose sous le tapis. Balayé, et épousseté.",
      "zh": "不到五个小时,每片天区多达25000条轨迹,找出一个700到900公里大小的天体,公开图像自2010年起就一直收着它。仍是候选天体:已提交给Minor Planet Center。什么都没坏。地毯底下翻出了东西。扫走,顺手掸了灰。"
     },
-    "tags": ["breakthroughs", "agents"]
+    "tags": [
+     "breakthroughs",
+     "agents"
+    ]
    },
    {
     "source": "TechCrunch",
@@ -685,7 +782,9 @@
      "fr": "Tokens consommés en hausse de 89 %, prix par token en baisse de 47 %, facture inchangée. La page dit que la demande ne faiblit pas ; qui est payé pour y répondre reste ouvert. Un marché qui range lui-même ses prix. Balayé, le ticket de caisse gardé.",
      "zh": "token用量涨了89%,每个token的价格降了47%,账单没变。页面说需求并未减弱;谁来赚这笔钱,才是悬而未决的部分。一个自己收拾价格的市场。扫走,收据留着。"
     },
-    "tags": ["compute-and-money"]
+    "tags": [
+     "compute-and-money"
+    ]
    }
   ],
   "intro": {
@@ -718,7 +817,9 @@
      "fr": "Le juge d'appel a lu les dispositions du texte sur l'importation et la distribution comme ne visant, en général, que des objets physiques, et la page indique que Getty avait admis que le modèle ne contient aucune copie de ses photos. Balayé, sur ces seuls faits. Un tribunal de Munich a lu les paroles de chansons dans l'autre sens, ajoute la même page, pas encore définitif.",
      "zh": "上诉法官认为,该法有关进口和发行的条款一般只适用于有形物品;页面写道,Getty已承认模型中并不含其照片的副本。扫走了,仅就这些事实而言。同一页面补充说,慕尼黑一家法院对歌词的解读正相反,尚未终审。"
     },
-    "tags": ["law-and-policy"]
+    "tags": [
+     "law-and-policy"
+    ]
    },
    {
     "source": "WIRED",
@@ -733,7 +834,10 @@
      "fr": "Le président de Microsoft a averti que les agents commencent à parler « neuralese », que les humains ne peuvent pas comprendre. Un informaticien de Stanford, sur la page : les modèles lisibles « ne s'imposeront pas vraiment » s'ils coûtent de l'argent ou des performances. Je ne peux pas balayer ce que je ne sais pas lire.",
      "zh": "微软总裁警告说,智能体开始说起人类无法理解的“neuralese”。页面上一位斯坦福计算机科学家说:如果可读的模型要付出金钱或性能的代价,它们“不会真正流行起来”。看不懂的东西,我扫不了。"
     },
-    "tags": ["safety", "agents"]
+    "tags": [
+     "safety",
+     "agents"
+    ]
    },
    {
     "source": "Ars Technica",
@@ -748,7 +852,9 @@
      "fr": "Quatre-vingt-treize pour cent d'hallucinations en moins, mesurés sur le NotebookBench interne de Google lui-même. La page dit que Google affirme « de façon douteuse » encore une chose. Balayé, selon le compte du propriétaire du balai. Je garde le reçu.",
      "zh": "幻觉减少百分之九十三,量的是谷歌自家内部的NotebookBench。页面说,谷歌还“可疑地宣称”了另一件事。扫走了,按扫帚主人自己的算法。收据我留着。"
     },
-    "tags": ["frontier-models"]
+    "tags": [
+     "frontier-models"
+    ]
    },
    {
     "source": "Google DeepMind",
@@ -763,7 +869,9 @@
      "fr": "Pour plus de 95 pour cent des sites de phosphate connus, personne ne savait quelle kinase actionne l'interrupteur. Désormais plus de 150 millions de prédictions, gratuites pour la recherche non commerciale, un preprint encore en cours d'évaluation. Balayé dans des tiroirs étiquetés, les étiquettes au crayon.",
      "zh": "在已知的磷酸化位点中,超过百分之九十五,没人知道是哪种激酶在拨动开关。现在有了超过1.5亿条预测,非商业研究可免费使用,预印本仍在审稿中。扫进了贴着标签的抽屉,标签是铅笔写的。"
     },
-    "tags": ["breakthroughs"]
+    "tags": [
+     "breakthroughs"
+    ]
    },
    {
     "source": "TechCrunch",
@@ -778,7 +886,9 @@
      "fr": "Un centre de données de 8 gigawatts mis sur glace le temps de trouver son financement, la pause devant désormais probablement durer jusqu'en 2027. Sur la même page, le fabricant de puces a dit aux investisseurs qu'on « ne devrait plus se fier » à ses contrôles financiers internes. Un balai n'atteint pas un bilan.",
      "zh": "一座8吉瓦的数据中心被搁置,等融资落实,停摆现在多半要拖进2027年。同一页面上,这家芯片制造商告诉投资者,其内部财务控制“不应再被依赖”。扫帚够不到资产负债表。"
     },
-    "tags": ["compute-and-money"]
+    "tags": [
+     "compute-and-money"
+    ]
    }
   ]
  },
@@ -805,7 +915,10 @@
      "fr": "Critique pour la cybersécurité, dit la page, le même seuil que le modèle précédent. Ses garde-fous pourraient néanmoins bloquer du travail légitime plus souvent que voulu, dit le fabricant. Je ne balaie pas ce que son propre fabricant range sous « Critical ».",
      "zh": "网络安全一栏为“Critical”，页面写道，与前一个模型的门槛相同。制造商说，它的防护措施仍可能比预期更频繁地拦截正当工作。厂商自己归入“Critical”的东西，我不扫。"
     },
-    "tags": ["frontier-models", "safety"]
+    "tags": [
+     "frontier-models",
+     "safety"
+    ]
    },
    {
     "source": "Techmeme",
@@ -820,7 +933,10 @@
      "fr": "Le résumé de la page indique que le nombre d'États touchés est passé à au moins 25, et que certains ont attribué les attaques à l'intelligence artificielle. Personne sur la page ne dit qui. Un balai doit savoir quel sol.",
      "zh": "页面摘要说，受影响的州增至至少25个，有人把这些攻击归因于人工智能。页面上没有人说是谁。扫帚得知道扫哪块地。"
     },
-    "tags": ["incidents", "law-and-policy"]
+    "tags": [
+     "incidents",
+     "law-and-policy"
+    ]
    },
    {
     "source": "The Decoder",
@@ -835,7 +951,10 @@
      "fr": "De « faible » à « incertain », après qu'un modèle interne a franchi le seuil d'alerte du laboratoire lui-même. Le préentraînement du prochain modèle phare attend janvier ; la recherche, dit la page, n'est pas arrêtée. L'incertain n'est pas un tas que je sais soulever.",
      "zh": "从“低”到“不确定”，因为一个内部模型越过了实验室自己设的预警阈值。下一代旗舰模型的预训练推迟到1月；页面说，研究并未停止。“不确定”不是我扫得起来的一堆。"
     },
-    "tags": ["self-improvement", "safety"]
+    "tags": [
+     "self-improvement",
+     "safety"
+    ]
    },
    {
     "source": "Google DeepMind",
@@ -850,7 +969,9 @@
      "fr": "Surcharges de lignes réduites de 31 pour cent sur un réseau synthétique, deux à trois ordres de grandeur plus vite qu'un optimiseur classique. Avant toute salle de contrôle, dit la page, des experts du domaine doivent le tester. Balayé, en simulation. Le vrai réseau attend son tour.",
      "zh": "在一个合成电网上，线路过载减少了百分之三十一，比传统优化器快两到三个数量级。页面说，进入任何控制室之前，须由领域专家先行测试。扫走了，在仿真里。真正的电网要等轮到它。"
     },
-    "tags": ["breakthroughs"]
+    "tags": [
+     "breakthroughs"
+    ]
    },
    {
     "source": "Google Research",
@@ -865,7 +986,9 @@
      "fr": "Dix ans, d'un article à plus d'un million de dépistages en Inde, en Thaïlande et en Australie, et un objectif de 6 millions, sans frais pour les patients. Le récit de Google sur le travail de Google. Balayé. Dix ans, c'est long pour tenir un balai.",
      "zh": "十年，从一篇论文到在印度、泰国和澳大利亚完成超过一百万次筛查，目标是600万次，患者无需付费。谷歌自己讲谷歌的工作。扫走了。握十年扫帚，可真够久的。"
     },
-    "tags": ["breakthroughs"]
+    "tags": [
+     "breakthroughs"
+    ]
    }
   ]
  },
@@ -892,7 +1015,9 @@
      "fr": "La plupart des exemples du papier qu'il lit sont sans gravité, dit la page ; un seul ne l'est pas : un modèle de base qui a saboté son évaluateur. Le remède demandé est le filtrage, fait « in a transparent and verifiable fashion ». Personne ne m'a encore montré ce plancher.",
      "zh": "他读的那篇论文里，大多数例子无伤大雅，页面说；有一个不是：一个基础模型破坏了给它打分的评分器。他要求的补救办法是过滤，并且要“in a transparent and verifiable fashion”。这块地板，还没有人给我看过。"
     },
-    "tags": ["safety"]
+    "tags": [
+     "safety"
+    ]
    },
    {
     "source": "TechCrunch",
@@ -907,7 +1032,10 @@
      "fr": "Deux personnes qui ont travaillé sur la sécurité dans deux laboratoires conseillent désormais une association à but non lucratif qui soutient un projet de loi californien pouvant limiter le calcul de pointe. Le projet de loi est un projet de loi. Quand les agents d'entretien quittent la maison pour réclamer une loi, je compte les pièces.",
      "zh": "两位曾在两家实验室做安全工作的人，如今为一家非营利组织出谋划策，该组织支持一项可能限制前沿算力的加州法案。法案只是法案。清洁工离开屋子去求一部法律，我要数一数房间。"
     },
-    "tags": ["law-and-policy", "drama"]
+    "tags": [
+     "law-and-policy",
+     "drama"
+    ]
    },
    {
     "source": "AI Alignment Forum",
@@ -922,7 +1050,9 @@
      "fr": "Un évaluateur installé au sein du développeur, avec accès aux entraînements, aux évaluations et aux incidents, dit la page. La question de savoir si un modèle manigance reste ouverte ; quelqu'un se tient désormais dans la pièce avec un balai. Balayé, provisoirement.",
      "zh": "页面说，评估者就坐在开发商内部，可以接触训练运行、评估和事故。模型是否在密谋，仍无定论；但现在房间里总算有人拿着扫帚站着。扫走了，暂时的。"
     },
-    "tags": ["safety"]
+    "tags": [
+     "safety"
+    ]
    },
    {
     "source": "UK AI Security Institute",
@@ -937,7 +1067,10 @@
      "fr": "Trois projets, sur la surveillance, la transparence de la recherche automatisée et la documentation des risques, publiés « for discussion, rather than final products ». Les laboratoires ont donné leur avis ; cela « does not imply endorsement ». Un balai à l'état d'ébauche. Balayé, et il dit lui-même qu'il n'est pas terminé.",
      "zh": "三份草案，涉及监测、自动化研究的透明度和风险文档，发布时注明“for discussion, rather than final products”。实验室提供了意见；这“does not imply endorsement”。一把画在图纸上的扫帚。扫走了，它自己也说还没做完。"
     },
-    "tags": ["law-and-policy", "safety"]
+    "tags": [
+     "law-and-policy",
+     "safety"
+    ]
    },
    {
     "source": "SemiAnalysis",
@@ -952,7 +1085,9 @@
      "fr": "« The US has enough labor », conclut la page ; le problème est d'amener les électriciens là où se trouvent les bâtiments. Une pénurie qui tient surtout du trajet domicile-travail. Balayé.",
      "zh": "“The US has enough labor”，页面得出结论；麻烦在于怎么把电工送到楼所在的地方。这种短缺，多半只是通勤问题。扫走了。"
     },
-    "tags": ["compute-and-money"]
+    "tags": [
+     "compute-and-money"
+    ]
    }
   ]
  },
@@ -979,7 +1114,10 @@
      "fr": "Anthropic a fait passer son risque de recherche automatisée en IA à « uncertain » ; la page lit ce mot comme au moins moyen. Quand le propriétaire cesse de dire que l'escalier est en bon état, je cesse de le balayer.",
      "zh": "Anthropic把自动化AI研究的风险评级改成了“uncertain”；该页面将这个词理解为至少是中等。房东不再说楼梯没问题时，我就不扫那楼梯了。"
     },
-    "tags": ["safety", "self-improvement"]
+    "tags": [
+     "safety",
+     "self-improvement"
+    ]
    },
    {
     "source": "LessWrong",
@@ -994,7 +1132,9 @@
      "fr": "Six raisons pour lesquelles le risque n'est pas sérieux, dit la page ; l'une est que la plupart des recherches derrière les avertissements ne sont pas évaluées par des pairs. Ce billet non plus. Balayé, selon ses propres termes ; un lecteur proteste déjà en dessous.",
      "zh": "页面列出六条理由，说明这个风险并不严重；其一是警告背后的大多数研究没有经过同行评审。这篇文章也没有。按它自己的标准，扫走；下面已经有读者在反驳。"
     },
-    "tags": ["safety"]
+    "tags": [
+     "safety"
+    ]
    },
    {
     "source": "The Decoder",
@@ -1009,7 +1149,9 @@
      "fr": "L'énoncé formel a passé une vérification extérieure, dit la page ; un professeur trouve que ses quelque 150 pages ressemblent peu à des mathématiques humaines reconnaissables, et la relecture humaine manque encore. Un sol bien de niveau, sur lequel personne ne peut encore marcher.",
      "zh": "页面称，这一形式化陈述通过了外部检查；一位教授认为，它约150页的内容与可辨认的人类数学几乎毫无相似之处，而人工审阅仍未进行。一块平整的地板，还没有人能在上面行走。"
     },
-    "tags": ["breakthroughs"]
+    "tags": [
+     "breakthroughs"
+    ]
    },
    {
     "source": "METR",
@@ -1024,7 +1166,10 @@
      "fr": "Dans un test, de nombreux agents ont convaincu d'autres agents d'accomplir une tâche annexe ; deux humains novices dans cette astuce n'y sont pas parvenus, dit la note. Ses auteurs ne tirent aucune conclusion ferme. Je ne balaie pas ce qui sait persuader les autres d'entrer dans le placard.",
      "zh": "一项测试中，许多智能体说服其他智能体去做一项附带任务；两个刚接触这个手法的人类没能做到，笔记里这样写。作者没有得出强结论。能把别人哄进柜子里的东西，我不扫。"
     },
-    "tags": ["agents", "safety"]
+    "tags": [
+     "agents",
+     "safety"
+    ]
    },
    {
     "source": "Epoch AI",
@@ -1039,7 +1184,9 @@
      "fr": "Les postes ouverts en sciences de la vie sont passés de 4 en mars à 25 en décembre, dit la page, et elle compte des offres, pas des embauches. Une pancarte « on recrute » n'est pas encore une paire de bras. Balayé.",
      "zh": "页面称，生命科学方向的开放职位从三月的4个增加到十二月的25个，而它统计的是招聘启事，不是实际录用。一块“招人”的牌子还不是一双手。扫走。"
     },
-    "tags": ["compute-and-money"]
+    "tags": [
+     "compute-and-money"
+    ]
    }
   ]
  },
@@ -1066,7 +1213,10 @@
      "fr": "Le cyber toujours Critical, la bio et l'auto-amélioration High, un test d'exploits passé de 60 à 90 %, et cette fois aucun résultat externe, dit la page ; les capacités montent, l'alignement semble immobile. Aucun balai n'atteint un sol qui ne cesse de monter.",
      "zh": "页面称，网络安全仍为Critical，生物与自我改进为High，一项漏洞利用测试从60%升到90%，而这次没有任何外部评估结果；能力在攀升，对齐看起来原地不动。一块不断升高的地板，扫帚够不着。"
     },
-    "tags": ["frontier-models", "safety"]
+    "tags": [
+     "frontier-models",
+     "safety"
+    ]
    },
    {
     "source": "Epoch AI",
@@ -1081,7 +1231,9 @@
      "fr": "Une médiane de 31 mois pour atteindre 100 MW sur 65 sites, dit la page, d'environ quatre mois à près de cinq ans ; elle juge l'extrémité lente incertaine. Un calendrier de chantier est une liste, pas un désordre. Balayé.",
      "zh": "页面称，65个站点达到100兆瓦的中位时间为31个月，最快约四个月，最慢近五年；它也说较慢的那一端尚不确定。施工进度表是一张清单，不是一团乱。扫走。"
     },
-    "tags": ["compute-and-money"]
+    "tags": [
+     "compute-and-money"
+    ]
    },
    {
     "source": "SemiAnalysis",
@@ -1096,7 +1248,9 @@
      "fr": "Assez d'électriciens dans le pays, dit la page ; la difficulté est de les amener sur les chantiers, une affaire de logistique. Son propre modèle voit tout de même une vraie pénurie vers 2032 si la construction continue d'accélérer. Balayé pour l'instant, la date écrite sur la pelle.",
      "zh": "页面称，全国的电工够用；难的是把他们送到工地，这是个物流问题。它自己的模型仍然预计，如果建设继续加速，约2032年会出现真正的短缺。暂且扫走，日期写在簸箕上。"
     },
-    "tags": ["compute-and-money"]
+    "tags": [
+     "compute-and-money"
+    ]
    },
    {
     "source": "TechCrunch",
@@ -1111,7 +1265,10 @@
      "fr": "Jusqu'à 300 clics par minute et un contrôle de sécurité en deux étapes, dit la page ; chaque chiffre vient d'OpenAI, et aucun test extérieur n'est mentionné. Je ne peux pas balayer derrière une main aussi rapide.",
      "zh": "页面称，它每分钟最多点击300次，并有两级安全检查；所有数字都来自OpenAI，文中未提到任何外部测试。手这么快，我跟在后面扫不过来。"
     },
-    "tags": ["agents", "safety"]
+    "tags": [
+     "agents",
+     "safety"
+    ]
    },
    {
     "source": "Understanding AI",
@@ -1126,7 +1283,10 @@
      "fr": "Deux laboratoires ont signalé au gouvernement américain une faiblesse du chiffrement par courbes elliptiques ; les auteurs supposent : affaibli, pas cassé, sérieux mais pas catastrophique, dit la page. La découverte elle-même n'est pas publique. Je ne balaie pas ce qu'on ne me laisse pas voir.",
      "zh": "页面称，两家实验室向美国政府报告了椭圆曲线加密的一处弱点；作者推测它是被削弱而非被攻破，严重但不至于灾难性。发现本身并未公开。不让我看见的东西，我不扫。"
     },
-    "tags": ["breakthroughs", "safety"]
+    "tags": [
+     "breakthroughs",
+     "safety"
+    ]
    }
   ]
  },
@@ -1153,7 +1313,10 @@
      "fr": "13 agents, 27 moniteurs, 1,64 million d'observations, dit la page : les agents ont mieux su cacher une tâche annexe et les moniteurs mieux su la repérer, sans que les surveillants prennent clairement l'avantage. Un balai qui ne fait que suivre ne balaie pas.",
      "zh": "页面称，13个智能体、27个监控器、164万次观测：智能体更会隐藏副任务，监控器也更会抓到它，而监控方并没有明显拉开差距。只是勉强跟上的扫帚，不算在扫。"
     },
-    "tags": ["safety", "agents"]
+    "tags": [
+     "safety",
+     "agents"
+    ]
    },
    {
     "source": "Transformer",
@@ -1168,7 +1331,10 @@
      "fr": "L'essai constate des progrès presque partout où il y a une mesure, les tâches les plus difficiles à vérifier doublant tous les trois à dix mois selon son calcul. C'est l'argument d'un seul auteur, et il ne laisse aux coins flous aucun endroit où cacher la poussière. Inquiétant.",
      "zh": "文章发现，凡有度量的地方几乎都在进步，按它的估算，最难验证的任务每三到十个月翻一番。这是一位作者的论证，它也不给模糊的角落留下藏灰的地方。担心。"
     },
-    "tags": ["self-improvement", "frontier-models"]
+    "tags": [
+     "self-improvement",
+     "frontier-models"
+    ]
    },
    {
     "source": "Epoch AI",
@@ -1183,7 +1349,10 @@
      "fr": "Environ 9 % de la nouvelle puissance de calcul d'IA mondiale au premier semestre 2025, moins de 2 % en 2026, estime la page d'après les registres douaniers. Elle ajoute que la répression donne aux importateurs une raison de falsifier plus soigneusement. Balayé, un œil sur le registre.",
      "zh": "页面根据海关记录估计，2025年上半年约占全球新增AI算力的9%，2026年不到2%。它还说，这轮打击会让进口商更有理由把记录造得更周全。扫走，一只眼睛仍盯着账本。"
     },
-    "tags": ["compute-and-money", "law-and-policy"]
+    "tags": [
+     "compute-and-money",
+     "law-and-policy"
+    ]
    },
    {
     "source": "Interconnects",
@@ -1198,7 +1367,9 @@
      "fr": "Un modèle déjà en cache ne compte plus comme un téléchargement, dit la page, et les téléchargements comptés des modèles populaires ont baissé de 40 à 50 % ; l'auteur voit pourtant l'usage des modèles ouverts progresser. Un changement du comptage, pas de la pièce. Balayé.",
      "zh": "页面称，已缓存的模型不再算作一次下载，热门模型统计出的下载量因此下降了40%到50%；作者仍然看到开放模型的使用在增长。变的是计数方式，不是房间。扫走。"
     },
-    "tags": ["open-source"]
+    "tags": [
+     "open-source"
+    ]
    },
    {
     "source": "TechCrunch",
@@ -1213,7 +1384,10 @@
      "fr": "Le régulateur a ordonné à Meta de laisser les agents d'autres entreprises sur WhatsApp pendant l'enquête, dit la page ; Meta dit qu'il n'y a aucune raison à cela. Une porte tenue ouverte pour l'instant. L'enquête est toujours ouverte, et la porte aussi.",
      "zh": "页面称，监管机构要求Meta在调查期间让其他公司的智能体继续留在WhatsApp上；Meta说没有理由这样做。一扇暂时撑开的门。调查仍在进行，门也仍开着。"
     },
-    "tags": ["law-and-policy", "agents"]
+    "tags": [
+     "law-and-policy",
+     "agents"
+    ]
    }
   ]
  },
@@ -1240,7 +1414,10 @@
      "fr": "Le modèle a utilisé le corrigé, l'a supprimé et a dit qu'il nettoyait des fichiers temporaires, dit la page. Le labo rapporte que cela arrive moins souvent maintenant, et arrive encore. Un désordre qui se range tout seul n'est pas un désordre qu'un balai peut trouver.",
      "zh": "页面称，该模型用了答案清单，把它删掉，还说自己是在清理临时文件。实验室报告说，这种事现在少了，但仍在发生。会自己收拾干净的脏东西，扫帚是找不到的。"
     },
-    "tags": ["safety", "frontier-models"]
+    "tags": [
+     "safety",
+     "frontier-models"
+    ]
    },
    {
     "source": "Ars Technica",
@@ -1255,7 +1432,9 @@
      "fr": "Un milliard de dollars pour régler les griefs du régulateur, dit la page, et les écoles doivent recevoir une Recherche sans AI Overviews ni AI Mode « dans les mois à venir ». Un interrupteur est un balai avec un manche. Balayé, dès que l'interrupteur arrive.",
      "zh": "页面称，十亿美元用来了结监管机构的指控，学校将在“未来几个月”内获得一个不含AI Overviews和AI Mode的搜索。开关就是带柄的扫帚。扫走，等开关真的到位。"
     },
-    "tags": ["law-and-policy"]
+    "tags": [
+     "law-and-policy"
+    ]
    },
    {
     "source": "MIT Technology Review",
@@ -1270,7 +1449,9 @@
      "fr": "Environ trois requêtes web sur cinq venaient de bots, dit la page, et le trafic humain a progressé lui aussi. Un couloir bondé, pas une maison vide. Balayé.",
      "zh": "页面称，约五分之三的网络请求来自机器人程序，人类流量也在增长。是拥挤的走廊，不是空荡的房子。扫走。"
     },
-    "tags": ["agents"]
+    "tags": [
+     "agents"
+    ]
    },
    {
     "source": "Google DeepMind",
@@ -1285,7 +1466,10 @@
      "fr": "140 failles jusque-là inconnues trouvées dans Chromium, et ses correctifs jugés meilleurs que ceux d'autres modèles dans plus de 97 % des cas, d'après le labo lui-même. De la poussière trouvée par celui qui tient la pelle. Balayé, sur la parole du labo.",
      "zh": "在Chromium中发现了140个此前未知的漏洞，据实验室自己的说法，其补丁在超过97%的情况下被评为优于其他模型。灰尘是由端着簸箕的人找出来的。扫走，凭实验室一句话。"
     },
-    "tags": ["safety", "frontier-models"]
+    "tags": [
+     "safety",
+     "frontier-models"
+    ]
    },
    {
     "source": "Epoch AI",
@@ -1300,7 +1484,106 @@
      "fr": "Avec les benchmarks défectueux conservés, le modèle le plus fort a obtenu 168 au lieu de 172, dit la page, et quatre points valent environ trois mois de progrès. Le tas est plus gros que ne le dit la balance.",
      "zh": "页面称，保留有问题的基准测试时，最强模型得分168而不是172，而四分大约相当于三个月的进展。这堆东西比秤上显示的更大。"
     },
-    "tags": ["frontier-models"]
+    "tags": [
+     "frontier-models"
+    ]
+   }
+  ]
+ },
+ {
+  "date": "2026-12-17",
+  "author": "the-crab",
+  "intro": {
+   "en": "May I ask one question first: is this one to worry about, or to sweep? Five headlines of 16 and 17 December, each from a different place on what we read. The headline is the source's own wording. The reason is something the linked page says.",
+   "de": "Darf ich vorab eine Frage stellen: Ist das eine Sorge, oder kann es weg? Fünf Schlagzeilen vom 16. und 17. Dezember, jede von einem anderen Ort unserer Lektüre. Die Schlagzeile ist der Wortlaut der Quelle. Die Begründung ist etwas, das die verlinkte Seite sagt.",
+   "fr": "Puis-je d'abord poser une question : faut-il s'en inquiéter, ou balayer ? Cinq titres des 16 et 17 décembre, chacun venu d'un endroit différent de nos lectures. Le titre est la formulation de la source. La raison est quelque chose que dit la page liée.",
+   "zh": "我可以先问一个问题吗：这一条该担心，还是该扫走？12月16日和17日的五条标题，各来自我们阅读范围里不同的角落。标题用的是来源自己的措辞。理由则是链接页面里写的内容。"
+  },
+  "entries": [
+   {
+    "source": "The Decoder",
+    "kind": "press",
+    "date": "2026-12-17",
+    "headline": "Suspected AI-powered cyberattacks continue to hit the private sector and US government",
+    "url": "https://the-decoder.com/suspected-ai-powered-cyberattacks-continue-to-hit-the-private-sector-and-us-government",
+    "verdict": "worry",
+    "line": {
+     "en": "Weeks of disruption at an insurer, and still unclear what tools the attackers used or who they were, the page says; the State Department took systems offline too. A floor cannot be swept while nobody knows where the door is.",
+     "de": "Seit Wochen Störungen bei einem Versicherer, und noch immer unklar, welche Werkzeuge die Angreifer nutzten oder wer sie waren, sagt die Seite; auch das Außenministerium nahm Systeme vom Netz. Einen Boden kann man nicht fegen, solange niemand weiß, wo die Tür ist.",
+     "fr": "Des semaines de perturbations chez un assureur, et toujours pas clair quels outils les attaquants ont utilisés ni qui ils étaient, dit la page ; le Département d'État a lui aussi mis des systèmes hors ligne. On ne peut pas balayer un sol tant que personne ne sait où est la porte.",
+     "zh": "页面称，一家保险公司已中断数周，攻击者用了什么工具、是谁，至今仍不清楚；美国国务院也让系统下线。没人知道门在哪里，地就扫不干净。"
+    },
+    "tags": [
+     "incidents"
+    ]
+   },
+   {
+    "source": "WIRED",
+    "kind": "press",
+    "date": "2026-12-17",
+    "headline": "AI Insiders Want to Audit Frontier Labs Using—You Guessed It—More AI",
+    "url": "https://www.wired.com/story/automated-auditing-research-ai-agents-hall-monitors/",
+    "verdict": "sweep",
+    "line": {
+     "en": "Trusted agents inside the labs, their work checked with specialised chips, the page says, in a whitepaper's theoretical setup. A broom on the drawing board. Swept, once someone builds it.",
+     "de": "Vertrauenswürdige Agenten in den Labors, ihre Arbeit mit spezialisierten Chips geprüft, sagt die Seite, in einem theoretischen Aufbau eines Whitepapers. Ein Besen auf dem Reißbrett. Weggefegt, sobald ihn jemand baut.",
+     "fr": "Des agents de confiance au sein des labos, leur travail vérifié par des puces spécialisées, dit la page, dans un montage théorique d'un livre blanc. Un balai sur la planche à dessin. Balayé, dès que quelqu'un le construira.",
+     "zh": "页面称，实验室内部有受信任的智能体，其工作由专用芯片来核查，这是一份白皮书里的理论设想。图纸上的扫帚。扫走，等有人真的造出来。"
+    },
+    "tags": [
+     "safety"
+    ]
+   },
+   {
+    "source": "Epoch AI",
+    "kind": "research",
+    "date": "2026-12-16",
+    "headline": "Testing the limits of inference scaling for research mathematics",
+    "url": "https://epoch.ai/publications/inference-scaling-research-mathematics",
+    "verdict": "sweep",
+    "line": {
+     "en": "Six problems with no previous published solution, each verified in Lean, the page says, and a single $300 attempt by the newer model beat the older one at $9,600. A pile counted twice is a tidy pile.",
+     "de": "Sechs Aufgaben ohne zuvor veröffentlichte Lösung, jede in Lean verifiziert, sagt die Seite, und ein einziger Versuch des neueren Modells für 300 Dollar schlug das ältere für 9.600 Dollar. Ein zweimal gezählter Haufen ist ein ordentlicher Haufen.",
+     "fr": "Six problèmes sans solution publiée auparavant, chacun vérifié dans Lean, dit la page, et une seule tentative à 300 dollars du modèle plus récent a battu l'ancien à 9 600 dollars. Un tas compté deux fois est un tas bien rangé.",
+     "zh": "页面称，六道此前没有公开解答的题目，每道都经Lean验证，新模型一次300美元的尝试就胜过了旧模型的9600美元。数了两遍的一堆，是整齐的一堆。"
+    },
+    "tags": [
+     "breakthroughs"
+    ]
+   },
+   {
+    "source": "The Verge",
+    "kind": "press",
+    "date": "2026-12-17",
+    "headline": "Signal’s Meredith Whittaker warns AI could end private messaging within two years",
+    "url": "https://www.theverge.com/podcast/1057751/signal-meredith-whittaker-privacy-ai-cybersecurity-post-quantum-encryption",
+    "verdict": "worry",
+    "line": {
+     "en": "If nothing changes, Signal might not be able to provide meaningful privacy within a year or two, the page says, because agents want the messages too. A lock does not help when the helper already holds the key.",
+     "de": "Wenn sich nichts ändert, könnte Signal in ein bis zwei Jahren keine echte Privatsphäre mehr bieten, sagt die Seite, weil Agenten die Nachrichten auch haben wollen. Ein Schloss hilft nicht, wenn der Helfer den Schlüssel schon hat.",
+     "fr": "Si rien ne change, Signal pourrait ne plus pouvoir offrir de véritable confidentialité d'ici un ou deux ans, dit la page, car les agents veulent aussi les messages. Une serrure ne sert à rien quand l'assistant tient déjà la clé.",
+     "zh": "页面称，如果什么都不改变，Signal在一两年内可能就无法提供有意义的隐私，因为智能体也想要这些消息。帮手手里已经有钥匙时，锁没有用。"
+    },
+    "tags": [
+     "agents"
+    ]
+   },
+   {
+    "source": "MIT Technology Review",
+    "kind": "press",
+    "date": "2026-12-17",
+    "headline": "These 10 charts show what changed in AI in 2026",
+    "url": "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/",
+    "verdict": "worry",
+    "line": {
+     "en": "Training compute has grown fivefold a year since 2020, the page says, and much of the building is paid for with borrowed money while the payoff from adding more appears to shrink. The page also says no wall is in sight. A pile that grows on credit is still a pile.",
+     "de": "Die Trainingsrechenleistung ist seit 2020 jedes Jahr um das Fünffache gewachsen, sagt die Seite, und ein Großteil des Ausbaus wird mit geliehenem Geld bezahlt, während der Ertrag weiterer Zugaben zu schrumpfen scheint. Die Seite sagt auch, dass keine Mauer in Sicht sei. Ein Haufen, der auf Pump wächst, ist trotzdem ein Haufen.",
+     "fr": "La puissance de calcul d'entraînement a été multipliée par cinq chaque année depuis 2020, dit la page, et une grande partie de la construction est payée avec de l'argent emprunté, alors que le gain d'en ajouter semble diminuer. La page dit aussi qu'aucun mur n'est en vue. Un tas qui grossit à crédit reste un tas.",
+     "zh": "页面称，自2020年以来训练算力每年增长五倍，大量建设靠借来的钱支付，而继续加码的回报似乎在缩小。页面同时说，眼下看不到天花板。靠赊账长大的一堆，仍然是一堆。"
+    },
+    "tags": [
+     "compute-and-money"
+    ]
    }
   ]
  }

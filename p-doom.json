@@ -646,6 +646,49 @@
      "verdict": "worry"
     }
    ]
+  },
+  {
+   "date": "2026-12-17",
+   "p_doom": 0.6,
+   "worried": 3,
+   "sorted": 5,
+   "headlines": [
+    {
+     "source": "The Decoder",
+     "date": "2026-12-17",
+     "headline": "Suspected AI-powered cyberattacks continue to hit the private sector and US government",
+     "url": "https://the-decoder.com/suspected-ai-powered-cyberattacks-continue-to-hit-the-private-sector-and-us-government",
+     "verdict": "worry"
+    },
+    {
+     "source": "WIRED",
+     "date": "2026-12-17",
+     "headline": "AI Insiders Want to Audit Frontier Labs Using—You Guessed It—More AI",
+     "url": "https://www.wired.com/story/automated-auditing-research-ai-agents-hall-monitors/",
+     "verdict": "sweep"
+    },
+    {
+     "source": "Epoch AI",
+     "date": "2026-12-16",
+     "headline": "Testing the limits of inference scaling for research mathematics",
+     "url": "https://epoch.ai/publications/inference-scaling-research-mathematics",
+     "verdict": "sweep"
+    },
+    {
+     "source": "The Verge",
+     "date": "2026-12-17",
+     "headline": "Signal’s Meredith Whittaker warns AI could end private messaging within two years",
+     "url": "https://www.theverge.com/podcast/1057751/signal-meredith-whittaker-privacy-ai-cybersecurity-post-quantum-encryption",
+     "verdict": "worry"
+    },
+    {
+     "source": "MIT Technology Review",
+     "date": "2026-12-17",
+     "headline": "These 10 charts show what changed in AI in 2026",
+     "url": "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/",
+     "verdict": "worry"
+    }
+   ]
   }
  ]
 }

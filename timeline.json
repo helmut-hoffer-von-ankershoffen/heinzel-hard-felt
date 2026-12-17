@@ -6245,6 +6245,76 @@
      "text": "2026年12月16日，美国联邦贸易委员会宣布与Google达成10亿美元和解，这是依据儿童隐私规则获得的史上最大罚款，指控称Gemini在没有清晰告知、也没有家长同意的情况下，对13岁以下儿童默认开启。"
     }
    }
+  },
+  {
+   "id": "anthropic-claude-conjectures",
+   "date": "2026-12-17",
+   "headline": "Anthropic publishes Claude Conjectures, a catalogue of candidate discoveries in biology, with up to $100 million in grants",
+   "text": "Anthropic published an open catalogue of several hundred candidate discoveries in biology that its scientists and teams of Claude agents drew from public genomics data, and offered up to $100 million in grants for scientists who take them up. The candidates are conjectures, not confirmed results; the catalogue shows the evidence behind each.",
+   "tags": [
+    "breakthroughs"
+   ],
+   "sources": [
+    {
+     "title": "Introducing Claude Conjectures, Anthropic",
+     "url": "https://www.anthropic.com/conjectures"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-anthropic-claude-conjectures",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "Anthropic veröffentlicht Claude Conjectures, einen Katalog möglicher Entdeckungen in der Biologie, mit bis zu 100 Millionen Dollar Förderung",
+     "text": "Anthropic hat einen offenen Katalog von mehreren hundert möglichen Entdeckungen in der Biologie veröffentlicht, die seine Wissenschaftler und Teams von Claude-Agenten aus öffentlichen Genomdaten abgeleitet haben, und bietet bis zu 100 Millionen Dollar Förderung für Forschende, die sie aufgreifen. Die Kandidaten sind Vermutungen, keine bestätigten Ergebnisse; der Katalog zeigt die Belege hinter jedem."
+    },
+    "fr": {
+     "headline": "Anthropic publie Claude Conjectures, un catalogue de découvertes candidates en biologie, avec jusqu'à 100 millions de dollars de subventions",
+     "text": "Anthropic a publié un catalogue ouvert de plusieurs centaines de découvertes candidates en biologie, tirées de données génomiques publiques par ses scientifiques et par des équipes d'agents Claude, et propose jusqu'à 100 millions de dollars de subventions aux scientifiques qui les reprennent. Les candidates sont des conjectures, non des résultats confirmés ; le catalogue montre les preuves derrière chacune."
+    },
+    "zh": {
+     "headline": "Anthropic发布Claude Conjectures：一份生物学候选发现目录，并提供最高1亿美元资助",
+     "text": "Anthropic发布了一份公开目录，收录数百项生物学候选发现，由其科学家和多个Claude智能体团队从公开基因组数据中提出，并为接手研究的科学家提供最高1亿美元的资助。这些候选项是猜想，不是已证实的结果；目录列出了每一项背后的证据。"
+    }
+   }
+  },
+  {
+   "id": "mistral-5-nano-and-flash",
+   "date": "2026-12-17",
+   "headline": "Mistral releases previews of Mistral 5 Nano and Mistral 5 Flash, two open-weight models built with NVIDIA",
+   "text": "Mistral released previews of two open-weight models, Mistral 5 Nano and Mistral 5 Flash, pre-trained together with NVIDIA, sold per million tokens and downloadable under a modified MIT licence that is free unless a user makes a lot of money from them.",
+   "tags": [
+    "frontier-models"
+   ],
+   "sources": [
+    {
+     "title": "Mistral 5. Nano and Flash",
+     "url": "https://mistral.ai/news/mistral-5/"
+    },
+    {
+     "title": "Mistral takes aim at China’s open AI dominance with two new models, TechCrunch",
+     "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
+    },
+    {
+     "title": "Mistral Thinks Its New Open-Weight AI Models Are Cheap Enough to Leapfrog China’s, WIRED",
+     "url": "https://www.wired.com/story/mistral-nano-flash-5-ai-models-china/"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-mistral-5-nano-and-flash",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "Mistral veröffentlicht Vorschauen von Mistral 5 Nano und Mistral 5 Flash, zwei Open-Weight-Modelle, gebaut mit NVIDIA",
+     "text": "Mistral hat Vorschauen von zwei Open-Weight-Modellen veröffentlicht, Mistral 5 Nano und Mistral 5 Flash, gemeinsam mit NVIDIA vortrainiert, pro Million Tokens verkauft und unter einer modifizierten MIT-Lizenz herunterladbar, die kostenlos ist, solange Nutzer nicht viel Geld damit verdienen."
+    },
+    "fr": {
+     "headline": "Mistral publie des préversions de Mistral 5 Nano et Mistral 5 Flash, deux modèles à poids ouverts conçus avec NVIDIA",
+     "text": "Mistral a publié des préversions de deux modèles à poids ouverts, Mistral 5 Nano et Mistral 5 Flash, pré-entraînés avec NVIDIA, vendus au million de tokens et téléchargeables sous une licence MIT modifiée, gratuite tant qu'un utilisateur n'en tire pas beaucoup d'argent."
+    },
+    "zh": {
+     "headline": "Mistral发布Mistral 5 Nano和Mistral 5 Flash预览版，两款与NVIDIA合作打造的开放权重模型",
+     "text": "Mistral发布了两款开放权重模型的预览版，Mistral 5 Nano和Mistral 5 Flash，与NVIDIA联合预训练，按每百万token计费，可在修改版MIT许可下下载，除非用户靠它们赚到很多钱，否则免费。"
+    }
+   }
   }
  ]
 }
