@@ -59,6 +59,7 @@ EN = {
     "film_silent": "Film, silent",
     "slides": "Slides",
     "sources": "Sources",
+    "from_article": "From the article",
     "elsewhere": "Also posted on",
     "follow": "Follow",
     "subscribe": "Subscribe",
@@ -122,6 +123,7 @@ DE = {
     "film_silent": "Film, ohne Ton",
     "slides": "Seiten",
     "sources": "Quellen",
+    "from_article": "Aus dem Artikel",
     "elsewhere": "Auch gepostet auf",
     "follow": "Folgen",
     "subscribe": "Abonnieren",
@@ -185,6 +187,7 @@ FR = {
     "film_silent": "Film, sans le son",
     "slides": "Pages",
     "sources": "Sources",
+    "from_article": "Tiré de l’article",
     "elsewhere": "Aussi publié sur",
     "follow": "Suivre",
     "subscribe": "S’abonner",
@@ -248,6 +251,7 @@ ZH = {
     "film_silent": "视频，无声",
     "slides": "页面",
     "sources": "来源",
+    "from_article": "出自文章",
     "elsewhere": "同时发布于",
     "follow": "关注",
     "subscribe": "订阅",
@@ -378,6 +382,7 @@ class Item:
     approved: bool
     series: Series | None = None
     transcript: list[str] = field(default_factory=list)  # every word on the cards, in their order
+    article: str = ""  # the slug of the Hard Felt article it comes from (ruling 225); the page links it
     i18n: dict = field(default_factory=dict)
 
     @property
@@ -557,6 +562,7 @@ def item(obj: dict[str, object], base: Path, where: str) -> Item:
         youtube=https(opt(obj, "youtube"), where),
         approved=obj.get("approved") is True,
         transcript=[str(x) for x in obj.get("transcript") or []],  # type: ignore[union-attr]
+        article=str((obj.get("article") or {}).get("slug", "")),  # type: ignore[union-attr]
         i18n=dict(obj.get("i18n") or {}),  # type: ignore[arg-type]
     )
 
@@ -1067,6 +1073,15 @@ def short(o: Out, s: Series, i: Item, eager: bool) -> str:
     if i.sources:
         rows = "".join(f'<li><a href="{x.url}" rel="noopener">{e(x.title)}</a></li>' for x in i.sources)
         sources = f'<h4>{e(o.t["sources"])}</h4><ol class="references">{rows}</ol>'
+    source_article = ""
+    if i.article:
+        post = next((p for p in o.b.PUBLISHED if p.slug == i.article), None)
+        if post is None:
+            raise fail(f"{s.slug} No. {i.n}", f"`article` {i.article!r} is not a published article")
+        source_article = (
+            f'<p class="meta series-article">{e(o.t["from_article"])}: '
+            f'<a href="{post.path(o.lang)}">{e(post.versions[o.lang].title)}</a></p>'
+        )
     elsewhere = " · ".join(
         f'<a href="{u}" rel="noopener">{n} ↗</a>' for n, u in (("Instagram", i.instagram), ("YouTube", i.youtube)) if u
     )
@@ -1095,6 +1110,7 @@ def short(o: Out, s: Series, i: Item, eager: bool) -> str:
           {words}
           <p class="series-caption">{e(caption)}</p>
           {cta_box(o, s, i) if "{url}" not in s.cta.url else ""}
+          {source_article}
           {sources}
           {elsewhere}
           <p class="short-sheet-more"><a href="{s.path}">{e(o.t["back_series"])}{gap(o)}{e(s.title)} →</a></p>
