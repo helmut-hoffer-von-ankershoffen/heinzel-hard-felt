@@ -352,7 +352,10 @@ def quality_figure(card: Card, posts: list[tuple[str, str]], labels: dict[str, s
         out.append(f'<line class="grid" x1="{left}" y1="{ym(v):.1f}" x2="{right}" y2="{ym(v):.1f}"/>')
         out.append(f'<text class="tick tick-y" x="{left - 8}" y="{ym(v) + 4:.1f}">{v}</text>')
     out.append(f'<line class="threshold" x1="{left}" y1="{ym(THRESHOLD):.1f}" x2="{right}" y2="{ym(THRESHOLD):.1f}"/>')
-    out.append(f'<text class="note" x="{right}" y="{ym(THRESHOLD) - 6:.1f}">{esc(threshold_label(labels))}</text>')
+    # The label is a key below the data (no judging falls there), never on the points at the line's right end.
+    key_y = ym(2.0)
+    out.append(f'<line class="threshold" x1="{left + 8}" y1="{key_y:.1f}" x2="{left + 36}" y2="{key_y:.1f}"/>')
+    out.append(f'<text class="note note-start" x="{left + 44}" y="{key_y + 4:.1f}">{esc(threshold_label(labels))}</text>')
     out.append(f'<line class="axis" x1="{left}" y1="{bottom}" x2="{right}" y2="{bottom}"/>')
     dates = sorted({d for _, d in posts})
     mids = [sum(xd(s) for s, dd in posts if dd == d) / sum(dd == d for _, dd in posts) for d in dates]

@@ -32,6 +32,17 @@
   window.addEventListener("hashchange", openChanges);
   document.addEventListener("DOMContentLoaded", openChanges);
 
+  // A link to one article's judgment (Benchmark page, #<slug>) opens that fold-out and scrolls to it.
+  function openJudgment() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const box = id && document.getElementById(id);
+    if (!box || !box.matches("details.score-detail")) return;
+    box.open = true;
+    box.scrollIntoView();
+  }
+  window.addEventListener("hashchange", openJudgment);
+  document.addEventListener("DOMContentLoaded", openJudgment);
+
   document.addEventListener("DOMContentLoaded", () => {
     const button = document.querySelector(".theme-switch");
     if (!button) return;

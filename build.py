@@ -2567,7 +2567,40 @@ def score_rows(ctx: Ctx, posts: list[Post]) -> str:
     return "".join(rows)
 
 
-def score_detail(ctx: Ctx, p: Post) -> str:
+def has_cleared(p: Post) -> bool:
+    """Both latest judgings clear the threshold (the rule the page's verdict uses)."""
+    latest = CARD.latest(p.slug)
+    pr, rc = latest.get("precision"), latest.get("recall")
+    return bool(pr and rc) and all(
+        j.total >= MIN_TOTAL and j.scores["grounded"] == SCALE_TOP and min(j.scores.values()) >= MIN_CRITERION
+        for j in (pr, rc)
+    )
+
+
+def overview(ctx: Ctx, posts: list[Post]) -> str:
+    """A compact overview, every figure counted from the same judgings as the page below it."""
+    t = ctx.t
+    judged = [p for p in posts if {"precision", "recall"} <= set(CARD.latest(p.slug))]
+    newest = judged[0]  # posts come newest first
+    def mean(role: str) -> str:
+        return f"{sum(CARD.latest(p.slug)[role].total for p in judged) / len(judged):.1f}".replace(
+            ".", "," if ctx.lang in {"de", "fr"} else "."
+        )
+    cleared = sum(has_cleared(p) for p in judged)
+    nl = CARD.latest(newest.slug)
+    cells = [
+        (t["ov_judged"], str(len(judged))),
+        (t["ov_mean_precision"], f"{mean('precision')}/35"),
+        (t["ov_mean_recall"], f"{mean('recall')}/35"),
+        (t["ov_cleared"], f"{round(100 * cleared / len(judged))} % ({cleared}/{len(judged)})"),
+        (t["ov_newest"], f"{nl['precision'].total}/35 · {nl['recall'].total}/35"),
+        (t["ov_threshold"], f"{MIN_TOTAL}/35"),
+    ]
+    items = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in cells)
+    return f'<section class="pr-overview" aria-label="{esc(t["ov_head"])}"><h2>{esc(t["ov_head"])}</h2><dl>{items}</dl></section>'
+
+
+def score_detail(ctx: Ctx, p: Post, is_open: bool = False) -> str:
     """One article's full record: every criterion from each judge with its reason, totals, the threshold, history."""
     t = ctx.t
     latest = CARD.latest(p.slug)
@@ -2583,10 +2616,7 @@ def score_detail(ctx: Ctx, p: Post) -> str:
         + "</tr>"
         for c in scores.CRITERIA
     )
-    cleared = bool(pr and rc) and all(
-        j.total >= MIN_TOTAL and j.scores["grounded"] == SCALE_TOP and min(j.scores.values()) >= MIN_CRITERION
-        for j in (pr, rc)
-    )
+    cleared = has_cleared(p)
     verdict = t["cleared"] if cleared else t["not_cleared"]
     totals = "".join(
         f"<p><b>{esc(t['role_' + role])}</b> ({esc(j.model)}): {esc(t['sc_total'])} {j.total}/35. "
@@ -2601,8 +2631,11 @@ def score_detail(ctx: Ctx, p: Post) -> str:
     )
     hist_html = f"<h4>{esc(t['history'])}</h4><ul>{hist}</ul>" if hist else ""
     v = p.versions[ctx.lang]
-    return f"""<section class="score-detail" id="{p.slug}">
-<h3><a href="{p.path(ctx.lang)}">{esc(v.title)}</a> <span class="verdict">{esc(verdict)}</span></h3>
+    n = lambda j: f"{j.total}/35" if j else esc(t["not_yet"])
+    return f"""<details class="score-detail" id="{p.slug}"{" open" if is_open else ""}>
+<summary><span class="sd-title">{esc(v.title)}</span> <span class="verdict">{esc(verdict)}</span>
+<span class="sd-totals">{esc(t["role_precision"])} {n(pr)} · {esc(t["role_recall"])} {n(rc)}</span></summary>
+<p class="sd-link"><a href="{p.path(ctx.lang)}">{esc(v.title)}</a></p>
 <p class="reasons-note">{esc(t["reasons_note"])}</p>
 <div class="table-wrap"><table class="scores-table reasons-table">
 <thead><tr><th></th><th class="num" colspan="2">{critic_head(ctx, "precision")}</th>
@@ -2610,7 +2643,7 @@ def score_detail(ctx: Ctx, p: Post) -> str:
 <tbody>{rows}</tbody></table></div>
 {totals}
 {hist_html}
-</section>"""
+</details>"""
 
 
 def critic_head(ctx: Ctx, role: str) -> str:
@@ -2656,6 +2689,9 @@ def pr_page(ctx: Ctx, posts: list[Post]) -> str:
     inner = f"""<figure class="hero box-hero">{scores.picture_of_the_box("box-photo")}</figure>
 <div class="pr-cards">{pr_card(ctx, "precision")}{pr_card(ctx, "recall")}</div>
 <p class="team-first"><a href="{prefix(ctx.lang)}/about/#team">{esc(t["team_link"])} →</a></p>
+{overview(ctx, posts)}
+<h2>{esc(t["sc_over_time"])}</h2>
+{figure}
 <h2>{esc(t["pr_judge_head"])}</h2>
 <ul class="pr-judges">{judges}</ul>
 <h2>{esc(t["pr_take_head"])}</h2>
@@ -2663,9 +2699,7 @@ def pr_page(ctx: Ctx, posts: list[Post]) -> str:
 <div id="concept">{concept(ctx)}</div>
 <h2 id="scores">{esc(t["pr_scores_head"])}</h2>
 {table}
-{"".join(score_detail(ctx, p) for p in posts)}
-<h2>{esc(t["sc_over_time"])}</h2>
-{figure}
+{"".join(score_detail(ctx, p, i == 0) for i, p in enumerate(posts))}
 {earlier_html}
 <h2>{esc(t["sc_method"])}</h2>
 {method}

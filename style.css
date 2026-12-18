@@ -2365,3 +2365,22 @@ html:has(.shop-bar) { scroll-padding-top: calc(var(--shop-top) + var(--shop-bar-
 /* In the Shorts' top bar (over the film, dark): the same pill after the filter, never over the back link or the filter. */
 .stream-head .nav-basket-fab { flex: none; margin-left: 0; height: 36px; box-shadow: 0 0 0 1px rgba(255,255,255,.35); }
 .stream-head .nav-basket-fab[hidden] { display: none; }
+
+/* Benchmark: overview and collapsible judgments */
+.pr-overview { margin: 2em 0 1.4em; }
+.pr-overview dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: .6em 1.2em; margin: 0; padding: .9em 0; border-top: 1px dotted var(--rule); border-bottom: 1px dotted var(--rule); }
+.pr-overview dt { font: 600 .62rem var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.pr-overview dd { margin: .15em 0 0; font: 500 1.25rem var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.fig .note.note-start { text-anchor: start; }
+details.score-detail { margin: 0; border-bottom: 1px dotted var(--rule); }
+details.score-detail > summary { cursor: pointer; list-style: none; padding: .9em 0; display: flex; flex-wrap: wrap; gap: .3em .8em; align-items: baseline; font: 600 1.02rem var(--serif); }
+details.score-detail > summary::-webkit-details-marker { display: none; }
+details.score-detail > summary::before { content: "+"; display: inline-block; width: 1em; font-weight: 400; transition: transform .3s ease; }
+details.score-detail[open] > summary::before { transform: rotate(45deg); }
+details.score-detail > summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.sd-title { flex: 1 1 14rem; min-width: 0; }
+.sd-totals { font: 400 .8rem var(--sans); color: var(--muted); display: inline-flex; gap: .35em; align-items: center; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+.sd-totals img { vertical-align: middle; }
+details.score-detail[open] { padding-bottom: 1.4em; }
+.sd-link { font: 400 .86rem var(--sans); }
+@media (prefers-reduced-motion: reduce) { details.score-detail > summary::before { transition: none; } }
