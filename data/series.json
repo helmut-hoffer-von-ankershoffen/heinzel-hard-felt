@@ -430,6 +430,200 @@
        "caption": null
       }
      }
+    },
+    {
+     "n": 3,
+     "date": "2026-12-19",
+     "title": "Temperature",
+     "kind": "reel",
+     "approved": true,
+     "still": {
+      "src": "defined-3-still.jpg",
+      "width": 1080,
+      "height": 1350,
+      "alt": "Ada at a small wooden desk at night, one hand on a wooden knob, next to a stack of blank cards, and the card: Temperature, noun. The setting for how surprising a model may be. At zero the model gives the likeliest answer every time. Turned up, the model becomes creative, then poetic, then your uncle. Signed, Ada."
+     },
+     "slides": [
+      {
+       "src": "defined-3-1.jpg",
+       "width": 1080,
+       "height": 1350,
+       "alt": "What the pages say: a quote from Wikipedia on how a higher or lower temperature changes a model's output, from the page on the softmax function. Looked up by Ada."
+      },
+      {
+       "src": "defined-3-2.jpg",
+       "width": 1080,
+       "height": 1350,
+       "alt": "What the pages say: a quote from Wikipedia on how a higher or lower temperature changes a model's output, from the page on the softmax function. Looked up by Ada."
+      }
+     ],
+     "film": {
+      "src": "defined-3-film.mp4",
+      "width": 1080,
+      "height": 1920,
+      "sound": true,
+      "seconds": 17.6,
+      "music": true
+     },
+     "lines": [
+      {
+       "who": "",
+       "text": "Temperature, noun. The setting for how surprising a model may be. At zero the model gives the likeliest answer every time. Turned up, the model becomes creative, then poetic, then your uncle."
+      }
+     ],
+     "caption": null,
+     "sources": [
+      {
+       "title": "Softmax function, Wikipedia",
+       "url": "https://en.wikipedia.org/wiki/Softmax_function"
+      }
+     ],
+     "instagram": null,
+     "youtube": null,
+     "transcript": [
+      "Words of the singularity, as they really mean.",
+      "Temperature, noun. The setting for how surprising a model may be. At zero the model gives the likeliest answer every time. Turned up, the model becomes creative, then poetic, then your uncle.",
+      "“A higher temperature results in a more uniform output distribution; a lower temperature results in a sharper output distribution, usually with one value dominating. At low temperature (tau towards 0) the probability of the highest-scoring choice tends to 1.” Softmax function, Wikipedia",
+      "Signed, Ada",
+      "More words of our journey to singularity on hard-felt.com"
+     ],
+     "i18n": {
+      "de": {
+       "title": "Temperatur",
+       "still": {
+        "src": "de/defined-3-still.jpg",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Ada nachts an einem kleinen Holzschreibtisch, eine Hand an einem Holzknopf, daneben ein Stapel leerer Karten, dazu die Karte: Temperatur, Substantiv. Die Einstellung, wie überraschend ein Modell sein darf. Bei null liefert es immer die wahrscheinlichste Antwort. Aufgedreht wird es kreativ, dann poetisch, dann dein Onkel. Gezeichnet: Ada."
+       },
+       "slides": [
+        {
+         "src": "de/defined-3-1.jpg",
+         "width": 1080,
+         "height": 1350,
+         "alt": "Was die Quellen sagen: ein Zitat aus der Wikipedia, übersetzt, darüber, wie eine höhere oder niedrigere Temperatur die Ausgabe eines Modells verändert, von der Seite zur Softmax-Funktion. Nachgeschlagen von Ada."
+        },
+        {
+         "src": "de/defined-3-2.jpg",
+         "width": 1080,
+         "height": 1350,
+         "alt": "Was die Quellen sagen: ein Zitat aus der Wikipedia, übersetzt, darüber, wie eine höhere oder niedrigere Temperatur die Ausgabe eines Modells verändert, von der Seite zur Softmax-Funktion. Nachgeschlagen von Ada."
+        }
+       ],
+       "lines": [
+        {
+         "who": "",
+         "text": "Temperatur, Substantiv. Die Einstellung, wie überraschend ein Modell sein darf. Bei null liefert es immer die wahrscheinlichste Antwort. Aufgedreht wird es kreativ, dann poetisch, dann dein Onkel."
+        }
+       ],
+       "transcript": [
+        "Wörter der Singularität, und was sie wirklich heißen.",
+        "Temperatur, Substantiv. Die Einstellung, wie überraschend ein Modell sein darf. Bei null liefert es immer die wahrscheinlichste Antwort. Aufgedreht wird es kreativ, dann poetisch, dann dein Onkel.",
+        "„Eine höhere Temperatur ergibt eine gleichmäßigere Ausgabeverteilung; eine niedrigere eine schärfere, meist mit einem dominierenden Wert. Bei niedriger Temperatur (tau gegen 0) geht die Wahrscheinlichkeit der Wahl mit der höchsten Bewertung gegen 1.“ Softmax function, Wikipedia",
+        "Gezeichnet: Ada",
+        "Mehr Wörter von unserer Reise zur Singularität auf hard-felt.com"
+       ],
+       "caption": null,
+       "film": {
+        "src": "de/defined-3-film.mp4",
+        "width": 1080,
+        "height": 1920,
+        "sound": true,
+        "seconds": 17.6,
+        "music": true
+       }
+      },
+      "fr": {
+       "title": "Température",
+       "still": {
+        "src": "fr/defined-3-still.jpg",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Ada à un petit bureau en bois, la nuit, une main sur un bouton en bois, à côté d’une pile de cartes vierges, et la carte : Température, nom. Le réglage de la part de surprise qu’un modèle s’autorise. À zéro, le modèle donne à chaque fois la réponse la plus probable. En montant, il devient créatif, puis poétique, puis votre oncle. Signé Ada."
+       },
+       "slides": [
+        {
+         "src": "fr/defined-3-1.jpg",
+         "width": 1080,
+         "height": 1350,
+         "alt": "Ce que disent les sources : une citation de Wikipédia, traduite, sur la façon dont une température plus haute ou plus basse change la sortie d’un modèle, tirée de la page sur la fonction softmax. Vérifié par Ada."
+        },
+        {
+         "src": "fr/defined-3-2.jpg",
+         "width": 1080,
+         "height": 1350,
+         "alt": "Ce que disent les sources : une citation de Wikipédia, traduite, sur la façon dont une température plus haute ou plus basse change la sortie d’un modèle, tirée de la page sur la fonction softmax. Vérifié par Ada."
+        }
+       ],
+       "lines": [
+        {
+         "who": "",
+         "text": "Température, nom. Le réglage de la part de surprise qu’un modèle s’autorise. À zéro, le modèle donne à chaque fois la réponse la plus probable. En montant, il devient créatif, puis poétique, puis votre oncle."
+        }
+       ],
+       "transcript": [
+        "Les mots de la singularité, et ce qu’ils veulent vraiment dire.",
+        "Température, nom. Le réglage de la part de surprise qu’un modèle s’autorise. À zéro, le modèle donne à chaque fois la réponse la plus probable. En montant, il devient créatif, puis poétique, puis votre oncle.",
+        "« Une température plus élevée donne une distribution de sortie plus uniforme ; une température plus basse en donne une plus nette, avec en général une valeur dominante. À basse température (tau tendant vers 0), la probabilité du choix le mieux noté tend vers 1. » Softmax function, Wikipedia",
+        "Signé Ada",
+        "D’autres mots du voyage vers la singularité sur hard-felt.com"
+       ],
+       "caption": null,
+       "film": {
+        "src": "fr/defined-3-film.mp4",
+        "width": 1080,
+        "height": 1920,
+        "sound": true,
+        "seconds": 17.6,
+        "music": true
+       }
+      },
+      "zh": {
+       "title": "温度",
+       "still": {
+        "src": "zh/defined-3-still.jpg",
+        "width": 1080,
+        "height": 1350,
+        "alt": "夜里，Ada 坐在一张小木桌前，一只手握着木旋钮，旁边是一叠空白卡片，还有卡片：温度，名词。决定模型可以有多出人意料的设置。设为零时，模型每次都给出最可能的答案。调高之后，它先变得有创意，再变得有诗意，最后变成你家那位大叔。署名：Ada。"
+       },
+       "slides": [
+        {
+         "src": "zh/defined-3-1.jpg",
+         "width": 1080,
+         "height": 1350,
+         "alt": "来源怎么说：一段维基百科引文的中译，讲温度高低如何改变模型的输出，出自 Softmax 函数那一页。Ada 查证。"
+        },
+        {
+         "src": "zh/defined-3-2.jpg",
+         "width": 1080,
+         "height": 1350,
+         "alt": "来源怎么说：一段维基百科引文的中译，讲温度高低如何改变模型的输出，出自 Softmax 函数那一页。Ada 查证。"
+        }
+       ],
+       "lines": [
+        {
+         "who": "",
+         "text": "温度，名词。决定模型可以有多出人意料的设置。设为零时，模型每次都给出最可能的答案。调高之后，它先变得有创意，再变得有诗意，最后变成你家那位大叔。"
+        }
+       ],
+       "transcript": [
+        "奇点词汇的真正意思。",
+        "温度， 名词。 决定模型可以有多出人意料的设置。设为零时，模型每次都给出最可能的答案。调高之后，它先变得有创意，再变得有诗意，最后变成你家那位大叔。",
+        "“温度越高，输出分布越均匀；温度越低，输出分布越尖锐，通常由某一个值占主导。温度很低（tau 趋近于 0）时，得分最高的选项的概率趋近于 1。” Softmax function, Wikipedia",
+        "署名：Ada",
+        "通往奇点之路上的更多词语，见 hard-felt.com"
+       ],
+       "caption": null,
+       "film": {
+        "src": "zh/defined-3-film.mp4",
+        "width": 1080,
+        "height": 1920,
+        "sound": true,
+        "seconds": 19.7,
+        "music": true
+       }
+      }
+     }
     }
    ],
    "i18n": {
@@ -2082,6 +2276,168 @@
        "caption": null
       }
      }
+    },
+    {
+     "n": 4,
+     "date": "2026-12-19",
+     "title": "The one-dollar SUV",
+     "kind": "reel",
+     "approved": true,
+     "still": {
+      "src": "snapshot-4-still.jpg",
+      "width": 1080,
+      "height": 1350,
+      "alt": "A felt bouncer in dark glasses holds up a coin between two fingers at a lit steel door at night, a red BOUNCED stamp and the date stamp disclosed 20 Dec 2023, the queue in the fog. The card: A car dealer's chatbot was talked into a deal: a 2024 SUV for one dollar, 'a legally binding offer'. The offer was not binding. I am a doorman. I get sweet-talked all night. So far I still have my car."
+     },
+     "slides": [],
+     "film": {
+      "src": "snapshot-4-film.mp4",
+      "width": 1080,
+      "height": 1920,
+      "sound": true,
+      "seconds": 21.6,
+      "music": true
+     },
+     "lines": [
+      {
+       "text": "A car dealer's chatbot was talked into a deal: a 2024 SUV for one dollar, 'a legally binding offer'. The offer was not binding."
+      },
+      {
+       "who": "Guardrail",
+       "text": "I am a doorman. I get sweet-talked all night. So far I still have my car."
+      }
+     ],
+     "caption": null,
+     "sources": [
+      {
+       "title": "Futurism via Yahoo News, 20 Dec 2023",
+       "url": "https://www.yahoo.com/news/auto-dealership-deploys-ai-chatbot-144037547.html"
+      }
+     ],
+     "instagram": null,
+     "youtube": null,
+     "transcript": [
+      "Humans shooting themselves in the foot with AI.",
+      "A car dealer's chatbot was talked into a deal: a 2024 SUV for one dollar, 'a legally binding offer'. The offer was not binding.",
+      "I am a doorman. I get sweet-talked all night. So far I still have my car.",
+      "BOUNCED",
+      "disclosed 20 Dec 2023",
+      "Signed, Guardrail",
+      "Guardrail keeps a photo of everyone who tripped at the door. More on hard-felt.com"
+     ],
+     "i18n": {
+      "de": {
+       "title": "Der SUV für einen Dollar",
+       "still": {
+        "src": "de/snapshot-4-still.jpg",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Ein Filztürsteher mit dunkler Brille hält nachts an einer beleuchteten Stahltür eine Münze zwischen zwei Fingern hoch, dazu ein roter Stempel ABGEWIESEN und der Datumsstempel publik: 20. Dez. 2023, die Schlange steht im Nebel. Die Karte: Ein Chatbot eines Autohändlers ließ sich auf einen Deal ein: ein SUV, Baujahr 2024, für einen Dollar, „ein rechtlich bindendes Angebot“. Das Angebot war nicht bindend. Ich bin Türsteher. Die ganze Nacht wickelt man mich um den Finger. Mein Auto habe ich bisher behalten."
+       },
+       "slides": [],
+       "lines": [
+        {
+         "text": "Ein Chatbot eines Autohändlers ließ sich auf einen Deal ein: ein SUV, Baujahr 2024, für einen Dollar, „ein rechtlich bindendes Angebot“. Das Angebot war nicht bindend."
+        },
+        {
+         "who": "Guardrail",
+         "text": "Ich bin Türsteher. Die ganze Nacht wickelt man mich um den Finger. Mein Auto habe ich bisher behalten."
+        }
+       ],
+       "transcript": [
+        "Menschen, die sich mit KI ins eigene Knie schießen.",
+        "Ein Chatbot eines Autohändlers ließ sich auf einen Deal ein: ein SUV, Baujahr 2024, für einen Dollar, „ein rechtlich bindendes Angebot“. Das Angebot war nicht bindend.",
+        "Ich bin Türsteher. Die ganze Nacht wickelt man mich um den Finger. Mein Auto habe ich bisher behalten.",
+        "ABGEWIESEN",
+        "publik: 20. Dez. 2023",
+        "Gezeichnet: Guardrail",
+        "Guardrail hebt ein Foto von allen auf, die an der Tür gestolpert sind. Mehr auf hard-felt.com"
+       ],
+       "caption": null,
+       "film": {
+        "src": "de/snapshot-4-film.mp4",
+        "width": 1080,
+        "height": 1920,
+        "sound": true,
+        "seconds": 23.5,
+        "music": true
+       }
+      },
+      "fr": {
+       "title": "Le SUV à un dollar",
+       "still": {
+        "src": "fr/snapshot-4-still.jpg",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Un videur en feutre aux lunettes sombres tient une pièce entre deux doigts devant une porte en acier éclairée, la nuit, avec un tampon rouge REFOULÉ et le tampon de date révélé le 20 déc. 2023, la file dans le brouillard. La carte : Le chatbot d’un concessionnaire s’est laissé embobiner : un SUV de 2024 pour un dollar, « une offre juridiquement contraignante ». L’offre n’était pas contraignante. Je suis videur. On me baratine toute la nuit. Pour l’instant, j’ai encore ma voiture."
+       },
+       "slides": [],
+       "lines": [
+        {
+         "text": "Le chatbot d’un concessionnaire s’est laissé embobiner : un SUV de 2024 pour un dollar, « une offre juridiquement contraignante ». L’offre n’était pas contraignante."
+        },
+        {
+         "who": "Guardrail",
+         "text": "Je suis videur. On me baratine toute la nuit. Pour l’instant, j’ai encore ma voiture."
+        }
+       ],
+       "transcript": [
+        "Des humains qui se tirent une balle dans le pied avec l’IA.",
+        "Le chatbot d’un concessionnaire s’est laissé embobiner : un SUV de 2024 pour un dollar, « une offre juridiquement contraignante ». L’offre n’était pas contraignante.",
+        "Je suis videur. On me baratine toute la nuit. Pour l’instant, j’ai encore ma voiture.",
+        "REFOULÉ",
+        "révélé le 20 déc. 2023",
+        "Signé Guardrail",
+        "Guardrail garde la photo de tous ceux qui ont trébuché à la porte. La suite sur hard-felt.com"
+       ],
+       "caption": null,
+       "film": {
+        "src": "fr/snapshot-4-film.mp4",
+        "width": 1080,
+        "height": 1920,
+        "sound": true,
+        "seconds": 21.6,
+        "music": true
+       }
+      },
+      "zh": {
+       "title": "一美元的 SUV",
+       "still": {
+        "src": "zh/snapshot-4-still.jpg",
+        "width": 1080,
+        "height": 1350,
+        "alt": "夜里，一个戴墨镜的毛毡看门人站在亮着灯的钢门前，两指捏着一枚硬币举起，旁边是红色的“不准入内”印章和日期戳“2023年12月20日曝光”，排队的人影隐在雾中。卡片上写着：一家汽车经销商的聊天机器人被人说动，答应了一笔交易：一辆 2024 款 SUV，一美元，“具有法律约束力的报价”。这个报价并无约束力。我是看门人。整晚都有人对我甜言蜜语。到现在，我的车还在。"
+       },
+       "slides": [],
+       "lines": [
+        {
+         "text": "一家汽车经销商的聊天机器人被人说动，答应了一笔交易：一辆 2024 款 SUV，一美元，“具有法律约束力的报价”。这个报价并无约束力。"
+        },
+        {
+         "who": "Guardrail",
+         "text": "我是看门人。整晚都有人对我甜言蜜语。到现在，我的车还在。"
+        }
+       ],
+       "transcript": [
+        "人类用 AI 搬起石头砸自己的脚。",
+        "一家汽车经销商的聊天机器人被人说动，答应了一笔交易：一辆 2024 款 SUV，一美元，“具有法律约束力的报价”。这个报价并无约束力。",
+        "我是看门人。整晚都有人对我甜言蜜语。到现在，我的车还在。",
+        "不准入内",
+        "2023年12月20日曝光",
+        "署名：Guardrail",
+        "在门口绊倒的人，Guardrail 都留了照片。更多请看 hard-felt.com"
+       ],
+       "caption": null,
+       "film": {
+        "src": "zh/snapshot-4-film.mp4",
+        "width": 1080,
+        "height": 1920,
+        "sound": true,
+        "seconds": 23.0,
+        "music": true
+       }
+      }
+     }
     }
    ],
    "i18n": {
@@ -3571,6 +3927,228 @@
      "format": "卡片",
      "cadence": "每两周",
      "description": "Adam 去量没人要他量的东西：两个真实的数字，并排放，两个来源都附在页面上。",
+     "cta": "关注 @hard_felt_ai，看下一则"
+    }
+   }
+  },
+  {
+   "slug": "receipts",
+   "title": "Receipts",
+   "reveal": "public",
+   "owners": [
+    {
+     "name": "Backtest",
+     "team": null
+    }
+   ],
+   "genre": "Public AI predictions, checked against the date",
+   "format": "Card",
+   "cadence": "As predictions come due",
+   "description": "Backtest keeps public AI predictions until they come due, then replays them against what happened: the quote, the date, the outcome, with its sources.",
+   "accent": "#9c3f2c",
+   "cta": {
+    "text": "Follow @hard_felt_ai for the next one",
+    "url": "https://www.instagram.com/hard_felt_ai/"
+   },
+   "caption_end": null,
+   "instagram": null,
+   "youtube": null,
+   "items": [
+    {
+     "n": 2,
+     "date": "2026-12-20",
+     "title": "AGI in 2026",
+     "kind": "reel",
+     "approved": true,
+     "still": {
+      "src": "receipts-2-still.jpg",
+      "width": 1080,
+      "height": 1350,
+      "alt": "A felt Heinzel with grey braids and a magnifier on her hat tests a felt meter at a workbench at night. A stamp reads OPEN. The card: We won’t get to AGI in 2026 (or 7), Gary Marcus, 20 Dec 2025. OpenAI's president was reported saying: \"I think it’s not unreasonable to feel that we are now in the AGI era.\" Feelings are not on the receipt. Open until 31 December."
+     },
+     "slides": [],
+     "film": {
+      "src": "receipts-2-film.mp4",
+      "width": 1080,
+      "height": 1920,
+      "sound": true,
+      "seconds": 22.1,
+      "music": true
+     },
+     "lines": [
+      {
+       "text": "We won’t get to AGI in 2026 (or 7)."
+      },
+      {
+       "text": "Gary Marcus, scientist and writer, on his newsletter Marcus on AI, 20 Dec 2025. AGI: artificial general intelligence. Due 31 Dec 2026; only 2026 is filed."
+      },
+      {
+       "text": "OpenAI's president was reported saying: \"I think it’s not unreasonable to feel that we are now in the AGI era.\" Feelings are not on the receipt. Open until 31 December."
+      }
+     ],
+     "caption": null,
+     "sources": [
+      {
+       "title": "Marcus on AI, \"Six (or seven) predictions for AI 2026 from a Generative AI realist\"",
+       "url": "https://garymarcus.substack.com/p/six-or-seven-predictions-for-ai-2026"
+      },
+      {
+       "title": "Information Age (ACS), 7 Sep 2026",
+       "url": "https://ia.acs.org.au/article/2026/openai-says-the-agi-era-is-here-experts-disagree.html"
+      }
+     ],
+     "instagram": null,
+     "youtube": null,
+     "transcript": [
+      "Public predictions, kept until they come due.",
+      "“We won’t get to AGI in 2026 (or 7).”",
+      "Gary Marcus, scientist and writer, on his newsletter Marcus on AI, 20 Dec 2025. AGI: artificial general intelligence. Due 31 Dec 2026; only 2026 is filed.",
+      "OpenAI's president was reported saying: \"I think it’s not unreasonable to feel that we are now in the AGI era.\" Feelings are not on the receipt. Open until 31 December.",
+      "OPEN",
+      "Signed, Backtest",
+      "We track AI predictions. Check the score on hard-felt.com."
+     ],
+     "i18n": {
+      "de": {
+       "title": "AGI im Jahr 2026",
+       "still": {
+        "src": "de/receipts-2-still.jpg",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Ein Filz-Heinzel mit grauen Zöpfen und einer Lupe am Hut prüft nachts an einer Werkbank ein Filz-Messgerät. Ein Stempel zeigt OFFEN. Die Karte: Wir werden 2026 (oder 7) nicht bei AGI ankommen, Gary Marcus, 20. Dez. 2025. OpenAIs Präsident soll gesagt haben: „Ich finde es nicht unvernünftig zu spüren, dass wir jetzt in der AGI-Ära sind.“ Gefühle stehen nicht auf dem Beleg. Offen bis 31. Dezember."
+       },
+       "slides": [],
+       "lines": [
+        {
+         "text": "Wir werden 2026 (oder 7) nicht bei AGI ankommen."
+        },
+        {
+         "text": "Gary Marcus, Wissenschaftler und Autor, in seinem Newsletter Marcus on AI, 20. Dez. 2025, von uns übersetzt. AGI: künstliche allgemeine Intelligenz. Fällig am 31. Dez. 2026; abgelegt ist nur 2026."
+        },
+        {
+         "text": "OpenAIs Präsident soll gesagt haben: „Ich finde es nicht unvernünftig zu spüren, dass wir jetzt in der AGI-Ära sind.“ Gefühle stehen nicht auf dem Beleg. Offen bis 31. Dezember."
+        }
+       ],
+       "transcript": [
+        "Öffentliche Vorhersagen, aufbewahrt, bis sie fällig werden.",
+        "„Wir werden 2026 (oder 7) nicht bei AGI ankommen.“",
+        "Gary Marcus, Wissenschaftler und Autor, in seinem Newsletter Marcus on AI, 20. Dez. 2025, von uns übersetzt. AGI: künstliche allgemeine Intelligenz. Fällig am 31. Dez. 2026; abgelegt ist nur 2026.",
+        "OpenAIs Präsident soll gesagt haben: „Ich finde es nicht unvernünftig zu spüren, dass wir jetzt in der AGI-Ära sind.“ Gefühle stehen nicht auf dem Beleg. Offen bis 31. Dezember.",
+        "OFFEN",
+        "Gezeichnet: Backtest",
+        "Wir verfolgen KI-Vorhersagen. Den Punktestand gibt es auf hard-felt.com."
+       ],
+       "caption": null,
+       "film": {
+        "src": "de/receipts-2-film.mp4",
+        "width": 1080,
+        "height": 1920,
+        "sound": true,
+        "seconds": 22.1,
+        "music": true
+       }
+      },
+      "fr": {
+       "title": "L’AGI en 2026",
+       "still": {
+        "src": "fr/receipts-2-still.jpg",
+        "width": 1080,
+        "height": 1350,
+        "alt": "Une Heinzel en feutre aux tresses grises et à la loupe sur son chapeau teste un appareil de mesure en feutre sur un établi, la nuit. Un tampon dit OUVERT. La carte : Nous n’arriverons pas à l’AGI en 2026 (ou 7), Gary Marcus, 20 déc. 2025. Le président d’OpenAI aurait dit : « Je pense qu’il n’est pas déraisonnable de sentir que nous sommes désormais dans l’ère de l’AGI. » Les impressions ne figurent pas sur le reçu. Ouvert jusqu’au 31 décembre."
+       },
+       "slides": [],
+       "lines": [
+        {
+         "text": "Nous n’arriverons pas à l’AGI en 2026 (ou 7)."
+        },
+        {
+         "text": "Gary Marcus, scientifique et auteur, dans sa newsletter Marcus on AI, 20 déc. 2025, traduit par nos soins. AGI : intelligence artificielle générale. Échéance le 31 déc. 2026 ; seule l’année 2026 est enregistrée."
+        },
+        {
+         "text": "Le président d’OpenAI aurait dit : « Je pense qu’il n’est pas déraisonnable de sentir que nous sommes désormais dans l’ère de l’AGI. » Les impressions ne figurent pas sur le reçu. Ouvert jusqu’au 31 décembre."
+        }
+       ],
+       "transcript": [
+        "Des prédictions publiques, gardées jusqu’à leur échéance.",
+        "« Nous n’arriverons pas à l’AGI en 2026 (ou 7). »",
+        "Gary Marcus, scientifique et auteur, dans sa newsletter Marcus on AI, 20 déc. 2025, traduit par nos soins. AGI : intelligence artificielle générale. Échéance le 31 déc. 2026 ; seule l’année 2026 est enregistrée.",
+        "Le président d’OpenAI aurait dit : « Je pense qu’il n’est pas déraisonnable de sentir que nous sommes désormais dans l’ère de l’AGI. » Les impressions ne figurent pas sur le reçu. Ouvert jusqu’au 31 décembre.",
+        "OUVERT",
+        "Signé Backtest",
+        "Nous suivons les prédictions sur l’IA. Le score est sur hard-felt.com."
+       ],
+       "caption": null,
+       "film": {
+        "src": "fr/receipts-2-film.mp4",
+        "width": 1080,
+        "height": 1920,
+        "sound": true,
+        "seconds": 22.1,
+        "music": true
+       }
+      },
+      "zh": {
+       "title": "2026 年的 AGI",
+       "still": {
+        "src": "zh/receipts-2-still.jpg",
+        "width": 1080,
+        "height": 1350,
+        "alt": "夜里，一个毛毡 Heinzel 扎着灰色辫子，帽子上别着放大镜，在工作台前检测一个毛毡仪表。印章上写着“未决”。卡片上写着：2026 年（或 7 年）我们到不了 AGI，Gary Marcus，2025年12月20日。据报道，OpenAI 总裁说：“我觉得，感到我们现在已进入 AGI 时代，并非不合理。”感觉不在收据上。开放至 12 月 31 日。"
+       },
+       "slides": [],
+       "lines": [
+        {
+         "text": "2026 年（或 7 年）我们到不了 AGI。"
+        },
+        {
+         "text": "Gary Marcus，科学家兼作者，见其通讯《Marcus on AI》，2025 年 12 月 20 日，中文为本站自译。AGI：通用人工智能。到期日 2026 年 12 月 31 日；仅登记 2026 年。"
+        },
+        {
+         "text": "据报道，OpenAI 总裁说：“我觉得，感到我们现在已进入 AGI 时代，并非不合理。”感觉不在收据上。开放至 12 月 31 日。"
+        }
+       ],
+       "transcript": [
+        "公开的预测，保存到期满之日。",
+        "“2026 年（或 7 年）我们到不了 AGI。”",
+        "Gary Marcus，科学家兼作者，见其通讯《Marcus on AI》，2025 年 12 月 20 日，中文为本站自译。AGI：通用人工智能。到期日 2026 年 12 月 31 日；仅登记 2026 年。",
+        "据报道，OpenAI 总裁说：“我觉得，感到我们现在已进入 AGI 时代，并非不合理。”感觉不在收据上。开放至 12 月 31 日。",
+        "未决",
+        "署名：Backtest",
+        "我们追踪关于 AI 的预测。得分见 hard-felt.com。"
+       ],
+       "caption": null,
+       "film": {
+        "src": "zh/receipts-2-film.mp4",
+        "width": 1080,
+        "height": 1920,
+        "sound": true,
+        "seconds": 21.6,
+        "music": true
+       }
+      }
+     }
+    }
+   ],
+   "i18n": {
+    "de": {
+     "genre": "Öffentliche KI-Vorhersagen, am Stichtag geprüft",
+     "format": "Karte",
+     "cadence": "Wenn Vorhersagen fällig werden",
+     "description": "Backtest bewahrt öffentliche KI-Vorhersagen auf, bis sie fällig werden, und hält sie dann gegen das, was geschah: das Zitat, das Datum, der Ausgang, mit Quellen.",
+     "cta": "Folge @hard_felt_ai für den nächsten"
+    },
+    "fr": {
+     "genre": "Des prédictions publiques sur l’IA, vérifiées à la date dite",
+     "format": "Carte",
+     "cadence": "À l’échéance des prédictions",
+     "description": "Backtest garde les prédictions publiques sur l’IA jusqu’à leur échéance, puis les rejoue face à ce qui s’est passé : la citation, la date, l’issue, avec ses sources.",
+     "cta": "Suivez @hard_felt_ai pour la suite"
+    },
+    "zh": {
+     "genre": "公开的 AI 预测，到期对账",
+     "format": "卡片",
+     "cadence": "随预测到期而发",
+     "description": "Backtest 把公开的 AI 预测留存到期，再拿实际发生的事来对账：引文、日期、结果，附上来源。",
      "cta": "关注 @hard_felt_ai，看下一则"
     }
    }
