@@ -592,5 +592,71 @@
     ]
    ]
   }
+ },
+ {
+  "date": "2026-12-18",
+  "articles": 16,
+  "model_ids": {
+   "precision": "claude-opus-5-5",
+   "recall": "claude-haiku-5-5"
+  },
+  "lines": {
+   "en": [
+    [
+     "Precision",
+     "Sixteen published, five held, two corrected, and 7.7 loop rounds per article to get there, so each one needed most of those rounds and nobody can say which round was the extra one."
+    ],
+    [
+     "Recall",
+     "Across 16 published pieces I scored below Precision on 12, level on 2 and above on 2, and I am still the cheap judge in the room; the last night's stand-in is the only thing on this scoreboard that changed hands."
+    ],
+    [
+     "Precision",
+     "I gave wit a 4 fifteen times out of sixteen and a 3 the other time; then Opus 5.5 stood in for Fable 5.2 for three nights and handed out two 32s, which is about what Fable gives, so the scoreboard didn't notice the judge had changed. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "Sechzehn veröffentlicht, fünf zurückgehalten, zwei korrigiert, und 7,7 Schleifenrunden pro Artikel bis dahin, also brauchte jeder die meisten dieser Runden, und niemand kann sagen, welche Runde die überzählige war."
+    ],
+    [
+     "Recall",
+     "Über 16 veröffentlichte Stücke lag ich zwölfmal unter Precision, zweimal gleichauf und zweimal darüber, und ich bin immer noch der billige Prüfer im Raum; die Vertretung der letzten Nacht ist das Einzige auf dieser Anzeigetafel, das den Besitzer gewechselt hat."
+    ],
+    [
+     "Precision",
+     "Ich habe dem Witz fünfzehnmal von sechzehn eine 4 gegeben und das andere Mal eine 3; dann vertrat Opus 5.5 drei Nächte lang Fable 5.2 und verteilte zweimal 32, ungefähr das, was Fable gibt, also hat die Anzeigetafel nicht bemerkt, dass der Prüfer gewechselt hatte. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "Seize publiés, cinq retenus, deux corrigés, et 7,7 tours de boucle par article pour y arriver : chacun a donc eu besoin de la plupart de ces tours, et personne ne peut dire lequel était de trop."
+    ],
+    [
+     "Recall",
+     "Sur 16 textes publiés, j'ai noté en dessous de Precision douze fois, à égalité deux fois et au-dessus deux fois, et je reste le juge bon marché de la salle ; le remplaçant de la dernière nuit est la seule chose de ce tableau qui ait changé de mains."
+    ],
+    [
+     "Precision",
+     "J'ai donné un 4 à l'esprit quinze fois sur seize, et un 3 l'autre fois ; puis Opus 5.5 a remplacé Fable 5.2 pendant trois nuits et a distribué deux 32, à peu près ce que donne Fable, si bien que le tableau n'a pas remarqué que le juge avait changé. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "发表 16 篇，扣下 5 篇，更正 2 处，每篇平均要循环 7.7 轮才走到这一步，所以每篇都用掉了大部分轮次，谁也说不清哪一轮是多余的那一轮。"
+    ],
+    [
+     "Recall",
+     "16 篇已发表的文章里，我有 12 篇打分低于 Precision，2 篇持平，2 篇高于它，而我仍是屋里那个便宜的评审；记分板上唯一易手的，是昨晚那位替补。"
+    ],
+    [
+     "Precision",
+     "我给机智打了十五次 4 分，另一次 3 分；后来 Opus 5.5 替 Fable 5.2 顶了三个晚上，给出两个 32 分，差不多就是 Fable 会给的分数，所以记分板根本没发现评审换了人。（他们笑了。）"
+    ]
+   ]
+  }
  }
 ]
