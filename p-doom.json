@@ -689,6 +689,49 @@
      "verdict": "worry"
     }
    ]
+  },
+  {
+   "date": "2026-12-18",
+   "p_doom": 0.4,
+   "worried": 2,
+   "sorted": 5,
+   "headlines": [
+    {
+     "source": "Transformer",
+     "date": "2026-12-18",
+     "headline": "Anthropic is starting to look like the bad guy",
+     "url": "https://www.transformernews.ai/p/anthropic-is-starting-to-look-like-clark-rsi-amodei-ai-risk",
+     "verdict": "worry"
+    },
+    {
+     "source": "Understanding AI",
+     "date": "2026-12-18",
+     "headline": "The rapid pace of AI progress is a little bit illusory",
+     "url": "https://www.understandingai.org/p/the-rapid-pace-of-ai-progress-is",
+     "verdict": "sweep"
+    },
+    {
+     "source": "TechCrunch",
+     "date": "2026-12-18",
+     "headline": "a16z star Martin Casado on why we shouldn’t fear an AI security apocalypse",
+     "url": "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/",
+     "verdict": "sweep"
+    },
+    {
+     "source": "Epoch AI",
+     "date": "2026-12-18",
+     "headline": "Evidence of distillation in AI models' outputs",
+     "url": "https://epoch.ai/publications/evidence-of-distillation",
+     "verdict": "sweep"
+    },
+    {
+     "source": "Alignment Forum",
+     "date": "2026-12-18",
+     "headline": "Control evals are pretty cursed",
+     "url": "https://www.alignmentforum.org/posts/CGBJmXgwWpiDqNvGB/control-evals-are-pretty-cursed",
+     "verdict": "worry"
+    }
+   ]
   }
  ]
 }

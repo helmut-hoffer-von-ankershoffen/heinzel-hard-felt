@@ -6278,6 +6278,37 @@
    }
   },
   {
+   "id": "ftc-doj-reverse-acquihire-statement",
+   "date": "2026-12-17",
+   "headline": "FTC and DOJ say reverse acquihires must be reported under the HSR Act",
+   "text": "The Justice Department and the Federal Trade Commission released a joint policy statement saying that a reverse acquihire, in which a company licenses a startup's technology and hires its team instead of buying the firm, is an asset acquisition that must be notified before closing when the HSR thresholds are met. The deal structure has been common in AI; the agencies say it does not avoid premerger review.",
+   "tags": [
+    "law-and-policy"
+   ],
+   "sources": [
+    {
+     "title": "FTC and DOJ say that reverse acquihires need to go through antitrust review, The Verge",
+     "url": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-ftc-doj-reverse-acquihire-statement",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "FTC und DOJ: Reverse Acquihires müssen nach dem HSR Act gemeldet werden",
+     "text": "Das Justizministerium und die Federal Trade Commission veröffentlichten eine gemeinsame Grundsatzerklärung: Ein Reverse Acquihire, bei dem ein Unternehmen die Technik eines Start-ups lizenziert und dessen Team einstellt, statt die Firma zu kaufen, ist ein Erwerb von Vermögenswerten, der vor dem Abschluss angemeldet werden muss, wenn die HSR-Schwellen erreicht sind. Die Konstruktion war in der KI verbreitet; die Behörden sagen, sie umgehe die Fusionskontrolle nicht."
+    },
+    "fr": {
+     "headline": "La FTC et le DOJ disent que les « reverse acquihires » doivent être notifiés au titre du HSR Act",
+     "text": "Le ministère de la Justice et la Federal Trade Commission ont publié une déclaration de principe commune : un « reverse acquihire », par lequel une entreprise prend une licence sur la technologie d'une start-up et embauche son équipe au lieu de racheter la société, est une acquisition d'actifs qui doit être notifiée avant sa conclusion lorsque les seuils du HSR sont atteints. Ce montage était courant dans l'IA ; les autorités disent qu'il n'échappe pas au contrôle préalable des fusions."
+    },
+    "zh": {
+     "headline": "FTC 与 DOJ 称“反向人才收购”须按 HSR 法申报",
+     "text": "美国司法部与联邦贸易委员会发布联合政策声明：所谓“反向人才收购”，即一家公司不收购初创企业本身，而是授权使用其技术并雇用其团队，属于资产收购；达到 HSR 门槛时，须在交割前申报。这种交易结构在 AI 领域很常见；两机构表示，它并不能绕开合并前审查。"
+    }
+   }
+  },
+  {
    "id": "mistral-5-nano-and-flash",
    "date": "2026-12-17",
    "headline": "Mistral releases previews of Mistral 5 Nano and Mistral 5 Flash, two open-weight models built with NVIDIA",
@@ -6315,6 +6346,38 @@
     "zh": {
      "headline": "Mistral发布Mistral 5 Nano和Mistral 5 Flash预览版，两款与NVIDIA合作打造的开放权重模型",
      "text": "Mistral发布了两款开放权重模型的预览版，Mistral 5 Nano和Mistral 5 Flash，与NVIDIA联合预训练，按每百万token计费，可在修改版MIT许可下下载，除非用户靠它们赚到很多钱，否则免费。"
+    }
+   }
+  },
+  {
+   "id": "openai-oversight-of-agent-research",
+   "date": "2026-12-18",
+   "headline": "OpenAI measures how well its researchers follow what Codex decides for them",
+   "text": "On 18 December 2026 OpenAI published a study of its own research staff. By its count, its Codex agents made 16 times more research design decisions in November than in April, against eight times more traffic, and researchers quizzed on their own sessions named what the agent had done in 51 percent of the decisions they rated most important, against 33 percent by chance. OpenAI says most such decisions are unlikely to change a study's core findings.",
+   "tags": [
+    "safety",
+    "agents"
+   ],
+   "sources": [
+    {
+     "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research, OpenAI",
+     "url": "https://openai.com/index/human-oversight-of-ai-research"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-openai-oversight-of-agent-research",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "OpenAI misst, wie gut seine Forschenden nachvollziehen, was Codex für sie entscheidet",
+     "text": "Am 18. Dezember 2026 veröffentlichte OpenAI eine Studie über die eigenen Forschenden. Nach eigener Zählung trafen seine Codex-Agenten im November 16-mal so viele Entscheidungen über das Forschungsdesign wie im April, bei achtmal so viel Verkehr; Forschende, die zu ihren eigenen Sitzungen befragt wurden, nannten bei den Entscheidungen, die sie als am wichtigsten einstuften, in 51 Prozent der Fälle richtig, was der Agent getan hatte, gegenüber 33 Prozent durch Zufall. OpenAI sagt, die meisten dieser Entscheidungen änderten die Kernergebnisse einer Studie wahrscheinlich nicht."
+    },
+    "fr": {
+     "headline": "OpenAI mesure dans quelle mesure ses chercheurs suivent ce que Codex décide pour eux",
+     "text": "Le 18 décembre 2026, OpenAI a publié une étude sur ses propres chercheurs. Selon son décompte, ses agents Codex ont pris en novembre 16 fois plus de décisions de conception de recherche qu'en avril, pour un trafic huit fois plus élevé ; interrogés sur leurs propres sessions, les chercheurs ont identifié ce que l'agent avait fait dans 51 % des décisions qu'ils jugeaient les plus importantes, contre 33 % par le hasard. OpenAI dit que la plupart de ces décisions ne changeraient probablement pas les conclusions principales d'une étude."
+    },
+    "zh": {
+     "headline": "OpenAI 衡量研究人员对 Codex 代为所作决定的掌握程度",
+     "text": "2026 年 12 月 18 日，OpenAI 发布了一项针对自家研究人员的研究。据其统计，其 Codex 智能体在 11 月作出的研究设计决定是 4 月的 16 倍，而流量增长为 8 倍；在被问及自己的会话时，对于他们认为最重要的那些决定，研究人员能说对智能体做了什么的比例为 51%，随机猜测为 33%。OpenAI 表示，这类决定大多不太可能改变一项研究的核心结论。"
     }
    }
   }

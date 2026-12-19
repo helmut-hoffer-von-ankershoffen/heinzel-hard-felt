@@ -3328,6 +3328,21 @@
    ]
   },
   {
+   "id": "ftc-doj-reverse-acquihire-statement",
+   "date": "2026-12-17",
+   "headline": "FTC and DOJ say reverse acquihires must be reported under the HSR Act",
+   "text": "The Justice Department and the Federal Trade Commission released a joint policy statement saying that a reverse acquihire, in which a company licenses a startup's technology and hires its team instead of buying the firm, is an asset acquisition that must be notified before closing when the HSR thresholds are met. The deal structure has been common in AI; the agencies say it does not avoid premerger review.",
+   "tags": [
+    "law-and-policy"
+   ],
+   "sources": [
+    {
+     "title": "FTC and DOJ say that reverse acquihires need to go through antitrust review, The Verge",
+     "url": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust"
+    }
+   ]
+  },
+  {
    "id": "mistral-5-nano-and-flash",
    "date": "2026-12-17",
    "headline": "Mistral releases previews of Mistral 5 Nano and Mistral 5 Flash, two open-weight models built with NVIDIA",
@@ -3347,6 +3362,22 @@
     {
      "title": "Mistral Thinks Its New Open-Weight AI Models Are Cheap Enough to Leapfrog China’s, WIRED",
      "url": "https://www.wired.com/story/mistral-nano-flash-5-ai-models-china/"
+    }
+   ]
+  },
+  {
+   "id": "openai-oversight-of-agent-research",
+   "date": "2026-12-18",
+   "headline": "OpenAI measures how well its researchers follow what Codex decides for them",
+   "text": "On 18 December 2026 OpenAI published a study of its own research staff. By its count, its Codex agents made 16 times more research design decisions in November than in April, against eight times more traffic, and researchers quizzed on their own sessions named what the agent had done in 51 percent of the decisions they rated most important, against 33 percent by chance. OpenAI says most such decisions are unlikely to change a study's core findings.",
+   "tags": [
+    "safety",
+    "agents"
+   ],
+   "sources": [
+    {
+     "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research, OpenAI",
+     "url": "https://openai.com/index/human-oversight-of-ai-research"
     }
    ]
   }

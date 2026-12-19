@@ -1586,5 +1586,104 @@
     ]
    }
   ]
+ },
+ {
+  "date": "2026-12-18",
+  "author": "the-crab",
+  "intro": {
+   "en": "May I ask one question first: is this one to worry about, or to sweep? Five headlines of 18 December, each from a different place on what we read. The headline is the source's own wording. The reason is something the linked page says.",
+   "de": "Darf ich vorab eine Frage stellen: Ist das eine Sorge, oder kann es weg? Fünf Schlagzeilen vom 18. Dezember, jede von einem anderen Ort unserer Lektüre. Die Schlagzeile ist der Wortlaut der Quelle. Die Begründung ist etwas, das die verlinkte Seite sagt.",
+   "fr": "Puis-je d'abord poser une question : faut-il s'en inquiéter, ou balayer ? Cinq titres du 18 décembre, chacun venu d'un endroit différent de nos lectures. Le titre est la formulation de la source. La raison est quelque chose que dit la page liée.",
+   "zh": "我可以先问一个问题吗：这一条该担心，还是该扫走？12月18日的五条标题，各来自我们阅读范围里不同的角落。标题用的是来源自己的措辞。理由则是链接页面里写的内容。"
+  },
+  "entries": [
+   {
+    "source": "Transformer",
+    "kind": "newsletter",
+    "date": "2026-12-18",
+    "headline": "Anthropic is starting to look like the bad guy",
+    "url": "https://www.transformernews.ai/p/anthropic-is-starting-to-look-like-clark-rsi-amodei-ai-risk",
+    "verdict": "worry",
+    "line": {
+     "en": "The company dropped its commitments to stop on its own, and asked what would make it stop, its representative at the event could not say, the page says. A broom needs a floor, and nobody has drawn where this one ends.",
+     "de": "Das Unternehmen habe seine Zusagen gestrichen, von sich aus anzuhalten, und auf die Frage, was es zum Anhalten brächte, habe sein Vertreter vor Ort nichts sagen können, sagt die Seite. Ein Besen braucht einen Boden, und hier hat niemand eine Grenze gezogen.",
+     "fr": "L'entreprise a retiré ses engagements de s'arrêter d'elle-même et, interrogé sur ce qui la ferait s'arrêter, son représentant sur place n'a pas su répondre, dit la page. Un balai a besoin d'un sol, et personne n'a tracé où celui-ci s'arrête.",
+     "zh": "页面说，这家公司撤掉了“自己主动叫停”的承诺；被问到什么情况下会停，现场的代表答不上来。扫帚得有块地，而这块地的边界没人划过。"
+    },
+    "tags": [
+     "safety",
+     "drama"
+    ]
+   },
+   {
+    "source": "Understanding AI",
+    "kind": "newsletter",
+    "date": "2026-12-18",
+    "headline": "The rapid pace of AI progress is a little bit illusory",
+    "url": "https://www.understandingai.org/p/the-rapid-pace-of-ai-progress-is",
+    "verdict": "sweep",
+    "line": {
+     "en": "The page says the task-length chart only asks models to succeed half the time, and only on programming tasks that grow less like real work the longer they get. A short ruler, not a big pile. Swept, though the page calls it unclear how long reliable success will take.",
+     "de": "Die Seite sagt, das Aufgabenlängen-Diagramm verlange von den Modellen nur jede zweite Aufgabe, und nur beim Programmieren, mit Aufgaben, die echter Arbeit immer weniger ähneln, je länger sie werden. Ein kurzes Lineal, kein großer Haufen. Gekehrt, auch wenn die Seite offenlässt, wie lange verlässlicher Erfolg dauert.",
+     "fr": "La page dit que le graphique de la durée des tâches ne demande aux modèles de réussir qu'une fois sur deux, et seulement en programmation, avec des tâches qui ressemblent de moins en moins au vrai travail à mesure qu'elles s'allongent. Une règle trop courte, pas un gros tas. Balayé, même si la page juge incertain le temps qu'il faudra pour une réussite fiable.",
+     "zh": "页面说，这张任务时长图只要求模型成功一半的次数，而且只考编程，任务越长越不像真实工作。是尺子太短，不是垃圾堆太大。先扫掉；不过页面也说，要多久才能稳定做到，目前并不清楚。"
+    },
+    "tags": [
+     "frontier-models"
+    ]
+   },
+   {
+    "source": "TechCrunch",
+    "kind": "press",
+    "date": "2026-12-18",
+    "headline": "a16z star Martin Casado on why we shouldn’t fear an AI security apocalypse",
+    "url": "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/",
+    "verdict": "sweep",
+    "line": {
+     "en": "The investor on the page calls security a very low risk: attackers and defenders get the same tools, and the recent breaches are growing pains while holes get patched, he says. Swept for the computers only; the page says he has no view on bioweapons.",
+     "de": "Der Investor auf der Seite nennt Sicherheit ein sehr geringes Risiko: Angreifer und Verteidiger bekämen dieselben Werkzeuge, und die jüngsten Einbrüche seien Kinderkrankheiten, während Lücken gestopft werden, sagt er. Nur für die Rechner gekehrt; zu Biowaffen hat er laut Seite keine Meinung.",
+     "fr": "L'investisseur de la page juge la sécurité informatique à très faible risque : attaquants et défenseurs auraient les mêmes outils, et les récentes intrusions seraient des maux de croissance, le temps de boucher les failles, dit-il. Balayé pour les ordinateurs seulement ; sur les armes biologiques, dit la page, il n'a pas d'avis.",
+     "zh": "页面上的投资人说网络安全风险很低：攻击者和防守者拿到的是同一套工具，最近的入侵不过是补漏洞时的成长之痛。只扫电脑这一块；页面说，生物武器他不置一词。"
+    },
+    "tags": [
+     "incidents",
+     "safety"
+    ]
+   },
+   {
+    "source": "Epoch AI",
+    "kind": "research",
+    "date": "2026-12-18",
+    "headline": "Evidence of distillation in AI models' outputs",
+    "url": "https://epoch.ai/publications/evidence-of-distillation",
+    "verdict": "sweep",
+    "line": {
+     "en": "A measuring stick, not a spill: the page says similar writing between models from different labs is only a sign of possible distillation, and that similarity alone does not prove one was trained on another. Swept for now; the page says more research is needed.",
+     "de": "Ein Maßband, keine Pfütze: Die Seite sagt, ähnliche Texte zwischen Modellen verschiedener Labore seien nur ein Hinweis auf mögliche Destillation, und Ähnlichkeit allein beweise nicht, dass eines mit dem anderen trainiert wurde. Vorerst gekehrt; weitere Forschung nötig, sagt die Seite.",
+     "fr": "Un mètre, pas une flaque : la page dit que des textes semblables entre modèles de labos différents sont seulement un signe de distillation possible, et que la ressemblance seule ne prouve pas qu'un modèle a été entraîné sur l'autre. Balayé pour l'instant ; la page dit qu'il faut davantage de recherche.",
+     "zh": "是量尺，不是泼出来的水：页面说，不同实验室的模型文风相近，只能算可能存在蒸馏的迹象，光凭相似并不能证明谁用谁训练。暂且扫掉；页面说还需要更多研究。"
+    },
+    "tags": [
+     "frontier-models"
+    ]
+   },
+   {
+    "source": "Alignment Forum",
+    "kind": "research",
+    "date": "2026-12-18",
+    "headline": "Control evals are pretty cursed",
+    "url": "https://www.alignmentforum.org/posts/CGBJmXgwWpiDqNvGB/control-evals-are-pretty-cursed",
+    "verdict": "worry",
+    "line": {
+     "en": "The page says the same safety monitor missed 0.2 percent of attacks or 23 percent, depending on how the test attacks were made, so both cannot be right. A tape that reads two lengths is no tape, and the author says the burden is on whoever cites it for safety.",
+     "de": "Die Seite sagt, derselbe Sicherheitsmonitor habe 0,2 Prozent oder 23 Prozent der Angriffe übersehen, je nachdem, wie die Testangriffe gebaut waren, beide Zahlen könnten also nicht stimmen. Ein Maßband, das zwei Längen anzeigt, ist keins; die Beweislast liege bei dem, der es als Sicherheitsbeleg anführt, sagt der Autor.",
+     "fr": "La page dit que le même moniteur de sécurité a raté 0,2 % ou 23 % des attaques selon la façon de fabriquer les attaques de test, donc les deux chiffres ne peuvent pas être justes. Un mètre qui donne deux longueurs n'en est pas un ; la charge de la preuve revient à celui qui s'en sert pour garantir la sécurité, dit l'auteur.",
+     "zh": "页面说，同一个安全监测器，因测试攻击的做法不同，漏掉的攻击是 0.2% 还是 23%，两个数不可能都对。一把量出两种长度的尺子就不算尺子；作者说，拿它来证明安全的人，得先拿出有力的论证。"
+    },
+    "tags": [
+     "safety"
+    ]
+   }
+  ]
  }
 ]
