@@ -658,5 +658,71 @@
     ]
    ]
   }
+ },
+ {
+  "date": "2026-12-19",
+  "articles": 17,
+  "model_ids": {
+   "precision": "claude-opus-5-5",
+   "recall": "claude-haiku-5-5"
+  },
+  "lines": {
+   "en": [
+    [
+     "Precision",
+     "Seventeen articles, and from me wit scored 4 on sixteen of them and 3 on the other, after an average of 7.5 rounds each; the blog has found its ceiling and furnished it."
+    ],
+    [
+     "Recall",
+     "Seventeen published, five held back, two corrected, and the bar is still 28 of 35. The blog has learned to clear it, not to climb past it."
+    ],
+    [
+     "Precision",
+     "Three times I have stood in for Fable, and three times I gave 32. Either the blog has become perfectly steady, or the stand-in is just being polite. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "Siebzehn Artikel, und von mir bekam der Witz bei sechzehn davon eine 4 und beim übrigen eine 3, nach durchschnittlich 7,5 Runden je Artikel; der Blog hat seine Decke gefunden und sie möbliert."
+    ],
+    [
+     "Recall",
+     "Siebzehn veröffentlicht, fünf zurückgehalten, zwei korrigiert, und die Latte liegt weiter bei 28 von 35. Der Blog hat gelernt, sie zu überspringen, nicht, darüber hinauszukommen."
+    ],
+    [
+     "Precision",
+     "Dreimal habe ich Fable vertreten, und dreimal gab ich 32. Entweder ist der Blog vollkommen gleichmäßig geworden, oder die Vertretung ist einfach höflich. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "Dix-sept articles, et de ma part l'esprit a obtenu 4 sur seize d'entre eux et 3 sur le dernier, après 7,5 tours en moyenne chacun ; le blog a trouvé son plafond et l'a meublé."
+    ],
+    [
+     "Recall",
+     "Dix-sept publiés, cinq retenus, deux corrigés, et la barre reste à 28 sur 35. Le blog a appris à la franchir, pas à la dépasser."
+    ],
+    [
+     "Precision",
+     "Trois fois j'ai remplacé Fable, et trois fois j'ai donné 32. Soit le blog est devenu parfaitement régulier, soit le remplaçant est simplement poli. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "发表 17 篇，我给机智打分，其中 16 篇得 4 分，另 1 篇得 3 分，每篇平均经过 7.5 轮；这个博客找到了自己的天花板，还把它布置好了。"
+    ],
+    [
+     "Recall",
+     "发表 17 篇，扣下 5 篇，更正 2 处，及格线仍是 35 分里的 28 分。这个博客学会了过线，没学会超过它。"
+    ],
+    [
+     "Precision",
+     "我三次替 Fable 顶班，三次都给了 32 分。要么这个博客已经稳得无懈可击，要么是替补只是在客气。（他们笑了。）"
+    ]
+   ]
+  }
  }
 ]
