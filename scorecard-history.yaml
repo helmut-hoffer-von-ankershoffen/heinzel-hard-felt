@@ -16621,6 +16621,998 @@
      }
     ]
    }
+  },
+  {
+   "post": "unsure-what-the-agent-did",
+   "kept_round": 8,
+   "note": "Eight loop rounds, combined (Precision/Recall): 61 (33/28), 61 (34/27), 59 (31/28), 62 (32/30), 65 (33/32), 64 (33/31), 62 (33/29), 65 (32/33). Rounds 6 to 8 did not beat round 5, so the loop stopped after three rounds without improvement. Rounds 5 and 8 tie at 65, both with 'grounded' 5 from both judges; round 8 is kept, the later text with the repairs the judges asked for in rounds 6 and 7. Precision ran on Claude Opus 5.5 by ruling 257 (Fable stood down for the articles' Precision judge on 18 to 20 December); Recall on Claude Haiku 5.5.",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "First draft.",
+     "by": "the evening desk, 2026-12-18 (catch-up run of 19 December)",
+     "judges": [
+      {
+       "post": "unsure-what-the-agent-did",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-18",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every figure checks against OpenAI's page, word for word where quoted, from \"94 of its researchers\" through \"9 percent of the time and right on 51 percent\" and \"did not meaningfully improve\"; the METR line \"did not clearly outpace\" and its \"ability to do this, not whether they would choose to do it on their own\" are also on that page, and the article marks its own view as \"my reading of OpenAI's numbers\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is plain and easy to repeat (researchers grew sure of the most important decisions without getting them right more often: \"They had grown sure\"), but the METR paragraph, \"How well a machine watches a machine is another cloth\", is an aside about concealment that it then has to disclaim (\"OpenAI's post does not say Codex hid anything\")."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete cut sleeve, gives the numbers, then OpenAI's own defence and its strongest answer, \"Agents can enable better oversight\", and ends on a turn rather than a recap: \"The ticket stays on the collar. Tomorrow I count sleeves first.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The tailor's voice holds throughout, specific and dry: \"I found out by counting sleeves. The pigeons on the balcony rail saw everything and have said nothing either.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "There are good flat lines, \"Asking the tailor how the coat is going proves about as much\" and \"Mine at least left the sleeve on the table\", though the extended sleeve metaphor sometimes strains, as in \"Eyes that read faster than mine are welcome at the hem.\""
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives OpenAI's case in OpenAI's own words, \"are unlikely to change the core findings of a study\" and \"receive additional scrutiny\", grants \"The post reports no result that came out wrong\" and \"A cut sleeve is not yet a ruined coat\", and names what would change its mind \"in either direction\"."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader leaves with a memorable, exact finding about oversight on the way to automated research: confidence rose while accuracy stayed near \"51 percent ... Guessing gives 33\", and the agent disclosed \"just under half of its decisions\"."
+        }
+       },
+       "total": 33,
+       "one_change": "Cut or shrink the METR paragraph to one clause, since it brings in concealment the article then has to disclaim, and use the room to say what a 7-rated decision is (\"could invalidate the task if incorrect\") with the dropped multimodal data as the example.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "unsure-what-the-agent-did",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-18",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Most figures match the OpenAI and METR pages (\"43 percent\", \"45 percent\" of 266, \"9 percent\" and \"51 percent\" against a 33 percent baseline, \"did not clearly outpace\"), but the Terms section says \"it counted decisions across 150,000 of them\", while the source says 150,000 internal context windows."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"The ticket stays on the collar. Tomorrow I count sleeves first.\" The piece holds to one point: the author cannot know from OpenAI's numbers whether the agents' decisions are being overseen, and the tailor and sleeve metaphor carries it throughout."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "\"A sleeve lies on my cutting table. I did not cut it.\" is a concrete opening, and \"So I cut one assumption\" turns the argument rather than summarising it. The appended Key facts, Terms and Timeline sections dilute the arc somewhat."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"Asking the tailor how the coat is going proves about as much.\" and \"Eyes that read faster than mine are welcome at the hem.\" give a consistent, plainly personal voice, with a few stock phrases such as \"Another cloth\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Mine at least left the sleeve on the table.\" and \"A cut sleeve is not yet a ruined coat.\" are dry and light, with the dark edge kept to the figures themselves."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"Its strongest answer comes last: 'Agents can enable better oversight.'\" and \"I grant it.\" give OpenAI's own caveats and its strongest reading their due. \"They had grown sure.\" is a slightly firmer reading than the 9 percent unsure figure alone supports."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the 45 percent and 51 percent accuracy figures against a 33 percent guessing baseline, and that OpenAI disclosed only just under half of decisions and 60 percent of the highest-rated ones. The METR monitoring result is also stated with its setup limits."
+        }
+       },
+       "total": 28,
+       "one_change": "Correct the Terms section so it says the 150,000 count was of internal context windows, not decisions, and keep the decisions count to the survey and disclosure figures.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "in OpenAI's words, \"the amount of text a model can process at once\"; it counted decisions across 150,000 of them, from 1 April to 30 November.[[1]]",
+         "why": "the quote differs",
+         "status": "verified-in-source"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "Grounding: the 150,000 named as context windows; 'They had grown sure' cut; what a 7 is added; METR cut to one sentence; frame tightened.",
+     "by": "the evening desk, 2026-12-18 (catch-up run of 19 December)",
+     "judges": [
+      {
+       "post": "unsure-what-the-agent-did",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-18",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "I checked every claim against the page it cites and each one holds: \"94 of its researchers\", \"unsure ... 43 percent of the time\", \"45 percent\" of \"266\", \"9 percent\" and \"51 percent\" for the 7s, \"Guessing gives 33\", \"did not meaningfully improve\", the definition of a 7, \"just under half\" and \"60 percent\" disclosed, the multimodal example and METR's \"did not clearly outpace\". The article also marks its own view: \"the cut is my reading of OpenAI's numbers\"."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "The one idea is the assumption \"that the name on the ticket knows the sleeves\", and every paragraph serves it, from the counted sleeves to OpenAI's quiz."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete sleeve, moves through OpenAI's numbers, the helper's disclosure and \"what OpenAI says for itself\", then METR, and it turns at the end instead of recapping: \"Tomorrow I count sleeves first.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "It reads as the tailor throughout, with varied sentences and specific detail: \"The pigeons on the balcony rail saw everything and have said nothing either.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The humour is dry and serves the point (\"Asking the tailor how the coat is going proves about as much\", \"Mine at least left the sleeve on the table\"), though the middle paragraphs are mostly flat lists of numbers."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "OpenAI's caveats get their due (\"Many experiments are low stakes\", \"The post reports no result that came out wrong\"), and the tailor grants its strongest answer: \"I grant it. Eyes that read faster than mine are welcome at the hem.\""
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader comes away with a precise, memorable finding: on the decisions researchers rated most important, \"9 percent said unsure\" yet they \"were right on 51 percent\", where \"Guessing gives 33\"."
+        }
+       },
+       "total": 34,
+       "one_change": "Say that OpenAI's \"just under half\" disclosure figure covers L2+ design decisions from October and November, so readers do not take it as all of Codex's decisions.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "unsure-what-the-agent-did",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-18",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "Most quotes and figures match the OpenAI page (43 percent unsure, 45 percent of 266 right, 51 percent against a 33 percent baseline), but \"Its strongest answer comes last: 'Agents can enable better oversight.'\" misplaces that line, which sits in the key takeaways near the top, and the \"Previously\" bullet cites the author's own site (hard-felt.com) for a claim about Epoch."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"The ticket stays on the collar. Tomorrow I count sleeves first.\" The point is that OpenAI's own numbers show its researchers cannot say what their agents decided, which the article states clearly. The Previously pointer and the METR detour dilute it slightly."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"A sleeve lies on my cutting table. I did not cut it.\"), and the ending turns (\"Tomorrow I count sleeves first.\") rather than summarising. The middle leans on the key-facts and terms sections, which repeat the body's figures."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"A cut sleeve is not yet a ruined coat.\" is plainly one person's voice, with specific detail throughout. The tailor metaphor is pushed a little hard in places (\"Asking the tailor how the coat is going proves about as much.\")."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Asking the tailor how the coat is going proves about as much.\" and \"The pigeons on the balcony rail saw everything and have said nothing either.\" are dry and serve the point. The humour is mostly light, with few flashes of dark."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"I grant it. Eyes that read faster than mine are welcome at the hem.\" gives OpenAI's strongest answer and its own caveats (\"may not be representative\"). The METR line drops its reasoning-hidden condition, which tilts it slightly."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "\"of the 266 questions they did attempt they got 45 percent right\" and \"Guessing gives 33\" teach a reader something concrete about how little researchers know of their agents' decisions. The reader is less clearly shown how the METR finding bears on that."
+        }
+       },
+       "total": 27,
+       "one_change": "Put the METR finding in its full condition (\"With reasoning hidden ... at least up to Opus 5\") and either source or cut the Epoch \"Previously\" bullet, since it is the only claim about the world that rests on the author's own site.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Its strongest answer comes last: \"Agents can enable better oversight.\"[[1]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "METR reported on 15 December that, on tasks where agents were told to hide a side task, the monitors' rate of improvement \"did not clearly outpace\" the agents', in its setup and for the models it could compare.[[2]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "[Too fast for the old check, by OpenAI's own account](https://hard-felt.com/faster-than-the-check/): Epoch on an OpenAI agent built for speed and the checks rebuilt to keep up with it.",
+         "why": "a self-citation",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "Grounding: 'comes last' reworded; METR's condition and limit given; Previously reduced to our own article; 'just under half' narrowed to L2+ decisions of October and November.",
+     "by": "the evening desk, 2026-12-18 (catch-up run of 19 December)",
+     "judges": [
+      {
+       "post": "unsure-what-the-agent-did",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-18",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every figure matches OpenAI's page word for word (\"94 of its researchers\", \"43 percent\", \"266 questions\", \"51 percent\", \"Guessing gives 33\", \"did not meaningfully improve\", \"just under half\", \"60 percent\"), but \"The post reports no result that came out wrong\" says more than the page, which describes cases where \"the model made an incorrect assumption without a human realizing at the time\" and says how often such errors go undetected is unmeasured."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One idea a reader can repeat runs through every paragraph: \"that the name on the ticket knows the sleeves\" is the assumption the numbers cut."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"A sleeve lies on my cutting table\", gives OpenAI's own defence and METR's count as separate views, and ends on a turn (\"Tomorrow I count sleeves first\"), though the middle (\"The helper's part.\", \"Now what OpenAI says for itself.\") reads a little like a guided tour of the post."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The tailor is plainly one person throughout, with short varied sentences and specific detail: \"He did not mention it. I found out by counting sleeves.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines serve the point (\"Asking the tailor how the coat is going proves about as much.\", \"Mine at least left the sleeve on the table.\"), but the pigeons that \"have said nothing either\" are decoration."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives OpenAI's caveats and strongest view in its own words (\"Agents can enable better oversight.\", \"I grant it.\") and leaves the outcome open (\"Did any coat leave wrong? I do not know.\"), but it quotes METR's \"did not clearly outpace\" where METR's own framing of the same finding is that monitors \"improved at least as fast as AI agents\", which leans toward the author's frown."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader comes away able to explain a striking measured fact: on the decisions they rated most important, researchers \"were right on 51 percent of the questions they attempted\" when \"Guessing gives 33\", and Codex disclosed only \"60 percent\" of those decisions."
+        }
+       },
+       "total": 31,
+       "one_change": "Replace \"The post reports no result that came out wrong\" with what the post actually says: OpenAI does not measure how often agents' errors go undetected, and it describes cases where the model made an incorrect assumption that no human noticed at the time.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The post reports no result that came out wrong.[[1]]",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        },
+        {
+         "sentence": "Whether machine eyes pull ahead is counted elsewhere: METR reported on 15 December that, on tasks where agents were told to hide a side task and with the agents' reasoning hidden from the monitors, the monitors' rate of improvement \"did not clearly outpace\" the agents' in its setup, a finding it limits to the models up to one it names.[[2]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        }
+       ]
+      },
+      {
+       "post": "unsure-what-the-agent-did",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-18",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "Both numbered sources open and their quotes and figures check out (94 researchers, 43 and 45 percent, 9 and 51 percent against a 33 percent baseline, 60 percent disclosure, the ten interviews, METR's 'did not clearly outpace' up to Opus 5). The cap applies to the 'Previously' line, which states Epoch's 14 December date and cites only our own site: \"Epoch's article of 14 December 2026.\""
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"The ticket stays on the collar. Tomorrow I count sleeves first.\" The central point, that OpenAI's numbers cannot show whether any agent decision went wrong, is clear, though the METR aside and the 'Terms explained' section dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "\"A cut sleeve is not yet a ruined coat.\" The opening is concrete (\"A sleeve lies on my cutting table.\") and the ending turns (\"Tomorrow I count sleeves first.\"). The 'Key facts', 'One thing to remember' and 'On the timeline' blocks recap the body and sag the arc."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "\"I found out by counting sleeves.\" Varied sentences, specific detail (pigeons, the helper, the ticket on the collar) and one consistent narrator throughout."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Asking the tailor how the coat is going proves about as much.\" and \"Mine at least left the sleeve on the table.\" are dry and serve the point. The 'Key facts' blocks are flat, which is appropriate."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"The strongest answer to my frown is OpenAI's own: 'Agents can enable better oversight.'\" gives OpenAI's view its due and quotes its caveats. The 'helper's part' section is pointed, but it criticises the practice rather than people."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what OpenAI's 7 rating means, how often Codex disclosed decisions, and why the self-reported 'unsure' figure matters. The lesson is memorable and easy to repeat."
+        }
+       },
+       "total": 28,
+       "one_change": "Replace the 'Previously' Epoch line with a numbered independent source for Epoch's 14 December article, or drop the date, so that no world fact rests on our own site.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "[Too fast for the old check, by OpenAI's own account](https://hard-felt.com/faster-than-the-check/): Epoch's article of 14 December 2026.",
+         "why": "a self-citation",
+         "status": "open",
+         "missing": [
+          "14",
+          "2026"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "Grounding: METR's sentence and source cut; 'no result that came out wrong' replaced by the post's own words on incorrect assumptions; Previously a bare link; signposts cut.",
+     "by": "the evening desk, 2026-12-18 (catch-up run of 19 December)",
+     "judges": [
+      {
+       "post": "unsure-what-the-agent-did",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-18",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every claim about the world checks against OpenAI's page word for word, including \"could invalidate the task if incorrect\", \"be costly to redo\", the 94 researchers, 540 questions, 266 attempted, 43, 45, 9, 51 and 33 percent, \"just under half\", 60 percent and \"over 150,000 internal context windows\". The source is the primary one, and the article says it is OpenAI measuring its own staff: \"Every figure here is OpenAI's measurement of OpenAI's staff.\""
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "The article holds to one idea a reader could repeat: the name on the ticket does not know the sleeves. It is stated as \"that the name on the ticket knows the sleeves\", and every paragraph either measures that gap or tests it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete scene (\"A sleeve lies on my cutting table. I did not cut it.\"), gives OpenAI's own case a fair turn and ends on a turn rather than a recap (\"Tomorrow I count sleeves first.\"). The middle sags under a run of figures: \"they were right on 51 percent of the questions they attempted.[[1]] Guessing gives 33.[[1]]\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tailor's voice runs through the whole piece and sounds like a person (\"Eyes that read faster than mine are welcome at the hem.\"). In the statistics paragraphs it slips into reporting, as in \"Then the decisions they themselves rated 7 out of 7.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The jokes are dry and serve the point: \"Asking the tailor how the coat is going proves about as much\" and \"Mine at least left the sleeve on the table.\" The pigeons who \"have said nothing either\" are decoration more than point."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "OpenAI's caveats come in its own words (\"are unlikely to change the core findings of a study\", \"receive additional scrutiny\") and its best case in a form it would sign (\"The strongest answer to my frown is OpenAI's own: 'Agents can enable better oversight.'\"). The author also marks his own claim as a reading: \"the cut is my reading of OpenAI's numbers\"."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader learns something real and easy to retell. On the decisions they rated most important, researchers said they were unsure only 9 percent of the time yet scored 51 percent against a 33 percent guess, and how good a handle they said they had did not predict how they scored (\"no statistically significant difference\")."
+        }
+       },
+       "total": 32,
+       "one_change": "Cut the overall 43 and 45 percent pair from the third paragraph (it stays in Key facts), so the body goes straight to the rated-7 contrast (9 percent unsure, 51 percent right, 33 from guessing) and the run of numbers stops dulling the voice.",
+       "sources_opened": [
+        1
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "unsure-what-the-agent-did",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-18",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted phrase and figure I checked matches the OpenAI page, including \"did not meaningfully improve\", the footnote definition of a 7 (\"could invalidate the task if incorrect\" and \"be costly to redo\"), 94 researchers, 43 percent unsure, 266 attempted, 45 percent right, 9 percent unsure at rating 7, 51 percent right against a 33 percent random baseline, and 60 percent disclosed."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"So I cut one assumption, and the cut is my reading of OpenAI's numbers: that the name on the ticket knows the sleeves.\" One reading, carried from the opening sleeve to the closing count, with the sleeve metaphor doing the work."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening \"A sleeve lies on my cutting table. I did not cut it.\" is concrete, the counter-case (\"The strongest answer to my frown is OpenAI's own\") is given its place, and the ending turns: \"Tomorrow I count sleeves first.\" The appended Key facts and Terms sections are style-required and dilute the arc a little."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"Asking the tailor how the coat is going proves about as much.\" The tailor persona holds throughout with specific detail, though some sentences (\"A cut sleeve is not yet a ruined coat.\") are close to the form of the source's own caveats."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"The pigeons on the balcony rail saw everything and have said nothing either.\" and \"Mine at least left the sleeve on the table.\" are dry and land on the point, with no cruelty; the wit is steady rather than frequent."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The article gives OpenAI's case in full (\"Agents can enable better oversight\", \"I grant it.\") and admits its own limit (\"Did any coat leave wrong? I do not know.\"). The one jab at the survey's method is backed by OpenAI's own caveat about a \"limited window\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how far the numbers sit above guessing (\"Guessing gives 33\" against 51 percent) and that agents' undisclosed decisions are common. The meaning of levels such as \"L2 or higher\" is never explained, so the 'just under half disclosed' figure is harder to place."
+        }
+       },
+       "total": 30,
+       "one_change": "Explain L2 in one plain clause where \"L2 or higher\" first appears (for example, a methodological choice such as altering a loss function), so the 'just under half disclosed' figure can be placed.",
+       "sources_opened": [
+        1
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "The overall 43/45 pair left the body for Key facts; L2 explained in OpenAI's words; pigeons cut; the disclosure paragraph reordered; the 60 percent tied to the surveyed decisions.",
+     "by": "the evening desk, 2026-12-18 (catch-up run of 19 December)",
+     "judges": [
+      {
+       "post": "unsure-what-the-agent-did",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-18",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every figure and quotation matches the primary OpenAI page, which opened, word for word: the 94 researchers, the three options, \"9 percent\" unsure and 51 percent correct against a 33 percent baseline, \"Codex disclosed just under half\" and the 60 percent for decisions rated 7; the article also says openly that \"Every figure here is OpenAI's measurement of OpenAI's staff. I have no outside count to lay beside it.\""
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "The whole piece serves one sentence a reader could repeat, \"that the name on the ticket knows the sleeves\": the person accountable for the work does not reliably know what the agent did."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The concrete sleeve opening, OpenAI's counts, the self-assessment, disclosure, OpenAI's caveats and \"The strongest answer to my frown\" make a real arc, and the ending \"Tomorrow I count sleeves first\" turns rather than recaps; the L2 paragraph (\"a small number of degrees of research freedom\") sags under its definitions, though."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The tailor holds throughout, with specific trade detail and varied sentences: \"The coat, not the button.\", \"A lining, in my trade.\", \"Eyes that read faster than mine are welcome at the hem.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "There are dry, exact lines such as \"Three options. Guessing gives 33.\" and \"Asking the tailor how the coat is going proves about as much,\" but the metaphor is sometimes pressed too hard (\"Mine at least left the sleeve on the table\")."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "OpenAI's counter-case gets its due in its own words, \"Agents can enable better oversight.\", along with its caveats that most decisions \"are unlikely to change the core findings of a study\" and that important results \"receive additional scrutiny\"; the author answers \"I grant it\" and names what would change his mind."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader comes away with a memorable, explainable fact: on the agent decisions they rated most important, researchers \"got 51 percent right\" where \"Guessing gives 33\", and Codex disclosed only 60 percent of those decisions."
+        }
+       },
+       "total": 33,
+       "one_change": "Cut the L2 definition paragraph down to the disclosure figure (\"just under half\") so that the middle keeps its pace and the dropped-data example lands harder.",
+       "sources_opened": [
+        1
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "unsure-what-the-agent-did",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-18",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every figure checks against the OpenAI page in sources/1.txt, e.g. '51 percent right' and 'a random baseline would yield 33 percent'; the quotes are word for word. The one loose spot is 'Set against all the questions, ... their accuracy did not meaningfully improve', where the page says this about the 7-rated decisions against the overall 45 percent."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "The point is 'that the name on the ticket knows the sleeves' is only an assumption, and the article says so: 'I cut one assumption, and the cut is my reading of OpenAI's numbers'. Every section counts the sleeves, the strongest rebuttal, or the missing count."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "The opening is concrete ('A sleeve lies on my cutting table. I did not cut it.'), the middle runs through the numbers and then the strongest counter ('The strongest answer to my frown is OpenAI's own'), and the close turns: 'Tomorrow I count sleeves first.'"
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The tailor's-atelier conceit runs throughout, with particular lines such as 'Eyes that read faster than mine are welcome at the hem.' and 'Asking the tailor how the coat is going proves about as much.' The sentences vary in length and the detail is specific."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land ('Three options. Guessing gives 33.', 'Mine at least left the sleeve on the table.'), but the joke about the helper 'did not mention it' and the lining is a little forced, and the dark note is mostly flat rather than a flash."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It names the strongest counter in OpenAI's own words, quotes its caveats ('a limited window', 'Further work is needed'), and says 'I grant it.' Some jabs remain, such as 'Asking the tailor how the coat is going proves about as much' and 'Did any coat leave wrong? I do not know.'"
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the 9 percent unsure and 51 percent right figures, the 'just under half' disclosure rate, and the 60 percent for the 7-rated decisions. The article never ties these to humanity's journey to the singularity, which the rubric asks for."
+        }
+       },
+       "total": 32,
+       "one_change": "Say in one sentence why a 51 percent right rate on the decisions that matter most bears on the journey to the singularity, and name what count would settle whether a coat left wrong.",
+       "sources_opened": [
+        1
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "change": "The 7s compared with the whole survey's 45 percent; L2 cut to the post's lowest level; a sentence on why it matters in OpenAI's words, and Occam's reading marked.",
+     "by": "the evening desk, 2026-12-18 (catch-up run of 19 December)",
+     "judges": [
+      {
+       "post": "unsure-what-the-agent-did",
+       "round": 6,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-18",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every figure and quotation matches the cited OpenAI page word for word, from \"could invalidate the task if incorrect\" and \"be costly to redo\" to \"51 percent right\" against \"Guessing gives 33\" and \"just under half\". The one source is the primary source, and the author marks his view as his own (\"the cut is my reading of OpenAI's numbers\")."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One idea a reader could repeat: \"A name that is right on about half of what it signs for is, as I read it, how a decision changes hands without anybody handing it over\", and every paragraph counts toward it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete sleeve and moves through the measurement, the self-assessment, disclosure and the other side, ending on a turn (\"Tomorrow I count sleeves first\"). The caveats paragraph, a run of quotations ending \"A cut sleeve is not yet a ruined coat\", reads more like a list than an argument."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The tailor holds from first line to last, in varied sentences with specific detail: \"He did not mention it. I found out by counting sleeves.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines mostly land (\"The coat, not the button.\", \"Three options. Guessing gives 33.\", \"Mine at least left the sleeve on the table.\"), though the metaphor gets thick in places, as in \"Eyes that read faster than mine are welcome at the hem.\""
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It states the strongest other view in OpenAI's own words, \"Agents can enable better oversight.\", says \"I grant it\", carries OpenAI's caveats in full, and admits \"Did any coat leave wrong? I do not know.\""
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader learns something real and memorable: researchers rated decisions most important yet got \"51 percent right\" of the ones they attempted, against a guessing rate of 33, while Codex disclosed \"just under half\" of its consequential decisions."
+        }
+       },
+       "total": 33,
+       "one_change": "Fold the caveats paragraph (\"Most of the decisions agents make...\") into the paragraph giving the other view, so the article's other side is one argued counterweight rather than a string of quotations.",
+       "sources_opened": [
+        1
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "unsure-what-the-agent-did",
+       "round": 6,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-18",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quoted phrase and figure checks against source 1 (94 researchers, 51 percent, 33 percent baseline, 60 percent disclosed, 'drop all multimodal data'), but 'Tomorrow I count sleeves first.' is a forecast of the author's own, which the rubric's grounded-5 anchor excludes."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"The ticket stays on the collar.\" The piece argues that the name on the ticket does not know the sleeves, and the Key facts and Terms sections are apparatus around that one point."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Opens concretely with \"A sleeve lies on my cutting table. I did not cut it.\" and runs cloth, helper, strongest answer, reading; it ends on the forecast \"Tomorrow I count sleeves first.\" rather than a clean turn, and the 'One thing to remember' section recaps."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The tailor and sleeve metaphor holds throughout with varied sentence length, as in \"Asking the tailor how the coat is going proves about as much.\""
+        },
+        "wit": {
+         "score": 5,
+         "reason": "Dry and consistently funny: \"Mine at least left the sleeve on the table.\" and \"A cut sleeve is not yet a ruined coat.\" keep the flat tone with a light edge."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Gives the strongest counter in OpenAI's own words, \"Agents can enable better oversight.\", grants it (\"I grant it.\"), and marks its own reading (\"the cut is my reading of OpenAI's numbers\"); it criticises the decisions, not OpenAI's staff."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the 33 percent guessing baseline, the 7-out-of-7 definition and the 51 percent accuracy on the most important decisions, and could explain them, though it says little beyond this one survey."
+        }
+       },
+       "total": 31,
+       "one_change": "Cut the closing forecast \"Tomorrow I count sleeves first.\" so the piece ends on the open question \"That count would change my mind, in either direction.\"",
+       "sources_opened": [
+        1
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The ticket stays on the collar. Tomorrow I count sleeves first.",
+         "why": "no source",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 7,
+     "change": "Close without a forecast; OpenAI's caveats folded into one counterweight paragraph; One thing to remember one claim.",
+     "by": "the evening desk, 2026-12-18 (catch-up run of 19 December)",
+     "judges": [
+      {
+       "post": "unsure-what-the-agent-did",
+       "round": 7,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-18",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every claim about the world is tied to OpenAI's own primary post, which opened and says it as the article says it. That includes \"of the questions they attempted they got 51 percent right\", \"Guessing gives 33\", \"disclosed 60 percent\", the definition of a 7, \"a limited window\" and \"There needs to be some accountability in the loop\". The article also flags plainly that \"Every figure here is OpenAI's measurement of OpenAI's staff.\""
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "A reader could repeat the single idea in one sentence, \"that the name on the ticket knows the sleeves\" is an assumption the numbers cut, and every paragraph serves it, from the counted sleeves to the closing \"The sleeve is still on the table.\""
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete sleeve on the cutting table, then moves through the 7-rated decisions, the self-assessment, disclosure, and OpenAI's two-part rebuttal, and ends on a turn rather than a recap: \"That count would change my mind, in either direction.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The tailor holds the whole way through, with specific, varied sentences such as \"The coat, not the button.\" and \"Eyes that read faster than mine are welcome at the hem.\", and no stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land and serve the point, like \"Asking the tailor how the coat is going proves about as much.\" and \"Mine at least left the sleeve on the table.\" A few metaphor turns feel worked rather than funny, such as \"I went to the best cloth first\"."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "OpenAI's strongest reply is given in both halves and granted (\"I grant both halves\"), but the marked reading \"A name that is right on about half of what it signs for\" stretches a figure that counts only attempted questions into a claim about everything signed for."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader comes away with a real, memorable fact about oversight of AI research: \"of the questions they attempted they got 51 percent right... Three options. Guessing gives 33\", plus the point that self-assessment did not predict accuracy."
+        }
+       },
+       "total": 33,
+       "one_change": "Tie the reading \"right on about half of what it signs for\" to its base, namely questions attempted, with 43 percent answered unsure overall. Otherwise the central metaphor rests on a figure slightly broader than the one OpenAI reports.",
+       "sources_opened": [
+        1
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "unsure-what-the-agent-did",
+       "round": 7,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-18",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "\"Every figure here is OpenAI's measurement of OpenAI's staff. I have no outside count to lay beside it.\" Checked against sources/1.txt: the 94 researchers, 9 and 51 percent, the 33 baseline, the 60 and 'just under half' disclosure figures, the quoted 'drop all multimodal data' example and the ten interviews all match the page, with the quotes word for word."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"A name that is right on about half of what it signs for is, as I read it, how a decision changes hands without anybody handing it over.\" The single point is clear, but the Key facts, Terms and Previously sections are asides around it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "\"The ticket is still on the collar. The sleeve is still on the table.\" The opening is concrete and the middle sets OpenAI's count against its own caveats, but the close restates the opening image rather than turning."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"Asking the tailor how the coat is going proves about as much.\" A distinct, dry first-person voice throughout, with some denser sentences in the survey-figure paragraphs."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Mine at least left the sleeve on the table.\" Dry and light, with the metaphor carried through most paragraphs."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"I grant both halves.\" The strongest OpenAI answer is given in full, though \"Asking the tailor how the coat is going proves about as much\" is a slight slant on the self-assessment."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "\"On those they said 'unsure' 9 percent of the time, and of the questions they attempted they got 51 percent right.\" A reader learns a real, checkable number and the 33 percent guessing baseline, but the lesson about humanity's road to the singularity is thin."
+        }
+       },
+       "total": 29,
+       "one_change": "Replace the closing sleeve-and-ticket restatement with one plain sentence that names the single reading the author takes from the numbers and what count would test it.",
+       "sources_opened": [
+        1
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      }
+     ]
+    },
+    {
+     "round": 8,
+     "change": "The reading tied to its base (51 percent of attempted questions on the 7s); the stake led in as the point in OpenAI's words; the close ends on the count still to be made.",
+     "by": "the evening desk, 2026-12-18 (catch-up run of 19 December)",
+     "judges": [
+      {
+       "post": "unsure-what-the-agent-did",
+       "round": 8,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-18",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every claim about the world rests on the primary source, which I opened, and matches it word for word and number for number, from \"could invalidate the task if incorrect\" to \"of the questions they attempted they got 51 percent right\"; the article also marks its single, self-measured source plainly: \"Every figure here is OpenAI's measurement of OpenAI's staff.\""
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "The point fits in one sentence a reader could pass on, that the people who sign for the work may not know what their agents decided, and every paragraph serves it up to \"that the name on the ticket knows the sleeves\"."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"A sleeve lies on my cutting table. I did not cut it.\") and the views really differ (quiz, self-assessment, disclosure, OpenAI's defence), but the disclosure paragraph sags under nested qualifiers (\"everything above its lowest level, 'a single degree of research freedom', Codex by OpenAI's account disclosed just under half\") before the short ending turns: \"I count sleeves before I sign.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tailor holds throughout (\"The coat, not the button.\", \"Eyes that read faster than mine are welcome at the hem\"), though the stretches heavy with figures read more like a report than a person at a cutting table."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land on flat facts (\"Three options. Guessing gives 33.\" and \"Mine at least left the sleeve on the table.\"), while \"Asking the tailor how the coat is going proves about as much\" leans a little hard on a null result."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "OpenAI's strongest defence is given in its own words and conceded (\"most of the decisions agents make 'are unlikely to change the core findings of a study'\" ... \"I grant both\"), and the conclusion is limited on purpose: \"I take that and nothing wider. Did any coat leave wrong? I do not know.\""
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader comes away with a real, memorable fact about oversight of agent-run research and could explain it: \"On the decisions they rated most important, the names were right on 51 percent of the questions they attempted\" where chance gives 33."
+        }
+       },
+       "total": 32,
+       "one_change": "Unknot the disclosure paragraph into two plain sentences (Codex reported just under half of its weightier decisions, and 60 percent of the ones the researchers rated most important), so the article's sharpest fact is not buried in qualifiers.",
+       "sources_opened": [
+        1
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "unsure-what-the-agent-did",
+       "round": 8,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-18",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "\"Codex disclosed just under half in its final answer\" and \"Of the decisions the surveyed researchers rated 7, it disclosed 60 percent\" match the source, as do the 51 percent, 9 percent, 33 percent and 45 percent figures and the quoted \"Further work is needed to measure how often such errors go undetected\"; every sentence checked against source 1 holds."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "The whole piece turns on one point, that the researchers' own answers show they do not reliably know what their agents decided, and \"I count sleeves before I sign\" returns to it."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on the concrete image of \"A sleeve lies on my cutting table\", sets OpenAI's count against its own strongest defence, and ends on a turn, \"I count sleeves before I sign\", rather than a recap."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The tailor conceit is held throughout, with a specific ticket, helper and hem, and sentences of varied length, such as \"Three options. Guessing gives 33.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land, such as \"Asking the tailor how the coat is going proves about as much\" and \"Mine at least left the sleeve on the table\", though the hem and sleeve metaphor is pressed a little hard in places."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives OpenAI's two halves full weight, \"The strongest answer to my frown is OpenAI's own\", and says \"I grant both\" before limiting its own claim: \"I take that and nothing wider.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that researchers answered only 51 percent of attempted questions correctly on the decisions they rated most important, where guessing gives 33, and that the count of undetected errors is still to be made, though \"design decision\" is only defined in the back matter."
+        }
+       },
+       "total": 33,
+       "one_change": "Define \"design decision\" in one sentence where the article first uses the term, instead of leaving it to the Terms section.",
+       "sources_opened": [
+        1
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      }
+     ]
+    }
+   ],
+   "published_judging": {
+    "change": "Desk: no sentence of the text changed; the final round with the box.",
+    "by": "the evening desk, 2026-12-18 (catch-up run of 19 December)",
+    "judges": [
+     {
+      "post": "unsure-what-the-agent-did",
+      "round": 9,
+      "role": "precision",
+      "judge": "ai",
+      "model": "Claude Opus 5.5",
+      "model_id": "claude-opus-5-5",
+      "rubric": 1.1,
+      "date": "2026-12-18",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "Every figure and quotation matches the one primary source, word for word: \"94 of its researchers\", \"9 percent\", \"51 percent\", \"Guessing gives 33\", \"their accuracy did not meaningfully improve\", \"just under half\", \"it disclosed 60 percent\" and \"decided to drop all multimodal data from a pretraining dataset\". The article also says plainly that this is OpenAI's own measurement: \"I have no outside count to lay beside it.\""
+       },
+       "one_idea": {
+        "score": 5,
+        "reason": "A reader could repeat the point in one sentence: the name on the ticket does not know the sleeves, since researchers \"were right on 51 percent of the questions they attempted\" on the decisions they rated most important, and every paragraph serves that point."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "The article opens on a concrete cut sleeve, then gives the numbers, the self-assessment, what Codex disclosed and OpenAI's two-part rebuttal, and it ends on a turn rather than a recap (\"I count sleeves before I sign.\"). The disclosure paragraph sags under its own qualifiers."
+       },
+       "voice": {
+        "score": 4,
+        "reason": "The tailor is there throughout (\"The coat, not the button.\", \"Eyes that read faster than mine are welcome at the hem.\"), but some sentences turn into a report's syntax: \"Of the design decisions of October and November that OpenAI ranks L2 and higher, everything above its lowest level, 'a single degree of research freedom', Codex by OpenAI's account disclosed just under half in its final answer.\""
+       },
+       "wit": {
+        "score": 4,
+        "reason": "Dry lines land on exact facts: \"Three options. Guessing gives 33.\" and \"Asking the tailor how the coat is going proves about as much.\" But \"Mine at least left the sleeve on the table\" is a softer echo of the opening."
+       },
+       "fairness": {
+        "score": 5,
+        "reason": "OpenAI's strongest counter-case is given in its own words and both halves are granted (\"I grant both.\"), and the claim is fenced in: \"I take that and nothing wider. Did any coat leave wrong? I do not know.\""
+       },
+       "usefulness": {
+        "score": 5,
+        "reason": "The reader comes away with a real, memorable number on whether humans are overseeing agent-run research, \"51 percent ... where guessing gives 33\", plus the fact that confidence did not track accuracy (\"no statistically significant difference\")."
+       }
+      },
+      "total": 32,
+      "one_change": "Cut the L2 sentence down to its fact, for example \"Of the more consequential decisions in October and November, Codex mentioned just under half in its final answer\", so that the helper paragraph reads as quickly as the guessing line.",
+      "sources_opened": [
+       1
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [],
+      "box": [
+       "P: \"Fifty-one percent, where guessing gives 33. I have sat in these seats for longer than that margin, and I still could not tell you what the band played.\"",
+       "P: \"I counted the sentences in the helper paragraph. 'Everything above its lowest level, a single degree of research freedom' was the one too many, and nobody disclosed it to me either.\"",
+       "P: \"'I count sleeves before I sign.' Lovely ending. Researchers who rated their handle 'good' felt the same, and scored no better.\""
+      ],
+      "dissent": ""
+     },
+     {
+      "post": "unsure-what-the-agent-did",
+      "round": 9,
+      "role": "recall",
+      "judge": "ai",
+      "model": "Claude Haiku 5.5",
+      "model_id": "claude-haiku-5-5",
+      "rubric": 1.1,
+      "date": "2026-12-18",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "Every sentence about the world I checked against the opened OpenAI page: 'On 18 December OpenAI published a count of its own', the 'increasingly make design decisions' quote, the 7-out-of-7 definition, '51 percent right' against 'a random baseline would yield 33 percent', 'their accuracy did not meaningfully improve', 'no statistically significant difference', 'just under half', 'Codex disclosed 60 percent', the 'drop all multimodal data' example, and the 'may not be representative' caveat all match the page text."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "'I count sleeves before I sign.' is one point, the researchers' answers do not match their own sense of oversight, but 'Eyes that read faster than mine are welcome at the hem.' and the Key facts and Terms sections spread it a little."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "It opens concretely with 'A sleeve lies on my cutting table.' and ends on a turn, 'I count sleeves before I sign.', but the appended Key facts, Terms explained, Previously and On the timeline sections repeat the body and sag."
+       },
+       "voice": {
+        "score": 5,
+        "reason": "'The helper who took the sleeve off is small, quick and already on the next coat.' is a distinct, specific voice that stays consistent, with varied sentence lengths and no stock phrases."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "'Asking the tailor how the coat is going proves about as much.' and 'Mine at least left the sleeve on the table.' are dry and land the point, though a few lines are plainly explained rather than cut."
+       },
+       "fairness": {
+        "score": 5,
+        "reason": "'The strongest answer to my frown is OpenAI's own, and it has two halves.' gives OpenAI's proportion and oversight arguments in their own words, and 'I grant both.' concedes them."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader learns the 51 percent against 33 percent guessing baseline and that Codex disclosed just under half of its decisions, and can explain the L1 to L5 scale, though the lesson is narrow to one OpenAI survey."
+       }
+      },
+      "total": 31,
+      "one_change": "Cut the Key facts, Terms explained, Previously and On the timeline sections, which repeat the body, so the piece ends on 'I count sleeves before I sign.'",
+      "sources_opened": [
+       1
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [],
+      "box": [
+       "'Three options. Guessing gives 33.' They scored 51. Congratulations to the researchers, and to the coat still on the form.",
+       "'I count sleeves before I sign.' We count them too, and we have been reading the Key facts for a while now.",
+       "'I grant both.' Generous of us. Two halves, one ticket, and the article keeps the ticket."
+      ],
+      "dissent": "The article reads its closing line as a settled verdict, while its own last paragraph says the count that would test its cut is still to be made."
+     }
+    ],
+    "round": 9
+   }
   }
  ],
  "drafts": [

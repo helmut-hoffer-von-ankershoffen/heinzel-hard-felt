@@ -1467,6 +1467,92 @@
    "one_change": "Cut the Key facts, Terms explained, Previously and On the timeline sections, which repeat the body, so the piece ends on its one point.",
    "seq": 1,
    "kind": "final"
+  },
+  {
+   "post": "unsure-what-the-agent-did",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.5",
+   "model_id": "claude-opus-5-5",
+   "rubric": 1.1,
+   "date": "2026-12-18",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every figure and quotation matches the one primary source, word for word: \"94 of its researchers\", \"9 percent\", \"51 percent\", \"Guessing gives 33\", \"their accuracy did not meaningfully improve\", \"just under half\", \"it disclosed 60 percent\" and \"decided to drop all multimodal data from a pretraining dataset\". The article also says plainly that this is OpenAI's own measurement: \"I have no outside count to lay beside it.\""
+    },
+    "one_idea": {
+     "score": 5,
+     "reason": "A reader could repeat the point in one sentence: the name on the ticket does not know the sleeves, since researchers \"were right on 51 percent of the questions they attempted\" on the decisions they rated most important, and every paragraph serves that point."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "The article opens on a concrete cut sleeve, then gives the numbers, the self-assessment, what Codex disclosed and OpenAI's two-part rebuttal, and it ends on a turn rather than a recap (\"I count sleeves before I sign.\"). The disclosure paragraph sags under its own qualifiers."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "The tailor is there throughout (\"The coat, not the button.\", \"Eyes that read faster than mine are welcome at the hem.\"), but some sentences turn into a report's syntax: \"Of the design decisions of October and November that OpenAI ranks L2 and higher, everything above its lowest level, 'a single degree of research freedom', Codex by OpenAI's account disclosed just under half in its final answer.\""
+    },
+    "wit": {
+     "score": 4,
+     "reason": "Dry lines land on exact facts: \"Three options. Guessing gives 33.\" and \"Asking the tailor how the coat is going proves about as much.\" But \"Mine at least left the sleeve on the table\" is a softer echo of the opening."
+    },
+    "fairness": {
+     "score": 5,
+     "reason": "OpenAI's strongest counter-case is given in its own words and both halves are granted (\"I grant both.\"), and the claim is fenced in: \"I take that and nothing wider. Did any coat leave wrong? I do not know.\""
+    },
+    "usefulness": {
+     "score": 5,
+     "reason": "The reader comes away with a real, memorable number on whether humans are overseeing agent-run research, \"51 percent ... where guessing gives 33\", plus the fact that confidence did not track accuracy (\"no statistically significant difference\")."
+    }
+   },
+   "total": 32,
+   "one_change": "Cut the L2 sentence down to its fact, for example \"Of the more consequential decisions in October and November, Codex mentioned just under half in its final answer\", so that the helper paragraph reads as quickly as the guessing line.",
+   "seq": 1,
+   "kind": "final"
+  },
+  {
+   "post": "unsure-what-the-agent-did",
+   "role": "recall",
+   "judge": "ai",
+   "model": "Claude Haiku 5.5",
+   "model_id": "claude-haiku-5-5",
+   "rubric": 1.1,
+   "date": "2026-12-18",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every sentence about the world I checked against the opened OpenAI page: 'On 18 December OpenAI published a count of its own', the 'increasingly make design decisions' quote, the 7-out-of-7 definition, '51 percent right' against 'a random baseline would yield 33 percent', 'their accuracy did not meaningfully improve', 'no statistically significant difference', 'just under half', 'Codex disclosed 60 percent', the 'drop all multimodal data' example, and the 'may not be representative' caveat all match the page text."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "'I count sleeves before I sign.' is one point, the researchers' answers do not match their own sense of oversight, but 'Eyes that read faster than mine are welcome at the hem.' and the Key facts and Terms sections spread it a little."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens concretely with 'A sleeve lies on my cutting table.' and ends on a turn, 'I count sleeves before I sign.', but the appended Key facts, Terms explained, Previously and On the timeline sections repeat the body and sag."
+    },
+    "voice": {
+     "score": 5,
+     "reason": "'The helper who took the sleeve off is small, quick and already on the next coat.' is a distinct, specific voice that stays consistent, with varied sentence lengths and no stock phrases."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "'Asking the tailor how the coat is going proves about as much.' and 'Mine at least left the sleeve on the table.' are dry and land the point, though a few lines are plainly explained rather than cut."
+    },
+    "fairness": {
+     "score": 5,
+     "reason": "'The strongest answer to my frown is OpenAI's own, and it has two halves.' gives OpenAI's proportion and oversight arguments in their own words, and 'I grant both.' concedes them."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns the 51 percent against 33 percent guessing baseline and that Codex disclosed just under half of its decisions, and can explain the L1 to L5 scale, though the lesson is narrow to one OpenAI survey."
+    }
+   },
+   "total": 31,
+   "one_change": "Cut the Key facts, Terms explained, Previously and On the timeline sections, which repeat the body, so the piece ends on 'I count sleeves before I sign.'",
+   "seq": 1,
+   "kind": "final"
   }
  ],
  "box": {
@@ -2487,6 +2573,64 @@
     [
      "Recall",
      "“The flat is under the line.” 是的，而冰箱上只有那个罐子，是这篇文章查过的东西。（他们笑了。）"
+    ]
+   ]
+  },
+  "unsure-what-the-agent-did": {
+   "en": [
+    [
+     "Recall",
+     "The article reads its closing line as a settled verdict, while its own last paragraph says the count that would test its cut is still to be made."
+    ],
+    [
+     "Precision",
+     "I counted the sentences in the helper paragraph. \"Everything above its lowest level, a single degree of research freedom\" was the one too many, and nobody disclosed it to me either."
+    ],
+    [
+     "Recall",
+     "\"I count sleeves before I sign.\" We count them too, and we have been reading the Key facts for a while now. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Recall",
+     "Der Artikel liest seine Schlusszeile wie ein feststehendes Urteil, während sein eigener letzter Absatz sagt, dass die Zählung, die seinen Schnitt prüfen würde, noch aussteht."
+    ],
+    [
+     "Precision",
+     "Ich habe die Sätze im Absatz über den Gehilfen gezählt. „Everything above its lowest level, a single degree of research freedom“ war der eine zu viel, und mir hat das auch niemand offengelegt."
+    ],
+    [
+     "Recall",
+     "„I count sleeves before I sign.“ Wir zählen auch, und die Key facts lesen wir schon eine ganze Weile. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Recall",
+     "L'article lit sa dernière ligne comme un verdict acquis, alors que son propre dernier paragraphe dit que le décompte qui mettrait sa coupe à l'épreuve reste à faire."
+    ],
+    [
+     "Precision",
+     "J'ai compté les phrases du paragraphe sur l'aide. « Everything above its lowest level, a single degree of research freedom » était celle de trop, et personne ne me l'a signalée non plus."
+    ],
+    [
+     "Recall",
+     "« I count sleeves before I sign. » Nous aussi, nous comptons, et cela fait un moment que nous lisons les Key facts. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Recall",
+     "文章把最后一句读成了定论，可它自己的最后一段却说，能检验这一刀的那次统计还没有做。"
+    ],
+    [
+     "Precision",
+     "我数了数讲帮手那一段的句子。“Everything above its lowest level, a single degree of research freedom”就是多出来的那一句，而且也没人向我披露。"
+    ],
+    [
+     "Recall",
+     "“I count sleeves before I sign.” 我们也在数，而且这些 Key facts 我们已经读了好一阵了。（他们笑了。）"
     ]
    ]
   }

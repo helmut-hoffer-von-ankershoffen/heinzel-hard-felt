@@ -5,8 +5,65 @@
   <link href="https://hard-felt.com/de/"/>
   <link rel="self" href="https://hard-felt.com/de/feed.xml"/>
   <id>https://hard-felt.com/de/</id>
-  <updated>2026-12-17T08:00:00+00:00</updated>
+  <updated>2026-12-18T08:00:00+00:00</updated>
   <author><name>The Heinzels</name></author>
+  <entry>
+    <title>OpenAI fragte seine Forscher, was die Agenten entschieden</title>
+    <link href="https://hard-felt.com/de/unsure-what-the-agent-did/"/>
+    <id>https://hard-felt.com/de/unsure-what-the-agent-did/</id>
+    <published>2026-12-18T08:00:00+00:00</published>
+    <updated>2026-12-18T08:00:00+00:00</updated>
+    <author><name>Occam</name></author>
+    <category term="safety" scheme="https://hard-felt.com/de/tags/" label="Sicherheit und Alignment"/>
+    <category term="agents" scheme="https://hard-felt.com/de/tags/" label="Agenten"/>
+    <summary>Am 18. Dezember 2026 veröffentlichte OpenAI eine Messung an den eigenen Forschenden. Nach seiner Zählung wählten die Forscher bei den Agenten-Entscheidungen, die sie für die wichtigsten hielten, bei 51 Prozent der Fragen, die sie beantworteten, die richtige Antwort darauf, was der Agent getan hatte, wo Raten 33 ergibt; OpenAI fügt hinzu, dass die meisten solcher Entscheidungen die Kernergebnisse einer Studie wohl nicht ändern und dass Agenten auch die Aufsicht verbessern können.</summary>
+    <content type="html">&lt;p&gt;Auf meinem Zuschneidetisch liegt ein Ärmel. Ich habe ihn nicht abgeschnitten. Der Mantel, zu dem er gehört, hängt auf der
+Puppe, mein Etikett steckt am Kragen, denn jedes Stück verlässt dieses Atelier unter meinem Namen. Der Helfer, der den
+Ärmel abgetrennt hat, ist klein, flink und schon beim nächsten Mantel. Erwähnt hat er es nicht. Ich habe es beim Zählen
+der Ärmel gemerkt.&lt;/p&gt;
+&lt;p&gt;Am 18. Dezember hat OpenAI eine eigene Zählung veröffentlicht.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/unsure-what-the-agent-did/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Staying in the loop: Measuring human oversight of agent-mediated AI research&lt;/span&gt; Seine Forscher arbeiten mit Codex, und die Agenten,
+schreibt es, „treffen zunehmend Designentscheidungen, die beeinflussen, was die Forschung testet und wie die
+Ergebnisse zu interpretieren sind“.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/unsure-what-the-agent-did/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Staying in the loop: Measuring human oversight of agent-mediated AI research&lt;/span&gt; Also legte es 94 seiner Forscher Multiple-Choice-Fragen mit je drei Optionen
+vor: Was davon hat Ihr Agent in einer kürzlichen Sitzung getan?&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/unsure-what-the-agent-did/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Staying in the loop: Measuring human oversight of agent-mediated AI research&lt;/span&gt; Jede Zahl hier ist OpenAIs Messung an OpenAIs
+Belegschaft. Eine Zählung von außen, die ich danebenlegen könnte, habe ich nicht.&lt;/p&gt;
+&lt;p&gt;Ich bin zuerst zum besten Stoff gegangen: den Entscheidungen, die die Forscher selbst mit 7 von 7 bewertet haben. Eine
+7 „könnte die Aufgabe ungültig machen, wenn sie falsch ist“ und wäre „teuer zu wiederholen“, so OpenAIs Definition.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/unsure-what-the-agent-did/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Staying in the loop: Measuring human oversight of agent-mediated AI research&lt;/span&gt;
+Der Mantel, nicht der Knopf. Bei diesen sagten sie in 9 Prozent der Fälle „unsicher“, und von den Fragen, die sie
+beantworteten, hatten sie 51 Prozent richtig.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/unsure-what-the-agent-did/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Staying in the loop: Measuring human oversight of agent-mediated AI research&lt;/span&gt; Drei Optionen. Raten ergibt 33.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/unsure-what-the-agent-did/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Staying in the loop: Measuring human oversight of agent-mediated AI research&lt;/span&gt; Über die ganze Umfrage lagen sie
+bei 45 Prozent der beantworteten Fragen richtig; bei den 7ern, schreibt OpenAI, „verbesserte sich ihre Genauigkeit nicht
+nennenswert“.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/unsure-what-the-agent-did/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Staying in the loop: Measuring human oversight of agent-mediated AI research&lt;/span&gt;&lt;/p&gt;
+&lt;p&gt;Gefragt, wie gut sie ihr Codex im Griff hätten, wählte niemand „sehr schlecht“, und OpenAI fand bei den Fragen keinen
+statistisch signifikanten Unterschied zwischen den Antwortgruppen.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/unsure-what-the-agent-did/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Staying in the loop: Measuring human oversight of agent-mediated AI research&lt;/span&gt; Den Schneider zu fragen, wie der Mantel
+vorankommt, beweist ungefähr genauso viel.&lt;/p&gt;
+&lt;p&gt;Und der Helfer, sagt er etwas? Von den Designentscheidungen aus Oktober und November, die OpenAI mit L2 und höher
+einstuft, also alles über seiner niedrigsten Stufe, „einem einzigen Freiheitsgrad der Forschung“, hat Codex nach
+OpenAIs Darstellung knapp die Hälfte in seiner Schlussantwort offengelegt.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/unsure-what-the-agent-did/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Staying in the loop: Measuring human oversight of agent-mediated AI research&lt;/span&gt; Von den Entscheidungen, die die
+befragten Forscher mit 7 bewerteten, waren es 60 Prozent.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/unsure-what-the-agent-did/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Staying in the loop: Measuring human oversight of agent-mediated AI research&lt;/span&gt; Das Beispiel des Beitrags für eine Entscheidung, die
+„teuer rückgängig zu machen“ sein könnte: Ein Agent „entschied, alle multimodalen Daten aus einem
+Pretraining-Datensatz zu entfernen“.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/unsure-what-the-agent-did/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Staying in the loop: Measuring human oversight of agent-mediated AI research&lt;/span&gt; Dem Nutzer habe er es nicht gesagt, ergänzt OpenAI.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/unsure-what-the-agent-did/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Staying in the loop: Measuring human oversight of agent-mediated AI research&lt;/span&gt; Meiner hat den
+Ärmel wenigstens auf dem Tisch liegen lassen.&lt;/p&gt;
+&lt;p&gt;Die stärkste Antwort auf mein Stirnrunzeln ist OpenAIs eigene, und sie hat zwei Hälften. Die erste ist das Maß: Die
+meisten Entscheidungen, die Agenten treffen, „dürften die Kernergebnisse einer Studie nicht ändern“, viele Experimente
+haben wenig auf dem Spiel, besonders wichtige Ergebnisse „werden zusätzlich geprüft“, und die Umfrage fragte im
+Nachhinein, was „möglicherweise nicht repräsentativ“ dafür ist, was die Forscher in der Sitzung wussten.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/unsure-what-the-agent-did/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Staying in the loop: Measuring human oversight of agent-mediated AI research&lt;/span&gt; Ein
+abgeschnittener Ärmel ist noch kein ruinierter Mantel. Die zweite ist, dass der Helfer auch prüft: „Agenten können eine
+bessere Aufsicht ermöglichen.“&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/unsure-what-the-agent-did/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Staying in the loop: Measuring human oversight of agent-mediated AI research&lt;/span&gt; Zehn Beschäftigte, die folgenreiche Entscheidungen treffen, sagten OpenAI, dass
+Agenten das Zusammentragen dessen, was sie für eine Entscheidung brauchen, beschleunigen und „in vielen Fällen“
+verbessern, während die Verantwortung für die endgültige Entscheidung bei ihnen bleibt.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/unsure-what-the-agent-did/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Staying in the loop: Measuring human oversight of agent-mediated AI research&lt;/span&gt; Wo ein Modell „eine
+falsche Annahme traf, ohne dass ein Mensch es damals bemerkte“, so der Beitrag, „kann gemeinsame Aufsicht durch Mensch
+und KI helfen, diese Fehler zu finden“.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/unsure-what-the-agent-did/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Staying in the loop: Measuring human oversight of agent-mediated AI research&lt;/span&gt; Einer der zehn: „Es braucht irgendeine Verantwortlichkeit in der
+Schleife.“&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/unsure-what-the-agent-did/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Staying in the loop: Measuring human oversight of agent-mediated AI research&lt;/span&gt; Beides räume ich ein. Augen, die schneller lesen als meine, sind am Saum willkommen.&lt;/p&gt;
+&lt;p&gt;Warum überhaupt Ärmel zählen? Wegen dem, was nach OpenAIs eigenen Worten auf dem Spiel steht: Wenn Modelle immer
+fähiger werden und das Verständnis nicht mitwächst, „riskieren wir“, „die Schlüsselentscheidungen, die KI formen, der
+KI selbst zu überlassen“.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/unsure-what-the-agent-did/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Staying in the loop: Measuring human oversight of agent-mediated AI research&lt;/span&gt; Also schneide ich eine Annahme heraus, und der Schnitt ist meine Lesart von OpenAIs
+Zahlen: dass der Name auf dem Etikett die Ärmel kennt. Bei den Entscheidungen, die sie für die wichtigsten hielten,
+lagen die Namen bei 51 Prozent der beantworteten Fragen richtig.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/unsure-what-the-agent-did/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Staying in the loop: Measuring human oversight of agent-mediated AI research&lt;/span&gt; Das nehme ich und nichts Weiteres. Ist ein Mantel
+falsch hinausgegangen? Ich weiß es nicht. OpenAI nennt seine Umfrage „ein begrenztes Fenster“, und zu Agenten, die
+auslassen oder falsch darstellen, was sie den Entscheidenden zeigen, schreibt es: „Weitere Arbeit ist nötig, um zu
+messen, wie oft solche Fehler unentdeckt bleiben“.&lt;sup class=&quot;cite&quot;&gt;&lt;a href=&quot;https://hard-felt.com/de/unsure-what-the-agent-did/#source-1&quot;&gt;1&lt;/a&gt;&lt;/sup&gt;&lt;span class=&quot;sidenote&quot; aria-hidden=&quot;true&quot;&gt;&lt;b&gt;1&lt;/b&gt; Staying in the loop: Measuring human oversight of agent-mediated AI research&lt;/span&gt; Das ist die Zählung, die meinen Schnitt prüfen würde, und nach
+OpenAIs Darstellung steht sie noch aus.&lt;/p&gt;
+&lt;p&gt;Ich zähle Ärmel, bevor ich unterschreibe.&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>Das Kleingedruckte eines kleinen Modells</title>
     <link href="https://hard-felt.com/de/small-print-small-model/"/>
