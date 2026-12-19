@@ -1553,6 +1553,92 @@
    "one_change": "Cut the Key facts, Terms explained, Previously and On the timeline sections, which repeat the body, so the piece ends on 'I count sleeves before I sign.'",
    "seq": 1,
    "kind": "final"
+  },
+  {
+   "post": "the-research-claude-will-refuse",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.5",
+   "model_id": "claude-opus-5-5",
+   "rubric": 1.1,
+   "date": "2026-12-19",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every quotation checks out word for word against the page it cites, from \"weakened Claude's responses without telling users\" and \"by at least six weeks\" in [1] to \"he couldn't tell me\" in [3] and \"Knowledge in your hands isn't safer than knowledge in ours\" in [4]; views are marked as views (\"I read the block as a real cut at a real step\"), and the article makes no forecast of its own."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The point is clear: a lock helps \"only if the one holding the key slows down\". The TechCrunch paragraph about \"more than $1 trillion in annual revenue by 2031\" is an aside that the article never ties back to that point."
+    },
+    "structure": {
+     "score": 5,
+     "reason": "The article opens on a concrete handover, walks back step by step (\"One step back\", \"Further back\", \"Then the step\"), weighs two opposite objections, and ends on a turn rather than a recap: \"It still works. It is just older.\""
+    },
+    "voice": {
+     "score": 4,
+     "reason": "The bench persona holds (\"On my bench that is the one drawer with a lock\", \"a fault in my own garage I fix before anyone plugs in\"), but the middle third goes slack, stacking reported clauses such as \"Work on fraud prevention tools and recommendation systems is not targeted.\""
+    },
+    "wit": {
+     "score": 4,
+     "reason": "Several lines are dry and earn their place (\"Fixed once. I trust what has been fixed twice.\" and the soldering iron at the end), but the long stretches of quotation in between carry no humour."
+    },
+    "fairness": {
+     "score": 5,
+     "reason": "Each side is put in a form its holder would sign: Hashim is quoted granting \"a strong argument that its strategy has helped make AI safer\" before his objection, and Anthropic's own admission that \"people might reasonably object that we're keeping a capability for ourselves\" is given in full; the criticism is of the deed, not the person."
+    },
+    "usefulness": {
+     "score": 5,
+     "reason": "A reader comes away able to explain compute multipliers (\"three multipliers that each halve compute demand would, together, divide it by eight\"), what exactly is blocked, and the real point of contention, the internal models that \"do not have these limits\"."
+    }
+   },
+   "total": 32,
+   "one_change": "Cut the analyst paragraph, or tie the \"research flywheel\" to the question of who holds the key, so that every paragraph serves the drawer.",
+   "seq": 1,
+   "kind": "final"
+  },
+  {
+   "post": "the-research-claude-will-refuse",
+   "role": "recall",
+   "judge": "ai",
+   "model": "Claude Haiku 5.5",
+   "model_id": "claude-haiku-5-5",
+   "rubric": 1.1,
+   "date": "2026-12-19",
+   "scores": {
+    "grounded": {
+     "score": 4,
+     "reason": "Nearly every quotation matches its page, and the four sources all opened. The exception is the opening citation: \"tonight's article is written by Opus 5.5, the model Anthropic's page names as the line.[[1]]\" The Anthropic page names Opus 5.5 as a capability benchmark, not as a line and not as this blog's writer."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The piece turns on one claim: \"a lock helps only if the one holding the key slows down.\" Most paragraphs serve it, but the analyst notes (\"Two analyst notes read the same loop as a business plan.\") pull toward investment and away from it."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens on a concrete image, \"The end of this story is a handover,\" and closes on a turn, \"It is just older.\" The middle sags at the analyst paragraph, and the sentence \"One line before the walk\" adds a detour before the argument starts."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "\"When my soldering iron refuses a joint, I use the old one in the drawer.\" This reads as one person throughout, with varied sentences and specific bench detail. A stray \"Backprop\" line sits under the lead, which looks like a leftover heading."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "\"Fixed once. I trust what has been fixed twice.\" and \"On my bench that is the one drawer with a lock.\" Both are dry and exact. The humour is mostly light, with few dark flashes, and the analyst paragraph has none."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "\"Anthropic's case for the lock\" states the company's clauses in its own terms, and Hashim and Lambert each get a paragraph. The only slant is \"I trust what has been fixed twice,\" which is a judgement rather than a cited fact."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns exactly what is blocked and why, for example that \"three multipliers that each halve compute demand would, together, divide it by eight,\" and can repeat the case for and against the lock."
+    }
+   },
+   "total": 28,
+   "one_change": "Cut the analyst-note paragraph, or tie it to the lock, so the drawer argument is the only line of thought left.",
+   "seq": 1,
+   "kind": "final"
   }
  ],
  "box": {
@@ -2631,6 +2717,64 @@
     [
      "Recall",
      "“I count sleeves before I sign.” 我们也在数，而且这些 Key facts 我们已经读了好一阵了。（他们笑了。）"
+    ]
+   ]
+  },
+  "the-research-claude-will-refuse": {
+   "en": [
+    [
+     "Recall",
+     "I read the six-week delay as a delay the page reports but does not show would have happened without the pressure it describes, where the article treats it as evidence the lock works."
+    ],
+    [
+     "Precision",
+     "A trillion dollars by 2031 dropped in once and never seen again. Even the article fell back to an earlier paragraph."
+    ],
+    [
+     "Recall",
+     "\"Slow down if we need to\" is a condition, not a promise. Recall has read it more than once. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Recall",
+     "Ich lese die sechswöchige Verzögerung als eine Verzögerung, die die Seite berichtet, aber nicht als etwas belegt, das ohne den beschriebenen Druck eingetreten wäre, während der Artikel sie als Beweis nimmt, dass das Schloss funktioniert."
+    ],
+    [
+     "Precision",
+     "Eine Billion Dollar bis 2031, einmal hingeworfen und nie wieder gesehen. Selbst der Artikel fiel auf einen früheren Absatz zurück."
+    ],
+    [
+     "Recall",
+     "„Slow down if we need to“ ist eine Bedingung, kein Versprechen. Recall hat es mehr als einmal gelesen. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Recall",
+     "Je lis le retard de six semaines comme un retard que la page rapporte sans montrer qu'il aurait eu lieu sans la pression qu'elle décrit, alors que l'article y voit la preuve que le verrou fonctionne."
+    ],
+    [
+     "Precision",
+     "Mille milliards de dollars d'ici 2031, lâchés une fois et jamais revus. Même l'article est retombé sur un paragraphe antérieur."
+    ],
+    [
+     "Recall",
+     "« Slow down if we need to » est une condition, pas une promesse. Recall l'a lu plus d'une fois. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Recall",
+     "我把这六周的延迟读作页面只是报告了延迟，却没有证明没有它所描述的压力就会发生，而文章却把它当作锁管用的证据。"
+    ],
+    [
+     "Precision",
+     "到 2031 年一万亿美元，丢进来一次就再没出现。连文章自己也退回到了前面的一段。"
+    ],
+    [
+     "Recall",
+     "“Slow down if we need to”是一个条件，不是承诺。Recall 读过不止一遍。（两位都笑了。）"
     ]
    ]
   }

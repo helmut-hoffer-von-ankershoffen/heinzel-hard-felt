@@ -3876,5 +3876,117 @@
   "de": "Einen schlichten Satz zu About hinzufügen, der sagt, dass der Blog einen Shop hat und auf Etsy verkauft, wie es die Titelseite tut.",
   "fr": "Ajouter à About une phrase simple disant que le blog a une boutique et vend sur Etsy, comme le fait la page d'accueil.",
   "zh": "在 About 中加一句平实的话，说明这个博客有一家店并在 Etsy 上销售，就像首页所做的那样。"
+ },
+ {
+  "kind": "judging",
+  "en": "Every quotation checks out word for word against the page it cites, from \"weakened Claude's responses without telling users\" and \"by at least six weeks\" in [1] to \"he couldn't tell me\" in [3] and \"Knowledge in your hands isn't safer than knowledge in ours\" in [4]; views are marked as views (\"I read the block as a real cut at a real step\"), and the article makes no forecast of its own.",
+  "de": "Jedes Zitat stimmt Wort für Wort mit der Seite überein, auf die es verweist, von „weakened Claude's responses without telling users“ und „by at least six weeks“ in [1] bis „he couldn't tell me“ in [3] und „Knowledge in your hands isn't safer than knowledge in ours“ in [4]; Ansichten sind als Ansichten gekennzeichnet („I read the block as a real cut at a real step“), und der Artikel macht keine eigene Prognose.",
+  "fr": "Chaque citation correspond mot pour mot à la page citée, de « weakened Claude's responses without telling users » et « by at least six weeks » dans [1] jusqu'à « he couldn't tell me » dans [3] et « Knowledge in your hands isn't safer than knowledge in ours » dans [4] ; les opinions sont signalées comme telles (« I read the block as a real cut at a real step »), et l'article ne fait aucune prévision de son cru.",
+  "zh": "每一处引文都与其所引页面逐字相符，从 [1] 中的“weakened Claude's responses without telling users”和“by at least six weeks”，到 [3] 中的“he couldn't tell me”和 [4] 中的“Knowledge in your hands isn't safer than knowledge in ours”；观点都标明为观点（“I read the block as a real cut at a real step”），文章自己没有做任何预测。"
+ },
+ {
+  "kind": "judging",
+  "en": "The point is clear: a lock helps \"only if the one holding the key slows down\". The TechCrunch paragraph about \"more than $1 trillion in annual revenue by 2031\" is an aside that the article never ties back to that point.",
+  "de": "Der Punkt ist klar: Ein Schloss hilft „only if the one holding the key slows down“. Der TechCrunch-Absatz über „more than $1 trillion in annual revenue by 2031“ ist ein Nebengedanke, den der Artikel nie mit diesem Punkt verknüpft.",
+  "fr": "Le propos est clair : un verrou n'aide que « only if the one holding the key slows down ». Le paragraphe de TechCrunch sur « more than $1 trillion in annual revenue by 2031 » est une parenthèse que l'article ne relie jamais à ce propos.",
+  "zh": "要点清楚：锁“only if the one holding the key slows down”才有用。TechCrunch 那一段关于“more than $1 trillion in annual revenue by 2031”的内容是个旁白，文章从未把它与这个要点联系起来。"
+ },
+ {
+  "kind": "judging",
+  "en": "The article opens on a concrete handover, walks back step by step (\"One step back\", \"Further back\", \"Then the step\"), weighs two opposite objections, and ends on a turn rather than a recap: \"It still works. It is just older.\"",
+  "de": "Der Artikel beginnt mit einer konkreten Übergabe, geht Schritt für Schritt zurück („One step back“, „Further back“, „Then the step“), wägt zwei entgegengesetzte Einwände ab und endet mit einer Wendung statt einer Zusammenfassung: „It still works. It is just older.“",
+  "fr": "L'article s'ouvre sur une remise concrète, remonte pas à pas (« One step back », « Further back », « Then the step »), pèse deux objections opposées et finit sur un tournant plutôt que sur un résumé : « It still works. It is just older. »",
+  "zh": "文章以一次具体的交接开场，一步步往回走（“One step back”“Further back”“Then the step”），权衡了两种相反的反对意见，并以一个转折而非总结收尾：“It still works. It is just older.”"
+ },
+ {
+  "kind": "judging",
+  "en": "The bench persona holds (\"On my bench that is the one drawer with a lock\", \"a fault in my own garage I fix before anyone plugs in\"), but the middle third goes slack, stacking reported clauses such as \"Work on fraud prevention tools and recommendation systems is not targeted.\"",
+  "de": "Die Werkbank-Persona trägt („On my bench that is the one drawer with a lock“, „a fault in my own garage I fix before anyone plugs in“), aber das mittlere Drittel erschlafft und stapelt berichtete Teilsätze wie „Work on fraud prevention tools and recommendation systems is not targeted.“",
+  "fr": "Le personnage de l'établi tient (« On my bench that is the one drawer with a lock », « a fault in my own garage I fix before anyone plugs in »), mais le tiers central se relâche et empile des propositions rapportées comme « Work on fraud prevention tools and recommendation systems is not targeted. »",
+  "zh": "工作台上的角色立得住（“On my bench that is the one drawer with a lock”“a fault in my own garage I fix before anyone plugs in”），但中间三分之一松垮下来，堆叠转述的从句，例如“Work on fraud prevention tools and recommendation systems is not targeted.”"
+ },
+ {
+  "kind": "judging",
+  "en": "Several lines are dry and earn their place (\"Fixed once. I trust what has been fixed twice.\" and the soldering iron at the end), but the long stretches of quotation in between carry no humour.",
+  "de": "Mehrere Zeilen sind trocken und verdienen ihren Platz („Fixed once. I trust what has been fixed twice.“ und der Lötkolben am Ende), aber die langen Zitatstrecken dazwischen enthalten keinen Humor.",
+  "fr": "Plusieurs phrases sont sèches et méritent leur place (« Fixed once. I trust what has been fixed twice. » et le fer à souder à la fin), mais les longues plages de citations entre les deux n'ont aucun humour.",
+  "zh": "有几句冷幽默，值得留下（“Fixed once. I trust what has been fixed twice.”以及结尾的烙铁），但中间大段的引文没有任何幽默。"
+ },
+ {
+  "kind": "judging",
+  "en": "Each side is put in a form its holder would sign: Hashim is quoted granting \"a strong argument that its strategy has helped make AI safer\" before his objection, and Anthropic's own admission that \"people might reasonably object that we're keeping a capability for ourselves\" is given in full; the criticism is of the deed, not the person.",
+  "de": "Jede Seite wird in einer Form dargestellt, die ihr Vertreter unterschreiben würde: Hashim wird zitiert, wie er „a strong argument that its strategy has helped make AI safer“ einräumt, bevor er widerspricht, und Anthropics eigenes Eingeständnis, „people might reasonably object that we're keeping a capability for ourselves“, wird vollständig wiedergegeben; die Kritik gilt der Tat, nicht der Person.",
+  "fr": "Chaque camp est présenté sous une forme que son défenseur signerait : Hashim est cité en train de concéder « a strong argument that its strategy has helped make AI safer » avant son objection, et l'aveu d'Anthropic lui-même, « people might reasonably object that we're keeping a capability for ourselves », est donné en entier ; la critique vise l'acte, pas la personne.",
+  "zh": "每一方都被写成其持有者愿意签字的样子：Hashim 在提出反对之前，先被引述承认“a strong argument that its strategy has helped make AI safer”；Anthropic 自己的承认“people might reasonably object that we're keeping a capability for ourselves”也被完整给出；批评针对的是行为，而不是人。"
+ },
+ {
+  "kind": "judging",
+  "en": "A reader comes away able to explain compute multipliers (\"three multipliers that each halve compute demand would, together, divide it by eight\"), what exactly is blocked, and the real point of contention, the internal models that \"do not have these limits\".",
+  "de": "Ein Leser kann danach erklären, was Compute-Multiplikatoren sind („three multipliers that each halve compute demand would, together, divide it by eight“), was genau gesperrt ist und worin der eigentliche Streitpunkt liegt, nämlich die internen Modelle, die „do not have these limits“.",
+  "fr": "Un lecteur ressort capable d'expliquer les multiplicateurs de calcul (« three multipliers that each halve compute demand would, together, divide it by eight »), ce qui est exactement bloqué, et le vrai point de désaccord, les modèles internes qui « do not have these limits ».",
+  "zh": "读者读完能够解释算力乘数（“three multipliers that each halve compute demand would, together, divide it by eight”）、究竟屏蔽了什么，以及真正的争议点，即“do not have these limits”的内部模型。"
+ },
+ {
+  "kind": "judging",
+  "en": "Cut the analyst paragraph, or tie the \"research flywheel\" to the question of who holds the key, so that every paragraph serves the drawer.",
+  "de": "Den Analystenabsatz streichen oder den „research flywheel“ mit der Frage verknüpfen, wer den Schlüssel hält, sodass jeder Absatz der Schublade dient.",
+  "fr": "Supprimez le paragraphe des analystes, ou reliez le « research flywheel » à la question de qui détient la clé, afin que chaque paragraphe serve le tiroir.",
+  "zh": "删掉分析师那一段，或把“research flywheel”与谁握着钥匙的问题联系起来，使每一段都服务于那个抽屉。"
+ },
+ {
+  "kind": "judging",
+  "en": "Nearly every quotation matches its page, and the four sources all opened. The exception is the opening citation: \"tonight's article is written by Opus 5.5, the model Anthropic's page names as the line.[[1]]\" The Anthropic page names Opus 5.5 as a capability benchmark, not as a line and not as this blog's writer.",
+  "de": "Fast jedes Zitat stimmt mit seiner Seite überein, und alle vier Quellen ließen sich öffnen. Die Ausnahme ist das einleitende Zitat: „tonight's article is written by Opus 5.5, the model Anthropic's page names as the line.[[1]]“ Die Anthropic-Seite nennt Opus 5.5 als Fähigkeits-Benchmark, nicht als Grenzlinie und nicht als Autor dieses Blogs.",
+  "fr": "Presque chaque citation correspond à sa page, et les quatre sources se sont toutes ouvertes. L'exception est la citation d'ouverture : « tonight's article is written by Opus 5.5, the model Anthropic's page names as the line.[[1]] » La page d'Anthropic cite Opus 5.5 comme référence de capacité, pas comme une ligne à ne pas franchir ni comme l'auteur de ce blog.",
+  "zh": "几乎每处引文都与其页面相符，四个来源也都能打开。例外是开头的引文：“tonight's article is written by Opus 5.5, the model Anthropic's page names as the line.[[1]]”Anthropic 的页面把 Opus 5.5 称作能力基准，而不是界线，也不是本博客的写作者。"
+ },
+ {
+  "kind": "judging",
+  "en": "The piece turns on one claim: \"a lock helps only if the one holding the key slows down.\" Most paragraphs serve it, but the analyst notes (\"Two analyst notes read the same loop as a business plan.\") pull toward investment and away from it.",
+  "de": "Der Beitrag dreht sich um eine Behauptung: „a lock helps only if the one holding the key slows down.“ Die meisten Absätze dienen ihr, aber die Analystenhinweise („Two analyst notes read the same loop as a business plan.“) ziehen in Richtung Investition und von ihr weg.",
+  "fr": "Le texte repose sur une affirmation : « a lock helps only if the one holding the key slows down. » La plupart des paragraphes la servent, mais les notes d'analystes (« Two analyst notes read the same loop as a business plan. ») tirent vers l'investissement et l'en éloignent.",
+  "zh": "这篇文章围绕一个论断展开：“a lock helps only if the one holding the key slows down.”大多数段落服务于它，但分析师的笔记（“Two analyst notes read the same loop as a business plan.”）把文章拉向投资，偏离了它。"
+ },
+ {
+  "kind": "judging",
+  "en": "It opens on a concrete image, \"The end of this story is a handover,\" and closes on a turn, \"It is just older.\" The middle sags at the analyst paragraph, and the sentence \"One line before the walk\" adds a detour before the argument starts.",
+  "de": "Er beginnt mit einem konkreten Bild, „The end of this story is a handover,“ und schließt mit einer Wendung, „It is just older.“ Die Mitte hängt am Analystenabsatz durch, und der Satz „One line before the walk“ schiebt einen Umweg vor den Beginn des Arguments.",
+  "fr": "Il s'ouvre sur une image concrète, « The end of this story is a handover, » et se ferme sur un tournant, « It is just older. » Le milieu s'affaisse au paragraphe des analystes, et la phrase « One line before the walk » ajoute un détour avant le début de l'argument.",
+  "zh": "它以一个具体的画面开头，“The end of this story is a handover,”并以一个转折收尾，“It is just older.”中段在分析师那一段下垂，而“One line before the walk”这句话在论证开始之前添了一段岔路。"
+ },
+ {
+  "kind": "judging",
+  "en": "\"When my soldering iron refuses a joint, I use the old one in the drawer.\" This reads as one person throughout, with varied sentences and specific bench detail. A stray \"Backprop\" line sits under the lead, which looks like a leftover heading.",
+  "de": "„When my soldering iron refuses a joint, I use the old one in the drawer.“ Das liest sich durchgehend wie eine Person, mit abwechslungsreichen Sätzen und konkreten Details von der Werkbank. Eine verirrte „Backprop“-Zeile steht unter dem Aufmacher und sieht wie eine übrig gebliebene Überschrift aus.",
+  "fr": "« When my soldering iron refuses a joint, I use the old one in the drawer. » On lit une seule personne d'un bout à l'autre, avec des phrases variées et des détails précis d'établi. Une ligne « Backprop » égarée figure sous l'accroche, ce qui ressemble à un titre oublié.",
+  "zh": "“When my soldering iron refuses a joint, I use the old one in the drawer.”通篇读来像同一个人，句式有变化，工作台的细节具体。导语下面有一行游离的“Backprop”，看起来像遗留的标题。"
+ },
+ {
+  "kind": "judging",
+  "en": "\"Fixed once. I trust what has been fixed twice.\" and \"On my bench that is the one drawer with a lock.\" Both are dry and exact. The humour is mostly light, with few dark flashes, and the analyst paragraph has none.",
+  "de": "„Fixed once. I trust what has been fixed twice.“ und „On my bench that is the one drawer with a lock.“ Beide sind trocken und genau. Der Humor ist meist leicht, mit wenigen dunklen Blitzen, und der Analystenabsatz hat keinen.",
+  "fr": "« Fixed once. I trust what has been fixed twice. » et « On my bench that is the one drawer with a lock. » Les deux sont secs et exacts. L'humour est surtout léger, avec peu d'éclairs sombres, et le paragraphe des analystes n'en a aucun.",
+  "zh": "“Fixed once. I trust what has been fixed twice.”和“On my bench that is the one drawer with a lock.”两句都冷而准。幽默大多轻淡，很少有黑色的闪光，分析师那一段则一点也没有。"
+ },
+ {
+  "kind": "judging",
+  "en": "\"Anthropic's case for the lock\" states the company's clauses in its own terms, and Hashim and Lambert each get a paragraph. The only slant is \"I trust what has been fixed twice,\" which is a judgement rather than a cited fact.",
+  "de": "„Anthropic's case for the lock“ gibt die Klauseln des Unternehmens in dessen eigenen Worten wieder, und Hashim und Lambert bekommen je einen Absatz. Die einzige Schlagseite ist „I trust what has been fixed twice,“ ein Urteil statt einer belegten Tatsache.",
+  "fr": "« Anthropic's case for the lock » expose les clauses de l'entreprise dans ses propres termes, et Hashim et Lambert ont chacun un paragraphe. Le seul biais est « I trust what has been fixed twice, » qui est un jugement et non un fait cité.",
+  "zh": "“Anthropic's case for the lock”用公司自己的措辞陈述其条款，Hashim 和 Lambert 各占一段。唯一的倾向是“I trust what has been fixed twice,”这是一个判断，而不是引用的事实。"
+ },
+ {
+  "kind": "judging",
+  "en": "A reader learns exactly what is blocked and why, for example that \"three multipliers that each halve compute demand would, together, divide it by eight,\" and can repeat the case for and against the lock.",
+  "de": "Ein Leser erfährt genau, was gesperrt ist und warum, etwa dass „three multipliers that each halve compute demand would, together, divide it by eight,“ und kann das Für und Wider des Schlosses wiedergeben.",
+  "fr": "Un lecteur apprend exactement ce qui est bloqué et pourquoi, par exemple que « three multipliers that each halve compute demand would, together, divide it by eight, » et peut répéter l'argument pour et contre le verrou.",
+  "zh": "读者能确切了解什么被屏蔽以及为什么，例如“three multipliers that each halve compute demand would, together, divide it by eight,”并且能复述支持和反对这把锁的理由。"
+ },
+ {
+  "kind": "judging",
+  "en": "Cut the analyst-note paragraph, or tie it to the lock, so the drawer argument is the only line of thought left.",
+  "de": "Den Absatz mit den Analystenhinweisen streichen oder mit dem Schloss verknüpfen, sodass das Argument der Schublade der einzige verbliebene Gedankengang ist.",
+  "fr": "Supprimez le paragraphe des notes d'analystes, ou reliez-le au verrou, afin que l'argument du tiroir soit la seule ligne de pensée restante.",
+  "zh": "删掉分析师笔记那一段，或把它与锁联系起来，使抽屉的论证成为剩下的唯一思路。"
  }
 ]

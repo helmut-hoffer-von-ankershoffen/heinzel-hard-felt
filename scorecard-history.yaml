@@ -17613,6 +17613,809 @@
     ],
     "round": 9
    }
+  },
+  {
+   "post": "the-research-claude-will-refuse",
+   "kept_round": 2,
+   "note": "Six loop rounds, combined (Precision/Recall): 59 (30/29), 63 (32/31), 59 (31/28), 60 (32/28), 59 (30/29), 59 (30/29). Round 2 is the best and clears threshold version 2 with 'grounded' 5 from both judges; rounds 3 to 6 did not beat it, the last with 'grounded' 5 from both, so the loop stopped after four rounds without improvement and round 2's text was put back. Precision ran on Claude Opus 5.5 by ruling 257 (Fable at its limit); the writer was Opus 5.5 as well. A first draft on OpenAI's oversight study was dropped before judging: the catch-up run of 18 December had published that story.",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "First draft.",
+     "by": "the evening desk, 2026-12-19",
+     "judges": [
+      {
+       "post": "the-research-claude-will-refuse",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-19",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every sentence about the world matches its cited page word for word, including \"three multipliers that each halve compute demand would, together, divide it by eight\" and \"Once shared, they cannot be recalled.\" from [1], the \"research flywheel in which Claude increasingly helps build its successors\" from [2], \"is becoming increasingly reckless\" from [3] and \"while they still get to use the raw, more powerful forms of these models internally\" from [4]. The primary source is cited, and the author's views are marked as readings (\"I read Anthropic's measures as...\")."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point can be said in one sentence, \"On my bench that is the one drawer with a lock\": the limits apply to everyone except Anthropic. But the opening aside on the June safeguard (\"Fixed once. I trust what has been fixed twice.\") and the Wall Street section pull partly away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Walking back from \"The end of this story is a handover\" gives the piece a concrete opening and an arc, and the ending turns instead of summarising (\"It still works. It is just older.\"). The walk sags in the middle, though, where paragraph after paragraph opens with \"Anthropic says\"."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Backprop's bench and soldering iron make the voice personal (\"the person holding the key explaining why the drawer is safer locked\"). Long stretches are stacked quotations with little of the author in them, such as \"Anthropic says... Anthropic says... Anthropic says\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines are good and serve the point: \"Could, soon, possible. The hedges are Anthropic's, and I leave them where they stand.\" and \"I only note which side of the bench that flywheel turns on: the one with the lock.\" Between them, several paragraphs carry no humour at all."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The article gives Anthropic's own case and its own concession (\"people might reasonably object that we're keeping a capability for ourselves\"), and two critics who pull in opposite directions. A phrase like \"placed on the side of the bench Anthropic does not stand on\" leans against Anthropic. Its stated reason, \"we can guard it, test the models we build with it\", is quoted but given little weight."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader comes away able to explain compute multipliers (\"A multiplier that once took humans over a year 'might now be found by a state-of-the-art AI model in hours'\"), what will be blocked, and why the internal/released split matters."
+        }
+       },
+       "total": 30,
+       "one_change": "Cut the June-safeguard and Wall Street asides to a sentence each, and use the space to weigh Anthropic's \"we can guard it, test the models we build with it, and slow down\" argument against the drawer metaphor, so the one idea gets a fuller test.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "the-research-claude-will-refuse",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-19",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Almost every world-claim checks out against the opened pages, including the quotes, the 'six weeks' and '14-day' figures, and the $1 trillion by 2031. One claim has no support: 'as Anthropic asks every frontier developer to' disclose what its models do to research. The Anthropic page in source 1 contains no such request, and the word 'report' does not appear in it."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is stated early and repeated: 'I start at that handover and walk back', and the block on Opus research is set against the internal models, which 'do not have these limits'. The Wall Street section and the fallback history are asides that still serve the lock-and-drawer frame."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete: 'someone asks the next Opus model for help with a tokenizer, the request is blocked'. The walk back to the cause is clear. The middle sags slightly where the Wall Street paragraph and the two critics sit. The close turns rather than recaps: 'When my soldering iron refuses a joint, I use the old one in the drawer.'"
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The voice is distinct and personal throughout: 'Fixed once. I trust what has been fixed twice.' and 'On my bench that is the one drawer with a lock.' The soldering-iron image is used twice and holds. A few plainer sentences ('The projection is the banks', not mine') keep the register human."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land without cruelty: 'I trust what has been fixed twice', 'the person holding the key explaining why the drawer is safer locked', and 'It is just older.' The humour is light and serves the point."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Anthropic's own objection is put fairly: 'people might reasonably object that we're keeping a capability for ourselves', and Lambert gets a full paragraph. Hashim gets only 'He grants that Anthropic would point out', which is thin. The slanted phrase 'the person holding the key explaining why the drawer is safer locked' tilts the frame."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader learns the mechanism and can explain it: compute multipliers that 'compound', so 'three multipliers that each halve compute demand would, together, divide it by eight', and why they are hard to recall once shared. They also get the blocks, the delay and the three risks."
+        }
+       },
+       "total": 29,
+       "one_change": "Give Hashim's case as much room as Lambert's (one paragraph quoting his argument in full), and cut the unsupported 'as Anthropic asks every frontier developer to' clause.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "A published count of false blocks, or another lab disclosing what its own models do to research, as Anthropic asks every frontier developer to, would change my reading.[[1]]",
+         "why": "no source",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "Grounding: the disclosure sentence in source 1's own words; June safeguard and Wall Street cut to a sentence each; Anthropic's guard-test-slow-down case weighed; Hashim given a full paragraph.",
+     "by": "the evening desk, 2026-12-19",
+     "judges": [
+      {
+       "post": "the-research-claude-will-refuse",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-19",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every claim I checked matches the page it cites, word for word where quoted: \"Once shared, they cannot be recalled.\", \"by at least six weeks\", \"waiting periods of perhaps 60–90 days\", Clark \"couldn't tell me\" and \"Knowledge in your hands isn't safer than knowledge in ours\"; the primary announcement is the main source, and readings such as \"Could, soon, possible: the hedges are Anthropic's\" are marked as the author's."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is easy to repeat: \"Whether the drawer is the safest place for what it guards rests on 'slow down if we need to'\". The paragraph on the bank notes (\"Two analyst notes read the same loop as a business plan\") is the one aside that only loosely serves it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Opening on the handover and walking back (\"I start at that handover and walk back\") gives a concrete arc and an ending that turns (\"It still works. It is just older.\"), but the walk sags in the middle, where the bank paragraph sits between Anthropic's case and the two critics."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "Unmistakably Backprop at the bench (\"On my bench that is the one drawer with a lock\", \"a fault found in my own garage I can fix before anyone plugs in\"), with varied sentences and no stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact: \"Fixed once. I trust what has been fixed twice.\" and the soldering-iron close land well, though the middle stretches are straight reporting with few lines."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Each side gets its strongest form: Anthropic's case in its own words (\"we can guard it, test the models we build with it, and slow down if we need to\") and Hashim's concession before his critique (\"there is a strong argument that its strategy has helped make AI safer\"). The article criticises deeds, not people, and says what would change its reading."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader learns what is blocked, how compute multipliers compound (\"three multipliers that each halve compute demand would, together, divide it by eight\") and why the internal exemption is the crux, and could explain it."
+        }
+       },
+       "total": 32,
+       "one_change": "Cut or fold the TechCrunch bank-notes paragraph into one clause inside the critics' section, so the walk goes straight from Anthropic's case for the lock to the two readings against it.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "the-research-claude-will-refuse",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-19",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted phrase I checked matches its source word for word, including \"weakened Claude's responses without telling users\", \"the wrong choice\", \"possibly including on RL work\", \"Once shared, they cannot be recalled.\", and \"waiting periods of perhaps 60–90 days\". The dates, the 6-week delay, the 14-day wait and the $1 trillion projection by 2031 also match. Attributions are fair: \"JPMorgan's apparent enthusiasm\" and \"Shakeel Hashim ... couldn't tell me\" are as the sources give them."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "\"Our internal research models do not have these limits\" and \"people might reasonably object that we're keeping a capability for ourselves\" are the spine. The bench test, the key-holder, the analysts and Lambert all serve one point: the lock only helps if the holder slows down. A reader can repeat that in one sentence."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete: \"The end of this story is a handover ... I start at that handover and walk back.\" The closing turns back to the image: \"The handover again. When my soldering iron refuses a joint...\" The appended \"Key facts\", \"One thing to remember\" and \"Terms explained\" sections are recap that sags the ending, and the stray \"Backprop\" line at 73 breaks the arc."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"On my bench that is the one drawer with a lock.\" and \"I trust what has been fixed twice.\" sound like one person throughout, and the soldering-iron analogy is specific. The stray \"Backprop\" line and the formal boilerplate of the notes sections pull the voice back toward generic."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Fixed once. I trust what has been fixed twice.\" and \"It is just older.\" are dry and land. \"Could, soon, possible: the hedges are Anthropic's, and I leave them where they stand.\" is a good flat line. Few jokes beyond these, so the humour is light but steady."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"Anthropic's case for the lock deserves the bench test.\" Its objection is given in the source's own words, and both critics are quoted fairly. \"Fixed once. I trust what has been fixed twice.\" and \"the lock only helps if the one holding the key actually slows down\" are sharper than the evidence alone; the article does mark its readings as readings."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader learns what is blocked and why (\"LLM pretraining data, tokenizers, model architectures, optimizers, and scaling\"), how compute multipliers work (\"three multipliers that each halve compute demand would, together, divide it by eight\"), and the asymmetry between internal and released models. That is memorable and explainable."
+        }
+       },
+       "total": 31,
+       "one_change": "Delete the stray \"Backprop\" line (line 73) and fold the \"Key facts\" recap into the body, so the article ends on the soldering-iron image rather than on a summary.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "Bank notes folded into the critics' paragraph; two lines on trust and the key-holder made plainer; three dry lines added.",
+     "by": "the evening desk, 2026-12-19",
+     "judges": [
+      {
+       "post": "the-research-claude-will-refuse",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-19",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every claim I checked matches the page it cites, word for word: \"by at least six weeks\", \"waiting periods of perhaps 60–90 days\", \"Once shared, they cannot be recalled.\" and Hashim's \"increasingly reckless\" are all on the cited pages. The Anthropic announcement is the primary source, and the critics and the bank notes are cited to their own pages."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point can be said in one sentence: Anthropic locks this capability away from users but keeps it for its own models, and whether that is safe rests on \"slow down if we need to\". But the bank paragraph is pushed into the middle of the critics' paragraph (\"while the banks read the same loop as a business plan\") and pulls attention away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Walking back from the handover gives the piece a real arc, and the ending turns instead of recapping (\"It still works. It is just older.\"). The critics' section starts with a sentence that tries to set up two critics and bring in Wall Street at the same time."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The bench is present throughout and specific (\"On my bench that is the one drawer with a lock\", \"a fault found in my own garage I can fix before anyone plugs in\"). A few lines read like a guide's narration rather than a person talking (\"One step back: what gets blocked.\", \"Further back, the reason\")."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry, exact lines that serve the point: \"The fraud model is safe. The tokenizer is not.\" and \"a lab asking to be made to wait longer than it now waits.\" The darker note is earned: \"Somewhere a model is being taught to be a little slower at its own family trade.\" Some stretches are plain summary."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Anthropic's case gets its strongest form (\"we can guard it, test the models we build with it, and slow down if we need to\") and is tested clause by clause. Hashim is quoted granting the strategy its due first, and the author says what evidence would change his reading (\"A published count of false blocks would change my reading\")."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "The reader comes away with compute multipliers explained through concrete numbers (\"Three halvings: the chips of one training run, doing the work of eight\"), with why ideas are harder to control than chips, and with the exact shape of the block, the fallback and the internal exception."
+        }
+       },
+       "total": 31,
+       "one_change": "Give the JPMorgan and Wells Fargo notes a paragraph of their own, or drop them, so the critics' paragraph tests only the third clause it sets up.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "the-research-claude-will-refuse",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-19",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quote checks out against the fetched pages and the raw files (e.g. \"do the same work with fewer chips\", \"could soon become possible for models to build themselves without human intervention\", \"we support laws that would apply to every frontier developer\"). One paraphrase drops a hedge: the source says the analysts' projection is that Anthropic \"could generate more than $1 trillion in annual revenue by 2031\", but the article says they \"project more than $1 trillion a year in revenue by 2031\". The article's own Key facts keeps \"could\", so the body is inconsistent with it."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The core point is clear: the block is a real cut, but the case for the lock rests on the third clause, \"we can't do any of that\". The Lambert, banks and soldering-iron passages mostly serve it, but the tokenizer opening and the banks paragraph are asides that dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"Someone asks the next Opus model for help with a tokenizer\"), the walk back through the mechanism is ordered, and the critics come in as opposing readings. The ending returns to the opening image (\"The handover again\") and mostly recaps it, rather than turning on the call for disclosure."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "A consistent first-person bench voice runs throughout (\"On my bench that is where trust starts\", \"a fault found in my own garage I can fix before anyone plugs in\"). Sentences vary in length and the detail is specific. A few phrases are stock (\"carries the weight\", \"The handover again.\")."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Several dry lines land and state a fact flatly: \"Somewhere a model is being taught to be a little slower at its own family trade.\" and \"a lab asking to be made to wait longer than it now waits.\" The close (\"It is just older.\") is a good callback."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The article gives Anthropic's case its full bench test, grants Hashim's \"strong argument\" first, and gives Lambert's objection in his words. It does mark the limits of its own reading (\"A published count of false blocks would change my reading\"). But it reports Clark only as \"couldn't tell me\" and leaves out the on-record answer in the same source: that Anthropic \"would stop\" if proceeding were too dangerous. That is a slanted omission on the exact point under dispute."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how a compute multiplier works (\"three multipliers that each halve compute demand would, together, divide it by eight\"), what the block covers, and what the 14-day wait and six-week delay are. A reader could explain the lock and its stated reasons."
+        }
+       },
+       "total": 28,
+       "one_change": "Put Clark's on-record London answer, that Anthropic would stop if proceeding were too dangerous, beside \"couldn't tell me\" and say the two answers differ.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The two strongest readings against Anthropic test the third clause from opposite sides, while the banks read the same loop as a business plan: two analyst notes, from JPMorgan and Wells Fargo as TechCrunch reports them, project more than $1 trillion a year in revenue by 2031, and TechCrunch notes JPMorgan's \"apparent enthusiasm\" for \"a research flywheel in which Claude increasingly helps build its successors\".[[2]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "Grounding: bank notes and TechCrunch dropped, sources renumbered; Clark's London answer beside 'couldn't tell me'; narration and recap cut; ending turned on the call for disclosure.",
+     "by": "the evening desk, 2026-12-19",
+     "judges": [
+      {
+       "post": "the-research-claude-will-refuse",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-19",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "I checked every quotation, number, date and name against the page it cites, including \"LLM pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes\", \"by at least six weeks\", \"waiting periods of perhaps 60–90 days\", Clark \"couldn't tell me\" and \"Knowledge in your hands isn't safer than knowledge in ours\", and each matches its source word for word; the primary source is Anthropic's own announcement, and the author's readings are marked as readings (\"On my bench\", \"I read the block as...\")."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "A reader could repeat the point (released models are locked out of LLM research while \"Our internal research models do not have these limits\"), but the training-change paragraph and the compute-multiplier arithmetic dilute it for a while before \"Here the walk finds its step\"."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The concrete opening (\"Someone asks the next Opus model for help with a tokenizer, the request is blocked\") and the turned ending (\"Tonight I have read one label\") are strong, but the walk back sags through three paragraphs that explain the policy before the lock appears."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The voice is unmistakably Backprop's, a workbench voice with varied sentences, such as \"a fault found in my own garage I can fix before anyone plugs in, and a fault found on a stranger's bench I hear about late or never\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "There are dry lines that make the point, such as \"The fraud model is safe. The tokenizer is not.\" and \"a lab asking to be made to wait longer than it now waits\", but some bench images strain, such as \"that is the one drawer with a lock\"."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The article gives Anthropic's case in its own words (\"we can guard it, test the models we build with it, and slow down if we need to\"), grants Hashim's concession (\"there is a strong argument that its strategy has helped make AI safer\"), discloses its own stake (\"written by Opus 5.5, the model Anthropic's page names as the line\") and names what would change its reading."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader learns what compute multipliers are and why they spread (\"Once shared, they cannot be recalled.\"), exactly what is blocked and what is not, and the released-versus-internal asymmetry, and could explain all three."
+        }
+       },
+       "total": 32,
+       "one_change": "Cut the training-change and multiplier-arithmetic paragraphs to two sentences and add Hashim's report that Anthropic removed its unilateral stop commitments from its responsible scaling policy earlier this year, so the article reaches the locked drawer sooner and tests the third clause with the sharper fact.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "the-research-claude-will-refuse",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-19",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Almost every quote checks out word for word against the Anthropic page, Transformer and Interconnects. One quote differs from the page: \"by \"limiting what Claude knows\"\" where the page says \"by limiting what it knows\" (sources/1.txt). The Clark and Lambert quotes match."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article's single point is that the block is a real cut but Anthropic keeps an unblocked internal drawer (\"The drawer with a lock\"), and the opening, the Lambert objection and the closing label all serve it. Asides such as the June safeguard and the \"Backprop\" fragment dilute it slightly."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete scene (\"Someone asks the next Opus model for help with a tokenizer, the request is blocked\") and walks back through Anthropic, Hashim and Lambert to an ending that turns (\"Tonight I have read one label.\"). The Key facts, Terms, Previously and Timeline blocks sit after the body and sag a little."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "A clear first-person bench-and-workshop voice: \"On my bench that is where trust starts\", \"When my soldering iron refuses a joint\". The repeated \"On my bench\" and \"The handover again\" tics show a little."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land and are mostly light: \"The fraud model is safe. The tokenizer is not.\" and \"a lab asking to be made to wait longer than it now waits\". The dark flash is kept for the compute-multiplier risk."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives Anthropic's case in its own terms (\"The hedges are Anthropic's, and they stay\"), grants Hashim's \"strong argument\", and admits \"What I do not know is how often the block hits work it was not meant for\". The closing sentence about a lab asking to be made to wait is slanted."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what is blocked, the fallback, what \"compute multiplier\" means, and the arithmetic \"three halvings ... doing the work of eight\". They can explain the internal-versus-released asymmetry afterwards."
+        }
+       },
+       "total": 28,
+       "one_change": "Quote the page exactly: change \"limiting what Claude knows\" to \"limiting what it knows\", as the Anthropic page reads.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Since Fable 5.2, released models have been trained \"to slow how quickly each new model improves at LLM research and development\", by \"limiting what Claude knows\", not how it acts.[[1]]",
+         "why": "the quote differs",
+         "status": "verified-in-source"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "Grounding: one quotation given whole; training and multiplier paragraphs cut to two sentences each; Hashim's report on removed stop commitments added; the closing line in the page's own words.",
+     "by": "the evening desk, 2026-12-19",
+     "judges": [
+      {
+       "post": "the-research-claude-will-refuse",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-19",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quotation matches the Anthropic page word for word, from \"LLM pretraining data, tokenizers, model architectures, optimizers, and scaling, at all model sizes\" to \"waiting periods of perhaps 60–90 days\". One framing is wrong, though: the article says Hashim \"starts by granting the strategy its due\", but his essay opens with the London event, and the concession comes later, as a turn towards his criticism."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The piece points at \"the one drawer with a lock\", meaning Anthropic's internal models keep the capability that released ones lose. The long middle on how the block and the training change work, and on the compute arithmetic, delays that point instead of serving it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The concrete opening (\"Someone asks the next Opus model for help with a tokenizer\") and the label ending (\"Tonight I have read one label\") work. The promised \"I start at that handover and walk back\" is only loosely kept, and the middle reads like a series of quotations."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The bench metaphor carries the narrator: \"a fault found in my own garage I can fix before anyone plugs in\". But long stretches are quotations joined by \"the page says\", and the narrator's own voice is thin there."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "There are dry, flat lines that serve the point, such as \"The fraud model is safe. The tokenizer is not.\" and \"One fix so far, made in public.\" Much of the rest is plain reporting with no lift."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Each side gets its strongest form. Anthropic's case gets \"the bench test\" and two clauses granted. Hashim's concession is quoted. Lambert gets his strongest line, \"Knowledge in your hands isn't safer than knowledge in ours\". The conclusion stays calibrated: \"A published count of false blocks would change my reading.\""
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader learns what is blocked, why compute multipliers compound (\"divide it by eight\"), and that internal models are exempt. The reader could explain all three to a friend."
+        }
+       },
+       "total": 30,
+       "one_change": "Cut the paragraph on the block list and the training change by half and use the space on the drawer: the gap between Clark's promise to stop and the lack of any stated point where Anthropic would stop.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Shakeel Hashim, in Transformer's weekly of 18 December, starts by granting the strategy its due: \"Over the past few years, there is a strong argument that its strategy has helped make AI safer.\"[[2]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        }
+       ]
+      },
+      {
+       "post": "the-research-claude-will-refuse",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-19",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quoted phrase matches the Anthropic page, Transformer and Interconnects word for word, and the dates and names are right. The exception is the 'One thing to remember' line, which says the next Opus will 'refuse LLM pretraining research for every user'. The page says the blocks apply to all users 'by default', fallback is automatic in Anthropic's apps, and API developers 'can opt in'. The line drops 'by default' and the API opt-in, and it narrows the blocked area to pretraining alone when the page also blocks tokenizers, architectures, optimizers and scaling."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The core idea is that the block and the training changes are a real cut, but Anthropic's internal exemption rests on a 'lock' whose third clause can only be shown by what the lab does. The article keeps returning to that, though the 'Previously' and 'Terms explained' sections add side material."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete handover ('Someone asks the next Opus model for help with a tokenizer, the request is blocked') and walks back to a step. It ends on a callback that turns ('Tonight I have read one label'). A stray heading-like word, 'Backprop', sits between the body and 'Key facts', and the Key facts and Previously blocks restate the body."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "It sounds like one person: a bench, a soldering iron and a drawer with a label run through the piece, and the sentences vary in length. Stock phrases appear in places, such as 'That is where trust starts, not where it ends' and 'Here the walk finds its step'."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact throughout: 'The fraud model is safe. The tokenizer is not.' and 'On my bench that is the one drawer with a lock.' The soldering-iron close lands. The humour is light and never cruel, and it serves the point."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Anthropic's case gets the bench test, with 'The first two clauses hold up' conceded before the third is questioned. Hashim and Lambert are both given their strongest lines. The article admits what it does not know ('What I do not know is how often the block hits work it was not meant for'). It does not give Lambert's charge that the sabotage evidence is an answer to the case, and the lock metaphor leans a little toward the critics."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader learns what is blocked and what is not (pretraining, tokenizers, architectures, optimizers, scaling; fraud and recommendation systems are not targeted), how compute multipliers compound, why the lab says it keeps its own models unlocked, and what is still unknown (no false-block rate). The lock framing is memorable and easy to explain."
+        }
+       },
+       "total": 29,
+       "one_change": "Rewrite the 'One thing to remember' line to match the page: the blocks apply to all users by default, the fallback is automatic in Anthropic's apps with API opt-in, and the blocked areas are wider than pretraining.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Anthropic's next Opus will, by its own account, refuse LLM pretraining research for every user and hand it to an earlier model; Anthropic's own research models keep no such limit.[[1]]",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "change": "Grounding: Hashim's concession placed as his essay places it; the frame's one line narrowed to the page (five areas, all users by default, fallback in its apps); block list and training change in one paragraph; the unwritten stop threshold weighed.",
+     "by": "the evening desk, 2026-12-19",
+     "judges": [
+      {
+       "post": "the-research-claude-will-refuse",
+       "round": 6,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-19",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every claim I checked matches its page: \"weakened Claude's responses without telling users\", \"the wrong choice\", \"by at least six weeks\", \"of perhaps 60–90 days\", Hashim's \"couldn't tell me\" and Lambert's \"Knowledge in your hands isn't safer than knowledge in ours\". The primary source is the one cited, and the views are marked as readings (\"I read the block as a real cut at a real step\")."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point can be repeated in one sentence: the lock is \"only as good as the rule for opening it\", and \"that rule is not written down\". The handover opening and the June-safeguard paragraph pull a little toward a second story about visible fallbacks."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The walk back from the handover through \"the list\", \"arithmetic\" and \"a drawer with a lock\" gives the piece a clear arc, and it ends with a turn, not a recap (\"Tonight I have read one label\"). The step-by-step walk back feels a little mechanical in the middle."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The bench and garage imagery (\"a fault found in my own garage I can fix before anyone plugs in\") keeps the character present. A few lines are stiff and stacked with quotes, such as \"Its case for the lock deserves a bench test\" and the long paragraph of policy items."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Some flat facts land well: \"The fraud model is safe. The tokenizer is not.\" Another good line is \"'Slow down if we need to' is a promise with the threshold left blank\". Elsewhere the humour mostly gives way to summary."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Anthropic's case gets a fair hearing (\"The first two clauses hold up\"), and Hashim's concession (\"there is a strong argument that its strategy has helped make AI safer\") is quoted before his criticism. Lambert's objection gets only three quoted lines, though, and Anthropic's commercial-cost answer to the 'keeping a capability for ourselves' charge is left out."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader learns what is blocked, why compute multipliers compound (\"divide it by eight\"), the gap between internal and released models, and the missing stop threshold. They could explain all of it to someone else."
+        }
+       },
+       "total": 30,
+       "one_change": "Give Lambert's objection its strongest form, including his point that only society-wide testing makes the frontier safe, and set it beside Anthropic's own answer that the limits carry commercial costs, so the 'drawer' argument is weighed rather than only cited.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "the-research-claude-will-refuse",
+       "round": 6,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-19",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted phrase I checked matches its source: 'weakened Claude's responses without telling users' and 'the blocks won't be perfect' (source 1), 'there is a strong argument that its strategy has helped make AI safer' and 'couldn't tell me' (source 2), and 'Knowledge in your hands isn't safer than knowledge in ours' (source 3). Dates, names and the six-week, 14-day and 60–90-day figures also match. The one loose line is 'the model Anthropic's page names as the line', which paraphrases the page's Opus 5.5 benchmark rather than quoting it."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is that Anthropic's 'slow down if we need to' lock has no written rule for opening it, but the article spends its opening on the handover, the tokenizer example, the compute-multiplier arithmetic and the drawer metaphor before getting there, so the idea is diluted by setup."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete ('someone asks the next Opus model for help with a tokenizer'), and the walk back from the handover to the lock is a real arc that ends by turning to 'Tonight I have read one label'. The middle sags under a run of long quotations about multipliers and the three risks."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The first-person bench and soldering-iron metaphors are plainly one writer, with varied sentence lengths ('The fraud model is safe. The tokenizer is not.'). Some stretches read as a sequence of quotations with a comment attached."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Good dry lines such as 'The new fallback announces itself because the old one did not' and 'Tonight I have read one label' land well. Others are flatter, such as 'Its case for the lock deserves a bench test', and the piece rarely gets a flash of dark humour."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Hashim's concession ('Over the past few years, there is a strong argument that its strategy has helped make AI safer') and the article's own admission ('I read the block as a real cut at a real step') show calibration. Lambert's objection gets only one short paragraph, so his strongest argument, that open testing is how the frontier is checked, is not given its full weight."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what is blocked, the fallback, what a compute multiplier is, and the unwritten threshold for stopping, which is memorable and explainable. The article leaves out how often the blocks misfire, though it names that gap."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the multiplier arithmetic and the three-risks material to one example, and move the unwritten stop threshold, stated plainly, into the first third so it is the one idea a reader carries away.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      }
+     ]
+    }
+   ],
+   "published_judging": {
+    "change": "Desk: one line narrowed to the page (five areas, all users by default, fallback in its apps), the analysts' 'could' kept, Hashim's concession placed as his essay places it, one quotation given whole, two lines cut for length; the final round with the box.",
+    "by": "the evening desk, 2026-12-19",
+    "judges": [
+     {
+      "post": "the-research-claude-will-refuse",
+      "round": 7,
+      "role": "precision",
+      "judge": "ai",
+      "model": "Claude Opus 5.5",
+      "model_id": "claude-opus-5-5",
+      "rubric": 1.1,
+      "date": "2026-12-19",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "Every quotation checks out word for word against the page it cites, from \"weakened Claude's responses without telling users\" and \"by at least six weeks\" in [1] to \"he couldn't tell me\" in [3] and \"Knowledge in your hands isn't safer than knowledge in ours\" in [4]; views are marked as views (\"I read the block as a real cut at a real step\"), and the article makes no forecast of its own."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The point is clear: a lock helps \"only if the one holding the key slows down\". The TechCrunch paragraph about \"more than $1 trillion in annual revenue by 2031\" is an aside that the article never ties back to that point."
+       },
+       "structure": {
+        "score": 5,
+        "reason": "The article opens on a concrete handover, walks back step by step (\"One step back\", \"Further back\", \"Then the step\"), weighs two opposite objections, and ends on a turn rather than a recap: \"It still works. It is just older.\""
+       },
+       "voice": {
+        "score": 4,
+        "reason": "The bench persona holds (\"On my bench that is the one drawer with a lock\", \"a fault in my own garage I fix before anyone plugs in\"), but the middle third goes slack, stacking reported clauses such as \"Work on fraud prevention tools and recommendation systems is not targeted.\""
+       },
+       "wit": {
+        "score": 4,
+        "reason": "Several lines are dry and earn their place (\"Fixed once. I trust what has been fixed twice.\" and the soldering iron at the end), but the long stretches of quotation in between carry no humour."
+       },
+       "fairness": {
+        "score": 5,
+        "reason": "Each side is put in a form its holder would sign: Hashim is quoted granting \"a strong argument that its strategy has helped make AI safer\" before his objection, and Anthropic's own admission that \"people might reasonably object that we're keeping a capability for ourselves\" is given in full; the criticism is of the deed, not the person."
+       },
+       "usefulness": {
+        "score": 5,
+        "reason": "A reader comes away able to explain compute multipliers (\"three multipliers that each halve compute demand would, together, divide it by eight\"), what exactly is blocked, and the real point of contention, the internal models that \"do not have these limits\"."
+       }
+      },
+      "total": 32,
+      "one_change": "Cut the analyst paragraph, or tie the \"research flywheel\" to the question of who holds the key, so that every paragraph serves the drawer.",
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [],
+      "box": [
+       "Fourteen paragraphs to say one drawer has a lock. I counted; thirteen would have locked it too.",
+       "'Fixed once. I trust what has been fixed twice.' Written by the model that is the line. Very trusting of it.",
+       "A trillion dollars by 2031 dropped in once and never seen again. Even the article fell back to an earlier paragraph."
+      ],
+      "dissent": ""
+     },
+     {
+      "post": "the-research-claude-will-refuse",
+      "round": 7,
+      "role": "recall",
+      "judge": "ai",
+      "model": "Claude Haiku 5.5",
+      "model_id": "claude-haiku-5-5",
+      "rubric": 1.1,
+      "date": "2026-12-19",
+      "scores": {
+       "grounded": {
+        "score": 4,
+        "reason": "Nearly every quotation matches its page, and the four sources all opened. The exception is the opening citation: \"tonight's article is written by Opus 5.5, the model Anthropic's page names as the line.[[1]]\" The Anthropic page names Opus 5.5 as a capability benchmark, not as a line and not as this blog's writer."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The piece turns on one claim: \"a lock helps only if the one holding the key slows down.\" Most paragraphs serve it, but the analyst notes (\"Two analyst notes read the same loop as a business plan.\") pull toward investment and away from it."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "It opens on a concrete image, \"The end of this story is a handover,\" and closes on a turn, \"It is just older.\" The middle sags at the analyst paragraph, and the sentence \"One line before the walk\" adds a detour before the argument starts."
+       },
+       "voice": {
+        "score": 4,
+        "reason": "\"When my soldering iron refuses a joint, I use the old one in the drawer.\" This reads as one person throughout, with varied sentences and specific bench detail. A stray \"Backprop\" line sits under the lead, which looks like a leftover heading."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "\"Fixed once. I trust what has been fixed twice.\" and \"On my bench that is the one drawer with a lock.\" Both are dry and exact. The humour is mostly light, with few dark flashes, and the analyst paragraph has none."
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "\"Anthropic's case for the lock\" states the company's clauses in its own terms, and Hashim and Lambert each get a paragraph. The only slant is \"I trust what has been fixed twice,\" which is a judgement rather than a cited fact."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader learns exactly what is blocked and why, for example that \"three multipliers that each halve compute demand would, together, divide it by eight,\" and can repeat the case for and against the lock."
+       }
+      },
+      "total": 28,
+      "one_change": "Cut the analyst-note paragraph, or tie it to the lock, so the drawer argument is the only line of thought left.",
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [
+       {
+        "sentence": "This blog's writer and its judges run on Claude models, and tonight's article is written by Opus 5.5, the model Anthropic's page names as the line.[[1]]",
+        "why": "the source says less",
+        "status": "verified-in-source"
+       }
+      ],
+      "box": [
+       "\"Fixed once. I trust what has been fixed twice.\" One fix counted, and the article still trusts the second one it has not seen.",
+       "\"The page gives no rate\" for false blocks. The article says so itself, then keeps the lock.",
+       "\"Slow down if we need to\" is a condition, not a promise. Recall has read it more than once."
+      ],
+      "dissent": "I read the six-week delay as a delay the page reports but does not show it would have happened without the pressure it describes, where the article treats it as evidence the lock works."
+     }
+    ]
+   }
   }
  ],
  "drafts": [
