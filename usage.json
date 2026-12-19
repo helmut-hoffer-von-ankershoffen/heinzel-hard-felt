@@ -2562,6 +2562,22 @@
   },
   {
    "date": "2026-12-13",
+   "run": "series-desk",
+   "article": null,
+   "recorded": true,
+   "phases": [
+    {
+     "phase": "publishing",
+     "model": "claude-sonnet-5-5",
+     "input_tokens": 26,
+     "output_tokens": 4342,
+     "cache_read_tokens": 1345012,
+     "cache_write_tokens": 98000
+    }
+   ]
+  },
+  {
+   "date": "2026-12-13",
    "run": "watchdog",
    "article": null,
    "recorded": true,

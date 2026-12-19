@@ -3289,6 +3289,25 @@
    ]
   },
   {
+   "id": "four-states-sue-ai-labs-over-high-risk-ai",
+   "date": "2026-12-16",
+   "headline": "Four state attorneys general sue OpenAI, Anthropic, Google, Meta, SpaceX and four Chinese firms over high-risk AI",
+   "text": "The attorneys general of four states filed suit in a federal court in Rhode Island against nine AI developers, American and Chinese, asking the court to require independent safety review and monitoring before they release models the states consider high-risk. The claims are allegations in a complaint, not findings.",
+   "tags": [
+    "law-and-policy"
+   ],
+   "sources": [
+    {
+     "title": "Four states sue AI companies to require safety measures before release of high-risk models, Scripps News",
+     "url": "https://www.scrippsnews.com/science-and-tech/artificial-intelligence/four-states-sue-ai-companies-to-require-safety-measures-before-release-of-high-risk-models"
+    },
+    {
+     "title": "Anthropic wants to pace AI development. Wall Street is betting on acceleration., TechCrunch",
+     "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/"
+    }
+   ]
+  },
+  {
    "id": "ftc-google-gemini-coppa-settlement",
    "date": "2026-12-16",
    "headline": "Google settles FTC charges over Gemini for children under 13 for a record $1 billion",
@@ -3366,6 +3385,56 @@
    ]
   },
   {
+   "id": "anthropic-blocks-pretraining-research-in-next-opus",
+   "date": "2026-12-18",
+   "headline": "Anthropic says its next Opus model will block research on LLM pretraining",
+   "text": "Anthropic announced that its next Opus model will refuse research on how language models are pretrained, with the refused work falling back to an earlier model. It said released models have been trained since Claude Fable 5.2 to improve more slowly at such research, and that its next major pretraining run is delayed by at least six weeks.",
+   "tags": [
+    "safety",
+    "open-source"
+   ],
+   "sources": [
+    {
+     "title": "Expanding our safeguards on AI research, Anthropic",
+     "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+    },
+    {
+     "title": "Anthropic wants to pace AI development. Wall Street is betting on acceleration., TechCrunch",
+     "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/"
+    }
+   ]
+  },
+  {
+   "id": "epoch-finds-signs-of-distillation",
+   "date": "2026-12-18",
+   "headline": "Epoch AI finds that Kimi K3 and GLM-5.3 write unusually like Claude Fable 5; it says similarity does not prove distillation",
+   "text": "Epoch AI compared how 131 models write and found that two Chinese models, Kimi K3 and GLM-5.3, resemble Claude Fable 5 more than other models do. Epoch says plainly that similarity does not prove distillation: the method cannot show that one model was trained on another or how much capability was transferred.",
+   "tags": [
+    "frontier-models"
+   ],
+   "sources": [
+    {
+     "title": "Evidence of distillation, Epoch AI",
+     "url": "https://epoch.ai/publications/evidence-of-distillation"
+    }
+   ]
+  },
+  {
+   "id": "google-research-ai-proved-math-results",
+   "date": "2026-12-18",
+   "headline": "Google Research reports research-level mathematical results from Cogentic, a multi-agent system built with Gemini 4 models",
+   "text": "Google Research published a list of improved bounds in number theory, game theory, learning theory and complexity that it says Cogentic, a multi-agent system built with its Gemini 4 models, discovered and formalized. The claims are Google's own, and no outside check of them was found in the sources opened.",
+   "tags": [
+    "breakthroughs"
+   ],
+   "sources": [
+    {
+     "title": "Mathematical proof discovery with Gemini, Google Research",
+     "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/"
+    }
+   ]
+  },
+  {
    "id": "openai-oversight-of-agent-research",
    "date": "2026-12-18",
    "headline": "OpenAI measures how well its researchers follow what Codex decides for them",
@@ -3378,6 +3447,25 @@
     {
      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research, OpenAI",
      "url": "https://openai.com/index/human-oversight-of-ai-research"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-releases-rattle-research-preview",
+   "date": "2026-12-19",
+   "headline": "Anthropic releases Rattle, a language for end-to-end verified software, as an unmaintained research preview",
+   "text": "Anthropic put Rattle on GitHub, a Rust-like language in which programs carry proofs of their correctness down to the machine code. It is a research preview: not maintained, not security audited, with known holes.",
+   "tags": [
+    "open-source"
+   ],
+   "sources": [
+    {
+     "title": "anthropics/rattle",
+     "url": "https://github.com/anthropics/rattle"
+    },
+    {
+     "title": "Anthropic built Rattle, a Rust-inspired language that formally verifies code down to machine level, The Decoder",
+     "url": "https://the-decoder.com/anthropic-built-rattle-a-rust-inspired-language-that-formally-verifies-code-down-to-machine-level/"
     }
    ]
   }

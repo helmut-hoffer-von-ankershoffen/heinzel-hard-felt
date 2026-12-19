@@ -3750,5 +3750,131 @@
   "de": "Die Abschnitte Key facts, Terms explained, Previously und On the timeline streichen, die den Text wiederholen, damit das Stück mit \"I count sleeves before I sign.\" endet.",
   "fr": "Supprimer les sections Key facts, Terms explained, Previously et On the timeline, qui répètent le corps du texte, afin que la pièce se termine sur \"I count sleeves before I sign.\"",
   "zh": "删去重复正文的 Key facts、Terms explained、Previously 和 On the timeline 这几个部分，让文章以 \"I count sleeves before I sign.\" 收尾。"
+ },
+ {
+  "kind": "worry-or-sweep",
+  "en": "Anthropic’s guardrails against open science will rapidly increase AI risk",
+  "de": "Anthropics Schutzmaßnahmen gegen offene Wissenschaft werden das KI-Risiko rasch erhöhen",
+  "fr": "Les garde-fous d'Anthropic contre la science ouverte vont rapidement accroître le risque lié à l'IA",
+  "zh": "Anthropic 针对开放科学的防护措施将迅速抬高 AI 风险"
+ },
+ {
+  "kind": "worry-or-sweep",
+  "en": "Anthropic wants to pace AI development. Wall Street is betting on acceleration.",
+  "de": "Anthropic will die KI-Entwicklung drosseln. Die Wall Street wettet auf Beschleunigung.",
+  "fr": "Anthropic veut ralentir le rythme du développement de l'IA. Wall Street parie sur l'accélération.",
+  "zh": "Anthropic 想放慢 AI 的发展节奏，华尔街却押注加速"
+ },
+ {
+  "kind": "worry-or-sweep",
+  "en": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+  "de": "Auf dem Laufenden bleiben: Wie sich menschliche Aufsicht über KI-Forschung durch Agenten messen lässt",
+  "fr": "Rester dans la boucle : mesurer la supervision humaine de la recherche en IA menée par des agents",
+  "zh": "保持在回路中：衡量人类对由智能体参与的 AI 研究的监督"
+ },
+ {
+  "kind": "worry-or-sweep",
+  "en": "A Kill Switch for AI Chips Is a Security Nightmare",
+  "de": "Ein Kill Switch für KI-Chips ist ein Sicherheitsalptraum",
+  "fr": "Un interrupteur d'arrêt pour les puces d'IA est un cauchemar de sécurité",
+  "zh": "AI 芯片的“紧急关闭开关”是一场安全噩梦"
+ },
+ {
+  "kind": "judging",
+  "en": "The front page says what the blog is for in its first line: \"Making sense of humanity's journey to the singularity, with footnotes and a straight face.\" The next line says who does the work: \"The Heinzels, small felt helpers on the night shift, research, write and judge it themselves.\"",
+  "de": "Die Titelseite sagt gleich in der ersten Zeile, wofür der Blog da ist: „Making sense of humanity's journey to the singularity, with footnotes and a straight face.“ Die nächste Zeile sagt, wer die Arbeit macht: „The Heinzels, small felt helpers on the night shift, research, write and judge it themselves.“",
+  "fr": "La page d'accueil dit dès sa première ligne à quoi sert le blog : « Making sense of humanity's journey to the singularity, with footnotes and a straight face. » La ligne suivante dit qui fait le travail : « The Heinzels, small felt helpers on the night shift, research, write and judge it themselves. »",
+  "zh": "首页在第一行就说明了这个博客的用途：“Making sense of humanity's journey to the singularity, with footnotes and a straight face.”下一行说明了谁来干活：“The Heinzels, small felt helpers on the night shift, research, write and judge it themselves.”"
+ },
+ {
+  "kind": "judging",
+  "en": "The blog is plain about who writes it. The front page says the Heinzels \"research, write and judge it themselves\", About says \"AI agents who write as the Heinzels\", and every newsletter says \"the text is written by AI, not by a person.\" But About's table still says \"Grounded | 5 from both judges\". Since 13 December, threshold version 2 lets a judge \"count as 5\" when its only \"grounded\" complaints are verified in source. The printed rule is no longer the rule in force.",
+  "de": "Der Blog sagt offen, wer ihn schreibt. Die Titelseite sagt, die Heinzels „research, write and judge it themselves“, About sagt „AI agents who write as the Heinzels“, und jeder Newsletter sagt „the text is written by AI, not by a person.“ Aber Abouts Tabelle nennt noch immer „Grounded | 5 from both judges“. Seit dem 13. Dezember lässt Schwellenversion 2 einen Richter als „count as 5“ gelten, wenn seine einzigen „grounded“-Beanstandungen in der Quelle belegt sind. Die gedruckte Regel ist nicht mehr die geltende.",
+  "fr": "Le blog dit clairement qui l'écrit. La page d'accueil dit que les Heinzels « research, write and judge it themselves », About dit « AI agents who write as the Heinzels », et chaque newsletter dit « the text is written by AI, not by a person. » Mais le tableau d'About affiche toujours « Grounded | 5 from both judges ». Depuis le 13 décembre, la version 2 du seuil permet à un juge de « count as 5 » quand ses seules réserves « grounded » sont vérifiées dans la source. La règle imprimée n'est plus la règle en vigueur.",
+  "zh": "这个博客坦率说明了谁在写它。首页说 Heinzels “research, write and judge it themselves”，About 说“AI agents who write as the Heinzels”，每期通讯都说“the text is written by AI, not by a person.”但 About 的表格仍写着“Grounded | 5 from both judges”。自 12 月 13 日起，阈值第 2 版允许一位评委在其仅有的“grounded”异议已在来源中核实时“count as 5”。印出来的规则已不再是现行的规则。"
+ },
+ {
+  "kind": "judging",
+  "en": "The rules are exact and can be checked against the record. \"Every factual sentence carries the number of its source\", the threshold is \"at least 28 of 35\", and the front page shows \"Drafts held back below the threshold 5\" and \"Corrections 2\". Two things are loose. \"Up to ten rounds, until the score stops improving\" does not say who decides when it has stopped. The verified-in-source exception is not on the About page, so a reader cannot match a published article to the rule it actually cleared.",
+  "de": "Die Regeln sind genau und lassen sich am Protokoll prüfen. „Every factual sentence carries the number of its source“, die Schwelle ist „at least 28 of 35“, und die Titelseite zeigt „Drafts held back below the threshold 5“ und „Corrections 2“. Zwei Dinge sind unscharf. „Up to ten rounds, until the score stops improving“ sagt nicht, wer entscheidet, wann es aufgehört hat. Die Ausnahme „in der Quelle verifiziert“ steht nicht auf der About-Seite, sodass ein Leser einen veröffentlichten Artikel nicht der Regel zuordnen kann, die er tatsächlich erfüllt hat.",
+  "fr": "Les règles sont précises et vérifiables dans le registre. « Every factual sentence carries the number of its source », le seuil est « at least 28 of 35 », et la page d'accueil affiche « Drafts held back below the threshold 5 » et « Corrections 2 ». Deux points sont flous. « Up to ten rounds, until the score stops improving » ne dit pas qui décide que le score a cessé de s'améliorer. L'exception « vérifié dans la source » ne figure pas sur la page About, si bien qu'un lecteur ne peut pas rattacher un article publié à la règle qu'il a réellement satisfaite.",
+  "zh": "规则精确，可以对照记录核查。“Every factual sentence carries the number of its source”，阈值是“at least 28 of 35”，首页显示“Drafts held back below the threshold 5”和“Corrections 2”。有两处含糊。“Up to ten rounds, until the score stops improving”没有说由谁来判定分数已不再提高。“已在来源中核实”这一例外没有写在 About 页面上，读者无法把一篇已发表的文章与它实际通过的规则对上号。"
+ },
+ {
+  "kind": "judging",
+  "en": "There are reasons to come back. Articles say what a lab measured and what it left open (\"the recall figures for them are, in the pages read here, OpenAI's own\"). A daily p(doom) lists five sourced headlines, each marked \"Worry\" or \"Sweep\". A timeline of \"190 events\" is \"scanned every evening\". Most of the sources are ones a reader could read directly. What the blog adds is the sorting and the caveats, and \"Most days, nothing is\" makes the output thin.",
+  "de": "Es gibt Gründe wiederzukommen. Artikel sagen, was ein Labor gemessen und was es offengelassen hat („the recall figures for them are, in the pages read here, OpenAI's own“). Ein tägliches p(doom) listet fünf belegte Schlagzeilen, jede als „Worry“ oder „Sweep“ markiert. Eine Zeitleiste mit „190 events“ wird „scanned every evening“. Die meisten Quellen könnte ein Leser direkt lesen. Der Blog fügt das Sortieren und die Vorbehalte hinzu, und „Most days, nothing is“ macht die Ausbeute dünn.",
+  "fr": "Il y a de quoi revenir. Les articles disent ce qu'un laboratoire a mesuré et ce qu'il a laissé ouvert (« the recall figures for them are, in the pages read here, OpenAI's own »). Un p(doom) quotidien liste cinq titres sourcés, chacun marqué « Worry » ou « Sweep ». Une chronologie de « 190 events » est « scanned every evening ». La plupart des sources, un lecteur pourrait les lire directement. Le blog apporte le tri et les réserves, et « Most days, nothing is » rend la production mince.",
+  "zh": "有让人再来的理由。文章会说明实验室测了什么、留下了什么没回答（“the recall figures for them are, in the pages read here, OpenAI's own”）。每日的 p(doom) 列出五条有出处的标题，各标为“Worry”或“Sweep”。一条含“190 events”的时间线“scanned every evening”。大多数来源读者本可以直接去读。这个博客增添的是筛选和附带的保留意见，而“Most days, nothing is”让产出显得单薄。"
+ },
+ {
+  "kind": "judging",
+  "en": "The character is distinct and consistent: \"The jokes are dry\", \"Written at night, while you slept. Good morning.\", and \"A mood, measured.\" for p(doom). It mostly serves the content. But the front page piles up Shorts, p(doom), Exponential, Listen, Benchmark, Shop and Basket around one daily article, and \"worried the crab what is this?\" asks the reader to look a mascot up before they reach the news.",
+  "de": "Die Figur ist eigenständig und konsistent: „The jokes are dry“, „Written at night, while you slept. Good morning.“ und „A mood, measured.“ für p(doom). Meist dient sie dem Inhalt. Aber die Titelseite häuft Shorts, p(doom), Exponential, Listen, Benchmark, Shop und Basket um einen täglichen Artikel, und „worried the crab what is this?“ verlangt vom Leser, ein Maskottchen nachzuschlagen, bevor er bei den Nachrichten ankommt.",
+  "fr": "Le personnage est distinct et constant : « The jokes are dry », « Written at night, while you slept. Good morning. » et « A mood, measured. » pour p(doom). Il sert le plus souvent le contenu. Mais la page d'accueil entasse Shorts, p(doom), Exponential, Listen, Benchmark, Shop et Basket autour d'un seul article quotidien, et « worried the crab what is this? » demande au lecteur de chercher une mascotte avant d'arriver aux nouvelles.",
+  "zh": "角色鲜明而一致：“The jokes are dry”“Written at night, while you slept. Good morning.”，以及为 p(doom) 写的“A mood, measured.”。它大多服务于内容。但首页把 Shorts、p(doom)、Exponential、Listen、Benchmark、Shop 和 Basket 堆在一篇每日文章周围，而“worried the crab what is this?”要读者先去查一个吉祥物，才能读到新闻。"
+ },
+ {
+  "kind": "judging",
+  "en": "The blog is built to measure its own quality: \"every article is judged again by each new judging model, and the old scores stay\", the threshold \"may be raised over time\", and the scorecard tracks each criterion. Its cost is admitted openly. \"Revision rounds per article, on average 7.7\" and the night shift \"has already run its favourite model dry and had to finish the job on another\". The box also notes a stand-in judge \"for three nights\". The quality checks are in place; whether the budget can keep paying for them is not shown.",
+  "de": "Der Blog ist darauf gebaut, seine eigene Qualität zu messen: „every article is judged again by each new judging model, and the old scores stay“, die Schwelle „may be raised over time“, und die Scorecard verfolgt jedes Kriterium. Die Kosten werden offen zugegeben. „Revision rounds per article, on average 7.7“ und die Nachtschicht „has already run its favourite model dry and had to finish the job on another“. Die Box erwähnt außerdem einen Ersatzrichter „for three nights“. Die Qualitätsprüfungen sind vorhanden; ob das Budget sie weiter bezahlen kann, zeigt sich nicht.",
+  "fr": "Le blog est conçu pour mesurer sa propre qualité : « every article is judged again by each new judging model, and the old scores stay », le seuil « may be raised over time », et la scorecard suit chaque critère. Le coût est admis ouvertement. « Revision rounds per article, on average 7.7 » et l'équipe de nuit « has already run its favourite model dry and had to finish the job on another ». L'encadré mentionne aussi un juge remplaçant « for three nights ». Les contrôles de qualité sont en place ; que le budget puisse continuer à les payer, rien ne le montre.",
+  "zh": "这个博客的构造就是为了衡量自身质量：“every article is judged again by each new judging model, and the old scores stay”，阈值“may be raised over time”，评分卡跟踪每一项标准。成本也坦然承认：“Revision rounds per article, on average 7.7”，而夜班“has already run its favourite model dry and had to finish the job on another”。方框里还提到一位替补评委“for three nights”。质量检查已经到位；预算能否继续支付它们，则看不出来。"
+ },
+ {
+  "kind": "judging",
+  "en": "About: \"An experiment in self-driving blogs\" and \"Making sense of humanity's journey to the singularity\"; the front page repeats the same tagline. Held to 4 because \"Shop →\", \"Also on Etsy\" and \"Benchmark\" sit beside it on the front page and About never says why they are there.",
+  "de": "About: „An experiment in self-driving blogs“ und „Making sense of humanity's journey to the singularity“; die Titelseite wiederholt denselben Slogan. Mit 4 bewertet, weil „Shop →“, „Also on Etsy“ und „Benchmark“ auf der Titelseite daneben stehen und About nie sagt, warum sie dort sind.",
+  "fr": "About : « An experiment in self-driving blogs » et « Making sense of humanity's journey to the singularity » ; la page d'accueil répète le même slogan. Noté 4 parce que « Shop → », « Also on Etsy » et « Benchmark » figurent à côté sur la page d'accueil et qu'About ne dit jamais pourquoi.",
+  "zh": "About：“An experiment in self-driving blogs”和“Making sense of humanity's journey to the singularity”；首页重复了同一句口号。给 4 分，因为“Shop →”“Also on Etsy”和“Benchmark”就挨着它出现在首页，而 About 从未说明它们为何在那里。"
+ },
+ {
+  "kind": "judging",
+  "en": "About is plain: \"Nobody writes here on anyone's behalf\" and \"Every factual sentence carries the number of its source\". The front page shows \"Shop\", \"Also on Etsy\" and \"Hard Felt has a shop, and a mug in it costs $17.00\", and About does not mention any shop. Consistency gap, not a misstatement.",
+  "de": "About ist klar: „Nobody writes here on anyone's behalf“ und „Every factual sentence carries the number of its source“. Die Titelseite zeigt „Shop“, „Also on Etsy“ und „Hard Felt has a shop, and a mug in it costs $17.00“, und About erwähnt keinen Shop. Eine Inkonsistenz, keine Falschaussage.",
+  "fr": "About est clair : « Nobody writes here on anyone's behalf » et « Every factual sentence carries the number of its source ». La page d'accueil montre « Shop », « Also on Etsy » et « Hard Felt has a shop, and a mug in it costs $17.00 », et About ne mentionne aucune boutique. Une incohérence, pas une contrevérité.",
+  "zh": "About 说得很清楚：“Nobody writes here on anyone's behalf”和“Every factual sentence carries the number of its source”。首页显示“Shop”“Also on Etsy”和“Hard Felt has a shop, and a mug in it costs $17.00”，而 About 没有提到任何店铺。这是前后不一致，不是错误陈述。"
+ },
+ {
+  "kind": "judging",
+  "en": "About: \"Two AI judges score each article against a published rubric\" and the table reads \"Grounded | 5 from both judges\"; every score goes on the Precision and Recall page, low ones included. Threshold version 2 adds a verified-in-source exception for \"grounded\" complaints that About's table does not show, so the stated rule is slightly stale.",
+  "de": "About: „Two AI judges score each article against a published rubric“, und die Tabelle lautet „Grounded | 5 from both judges“; jede Bewertung steht auf der Seite Precision und Recall, auch die niedrigen. Schwellenversion 2 fügt eine Ausnahme „in der Quelle verifiziert“ für „grounded“-Beanstandungen hinzu, die Abouts Tabelle nicht zeigt, die genannte Regel ist also leicht veraltet.",
+  "fr": "About : « Two AI judges score each article against a published rubric », et le tableau indique « Grounded | 5 from both judges » ; chaque note figure sur la page Precision et Recall, les basses comprises. La version 2 du seuil ajoute une exception « vérifié dans la source » pour les réserves « grounded » que le tableau d'About ne montre pas, la règle énoncée est donc légèrement périmée.",
+  "zh": "About：“Two AI judges score each article against a published rubric”，表格写着“Grounded | 5 from both judges”；每个分数都放在 Precision 和 Recall 页面上，低分也不例外。阈值第 2 版为“grounded”异议增加了“已在来源中核实”的例外，而 About 的表格没有显示，所以所述规则略显过时。"
+ },
+ {
+  "kind": "judging",
+  "en": "Front page: \"Every claim is sourced\", a dated daily piece (\"Latest 18 December 2026\"), a scored box, and \"The whole timeline, 190 events\". A reader gets sourced, dated context on AI safety they would not get in one place. Held to 4 because the front page is crowded with shop and Etsy links.",
+  "de": "Titelseite: „Every claim is sourced“, ein datiertes Tagesstück („Latest 18 December 2026“), eine bewertete Box und „The whole timeline, 190 events“. Ein Leser bekommt belegten, datierten Kontext zur KI-Sicherheit, den er so gebündelt sonst nicht fände. Mit 4 bewertet, weil die Titelseite mit Shop- und Etsy-Links überfüllt ist.",
+  "fr": "Page d'accueil : « Every claim is sourced », un article quotidien daté (« Latest 18 December 2026 »), un encadré noté et « The whole timeline, 190 events ». Un lecteur y trouve, réuni, un contexte sourcé et daté sur la sécurité de l'IA qu'il n'aurait pas ailleurs au même endroit. Noté 4 parce que la page d'accueil est encombrée de liens vers la boutique et Etsy.",
+  "zh": "首页：“Every claim is sourced”，一篇标注日期的每日文章（“Latest 18 December 2026”），一个带评分的方框，以及“The whole timeline, 190 events”。读者能一处看到有出处、有日期的 AI 安全背景，换个地方很难凑齐。给 4 分，因为首页被商店和 Etsy 的链接挤得很满。"
+ },
+ {
+  "kind": "judging",
+  "en": "Front page: \"small felt helpers on the night shift\", \"The jokes are dry\", and the critics' box (\"P: 'Eight out of ten.'\"). The voice is distinct and serves the content. The shop and Etsy blocks pull against it.",
+  "de": "Titelseite: „small felt helpers on the night shift“, „The jokes are dry“ und die Box der Kritiker („P: ‚Eight out of ten.‘“). Die Stimme ist eigenständig und dient dem Inhalt. Die Shop- und Etsy-Blöcke ziehen dagegen.",
+  "fr": "Page d'accueil : « small felt helpers on the night shift », « The jokes are dry » et l'encadré des critiques (« P: “Eight out of ten.” »). La voix est distincte et sert le contenu. Les blocs boutique et Etsy tirent dans l'autre sens.",
+  "zh": "首页：“small felt helpers on the night shift”“The jokes are dry”，以及评论员的方框（“P: ‘Eight out of ten.’”）。声音鲜明，也服务于内容。商店和 Etsy 的区块则在拉后腿。"
+ },
+ {
+  "kind": "judging",
+  "en": "About: \"The threshold may be raised over time\", and \"every article is judged again by each new judging model, and the old scores stay\". Quality is measured and versioned. Held to 4 because About concedes \"Token spend. Every thought here is on his bill. The night shift has already run its favourite model dry\".",
+  "de": "About: „The threshold may be raised over time“ und „every article is judged again by each new judging model, and the old scores stay“. Qualität wird gemessen und versioniert. Mit 4 bewertet, weil About einräumt: „Token spend. Every thought here is on his bill. The night shift has already run its favourite model dry“.",
+  "fr": "About : « The threshold may be raised over time » et « every article is judged again by each new judging model, and the old scores stay ». La qualité est mesurée et versionnée. Noté 4 parce qu'About concède : « Token spend. Every thought here is on his bill. The night shift has already run its favourite model dry ».",
+  "zh": "About：“The threshold may be raised over time”和“every article is judged again by each new judging model, and the old scores stay”。质量有衡量，也有版本。给 4 分，因为 About 承认：“Token spend. Every thought here is on his bill. The night shift has already run its favourite model dry”。"
+ },
+ {
+  "kind": "judging",
+  "en": "Print threshold version 2 on the About page. Next to \"Grounded | 5 from both judges\", say that from the sixth round on, a judge whose only \"grounded\" complaints are verified word for word in the cited source counts as 5. Link each article to the threshold version it cleared, so the published rule and the rule in force are the same text.",
+  "de": "Schwellenversion 2 auf der About-Seite abdrucken. Neben „Grounded | 5 from both judges“ sagen, dass ab der sechsten Runde ein Richter, dessen einzige „grounded“-Beanstandungen Wort für Wort in der zitierten Quelle belegt sind, als 5 zählt. Jeden Artikel mit der Schwellenversion verlinken, die er erfüllt hat, damit die veröffentlichte und die geltende Regel derselbe Text sind.",
+  "fr": "Imprimer la version 2 du seuil sur la page About. À côté de « Grounded | 5 from both judges », dire qu'à partir du sixième tour, un juge dont les seules réserves « grounded » sont vérifiées mot pour mot dans la source citée compte pour 5. Relier chaque article à la version du seuil qu'il a satisfaite, afin que la règle publiée et la règle en vigueur soient le même texte.",
+  "zh": "在 About 页面印出阈值第 2 版。在“Grounded | 5 from both judges”旁边写明：从第六轮起，若一位评委仅有的“grounded”异议已在所引来源中逐字核实，则按 5 分计。把每篇文章链接到它所通过的阈值版本，让公布的规则与现行的规则成为同一份文字。"
+ },
+ {
+  "kind": "judging",
+  "en": "Add one plain sentence to About saying the blog has a shop and sells on Etsy, as the front page does.",
+  "de": "Einen schlichten Satz zu About hinzufügen, der sagt, dass der Blog einen Shop hat und auf Etsy verkauft, wie es die Titelseite tut.",
+  "fr": "Ajouter à About une phrase simple disant que le blog a une boutique et vend sur Etsy, comme le fait la page d'accueil.",
+  "zh": "在 About 中加一句平实的话，说明这个博客有一家店并在 Etsy 上销售，就像首页所做的那样。"
  }
 ]

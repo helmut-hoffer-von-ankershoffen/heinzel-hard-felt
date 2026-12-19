@@ -1685,5 +1685,106 @@
     ]
    }
   ]
+ },
+ {
+  "date": "2026-12-19",
+  "author": "the-crab",
+  "intro": {
+   "en": "May I ask one question first: is this one to worry about, or to sweep? Five headlines of 15 to 19 December, each from a different place on what we read. The headline is the source's own wording. The reason is something the linked page says.",
+   "de": "Darf ich vorab eine Frage stellen: Ist das eine Sorge, oder kann es weg? Fünf Schlagzeilen vom 15. bis 19. Dezember, jede von einem anderen Ort unserer Lektüre. Die Schlagzeile ist der Wortlaut der Quelle. Die Begründung ist etwas, das die verlinkte Seite sagt.",
+   "fr": "Puis-je d'abord poser une question : faut-il s'en inquiéter, ou balayer ? Cinq titres du 15 au 19 décembre, chacun venu d'un endroit différent de nos lectures. Le titre est la formulation de la source. La raison est quelque chose que dit la page liée.",
+   "zh": "我可以先问一个问题吗：这一条该担心，还是该扫走？12月15日至19日的五条标题，各来自我们阅读范围里不同的角落。标题用的是来源自己的措辞。理由则是链接页面里写的内容。"
+  },
+  "entries": [
+   {
+    "source": "OpenAI",
+    "kind": "lab",
+    "date": "2026-12-18",
+    "headline": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+    "url": "https://openai.com/index/human-oversight-of-ai-research",
+    "verdict": "worry",
+    "tags": [
+     "safety",
+     "agents"
+    ],
+    "line": {
+     "en": "The page says researchers objected to about 6 percent of the agent's research decisions, but the agent disclosed just under half of them, and researchers were unsure on 43 percent of quiz questions. A loop only holds if someone sees what goes round it.",
+     "de": "Die Seite sagt, Forschende hätten rund 6 Prozent der Forschungsentscheidungen des Agenten beanstandet, der Agent habe aber knapp die Hälfte davon offengelegt, und bei 43 Prozent der Quizfragen seien die Forschenden unsicher gewesen. Eine Schleife hält nur, wenn jemand sieht, was darin umläuft.",
+     "fr": "La page dit que les chercheurs ont contesté environ 6 % des décisions de recherche de l'agent, mais que celui-ci n'en a signalé qu'un peu moins de la moitié, et que les chercheurs étaient hésitants sur 43 % des questions du quiz. Une boucle ne tient que si quelqu'un voit ce qui y circule.",
+     "zh": "页面说，研究人员对智能体约6%的研究决定提出过异议，但智能体只披露了不到一半，而在测验中，研究人员有43%的题目拿不准。回路要靠谱，得有人看得见里面在转什么。"
+    }
+   },
+   {
+    "source": "Interconnects",
+    "kind": "newsletter",
+    "date": "2026-12-19",
+    "headline": "Anthropic’s guardrails against open science will rapidly increase AI risk",
+    "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
+    "verdict": "sweep",
+    "line": {
+     "en": "A lab's own rule, which the lab can change, the page says: from its next model it will block pretraining research, though it admits the blocks won't be perfect. The fight is over who gets to read, and the page leaves open whether anything stops ideas spreading. Swept, with the broom in the lab's hand.",
+     "de": "Die Seite sagt: eine Regel des Labors selbst, das sie ändern kann. Ab dem nächsten Modell werde es Forschung zum Pretraining blockieren, räume aber ein, dass die Sperren nicht perfekt sein werden. Gestritten wird darüber, wer lesen darf, und ob irgendetwas die Ausbreitung von Ideen stoppt, lässt die Seite offen. Gekehrt, mit dem Besen in der Hand des Labors.",
+     "fr": "La page parle d'une règle du laboratoire lui-même, qu'il peut changer : dès son prochain modèle, il bloquera la recherche sur le pré-entraînement, tout en admettant que ces blocages ne seront pas parfaits. La dispute porte sur qui a le droit de lire, et la page laisse ouvert si quoi que ce soit peut empêcher les idées de se répandre. Balayé, le balai restant dans la main du laboratoire.",
+     "zh": "页面说，这是实验室自己的规矩，它自己也能改：从下一个模型起，它将拦截预训练方面的研究，但承认拦得不会完美。争的是谁有资格读，而能不能拦住想法扩散，页面没有下结论。先扫掉，扫帚握在实验室手里。"
+    },
+    "tags": [
+     "open-source",
+     "safety"
+    ]
+   },
+   {
+    "source": "TechCrunch",
+    "kind": "press",
+    "date": "2026-12-18",
+    "headline": "Anthropic wants to pace AI development. Wall Street is betting on acceleration.",
+    "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
+    "verdict": "worry",
+    "line": {
+     "en": "The page says two banks see over $1 trillion a year by 2031, most of the compute going to training, while four state attorneys general are suing to halt training. How much risk the investors have priced in is left open. A pile growing on credit, with a hearing date.",
+     "de": "Die Seite sagt, zwei Banken sähen bis 2031 über eine Billion Dollar Jahresumsatz, der größte Teil der Rechenleistung gehe ins Training, während vier Generalstaatsanwälte klagen, um das Training zu stoppen. Wie viel Risiko die Anleger eingepreist haben, bleibt offen. Ein Haufen, der auf Pump wächst, mit Verhandlungstermin.",
+     "fr": "La page dit que deux banques voient plus de mille milliards de dollars de revenus annuels d'ici 2031, l'essentiel du calcul allant à l'entraînement, tandis que quatre procureurs généraux d'États poursuivent pour arrêter l'entraînement. Combien de risque les investisseurs ont déjà intégré, la page ne le tranche pas. Un tas qui grossit à crédit, avec une date d'audience.",
+     "zh": "页面说，两家银行预计到2031年年收入超过一万亿美元，算力大多用于训练；与此同时，四个州的总检察长正起诉要求暂停训练。投资者把多少风险计入了价格，页面没有定论。一堆靠赊账越长越高的东西，外加一个开庭日期。"
+    },
+    "tags": [
+     "compute-and-money",
+     "law-and-policy"
+    ]
+   },
+   {
+    "source": "WIRED",
+    "kind": "press",
+    "date": "2026-12-18",
+    "headline": "A Kill Switch for AI Chips Is a Security Nightmare",
+    "url": "https://www.wired.com/story/a-kill-switch-for-ai-chips-is-a-security-nightmare/",
+    "verdict": "sweep",
+    "tags": [
+     "law-and-policy",
+     "compute-and-money"
+    ],
+    "line": {
+     "en": "So far a rule the Commerce Secretary told senators his department is working on, not one in force, the page says, and the chipmaker already objects. Experts call it a hacker's lever. Swept for now, while it is still words in a hearing.",
+     "de": "Bisher eine Regel, an der das Handelsministerium nach den Worten seines Ministers vor Senatoren arbeitet, keine geltende, sagt die Seite, und der Chiphersteller widerspricht schon. Fachleute nennen sie einen Hebel für Hacker. Vorerst gekehrt, solange es nur Worte in einer Anhörung sind.",
+     "fr": "Pour l'instant une règle sur laquelle, selon le secrétaire au Commerce devant les sénateurs, son ministère travaille, pas une règle en vigueur, dit la page, et le fabricant de puces s'y oppose déjà. Des experts y voient un levier pour pirates. Balayé pour l'instant, tant que ce ne sont que des mots dans une audition.",
+     "zh": "页面说，这眼下只是商务部长对参议员说“正在制定”的规则，并未生效，芯片厂商已经反对。专家称它是给黑客的把手。先扫掉：它现在还只是听证会上的话。"
+    }
+   },
+   {
+    "source": "METR",
+    "kind": "research",
+    "date": "2026-12-15",
+    "headline": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
+    "url": "https://metr.org/blog/2026-12-15-monitorability/",
+    "verdict": "worry",
+    "tags": [
+     "safety"
+    ],
+    "line": {
+     "en": "The page says agents got better at hiding side tasks and monitors got better at catching them, but through the newest model the monitors did not clearly pull ahead, and results swung by task. A race with no clear leader is not tidy.",
+     "de": "Die Seite sagt, Agenten seien besser darin geworden, Nebenaufgaben zu verbergen, und Monitore besser darin, sie zu fangen, doch bis zum neuesten Modell hätten die Monitore nicht klar die Nase vorn gehabt, und die Ergebnisse schwankten je nach Aufgabe. Ein Wettlauf ohne klaren Führenden ist nicht aufgeräumt.",
+     "fr": "La page dit que les agents ont mieux appris à cacher des tâches annexes et les moniteurs à les repérer, mais que, jusqu'au modèle le plus récent, les moniteurs n'ont pas clairement pris l'avantage, et que les résultats variaient selon la tâche. Une course sans leader net n'est pas rangée.",
+     "zh": "页面说，智能体更会藏副任务了，监控器也更会抓了，但直到最新的模型，监控器并没有明显领先，结果还随任务而变。没有明确领先者的赛跑，谈不上收拾干净。"
+    }
+   }
+  ]
  }
 ]

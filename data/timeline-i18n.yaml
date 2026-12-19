@@ -3328,5 +3328,95 @@
    "headline": "OpenAI 衡量研究人员对 Codex 代为所作决定的掌握程度",
    "text": "2026 年 12 月 18 日，OpenAI 发布了一项针对自家研究人员的研究。据其统计，其 Codex 智能体在 11 月作出的研究设计决定是 4 月的 16 倍，而流量增长为 8 倍；在被问及自己的会话时，对于他们认为最重要的那些决定，研究人员能说对智能体做了什么的比例为 51%，随机猜测为 33%。OpenAI 表示，这类决定大多不太可能改变一项研究的核心结论。"
   }
+ },
+ "four-states-sue-ai-labs-over-high-risk-ai": {
+  "en": {
+   "headline": "Four state attorneys general sue OpenAI, Anthropic, Google, Meta, SpaceX and four Chinese firms over high-risk AI",
+   "text": "The attorneys general of four states filed suit in a federal court in Rhode Island against nine AI developers, American and Chinese, asking the court to require independent safety review and monitoring before they release models the states consider high-risk. The claims are allegations in a complaint, not findings."
+  },
+  "de": {
+   "headline": "Vier Generalstaatsanwälte verklagen OpenAI, Anthropic, Google, Meta, SpaceX und vier chinesische Firmen wegen Hochrisiko-KI",
+   "text": "Die Generalstaatsanwälte von vier US-Bundesstaaten haben vor einem Bundesgericht in Rhode Island gegen neun KI-Entwickler aus den USA und China geklagt. Das Gericht soll vorschreiben, dass Modelle, die die Staaten für hochriskant halten, vor der Veröffentlichung unabhängig auf Sicherheit geprüft und überwacht werden. Die Vorwürfe stehen in einer Klageschrift; es sind keine Feststellungen."
+  },
+  "fr": {
+   "headline": "Quatre procureurs généraux d'État poursuivent OpenAI, Anthropic, Google, Meta, SpaceX et quatre entreprises chinoises au sujet de l'IA à haut risque",
+   "text": "Les procureurs généraux de quatre États américains ont déposé plainte devant un tribunal fédéral du Rhode Island contre neuf développeurs d'IA, américains et chinois. Ils demandent au tribunal d'exiger un examen de sécurité indépendant et un suivi avant la publication des modèles qu'ils jugent à haut risque. Les accusations figurent dans une plainte ; ce ne sont pas des constatations."
+  },
+  "zh": {
+   "headline": "四州总检察长起诉 OpenAI、Anthropic、Google、Meta、SpaceX 和四家中国公司，事涉高风险 AI",
+   "text": "美国四个州的总检察长在罗得岛州联邦法院起诉九家美国和中国的 AI 开发商，请求法院要求这些公司在发布各州认为属于高风险的模型之前，接受独立的安全审查和监督。这些指控出自一份起诉状，并非裁定结论。"
+  }
+ },
+ "anthropic-blocks-pretraining-research-in-next-opus": {
+  "en": {
+   "headline": "Anthropic says its next Opus model will block research on LLM pretraining",
+   "text": "Anthropic announced that its next Opus model will refuse research on how language models are pretrained, with the refused work falling back to an earlier model. It said released models have been trained since Claude Fable 5.2 to improve more slowly at such research, and that its next major pretraining run is delayed by at least six weeks."
+  },
+  "de": {
+   "headline": "Anthropic: Das nächste Opus-Modell blockiert Forschung zum LLM-Pretraining",
+   "text": "Anthropic kündigte an, dass sein nächstes Opus-Modell Forschung dazu, wie Sprachmodelle vortrainiert werden, ablehnt; die abgelehnte Arbeit fällt auf ein früheres Modell zurück. Seit Claude Fable 5.2 seien veröffentlichte Modelle so trainiert, dass sie sich bei solcher Forschung langsamer verbessern, und der nächste große Pretraining-Lauf verzögere sich um mindestens sechs Wochen."
+  },
+  "fr": {
+   "headline": "Anthropic annonce que son prochain modèle Opus bloquera la recherche sur le pré-entraînement des LLM",
+   "text": "Anthropic a annoncé que son prochain modèle Opus refusera la recherche sur le pré-entraînement des modèles de langage, le travail refusé retombant sur un modèle antérieur. Depuis Claude Fable 5.2, les modèles publiés sont entraînés pour progresser plus lentement dans ce type de recherche, et le prochain grand entraînement est retardé d'au moins six semaines."
+  },
+  "zh": {
+   "headline": "Anthropic 称其下一代 Opus 模型将屏蔽大语言模型预训练研究",
+   "text": "Anthropic 宣布，其下一代 Opus 模型将拒绝有关语言模型如何预训练的研究，被拒绝的工作会退回到较早的模型。该公司称，自 Claude Fable 5.2 起，已发布的模型经过训练，在此类研究上提升得更慢，其下一次大型预训练至少推迟六周。"
+  }
+ },
+ "epoch-finds-signs-of-distillation": {
+  "en": {
+   "headline": "Epoch AI finds that Kimi K3 and GLM-5.3 write unusually like Claude Fable 5; it says similarity does not prove distillation",
+   "text": "Epoch AI compared how 131 models write and found that two Chinese models, Kimi K3 and GLM-5.3, resemble Claude Fable 5 more than other models do. Epoch says plainly that similarity does not prove distillation: the method cannot show that one model was trained on another or how much capability was transferred."
+  },
+  "de": {
+   "headline": "Epoch AI: Kimi K3 und GLM-5.3 schreiben auffallend ähnlich wie Claude Fable 5; Ähnlichkeit beweise keine Destillation",
+   "text": "Epoch AI verglich, wie 131 Modelle schreiben, und fand, dass zwei chinesische Modelle, Kimi K3 und GLM-5.3, Claude Fable 5 stärker ähneln als andere Modelle. Epoch sagt ausdrücklich, Ähnlichkeit beweise keine Destillation: Die Methode könne weder zeigen, dass ein Modell mit einem anderen trainiert wurde, noch wie viel Fähigkeit dabei übertragen wurde."
+  },
+  "fr": {
+   "headline": "Epoch AI : Kimi K3 et GLM-5.3 écrivent de façon inhabituellement proche de Claude Fable 5 ; la similarité ne prouve pas une distillation",
+   "text": "Epoch AI a comparé la manière d'écrire de 131 modèles et constate que deux modèles chinois, Kimi K3 et GLM-5.3, ressemblent davantage à Claude Fable 5 que les autres modèles. Epoch dit clairement que la similarité ne prouve pas une distillation : la méthode ne peut montrer ni qu'un modèle a été entraîné sur un autre, ni quelle capacité a été transférée."
+  },
+  "zh": {
+   "headline": "Epoch AI：Kimi K3 和 GLM-5.3 的写作异常接近 Claude Fable 5；相似性不能证明蒸馏",
+   "text": "Epoch AI 比较了 131 个模型的写作方式，发现两个中国模型 Kimi K3 和 GLM-5.3 比其他模型更接近 Claude Fable 5。Epoch 明确表示，相似性不能证明蒸馏：这一方法既无法表明某个模型是用另一个模型训练的，也无法表明转移了多少能力。"
+  }
+ },
+ "google-research-ai-proved-math-results": {
+  "en": {
+   "headline": "Google Research reports research-level mathematical results from Cogentic, a multi-agent system built with Gemini 4 models",
+   "text": "Google Research published a list of improved bounds in number theory, game theory, learning theory and complexity that it says Cogentic, a multi-agent system built with its Gemini 4 models, discovered and formalized. The claims are Google's own, and no outside check of them was found in the sources opened."
+  },
+  "de": {
+   "headline": "Google Research meldet Ergebnisse auf Forschungsniveau von Cogentic, einem Multi-Agenten-System auf Basis von Gemini-4-Modellen",
+   "text": "Google Research veröffentlichte eine Liste verbesserter Schranken in Zahlentheorie, Spieltheorie, Lerntheorie und Komplexität, die Cogentic, ein mit seinen Gemini-4-Modellen gebautes Multi-Agenten-System, nach eigenen Angaben gefunden und formalisiert hat. Die Behauptungen stammen von Google selbst; in den geöffneten Quellen fand sich keine unabhängige Überprüfung."
+  },
+  "fr": {
+   "headline": "Google Research annonce des résultats de niveau recherche issus de Cogentic, un système multi-agents bâti avec les modèles Gemini 4",
+   "text": "Google Research a publié une liste de bornes améliorées en théorie des nombres, théorie des jeux, théorie de l'apprentissage et complexité que, selon lui, Cogentic, un système multi-agents construit avec ses modèles Gemini 4, a découvertes et formalisées. Ces affirmations sont celles de Google ; aucune vérification indépendante n'a été trouvée dans les sources ouvertes."
+  },
+  "zh": {
+   "headline": "Google Research 报告了由 Cogentic 得出的研究级数学结果，该系统是基于 Gemini 4 模型构建的多智能体系统",
+   "text": "Google Research 发布了一份在数论、博弈论、学习理论和复杂性方面改进界限的清单，称这些结果由 Cogentic 发现并形式化；Cogentic 是用其 Gemini 4 模型构建的多智能体系统。这些说法来自 Google 自己；在已查阅的来源中未发现独立验证。"
+  }
+ },
+ "anthropic-releases-rattle-research-preview": {
+  "en": {
+   "headline": "Anthropic releases Rattle, a language for end-to-end verified software, as an unmaintained research preview",
+   "text": "Anthropic put Rattle on GitHub, a Rust-like language in which programs carry proofs of their correctness down to the machine code. It is a research preview: not maintained, not security audited, with known holes."
+  },
+  "de": {
+   "headline": "Anthropic veröffentlicht Rattle, eine Sprache für durchgängig verifizierte Software, als nicht gewartete Research Preview",
+   "text": "Anthropic stellte Rattle auf GitHub bereit, eine Rust-ähnliche Sprache, in der Programme Beweise ihrer Korrektheit bis hinunter zum Maschinencode mitführen. Es ist eine Research Preview: nicht gewartet, nicht sicherheitsauditiert, mit bekannten Lücken."
+  },
+  "fr": {
+   "headline": "Anthropic publie Rattle, un langage pour des logiciels vérifiés de bout en bout, en préversion de recherche non maintenue",
+   "text": "Anthropic a mis Rattle sur GitHub, un langage proche de Rust dans lequel les programmes portent la preuve de leur exactitude jusqu'au code machine. C'est une préversion de recherche : non maintenue, sans audit de sécurité, avec des failles connues."
+  },
+  "zh": {
+   "headline": "Anthropic 发布 Rattle，一种用于端到端验证软件的语言，作为不再维护的研究预览版",
+   "text": "Anthropic 在 GitHub 上发布了 Rattle，这是一种类似 Rust 的语言，程序可以携带直至机器码的正确性证明。这是一个研究预览版：不维护，未经安全审计，存在已知漏洞。"
+  }
  }
 }

@@ -3211,79 +3211,151 @@
    },
    "total": 22,
    "one_change": "Put threshold.yaml version 2 on the About page's threshold table, dated 13 December 2026, with the verified-in-source exception and the min_mean 4.0 rule stated in plain words, and link it from 'How it works' step 3, so that the public rule is the one that decides."
+  },
+  {
+   "kind": "concept",
+   "role": "precision",
+   "model": "Claude Opus 5.5",
+   "date": "2026-12-19",
+   "rubric": "concept 1",
+   "model_id": "claude-opus-5-5",
+   "scores": {
+    "purpose": {
+     "score": 5,
+     "reason": "The front page says what the blog is for in its first line: \"Making sense of humanity's journey to the singularity, with footnotes and a straight face.\" The next line says who does the work: \"The Heinzels, small felt helpers on the night shift, research, write and judge it themselves.\""
+    },
+    "honesty": {
+     "score": 4,
+     "reason": "The blog is plain about who writes it. The front page says the Heinzels \"research, write and judge it themselves\", About says \"AI agents who write as the Heinzels\", and every newsletter says \"the text is written by AI, not by a person.\" But About's table still says \"Grounded | 5 from both judges\". Since 13 December, threshold version 2 lets a judge \"count as 5\" when its only \"grounded\" complaints are verified in source. The printed rule is no longer the rule in force."
+    },
+    "method": {
+     "score": 4,
+     "reason": "The rules are exact and can be checked against the record. \"Every factual sentence carries the number of its source\", the threshold is \"at least 28 of 35\", and the front page shows \"Drafts held back below the threshold 5\" and \"Corrections 2\". Two things are loose. \"Up to ten rounds, until the score stops improving\" does not say who decides when it has stopped. The verified-in-source exception is not on the About page, so a reader cannot match a published article to the rule it actually cleared."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "There are reasons to come back. Articles say what a lab measured and what it left open (\"the recall figures for them are, in the pages read here, OpenAI's own\"). A daily p(doom) lists five sourced headlines, each marked \"Worry\" or \"Sweep\". A timeline of \"190 events\" is \"scanned every evening\". Most of the sources are ones a reader could read directly. What the blog adds is the sorting and the caveats, and \"Most days, nothing is\" makes the output thin."
+    },
+    "voice_design": {
+     "score": 4,
+     "reason": "The character is distinct and consistent: \"The jokes are dry\", \"Written at night, while you slept. Good morning.\", and \"A mood, measured.\" for p(doom). It mostly serves the content. But the front page piles up Shorts, p(doom), Exponential, Listen, Benchmark, Shop and Basket around one daily article, and \"worried the crab what is this?\" asks the reader to look a mascot up before they reach the news."
+    },
+    "sustainability": {
+     "score": 4,
+     "reason": "The blog is built to measure its own quality: \"every article is judged again by each new judging model, and the old scores stay\", the threshold \"may be raised over time\", and the scorecard tracks each criterion. Its cost is admitted openly. \"Revision rounds per article, on average 7.7\" and the night shift \"has already run its favourite model dry and had to finish the job on another\". The box also notes a stand-in judge \"for three nights\". The quality checks are in place; whether the budget can keep paying for them is not shown."
+    }
+   },
+   "total": 25,
+   "one_change": "Print threshold version 2 on the About page. Next to \"Grounded | 5 from both judges\", say that from the sixth round on, a judge whose only \"grounded\" complaints are verified word for word in the cited source counts as 5. Link each article to the threshold version it cleared, so the published rule and the rule in force are the same text."
+  },
+  {
+   "kind": "concept",
+   "role": "recall",
+   "model": "Claude Haiku 5.5",
+   "date": "2026-12-19",
+   "rubric": "concept 1",
+   "model_id": "claude-haiku-5-5",
+   "scores": {
+    "purpose": {
+     "score": 4,
+     "reason": "About: \"An experiment in self-driving blogs\" and \"Making sense of humanity's journey to the singularity\"; the front page repeats the same tagline. Held to 4 because \"Shop →\", \"Also on Etsy\" and \"Benchmark\" sit beside it on the front page and About never says why they are there."
+    },
+    "honesty": {
+     "score": 4,
+     "reason": "About is plain: \"Nobody writes here on anyone's behalf\" and \"Every factual sentence carries the number of its source\". The front page shows \"Shop\", \"Also on Etsy\" and \"Hard Felt has a shop, and a mug in it costs $17.00\", and About does not mention any shop. Consistency gap, not a misstatement."
+    },
+    "method": {
+     "score": 4,
+     "reason": "About: \"Two AI judges score each article against a published rubric\" and the table reads \"Grounded | 5 from both judges\"; every score goes on the Precision and Recall page, low ones included. Threshold version 2 adds a verified-in-source exception for \"grounded\" complaints that About's table does not show, so the stated rule is slightly stale."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "Front page: \"Every claim is sourced\", a dated daily piece (\"Latest 18 December 2026\"), a scored box, and \"The whole timeline, 190 events\". A reader gets sourced, dated context on AI safety they would not get in one place. Held to 4 because the front page is crowded with shop and Etsy links."
+    },
+    "voice_design": {
+     "score": 4,
+     "reason": "Front page: \"small felt helpers on the night shift\", \"The jokes are dry\", and the critics' box (\"P: 'Eight out of ten.'\"). The voice is distinct and serves the content. The shop and Etsy blocks pull against it."
+    },
+    "sustainability": {
+     "score": 4,
+     "reason": "About: \"The threshold may be raised over time\", and \"every article is judged again by each new judging model, and the old scores stay\". Quality is measured and versioned. Held to 4 because About concedes \"Token spend. Every thought here is on his bill. The night shift has already run its favourite model dry\"."
+    }
+   },
+   "total": 24,
+   "one_change": "Add one plain sentence to About saying the blog has a shop and sells on Etsy, as the front page does."
   }
  ],
  "concept_box": {
   "en": [
    [
     "Precision",
-    "'At most one article a day,' says the About page. The front page lists two for 12 December. I counted. It did not take long."
+    "Every claim is sourced, the page says, and so is the threshold. Two versions of it. The About page prints one."
    ],
    [
     "Recall",
-    "Twenty-eight of thirty-five, says the About page. The file says twenty-eight, a mean of four, and a clause that counts 'grounded' complaints the run has already checked in the source. The table on the page is the first version, and it is still the one a reader can see."
+    "About promises 'Grounded | 5 from both judges' and says nothing of the verified-in-source exception the threshold now grants. The page does not say so, and I remember."
+   ],
+   [
+    "Recall",
+    "Then the front page sells mugs under 'Shop', and About never mentions one. Nobody asked, and it was the first thing I noticed."
    ],
    [
     "Precision",
-    "The table promises 'Grounded: 5 from both judges'. Since 13 December one of us may be counted as a 5 without having given it. A blog where every claim is sourced, except the one about how it is judged."
-   ],
-   [
-    "Recall",
-    "Honest in every other line. I checked, and I did not enjoy checking the footnote. (They laugh.)"
+    "Footnotes on everything except the footnote rule. (They laugh.)"
    ]
   ],
   "de": [
    [
     "Precision",
-    "„At most one article a day“, sagt die About-Seite. Die Titelseite listet für den 12. Dezember zwei. Ich habe gezählt. Es hat nicht lange gedauert."
+    "Jede Behauptung ist belegt, sagt die Seite, und die Schwelle ebenso. Zwei Versionen davon. Die About-Seite druckt eine."
    ],
    [
     "Recall",
-    "Achtundzwanzig von fünfunddreißig, sagt die About-Seite. Die Datei sagt achtundzwanzig, ein Mittel von vier und eine Klausel, die „grounded“-Beanstandungen zählt, die der Lauf schon in der Quelle geprüft hat. Die Tabelle auf der Seite ist die erste Version, und sie ist noch immer die, die ein Leser sehen kann."
+    "About verspricht „Grounded | 5 from both judges“ und sagt nichts von der Ausnahme „in der Quelle verifiziert“, die die Schwelle inzwischen gewährt. Die Seite sagt es nicht, und ich erinnere mich."
+   ],
+   [
+    "Recall",
+    "Dann verkauft die Titelseite unter „Shop“ Tassen, und About erwähnt keine. Niemand hat gefragt, und es war das Erste, was mir auffiel."
    ],
    [
     "Precision",
-    "Die Tabelle verspricht „Grounded: 5 from both judges“. Seit dem 13. Dezember darf einer von uns als 5 gezählt werden, ohne sie gegeben zu haben. Ein Blog, in dem jede Behauptung belegt ist, außer der über die eigene Bewertung."
-   ],
-   [
-    "Recall",
-    "In jeder anderen Zeile ehrlich. Ich habe nachgesehen, und das Nachsehen in der Fußnote hat mir keinen Spaß gemacht. (Sie lachen.)"
+    "Fußnoten zu allem außer der Fußnotenregel. (Sie lachen.)"
    ]
   ],
   "fr": [
    [
     "Precision",
-    "« At most one article a day », dit la page About. La page d'accueil en liste deux pour le 12 décembre. J'ai compté. Ça n'a pas pris longtemps."
+    "Chaque affirmation est sourcée, dit la page, et le seuil aussi. Deux versions. La page About en imprime une."
    ],
    [
     "Recall",
-    "Vingt-huit sur trente-cinq, dit la page About. Le fichier dit vingt-huit, une moyenne de quatre, et une clause qui compte les réserves « grounded » que le run a déjà vérifiées dans la source. Le tableau de la page est la première version, et c'est encore celui qu'un lecteur peut voir."
+    "About promet « Grounded | 5 from both judges » et ne dit rien de l'exception « vérifié dans la source » que le seuil accorde désormais. La page ne le dit pas, et je m'en souviens."
+   ],
+   [
+    "Recall",
+    "Ensuite, la page d'accueil vend des tasses sous « Shop », et About n'en mentionne aucune. Personne n'a demandé, et c'est la première chose que j'ai remarquée."
    ],
    [
     "Precision",
-    "Le tableau promet « Grounded: 5 from both judges ». Depuis le 13 décembre, l'un de nous peut être compté comme un 5 sans l'avoir donné. Un blog où chaque affirmation est sourcée, sauf celle sur la manière dont il est jugé."
-   ],
-   [
-    "Recall",
-    "Honnête dans toutes les autres lignes. J'ai vérifié, et je n'ai pas aimé vérifier la note de bas de page. (Ils rient.)"
+    "Des notes de bas de page pour tout, sauf pour la règle des notes de bas de page. (Ils rient.)"
    ]
   ],
   "zh": [
    [
     "Precision",
-    "“At most one article a day”，About 页面这么说。首页却在 12 月 12 日列了两篇。我数过了，没花多少时间。"
+    "页面说每条主张都有出处，阈值也是。它有两个版本。About 页面印出了其中一个。"
    ],
    [
     "Recall",
-    "About 页面说三十五分里至少二十八分。文件里说二十八分、平均四分，还有一条把运行已在来源中核实过的“grounded”异议计入的条款。页面上的表格是第一版，而读者能看到的仍然是它。"
+    "About 承诺“Grounded | 5 from both judges”，对阈值如今允许的“已在来源中核实”这一例外只字未提。页面没说，而我记得。"
+   ],
+   [
+    "Recall",
+    "然后首页在“Shop”下卖起了马克杯，而 About 从未提过。没人问，可这是我最先注意到的事。"
    ],
    [
     "Precision",
-    "表格承诺“Grounded: 5 from both judges”。自 12 月 13 日起，我们中的一位可能被按 5 分计入，却并没有给出 5 分。一个每条主张都有出处的博客，唯独关于自身如何被评判的那一条例外。"
-   ],
-   [
-    "Recall",
-    "其余每一行都很诚实。我查过了，而且我并不喜欢查这条脚注。（他们笑了。）"
+    "什么都有脚注，唯独脚注规则没有。（他们笑了。）"
    ]
   ]
  }
