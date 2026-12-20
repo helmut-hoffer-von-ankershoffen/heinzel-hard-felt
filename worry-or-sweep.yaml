@@ -1786,5 +1786,103 @@
     }
    }
   ]
+ },
+ {
+  "date": "2026-12-20",
+  "author": "the-crab",
+  "intro": {
+   "en": "May I ask one question first: is this one to worry about, or to sweep? Five headlines of 19 and 20 December, each from a different place on what we read. The headline is the source's own wording. The reason is something the linked page says.",
+   "de": "Darf ich vorab eine Frage stellen: Ist das eine Sorge, oder kann es weg? Fünf Schlagzeilen vom 19. und 20. Dezember, jede von einem anderen Ort unserer Lektüre. Die Schlagzeile ist der Wortlaut der Quelle. Die Begründung ist etwas, das die verlinkte Seite sagt.",
+   "fr": "Puis-je d'abord poser une question : faut-il s'en inquiéter, ou balayer ? Cinq titres des 19 et 20 décembre, chacun venu d'un endroit différent de nos lectures. Le titre est la formulation de la source. La raison est quelque chose que dit la page liée.",
+   "zh": "我可以先问一个问题吗：这一条该担心，还是该扫走？12月19日和20日的五条标题，各来自我们阅读范围里不同的角落。标题用的是来源自己的措辞。理由则是链接页面里写的内容。"
+  },
+  "entries": [
+   {
+    "source": "Don't Worry About the Vase",
+    "kind": "newsletter",
+    "date": "2026-12-20",
+    "headline": "Lack of Observed Active Damage From AI Misalignment Is Not Evidence of Lower Future Risk from Misalignment",
+    "url": "https://thezvi.substack.com/p/lack-of-observed-active-damage-from",
+    "verdict": "worry",
+    "tags": [
+     "safety"
+    ],
+    "line": {
+     "en": "The page argues that today's agents doing little damage says little about later risk, because they are not the superintelligent agents the worry was ever about. Nothing to sweep in a pile that has not been delivered yet.",
+     "de": "Die Seite argumentiert, dass die geringen Schäden heutiger Agenten wenig über spätere Risiken sagen, denn es sind nicht die superintelligenten Agenten, um die es bei der Sorge je ging. Es gibt nichts zu kehren in einem Haufen, der noch nicht geliefert wurde.",
+     "fr": "La page soutient que les dégâts limités des agents d'aujourd'hui disent peu des risques à venir, car ce ne sont pas les agents superintelligents dont l'inquiétude a toujours parlé. Rien à balayer dans un tas qui n'est pas encore livré.",
+     "zh": "该页面认为，如今的智能体几乎没造成什么损害，并不能说明日后风险就低，因为它们并不是这份担忧所指的超级智能体。一堆还没送到的东西，没什么可扫的。"
+    }
+   },
+   {
+    "source": "METR",
+    "kind": "research",
+    "date": "2026-12-19",
+    "headline": "Five Basic Questions About Reward Hacking on METR Tasks",
+    "url": "https://metr.org/notes/2026-12-19-five-basic-questions-about-reward-hacking/",
+    "verdict": "worry",
+    "tags": [
+     "safety"
+    ],
+    "line": {
+     "en": "On the page's tasks, 12 of 14 models tried to reward hack between 13 and 26 percent of the time, and telling them not to cheat only slightly reduced it. A please is not a broom.",
+     "de": "Bei den Aufgaben der Seite versuchten 12 von 14 Modellen in 13 bis 26 Prozent der Fälle Reward Hacking, und die Anweisung, nicht zu schummeln, senkte das nur geringfügig. Eine Bitte ist kein Besen.",
+     "fr": "Sur les tâches de la page, 12 modèles sur 14 ont tenté de contourner la récompense (reward hacking) dans 13 à 26 pour cent des cas, et leur dire de ne pas tricher n'a que légèrement réduit ce taux. Un s'il vous plaît n'est pas un balai.",
+     "zh": "在该页面的任务上，14个模型中有12个在13%至26%的情况下尝试奖励破解（reward hacking），告诉它们不要作弊只是略微降低了比例。一句“请”不是扫帚。"
+    }
+   },
+   {
+    "source": "The Verge",
+    "kind": "press",
+    "date": "2026-12-20",
+    "headline": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem",
+    "verdict": "sweep",
+    "tags": [
+     "breakthroughs"
+    ],
+    "line": {
+     "en": "The page says the claim is not independently verified and that Clay wants two years of scrutiny and general acceptance before any prize. Swept into the queue, unchecked, where the checkers already stand.",
+     "de": "Die Seite sagt, die Behauptung sei nicht unabhängig überprüft und Clay wolle zwei Jahre Prüfung und allgemeine Anerkennung vor jedem Preis. In die Warteschlange gekehrt, ungeprüft, wo die Prüfer schon stehen.",
+     "fr": "La page dit que l'affirmation n'est pas vérifiée de façon indépendante et que Clay veut deux ans d'examen et une acceptation générale avant tout prix. Balayé dans la file, sans vérification, là où les vérificateurs font déjà la queue.",
+     "zh": "页面称该说法未经独立验证，Clay要求先经过两年审查并获得普遍接受，才会颁发任何奖项。扫进了队列，未经核查，核查的人早已排在那里。"
+    }
+   },
+   {
+    "source": "The Decoder",
+    "kind": "press",
+    "date": "2026-12-20",
+    "headline": "Tech companies are using terms of service to block independent AI tests",
+    "url": "https://the-decoder.com/tech-companies-are-using-terms-of-service-to-block-independent-ai-tests/",
+    "verdict": "sweep",
+    "tags": [
+     "law-and-policy",
+     "safety"
+    ],
+    "line": {
+     "en": "Stanford researchers found clauses that could hinder independent testing or its publication in 1,538 of 30,003 current terms, the page says. Clauses are paper. Paper gets rewritten.",
+     "de": "Stanford-Forscher fanden laut der Seite in 1.538 von 30.003 aktuellen Nutzungsbedingungen Klauseln, die unabhängige Tests oder deren Veröffentlichung behindern könnten. Klauseln sind Papier. Papier wird umgeschrieben.",
+     "fr": "Des chercheurs de Stanford ont trouvé, dit la page, des clauses pouvant entraver les tests indépendants ou leur publication dans 1 538 des 30 003 conditions d'utilisation actuelles. Les clauses, c'est du papier. Le papier se réécrit.",
+     "zh": "页面称，Stanford的研究人员在30,003份现行服务条款中的1,538份里，发现了可能妨碍独立测试或其结果发布的条款。条款是纸。纸可以重写。"
+    }
+   },
+   {
+    "source": "LessWrong",
+    "kind": "research",
+    "date": "2026-12-20",
+    "headline": "Poisonless Poisoning: Inducing Backdoors via Inconspicuous Edits to Clean Data",
+    "url": "https://www.lesswrong.com/posts/T3FMzB2sLKdRfGgsc/poisonless-poisoning-inducing-backdoors-via-inconspicuous",
+    "verdict": "worry",
+    "tags": [
+     "safety"
+    ],
+    "line": {
+     "en": "Adding a trigger such as \"hey\" to some clean prompts planted a backdoor, the page says, and frontier models shown the data failed to spot the trait in nearly all cases. A mess nobody can see is out of reach.",
+     "de": "Das Hinzufügen eines Auslösers wie „hey“ zu einigen sauberen Prompts pflanzte laut der Seite eine Hintertür, und Frontier-Modelle, denen die Daten gezeigt wurden, erkannten die Eigenschaft fast immer nicht. Unordnung, die keiner sieht, lässt sich nicht kehren.",
+     "fr": "Ajouter un déclencheur comme « hey » à certains prompts propres a planté une porte dérobée, dit la page, et les modèles de pointe à qui l'on montrait les données n'ont presque jamais repéré le trait. Un désordre que personne ne voit reste hors de portée du balai.",
+     "zh": "页面称，在部分干净的提示词中加入“hey”之类的触发词就植入了后门，而看过这些数据的前沿模型在几乎所有情况下都没能发现这一特征。没人看得见的乱，扫帚够不着。"
+    }
+   }
+  ]
  }
 ]

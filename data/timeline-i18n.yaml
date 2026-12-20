@@ -3418,5 +3418,41 @@
    "headline": "Anthropic 发布 Rattle，一种用于端到端验证软件的语言，作为不再维护的研究预览版",
    "text": "Anthropic 在 GitHub 上发布了 Rattle，这是一种类似 Rust 的语言，程序可以携带直至机器码的正确性证明。这是一个研究预览版：不维护，未经安全审计，存在已知漏洞。"
   }
+ },
+ "openai-claims-bsd-rank-conjecture": {
+  "en": {
+   "headline": "OpenAI posts a claimed proof of the Birch and Swinnerton-Dyer rank conjecture",
+   "text": "OpenAI put four manuscripts and 23,600 Lean files into its public mathematics repository on 19 December, claiming a proof that for every elliptic curve over the rationals the rank equals the order of vanishing of its L-function at one, the rank part of a Millennium Prize Problem. The company says the leading coefficient stays open in general."
+  },
+  "de": {
+   "headline": "OpenAI veröffentlicht einen behaupteten Beweis der Birch-und-Swinnerton-Dyer-Rangvermutung",
+   "text": "OpenAI stellte am 19. Dezember vier Manuskripte und 23.600 Lean-Dateien in sein öffentliches Mathematik-Repository und behauptet damit einen Beweis, dass für jede elliptische Kurve über den rationalen Zahlen der Rang der Verschwindungsordnung ihrer L-Funktion bei eins entspricht, dem Rangteil eines Millennium-Problems. Den führenden Koeffizienten nennt das Unternehmen im Allgemeinen weiterhin offen."
+  },
+  "fr": {
+   "headline": "OpenAI publie une preuve revendiquée de la conjecture du rang de Birch et Swinnerton-Dyer",
+   "text": "OpenAI a déposé le 19 décembre quatre manuscrits et 23 600 fichiers Lean dans son dépôt public de mathématiques, en revendiquant une preuve que, pour toute courbe elliptique sur les rationnels, le rang est égal à l'ordre d'annulation de sa fonction L en un, la partie « rang » d'un problème du prix du Millénaire. L'entreprise indique que le coefficient dominant reste ouvert en général."
+  },
+  "zh": {
+   "headline": "OpenAI发布对 Birch 与 Swinnerton-Dyer 秩猜想的声称证明",
+   "text": "OpenAI于12月19日将四份手稿和23,600个Lean文件放入其公开的数学仓库，声称证明了：对有理数域上的每条椭圆曲线，秩等于其L函数在1处的零点阶数，这是一道千禧年大奖难题中关于秩的部分。该公司表示，首项系数在一般情形下仍是开放的。"
+  }
+ },
+ "senate-passes-chip-export-package": {
+  "en": {
+   "headline": "The US Senate passes a chip export-control package and sends it to the House",
+   "text": "The US Senate passed a package of chip export-control bills without objection early on Sunday, 20 December, after the defence bill they were meant to travel with failed. It would require exported advanced AI chips to carry ways of verifying where they are, tighten exports of the most capable AI chips to China and other countries of concern, and press allies to match US limits on chipmaking equipment."
+  },
+  "de": {
+   "headline": "Der US-Senat verabschiedet ein Exportkontrollpaket für Chips und schickt es an das Repräsentantenhaus",
+   "text": "Der US-Senat verabschiedete in den frühen Morgenstunden des Sonntags, 20. Dezember, ohne Widerspruch ein Paket von Gesetzen zur Exportkontrolle für Chips, nachdem das Verteidigungsgesetz, mit dem sie zusammen laufen sollten, gescheitert war. Es würde vorschreiben, dass exportierte fortgeschrittene KI-Chips Mittel zur Überprüfung ihres Standorts tragen, die Ausfuhr der leistungsfähigsten KI-Chips nach China und in andere besorgniserregende Länder verschärfen und Verbündete drängen, die US-Grenzen für Anlagen zur Chipfertigung nachzuziehen."
+  },
+  "fr": {
+   "headline": "Le Sénat américain adopte un paquet de contrôle des exportations de puces et l'envoie à la Chambre",
+   "text": "Le Sénat américain a adopté sans objection, tôt dimanche 20 décembre, un paquet de projets de loi sur le contrôle des exportations de puces, après l'échec du projet de loi sur la défense auquel ils devaient être joints. Il exigerait que les puces d'IA avancées exportées permettent de vérifier où elles se trouvent, durcirait les exportations des puces d'IA les plus puissantes vers la Chine et d'autres pays préoccupants, et inciterait les alliés à s'aligner sur les limites américaines concernant les équipements de fabrication de puces."
+  },
+  "zh": {
+   "headline": "美国参议院通过芯片出口管制一揽子法案，送交众议院",
+   "text": "美国参议院于12月20日（周日）凌晨无异议通过一揽子芯片出口管制法案，此前与之捆绑的国防法案未能通过。该方案将要求出口的先进AI芯片带有可核查其所在位置的手段，收紧向中国及其他受关注国家出口最强AI芯片的限制，并促请盟友跟进美国对芯片制造设备的限制。"
+  }
  }
 }

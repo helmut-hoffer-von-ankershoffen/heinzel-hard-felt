@@ -3468,6 +3468,57 @@
      "url": "https://the-decoder.com/anthropic-built-rattle-a-rust-inspired-language-that-formally-verifies-code-down-to-machine-level/"
     }
    ]
+  },
+  {
+   "id": "openai-claims-bsd-rank-conjecture",
+   "date": "2026-12-19",
+   "headline": "OpenAI posts a claimed proof of the Birch and Swinnerton-Dyer rank conjecture",
+   "text": "OpenAI put four manuscripts and 23,600 Lean files into its public mathematics repository on 19 December, claiming a proof that for every elliptic curve over the rationals the rank equals the order of vanishing of its L-function at one, the rank part of a Millennium Prize Problem. The company says the leading coefficient stays open in general.",
+   "tags": [
+    "breakthroughs"
+   ],
+   "sources": [
+    {
+     "title": "History, \"December 19, 2026\", OpenAI",
+     "url": "https://github.com/openai/math/blob/main/history.md"
+    },
+    {
+     "title": "On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ, manuscript page, OpenAI",
+     "url": "https://github.com/openai/math/tree/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026"
+    },
+    {
+     "title": "Add December 19 mathematics manuscripts and Lean formalizations (pull request 10), OpenAI",
+     "url": "https://github.com/openai/math/pull/10"
+    },
+    {
+     "title": "OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics, The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1059950/openai-solves-another-millennium-prize-mathematics-problem"
+    },
+    {
+     "title": "OpenAI says its AI proved the Birch and Swinnerton-Dyer rank conjecture, The Next Web",
+     "url": "https://thenextweb.com/news/openai-birch-swinnerton-dyer-rank-conjecture-proof"
+    },
+    {
+     "title": "Rules for the Millennium Prize Problems, Clay Mathematics Institute",
+     "url": "https://www.claymath.org/millennium-problems/rules/"
+    }
+   ]
+  },
+  {
+   "id": "senate-passes-chip-export-package",
+   "date": "2026-12-20",
+   "headline": "The US Senate passes a chip export-control package and sends it to the House",
+   "text": "The US Senate passed a package of chip export-control bills without objection early on Sunday, 20 December, after the defence bill they were meant to travel with failed. It would require exported advanced AI chips to carry ways of verifying where they are, tighten exports of the most capable AI chips to China and other countries of concern, and press allies to match US limits on chipmaking equipment.",
+   "tags": [
+    "law-and-policy",
+    "compute-and-money"
+   ],
+   "sources": [
+    {
+     "title": "Congress rushes to tighten AI export controls in aftermath of Nvidia investigations, Associated Press",
+     "url": "https://www.dailymail.com/wires/ap/article-16384039/Congress-rushes-tighten-AI-export-controls-aftermath-Nvidia-investigations.html"
+    }
+   ]
   }
  ]
 }
