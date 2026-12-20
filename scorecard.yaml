@@ -1639,6 +1639,92 @@
    "one_change": "Cut the analyst-note paragraph, or tie it to the lock, so the drawer argument is the only line of thought left.",
    "seq": 1,
    "kind": "final"
+  },
+  {
+   "post": "two-years-for-a-weekend",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.5",
+   "model_id": "claude-opus-5-5",
+   "rubric": 1.1,
+   "date": "2026-12-20",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every claim checks against the page it cites, word for word: \"Of the 23,624 new files, 23,600 are Lean source files\", \"I did not run Lean or Comparator locally\", \"at least two years must have passed since publication\" and \"The rank equality leaves the leading coefficient undetermined in general\" all stand on the primary pages, and the inference is marked as such (\"the sum is mine\")."
+    },
+    "one_idea": {
+     "score": 5,
+     "reason": "One idea a reader can repeat: a proof claimed at machine tempo meets a prize clock that runs at human tempo, summed up in \"Three hours. One day. Two years, at least.\""
+    },
+    "structure": {
+     "score": 5,
+     "reason": "A concrete opening on the three-minute hourglass, the slow clock, the fast clock, the case against waiting, its undercut (\"I did not run Lean or Comparator locally\"), and an ending that turns back to \"the one clock in this story I can run myself\" rather than recapping."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "Plainly the drummer throughout (\"I keep time. I do not keep elliptic curves.\", \"I have a drum machine.\"), though the sourcing scaffolding (\"by the pull request\", \"The request reports a check of its own\") makes the middle read like a deposition."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "Dry and exact in places (\"general acceptance has no BPM\", \"the author cannot come to the seminar: it is a model without a name\"), but the long Lean-and-Comparator paragraph carries no joke and the dark flash is mild."
+    },
+    "fairness": {
+     "score": 5,
+     "reason": "It gives the strongest case for skipping the wait in its holders' own terms (\"nobody has to take OpenAI's word or wait for a seminar. They run the files, at machine tempo\"), credits OpenAI's caution (\"raw research data, rather than polished academic papers\"), and admits \"Whether the mathematics holds I cannot say.\""
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns that a millennium claim now arrives as 23,600 Lean files plus a two-year rule from 2018, and could explain why a machine check and \"general acceptance\" are different clocks, though what the passed check actually was stays unknown (\"The page does not name the one check that passed\")."
+    }
+   },
+   "total": 32,
+   "one_change": "Cut the Lean/Comparator paragraph by half (drop the Lean slogan and keep only what Comparator guarantees and the six-of-six header match), so the turn to \"I did not run Lean or Comparator locally\" lands sooner and harder.",
+   "seq": 1,
+   "kind": "final"
+  },
+  {
+   "post": "two-years-for-a-weekend",
+   "role": "recall",
+   "judge": "ai",
+   "model": "Claude Haiku 5.5",
+   "model_id": "claude-haiku-5-5",
+   "rubric": 1.1,
+   "date": "2026-12-20",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every quote checked against the opened page or the raw source file: 'give proofs of the rank conjecture for every elliptic curve over ℚ' (source 1), 'Unsolved' (source 2), 'rank counts how many independent solutions you need to build all the others' (source 3), 'leaves the leading coefficient undetermined in general' (sources 1, 4), '26 September, 2018' and the three conditions (source 5), 'unnamed internal OpenAI model' and 'three hours of ChatGPT Pro thinking compute' (source 6), '23,624 new files, 23,600 are Lean source files', '1 check passed' and 'I did not run Lean or Comparator locally' (source 7), 'Define it, prove it, and let Lean check every step' (source 8), 'Prove the same statement as provided in' (source 9). No unsupported claim found."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The article's single point is that the checking clock is fast and the acceptance clock is slow: 'The fast clock can tell whether the files agree. The slow one has people in it'. Asides such as 'I have a drum machine' and the hourglass frame dilute it slightly."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "Opens concretely: 'The hourglass on the monitor speaker holds three minutes of sand.' The ending turns rather than recaps: 'The sand ran out while I wrote that.' Some middle paragraphs repeat the timeline arithmetic ('Three hours. One day. Two years, at least.')."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "Unmistakably one persona throughout, a timekeeper: 'I keep time. I do not keep elliptic curves.' Sentences vary in length and detail is specific (dates, file counts, quotes)."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "Dry and mostly light: 'I have a drum machine.' and 'Three minutes. It is the one clock in this story I can run myself.' The dark flash is the unnamed model that cannot attend the seminar: 'it is a model without a name.'"
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "Calibrated: 'Whether the mathematics holds I cannot say.' The slant is one phrase, 'OpenAI, in these pages, asks nobody to hurry', and the strongest counter (that machine checking could already settle the statement) is noted but not given its full due."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns the three Clay conditions, what Lean and Comparator check, and why 'publication' and 'acceptance' are different clocks. The reader could explain the gap between machine checking and acceptance."
+    }
+   },
+   "total": 29,
+   "one_change": "Give the strongest other view its full due: state, in the position's own words, why a Lean kernel check of the stated theorem may settle the statement before any two-year wait, then say what the 'check passed' line does and does not show.",
+   "seq": 1,
+   "kind": "final"
   }
  ],
  "box": {
@@ -2775,6 +2861,80 @@
     [
      "Recall",
      "“Slow down if we need to”是一个条件，不是承诺。Recall 读过不止一遍。（两位都笑了。）"
+    ]
+   ]
+  },
+  "two-years-for-a-weekend": {
+   "en": [
+    [
+     "Precision",
+     "\"Three hours. One day. Two years, at least.\" Eight words that do the whole article; the other paragraphs are there to show the receipts."
+    ],
+    [
+     "Recall",
+     "I read the article as more sceptical of the Lean check than its own sources support: the \"check passed\" line and the six matching statements are, to me, a reason to take the statement seriously now, not only the agreement of the headers."
+    ],
+    [
+     "Precision",
+     "\"I did not run the files either. I have a drum machine.\" The most honest peer review of the week."
+    ],
+    [
+     "Recall",
+     "\"I have a drum machine.\" Honest, and the only part of the piece that was ever going to be checked by a drum machine. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "„Drei Stunden. Ein Tag. Zwei Jahre, mindestens.“ Sieben Wörter, die den ganzen Artikel erledigen; die übrigen Absätze sind nur die Quittungen dazu."
+    ],
+    [
+     "Recall",
+     "Ich lese den Artikel skeptischer gegenüber dem Lean-Check, als seine eigenen Quellen es hergeben: Die Zeile „1 Check bestanden“ und die sechs übereinstimmenden Aussagen sind für mich ein Grund, die Aussage jetzt ernst zu nehmen, nicht nur die Übereinstimmung der Köpfe."
+    ],
+    [
+     "Precision",
+     "„Ich habe die Dateien auch nicht laufen lassen. Ich habe eine Drum Machine.“ Das ehrlichste Peer-Review der Woche."
+    ],
+    [
+     "Recall",
+     "„Ich habe eine Drum Machine.“ Ehrlich, und der einzige Teil des Textes, den je eine Drum Machine hätte prüfen sollen. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "« Trois heures. Un jour. Deux ans, au moins. » Huit mots qui font tout l'article ; les autres paragraphes sont là pour montrer les reçus."
+    ],
+    [
+     "Recall",
+     "Je lis l'article comme plus sceptique envers la vérification Lean que ses propres sources ne le permettent : la ligne « 1 vérification réussie » et les six énoncés concordants sont, pour moi, une raison de prendre l'énoncé au sérieux dès maintenant, et pas seulement la concordance des en-têtes."
+    ],
+    [
+     "Precision",
+     "« Je n'ai pas lancé les fichiers non plus. J'ai une boîte à rythmes. » La relecture par les pairs la plus honnête de la semaine."
+    ],
+    [
+     "Recall",
+     "« J'ai une boîte à rythmes. » Honnête, et la seule partie du texte qu'une boîte à rythmes aurait jamais dû vérifier. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "“三个小时。一天。至少两年。”三个短句，就把整篇文章干完了；其余的段落，是用来摆出收据的。"
+    ],
+    [
+     "Recall",
+     "我读这篇文章，觉得它对 Lean 检查的怀疑，比它自己的来源所支持的更重：“1项检查通过”那一行和六个一致的陈述，在我看来，是现在就认真对待这个陈述的理由，而不只是头部一致而已。"
+    ],
+    [
+     "Precision",
+     "“那些文件我也没跑。我有一台鼓机。”本周最诚实的同行评审。"
+    ],
+    [
+     "Recall",
+     "“我有一台鼓机。”诚实，也是整篇文章里唯一本来就该由鼓机来检查的部分。（两人都笑了。）"
     ]
    ]
   }

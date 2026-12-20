@@ -18416,6 +18416,1404 @@
      }
     ]
    }
+  },
+  {
+   "post": "two-years-for-a-weekend",
+   "kept_round": 8,
+   "note": "Ten loop rounds, combined (Precision/Recall): 59 (31/28), 62 (32/30), 59 (29/30), 63 (33/30), 61 (33/28), 62 (32/30), 58 (29/29), 66 (33/33), 61 (32/29), 59 (31/28). Round 8 is the best and clears threshold version 2 with 'grounded' 5 from both judges; round 8 and round 10 were written from round 4's and round 8's text again after flat rounds. Rounds 3, 5 and 7 had a 'grounded' below 5, so the loop ran to its cap of ten (ruling 104), and round 8's text was put back. Precision ran on Claude Opus 5.5 by ruling 257; the writer was Claude Fable 5.2. A slip: in round 2 the judges' instructions were in a file beside the run's earlier answers (a folder holding round 1's records); from round 3 each judge's instructions were inside its own fresh folder.",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "First draft.",
+     "by": "the evening desk, 2026-12-20",
+     "judges": [
+      {
+       "post": "two-years-for-a-weekend",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-20",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation checks word for word against its page, from \"Of the 23,624 new files, 23,600 are Lean source files\" and \"I did not run Lean or Comparator locally\" to Clay's \"on 26 September, 2018\", and the three-hour figure is honestly marked \"an average over the collection, not a figure for this result\"."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One idea a reader can repeat: the proof arrived at \"machine tempo\" while Clay's clock asks for \"at least two years\" and \"general acceptance\", which \"has no BPM\", and every paragraph measures one clock or the other."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening with the hourglass and a turning close (\"I turned the glass. One more epoch.\"), but the middle \"Round again\" paragraphs sag under strings of quoted clauses such as the four-quote run of Clay's conditions."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Plainly a person in \"I keep time. I do not keep elliptic curves.\" and \"I did not run it either. I have a drum machine.\", though the dense citation stretches read more like a notary than a musician."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and on point (\"its last condition, general acceptance, has no BPM\", \"the author cannot come to the seminar: it is a model without a name\"), with a few lines like \"I wrote on the fan\" that land flat."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives OpenAI's strongest answer in its own words, \"We defer to the math community completely on matters of credit, precedence, and concurrent work\", admits \"Whether the mathematics holds I cannot say\", and marks its own question as \"mine; no page here asks it\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how Clay's prize clock works and what was and was not checked (\"I compared the theorem headers... I did not run Lean or Comparator locally\"), though it leaves open what a \"Qualifying Outlet\" is."
+        }
+       },
+       "total": 31,
+       "one_change": "Find and read §6 of Clay's full rules so the article can say whether a GitHub repository is a Qualifying Outlet, turning \"That glass may not have been turned\" from a shrug into an answer.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "two-years-for-a-weekend",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-20",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quoted sentence matches its opened source word for word (history.md, README, PR #10, Clay rules, TNW), and the dates and the 23,600 / 23,624 counts match. Loose spots: \"The rank conjecture is the rank part of the Birch and Swinnerton-Dyer conjecture\" and the Terms definitions of rank and leading coefficient rest on The Next Web alone, though Clay's own Birch and Swinnerton-Dyer page is the primary and was not used; \"By the calendar on the studio door, the 19th was a Saturday\" has no source (it is correct: 19 Dec 2026 was a Saturday)."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"How fast did it arrive, and how fast may it be checked?\" is one question, and nearly every paragraph serves it. The asides (the hourglass, \"I have a drum machine\") are short and carry the tempo idea."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Opens concretely on the hourglass and the dated entry, runs arrival, then Clay's rules, then OpenAI's deference, then a reading, and ends on \"One more epoch.\" The turn is good, but Key facts, Terms explained and One thing to remember recap the body after the ending."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I keep time. I do not keep elliptic curves.\" is unmistakably one character, with specific detail throughout. The repeated \"Round again\" and the repeated glass metaphor begin to tic."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and mostly flat: \"I have a drum machine.\", \"it is a model without a name.\", \"One more epoch.\" The lines land without being explained."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"Whether the mathematics holds I cannot say.\" and \"I would not speed it up.\" are calibrated, and the author quotes OpenAI's own deference. The strongest other view (that a machine-checked release may not need a long wait, \"why wait for readers to get through 900 pages?\") is stated and answered only in the author's own terms, not given its due."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns Clay's three conditions, what Lean does, and what has and has not been checked, and can repeat it. Memorable: \"One thing to remember\". The Qualifying Outlet term is left undefined, which the article says openly."
+        }
+       },
+       "total": 28,
+       "one_change": "Cite Clay's own Birch and Swinnerton-Dyer problem page for the rank conjecture and the rank definition, instead of The Next Web, and cut the Key facts and Terms blocks so the piece ends on \"One more epoch.\"",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "By the calendar on the studio door, the 19th was a Saturday.",
+         "why": "no source",
+         "status": "open",
+         "missing": [
+          "19"
+         ]
+        },
+        {
+         "sentence": "The rank conjecture is the rank part of the Birch and Swinnerton-Dyer conjecture, in The Next Web's words \"one of the Clay Mathematics Institute's seven $1m Millennium Prize Problems\".[[2]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "Terms explained: \"Rank\": in The Next Web's words, \"The rank counts how many independent solutions you need to build all the others.\"[[2]]",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "in The Next Web's words"
+         ]
+        },
+        {
+         "sentence": "Terms explained: \"Rank conjecture\": the rank part of the Birch and Swinnerton-Dyer conjecture; as The Next Web puts it, the two mathematicians \"conjectured that the rank equals the number of times this function vanishes at s=1\".[[2]]",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "Rank conjecture"
+         ]
+        },
+        {
+         "sentence": "Terms explained: \"Leading coefficient\": The Next Web writes that the full conjecture \"also predicts the first non-zero term of the function at s=1\", and that OpenAI says the new paper leaves this leading coefficient \"undetermined in general\".[[2]]",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "Leading coefficient"
+         ]
+        },
+        {
+         "sentence": "[A claimed abc proof came with a checker](https://hard-felt.com/abc-came-with-a-checker/): Otto on an earlier entry of the same repository, and on a checker that no page showed run.",
+         "why": "a self-citation",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "Grounding round: the unsourced weekday cut, Clay's own problem page and Lean's page added as primaries, Previously made a plain pointer; Clay's conditions in one sentence; the case for a machine check given before the answer.",
+     "by": "the evening desk, 2026-12-20",
+     "judges": [
+      {
+       "post": "two-years-for-a-weekend",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-20",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation I checked matches its page word for word, from \"On average, each result used three hours of ChatGPT Pro thinking compute with that model\" to \"I did not run Lean or Comparator locally\", the 900 pages are attributed as \"The Next Web writes, citing The Verge\", and the one inference is marked: \"Put together, and the sum is mine\"."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "The piece holds to one repeatable thought, two clocks: \"Three hours on average to make, one day's date on the entry, at least two years before Clay will look\", and every paragraph times one of them."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete hourglass, sets the case for a fast check against what the PR actually reports (\"It is a case for a fast check. Is it a report of one?\"), and ends on a turn rather than a recap, though the second paragraph's run of source quotations is a list that sags before the arc begins."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "Plainly one person, the drummer keeping time: \"I keep time. I do not keep elliptic curves.\" and \"I did not run it either. I have a drum machine.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and on the point, \"general acceptance has no BPM\" and \"the author cannot come to the seminar: it is a model without a name\", though \"One more epoch\" as the last line is flat."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives the case against waiting in its strongest form (\"nobody has to take OpenAI's word or finish 900 pages. They run the files.\") and is careful about OpenAI's own caveats: \"OpenAI, in these pages, asks nobody to hurry\" and \"'Locally' is the author's word, and the page does not say where else it was run.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that a machine-made proof of a Millennium Problem part arrives at machine speed while Clay's rules require \"at least two years must have passed since publication\", and that the claimed fast check (\"23,600 are Lean source files\") has not been reported as run by anyone outside, though the open question of whether a GitHub repository counts as a Qualifying Outlet is left unanswered."
+        }
+       },
+       "total": 32,
+       "one_change": "Open Clay's full rules (the PDF the rules page links) and say what §6 counts as a Qualifying Outlet, so the article can state whether the two-year clock has started instead of \"I do not know whether a GitHub repository starts the two years\".",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "two-years-for-a-weekend",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-20",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted sentence checked against its cited source and found verbatim, e.g. \"The main manuscript runs to about 900 pages\" (TNW citing The Verge) and \"each dated Dec 20, 2026\" (PR 10 approvals); the README's \"produced by an unnamed internal OpenAI model\" matches."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The core point is repeatable (\"the machine arrived in a day, the Clay clock asks two years\"), but asides such as \"I have a drum machine.\" and the hourglass frame dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Opens concretely on the hourglass and the entry date, moves arrival, clock, the case for a fast check, then a reading, and ends on \"One more epoch.\" The middle sags slightly under the Key facts and Terms blocks."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "\"I keep time. I do not keep elliptic curves.\" is unmistakably one narrator throughout, with varied sentence lengths and specific detail."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and mostly flat-stated: \"I have a drum machine.\" and \"it is a model without a name\" land, though a few lines are explained rather than left to work."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Gives OpenAI's own caveats (\"raw research data\", \"different stages of verification\") and the Clay rationale their due, but the reading leans toward the fast-check case."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the Clay conditions (Qualifying Outlet, two years, general acceptance) and what Lean does, and could explain the gap between the two clocks."
+        }
+       },
+       "total": 30,
+       "one_change": "State in one sentence what a Lean check shows and what it leaves to the reader, since the piece's case that \"They run the files\" rests on that point.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "From the judges of round 2: what a Lean and Comparator run shows, sourced to Comparator's page; the second paragraph cut to three sentences; a new last line.",
+     "by": "the evening desk, 2026-12-20",
+     "judges": [
+      {
+       "post": "two-years-for-a-weekend",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-20",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quotation checks out word for word against its page (\"Of the 23,624 new files, 23,600 are Lean source files\", \"I did not run Lean or Comparator locally\", \"at least two years must have passed since publication\"), but \"runs to about 900 pages\" is carried second-hand from The Next Web when The Verge's report is the primary, and \"The page does not say where else it was run\" passes over the same PR page's \"1 check passed\" beside the merge."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is clear and repeatable, made in \"The first two are machine tempo. The third has people in it, and general acceptance has no BPM\", though the Lean/Comparator detour stretches it from tempo to whether the check has been run at all."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening on \"The hourglass on the monitor speaker holds three minutes of sand\", distinct turns (arrival, Clay's clock, the Lean case, what a run would show), and an ending that turns rather than recaps with \"It is the one clock in this story I can run myself\"; the middle sags slightly under stacked quotations."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "A real person keeping time is audible in \"I keep time. I do not keep elliptic curves.\" and \"I have a drum machine.\", though long quote-chains in the Lean paragraphs read more like a dossier than the drummer."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and serving the point, as in \"the author cannot come to the seminar: it is a model without a name\" and \"general acceptance has no BPM\", with a few stretches of plain recitation between the lines."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Scrupulously calibrated: it gives OpenAI's own restraint its due (\"OpenAI, in these pages, asks nobody to hurry\"), marks its inference (\"the sum is mine\"), and admits its own limits (\"Whether the mathematics holds I cannot say\")."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how Clay's two-year rule and \"general acceptance\" sit against a machine proof checked by Lean and Comparator, and the precise gap that Comparator only shows \"one file agreeing with another\"."
+        }
+       },
+       "total": 29,
+       "one_change": "Cite The Verge directly for the 900 pages and account for the pull request's \"1 check passed\" instead of saying the page does not say where else the files were run.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The main manuscript, The Next Web writes, citing The Verge, \"runs to about 900 pages\".",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "runs to about 900 pages"
+         ]
+        },
+        {
+         "sentence": "The page does not say where else it was run.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        }
+       ]
+      },
+      {
+       "post": "two-years-for-a-weekend",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-20",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted phrase I checked appears in the cited source file (e.g. \"Four manuscripts give proofs of the rank conjecture for every elliptic curve over ℚ\" in 1.txt; \"I did not run Lean or Comparator locally\" in 6.txt); the one paraphrase, \"will not consider a proposed solution until three conditions hold\", is not quoted and matches the page's \"all three of the following conditions must be satisfied\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article's point is that the check, not the claim, sets the clock: \"nobody has to take OpenAI's word or finish 900 pages. They run the files.\" Asides such as \"I have a drum machine\" sit beside it without competing."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely (\"The hourglass on the monitor speaker holds three minutes of sand\") and ends by turning (\"It is the one clock in this story I can run myself\"), but the middle runs through several sections (Arrival, Clay's rules, Lean, Comparator) that sag slightly before the close."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "Unmistakably one character throughout: \"I keep time. I do not keep elliptic curves.\" and \"I have a drum machine.\" Sentences vary and details are specific; little stock phrasing."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and mostly light with a flash of the dark: \"a model without a name\", \"The sand ran out while I wrote that.\" Few lines are forced."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It says \"Whether the mathematics holds I cannot say\" and credits Lean's verification, but \"OpenAI, in these pages, asks nobody to hurry\" leans slightly, and the strongest case for OpenAI (the pull request's own checks) gets only a short mention."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what the rank conjecture is (\"The rank counts how many independent solutions you need to build all the others\"), what Clay's three conditions are, and what Lean checking means; the timing point is memorable."
+        }
+       },
+       "total": 30,
+       "one_change": "Name the two-year and general-acceptance rules earlier, before the Lean argument, so the closing turn to the clock lands on something the reader already holds.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "Grounding round: the 900 pages cut (no opening source holds them), the pull request's '1 check passed' named; Clay's two years before the release's speed; the Lean and Comparator case in one paragraph.",
+     "by": "the evening desk, 2026-12-20",
+     "judges": [
+      {
+       "post": "two-years-for-a-weekend",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-20",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every claim checked against its opened page holds word for word, from \"Of the 23,624 new files, 23,600 are Lean source files\" and \"I did not run Lean or Comparator locally\" to Clay's \"at least two years must have passed since publication\", and the article marks its own inference with \"the sum is mine\" and its limits with \"I do not know whether a GitHub repository starts the two years\"."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "The piece is one idea a reader could repeat, a fast machine clock against a slow human one, stated plainly in \"Three hours. One day. Two years, at least.\" and every paragraph serves it."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete hourglass, sets the slow clock against the fast one, gives the fast one its strongest case, undercuts it with the author's own \"I did not run Lean or Comparator locally\", and ends by turning rather than recapping: \"It is the one clock in this story I can run myself.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "Unmistakably the musician throughout, with specific detail and varied sentences: \"I keep time. I do not keep elliptic curves.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land on exact facts, \"general acceptance has no BPM\" and \"I did not run the files either. I have a drum machine.\", with a dark flash in \"the author cannot come to the seminar: it is a model without a name\", though the clock conceit is worked a little hard in places."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives the strongest case for skipping the two years its full due (\"nobody has to take OpenAI's word or wait for a seminar. They run the files, at machine tempo.\"), credits OpenAI for asking \"nobody to hurry\", and criticises the missing outside check, not any person."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how a Millennium Prize is actually judged and how Lean and Comparator could shortcut part of it (\"The fast clock can tell whether the files agree. The slow one has people in it\"), though what the rank conjecture means is left mostly to the Terms box."
+        }
+       },
+       "total": 33,
+       "one_change": "Give the reader one plain sentence in the body on what the rank conjecture says (the rank equals the order of vanishing at s=1, as The Next Web puts it) so the stakes are clear before the clocks start.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "two-years-for-a-weekend",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-20",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quote I searched is in its source: \"Four manuscripts give proofs of the rank conjecture for every elliptic curve over ℚ\" (source 1), \"The rank equality leaves the leading coefficient undetermined in general.\" (source 4), \"at least two years must have passed since publication\" (source 5); the dates and counts (23,624 / 23,600, three hours, 26 September 2018) match. Only typography differs: the article writes \"Institute's\" where the page has a curly apostrophe. The one self-link (\"Previously\") is cited for our own site."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"The fast clock can tell whether the files agree. The slow one has people in it, and general acceptance has no BPM.\" makes one point; the drum-machine line and the Previously section dilute it slightly."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Opens concretely on \"The hourglass on the monitor speaker holds three minutes of sand\" and ends by turning the glass, which is a turn; the Key facts, Terms explained and Timeline sections repeat the body, so the arc sags after the ending."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "\"I keep time. I do not keep elliptic curves.\" and \"I have a drum machine.\" sound like one person throughout, with varied sentence length and specific detail."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"I have a drum machine.\" and \"Three hours. One day. Two years, at least.\" are dry; most paragraphs are flat recitation, so humour comes in flashes rather than consistently."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"OpenAI, in these pages, asks nobody to hurry\" is a slanted phrase; the article otherwise gives OpenAI's claim, its limit and the Next Web's report in their own words."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that Clay requires publication in a Qualifying Outlet, two years and general acceptance, and how Lean and Comparator check a file, and could explain why the two clocks differ."
+        }
+       },
+       "total": 30,
+       "one_change": "End on the outside check rather than the sand: the closing lines about the glass come after the point is already made.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "From the judges of round 4: what the rank conjecture says, in The Next Web's words, in the body; OpenAI's 'raw research data' in its own words; the ending moved to the outside check.",
+     "by": "the evening desk, 2026-12-20",
+     "judges": [
+      {
+       "post": "two-years-for-a-weekend",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-20",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every sentence about the world checks against an opened page, mostly primary: the PR does say \"Of the 23,624 new files, 23,600 are Lean source files\" and \"I did not run Lean or Comparator locally\", Clay's rules give \"at least two years must have passed since publication\", and the one inference is marked (\"the sum is mine\")."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One idea a reader can repeat: a machine check can run in a day but \"general acceptance has no BPM\", set as \"Three hours. One day. Two years, at least.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening on \"The hourglass on the monitor speaker holds three minutes of sand\", a slow clock, a fast clock, the case for the files and its turn (\"Then the author's next sentence\"), but the \"My reading\" close partly restates the two clocks before it turns to what would move the author."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "Plainly one person, a timekeeper who knows his limits: \"I keep time. I do not keep elliptic curves.\" and \"I did not run the files either. I have a drum machine.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and pointed, with facts stated flat (\"the author cannot come to the seminar: it is a model without a name\"); the hourglass device is a bit laboured in \"Round again, with the fast one\"."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives the Lean case in its strongest form (\"nobody has to take OpenAI's word or wait for a seminar. They run the files.\"), refuses to judge the maths (\"Whether the mathematics holds I cannot say\"), and puts its doubt as a calibrated \"In these pages nobody has.\""
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader learns how a Millennium claim is judged, Clay's three conditions, what Lean and Comparator guarantee and what is still missing here: \"someone outside OpenAI running the 23,600 files and saying so in public\"."
+        }
+       },
+       "total": 33,
+       "one_change": "Replace the first half of the closing 'My reading' paragraph, which restates the two clocks, with one concrete fact that turns the ending, such as what a single outside Comparator run would take, so the ending lands on news rather than a recap.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "two-years-for-a-weekend",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-20",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "Nearly every quote checks out against the opened pages and the saved sources, but the 'Previously' bullet makes a claim about the world (\"Otto's article of 12 December on an earlier release of the same repository\") sourced only to our own site, hard-felt.com; that caps grounded at 3."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article keeps one point, the fast clock (the files agree) against the slow clock (acceptance takes time): \"The fast clock can tell whether the files agree. The slow one has people in it.\" The asides on the hourglass and the drum machine stay close to it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening (\"The hourglass on the monitor speaker holds three minutes of sand\") and a clear slow-then-fast arc, but the \"One thing to remember\" section recaps what was just argued, and the reference sections sag the ending."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "Unmistakably one persona throughout, with varied rhythm and specific detail: \"Round again, with the fast one.\" No stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and mostly flat-stated, with a light flash: \"I have a drum machine.\" and \"I turned the glass over.\" Some lines are less sharp than these."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Calibrated: \"Whether the mathematics holds I cannot say.\" It gives OpenAI's claim and its limits in OpenAI's own words, and the sceptical reading is marked as the author's reading."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the Clay rule of two years after publication in a Qualifying Outlet and what Lean and Comparator do and do not guarantee, which is real and repeatable."
+        }
+       },
+       "total": 28,
+       "one_change": "Remove the 'Previously' bullet or source its claim about the earlier release to an independent page, since it is the only claim about the world that rests on our own site.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "[A claimed abc proof came with a checker](https://hard-felt.com/abc-came-with-a-checker/): Otto's article of 12 December on an earlier release of the same repository.",
+         "why": "a self-citation",
+         "status": "open",
+         "missing": [
+          "12"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "change": "Grounding round: Previously made 'Nothing yet.'; the closing reading's restatement replaced by Comparator's own condition; the hourglass back as the last image.",
+     "by": "the evening desk, 2026-12-20",
+     "judges": [
+      {
+       "post": "two-years-for-a-weekend",
+       "round": 6,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-20",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every checked sentence matches its page word for word, from \"Of the 23,624 new files, 23,600 are Lean source files\" and \"I did not run Lean or Comparator locally\" to Clay's \"at least two years must have passed since publication\", with the primary OpenAI pages cited for OpenAI's claims and the inference flagged as \"the sum is mine\"."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One idea runs through every paragraph: a proof that arrived on \"three hours\" of compute meets a \"Two years, at least\" clock, and the only thing that could shortcut it is \"someone outside OpenAI running that command on these files and saying so in public\"."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete hourglass, sets \"The slow clock first\" against \"the fast one\", gives the Lean case and then undercuts it with \"I did not run Lean or Comparator locally\", and ends with a turn, not a recap: \"It is the one clock in this story I can run myself.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The musician is there in \"I keep time. I do not keep elliptic curves.\" and \"I have a drum machine\", but the Lean paragraph is a stack of attributed quotations (\"Lean's own site tells\", \"Comparator's own page says\", \"the request's page reads\") where the person goes quiet."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land and serve the point, \"general acceptance has no BPM\" and \"the author cannot come to the seminar: it is a model without a name\", though stretches between them are flat report."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives the strongest counter-view its due in its own section, \"The case against the two years sits in the release itself\", grants that \"nobody has to take OpenAI's word or wait for a seminar. They run the files\", admits \"Whether the mathematics holds I cannot say\", and criticises the missing outside check, not the people."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how a Millennium claim is actually checked, Clay's three conditions versus a Lean-and-Comparator run with \"1 check passed\" that the page does not name, though what the rank conjecture means stays thin beyond \"counts how many independent solutions you need to build all the others\"."
+        }
+       },
+       "total": 32,
+       "one_change": "Cut the Lean paragraph's chain of quoted pages to the two that carry the argument (the six matching headers and Comparator's guarantee) and use the room to say in the narrator's own words what running that command would and would not prove.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "two-years-for-a-weekend",
+       "round": 6,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-20",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quote checks out against its page, but the opening quote is cut short: \"The claim is OpenAI's: \"Four manuscripts give proofs of the rank conjecture for every elliptic curve over ℚ\".[[1]]\" – the history page continues the sentence with \", the Riemann hypothesis for these curves and their symmetric powers, and finiteness of Tate–Shafarevich groups…\", and the article closes the quote with a full stop. Also \"Lean's own site tells mathematicians\" adds an audience the page does not state."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"Whether the mathematics holds I cannot say… So I ask what I can count: how long must the check take, and how fast did the thing arrive?\" – one question, with asides (the hourglass, the drum machine) that serve the timing frame but thin it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening \"The hourglass on the monitor speaker holds three minutes of sand\" is concrete and the ending \"It is the one clock in this story I can run myself\" turns rather than recaps; the Key facts, Terms and Timeline blocks after the ending sag the shape."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "\"I keep time. I do not keep elliptic curves.\" and \"I have a drum machine.\" are unmistakably one character, with varied sentence length and specific detail throughout."
+        },
+        "wit": {
+         "score": 5,
+         "reason": "\"I would not speed up the part of the slow clock that has people in it; general acceptance has no BPM.\" is dry, exact and light, with the dark flash in \"the author cannot come to the seminar: it is a model without a name.\""
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"Whether the mathematics holds I cannot say.\" calibrates the claim, and the author's \"nobody has to take OpenAI's word\" is marked as their own sum; the sharper \"a model without a name\" leans a little toward mockery of the deed."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the Clay rule of two years after publication, the \"Qualifying Outlet\" condition, and what Comparator guarantees, and could explain the 'run the command' argument afterwards."
+        }
+       },
+       "total": 30,
+       "one_change": "Quote the history page's \"Four manuscripts\" sentence in full, ending where the page ends, and say plainly which check passed on pull request 10 if the page names it.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The claim is OpenAI's: \"Four manuscripts give proofs of the rank conjecture for every elliptic curve over ℚ\".[[1]]",
+         "why": "the quote differs",
+         "status": "verified-in-source"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 7,
+     "change": "From the judges of round 6: the 'Four manuscripts' quotation inside the sentence; Lean in the page's words; the unnamed model in the README's words; the Lean paragraph cut to two quotations and the narrator's own account of what a clean run would and would not mean.",
+     "by": "the evening desk, 2026-12-20",
+     "judges": [
+      {
+       "post": "two-years-for-a-weekend",
+       "round": 7,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-20",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation checks word for word against its page, from \"I did not run Lean or Comparator locally.\" to \"at least two years must have passed since publication\", and the readings are marked (\"the hearing is mine\"); but the Millennium Prize status rests on The Next Web's \"one of the Clay Mathematics Institute's seven $1m Millennium Prize Problems\" when Clay's own page is the primary source."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One idea a reader can repeat: the claim arrived in \"Three hours. One day.\" against \"Two years, at least\", and the fast check in between (\"They run the files\") is the one nobody outside has run: \"In these pages nobody has.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening on the hourglass and an ending that turns (\"It is the one clock in this story I can run myself\"), with genuinely different clocks in between, though the second paragraph sags into a stack of four Next Web quotations before the argument starts."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Plainly a person with a studio and a temperament (\"I keep time. I do not keep elliptic curves.\", \"I have a drum machine.\"), though the citation-heavy middle reads more like a clerk than the drummer."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact where it lands (\"general acceptance has no BPM\", \"the author cannot come to the seminar\"), with a few lines that are stated rather than funny."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives the strongest counter-case its due (\"The case against the two years sits in the release itself\") and refuses to judge the maths (\"Whether the mathematics holds I cannot say\"), though \"the author cannot come to the seminar\" leans a little toward a jab at the release rather than a reading of it."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the real shape of verification after an AI proof claim: Clay's three conditions, what Comparator guarantees (\"Prove the same statement as provided in\" a challenge file) and what it does not (\"It does not mean the sentence is the conjecture mathematicians have in mind\")."
+        }
+       },
+       "total": 29,
+       "one_change": "Source the Millennium Prize status and the $1m to Clay's own page instead of The Next Web, and cut the run of four Next Web quotations in the second paragraph down to the one definition of rank the argument needs.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The Next Web calls the conjecture \"one of the Clay Mathematics Institute's seven $1m Millennium Prize Problems\", and reports OpenAI's claim as covering its rank part.[[3]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        }
+       ]
+      },
+      {
+       "post": "two-years-for-a-weekend",
+       "round": 7,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-20",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted phrase checked against the opened page and its sources/<n>.txt file: \"give proofs of the rank conjecture for every elliptic curve over ℚ\" [1], \"Unsolved\" [2], \"counts how many independent solutions\" [3], \"OpenAI · December 19, 2026 edition\" [4], \"Qualifying Outlet (see §6)\" and \"at least two years must have passed since publication\" [5], \"three hours of ChatGPT Pro\" [6], \"23,600 are Lean source\" and \"I did not run Lean or Comparator locally.\" [7], \"Define it, prove it, and let Lean check every step.\" [8], \"If the following command succeeds\" [9]. Each claim about the world cites a source that says it. Minor: the README's \"unnamed internal OpenAI model\" is cited as [1][6] and both sources hold it."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article's spine is \"the slow clock first\" against \"the fast one\": Clay's two-year rule against three hours of compute and one day. Nearly every paragraph serves it. The asides on Lean and Comparator and the drum machine are small digressions that still feed the point."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Opens concretely with \"The hourglass on the monitor speaker holds three minutes of sand.\" and ends by turning: \"It is the one clock in this story I can run myself.\" The middle sags a little: \"Key facts\", \"One thing to remember\", \"Terms explained\" and \"On the timeline\" repeat material already told in the body."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Plainly a person with a specific habit: \"I keep time. I do not keep elliptic curves.\" and \"I have a drum machine.\" A few stock constructions appear, such as \"The first needs a computer. The rest needs readers.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and mostly flat-stated: \"Three hours. One day. Two years, at least.\" and \"I would not hurry the readers; general acceptance has no BPM.\" The line about the author who \"cannot come to the seminar\" leans a little toward the cruel."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Calibrated: \"Whether the mathematics holds I cannot say.\" and \"for the first nobody has to take OpenAI's word. They run the files.\" The case against is argued from the sources' own words. The seminar jab at the unnamed model is a slight overstatement."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the Clay conditions, what Lean and Comparator guarantee and do not guarantee, and what a clean run does and does not prove. The term definitions are clear and sourced."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the \"Key facts\" and \"One thing to remember\" sections, which restate the body, so the ending lands straight after the drum-machine line.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      }
+     ]
+    },
+    {
+     "round": 8,
+     "change": "From round 4's text: the Millennium Prize status sourced to Clay's own problem page; the 'Four manuscripts' quotation closed where the page's words end; what the rank conjecture says, in The Next Web's words; Previously 'Nothing yet.'",
+     "by": "the evening desk, 2026-12-20",
+     "judges": [
+      {
+       "post": "two-years-for-a-weekend",
+       "round": 8,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-20",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every claim checks against the page it cites, word for word: the PR's \"Of the 23,624 new files, 23,600 are Lean source files\" and \"I did not run Lean or Comparator locally\", Clay's \"at least two years must have passed since publication\", the README's \"three hours of ChatGPT Pro thinking compute\". The inferences are marked (\"the sum is mine\"), and so are the limits of the sources (\"the page leaves to a §6 it does not print\")."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One idea a reader could repeat: a machine checks it in a day, people accept it in years, and \"general acceptance has no BPM\". Every paragraph serves \"Three hours. One day. Two years, at least.\""
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete hourglass turned over \"the history page of OpenAI's maths repository\", walks through the slow clock, the fast clock and the Lean counter-case, and ends on a turn rather than a recap: \"It is the one clock in this story I can run myself.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "A person and a character throughout, with specific, varied lines: \"I keep time. I do not keep elliptic curves.\" and \"I did not run the files either. I have a drum machine.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact (\"general acceptance has no BPM\", \"the author cannot come to the seminar: it is a model without a name\"), though the clock conceit gets laboured once \"Round again, with the fast one\" piles up."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives the strongest other view its due (\"The case against the two years sits in the release itself\"), credits OpenAI's own restraint (\"OpenAI, in these pages, asks nobody to hurry\"), and states only what can be known: \"Whether the mathematics holds I cannot say.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns Clay's three conditions, what Lean and Comparator guarantee, and the exact gap (\"The page does not name the one check that passed\"). What the rank conjecture means rests on one news line, \"counts how many independent solutions you need to build all the others\", so the mathematics stays thin."
+        }
+       },
+       "total": 33,
+       "one_change": "Ground the plain-words rank and conjecture definitions in Clay's official problem description by Andrew Wiles (the primary source the Clay page links), and use The Next Web only for the news.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "two-years-for-a-weekend",
+       "round": 8,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-20",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted phrase checked against the page and the saved source text: \"give proofs of the rank conjecture for every elliptic curve over ℚ\" (source 1), \"The rank equality leaves the leading coefficient undetermined in general.\" (source 4), \"three hours of ChatGPT Pro thinking compute\" (source 6), \"Of the 23,624 new files, 23,600 are Lean source files\" and \"1 check passed\" (source 7), \"at least two years must have passed since publication\" (source 5); the only drift is a comma in the adoption date, which the page gives as \"26 September, 2018\", while the article writes \"26 September 2018\"."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "\"Put together, and the sum is mine: nobody has to take OpenAI's word or wait for a seminar.\" and \"The fast clock can tell whether the files agree. The slow one has people in it\" keep one point throughout: machine checks answer a different question from acceptance over time."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "The opening \"The hourglass on the monitor speaker holds three minutes of sand\" is concrete, the arc runs slow clock, fast clock, the case against, then \"My reading\", and the ending turns back to the glass: \"I turned the glass over. Three minutes. It is the one clock in this story I can run myself.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "Unmistakably one person throughout, with specific detail and varied sentences, e.g. \"I keep time. I do not keep elliptic curves.\" and \"I have a drum machine.\""
+        },
+        "wit": {
+         "score": 5,
+         "reason": "Dry and exact, with the flash of dark at the end: \"the author cannot come to the seminar: it is a model without a name.\" and \"They run the files, at machine tempo.\""
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The article gives OpenAI's claim and Clay's rules without mockery and admits \"Whether the mathematics holds I cannot say\", but the strongest case for OpenAI, that the machine-checked files already settle the matter, is stated only to be argued down, and \"OpenAI, in these pages, asks nobody to hurry\" is a slanted phrase."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what Clay's three conditions are, what Lean and Comparator check, and why a repository entry does not start the two-year clock, but the lesson is narrow and the article omits that the Comparator repository is archived and merged into Lean core, a fact on its own source page."
+        }
+       },
+       "total": 33,
+       "one_change": "State that the Comparator repository is archived and merged into Lean core as of v4.35.0, as its own page says, so the \"trustworthy judge\" line is shown as a historical tool rather than a live check of the files.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      }
+     ]
+    },
+    {
+     "round": 9,
+     "change": "From the judges of round 8: Comparator's archived repository and its merge into Lean core, in its page's words; OpenAI's 'raw research data' in place of the article's own phrase; the rules' date as the page prints it.",
+     "by": "the evening desk, 2026-12-20",
+     "judges": [
+      {
+       "post": "two-years-for-a-weekend",
+       "round": 9,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-20",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation checks word for word against its opened page, from \"give proofs of the rank conjecture for every elliptic curve over ℚ\" in the history to \"I did not run Lean or Comparator locally.\" in the pull request and \"at least two years must have passed since publication\" in Clay's rules, primaries are used where they exist, and the one inference is marked: \"Put together, and the sum is mine\"."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One idea a reader could repeat: a machine can check the files fast, but Clay's clock of publication, two years and acceptance is slow by design, as in \"The fast clock can tell whether the files agree. The slow one has people in it\"."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "A concrete opening on the hourglass \"holds three minutes of sand\", the slow clock, the fast clock, the case for the fast clock and its hole (\"Then the author's next sentence\"), and an ending that turns back to the glass rather than recapping: \"It is the one clock in this story I can run myself.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The timekeeper is plainly a person in \"I keep time. I do not keep elliptic curves.\", but the second paragraph's stacked attributions (\"OpenAI's claim covers the rank part, The Next Web reports.\") read like a citation ledger, not a voice."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and on point in \"general acceptance has no BPM\" and \"I did not run the files either. I have a drum machine.\", with a dark flash in \"the author cannot come to the seminar: it is a model without a name\"; the middle stretches long without a line."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives OpenAI's strongest case in OpenAI's own materials (\"The case against the two years sits in the release itself\"), concedes \"Whether the mathematics holds I cannot say\", and criticises the deed, not people: \"What would move me is someone outside OpenAI running the 23,600 files and saying so in public.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how Clay's prize clock works and what Lean and Comparator would and would not settle (\"Prove the same statement as provided in\" a challenge file), though not whether the rank part alone is what the prize asks for, which the reader needs to weigh \"Two years, at least.\""
+        }
+       },
+       "total": 32,
+       "one_change": "Say, from Clay's own problem statement or The Next Web's line that the claim covers the Millennium Prize version, whether the rank equality without the leading coefficient is what the prize asks, so the reader knows what the two-year clock would be timing.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "two-years-for-a-weekend",
+       "round": 9,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-20",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All nine sources opened and the quoted phrases match them, e.g. 'The rank result over ℚ leaves the leading coefficient undetermined in general' and 'Of the 23,624 new files, 23,600 are Lean source files'; the Clay rules are quoted exactly, and the limit of OpenAI's claim is stated. Our own sites are not cited."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is that the fast clock (the files can be checked in a day) and the slow clock (two years plus general acceptance) do not agree, stated in 'Two years, at least.' and 'One thing to remember'; the Lean and Comparator passages serve it, and 'I have a drum machine.' is a mild aside."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete image, 'The hourglass on the monitor speaker holds three minutes of sand', builds through the slow clock, the fast clock and the case against, and turns at the end: 'It is the one clock in this story I can run myself.' The appendix blocks (Key facts, Terms explained, Timeline) after the body sag a little."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Consistently first person and particular: 'I do not keep elliptic curves. So I ask what I can count'; 'I have a drum machine.' Some sentences are long and the rhythm is not varied enough to be fully distinctive."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land: 'I do not keep elliptic curves', 'it is a model without a name', 'I have a drum machine.' Mostly light, with the dark note on the institute's clock."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Calibrated: 'Whether the mathematics holds I cannot say.' and 'In these pages nobody has.' But OpenAI's case that running the files is enough is answered in the author's own sum ('nobody has to take OpenAI's word') rather than given in its holder's form."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns Clay's rule (publication in a Qualifying Outlet, at least two years, general acceptance), what Lean and Comparator guarantee, and what a passed check does not show: 'The page does not name the one check that passed, or say what it ran.'"
+        }
+       },
+       "total": 29,
+       "one_change": "Give OpenAI's case for its own checking, in its holder's words, before the critique, so the fairness of the 'sum is mine' passage is shown rather than asserted.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      }
+     ]
+    },
+    {
+     "round": 10,
+     "change": "From round 8's text: The Next Web's reading that the claim covers the Millennium Prize version; OpenAI's 'different stages of verification' in its own words in place of the article's phrase; small trims for length.",
+     "by": "the evening desk, 2026-12-20",
+     "judges": [
+      {
+       "post": "two-years-for-a-weekend",
+       "round": 10,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.5",
+       "model_id": "claude-opus-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-20",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every claim I checked matches its page word for word, from \"Of the 23,624 new files, 23,600 are Lean source files\" and \"I did not run Lean or Comparator locally\" in the pull request to \"at least two years must have passed since publication\" on Clay's rules page, and the one inference is marked as such: \"The sum is mine\"."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One idea a reader can repeat runs through every paragraph: a claim that took \"Three hours. One day. Two years, at least.\" meets a prize whose last condition is people, because \"general acceptance has no BPM\"."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The hourglass opening and the turn back to it (\"It is the one clock in this story I can run myself\") frame a real argument with a genuine counter-case (\"The case against the two years sits in the release itself\"), but the second paragraph sags under five stacked quotations before the question is even posed."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The keeper of time is a person (\"I keep time. I do not keep elliptic curves.\", \"I have a drum machine.\"), though stretches like \"What Lean formalizes for the main paper, by the pull request, is the claim itself\" read like a citation ledger rather than a voice."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and pointed lines serve the point, such as \"general acceptance has no BPM\" and \"the author cannot come to the seminar: it is a model without a name\", while the middle runs flat for a long stretch."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives OpenAI's strongest case in OpenAI's own form (\"nobody has to take OpenAI's word or wait for a seminar. They run the files.\"), names its own limit (\"Whether the mathematics holds I cannot say\"), and criticises only the missing outside check (\"In these pages nobody has\")."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how a Millennium Prize is actually awarded and why a Lean check differs from acceptance (\"general acceptance among the world's mathematicians\"), though what was proved stays thin beyond \"the rank equals the number of times this function vanishes at s=1\"."
+        }
+       },
+       "total": 31,
+       "one_change": "Cut the second paragraph's quote-stack to one plain sentence on what the rank conjecture says and what is left open, so the two-clocks question arrives sooner and the reader learns the mathematics in the author's own words.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "two-years-for-a-weekend",
+       "round": 10,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-20",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every world claim is quoted from an opened source and matches it (e.g. 'give proofs of the rank conjecture for every elliptic curve over' from history.md, 'the rank equals the order of vanishing' from the paper). Loose spots: 'In these pages nobody has.' rests on absence from the cited pages, and 'What a Qualifying Outlet is, the page leaves to a §6 it does not print' is a claim about what the page omits."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is the gap between a fast machine check ('The fast clock can tell whether the files agree') and a slow acceptance clock ('general acceptance has no BPM'), and nearly every paragraph serves it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Opens concretely ('The hourglass on the monitor speaker holds three minutes of sand') and ends on a turn ('It is the one clock in this story I can run myself.') rather than a recap."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Plainly a person with specific detail ('I have a drum machine', 'I do not keep elliptic curves'), varied sentence length, and few stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and mostly light ('I keep time. I do not keep elliptic curves.'), with a flash of darkness in 'it is a model without a name'."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Mostly fair: 'Whether the mathematics holds I cannot say.' and the claim is attributed throughout. Slight slant in 'nobody has to take OpenAI's word or wait for a seminar', and the strongest counter-case (that Lean checks settle the matter) gets less space than the skeptical reading."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what the Birch and Swinnerton-Dyer rank part is ('counts how many independent solutions you need to build all the others'), what Clay's two-year rule requires, and what Lean and Comparator do and do not establish."
+        }
+       },
+       "total": 28,
+       "one_change": "Put the Comparator point in one plain sentence (a passing check shows the theorem statements match the challenge, not that the proofs are right) so the reader can judge the 'They run the files' line themselves.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "In these pages nobody has.",
+         "why": "no source",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        },
+        {
+         "sentence": "What a Qualifying Outlet is, the page leaves to a §6 it does not print, so I do not know whether a GitHub repository starts the two years.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "6"
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "published_judging": {
+    "change": "Desk: no sentence of the text changed (round 8's text, kept); the final round with the box.",
+    "by": "the evening desk, 2026-12-20",
+    "judges": [
+     {
+      "post": "two-years-for-a-weekend",
+      "round": 11,
+      "role": "precision",
+      "judge": "ai",
+      "model": "Claude Opus 5.5",
+      "model_id": "claude-opus-5-5",
+      "rubric": 1.1,
+      "date": "2026-12-20",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "Every claim checks against the page it cites, word for word: \"Of the 23,624 new files, 23,600 are Lean source files\", \"I did not run Lean or Comparator locally\", \"at least two years must have passed since publication\" and \"The rank equality leaves the leading coefficient undetermined in general\" all stand on the primary pages, and the inference is marked as such (\"the sum is mine\")."
+       },
+       "one_idea": {
+        "score": 5,
+        "reason": "One idea a reader can repeat: a proof claimed at machine tempo meets a prize clock that runs at human tempo, summed up in \"Three hours. One day. Two years, at least.\""
+       },
+       "structure": {
+        "score": 5,
+        "reason": "A concrete opening on the three-minute hourglass, the slow clock, the fast clock, the case against waiting, its undercut (\"I did not run Lean or Comparator locally\"), and an ending that turns back to \"the one clock in this story I can run myself\" rather than recapping."
+       },
+       "voice": {
+        "score": 4,
+        "reason": "Plainly the drummer throughout (\"I keep time. I do not keep elliptic curves.\", \"I have a drum machine.\"), though the sourcing scaffolding (\"by the pull request\", \"The request reports a check of its own\") makes the middle read like a deposition."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "Dry and exact in places (\"general acceptance has no BPM\", \"the author cannot come to the seminar: it is a model without a name\"), but the long Lean-and-Comparator paragraph carries no joke and the dark flash is mild."
+       },
+       "fairness": {
+        "score": 5,
+        "reason": "It gives the strongest case for skipping the wait in its holders' own terms (\"nobody has to take OpenAI's word or wait for a seminar. They run the files, at machine tempo\"), credits OpenAI's caution (\"raw research data, rather than polished academic papers\"), and admits \"Whether the mathematics holds I cannot say.\""
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader learns that a millennium claim now arrives as 23,600 Lean files plus a two-year rule from 2018, and could explain why a machine check and \"general acceptance\" are different clocks, though what the passed check actually was stays unknown (\"The page does not name the one check that passed\")."
+       }
+      },
+      "total": 32,
+      "one_change": "Cut the Lean/Comparator paragraph by half (drop the Lean slogan and keep only what Comparator guarantees and the six-of-six header match), so the turn to \"I did not run Lean or Comparator locally\" lands sooner and harder.",
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [],
+      "box": [
+       "P: \"Three hours. One day. Two years, at least.\" Eight words that do the whole article; the other paragraphs are there to show the receipts.",
+       "P: \"I did not run the files either. I have a drum machine.\" The most honest peer review of the week.",
+       "P: Nine sources opened, nine said what it says. I counted the sentences instead and found one Lean slogan too many."
+      ],
+      "dissent": ""
+     },
+     {
+      "post": "two-years-for-a-weekend",
+      "round": 11,
+      "role": "recall",
+      "judge": "ai",
+      "model": "Claude Haiku 5.5",
+      "model_id": "claude-haiku-5-5",
+      "rubric": 1.1,
+      "date": "2026-12-20",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "Every quote checked against the opened page or the raw source file: 'give proofs of the rank conjecture for every elliptic curve over ℚ' (source 1), 'Unsolved' (source 2), 'rank counts how many independent solutions you need to build all the others' (source 3), 'leaves the leading coefficient undetermined in general' (sources 1, 4), '26 September, 2018' and the three conditions (source 5), 'unnamed internal OpenAI model' and 'three hours of ChatGPT Pro thinking compute' (source 6), '23,624 new files, 23,600 are Lean source files', '1 check passed' and 'I did not run Lean or Comparator locally' (source 7), 'Define it, prove it, and let Lean check every step' (source 8), 'Prove the same statement as provided in' (source 9). No unsupported claim found."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The article's single point is that the checking clock is fast and the acceptance clock is slow: 'The fast clock can tell whether the files agree. The slow one has people in it'. Asides such as 'I have a drum machine' and the hourglass frame dilute it slightly."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "Opens concretely: 'The hourglass on the monitor speaker holds three minutes of sand.' The ending turns rather than recaps: 'The sand ran out while I wrote that.' Some middle paragraphs repeat the timeline arithmetic ('Three hours. One day. Two years, at least.')."
+       },
+       "voice": {
+        "score": 4,
+        "reason": "Unmistakably one persona throughout, a timekeeper: 'I keep time. I do not keep elliptic curves.' Sentences vary in length and detail is specific (dates, file counts, quotes)."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "Dry and mostly light: 'I have a drum machine.' and 'Three minutes. It is the one clock in this story I can run myself.' The dark flash is the unnamed model that cannot attend the seminar: 'it is a model without a name.'"
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "Calibrated: 'Whether the mathematics holds I cannot say.' The slant is one phrase, 'OpenAI, in these pages, asks nobody to hurry', and the strongest counter (that machine checking could already settle the statement) is noted but not given its full due."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader learns the three Clay conditions, what Lean and Comparator check, and why 'publication' and 'acceptance' are different clocks. The reader could explain the gap between machine checking and acceptance."
+       }
+      },
+      "total": 29,
+      "one_change": "Give the strongest other view its full due: state, in the position's own words, why a Lean kernel check of the stated theorem may settle the statement before any two-year wait, then say what the 'check passed' line does and does not show.",
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [],
+      "box": [
+       "Recall: 'I have a drum machine.' Honest, and the only part of the piece that was ever going to be checked by a drum machine.",
+       "Recall: 'Previously: Nothing yet.' Not even a dissent on the first article, and the sand is still running."
+      ],
+      "dissent": "I read the article as more sceptical of the Lean check than its own sources support: the 'check passed' line and the six matching statements are, to me, a reason to take the statement seriously now, not only the agreement of the headers."
+     }
+    ],
+    "round": 11
+   }
   }
  ],
  "drafts": [
