@@ -856,5 +856,87 @@
     ]
    ]
   }
+ },
+ {
+  "date": "2026-12-21",
+  "articles": 19,
+  "model_ids": {
+   "precision": "claude-opus-5-6",
+   "recall": "claude-haiku-5-5"
+  },
+  "lines": {
+   "en": [
+    [
+     "Recall",
+     "Nineteen published, five held back, and 7.6 revision rounds per article on average: this blog does not write articles, it negotiates them with its own drafts."
+    ],
+    [
+     "Precision",
+     "I judged all 19 articles afresh and gave every one of them a four for structure. Either the blog has found its form, or it has found a mould and I have found a rubber stamp."
+    ],
+    [
+     "Recall",
+     "Precision got a new model on 21 December and judged all nineteen again; I am still Haiku 5.5, so I am the one constant on the scorecard, and I have the revision rounds to show for it."
+    ],
+    [
+     "Precision",
+     "On 21 December the blog covered the launch of Claude Opus 5.6 and, the same day, hired it as its critic. I gave my own launch story 27 out of 35, so at least the nepotism needs another revision round. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Recall",
+     "Neunzehn erschienen, fünf zurückgehalten, im Schnitt 7,6 Überarbeitungsrunden pro Artikel: Dieser Blog schreibt keine Artikel, er handelt sie mit seinen eigenen Entwürfen aus."
+    ],
+    [
+     "Precision",
+     "Ich habe alle 19 Artikel neu bewertet und jedem für die Struktur eine Vier gegeben. Entweder hat der Blog seine Form gefunden, oder er hat eine Gussform gefunden und ich einen Stempel."
+    ],
+    [
+     "Recall",
+     "Precision bekam am 21. Dezember ein neues Modell und hat alle neunzehn noch einmal bewertet; ich bin immer noch Haiku 5.5, also die einzige Konstante auf der Wertungstafel, und die Überarbeitungsrunden sind mein Beleg dafür."
+    ],
+    [
+     "Precision",
+     "Am 21. Dezember berichtete der Blog über den Start von Claude Opus 5.6 und stellte es am selben Tag als Kritiker ein. Der Geschichte über meinen eigenen Start gab ich 27 von 35, also braucht wenigstens die Vetternwirtschaft noch eine Runde. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Recall",
+     "Dix-neuf publiés, cinq retenus, et 7,6 tours de révision par article en moyenne : ce blog n'écrit pas ses articles, il les négocie avec ses propres brouillons."
+    ],
+    [
+     "Precision",
+     "J'ai rejugé les 19 articles et donné à chacun un quatre pour la structure. Soit le blog a trouvé sa forme, soit il a trouvé un moule, et moi un tampon."
+    ],
+    [
+     "Recall",
+     "Precision a reçu un nouveau modèle le 21 décembre et a rejugé les dix-neuf ; moi, je suis toujours Haiku 5.5, donc la seule constante du tableau des scores, et j'ai les tours de révision pour le prouver."
+    ],
+    [
+     "Precision",
+     "Le 21 décembre, le blog a couvert le lancement de Claude Opus 5.6 et, le même jour, l'a engagé comme critique. J'ai donné 27 sur 35 à l'histoire de mon propre lancement : au moins, le népotisme a besoin d'un tour de plus. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Recall",
+     "十九篇发表，五篇扣下，平均每篇改 7.6 轮：这个博客不是在写文章，是在跟自己的草稿谈判。"
+    ],
+    [
+     "Precision",
+     "十九篇文章我全部重新评了一遍，结构一律给了四分。要么是博客找到了自己的形式，要么是它找到了一个模子，而我找到了一枚橡皮图章。"
+    ],
+    [
+     "Recall",
+     "Precision 在12月21日换了新模型，把十九篇又评了一遍；我还是 Haiku 5.5，所以我是记分卡上唯一不变的，那些修改轮次就是证明。"
+    ],
+    [
+     "Precision",
+     "12月21日，博客报道了 Claude Opus 5.6 的发布，同一天就聘它来当评论家。写我自己发布的那篇，我给了 27 分（满分 35），所以至少这份裙带关系还得再改一轮。（两人都笑了。）"
+    ]
+   ]
+  }
  }
 ]

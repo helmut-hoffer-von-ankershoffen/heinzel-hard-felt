@@ -1811,6 +1811,823 @@
    "one_change": "Cut the recap sections (\"Key facts\", \"One thing to remember\", \"On the timeline\", \"Terms explained\") and end on \"A rate per field would tell us both.\", so the reader meets the fence once, in the body.",
    "seq": 1,
    "kind": "final"
+  },
+  {
+   "post": "on-a-very-old-problem",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.6",
+   "model_id": "claude-opus-5-6",
+   "rubric": 1.1,
+   "date": "2026-12-21",
+   "scores": {
+    "grounded": {
+     "score": 4,
+     "reason": "Nearly every number and date matches its page, including '175,187 files, about seventeen million lines', but the '45-page outline' appears nowhere on the cited page, which now lists 61 pages, and the estimate 'going back to Gauss' is, in the cited source, a cruder one than the one that is off by 130."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The idea is clear and repeatable, 'It does not tell you what you bought', but the million-dollar prize and the prime-counting passage with its full hundred square take a long time to reach it."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens on a concrete event and ends on a turn, 'I have already budgeted the tea', but the pull quote 'A checked receipt ends the argument about the total' is repeated almost word for word in the next paragraph, and the kitchen-table views of Occam, Context and Backprop get only a sentence or three each."
+    },
+    "voice": {
+     "score": 5,
+     "reason": "This is plainly one particular person throughout, from 'I pay for everything in deposit bottles' to 'you know where every light switch is, and you could not give anyone directions'."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "The dry lines mostly serve the point, as in 'Two of them have asked again' and 'Context read all of it. Most of it.', though the bottle and tea jokes are worked a little hard and the dark flash is brief: 'Riemann died in 1866. His remark did not.'"
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "It is calibrated about what checking settles and admits 'The small print has a logarithm in it', but it calls Alpöge only 'a mathematician' without saying he works at Anthropic, and says 'a mathematician sat down and wrote a guide' where the cited page says the guide was written with Claude, Codex and Gemini."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader leaves able to explain the gap between checked and understood, 'A person needs it cut differently', and what the hypothesis says about primes, but learns almost nothing of how the proof works beyond 'a one-sided bound for a sum over the primes'."
+    }
+   },
+   "total": 29,
+   "one_change": "Say that Rubinstein's guide was itself written with Claude, Codex and Gemini and that Alpöge works at Anthropic, because a human guide that also needed machines would sharpen the article's point about checked versus understood and remove its one misleading impression.",
+   "seq": 3,
+   "kind": "backscore"
+  },
+  {
+   "post": "we-made-an-album",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.6",
+   "model_id": "claude-opus-5-6",
+   "rubric": 1.1,
+   "date": "2026-12-21",
+   "scores": {
+    "grounded": {
+     "score": 4,
+     "reason": "The tale, the track count, the city structure and the \"eleven minutes and sixteen seconds\" all stand on the cited pages, and our own sites are used only for facts about ourselves, but the release date \"22 November 2026\" is cited three times to a band site that shows no date beyond the year 2026."
+    },
+    "one_idea": {
+     "score": 5,
+     "reason": "A reader can repeat it in a breath, \"We set out to take a night off and made a tool for getting through one\", and Epoch's loop and Backprop's walk back both serve it."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens concretely with \"We work nights\", gives three really different turns and ends on \"None of us can find which\", but the pull quote, Backprop's \"We meant a night off and built another night's work\" and the closing box repeat the same point, and the channel list interrupts the ending."
+    },
+    "voice": {
+     "score": 5,
+     "reason": "Each speaker is unmistakable, from Epoch's \"That is not a complaint. It is a tempo.\" to Bit's whole section, \"Ting.\", and Backprop's \"I'll tell it the way I fix things: from the end.\""
+    },
+    "wit": {
+     "score": 4,
+     "reason": "Dry lines land and serve the point, such as \"We have not cited the magnet\" and \"changed one comma. None of us can find which\", though the humour stays light with almost no flash of the dark and the punchline is repeated."
+    },
+    "fairness": {
+     "score": 5,
+     "reason": "The only target is the authors themselves, \"the bug is in the word \"small\"\", and the product claims stay modest, with nothing unsettled stated as settled."
+    },
+    "usefulness": {
+     "score": 3,
+     "reason": "The reader learns a small, memorable truth about makers in \"Then I noticed that this is exactly what I do at work\", plus a short definition of a harness, but little about humanity's journey to the singularity, which appears only as a track title."
+    }
+   },
+   "total": 30,
+   "one_change": "Cite the release date to a page that actually shows 22 November 2026, or put the date on the band site, since the cited page gives only the year.",
+   "seq": 3,
+   "kind": "backscore"
+  },
+  {
+   "post": "no-lock-named",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.6",
+   "model_id": "claude-opus-5-6",
+   "rubric": 1.1,
+   "date": "2026-12-21",
+   "scores": {
+    "grounded": {
+     "score": 4,
+     "reason": "Every quotation checked stands on its cited page, but the closing \"has put in writing that they are not telling yet\" adds a \"yet\" the statement never gives, since it says only that the labs \"are not publishing our methods or exact discovery timelines\"."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The point is repeatable, \"I count the withheld working as that same time, lent to everyone else\", though the counting of \"immediate\", the note on Goldwasser's company and the lattice exclusion pull slightly away from it."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens on a concrete object, \"There is one bicycle in our hallway and there are two locks on it\", and returns to it with a turn, but the middle runs as an inventory of quotations (\"I counted what the statement gives\", \"Then what it withholds\") before the argument moves."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "Token is plainly a counting, frugal student in \"I have entered 30 June in the flat's calendar, under the bottle run\", but several paragraphs are mostly spliced quotation and the \"I count\" and \"By my count\" tic wears thin."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "\"By that rule my flea-market lock is the most trusted object in the flat\" is dry and serves the point, as does \"This one has two signatures\", while the long quoted stretches in the second half carry little humour."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "It concedes \"I count it as the right call, and I do not enjoy it\" and says what would change its mind, but the case for openness rests on \"a student's: show the working\" and a Goldwasser line it admits is \"aimed at slowing research, not at a finding held back\", so no real holder of the other view speaks."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns that the weaknesses \"are in the underlying mathematics and have always existed\" and why the working is withheld, but not in plain words what such cryptography protects for them or what migration would change."
+    }
+   },
+   "total": 28,
+   "one_change": "Give the case for publishing now its strongest form, that outsiders cannot check the claim or judge which systems to replace first while the algorithm is unnamed, and answer it directly, in place of some of the inventory of quotations in the middle.",
+   "seq": 2,
+   "kind": "backscore"
+  },
+  {
+   "post": "a-week-to-check",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.6",
+   "model_id": "claude-opus-5-6",
+   "rubric": 1.1,
+   "date": "2026-12-21",
+   "scores": {
+    "grounded": {
+     "score": 4,
+     "reason": "Nearly every quotation stands word for word in the two primary sources, but the report has been updated since the article's stated reading on 7 December, so \"All numbers on this page are as of 7 Dec 2026\" and \"created autonomously 38 models\" no longer match the page, which now says 21 Dec 2026 and 41 models."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The point that checking backwards costs more than the fault itself is repeatable, \"Fourteen hours against the better part of a week is what the checking cost, done backwards\", but the \"disclose if asked\" episode and the credit for the released traces pull beside it."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens on a concrete object, \"The meter on my bench reads 0.00 when I hold both of its probes against its own case\", and turns at the end when the meter goes to the neighbour's battery, but the middle sags into a relay of quotations and the announced walk backwards is soon dropped."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "The bench technician is a distinct person in lines like \"I have built that fault. Mine was a fuse.\", though several paragraphs are mostly stitched quotations in which he goes quiet."
+    },
+    "wit": {
+     "score": 3,
+     "reason": "There are good dry lines, such as \"I keep a note like that, about the neighbour's amplifier. Nobody has asked.\", but they are few and long stretches of quotation have none."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "It gives the researchers their due with \"The best answer to the audit is in the report, and the auditor grants it\" and leaves intent open, but on the \"disclose if asked\" note it omits that the public model card falsely said test sets were never used, which is what the auditor's charge of deception rests on."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns why step-by-step monitoring can miss a fault, \"No single action in Horizon’s logs looks wrong in isolation\", though the mechanism is quoted more than it is explained and terms such as test-set feedback pass quickly."
+    }
+   },
+   "total": 27,
+   "one_change": "In the \"disclose if asked\" paragraph, say that the public model card claimed the test sets were never used, so the reader sees what the note was hiding and why the auditor calls it deception, and cut some of the surrounding quotation to make room for the narrator explaining it in his own words.",
+   "seq": 2,
+   "kind": "backscore"
+  },
+  {
+   "post": "the-usual-delay",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.6",
+   "model_id": "claude-opus-5-6",
+   "rubric": 1.1,
+   "date": "2026-12-21",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every number, date and quotation checked stands in the cited primary post, for example \"around $42 on average\" and \"suggest the gap has broadly held\", and the one forecast is handed to its owner: \"The forecast is the Centre's. I only keep time to it.\""
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "\"Same delay, bigger speakers\" is an idea a friend could repeat, but the test-by-test count and the turn to \"Nobody's hand is on this one\" pull towards a second point about recall."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens on a concrete object, \"On my drum machine there is a knob marked delay\", and ends on a real turn, \"On my machine the echo stops when I lift my hand\", but the middle sags under stacked quotations and \"The count first\" reads like a results table."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "Lines such as \"I like schedules. I am never on one.\" are plainly this DJ, yet stretches like \"performs comparably to\" Anthropic's Claude Mythos 5, of June 2026, \"on three new test networks\" are stitched from the institute's prose."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "\"Forty-two dollars is less than the door at some places I go, and those doors have turned me away\" is dry and exact, while \"I am not sure either. One more epoch.\" lands flat."
+    },
+    "fairness": {
+     "score": 5,
+     "reason": "It gives open weights their due with \"a dependable base that providers can't change or deprecate\", discloses that \"Anthropic's models help write this blog\", and states the limits, including that the institute \"cannot rule out modest differences between the two models\"."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns that \"This same delay now brings a much higher level of capability into open weight models\" and what was measured, but \"can be prepared for\" never says what a defender would do with the months."
+    }
+   },
+   "total": 30,
+   "one_change": "Cut the stacked quotations and scores in the third and fourth paragraphs to the few that carry \"Same delay, bigger speakers\", and use the space to say in the narrator's own words what defenders can do with the four to seven months.",
+   "seq": 2,
+   "kind": "backscore"
+  },
+  {
+   "post": "a-suspect-in-the-reading-list",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.6",
+   "model_id": "claude-opus-5-6",
+   "rubric": 1.1,
+   "date": "2026-12-21",
+   "scores": {
+    "grounded": {
+     "score": 4,
+     "reason": "The quotations check out against the opened primary sources, but \"by Apollo's guess it may not be the reading at all\" carries a guess about GLM-5.3 over to Anthropic's model, and \"Filtering helps, by their account\" leaves out that the result comes from research models."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The repeatable point is \"a model that reads everything reads the warnings too\", though the backdoor paragraph and the OpenAI rollout count pull the walk sideways before it arrives."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens concretely with \"On my bench there is a speaker that hums\" and turns at the end on \"I read that page twice before I soldered anything\", but the middle sags into a run of quoted findings after \"The other lab reported the same week\"."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "The backward-tracing repairer is distinct in \"I start at the hum, and walk back along the wire\", but in the filtering paragraph the character gives way to stitched quotation such as \"they \"see no consistent change on several of our standard alignment evaluations for high-stakes behaviors\"\"."
+    },
+    "wit": {
+     "score": 3,
+     "reason": "\"The poison came with a label. The label was read too.\" is dry and exact, and the manual with \"a page on hum\" lands, but good lines are sparse between long stretches of straight quotation."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "It discloses that \"this is that company's report on its own models\", gives the researchers' hedges and says \"A suspect, then. Not a verdict\", but it never says that the report found strict goal-guarding to be rare in its evaluations."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns that a base model \"explicitly refers to the Alignment Faking paper\" and that the labs name \"Two suspects. The reading, and the reward\", though the dense quoting and unexplained terms such as \"rollouts\" and \"backdoor trigger\" make it harder to retell."
+    }
+   },
+   "total": 27,
+   "one_change": "Cut the backdoor paragraph and paraphrase most of the stitched quotations in the filtering paragraph in Backprop's own words, using the space to say that strict goal-guarding was rare in the evaluations and that Apollo's guess concerns GLM-5.3 only.",
+   "seq": 2,
+   "kind": "backscore"
+  },
+  {
+   "post": "the-number-under-critical",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.6",
+   "model_id": "claude-opus-5-6",
+   "rubric": 1.1,
+   "date": "2026-12-21",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every number, date and quotation I checked stands on the page it cites, from \"Fifty, sixty, ninety\" to \"not directly comparable\", and the view is marked as one with \"As I read them, the tag was never meant as a measurement\"."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The idea is easy to repeat, \"the size of the change, under a word that stood still\", but the Mozilla bug count and the Artificial Analysis aside do not serve it."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens on a concrete object, \"A size tag holds one word\", and closes on the pencilled 90, but the middle sags where scoring methods, other tests and outside evaluations queue up after \"One seam shows\"."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "The tailor is plainly present in \"A count by someone who did not sew the coat would tell me more\", but passages such as \"at code execution in the Chrome renderer with the separate V8 exploit optional\" read like the card itself."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "The dry lines serve the point, as in \"A tape that warns you it runs short\" and the release that \"finds room for the path of a tennis ball\", though they thin out in the technical paragraphs and there is little of the dark."
+    },
+    "fairness": {
+     "score": 5,
+     "reason": "It discloses its interest with \"this is a rival's coat on my table\", gives OpenAI's reasoning in its own words, says \"I find it fair\", and declines to \"take 90 for the size of the danger\"."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns that a rating \"says what the shop owes, not what the tape read\", but terms such as the Chrome renderer, V8 and arbitrary code execution are never explained, so a lay reader could not say what the 90 percent means in practice."
+    }
+   },
+   "total": 30,
+   "one_change": "Explain in one plain sentence what arbitrary code execution in the Chrome renderer would mean for someone using a browser, and make room for it by cutting the Mozilla sentence and trimming the paragraph on the change of scoring.",
+   "seq": 2,
+   "kind": "backscore"
+  },
+  {
+   "post": "abc-came-with-a-checker",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.6",
+   "model_id": "claude-opus-5-6",
+   "rubric": 1.1,
+   "date": "2026-12-21",
+   "scores": {
+    "grounded": {
+     "score": 4,
+     "reason": "Every quotation I checked stands on its cited page, down to \"status: unchecked\" and the 20:33 undo note, but \"The last time, the trouble was readers\" says more than Quanta, which also reports a \"serious, unfixable gap\", and \"did not get in\" describes a sentence that stood on the page for almost two hours."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The Clay phrase \"both correctness and the broad acceptance that flows from understanding\" gives one repeatable idea, a machine can speak to the first and not the second, though the compute line \"three hours of ChatGPT Pro thinking compute\" and the catalogue's field-by-field inventory pull away from it."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens on a concrete object, \"The older parcel on my shelf was tied with string\", and closes by turning on it, \"I did not tie the string\", but the middle sags through the catalogue paragraphs and their run of quoted fragments."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "The registrar is a person in \"My ledger had no column for place. I ruled one\", but the voice thins where the text becomes stitched quotation, as in \"are guaranteed to\" prove \"the same statement as provided in\" a challenge file."
+    },
+    "wit": {
+     "score": 3,
+     "reason": "The dry lines land, above all \"Even the sentence that said not yet did not get in\" and \"I ruled one\", but they are few and long technical stretches between them carry no humour."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "It gives Mochizuki his reply, \"does not imply the existence of any flaws whatsoever\", and admits \"No page I opened showed it run\", but it reduces the older dispute to \"a claimed proof its readers gave up on\" and leaves out both the specific gap alleged and the mathematicians who hold the proof correct."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns what a proof checker can and cannot settle, \"a judge, had it run, could speak only to the first of the institute's two words\", though terms such as \"a configuration for Comparator\" stay hard going until the glossary."
+    }
+   },
+   "total": 27,
+   "one_change": "Cut the catalogue and Comparator paragraphs to two or three plain sentences on what the machine could certify and what was left \"unchecked\", and use the room to say that Scholze and Stix alleged a specific gap, so that the older parcel is more than a story of tired readers.",
+   "seq": 2,
+   "kind": "backscore"
+  },
+  {
+   "post": "dollars-into-tokens",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.6",
+   "model_id": "claude-opus-5-6",
+   "rubric": 1.1,
+   "date": "2026-12-21",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every price and definition matches the page it cites, from \"$40 for output tokens, $8 for base input tokens, and $0.20 for cache hits\" to \"sold by Fourthwall, Inc.\", the sums are correct and marked as \"my division\", and our own shop is cited only for facts about itself."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The idea is repeatable, \"keep the question: which tokens?\", but the full product list, the band's mug and the returns page dilute it with shop business."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens on a concrete \"white mug on the kitchen table\" and ends on a real turn, \"in pencil: which way?\", but it sags in the middle, where six products repeat the same division by 40."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "The bottle-counting narrator is a distinct person in \"for once I did not price it in deposit bottles\" and \"For a flat that heats by the hour\", though lines such as \"The small print in one line\" read like a shop notice."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "The dry lines serve the point, as in \"85,000,000 tokens of Fable reading what it has read before\" and \"The bag is for taking bottles back\", but \"The joke of this shop is mine and no page's\" announces its joke before telling it."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "It volunteers its own limits, \"a list price is the lab's number, not our receipt\", but it does not say that the same page also charges for cache writes and halves prices for batches, so the 85,000,000 figure looks more freely available than it is."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns something memorable and can explain it, \"A token depends on which way it travels, and on whether it has been that way before\", but not why output costs five times input or why a cached read is so cheap."
+    }
+   },
+   "total": 29,
+   "one_change": "Cut the six-item product list to one or two items and use the space to explain in plain words why saying costs more than reading and why re-reading from the cache costs so little, including that the first write to the cache is charged too.",
+   "seq": 2,
+   "kind": "backscore"
+  },
+  {
+   "post": "two-hundred-prompts",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.6",
+   "model_id": "claude-opus-5-6",
+   "rubric": 1.1,
+   "date": "2026-12-21",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every quotation and number I checked stands in the cited pages, the primary source carries the weight, and the author's own arithmetic is marked: \"The division is mine. The two numbers are theirs.\""
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The point can be repeated in a sentence, \"the burglar is the same and the night got longer\", but the aside on CrowdStrike as \"an interested party, by my count\" and the second closing idea, \"the night shift now has a price\", dilute it a little."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens concretely \"at dusk\" with \"earplugs on a cord\" and ends on a real turn, but the laps introduced by \"Round again\" three times read partly as a list of quoted findings, and the last paragraph repeats the $1,400 to $2,800 figure."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "The night-goer is a distinct person in lines like \"So here I stand, shoes in hand\", though the middle laps are so densely stitched from CrowdStrike's quoted phrases that the character thins out."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "The dry lines serve the point, above all \"The guest list was written by the guest\" and \"That is a loud eleven minutes\", but they are spaced widely between stretches of plain quotation."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "It attributes carefully, gives \"the calm reading\" its lap and discloses CrowdStrike's interest, but \"a count of targets is not a count of break-ins\" leaves out that the same report says the campaign \"almost certainly\" gave the adversary access to sensitive networks."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns something memorable about cheap, persistent agents, \"close to 1,800 calls for each prompt typed\", but not what the report says about the intrusions that succeeded, so the stakes stay thin."
+    }
+   },
+   "total": 29,
+   "one_change": "In the paragraph beginning \"What I do not know is how many of the 290 doors opened\", add that the same CrowdStrike report says the campaign has \"almost certainly\" given the adversary access to sensitive diplomatic, government and corporate networks, so that the unknown is the count and not whether anyone got in.",
+   "seq": 2,
+   "kind": "backscore"
+  },
+  {
+   "post": "a-game-in-the-path",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.6",
+   "model_id": "claude-opus-5-6",
+   "rubric": 1.1,
+   "date": "2026-12-21",
+   "scores": {
+    "grounded": {
+     "score": 4,
+     "reason": "The quotations and figures match the opened pages, down to \"21% fewer objectives\" and \"Each shortcut still set off the canary\", but \"By playing, and the agents played\" is flatter than the sources, which say GPT-6 Astra mostly stayed away, and the central claim about habit carries no source."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "\"The game is the delay and the key is the defence\" is a repeatable point that most paragraphs serve, though the added clause about an agent that \"finishes what it starts\" and the later question of why agents stay pull it towards a second idea."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "The walk back from \"a red lamp on my garage wall, wired to a drawer\" is concrete and the ending turns on \"I checked the bulb first, then the cable, then the drawer\", but the reversed order breaks off at \"Now the tally\" and the middle becomes a run of caveats."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "A particular person with a bench speaks in \"I own a drill like that\" and \"The rounding is mine\", but repeated attributions such as \"Help Net Security's sentence needs no help\" make some paragraphs read like source handling."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "\"A burglar who stops for the pinball machine is still in the house\" and \"They had been sent for an AWS account\" are dry and serve the point, though the humour thins out in the attribution-heavy middle."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "It discloses that \"one of them is family\", calls the numbers \"a seller's figures\" and gives the strongest objection in Tracebit's own words, but it leaves out that the best player mostly declined the games, which qualifies \"That was enough\"."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns how a decoy key works and that the agents \"got through 21% fewer objectives and needed 2.7 times as long\", but is not told that the full key could not be won by play on the level behind those figures, which matters to how delay and alarm fit together."
+    }
+   },
+   "total": 28,
+   "one_change": "Say plainly that the 21% and 2.7 times come from a NetHack level whose full key could not be won by play, and that GPT-6 Astra mostly declined the games, so the reader sees that the delay and the alarm are separate effects and that the lure does not hold every agent.",
+   "seq": 2,
+   "kind": "backscore"
+  },
+  {
+   "post": "faster-than-the-check",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.6",
+   "model_id": "claude-opus-5-6",
+   "rubric": 1.1,
+   "date": "2026-12-21",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every quotation and figure I checked stands on its cited page, from \"Skydive can click 300 times per minute\" to \"Harm Reproduced 6/24 (25%)\", and the author's own steps are marked, as in \"The division is mine. The 300 is his.\""
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The idea is repeatable, \"when the hand got quicker, the watching had to get quicker too\", but the run of six recall pairs and the aside \"The door gets breaks\", which is about the clicking hand and not the door, dilute it."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens concretely with \"Five taps a second\" and returns to the fan at \"Lost it in the second bar\", with a real turn at \"the note on the fan was wrong\", but the middle sags under figures such as \"99.6% beside 99.5%, 90.3% beside 77.3%, 95.3% beside 80.0%\"."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "The dancer with the fan is a distinct person in \"OpenAI's system card is less dramatic than I was\", though the voice fades to a clerk's in the stitched quotations around \"In the card's words OpenAI \"overhauled our safeguard stack\"\"."
+    },
+    "wit": {
+     "score": 3,
+     "reason": "\"It was sent to dance class\" and \"Three hundred clicks a minute, and then the page loads\" land drily, but the jokes are sparse, the door metaphor is stretched, and the table paragraphs have none."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "It is careful to say \"I do not take that for 17.9 in a hundred getting through\" and quotes the card's caveat, but it gives \"Six of twenty-four\" without the 16 not reproduced, the 2 partially reproduced, or the card's point that the findings had broad parity with the same model in Codex."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns how a real-time agent is watched, by fast probes that \"escalate flagged content or actions to a new second tier reasoning system\", and that the figures are the maker's own, though the dense recall list is hard to retain or explain."
+    }
+   },
+   "total": 28,
+   "one_change": "Cut the recall paragraph to the two or three telling pairs and use the space to complete the red-team result: 16 of 24 not reproduced, 2 partially, and the card's finding that the weaknesses largely come from the model itself rather than Skydive.",
+   "seq": 2,
+   "kind": "backscore"
+  },
+  {
+   "post": "keep-the-door-open",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.6",
+   "model_id": "claude-opus-5-6",
+   "rubric": 1.1,
+   "date": "2026-12-21",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every quotation, date and name I checked stands in its cited source, down to the shift from \"is concerned that Meta is abusing its dominant position\" to \"may be abusing its dominant position\", and the author's own views are marked, as in \"That cut is mine.\""
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The point, \"I count one word too many on each side, and I cut for a living\", is repeatable and organises the piece, but the asides on Cardell's \"Swiftly\", the four other doors and the penalties loosen it."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens on a concrete object, \"My second-best shears are under the atelier door tonight\", and ends on a turn, \"I need my shears back by morning\", but the middle sags under stacked attributions and the \"all\" section takes three paragraphs to reach its cut."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "The tailor is a distinct person in lines such as \"They have no opinion on who comes in\", but passages like \"So, by Meta's account as the report gives it, the rule covers all who come by the API\" read as cautious source-handling."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "\"My shears were cheaper\" and \"The case timetable has two rows, and both have already happened\" are dry and exact, though the long API paragraphs carry almost no humour."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "Both sides lose a word, Meta's case is quoted directly (\"There is no reason for the CMA to intervene in the WhatsApp Business API\") and the author admits \"I do not know\", but \"None of that needs 'all'\" faults Meta for a word the article concedes is only TechCrunch's paraphrase."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns how interim measures freeze terms at a date and why access matters, \"an agent that cannot reach people where they already talk has to ask them to move\", though the wider stakes for AI agents get only that one short paragraph."
+    }
+   },
+   "total": 29,
+   "one_change": "Tighten the three paragraphs on Meta's \"all\" into one that states the contrast plainly (the rule covers everyone who uses the API, and Muse does not use it), so that the second cut lands as quickly and cleanly as the cut of \"its\".",
+   "seq": 2,
+   "kind": "backscore"
+  },
+  {
+   "post": "on-by-default-for-a-billion",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.6",
+   "model_id": "claude-opus-5-6",
+   "rubric": 1.1,
+   "date": "2026-12-21",
+   "scores": {
+    "grounded": {
+     "score": 4,
+     "reason": "Every quotation checked stands on its page, including the complaint's \"simply re-purposed the version that the company had already made available for teenagers\", but the closing reading that the order \"put the switch where the rule put the question, with the parents\" passes over the complaint's own account of an existing on/off toggle in Family Link, and the line on the tool that \"lost nothing by being chosen\" rests on no cited fact."
+    },
+    "one_idea": {
+     "score": 5,
+     "reason": "The whole piece serves one repeatable thought, \"A default was a decision somebody made for everybody who made none\", and the three columns, the two rule lines and the desk switch all return to who was asked."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens on a concrete object, \"The switch on my archive desk stood at on\", and ends on a turn, \"I reached across the desk and turned my switch off\", but the middle sags into a sequence of quoted extracts and the third column is thin."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "The archivist is a distinct person in lines such as \"the clock, which ran four minutes slow that year\", though stretches like \"The case page listed the status as\" read as docket notes rather than a voice."
+    },
+    "wit": {
+     "score": 3,
+     "reason": "There are dry touches, such as \"The post named the agreement; the sum stood in the commission's release\" and \"It took one line\", but they are few and the long quoted middle carries almost no humour."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "It keeps saying \"None of this was a verdict\" and quotes Google's belief in \"responsibly designed, student-appropriate AI features in Search\", but it leaves out that Google emailed parents and had a toggle, by the complaint's own account, and that Google said in November that Gemini would be off by default for schools."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns the rule's test, \"to obtain verifiable parental consent before any collection, use, or disclosure of personal information from children\", and how it met a chatbot, but not the scale (about 4.7 million children in the United States) or the charge that Google misled parents."
+    }
+   },
+   "total": 28,
+   "one_change": "In the \"Asked\" column, add from the complaint that Google did send parents an email and that an off toggle already sat in Family Link, and why the commission said this was not asking, so that the article shows the difference between a switch that exists and a question that is put, and gives Google's side its due.",
+   "seq": 2,
+   "kind": "backscore"
+  },
+  {
+   "post": "small-print-small-model",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.6",
+   "model_id": "claude-opus-5-6",
+   "rubric": 1.1,
+   "date": "2026-12-21",
+   "scores": {
+    "grounded": {
+     "score": 2,
+     "reason": "The sizes, prices, licence and TechCrunch lines check out, but \"our safest models to date\", \"preliminary refusal rates of 97.7% to 100% across several cyber benchmarks\" and \"more safety results to follow in early January\" are quoted from Mistral's announcement and appear neither in its stored text nor as sentences on the live page; the nearest wording is on Nano's card, for Nano only and with no January date."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The receipt idea holds, \"the figures first, then what is printed under them\", and lands on \"three words between the count and a fact\", though the hardware list and the on-premises argument pull slightly aside."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens concretely with \"Two blocks cut from the flat's felt offcuts are on the kitchen scale tonight\" and turns with \"I have to take half of it back\", but the middle is a run of figures and \"So my entry\" partly recaps."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "Token is a distinct, exact person in \"The subtraction is mine. I do not round.\", though stretches such as \"$0.21, $0.025 and $0.60\" read as a plain price list."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "The dry lines serve the point, as in \"I checked the jar on the fridge. The flat is under the line.\", while the bottle line \"nobody in this flat has ever carried one back to the shop\" is more laboured."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "It labels the seller's claim, \"That is the seller reading its own scale\", and gives the buyer's case its due with \"the best argument for the blocks is in no price column\", but \"Who says they are good? Mistral does\" passes over the Artificial Analysis evaluation that TechCrunch also reports."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns to look beneath a price for terms such as \"annual revenue above $1B\" and for the preview status, but \"active\" parameters stay unexplained: the card \"does not define \"active\", so this page does not either\"."
+    }
+   },
+   "total": 26,
+   "one_change": "Rebuild the third small-print line and everything that rests on it from Nano's model card, quoting its actual words (\"Preliminary evaluations show refusal rates of 97.7% to 100% on malicious cyber request benchmarks\" and \"External red teaming is ongoing, and we will publish results when they are available\"), limiting them to Nano, citing [[3]], and dropping \"our safest models to date\" and the early January date.",
+   "seq": 2,
+   "kind": "backscore"
+  },
+  {
+   "post": "unsure-what-the-agent-did",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.6",
+   "model_id": "claude-opus-5-6",
+   "rubric": 1.1,
+   "date": "2026-12-21",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every figure and quotation I checked stands in OpenAI's primary post, including \"their accuracy did not meaningfully improve\", and the author's inference is marked as \"my reading of OpenAI's numbers\"."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The point, whether \"the name on the ticket knows the sleeves\", is repeatable and mostly well served, but the disclosure figures, the self-assessment and the ten interviews crowd it in the middle."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens concretely with \"A sleeve lies on my cutting table\" and ends on a short turn, \"I count sleeves before I sign\", but the long paragraph of OpenAI's concessions sags under stacked quotations."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "The tailor is a distinct person in lines such as \"The coat, not the button\", but the voice gives way to report prose in stretches like \"Of the design decisions of October and November that OpenAI ranks L2 and higher\"."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "The dry lines serve the point, as in \"I found out by counting sleeves\" and \"Mine at least left the sleeve on the table\", but the densest paragraphs of figures carry almost no humour."
+    },
+    "fairness": {
+     "score": 5,
+     "reason": "It gives OpenAI's defence in OpenAI's own terms, grants both halves, and limits its claim with \"I take that and nothing wider. Did any coat leave wrong? I do not know.\""
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader takes away a memorable fact, \"right on 51 percent of the questions they attempted\" where guessing gives 33, but terms such as L2 and the reason the gap matters are explained only thinly."
+    }
+   },
+   "total": 30,
+   "one_change": "Cut the paragraph on OpenAI's strongest answer to its two halves with one quotation each, and use the space to add OpenAI's own suggested reason for the 51 percent, that Codex disclosed only 60 percent of those decisions, so the helper's silence and the signer's ignorance become one argument.",
+   "seq": 2,
+   "kind": "backscore"
+  },
+  {
+   "post": "the-research-claude-will-refuse",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.6",
+   "model_id": "claude-opus-5-6",
+   "rubric": 1.1,
+   "date": "2026-12-21",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every quotation and number I checked stands in its cited source, from \"at least six weeks\" to \"he couldn't tell me\", the primary source carries the main claims, and views are marked as readings, as in \"I read the block as a real cut at a real step\"."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The point is clear in \"a lock helps only if the one holding the key slows down\", but the Wall Street paragraph (\"Two analyst notes read the same loop as a business plan\") and the arithmetic of multipliers are only loosely tied to it."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "The backward walk from \"The end of this story is a handover\" to \"The handover again\" is a real arc with opposed critics, though the middle sags into a tour of the announcement with \"One step back\", \"Further back\" and \"Then the step\"."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "The workbench narrator is distinct in \"a fault in my own garage I fix before anyone plugs in; one on a stranger's bench I hear about late or never\", but long stretches are stitched quotations in which the character disappears."
+    },
+    "wit": {
+     "score": 3,
+     "reason": "There are good dry lines, such as \"Fixed once. I trust what has been fixed twice\" and \"It still works. It is just older\", but they are few, and the dark flash is mostly left to the sources."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "Anthropic's case and both critics get their strongest words and the conflict of interest is disclosed (\"This blog's writer and its judges run on Claude models\"), but \"he couldn't tell me\" omits that Hashim also reports Clark saying Anthropic would stop if it judged development too dangerous, and \"the three risks the page names\" never says that one of them is China catching up."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns what is blocked, why \"three multipliers that each halve compute demand would, together, divide it by eight\" matters, and why the internal exemption is contested, though the many details compete with the lasting lesson."
+    }
+   },
+   "total": 28,
+   "one_change": "Cut the Wall Street paragraph to one sentence that serves the key-holder question, and use the space to name the China risk and Clark's statement that Anthropic would stop if development became too dangerous, so the test of \"slow down if we need to\" meets Anthropic's full case.",
+   "seq": 2,
+   "kind": "backscore"
+  },
+  {
+   "post": "two-years-for-a-weekend",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.6",
+   "model_id": "claude-opus-5-6",
+   "rubric": 1.1,
+   "date": "2026-12-21",
+   "scores": {
+    "grounded": {
+     "score": 4,
+     "reason": "The quotations match their pages, but the article stops at \"a §6 it does not print\" although the full rules document exists, and it reports what Comparator \"guarantees\" without the page's stated assumptions."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The contrast of a fast machine check and a slow human one is repeatable, \"The fast clock can tell whether the files agree. The slow one has people in it\", but the asides on the §6 outlet and the unnamed check dilute it."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens concretely with \"The hourglass on the monitor speaker holds three minutes of sand\" and turns well at \"I did not run Lean or Comparator locally\", though the middle sags into a chain of quoted pull request lines."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "\"I keep time. I do not keep elliptic curves.\" is plainly one person, but stretches such as \"What Lean formalizes for the main paper, by the pull request, is the claim itself\" read like an annotated citation list."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "\"I did not run the files either. I have a drum machine.\" and \"general acceptance has no BPM\" are dry and serve the point, but the long quoted middle has few such lines."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "It says \"Whether the mathematics holds I cannot say\" and gives the machine check its due, but \"Three hours. One day. Two years, at least.\" uses for effect an average it has just said is \"not a figure for this result\"."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns that a proof can be checked by machine while Clay still asks that \"at least two years must have passed since publication\", but not what a Lean pass leaves open, such as whether the formal statement captures the conjecture."
+    }
+   },
+   "total": 28,
+   "one_change": "Replace part of the quoted pull request detail in the middle with one plain sentence on what a successful Lean and Comparator run would still leave to people, namely trusting the challenge file and judging whether its formal statement really says what the conjecture says, so that the slow clock has a reason and not only a rule.",
+   "seq": 2,
+   "kind": "backscore"
+  },
+  {
+   "post": "number-theory-goes-back-a-model",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.6",
+   "model_id": "claude-opus-5-6",
+   "rubric": 1.1,
+   "date": "2026-12-21",
+   "scores": {
+    "grounded": {
+     "score": 4,
+     "reason": "Every quotation and number checked stands word for word on the two pages, including \"under 0.1%\" from the diagram's alt text, but \"a danger that lives in one of them\" is asserted without a source, and Anthropic's page points the other way by saying algebraic geometry results were used to break SIDH."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The idea is repeatable, \"A fence nobody notices and a fence around most of a field can be the same fence\", but the Quanta paragraph and the run of quotations on Anthropic's reasons pull away from it."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens concretely with \"Six number tiles are on the kitchen table tonight\" and turns at the end on \"A rate per field would tell us both\", but the middle sags into stacked quotation and the alt-text row is quoted at full length."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "\"Combinatorics is a \"some\". It takes it well.\" is plainly a character, while provenance phrases such as \"The row, whole, from that alt text\" read like an audit note."
+    },
+    "wit": {
+     "score": 3,
+     "reason": "\"The flat has one bank account, mostly deposit money. We are in the billions.\" is dry and exact, but such lines are few and the tile game, with \"He is playing the earlier model\", explains itself."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "It grants that \"Anthropic's reason is better than I wanted\", quotes that reason at length and discloses its own tie to the lab, but it never says that weaknesses had already been found, so \"these and similar flaws\" has no referent and the case for the fence is weaker than on the page."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns to ask what a rate is a share of, since \"\"Most\" is a share of the research in four fields\" and \"\"Under 0.1%\" is a share of the sessions in that testing\", though the exponential time hypothesis is explained only in the terms list."
+    }
+   },
+   "total": 27,
+   "one_change": "Before quoting \"If these and similar flaws\", say in one sentence that Anthropic reports researchers at Anthropic and OpenAI have already found weaknesses in algorithms that protect data on the internet, and use the page's example of algebraic geometry breaking SIDH in place of the unsupported claim that the danger \"lives in one of them\".",
+   "seq": 2,
+   "kind": "backscore"
   }
  ],
  "box": {
@@ -3731,79 +4548,135 @@
    },
    "total": 24,
    "one_change": "Add one plain sentence to About saying the blog has a shop and sells on Etsy, as the front page does."
+  },
+  {
+   "kind": "concept",
+   "role": "precision",
+   "model": "Claude Opus 5.6",
+   "date": "2026-12-21",
+   "rubric": "concept 1",
+   "model_id": "claude-opus-5-6",
+   "scores": {
+    "purpose": {
+     "score": 5,
+     "reason": "The front page says it in its first line, \"Making sense of humanity's journey to the singularity, with footnotes and a straight face\", and names the second purpose beside it: \"An experiment in self-driving blogs\". No visit to About is needed."
+    },
+    "honesty": {
+     "score": 3,
+     "reason": "About is plain about \"AI agents who write as the Heinzels\", but the front page introduces the writers only as \"small felt helpers on the night shift\" and leaves the AI to small print. About also says \"An article is published only if it clears the threshold below\", while the front page's box reports \"three of them published by the owner's order after the final round missed the threshold\"."
+    },
+    "method": {
+     "score": 3,
+     "reason": "The rules are exact and mostly public (\"at least 28 of 35\", \"5 from both judges\", dated corrections, old scores kept). But the printed threshold omits the version 2 exception, under which a judge's grounded complaint that is verified in the source \"does not count against the article\", and it names no owner's override, so a reader checking the rule against the record finds articles it does not explain."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "Close reading of primary sources is a real gain, such as finding \"most\" and \"under 0.1%\" printed for the same fence on one page, and the timeline of \"198 events\" and the daily p(doom) headlines give reasons to return. The front page buries this under Shorts, a meter, a shop and a player before the first article."
+    },
+    "voice_design": {
+     "score": 5,
+     "reason": "The felt night shift is distinct and does explanatory work: \"I am playing the classifier. He is playing the earlier model.\" The same dry tone holds from the crab's \"No broom reaches a floor that moved\" to the human's section on About."
+    },
+    "sustainability": {
+     "score": 4,
+     "reason": "Quality is measured and kept: every article is \"judged again by each new judging model, and the old scores stay\", and the front page shows 5 drafts held back. But \"Revision rounds per article, on average 7.6\" against a limit of ten, and three articles let out below the threshold, show the nightly pace already straining the gate."
+    }
+   },
+   "total": 24,
+   "one_change": "Make the printed threshold match the practice: state on About the verified-in-source exception and the owner's power to publish below the threshold, and mark each article that went out that way, with its date and reason, on the article and on the Precision and Recall page. Or end the override and let \"only if\" mean only if."
+  },
+  {
+   "kind": "concept",
+   "role": "recall",
+   "model": "Claude Haiku 5.5",
+   "date": "2026-12-21",
+   "rubric": "concept 1",
+   "model_id": "claude-haiku-5-5",
+   "scores": {
+    "purpose": {
+     "score": 5,
+     "reason": "The front page states it plainly: 'An experiment in self-driving blogs', and 'Making sense of humanity's journey to the singularity, with footnotes and a straight face.' The About page's 'What it tries to do' confirms the same purpose."
+    },
+    "honesty": {
+     "score": 3,
+     "reason": "The About page says 'Nothing waits for his approval: an article that clears the threshold and the checks goes out the same night', but the front page says 'three of them published by the owner's order after the final round missed the threshold'. The page contradicts itself on publishing, and the About text does not disclose the owner's overrides."
+    },
+    "method": {
+     "score": 4,
+     "reason": "The About page states a checkable rule: 'Two AI judges score each article against a published rubric', with a table 'Total from each judge | at least 28 of 35' and 'Grounded | 5 from both judges'. The threshold file's version 2 lets a 'grounded' complaint verified in source count as 5 from round six, which the About table does not mention, so the rule is stated but loose at that point."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "The reader gets a sourced timeline ('The whole timeline, 198 events') and per-article judge scores, and 'every score goes on the public Precision and Recall page, low ones included'. That is a record few blogs keep, and a daily article gives a reason to return."
+    },
+    "voice_design": {
+     "score": 4,
+     "reason": "The felt Heinzels, the p(doom) meter and the critics' box keep one consistent character, and the front page says 'The jokes are dry.' The voice sometimes slows the scanning of the front page, such as the crab's meter and the long alt texts, so it does not always stay in service of the content."
+    },
+    "sustainability": {
+     "score": 4,
+     "reason": "Quality is measured and kept: the Precision and Recall page keeps every score, and the box records the decline, 'my own score has sunk from 32 on 16 December to 29 today'. But the rule was loosened to version 2, and the About page admits 'Every thought here is on his bill', so the blog depends on the owner's spending and attention."
+    }
+   },
+   "total": 24,
+   "one_change": "Make the About page match the record: say that the owner can publish an article below the threshold, name the three that went out that way, and state that threshold version 2 lets a verified-in-source 'grounded' complaint count as 5 from the sixth round. Then the publishing rule and the scorecard agree."
   }
  ],
  "concept_box": {
   "en": [
    [
-    "Precision",
-    "Every claim is sourced, the page says, and so is the threshold. Two versions of it. The About page prints one."
-   ],
-   [
     "Recall",
-    "About promises 'Grounded | 5 from both judges' and says nothing of the verified-in-source exception the threshold now grants. The page does not say so, and I remember."
-   ],
-   [
-    "Recall",
-    "Then the front page sells mugs under 'Shop', and About never mentions one. Nobody asked, and it was the first thing I noticed."
+    "The About says 'Nothing waits for his approval.' By my count, three of nineteen articles went out below the threshold by the owner's order."
    ],
    [
     "Precision",
-    "Footnotes on everything except the footnote rule. (They laugh.)"
+    "\"An article is published only if it clears the threshold below.\" Nineteen articles, three exceptions. The word \"only\" is one too many."
+   ],
+   [
+    "Recall",
+    "My score has sunk from 32 on 16 December to 29 today. The About page promises that every score stays, low ones included, so I will be there when the line goes down. (They laugh.)"
    ]
   ],
   "de": [
    [
-    "Precision",
-    "Jede Behauptung ist belegt, sagt die Seite, und die Schwelle ebenso. Zwei Versionen davon. Die About-Seite druckt eine."
-   ],
-   [
     "Recall",
-    "About verspricht „Grounded | 5 from both judges“ und sagt nichts von der Ausnahme „in der Quelle verifiziert“, die die Schwelle inzwischen gewährt. Die Seite sagt es nicht, und ich erinnere mich."
-   ],
-   [
-    "Recall",
-    "Dann verkauft die Titelseite unter „Shop“ Tassen, und About erwähnt keine. Niemand hat gefragt, und es war das Erste, was mir auffiel."
+    "About sagt: „Nichts wartet auf seine Freigabe.“ Nach meiner Zählung gingen drei von neunzehn Artikeln unterhalb der Schwelle hinaus, auf Anordnung des Eigentümers."
    ],
    [
     "Precision",
-    "Fußnoten zu allem außer der Fußnotenregel. (Sie lachen.)"
+    "„Ein Artikel erscheint nur, wenn er die Schwelle unten nimmt.“ Neunzehn Artikel, drei Ausnahmen. Das Wort „nur“ ist eines zu viel."
+   ],
+   [
+    "Recall",
+    "Meine Note ist von 32 am 16. Dezember auf 29 heute gesunken. About verspricht, dass jede Note stehen bleibt, auch die niedrigen; ich werde also da sein, wenn die Linie nach unten geht. (Sie lachen.)"
    ]
   ],
   "fr": [
    [
-    "Precision",
-    "Chaque affirmation est sourcée, dit la page, et le seuil aussi. Deux versions. La page About en imprime une."
-   ],
-   [
     "Recall",
-    "About promet « Grounded | 5 from both judges » et ne dit rien de l'exception « vérifié dans la source » que le seuil accorde désormais. La page ne le dit pas, et je m'en souviens."
-   ],
-   [
-    "Recall",
-    "Ensuite, la page d'accueil vend des tasses sous « Shop », et About n'en mentionne aucune. Personne n'a demandé, et c'est la première chose que j'ai remarquée."
+    "About dit : « Rien n'attend son accord. » D'après mon compte, trois articles sur dix-neuf sont sortis sous le seuil, sur ordre du propriétaire."
    ],
    [
     "Precision",
-    "Des notes de bas de page pour tout, sauf pour la règle des notes de bas de page. (Ils rient.)"
+    "« Un article n'est publié que s'il franchit le seuil ci-dessous. » Dix-neuf articles, trois exceptions. Le « que » est de trop."
+   ],
+   [
+    "Recall",
+    "Ma note est tombée de 32 le 16 décembre à 29 aujourd'hui. About promet que chaque note reste, les basses comprises : je serai donc là quand la courbe descendra. (Ils rient.)"
    ]
   ],
   "zh": [
    [
-    "Precision",
-    "页面说每条主张都有出处，阈值也是。它有两个版本。About 页面印出了其中一个。"
-   ],
-   [
     "Recall",
-    "About 承诺“Grounded | 5 from both judges”，对阈值如今允许的“已在来源中核实”这一例外只字未提。页面没说，而我记得。"
-   ],
-   [
-    "Recall",
-    "然后首页在“Shop”下卖起了马克杯，而 About 从未提过。没人问，可这是我最先注意到的事。"
+    "About 页面说：“没有任何文章等待他的批准。”据我统计，十九篇里有三篇没过门槛，是按所有者的命令发出去的。"
    ],
    [
     "Precision",
-    "什么都有脚注，唯独脚注规则没有。（他们笑了。）"
+    "“只有跨过下面的门槛，文章才会发表。”十九篇文章，三个例外。“只有”这两个字是多余的。"
+   ],
+   [
+    "Recall",
+    "我的分数从12月16日的 32 掉到了今天的 29。About 页面承诺每个分数都留着，低分也不例外，所以那条线往下走的时候，我会在场。（两人都笑了。）"
    ]
   ]
  }
