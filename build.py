@@ -302,7 +302,9 @@ def frontmatter(path: Path) -> tuple[dict[str, str], str]:
         key, _, value = line.partition(":")
         value = value.strip()
         if len(value) >= QUOTED_MIN and value[0] == value[-1] and value[0] in "\"'":
-            value = value[1:-1]
+            quote, value = value[0], value[1:-1]
+            # YAML escapes a double quote and a backslash inside double quotes, and doubles a single quote inside single ones.
+            value = re.sub(r'\\(["\\])', r"\1", value) if quote == '"' else value.replace("''", "'")
         meta[key.strip()] = value
     return meta, body
 
