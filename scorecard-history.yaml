@@ -24132,6 +24132,828 @@
      ]
     }
    ]
+  },
+  {
+   "post": "number-theory-goes-back-a-model",
+   "kept_round": 6,
+   "note": "Six loop rounds, combined (Precision/Recall): 55 (26/29), 60 (31/29), 59 (31/28), 59 (31/28), 58 (31/27), 58 (29/29). Round 6 is the only round that clears threshold version 2: Precision gave 'grounded' 5 and Recall's two 'grounded' complaints are verified in the saved source text (ruling 228, from round 6 on). Round 2 had the highest combined total but 'grounded' 4 from both judges (SIDH dates cited to a reference page where primaries exist). Rounds 3 to 6 did not improve on 60, so the loop stopped after round 6. Recall's complaints in rounds 4 and 5 were about the safeguards diagram's figure, which stands on Anthropic's page only in the diagram's alt text; the run's saved source text drops alt text, so they stayed 'open' though the words are on the live page (Precision confirmed them each round). The writer was Claude Fable 5.2; Precision Claude Fable 5.2, Recall Claude Haiku 5.5. Before rounds 3 and 5 the run itself narrowed three sentences (audit rows in the brief). Round 2's text was not saved separately; from round 4 on each round's text was kept.",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "First draft.",
+     "by": "the evening desk, 2026-12-21",
+     "judges": [
+      {
+       "post": "number-theory-goes-back-a-model",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-21",
+       "scores": {
+        "grounded": {
+         "score": 2,
+         "reason": "Every quotation, date and name I checked matches its page word for word, but the claim the article rests on, \"Token found no figure on the page for how much that is\", is contradicted by source 1: the safeguards diagram on Anthropic's page (its alt text, on the live page, not in sources/1.txt) reads \"Cryptanalysis: most research in cryptography, number theory, complexity theory, and quantum algorithms, and some in fields like algebraic geometry and combinatorics, is flagged; math coursework, applied math, and routine cryptography engineering should work as usual; under 0.1%.\""
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One idea a reader could repeat, and every paragraph serves it: \"A percentage beside \"most\" would tell me, and I would change this entry for one.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening (\"Six number tiles are on the kitchen table tonight\"), three distinct perspectives (Anthropic, Quanta's complexity theorists, the SIDH history) and an ending that turns, \"I kept two, marked \"some\". I am not sure they are mine\"; the Quanta paragraph sags slightly because it needs the disclaimer \"laying the two pages side by side is my doing\"."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "Plainly one person counting throughout, with varied sentences and specific detail: \"I do not round, and tonight there is nothing to round.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact, with a flash of the dark in \"Eleven years up, about an hour down; the subtraction is mine\" and \"He does not gloat\"; the tile conceit carries a little more weight than it can hold by the last paragraph."
+        },
+        "fairness": {
+         "score": 3,
+         "reason": "It gives Anthropic's reasoning real due (\"it is better than I wanted it to be\") and the cryptographers a sentence, but \"I do not know how many harmless sums the note will carry\" states as unknown what the page answers twice: its diagram prints \"under 0.1%\" and says math coursework, applied math and routine cryptography engineering \"should work as usual\"."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns the six fields, the redirect to the 5.5 models and the SIDH lesson, but the takeaway they would repeat, \"Token found no figure on the page for how much that is\", is wrong against the page."
+        }
+       },
+       "total": 26,
+       "one_change": "Read the safeguards diagram on Anthropic's page and rebuild the entry around the figure it prints for the mathematics classifier (\"under 0.1%\" of sessions, with coursework, applied math and routine cryptography engineering expected to \"work as usual\"), asking what share of number theorists' and complexity theorists' sessions hides inside a share of all sessions, instead of saying no figure exists.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Its quantities are \"most\" and \"some\".[[1]]",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        },
+        {
+         "sentence": "I do not round, and tonight there is nothing to round.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        },
+        {
+         "sentence": "I do not know how many harmless sums the note will carry.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        },
+        {
+         "sentence": "A percentage beside \"most\" would tell me, and I would change this entry for one.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        },
+        {
+         "sentence": "Anthropic's page gives an estimate for its pretraining classifier, \"fewer than 0.1% of sessions\"; Token found no figure in its section on cryptography and advanced mathematics.[[1]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "By Anthropic's own page the classifiers on its two newest models trigger for \"most\" research in cryptography, number theory, complexity theory and quantum algorithms and redirect it to the 5.5 models; Token found no figure on the page for how much that is.[[1]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        }
+       ]
+      },
+      {
+       "post": "number-theory-goes-back-a-model",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-21",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Grounded 5: \"Quanta Magazine reported, also on 21 December, that in October OpenAI and Anthropic separately presented algorithms that knock down the exponential time hypothesis\" matches Quanta's \"On October 26, OpenAI and Anthropic separately presented 3SAT algorithms\", and every quoted phrase and number matches its page."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "One idea 4: \"What goes back across the table is the difference between two models on these six fields, and nobody has printed that difference.\" The Quanta paragraph (\"Who would miss the four tiles?\") is an aside that competes a little with the central point."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Structure 4: The opening \"Six number tiles are on the kitchen table tonight\" is concrete, and the ending turns: \"The old one has the four tiles and is doing them exactly as well as he did on Sunday. I kept two, marked 'some'.\" The appended Key facts, Terms, Previously and timeline sections repeat the body and sag the arc."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Voice 4: \"I do not round, and tonight there is nothing to round.\" Varied sentences and specific detail carry the piece, with a few stock frames (\"I sat down sure that\")."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Wit 4: \"Eleven years up, about an hour down; the subtraction is mine.\" and \"Four tiles marked 'most', two marked 'some'.\" Dry throughout; the dark flash is light."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Fairness 4: \"it is better than I wanted it to be\" and \"Anthropic calls the safeguards 'conservative' and says 'they might prevent some users from doing valuable work.'\" Anthropic's reasons and concession are given in their own words. \"counts the cost at nothing taken away\" leans slightly against the lab."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "Usefulness 4: A reader learns the classifier scope and the 'fewer than 0.1% of sessions' estimate, and how SIDH was broken: \"decades-old results in algebraic geometry were used to break SIDH\". What the reader cannot do is state how much of the mathematics the classifiers cover."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the Quanta digression and the appended Key facts, Terms and timeline sections, so the one idea (no published difference between the two models) is the only thing the reader carries away.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "Grounding: the angle rebuilt on the safeguards diagram's figure, which round 1 had said did not exist (Precision); the Quanta paragraph tightened.",
+     "by": "the evening desk, 2026-12-21",
+     "judges": [
+      {
+       "post": "number-theory-goes-back-a-model",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-21",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation from Anthropic's page, Quanta and Wikipedia checks word for word (the diagram's wording sits in the live page's image alt text, not in sources/1.txt), and each reading is marked (\"is my reading; the page does not say it\"); the point goes because \"SIDH was created in 2011.[[3]]\" and the attack's date and running time rest on Wikipedia where the primary papers exist, and because the Williams quote is cut before the clause that says what the wait is for."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One idea a reader can repeat, and every paragraph serves it: \"under one in a thousand is the fence seen from everybody's sessions. \"Most\" is the same fence seen from a number theorist's desk.\""
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on something concrete (\"Six number tiles are on the kitchen table tonight\"), moves through the two sizes, Anthropic's reason and a struck first entry, and ends on a turn, not a recap: \"Counted over the whole flat, almost nothing happened tonight. Counted from this chair, most of it did.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "A student who counts and shows the sums is audible throughout (\"Eleven years up, about an hour down; the subtraction is mine\"), but the repeated disclaimers (\"is my doing\", \"is my reading\", \"the subtraction is mine\", \"By my division\") start to sound like procedure, not a person."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines that serve the point, such as \"The old one has the four tiles and is doing them exactly as well as he did on Sunday\" and \"Anthropic's reason is better than I wanted\", but the middle paragraphs on the diagram are flat accounting with no dark flash."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Anthropic's case is given in its own words and allowed to win (\"SIDH is why I cannot say which one, so I struck it\"), the unknown is stated as unknown (\"I do not know; I found no such figure on the page\"), and the article discloses its own conflict (\"Anthropic is the lab whose page I am counting\")."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns to ask what a percentage is a share of (\"they are fractions of different things\") and why the fence is wide (the SIDH example); it stays thin on who is actually affected, since the article can only say \"A rate per field would tell me how many\"."
+        }
+       },
+       "total": 31,
+       "one_change": "Cite the primary papers for SIDH (De Feo, Jao and Plut 2011; Castryck and Decru 2022) in place of Wikipedia, and give the Williams quote its ending (\"before we will really be assured of what the new foundation should be\") so the reader sees he is talking about hardness assumptions after the disproof, not about access to models.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "SIDH was created in 2011.[[3]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "In July 2022 a key-recovery attack was published, and on a single-core computer SIKEp434 \"was broken within approximately an hour\".[[3]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "Also on 21 December, in an article it files under computational complexity, Quanta Magazine quotes Ryan Williams of MIT: \"We probably need to wait a year or two at least, with AI models churning really hard at these problems\".[[2]]",
+         "why": "the quote differs",
+         "status": "verified-in-source"
+        }
+       ]
+      },
+      {
+       "post": "number-theory-goes-back-a-model",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-21",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Grounded 4: the quotes I checked match the announcement, Quanta and Wikipedia word for word, and the diagram rates \"under 0.1%\" and \"Measured across Claude and Claude Code sessions\" are in the live page's figure text, though not in the saved text file. Two SIDH sentences are cited to Wikipedia where a primary paper exists: \"SIDH was created in 2011.[[3]]\" and \"In July 2022 a key-recovery attack was published, and on a single-core computer SIKEp434 \\\"was broken within approximately an hour\\\".[[3]]\""
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "One idea 4: \"Both can be true, because they are fractions of different things.\" carries the piece, but the SIDH history and the Quanta paragraph (\"Who is under the small denominator?\") add a second thread about how unpredictable the danger is."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Structure 4: the opening (\"Six number tiles are on the kitchen table tonight\") is concrete and the body turns at \"Counted over the whole flat, almost nothing happened tonight. Counted from this chair, most of it did.\" The Key facts, One thing to remember and Terms sections then recap that turn."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "Voice 5: \"I am playing the classifier. He is playing the earlier model.\" and \"The old one sharpens the pencil.\" are specific, varied and plainly a person's."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Wit 4: \"Eleven years up, about an hour down; the subtraction is mine.\" is dry and exact, but the middle paragraphs and the reference-style sections are mostly flat."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Fairness 4: \"Anthropic's reason is better than I wanted\" and \"The first is a share of a field, the second a share of everybody\" are calibrated, and the piece flags its own reading (\"the page does not say it\"). It leans toward the number theorist's side with \"Counted from this chair\" and does not give Anthropic's side its full due beyond its quoted reasons."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "Usefulness 4: a reader learns that one safeguard can be \"most\" in a field and \"under 0.1%\" across everyone's sessions, and how to tell the two apart. The link to the wider journey to the singularity is thin."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the Key facts, One thing to remember and Terms explained sections so the piece ends on \"Counted from this chair, most of it did.\"",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "SIDH was created in 2011.[[3]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "In July 2022 a key-recovery attack was published, and on a single-core computer SIKEp434 \"was broken within approximately an hour\".[[3]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "SIDH was created in 2011; a key-recovery attack was published in July 2022, and on a single-core computer SIKEp434 \"was broken within approximately an hour\".[[3]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "Grounding: SIDH dates cut (primaries would not open, Wikipedia not kept alone); the Williams quote given whole; fewer reading markers; a dark flash added.",
+     "by": "the evening desk, 2026-12-21",
+     "judges": [
+      {
+       "post": "number-theory-goes-back-a-model",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-21",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation checks word for word against the two pages (the three diagram quotes are in the image's description on the live page, not in sources/1.txt), but \"\\\"Under 0.1%\\\" has everybody's sessions underneath it\" drops the diagram's own closing qualifier, \"Source: Safeguard trigger rates in testing, December 2026\", so a rate from testing is read as a share of all users' sessions."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One idea a reader can repeat, and every paragraph serves it: \"A fence nobody notices and a fence around most of a field can be the same fence.\""
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete table (\"Six number tiles are on the kitchen table tonight\"), sets Anthropic's count, Williams's sentence and Anthropic's reason against each other, and ends on a turn rather than a recap: \"Both counts are on the sheet. Neither is wrong.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Token is plainly a person in \"I am a student. My coursework stays on my side of the table\", but the paragraph beginning \"That same fact is Anthropic's reason\" becomes a chain of stitched quotations where the voice thins."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact in \"The flat has one bank account, mostly deposit money. We are in the billions\" and \"doing them exactly as well as he did on Sunday\", though the tile game is carried a little long and the dark flash is faint."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives the other side in a form Anthropic would sign and concedes to it: \"That same fact is Anthropic's reason, and it is better than I wanted\", then strikes its own objection (\"so I struck it\") and marks its inference (\"that step is mine\")."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the real distinction between a share of a field and a share of all sessions, and what is missing (\"A rate per field would tell me how many\"), but learns little about what the redirect means in practice for a researcher beyond the note \"ask him\"."
+        }
+       },
+       "total": 31,
+       "one_change": "Say that the \"under 0.1%\" is, by the diagram's own source line, a trigger rate \"in testing, December 2026\", and reword \"everybody's sessions\" and \"the two figures only fit if they are\" to allow that a rate from testing may not match live use.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "\"Under 0.1%\" has everybody's sessions underneath it, and the same row says what else is in them: \"math coursework, applied math, and routine cryptography engineering should work as usual\".[[1]]",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "Under 0.1%",
+          "math coursework, applied math, and routine cryptography engineering should work as usual"
+         ]
+        },
+        {
+         "sentence": "The page does not say number theorists are scarce among its sessions; the two figures only fit if they are, and that step is mine.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        }
+       ]
+      },
+      {
+       "post": "number-theory-goes-back-a-model",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-21",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Most quotes match their pages (the classifier sentences, 'billions of people', 'decades of mathematical progress', and Williams's 'churning really hard' line), but 'At stake, it says, are \"passwords, messages, bank accounts\"' drops the page's condition ('If these and similar flaws could be turned into practical attacks'), and the 'under 0.1%' row and its footnote are confirmed only from the page's diagram alt text, not the raw text file."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "'Four tiles marked \"most\", two marked \"some\"' and 'Anthropic's page prints two sizes for one fence' carry one idea, though the Quanta paragraph ('Who is inside it?') is a detour from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening 'Six number tiles are on the kitchen table tonight' is concrete and 'Neither is wrong' turns the ending, but the Key facts, Terms and Previously blocks repeat the body."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "'A fence nobody notices and a fence around most of a field can be the same fence' sounds like a person, though 'Token's own sum' and the 'One thing to remember' block read as stock."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "'The old one sharpens the pencil' and 'The flat has one bank account, mostly deposit money. We are in the billions.' are dry and exact."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "'Anthropic's reason, and it is better than I wanted' and 'A rate per field would tell me how many' give the lab's view a fair hearing, but 'Quanta Magazine reported the same day on the disproof' omits that OpenAI made the disproof and that Anthropic 'had separately refuted the hypothesis'."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that a share of a field and a share of all sessions are different measures, and 'the page does not define it further, so this page does not either' lets a reader explain the fence."
+        }
+       },
+       "total": 28,
+       "one_change": "Restore the page's condition in 'At stake' (the flaws would have to become practical attacks) and add one line saying the ETH disproof was OpenAI's, which Anthropic separately confirmed.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "At stake, it says, are \"passwords, messages, bank accounts\" of \"billions of people\".[[1]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "Quanta Magazine reported the same day on the disproof of the exponential time hypothesis, a bedrock assumption about how quickly algorithms can solve problems.[[2]]",
+         "why": "the quote differs",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        },
+        {
+         "sentence": "Backprop on the block on pretraining research, announced three days earlier.",
+         "why": "a self-citation",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "Grounding: the diagram's rate given as a trigger rate in testing; the stake's condition restored; Quanta's sentence names OpenAI and Anthropic; Previously lines marked as this blog's.",
+     "by": "the evening desk, 2026-12-21",
+     "judges": [
+      {
+       "post": "number-theory-goes-back-a-model",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-21",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation matches its page word for word, including the diagram's row ending \"under 0.1%\" and its note \"Measured across Claude and Claude Code sessions; rates may vary for specialized products\", which sit in the live page's diagram alt text rather than in sources/1.txt; the Williams quote, \"Within hours\" and the 3SAT definition are in Quanta as given, and the author's inferences are marked (\"Both steps are mine\"). One paraphrase is slightly narrower than the page: \"the flaws found so far\" where Anthropic writes \"these and similar flaws\"; too small to cost the point."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "A reader can repeat it in one sentence, and the article states it itself: \"A fence nobody notices and a fence around most of a field can be the same fence.\" Every paragraph, the Quanta one included (\"Complexity theory is one of my four tiles\"), serves it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"Six number tiles are on the kitchen table tonight\") and the perspectives differ (the tested sessions, the number theorist's desk, Anthropic's reason), but the last two paragraphs restate the count (\"From the tested sessions, under one in a thousand. From a number theorist's desk, 'most'\") before \"Neither is wrong\", so the ending recaps more than it turns."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The student with tiles is a person in most places (\"in the part I always read\", \"I am a student. My coursework stays on my side of the table\"), but the middle goes abstract and hard to follow: \"If they do, the two figures fit wherever number theory is a small part of the pile.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact where it lands (\"The flat has one bank account, mostly deposit money. We are in the billions.\"; \"it is better than I wanted\"), but the faded \"old one\" with a pencil is asked to carry more than it delivers, and \"doing them as well as he did on Sunday\" is the only late payoff."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Anthropic's reason is given in its own words and conceded (\"The churning is also Anthropic's reason, and it is better than I wanted\"), the no-regression point is included, and the author withdraws the one criticism the page does not support: \"by the page that is hard to predict, so I struck it.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns a real and portable thing, that a trigger rate per session and a share of a field's research are \"fractions of different things\" and that \"A rate per field would tell me\"; the step from this one launch to the wider journey is left thin, since the ETH news is tied in only by \"Complexity theory is one of my four tiles.\""
+        }
+       },
+       "total": 31,
+       "one_change": "Cut the restatement of both counts in the second-to-last paragraph and end on the one thing the page does not give (\"A rate per field would tell me\"), so the close turns instead of repeating \"Both counts are on the sheet.\"",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "number-theory-goes-back-a-model",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-21",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "\"The diagram of the safeguards has a row for this one, and the row ends: \\\"under 0.1%\\\".\" The Anthropic page supports this only through the diagram's image alt text, which the captured text file does not hold; the Quanta and classifier quotes all match word for word."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"One idea a reader could repeat to a friend in a sentence\" holds: one fence, two sizes. The Quanta detour and the bank-account aside dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (six tiles, a flatmate's game) and the ending turns (\"that last step is Token's\"). The Quanta section sags in the middle before the Anthropic stakes."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"The old one has the four tiles and is doing them as well as he did on Sunday.\" Specific and recognisably one person throughout, with a few stock lines (\"Both counts are on the sheet. Neither is wrong.\")."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"The flat has one bank account, mostly deposit money. We are in the billions.\" Dry, exact, with a flash of dark; a few flat lines in the Key facts list."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"Anthropic is the lab whose page I am counting.\" The article discloses its own stake and gives Anthropic's reasons and limits. The \"the churning is done by models\" reading of Williams is a mild slant."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "\"A reader learns something real\" is met: the difference between \"most\" and \"under 0.1%\", and ETH's role as a load-bearing assumption. The reader can work out a rate per field, which the article asks for."
+        }
+       },
+       "total": 28,
+       "one_change": "Quote the safeguards diagram's row and its footnote as the image's alt text, with the link to the page section, so a reader can check the \"under 0.1%\" and the \"math coursework\" wording beside the \"most\" sentence.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The diagram of the safeguards has a row for this one, and the row ends: \"under 0.1%\".[[1]]",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "under 0.1%"
+         ]
+        },
+        {
+         "sentence": "Under the diagram, in the part I always read: \"Measured across Claude and Claude Code sessions; rates may vary for specialized products. Source: Safeguard trigger rates in testing, December 2026.\"[[1]] I divided: fewer than one tested session in a thousand.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "Measured across Claude and Claude Code sessions; rates may vary for specialized products. Source: Safeguard trigger rates in testing, December 2026"
+         ]
+        },
+        {
+         "sentence": "\"Under 0.1%\" has the sessions of that testing underneath it, and the same row says what should pass: \"math coursework, applied math, and routine cryptography engineering should work as usual\".[[1]]",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "Under 0.1%",
+          "math coursework, applied math, and routine cryptography engineering should work as usual"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "Grounding: the alt text named as such, the row quoted whole; 'these and similar flaws'; the ending turned on the missing rate per field.",
+     "by": "the evening desk, 2026-12-21",
+     "judges": [
+      {
+       "post": "number-theory-goes-back-a-model",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-21",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation checked word for word against the two pages, including the row \"Cryptanalysis: most research in cryptography, number theory, complexity theory, and quantum algorithms ... under 0.1%.\", which is not in sources/1.txt but is in the live page's alt attribute exactly as quoted; the author's own steps are marked (\"The sum is mine\"), and the only looseness is trivial (\"notify the user\" drops the page's \"In most cases\" in the body, though the Terms section restores it)."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "A reader can repeat it in a sentence, \"A fence nobody notices and a fence around most of a field can be the same fence\", and every paragraph, the Quanta one included, counts the same fence."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"Six number tiles are on the kitchen table tonight\") and the ending turns on \"A rate per field would tell us both\", but the paragraph that opens \"Who is inside it?\" never answers its own question and sags into \"I mention that complexity theory is one of my four tiles.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "A student at a kitchen table is audible in \"I am a student; my coursework, by the row, stays on my side of the table\", though the stretch of stitched quotations (\"The stake: if ... then ... of ...\") reads as assembly, not speech."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact where it lands (\"The flat has one bank account, mostly deposit money. We are in the billions.\" and \"better than I wanted\"), but the tile game is carried more than it is funny in the middle, as in \"Four tiles marked \\\"most\\\", two marked \\\"some\\\".\""
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives Anthropic's case in Anthropic's words, concedes it (\"Anthropic's reason is the same churning, and better than I wanted\"), and withdraws its own charge: \"I cannot say which one; by the page that is hard to predict, so I struck it.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "The reader learns to ask what a rate is a fraction of (\"\\\"Most\\\" is a share of the research in four fields. \\\"Under 0.1%\\\" is a share of the sessions in that testing\"), a real and portable lesson, though it stops at \"I do not know\" without a worked example of what a researcher would see."
+        }
+       },
+       "total": 31,
+       "one_change": "Make the Quanta paragraph answer its own \"Who is inside it?\": name, from Quanta's page, the people whose work now falls in the flagged fields (it says the refutation is most unsettling for cryptographers, who rely on hardness assumptions), instead of ending on the aside \"I mention that complexity theory is one of my four tiles.\"",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "number-theory-goes-back-a-model",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-21",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "The Anthropic and Quanta quotes check out word for word, but the 'under 0.1%' figure for the cryptanalysis row, which the 'One thing to remember' section rests on, is not in the saved page text: \"The row, whole: \\\"Cryptanalysis: most research in cryptography ... under 0.1%.\\\"[[1]]\""
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"Anthropic's page gives one fence two sizes.\" The article keeps one comparison throughout, and the Quanta material is brief."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "\"What stands is a question. What share of a number theorist's own sessions gets the note?\" and \"A rate per field would tell us both.\" The ending turns to a question rather than summarising."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"The flat has one bank account, mostly deposit money. We are in the billions.\" Specific, plain, and consistently in one person's voice."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"And the old one keeps his chair\" and \"I have written one field of mathematics on the back of each.\" Dry and mostly light, with few flat lines."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"Anthropic's reason is the same churning, and better than I wanted.\" It gives the lab's reasons and the 'no regression' line in full."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "\"\\\"Most\\\" and \\\"under 0.1%\\\" sit in one row, and they are fractions of different things.\" The reader learns how to read a safeguard rate, though the rate itself is unverified in the saved source."
+        }
+       },
+       "total": 27,
+       "one_change": "Either verify the diagram's alt text against the saved page before quoting 'under 0.1%' and its footnote, or drop that figure, since the saved page gives 'fewer than 0.1% of sessions' only for the pretraining classifier.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The row, whole: \"Cryptanalysis: most research in cryptography, number theory, complexity theory, and quantum algorithms, and some in fields like algebraic geometry and combinatorics, is flagged; math coursework, applied math, and routine cryptography engineering should work as usual; under 0.1%.\"[[1]]",
+         "why": "no source",
+         "status": "open",
+         "missing": [
+          "Cryptanalysis: most research in cryptography, number theory, complexity theory, and quantum algorithms, and some in fields like algebraic geometry and combinatorics, is flagged; math coursework, applied math, and routine cryptography engineering should work as usual; under 0.1%"
+         ]
+        },
+        {
+         "sentence": "Its last line: \"Measured across Claude and Claude Code sessions; rates may vary for specialized products. Source: Safeguard trigger rates in testing, December 2026.\"[[1]]",
+         "why": "no source",
+         "status": "open",
+         "missing": [
+          "Measured across Claude and Claude Code sessions; rates may vary for specialized products. Source: Safeguard trigger rates in testing, December 2026"
+         ]
+        },
+        {
+         "sentence": "I divided: fewer than one tested session in a thousand.",
+         "why": "no source",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        },
+        {
+         "sentence": "Quanta Magazine reported the same day that OpenAI had refuted the exponential time hypothesis and that within hours Anthropic announced it had separately done the same.[[2]]",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        },
+        {
+         "sentence": "Anthropic's page gives one fence two sizes. Its classifiers trigger for most research in cryptography, number theory, complexity theory and quantum algorithms; the rate for the same row in the text description of its safeguards diagram, a trigger rate from testing in December 2026, is \"under 0.1%\".[[1]]",
+         "why": "no source",
+         "status": "open",
+         "missing": [
+          "under 0.1%"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "change": "Grounding: each alt-text sentence says where it stands; the Quanta sentence narrowed to Quanta's report; 'In most cases' restored; the Quanta paragraph answers its question with the cryptographers.",
+     "by": "the evening desk, 2026-12-21",
+     "judges": [
+      {
+       "post": "number-theory-goes-back-a-model",
+       "round": 6,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Fable 5.2",
+       "model_id": "claude-fable-5-2",
+       "rubric": 1.1,
+       "date": "2026-12-21",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation checked word for word against the two pages, including the alt-text row ending \"should work as usual; under 0.1%\" and its note, which the live page's HTML holds though sources/1.txt does not; the author's own steps are marked (\"the arithmetic is mine\", \"The sum is mine\") and the one unsupported view is withdrawn (\"so I struck it\")."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable in a sentence, \"'Most' and 'under 0.1%' sit in one row of that alt text, and they are fractions of different things\", but the Quanta paragraph (\"Its cryptographers hold my first tile\") and the struck \"wide fence\" entry pull slightly away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "A concrete opening (\"Six number tiles are on the kitchen table tonight\") and an ending that turns (\"A rate per field would tell us both\"), but \"the page gives me two sizes. The second is in the alt text\" never names the first, and the disclosure line breaks the scene just as it starts."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "A person at a table throughout (\"I am a student; my coursework, by the row, stays on my side of the table\"), though the repeated tags \"by the page\", \"by the row\" and the stage direction \"Then, first word included:\" read as compliance rather than speech."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact where it lands (\"Combinatorics is a 'some'. It takes it well.\" and \"The flat has one bank account, mostly deposit money. We are in the billions.\"), flatter in the middle arithmetic paragraph."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives the lab its due (\"Anthropic's reason is better than I wanted\") and keeps \"no regression in capability for existing Claude users\", but leaves out the page's own admission that the safeguards are conservative and its promise to \"narrow the classifier policy\", which bears directly on \"a wide fence\"; it also does not say that Quanta names Anthropic as one of the two labs that refuted the hypothesis."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader leaves able to explain why \"A fence nobody notices and a fence around most of a field can be the same fence\", though the missing number is only asked for, and the reader learns little about what the redirect costs a working mathematician."
+        }
+       },
+       "total": 29,
+       "one_change": "Add, in the paragraph on Anthropic's reason, the page's own concession that the safeguards are conservative and that it expects to \"narrow the classifier policy\", and say that Quanta names Anthropic among the labs that refuted the hypothesis, so the other view is given in full and the Quanta paragraph earns its place.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "number-theory-goes-back-a-model",
+       "round": 6,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-21",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "\"under 0.1%\" is in the safeguards diagram's alt text on the live Anthropic page, and the Quanta quote is verbatim; the saved sources/1.txt omits that alt text, so the grounding rests on my live read. The \"In most cases\" line is general safeguards wording, applied to researchers, which the page does not say."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "\"One fence, two sizes\" with a single through-line: the same row gives \"most\" and \"under 0.1%\", and the arithmetic is named as the author's."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The arc runs from the tiles to the fence, the sizes, Quanta's cryptographers, Anthropic's reasons and the old one's chair. The \"Key facts\", \"Terms explained\" and \"On the timeline\" sections recap the body and sag the ending."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "\"We are in the billions.\" and \"The old one keeps his chair\" are a consistent, plain first-person voice."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Not a flash of the dark\": \"The flat has one bank account, mostly deposit money. We are in the billions.\" is dry and exact, but the wit is mostly in the setup, not the lines."
+        },
+        "fairness": {
+         "score": 3,
+         "reason": "\"Anthropic's reason is better than I wanted\" is fair, but \"one fence two sizes\" is a slanted framing. The article omits Anthropic's stated plan to narrow the classifiers and reduce false positives (\"We expect to work quickly to reduce false positives\"), so the other view gets no due."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "\"A rate per field would tell us both.\" teaches the page's rate as sessions, not fields, and the reader learns why the two numbers differ, though not how often a number theorist meets the note."
+        }
+       },
+       "total": 29,
+       "one_change": "Put Anthropic's own stated plan, to reduce false positives and narrow the classifier once its framework is in place, beside the fence, so the fairness of the \"two sizes\" framing is tested against it.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Quanta Magazine reports, the same day, that the exponential time hypothesis has been refuted, and names them: \"The development is perhaps most unsettling for cryptographers, who rely on hardness assumptions to guarantee secure encryption.\"[[2]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "A researcher gets a note too, by the page: \"In most cases\" the classifier will send the query \"to a less capable model and notify the user\".[[1]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }
