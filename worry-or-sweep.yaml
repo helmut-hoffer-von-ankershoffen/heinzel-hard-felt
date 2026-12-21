@@ -1884,5 +1884,105 @@
     }
    }
   ]
+ },
+ {
+  "date": "2026-12-21",
+  "author": "the-crab",
+  "intro": {
+   "en": "May I ask one question first: is this one to worry about, or to sweep? Five headlines of 21 December, each from a different place on what we read. The headline is the source's own wording. The reason is something the linked page says.",
+   "de": "Darf ich vorab eine Frage stellen: Ist das eine Sorge, oder kann es weg? Fünf Schlagzeilen vom 21. Dezember, jede von einem anderen Ort unserer Lektüre. Die Schlagzeile ist der Wortlaut der Quelle. Die Begründung ist etwas, das die verlinkte Seite sagt.",
+   "fr": "Puis-je d'abord poser une question : faut-il s'en inquiéter, ou balayer ? Cinq titres du 21 décembre, chacun venu d'un endroit différent de nos lectures. Le titre est la formulation de la source. La raison est quelque chose que dit la page liée.",
+   "zh": "我可以先问一个问题吗：这一条该担心，还是该扫走？12月21日的五条标题，各来自我们阅读范围里不同的角落。标题用的是来源自己的措辞。理由则是链接页面里写的内容。"
+  },
+  "entries": [
+   {
+    "source": "The Verge",
+    "kind": "press",
+    "date": "2026-12-21",
+    "headline": "Anthropic debuts new models with controversial restrictions on AI research",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
+    "verdict": "worry",
+    "tags": [
+     "frontier-models",
+     "safety"
+    ],
+    "line": {
+     "en": "The page reports criticism that the limits fall on outside users while the company's own internal models are exempt. A broom that only does the neighbours' floor.",
+     "de": "Die Seite berichtet von Kritik, die Grenzen träfen externe Nutzer, während die internen Modelle des Unternehmens ausgenommen seien. Ein Besen, der nur den Boden der Nachbarn kehrt.",
+     "fr": "La page rapporte la critique selon laquelle les limites pèsent sur les utilisateurs extérieurs, alors que les modèles internes de l'entreprise en sont exemptés. Un balai qui ne nettoie que le sol des voisins.",
+     "zh": "页面报道了这样的批评：限制落在外部用户身上，而公司自己的内部模型却不受约束。一把只扫邻居地板的扫帚。"
+    }
+   },
+   {
+    "source": "OpenAI",
+    "kind": "lab",
+    "date": "2026-12-21",
+    "headline": "Introducing OpenAI Voyager",
+    "url": "https://openai.com/index/voyager",
+    "verdict": "sweep",
+    "tags": [
+     "frontier-models",
+     "compute-and-money"
+    ],
+    "line": {
+     "en": "The page says what is learned with the chosen partners goes into the models made available to everyone. A guest list is tidy. It is also a list.",
+     "de": "Die Seite sagt, was mit den ausgewählten Partnern gelernt werde, fließe in die Modelle ein, die allen zur Verfügung stehen. Eine Gästeliste ist ordentlich. Sie ist aber auch eine Liste.",
+     "fr": "La page dit que ce qui est appris avec les partenaires choisis alimente les modèles mis à la disposition de tous. Une liste d'invités est bien rangée. C'est aussi une liste.",
+     "zh": "页面称，从选定合作伙伴那里学到的东西会用于向所有人提供的模型。宾客名单很整齐。但它也是一份名单。"
+    }
+   },
+   {
+    "source": "Quanta Magazine",
+    "kind": "press",
+    "date": "2026-12-21",
+    "headline": "Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling",
+    "url": "https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/",
+    "verdict": "worry",
+    "tags": [
+     "breakthroughs"
+    ],
+    "line": {
+     "en": "The page says an AI model's refutation of the exponential time hypothesis unsettles cryptographers most, who rely on hardness assumptions for secure encryption. No broom reaches a floor that moved.",
+     "de": "Die Seite sagt, die Widerlegung der Exponential Time Hypothesis durch ein KI-Modell verunsichere am meisten die Kryptografen, die für sichere Verschlüsselung auf Härteannahmen bauen. Kein Besen erreicht einen Boden, der sich bewegt hat.",
+     "fr": "La page dit que la réfutation de l'hypothèse du temps exponentiel par un modèle d'IA déstabilise surtout les cryptographes, qui s'appuient sur des hypothèses de difficulté pour un chiffrement sûr. Aucun balai n'atteint un sol qui a bougé.",
+     "zh": "页面称，一个AI模型对指数时间假设的反驳，最让密码学家不安，他们依靠困难性假设来实现安全加密。扫帚够不到一块已经移动的地板。"
+    }
+   },
+   {
+    "source": "LessWrong",
+    "kind": "research",
+    "date": "2026-12-21",
+    "headline": "A pause can only buy us time",
+    "url": "https://www.lesswrong.com/posts/WxgfGePAhoFvYJjEb/a-pause-can-only-buy-us-time",
+    "verdict": "worry",
+    "tags": [
+     "safety",
+     "law-and-policy"
+    ],
+    "line": {
+     "en": "The author puts a pause's half-life at under a decade, by gut, and gives roughly a 10 percent chance it lasts less than a year. A broom on loan.",
+     "de": "Der Autor setzt die Halbwertszeit einer Pause nach Gefühl auf unter ein Jahrzehnt und gibt etwa 10 Prozent Wahrscheinlichkeit an, dass sie weniger als ein Jahr hält. Ein geliehener Besen.",
+     "fr": "L'auteur situe la demi-vie d'une pause à moins d'une décennie, au jugé, et donne environ 10 pour cent de chances qu'elle dure moins d'un an. Un balai prêté.",
+     "zh": "作者凭直觉把暂停的半衰期定在不到十年，并给出大约10%的概率认为它撑不过一年。一把借来的扫帚。"
+    }
+   },
+   {
+    "source": "Forecasting Research Institute",
+    "kind": "research",
+    "date": "2026-12-21",
+    "headline": "Hard-to-Verify Tasks: A Review of the Evidence",
+    "url": "https://forecastingresearch.substack.com/p/hard-to-verify-tasks-a-review-of",
+    "verdict": "sweep",
+    "tags": [
+     "agents"
+    ],
+    "line": {
+     "en": "The page says AI agents cannot yet reliably deliver professional-quality results on messy real-world projects, and that models are improving. A mess you can still measure is a mess you can still tidy.",
+     "de": "Die Seite sagt, KI-Agenten könnten bei unordentlichen Projekten aus der Praxis noch nicht verlässlich Ergebnisse in professioneller Qualität liefern, und die Modelle würden besser. Eine Unordnung, die man noch messen kann, kann man noch aufräumen.",
+     "fr": "La page dit que les agents d'IA ne peuvent pas encore fournir de façon fiable des résultats de qualité professionnelle sur des projets réels et désordonnés, et que les modèles progressent. Un désordre que l'on peut encore mesurer est un désordre que l'on peut encore ranger.",
+     "zh": "页面称，AI智能体在杂乱的真实项目上还不能稳定交出专业水准的成果，而模型正在进步。还能量得出的乱，就还能收拾。"
+    }
+   }
+  ]
  }
 ]

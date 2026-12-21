@@ -3308,6 +3308,22 @@
    ]
   },
   {
+   "id": "four-states-sue-frontier-ai-developers",
+   "date": "2026-12-16",
+   "headline": "Four state attorneys general sue OpenAI, Anthropic, Google, Meta, SpaceX and four Chinese labs to halt high-risk frontier AI",
+   "text": "Four U.S. state attorneys general filed a federal lawsuit in Rhode Island on 16 December 2026. They ask the court to stop the development or release of high-risk frontier models until an independent check shows they are safe, and to put monitors and a compute cap on the labs.",
+   "tags": [
+    "law-and-policy",
+    "safety"
+   ],
+   "sources": [
+    {
+     "title": "4 State Attorneys General Want a Federal Judge In Rhode Island To Set America's AI Policy, Reason",
+     "url": "https://reason.com/2026/12/17/4-state-attorneys-general-want-a-federal-judge-in-rhode-island-to-set-americas-ai-policy/"
+    }
+   ]
+  },
+  {
    "id": "ftc-google-gemini-coppa-settlement",
    "date": "2026-12-16",
    "headline": "Google settles FTC charges over Gemini for children under 13 for a record $1 billion",
@@ -3332,6 +3348,22 @@
    ]
   },
   {
+   "id": "microsoft-and-amazon-join-white-house-ai-safety-pact",
+   "date": "2026-12-16",
+   "headline": "Microsoft and Amazon join the White House's voluntary AI safety pact",
+   "text": "Amazon and Microsoft signed the voluntary AI safety pact the White House set up on 29 September, joining Google, Anthropic, Meta, OpenAI, Nvidia and SpaceX's AI unit. The earlier signatories owe implementation plans by the end of December and control standards by the end of January; whether the two new ones follow the same dates was not stated.",
+   "tags": [
+    "law-and-policy",
+    "safety"
+   ],
+   "sources": [
+    {
+     "title": "Microsoft and Amazon join Trump's voluntary AI safety pact, CNBC",
+     "url": "https://www.cnbc.com/2026/12/17/trump-amazon-microsoft-ai-pact.html"
+    }
+   ]
+  },
+  {
    "id": "anthropic-claude-conjectures",
    "date": "2026-12-17",
    "headline": "Anthropic publishes Claude Conjectures, a catalogue of candidate discoveries in biology, with up to $100 million in grants",
@@ -3343,6 +3375,21 @@
     {
      "title": "Introducing Claude Conjectures, Anthropic",
      "url": "https://www.anthropic.com/conjectures"
+    }
+   ]
+  },
+  {
+   "id": "anthropic-in-talks-for-17-billion-chip-loan",
+   "date": "2026-12-17",
+   "headline": "Anthropic reported in talks to borrow $17 billion to buy Nvidia chips",
+   "text": "Semafor reports that Anthropic is negotiating a $17 billion loan, led by Blackstone, Apollo and Goldman Sachs, to buy Nvidia chips, with Nvidia reportedly guaranteeing a quarter of it. The deal is not final and the backstop rests on an unnamed source.",
+   "tags": [
+    "compute-and-money"
+   ],
+   "sources": [
+    {
+     "title": "Anthropic's $17B chip deal takes shape, Semafor",
+     "url": "https://www.semafor.com/article/12/17/2026/anthropics-17b-chip-deal-takes-shape"
     }
    ]
   },
@@ -3381,6 +3428,22 @@
     {
      "title": "Mistral Thinks Its New Open-Weight AI Models Are Cheap Enough to Leapfrog China’s, WIRED",
      "url": "https://www.wired.com/story/mistral-nano-flash-5-ai-models-china/"
+    }
+   ]
+  },
+  {
+   "id": "thinking-machines-inkling-interaction",
+   "date": "2026-12-17",
+   "headline": "Thinking Machines Lab opens a preview of Inkling Interaction, a real-time listening and screen-watching model",
+   "text": "Thinking Machines Lab opened a limited preview of Inkling Interaction, a model that listens and watches the screen at the same time as it speaks, and can pass tasks to a larger backend model. The lab gives its own benchmark figures and names its limits; the access is a short free playground in the US and a waitlisted API.",
+   "tags": [
+    "frontier-models",
+    "agents"
+   ],
+   "sources": [
+    {
+     "title": "Introducing Inkling Interaction, Thinking Machines Lab",
+     "url": "https://thinkingmachines.ai/news/inkling-interaction/"
     }
    ]
   },
@@ -3517,6 +3580,43 @@
     {
      "title": "Congress rushes to tighten AI export controls in aftermath of Nvidia investigations, Associated Press",
      "url": "https://www.dailymail.com/wires/ap/article-16384039/Congress-rushes-tighten-AI-export-controls-aftermath-Nvidia-investigations.html"
+    }
+   ]
+  },
+  {
+   "id": "claude-opus-5-6-and-sonnet-5-6",
+   "date": "2026-12-21",
+   "headline": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6 and routes some research back to older models",
+   "text": "Anthropic released Claude Opus 5.6 and Sonnet 5.6 on 21 December 2026, at the prices of their predecessors. Both come with classifiers that send certain requests to an earlier model instead of refusing them: biology, most research on cryptography, number theory, complexity theory and quantum algorithms, and, on Opus 5.6, LLM pretraining research.",
+   "tags": [
+    "frontier-models",
+    "safety",
+    "self-improvement"
+   ],
+   "sources": [
+    {
+     "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6, Anthropic",
+     "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+    },
+    {
+     "title": "Anthropic debuts new models with controversial restrictions on AI research, The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions"
+    }
+   ]
+  },
+  {
+   "id": "openai-voyager",
+   "date": "2026-12-21",
+   "headline": "OpenAI opens Voyager, early access to GPT-Ada for selected partners",
+   "text": "OpenAI introduced Voyager on 21 December 2026, a programme that gives selected companies and research organisations early access to capabilities still in development, starting with a model called GPT-Ada. OpenAI says what it learns from the partnerships will feed the models it makes available to everyone.",
+   "tags": [
+    "frontier-models",
+    "compute-and-money"
+   ],
+   "sources": [
+    {
+     "title": "Introducing OpenAI Voyager",
+     "url": "https://openai.com/index/voyager"
     }
    ]
   }
