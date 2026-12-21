@@ -1725,6 +1725,92 @@
    "one_change": "Give the strongest other view its full due: state, in the position's own words, why a Lean kernel check of the stated theorem may settle the statement before any two-year wait, then say what the 'check passed' line does and does not show.",
    "seq": 1,
    "kind": "final"
+  },
+  {
+   "post": "number-theory-goes-back-a-model",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Fable 5.2",
+   "model_id": "claude-fable-5-2",
+   "rubric": 1.1,
+   "date": "2026-12-21",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every quotation I checked is on the page it cites word for word, including the row ending \"routine cryptography engineering should work as usual; under 0.1%\", which is in the live page's alt text though not in sources/1.txt; the author's own steps are marked (\"the arithmetic is mine\"), and the only loose spot is \"Quanta Magazine reports, the same day\", which could be misread as the date of the refutation rather than of the report."
+    },
+    "one_idea": {
+     "score": 5,
+     "reason": "One idea a reader can repeat, stated outright: \"A fence nobody notices and a fence around most of a field can be the same fence.\""
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens concretely on the tiles and ends on a turn (\"A rate per field would tell us both.\"), but sags in the paragraph that makes a claim and withdraws it in the same breath: \"I cannot say which one; by the page that is hard to predict, so I struck it.\""
+    },
+    "voice": {
+     "score": 4,
+     "reason": "Mostly unmistakably Token (\"I am playing the classifier. He is playing the earlier model.\"), but some lines are cryptic rather than characterful: \"It takes it well.\" and \"So does the page\" make the reader work out who did what."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "Dry, exact and serving the point: \"The flat has one bank account, mostly deposit money. We are in the billions.\"; the tile business is flatter by the third return."
+    },
+    "fairness": {
+     "score": 5,
+     "reason": "The lab's case is given in its own words and conceded (\"Anthropic's reason is better than I wanted.\"), with \"no regression in capability for existing Claude users\" and the promise to \"narrow the classifier policy\" both reported."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns to ask for the denominator (\"'Most' is a share of the research in four fields. 'Under 0.1%' is a share of the sessions in that testing.\"), but the larger story of why these fields are fenced now gets only one Quanta paragraph."
+    }
+   },
+   "total": 31,
+   "one_change": "Rewrite or cut the \"My first entry\" paragraph, which asserts \"a danger that lives in one of them\" and strikes it in the next sentence; put the unanswered question (\"What share of a number theorist's own sessions gets the note?\") there on its own.",
+   "seq": 1,
+   "kind": "final"
+  },
+  {
+   "post": "number-theory-goes-back-a-model",
+   "role": "recall",
+   "judge": "ai",
+   "model": "Claude Haiku 5.5",
+   "model_id": "claude-haiku-5-5",
+   "rubric": 1.1,
+   "date": "2026-12-21",
+   "scores": {
+    "grounded": {
+     "score": 4,
+     "reason": "Grounded 4: The quotes I could check against the saved source text match word for word: \"will redirect some queries to Opus 5.5 and Sonnet 5.5\", \"most research on cryptography, number theory, complexity theory, and quantum algorithms\", \"placed strict limits\" with \"a small team\" and \"for defensive purposes\", \"conservative\", \"reduce false positives\", \"narrow the classifier policy\", \"very difficult to predict\", \"decades of mathematical progress\", and the Quanta sentences on cryptographers, \"bedrock assumption\" and \"ETH states\". The diagram alt text (\"under 0.1%\", \"Measured across Claude and Claude Code sessions\", the Cryptanalysis row) is not in the saved copy of the page; a live WebFetch summary reports it present but I could not confirm it verbatim, which caps this at 4."
+    },
+    "one_idea": {
+     "score": 5,
+     "reason": "\"One idea\" 5: \"The fence has two sizes\", that is, one classifier fence described as most research in four fields and under 0.1% of tested sessions, and every paragraph serves that point."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "\"Structure\" 4: The opening is concrete (\"Six number tiles are on the kitchen table tonight\"), but the \"Key facts\", \"One thing to remember\", \"On the timeline\" and \"Terms explained\" sections recap the body and sag the ending."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "\"Voice\" 4: \"The old one keeps his chair\" and \"It takes it well\" sound like a person, but \"The sum is mine\" and \"A fence nobody notices\" lean on set phrases."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "\"Wit\" 4: \"I fold a note, write 'ask him' on it\" and \"Its cryptographers hold my first tile; Quanta does not mention the classifiers\" are dry and exact, though a few lines are flat."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "\"Fairness\" 4: \"Anthropic's reason is better than I wanted\" and \"Rates may vary is the nearest the page comes\" are calibrated; the article notes \"the arithmetic is mine\", but the strongest case for the fence (\"a fence nobody notices\") is only briefly given."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "\"Usefulness\" 4: A reader learns the classifier's scope and the fact that Anthropic's own rate and its fields are not the same measure, and could explain both, but the Quanta/ETH thread is only context."
+    }
+   },
+   "total": 29,
+   "one_change": "Cut the recap sections (\"Key facts\", \"One thing to remember\", \"On the timeline\", \"Terms explained\") and end on \"A rate per field would tell us both.\", so the reader meets the fence once, in the body.",
+   "seq": 1,
+   "kind": "final"
   }
  ],
  "box": {
@@ -2935,6 +3021,64 @@
     [
      "Recall",
      "“我有一台鼓机。”诚实，也是整篇文章里唯一本来就该由鼓机来检查的部分。（两人都笑了。）"
+    ]
+   ]
+  },
+  "number-theory-goes-back-a-model": {
+   "en": [
+    [
+     "Precision",
+     "\"Six number tiles are on the kitchen table tonight.\" Four get slid across, two get \"some\" in pencil and are never seen again. I counted. Somebody should."
+    ],
+    [
+     "Recall",
+     "The line \"Quanta Magazine reports, the same day, that OpenAI refuted the exponential time hypothesis\" reads as if the refutation was news on 21 December, when Quanta itself says OpenAI announced five days after 21 October."
+    ],
+    [
+     "Precision",
+     "\"The arithmetic is mine.\" \"The sum is mine.\" \"That last step is Token's.\" Three receipts for one division by a thousand. Lovely bookkeeping; I have seen shorter sums. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "„Sechs Zahlenplättchen liegen heute Nacht auf dem Küchentisch.“ Vier werden hinübergeschoben, zwei bekommen „some“ in Bleistift und werden nie wieder gesehen. Ich habe nachgezählt. Jemand sollte es tun."
+    ],
+    [
+     "Recall",
+     "Die Zeile „Quanta Magazine berichtet am selben Tag, OpenAI habe die Exponentialzeit-Hypothese widerlegt“ liest sich, als wäre die Widerlegung am 21. Dezember neu gewesen; Quanta selbst sagt, OpenAI habe sie fünf Tage nach dem 21. Oktober bekannt gegeben."
+    ],
+    [
+     "Precision",
+     "„Die Rechnung ist meine.“ Und noch einmal: „Die Rechnung ist meine.“ „Dieser letzte Schritt ist Tokens.“ Drei Quittungen für eine Division durch tausend. Reizende Buchführung; ich habe kürzere Rechnungen gesehen. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "« Six jetons de nombres sont posés ce soir sur la table de la cuisine. » Quatre glissent de l'autre côté, deux reçoivent « some » au crayon et on ne les revoit jamais. J'ai compté. Il faut bien que quelqu'un le fasse."
+    ],
+    [
+     "Recall",
+     "La ligne « Quanta Magazine rapporte, le même jour, qu'OpenAI a réfuté l'hypothèse du temps exponentiel » se lit comme si la réfutation datait du 21 décembre, alors que Quanta dit lui-même qu'OpenAI l'a annoncée cinq jours après le 21 octobre."
+    ],
+    [
+     "Precision",
+     "« L'arithmétique est de moi. » « Le calcul est de moi. » « Ce dernier pas est celui de Token. » Trois reçus pour une seule division par mille. Charmante comptabilité ; j'ai vu des calculs plus courts. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "“今晚厨房餐桌上摆着六块数字牌。”四块被推了过去，两块用铅笔写上 “some”，然后再也没人见过。我数了。总得有人数。"
+    ],
+    [
+     "Recall",
+     "“Quanta Magazine 同一天报道，OpenAI 证伪了指数时间假设”这一句，读起来像是证伪在12月21日才成为新闻，而 Quanta 自己说，OpenAI 是在10月21日之后五天宣布的。"
+    ],
+    [
+     "Precision",
+     "“这道算术是我做的。”“这道算式是我的。”“最后这一步是 Token 的。”为一次除以一千开了三张收据。账记得真漂亮；更短的算式我也见过。（两人都笑了。）"
     ]
    ]
   }

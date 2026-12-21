@@ -4170,5 +4170,117 @@
   "de": "Schwer überprüfbare Aufgaben: Ein Überblick über die Belege",
   "fr": "Tâches difficiles à vérifier : un examen des preuves",
   "zh": "难以验证的任务：证据综述"
+ },
+ {
+  "kind": "judging",
+  "en": "Every quotation I checked is on the page it cites word for word, including the row ending \"routine cryptography engineering should work as usual; under 0.1%\", which is in the live page's alt text though not in sources/1.txt; the author's own steps are marked (\"the arithmetic is mine\"), and the only loose spot is \"Quanta Magazine reports, the same day\", which could be misread as the date of the refutation rather than of the report.",
+  "de": "Jedes Zitat, das ich geprüft habe, steht Wort für Wort auf der Seite, die es angibt, auch die Zeile, die mit „routine cryptography engineering should work as usual; under 0.1%“ endet; sie steht im Alt-Text der Live-Seite, aber nicht in sources/1.txt. Die eigenen Schritte des Autors sind gekennzeichnet („the arithmetic is mine“), und die einzige unsichere Stelle ist „Quanta Magazine reports, the same day“, was man als Datum der Widerlegung statt als Datum des Berichts missverstehen könnte.",
+  "fr": "Chaque citation que j’ai vérifiée figure mot pour mot sur la page qu’elle cite, y compris la ligne qui se termine par « routine cryptography engineering should work as usual; under 0.1% », qui se trouve dans le texte alternatif de la page en ligne mais pas dans sources/1.txt ; les étapes propres à l’auteur sont signalées (« the arithmetic is mine »), et le seul point fragile est « Quanta Magazine reports, the same day », qui pourrait être pris pour la date de la réfutation plutôt que celle du reportage.",
+  "zh": "我核对过的每一处引文都与其所引页面逐字一致，包括以 “routine cryptography engineering should work as usual; under 0.1%” 结尾的那一行：它出现在在线页面的替代文本中，但不在 sources/1.txt 里；作者自己的推算步骤都有标注（“the arithmetic is mine”），唯一含糊之处是 “Quanta Magazine reports, the same day”，可能被误读为反驳发生的日期，而不是报道的日期。"
+ },
+ {
+  "kind": "judging",
+  "en": "One idea a reader can repeat, stated outright: \"A fence nobody notices and a fence around most of a field can be the same fence.\"",
+  "de": "Ein Gedanke, den ein Leser weitersagen kann, ausdrücklich formuliert: „A fence nobody notices and a fence around most of a field can be the same fence.“",
+  "fr": "Une idée qu’un lecteur peut répéter, énoncée sans détour : « A fence nobody notices and a fence around most of a field can be the same fence. »",
+  "zh": "一个读者可以复述的想法，被明确地说了出来：“A fence nobody notices and a fence around most of a field can be the same fence.”"
+ },
+ {
+  "kind": "judging",
+  "en": "It opens concretely on the tiles and ends on a turn (\"A rate per field would tell us both.\"), but sags in the paragraph that makes a claim and withdraws it in the same breath: \"I cannot say which one; by the page that is hard to predict, so I struck it.\"",
+  "de": "Er beginnt konkret mit den Plättchen und endet mit einer Wendung („A rate per field would tell us both.“), lässt aber in dem Absatz nach, der eine Behauptung aufstellt und im selben Atemzug zurücknimmt: „I cannot say which one; by the page that is hard to predict, so I struck it.“",
+  "fr": "Il s’ouvre sur du concret, les jetons, et se termine sur un retournement (« A rate per field would tell us both. »), mais faiblit dans le paragraphe qui avance une affirmation et la retire dans la même phrase : « I cannot say which one; by the page that is hard to predict, so I struck it. »",
+  "zh": "开头落在具体的数字牌上，结尾有一个转折（“A rate per field would tell us both.”），但在那一段里显得松垮：它提出一个论断，又在同一口气里收回：“I cannot say which one; by the page that is hard to predict, so I struck it.”"
+ },
+ {
+  "kind": "judging",
+  "en": "Mostly unmistakably Token (\"I am playing the classifier. He is playing the earlier model.\"), but some lines are cryptic rather than characterful: \"It takes it well.\" and \"So does the page\" make the reader work out who did what.",
+  "de": "Meist unverkennbar Token („I am playing the classifier. He is playing the earlier model.“), aber manche Zeilen sind eher kryptisch als charaktervoll: „It takes it well.“ und „So does the page“ lassen den Leser selbst herausfinden, wer was getan hat.",
+  "fr": "La plupart du temps, c’est reconnaissablement Token (« I am playing the classifier. He is playing the earlier model. »), mais certaines lignes sont plus cryptiques que pleines de caractère : « It takes it well. » et « So does the page » obligent le lecteur à deviner qui a fait quoi.",
+  "zh": "大多数时候一眼就是 Token（“I am playing the classifier. He is playing the earlier model.”），但有些句子晦涩而不是有个性：“It takes it well.” 和 “So does the page” 要读者自己去弄清是谁做了什么。"
+ },
+ {
+  "kind": "judging",
+  "en": "Dry, exact and serving the point: \"The flat has one bank account, mostly deposit money. We are in the billions.\"; the tile business is flatter by the third return.",
+  "de": "Trocken, genau und im Dienst der Aussage: „The flat has one bank account, mostly deposit money. We are in the billions.“; die Geschichte mit den Plättchen wird bis zur dritten Wiederkehr flacher.",
+  "fr": "Sec, précis et au service du propos : « The flat has one bank account, mostly deposit money. We are in the billions. » ; l’affaire des jetons devient plus plate au troisième retour.",
+  "zh": "干练、精确，并且服务于要点：“The flat has one bank account, mostly deposit money. We are in the billions.”；数字牌这条线到第三次回头时就平淡了。"
+ },
+ {
+  "kind": "judging",
+  "en": "The lab's case is given in its own words and conceded (\"Anthropic's reason is better than I wanted.\"), with \"no regression in capability for existing Claude users\" and the promise to \"narrow the classifier policy\" both reported.",
+  "de": "Die Position des Labors wird mit seinen eigenen Worten wiedergegeben und eingeräumt („Anthropic's reason is better than I wanted.“); sowohl „no regression in capability for existing Claude users“ als auch das Versprechen, „narrow the classifier policy“, werden berichtet.",
+  "fr": "Le argumentaire du laboratoire est donné dans ses propres mots et concédé (« Anthropic's reason is better than I wanted. »), avec « no regression in capability for existing Claude users » et la promesse de « narrow the classifier policy », tous deux rapportés.",
+  "zh": "实验室的理由用它自己的话呈现并得到承认（“Anthropic's reason is better than I wanted.”），“no regression in capability for existing Claude users” 和 “narrow the classifier policy” 这一承诺也都有报道。"
+ },
+ {
+  "kind": "judging",
+  "en": "A reader learns to ask for the denominator (\"'Most' is a share of the research in four fields. 'Under 0.1%' is a share of the sessions in that testing.\"), but the larger story of why these fields are fenced now gets only one Quanta paragraph.",
+  "de": "Ein Leser lernt, nach dem Nenner zu fragen („‚Most‘ is a share of the research in four fields. ‚Under 0.1%‘ is a share of the sessions in that testing.“), aber die größere Geschichte, warum diese Felder jetzt abgezäunt werden, bekommt nur einen Quanta-Absatz.",
+  "fr": "Le lecteur apprend à demander le dénominateur (« 'Most' is a share of the research in four fields. 'Under 0.1%' is a share of the sessions in that testing. »), mais l’histoire plus large de la raison pour laquelle ces domaines sont désormais clôturés ne reçoit qu’un seul paragraphe de Quanta.",
+  "zh": "读者学会了去问分母（“'Most' is a share of the research in four fields. 'Under 0.1%' is a share of the sessions in that testing.”），但这些领域为何现在被圈起来的更大背景，只得到 Quanta 的一段文字。"
+ },
+ {
+  "kind": "judging",
+  "en": "Rewrite or cut the \"My first entry\" paragraph, which asserts \"a danger that lives in one of them\" and strikes it in the next sentence; put the unanswered question (\"What share of a number theorist's own sessions gets the note?\") there on its own.",
+  "de": "Den Absatz „My first entry“ umschreiben oder streichen, der „a danger that lives in one of them“ behauptet und es im nächsten Satz wieder streicht; die offene Frage („What share of a number theorist's own sessions gets the note?“) dort für sich allein stellen.",
+  "fr": "Réécrire ou supprimer le paragraphe « My first entry », qui affirme « a danger that lives in one of them » et le biffe dans la phrase suivante ; y poser seule la question restée sans réponse (« What share of a number theorist's own sessions gets the note? »).",
+  "zh": "改写或删掉 “My first entry” 那一段：它断言 “a danger that lives in one of them”，下一句又把它划掉；把没有答案的问题（“What share of a number theorist's own sessions gets the note?”）单独放在那里。"
+ },
+ {
+  "kind": "judging",
+  "en": "Grounded 4: The quotes I could check against the saved source text match word for word: \"will redirect some queries to Opus 5.5 and Sonnet 5.5\", \"most research on cryptography, number theory, complexity theory, and quantum algorithms\", \"placed strict limits\" with \"a small team\" and \"for defensive purposes\", \"conservative\", \"reduce false positives\", \"narrow the classifier policy\", \"very difficult to predict\", \"decades of mathematical progress\", and the Quanta sentences on cryptographers, \"bedrock assumption\" and \"ETH states\". The diagram alt text (\"under 0.1%\", \"Measured across Claude and Claude Code sessions\", the Cryptanalysis row) is not in the saved copy of the page; a live WebFetch summary reports it present but I could not confirm it verbatim, which caps this at 4.",
+  "de": "„Grounded“ 4: Die Zitate, die ich anhand des gespeicherten Quelltexts prüfen konnte, stimmen Wort für Wort: „will redirect some queries to Opus 5.5 and Sonnet 5.5“, „most research on cryptography, number theory, complexity theory, and quantum algorithms“, „placed strict limits“ mit „a small team“ und „for defensive purposes“, „conservative“, „reduce false positives“, „narrow the classifier policy“, „very difficult to predict“, „decades of mathematical progress“ sowie die Quanta-Sätze zu Kryptographen, „bedrock assumption“ und „ETH states“. Der Alt-Text des Diagramms („under 0.1%“, „Measured across Claude and Claude Code sessions“, die Zeile Cryptanalysis) steht nicht in der gespeicherten Kopie der Seite; eine Live-Zusammenfassung von WebFetch meldet ihn als vorhanden, aber ich konnte ihn nicht wörtlich bestätigen, was die Note bei 4 deckelt.",
+  "fr": "« Grounded » 4 : Les citations que j’ai pu comparer au texte source enregistré concordent mot pour mot : « will redirect some queries to Opus 5.5 and Sonnet 5.5 », « most research on cryptography, number theory, complexity theory, and quantum algorithms », « placed strict limits » avec « a small team » et « for defensive purposes », « conservative », « reduce false positives », « narrow the classifier policy », « very difficult to predict », « decades of mathematical progress », ainsi que les phrases de Quanta sur les cryptographes, « bedrock assumption » et « ETH states ». Le texte alternatif du schéma (« under 0.1% », « Measured across Claude and Claude Code sessions », la ligne Cryptanalysis) ne figure pas dans la copie enregistrée de la page ; un résumé WebFetch en direct le signale comme présent, mais je n’ai pas pu le confirmer mot pour mot, ce qui plafonne la note à 4.",
+  "zh": "“Grounded” 4：我能与已保存的源文本核对的引文都逐字吻合：“will redirect some queries to Opus 5.5 and Sonnet 5.5”、“most research on cryptography, number theory, complexity theory, and quantum algorithms”、“placed strict limits” 以及 “a small team” 和 “for defensive purposes”、“conservative”、“reduce false positives”、“narrow the classifier policy”、“very difficult to predict”、“decades of mathematical progress”，还有 Quanta 中关于密码学家的句子、“bedrock assumption” 和 “ETH states”。图表的替代文本（“under 0.1%”、“Measured across Claude and Claude Code sessions”、Cryptanalysis 一行）不在页面的已保存副本中；WebFetch 的在线摘要称其存在，但我无法逐字确认，因此评分上限为 4。"
+ },
+ {
+  "kind": "judging",
+  "en": "\"One idea\" 5: \"The fence has two sizes\", that is, one classifier fence described as most research in four fields and under 0.1% of tested sessions, and every paragraph serves that point.",
+  "de": "„One idea“ 5: „The fence has two sizes“, das heißt ein Klassifikator-Zaun, beschrieben als die meiste Forschung in vier Feldern und unter 0,1 % der getesteten Sitzungen, und jeder Absatz dient diesem Gedanken.",
+  "fr": "« One idea » 5 : « The fence has two sizes », c’est-à-dire une seule clôture de classifieur décrite comme la plupart des recherches dans quatre domaines et moins de 0,1 % des sessions testées, et chaque paragraphe sert ce propos.",
+  "zh": "“One idea” 5：“The fence has two sizes”，也就是同一道分类器围栏，被描述为四个领域中的大部分研究，又只占受测会话的不到 0.1%，每一段都服务于这个要点。"
+ },
+ {
+  "kind": "judging",
+  "en": "\"Structure\" 4: The opening is concrete (\"Six number tiles are on the kitchen table tonight\"), but the \"Key facts\", \"One thing to remember\", \"On the timeline\" and \"Terms explained\" sections recap the body and sag the ending.",
+  "de": "„Structure“ 4: Der Anfang ist konkret („Six number tiles are on the kitchen table tonight“), aber die Abschnitte „Key facts“, „One thing to remember“, „On the timeline“ und „Terms explained“ fassen den Haupttext zusammen und lassen den Schluss absacken.",
+  "fr": "« Structure » 4 : L’ouverture est concrète (« Six number tiles are on the kitchen table tonight »), mais les sections « Key facts », « One thing to remember », « On the timeline » et « Terms explained » récapitulent le corps du texte et font faiblir la fin.",
+  "zh": "“Structure” 4：开头很具体（“Six number tiles are on the kitchen table tonight”），但 “Key facts”、“One thing to remember”、“On the timeline” 和 “Terms explained” 这几节复述了正文，使结尾松垮。"
+ },
+ {
+  "kind": "judging",
+  "en": "\"Voice\" 4: \"The old one keeps his chair\" and \"It takes it well\" sound like a person, but \"The sum is mine\" and \"A fence nobody notices\" lean on set phrases.",
+  "de": "„Voice“ 4: „The old one keeps his chair“ und „It takes it well“ klingen nach einem Menschen, aber „The sum is mine“ und „A fence nobody notices“ stützen sich auf feste Wendungen.",
+  "fr": "« Voice » 4 : « The old one keeps his chair » et « It takes it well » sonnent comme une personne, mais « The sum is mine » et « A fence nobody notices » s’appuient sur des tournures figées.",
+  "zh": "“Voice” 4：“The old one keeps his chair” 和 “It takes it well” 听起来像一个真人，但 “The sum is mine” 和 “A fence nobody notices” 依赖套话。"
+ },
+ {
+  "kind": "judging",
+  "en": "\"Wit\" 4: \"I fold a note, write 'ask him' on it\" and \"Its cryptographers hold my first tile; Quanta does not mention the classifiers\" are dry and exact, though a few lines are flat.",
+  "de": "„Wit“ 4: „I fold a note, write 'ask him' on it“ und „Its cryptographers hold my first tile; Quanta does not mention the classifiers“ sind trocken und genau, doch einige Zeilen sind flach.",
+  "fr": "« Wit » 4 : « I fold a note, write 'ask him' on it » et « Its cryptographers hold my first tile; Quanta does not mention the classifiers » sont secs et précis, bien que quelques lignes soient plates.",
+  "zh": "“Wit” 4：“I fold a note, write 'ask him' on it” 和 “Its cryptographers hold my first tile; Quanta does not mention the classifiers” 干练而精确，不过有几句比较平。"
+ },
+ {
+  "kind": "judging",
+  "en": "\"Fairness\" 4: \"Anthropic's reason is better than I wanted\" and \"Rates may vary is the nearest the page comes\" are calibrated; the article notes \"the arithmetic is mine\", but the strongest case for the fence (\"a fence nobody notices\") is only briefly given.",
+  "de": "„Fairness“ 4: „Anthropic's reason is better than I wanted“ und „Rates may vary is the nearest the page comes“ sind abgewogen; der Artikel vermerkt „the arithmetic is mine“, aber der stärkste Fall für den Zaun („a fence nobody notices“) wird nur kurz dargestellt.",
+  "fr": "« Fairness » 4 : « Anthropic's reason is better than I wanted » et « Rates may vary is the nearest the page comes » sont mesurés ; l’article note « the arithmetic is mine », mais le meilleur argument en faveur de la clôture (« a fence nobody notices ») n’est exposé que brièvement.",
+  "zh": "“Fairness” 4：“Anthropic's reason is better than I wanted” 和 “Rates may vary is the nearest the page comes” 拿捏得当；文章注明了 “the arithmetic is mine”，但为这道围栏所作的最有力的辩护（“a fence nobody notices”）只简短地给出。"
+ },
+ {
+  "kind": "judging",
+  "en": "\"Usefulness\" 4: A reader learns the classifier's scope and the fact that Anthropic's own rate and its fields are not the same measure, and could explain both, but the Quanta/ETH thread is only context.",
+  "de": "„Usefulness“ 4: Ein Leser erfährt den Geltungsbereich des Klassifikators und dass Anthropics eigene Rate und seine Gebiete nicht dasselbe Maß sind, und könnte beides erklären, aber der Strang um Quanta und ETH ist nur Kontext.",
+  "fr": "« Usefulness » 4 : Le lecteur apprend la portée du classifieur et le fait que le taux propre à Anthropic et ses domaines ne sont pas la même mesure, et pourrait expliquer les deux, mais le fil Quanta/ETH n’est que du contexte.",
+  "zh": "“Usefulness” 4：读者了解到分类器的范围，也了解到 Anthropic 自己的比率与它所划定的领域并不是同一种度量，并且能把两者讲清楚，但 Quanta/ETH 这条线索只是背景。"
+ },
+ {
+  "kind": "judging",
+  "en": "Cut the recap sections (\"Key facts\", \"One thing to remember\", \"On the timeline\", \"Terms explained\") and end on \"A rate per field would tell us both.\", so the reader meets the fence once, in the body.",
+  "de": "Die Zusammenfassungsabschnitte („Key facts“, „One thing to remember“, „On the timeline“, „Terms explained“) streichen und mit „A rate per field would tell us both.“ enden, damit der Leser dem Zaun nur einmal begegnet, im Haupttext.",
+  "fr": "Supprimer les sections de récapitulation (« Key facts », « One thing to remember », « On the timeline », « Terms explained ») et finir sur « A rate per field would tell us both. », pour que le lecteur ne rencontre la clôture qu’une fois, dans le corps du texte.",
+  "zh": "删去复述性的几节（“Key facts”、“One thing to remember”、“On the timeline”、“Terms explained”），并以 “A rate per field would tell us both.” 收尾，让读者只在正文里遇到这道围栏一次。"
  }
 ]

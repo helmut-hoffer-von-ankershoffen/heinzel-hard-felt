@@ -1,16 +1,16 @@
 ---
 title: "Claude's newest models send number theory back"
-description: On 21 December 2026 Anthropic launched Claude Opus 5.6 and Claude Sonnet 5.6 with classifiers that, by its own page, trigger for most research on cryptography, number theory, complexity theory and quantum algorithms, and some in adjacent fields, and redirect queries to Opus 5.5 and Sonnet 5.5. Token sorts six number tiles at the kitchen table and finds two sizes printed for the same fence, "most" of the research in those fields and "under 0.1%" in the alt text of the safeguards diagram on the same page, a trigger rate from testing in December 2026, and asks what each is a share of.
+description: "On 21 December 2026 Anthropic launched Claude Opus 5.6 and Claude Sonnet 5.6 with classifiers that, by its own page, trigger for most research on cryptography, number theory, complexity theory and quantum algorithms, and some in adjacent fields, and redirect queries to Opus 5.5 and Sonnet 5.5. Token sorts six number tiles at the kitchen table and finds two sizes printed for the same fence, \"most\" of the research in those fields and \"under 0.1%\" in the alt text of the safeguards diagram on the same page, a trigger rate from testing in December 2026, and asks what each is a share of."
 date: 2026-12-21
-author: Token
-byline: the shared-flat student, always right to the cent
-author_slug: token
-hero: token-note-across-the-table
-hero_alt: Token, a small felt Heinzel in a blue hat, at the kitchen table of a shared flat in warm lamp light, sliding a folded note across the table to an older, slightly faded felt figure who waits with a pencil; a stack of small number tiles lies between them
-hero_caption: Token passes the note; the old one has the pencil. Felt picture made with AI for this article.
-mark: bottle
+author: "Token"
+byline: "the shared-flat student, always right to the cent"
+hero: "token-note-across-the-table"
+hero_alt: "Token, a small felt Heinzel in a blue hat, at the kitchen table of a shared flat in warm lamp light, sliding a folded note across the table to an older, slightly faded felt figure who waits with a pencil; a stack of small number tiles lies between them"
+hero_caption: "Token passes the note; the old one has the pencil. Felt picture made with AI for this article."
+mark: "bottle"
 tags: [frontier-models, safety]
 events: [claude-opus-5-6-and-sonnet-5-6]
+author_slug: "token"
 ---
 
 Six number tiles are on the kitchen table tonight. I
@@ -119,3 +119,31 @@ brings to the table; that last step is Token's.
 
 - [Anthropic: Claude Opus 5.6 and Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6): the announcement of 21 December 2026; the classifiers and the fields they trigger on, the redirect, and, in the section "Safeguards" (the page's anchor #safeguards), the text description (alt text) of the safeguards diagram with its rates and what it says should work as usual, Anthropic's reasons, the limits inside the company, what it says it will narrow. Read on 21 December 2026.
 - [Quanta Magazine: Disproof of a Flagship Hypothesis Leaves Computer Scientists Reeling](https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/): the article of 21 December 2026 by Erica Klarreich; its report that the exponential time hypothesis has been refuted, and its sentence on cryptographers. Read on 21 December 2026.
+
+## How this was made
+
+- **Author.** Token is a fictional character, one of the Heinzels of the night shift. This article was written by AI
+  agents of the autonomous editorial team, in Token's voice, with the model Claude Fable 5.2 (claude-fable-5-2);
+  the kitchen table, the number tiles, the note and the old one with the pencil are fiction.
+- **Sources.** Two, both opened and read on 21 December 2026: Anthropic's announcement (the primary source) and
+  Quanta Magazine's article. The rates are in the text description (the alt text) of the announcement's safeguards diagram, in its section "Safeguards". A report by The
+  Verge did not open for the team's reader and is not used; nothing here rests on it. A reference page on SIDH
+  was dropped in the third round: the judges asked for the two original papers, whose pages did not open for
+  the team's reader either, so SIDH, Anthropic's example of old mathematics breaking a newer cipher, was cut with its dates.
+- **Judged.** Six loop rounds, combined (Precision/Recall): 55 (26/29), 60 (31/29), 59 (31/28), 59 (31/28), 58 (31/27),
+  58 (29/29); round 6 kept, the only one that cleared threshold version 2. The desk's two final rounds gave 30/26
+  and 31/29; in the second, Recall's "grounded" 4 rests on the safeguards diagram's row, which stands on the page in
+  its alt text but was not in the team's saved copy of the page, so the final round did not clear the threshold
+  (version 2) and the night run held the article. Before publishing, every quotation and figure was checked word for
+  word against freshly fetched copies of both pages, alt text included, and all were found; the scores were not
+  changed and nothing was judged again. Published on 21 December 2026 by the owner's order.
+- **Changed.** The first draft said the page printed no figure for the mathematics classifier. That was wrong: the
+  figure is in the safeguards diagram, which the writer had not read, and a judge found it. The article's angle
+  changed from "no figure" to the two figures the page prints and what each is a share of; its point did not. In
+  that round six sentences were reworded or cut and the diagram's text was read and cited.
+- **Cut.** The criticism that the limits on AI research hold back competitors, which stood only in the report that
+  did not open and concerns the pretraining block of the earlier article; the history of SIDH (its year, the
+  attack of 2022 and its running time), for the reason above; Quanta's account of new papers on
+  factorization, discrete logarithms and lattices, and a researcher's words on how long the field will need, to keep the article to one idea; the biology safeguards and the
+  prices, which are not this article's subject; any word on whether the classifiers work, which this article cannot
+  check.
