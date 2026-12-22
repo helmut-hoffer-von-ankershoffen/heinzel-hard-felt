@@ -1816,6 +1816,9 @@ html.stream-on .short-sheet { width: min(100%, calc(var(--stage) * 9 / 16)); max
 .stream-head { background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.18) 70%, rgba(0,0,0,0)); }
 .stream-back { text-shadow: 0 1px 3px rgba(0,0,0,.55); }
 .stream-filter select { background-color: rgba(0,0,0,.38); border-color: rgba(255,255,255,.3); }
+/* a long series name in the list never pushes the filter off a narrow screen */
+.stream-filter { min-width: 0; }
+.stream-filter select { max-width: 100%; text-overflow: ellipsis; }
 html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .short:has(.short-more[open]) .short-band > :not(.short-actions), .short:has(.short-more[open]) .short-actions > :not(.short-more) { visibility: hidden; }
 .short:has(.short-more[open]) .short-more > summary { visibility: hidden; }
