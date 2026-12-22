@@ -35,6 +35,7 @@ import timeline
 import translated
 import updated
 from axis import short_day
+from tools import check_privacy
 
 ROOT = Path(__file__).resolve().parent
 POSTS = ROOT / "posts"
@@ -3125,6 +3126,8 @@ def main() -> None:
     write("/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     write("/CNAME", "hard-felt.com\n")
     write("/.nojekyll", "")
+    if unnamed := check_privacy.problems(ROOT):
+        fail("pages/legal/", "the privacy notice: " + "; ".join(unnamed))
     used = sorted({t for p in posts for t in p.tags})
     sys.stdout.write(
         f"built {len(posts)} posts in {len(LIVE)} languages: {', '.join(p.slug for p in posts)}; "

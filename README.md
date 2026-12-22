@@ -97,9 +97,14 @@ The entries come from the team's researched event files. **The daily routine add
    in `tools/language_allow.yaml`; an entry that matches nothing fails too. `--only REGEX` compares some pages,
    `--dump PAGE` prints a page's skeleton. `python3 -m unittest tools/test_check_languages.py` breaks copies of the
    tree on purpose and proves that the check fails.
+   Privacy: the build stops when the privacy notice does not name, in all four languages, every service of
+   `tools/privacy_services.json` and every `hardfelt-...` entry our scripts keep in the browser, or when a page, a
+   script or a Worker uses a host that no service of that list explains (`python3 tools/check_privacy.py`; proven by
+   `python3 -m unittest tools/test_check_privacy.py`). What code cannot show (who reads letters, whose mailbox it is)
+   is only as true as the list: change system, notice and list together, and the notice's date with them.
 3. Commit the sources and the built files together and push to `main`; GitHub Pages serves the root.
    `.github/workflows/languages.yml` then builds again and fails when the built files are not the committed ones,
-   a link is broken or the languages differ. A change to anything a reader sees is made in all four languages.
+   a link is broken, the languages differ or the privacy notice misses a service. A change to anything a reader sees is made in all four languages.
 
 The rubric the judges score by is `rubric.md`. No cookies, no third-party trackers before Accept, no external fonts; our own counting is `stats.js` with
 `infra/shorts/`. The only scripts are our own (`theme.js`, `timeline.js`, `stats.js` and the

@@ -1,0 +1,26 @@
+{
+ "_note": "Who handles a reader's data for this blog, and where the code shows it. tools/check_privacy.py holds the privacy notice against this list and against the code, in the four languages. A new service: name it in pages/legal/ in all four, then here. The private register of what we are wired to (heinzel-media, organisation/integrations.yaml) is held against this list by hm check.",
+ "services": [
+  {"name": "GitHub Pages", "does": "hosts the site's files"},
+  {"name": "GitHub", "does": "keeps the private archive of readers' letters"},
+  {"name": "Cloudflare", "does": "delivers the site, counts, stores audio and letters, receives mail"},
+  {"name": "Google Analytics", "does": "measures visits, only after Accept", "hosts": ["www.googletagmanager.com", "*.google-analytics.com", "*.analytics.google.com"]},
+  {"name": "Gmail", "does": "the editor's mailbox"},
+  {"name": "Resend", "does": "sends our mail", "hosts": ["api.resend.com"]},
+  {"name": "Anthropic", "does": "its AI reads and answers readers' letters"},
+  {"name": "Claude", "does": "the AI that reads and answers readers' letters"},
+  {"name": "Substack", "does": "sends the newsletter", "hosts": ["hardfelt.substack.com"]},
+  {"name": "Fourthwall", "does": "sells and ships what the shop shows", "shop": true, "hosts": ["storefront-api.fourthwall.com", "shop.hard-felt.com"]},
+  {"name": "Etsy", "does": "our second shop", "hosts": ["www.etsy.com"]},
+  {"name": "Instagram", "does": "a channel of ours", "hosts": ["www.instagram.com"]},
+  {"name": "YouTube", "does": "a channel of ours", "hosts": ["www.youtube.com"]},
+  {"name": "the band's site", "as": {"en": "the band's site", "de": "der Website der Band", "fr": "site du groupe", "zh": "乐队的网站"}, "does": "one film in an article plays from there; the notice may not name the band (seo.py)", "hosts": ["latent-heinzels.com"]},
+  {"name": "heinzel.team", "does": "the site of the Heinzel software", "hosts": ["heinzel.team"]}
+ ],
+ "no_service": {
+  "hard-felt.com": "this site",
+  "hard-felt.heinzel.team": "this site's old address",
+  "www.w3.org": "the name of a markup standard, never requested",
+  "creativecommons.org": "a plain link to the licence, in the footer"
+ }
+}
