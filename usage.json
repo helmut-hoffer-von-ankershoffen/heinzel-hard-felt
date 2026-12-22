@@ -2467,6 +2467,20 @@
   {
    "date": "2026-12-13",
    "run": "evening-desk",
+   "article": null,
+   "recorded": false,
+   "phases": []
+  },
+  {
+   "date": "2026-12-13",
+   "run": "evening-desk",
+   "article": null,
+   "recorded": false,
+   "phases": []
+  },
+  {
+   "date": "2026-12-13",
+   "run": "evening-desk",
    "article": "a-game-in-the-path",
    "recorded": true,
    "phases": [
@@ -2534,6 +2548,36 @@
   },
   {
    "date": "2026-12-13",
+   "run": "retrospective",
+   "article": null,
+   "recorded": false,
+   "phases": []
+  },
+  {
+   "date": "2026-12-13",
+   "run": "retrospective",
+   "article": null,
+   "recorded": true,
+   "phases": [
+    {
+     "phase": "retrospective",
+     "model": "claude-fable-5-2",
+     "input_tokens": 20,
+     "output_tokens": 3154,
+     "cache_read_tokens": 944510,
+     "cache_write_tokens": 71411
+    }
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "run": "self-improvement",
+   "article": null,
+   "recorded": false,
+   "phases": []
+  },
+  {
+   "date": "2026-12-13",
    "run": "self-improvement",
    "article": null,
    "recorded": false,
@@ -2578,6 +2622,36 @@
   },
   {
    "date": "2026-12-13",
+   "run": "series-desk",
+   "article": null,
+   "recorded": false,
+   "phases": []
+  },
+  {
+   "date": "2026-12-13",
+   "run": "series-desk",
+   "article": null,
+   "recorded": true,
+   "phases": [
+    {
+     "phase": "publishing",
+     "model": "claude-sonnet-5-5",
+     "input_tokens": 28,
+     "output_tokens": 3832,
+     "cache_read_tokens": 1301174,
+     "cache_write_tokens": 69926
+    }
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "run": "series-desk",
+   "article": null,
+   "recorded": false,
+   "phases": []
+  },
+  {
+   "date": "2026-12-13",
    "run": "watchdog",
    "article": null,
    "recorded": true,
@@ -2591,6 +2665,50 @@
      "cache_write_tokens": 118289
     }
    ]
+  },
+  {
+   "date": "2026-12-13",
+   "run": "watchdog",
+   "article": null,
+   "recorded": true,
+   "phases": [
+    {
+     "phase": "watchdog",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 26,
+     "output_tokens": 9065,
+     "cache_read_tokens": 1444465,
+     "cache_write_tokens": 88788
+    }
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "run": "watchdog",
+   "article": null,
+   "recorded": false,
+   "phases": []
+  },
+  {
+   "date": "2026-12-13",
+   "run": "watchdog",
+   "article": null,
+   "recorded": false,
+   "phases": []
+  },
+  {
+   "date": "2026-12-13",
+   "run": "weekly-events",
+   "article": null,
+   "recorded": false,
+   "phases": []
+  },
+  {
+   "date": "2026-12-13",
+   "run": "weekly-events",
+   "article": null,
+   "recorded": false,
+   "phases": []
   },
   {
    "date": "2026-12-14",
@@ -3048,6 +3166,22 @@
      "output_tokens": 12776,
      "cache_read_tokens": 1746078,
      "cache_write_tokens": 99741
+    }
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "run": "watchdog",
+   "article": null,
+   "recorded": true,
+   "phases": [
+    {
+     "phase": "watchdog",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 48,
+     "output_tokens": 16210,
+     "cache_read_tokens": 2833193,
+     "cache_write_tokens": 101505
     }
    ]
   },
@@ -3544,6 +3678,13 @@
   },
   {
    "date": "2026-12-18",
+   "run": "etsy-listing-desk",
+   "article": null,
+   "recorded": false,
+   "phases": []
+  },
+  {
+   "date": "2026-12-18",
    "run": "evening-desk",
    "article": null,
    "recorded": false,
@@ -3575,6 +3716,29 @@
   {
    "date": "2026-12-18",
    "run": "watchdog",
+   "article": null,
+   "recorded": false,
+   "phases": []
+  },
+  {
+   "date": "2026-12-18",
+   "run": "watchdog",
+   "article": null,
+   "recorded": true,
+   "phases": [
+    {
+     "phase": "watchdog",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 38,
+     "output_tokens": 13336,
+     "cache_read_tokens": 2331362,
+     "cache_write_tokens": 103718
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "run": "etsy-listing-desk",
    "article": null,
    "recorded": false,
    "phases": []
@@ -3996,6 +4160,13 @@
    "phases": []
   },
   {
+   "date": "2026-12-19",
+   "run": "weekly-events",
+   "article": null,
+   "recorded": false,
+   "phases": []
+  },
+  {
    "date": "2026-12-20",
    "run": "evening-desk",
    "article": null,
@@ -4185,6 +4356,395 @@
    "article": null,
    "recorded": false,
    "phases": []
+  },
+  {
+   "date": "2026-12-20",
+   "run": "watchdog",
+   "article": null,
+   "recorded": true,
+   "phases": [
+    {
+     "phase": "watchdog",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 44,
+     "output_tokens": 20785,
+     "cache_read_tokens": 3051661,
+     "cache_write_tokens": 138781
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "run": "watchdog",
+   "article": null,
+   "recorded": true,
+   "phases": [
+    {
+     "phase": "watchdog",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 34,
+     "output_tokens": 12328,
+     "cache_read_tokens": 2111336,
+     "cache_write_tokens": 109839
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "run": "etsy-listing-desk",
+   "article": null,
+   "recorded": false,
+   "phases": []
+  },
+  {
+   "date": "2026-12-21",
+   "run": "evening-desk",
+   "article": null,
+   "recorded": true,
+   "phases": [
+    {
+     "phase": "research",
+     "model": "claude-opus-5-5",
+     "input_tokens": 112,
+     "output_tokens": 26562,
+     "cache_read_tokens": 9654791,
+     "cache_write_tokens": 214664
+    },
+    {
+     "phase": "timeline",
+     "model": "claude-opus-5-5",
+     "input_tokens": 24,
+     "output_tokens": 11290,
+     "cache_read_tokens": 2846450,
+     "cache_write_tokens": 19697
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "run": "evening-desk",
+   "article": null,
+   "recorded": false,
+   "phases": []
+  },
+  {
+   "date": "2026-12-21",
+   "run": "evening-desk",
+   "article": null,
+   "recorded": true,
+   "phases": [
+    {
+     "phase": "judging",
+     "model": "claude-fable-5-2",
+     "input_tokens": 88,
+     "output_tokens": 41063,
+     "cache_read_tokens": 3414267,
+     "cache_write_tokens": 579244,
+     "rounds": 8,
+     "judge": "precision"
+    },
+    {
+     "phase": "judging",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 12,
+     "output_tokens": 18696,
+     "cache_read_tokens": 12507,
+     "cache_write_tokens": 158581,
+     "rounds": 3
+    },
+    {
+     "phase": "judging",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 144,
+     "output_tokens": 93679,
+     "cache_read_tokens": 6308478,
+     "cache_write_tokens": 720381,
+     "rounds": 8,
+     "judge": "recall"
+    },
+    {
+     "phase": "judging",
+     "model": "claude-opus-5-5",
+     "input_tokens": 186,
+     "output_tokens": 72919,
+     "cache_read_tokens": 34298987,
+     "cache_write_tokens": 146870
+    },
+    {
+     "phase": "letters",
+     "model": "claude-opus-5-5",
+     "input_tokens": 12,
+     "output_tokens": 1249,
+     "cache_read_tokens": 1692535,
+     "cache_write_tokens": 9780
+    },
+    {
+     "phase": "publishing",
+     "model": "claude-opus-5-5",
+     "input_tokens": 38,
+     "output_tokens": 10068,
+     "cache_read_tokens": 7503866,
+     "cache_write_tokens": 22030
+    },
+    {
+     "phase": "publishing",
+     "model": "claude-sonnet-5-5",
+     "input_tokens": 54,
+     "output_tokens": 16525,
+     "cache_read_tokens": 2765448,
+     "cache_write_tokens": 129527
+    },
+    {
+     "phase": "research",
+     "model": "claude-opus-5-5",
+     "input_tokens": 62,
+     "output_tokens": 18549,
+     "cache_read_tokens": 4512116,
+     "cache_write_tokens": 175963
+    },
+    {
+     "phase": "timeline",
+     "model": "claude-opus-5-5",
+     "input_tokens": 30,
+     "output_tokens": 6044,
+     "cache_read_tokens": 3379917,
+     "cache_write_tokens": 36913
+    },
+    {
+     "phase": "translation",
+     "model": "claude-sonnet-5-5",
+     "input_tokens": 38,
+     "output_tokens": 35315,
+     "cache_read_tokens": 1701405,
+     "cache_write_tokens": 238901
+    },
+    {
+     "phase": "worry-or-sweep",
+     "model": "claude-opus-5-5",
+     "input_tokens": 22,
+     "output_tokens": 7498,
+     "cache_read_tokens": 2970602,
+     "cache_write_tokens": 19746
+    },
+    {
+     "phase": "writing",
+     "model": "claude-fable-5-2",
+     "input_tokens": 102,
+     "output_tokens": 81866,
+     "cache_read_tokens": 8492876,
+     "cache_write_tokens": 255522
+    },
+    {
+     "phase": "writing",
+     "model": "claude-opus-5-5",
+     "input_tokens": 18,
+     "output_tokens": 6530,
+     "cache_read_tokens": 2021462,
+     "cache_write_tokens": 12246
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "run": "evening-desk",
+   "article": "number-theory-goes-back-a-model",
+   "recorded": true,
+   "phases": [
+    {
+     "phase": "desk",
+     "model": "claude-opus-5-5",
+     "input_tokens": 2,
+     "output_tokens": 1271,
+     "cache_read_tokens": 402860,
+     "cache_write_tokens": 4138
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "run": "self-improvement",
+   "article": null,
+   "recorded": true,
+   "phases": [
+    {
+     "phase": "improvement",
+     "model": "claude-opus-5-5",
+     "input_tokens": 32,
+     "output_tokens": 5217,
+     "cache_read_tokens": 1651598,
+     "cache_write_tokens": 87809
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "run": "self-improvement",
+   "article": null,
+   "recorded": true,
+   "phases": [
+    {
+     "phase": "improvement",
+     "model": "claude-opus-5-5",
+     "input_tokens": 50,
+     "output_tokens": 13463,
+     "cache_read_tokens": 2866718,
+     "cache_write_tokens": 105362
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "run": "series-desk",
+   "article": null,
+   "recorded": true,
+   "phases": [
+    {
+     "phase": "watchdog",
+     "model": "claude-sonnet-5-5",
+     "input_tokens": 46,
+     "output_tokens": 11529,
+     "cache_read_tokens": 2954002,
+     "cache_write_tokens": 133256
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "run": "series-desk",
+   "article": null,
+   "recorded": false,
+   "phases": []
+  },
+  {
+   "date": "2026-12-21",
+   "run": "series-desk",
+   "article": "defined-2026-12-22",
+   "recorded": true,
+   "phases": [
+    {
+     "phase": "judging",
+     "model": "claude-fable-5-2",
+     "input_tokens": 12,
+     "output_tokens": 1350,
+     "cache_read_tokens": 237843,
+     "cache_write_tokens": 170977,
+     "rounds": 3,
+     "judge": "precision"
+    },
+    {
+     "phase": "judging",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 34,
+     "output_tokens": 8731,
+     "cache_read_tokens": 869156,
+     "cache_write_tokens": 318112,
+     "rounds": 6,
+     "judge": "recall"
+    },
+    {
+     "phase": "judging",
+     "model": "claude-sonnet-5-5",
+     "input_tokens": 128,
+     "output_tokens": 34113,
+     "cache_read_tokens": 14419801,
+     "cache_write_tokens": 148991
+    },
+    {
+     "phase": "watchdog",
+     "model": "claude-sonnet-5-5",
+     "input_tokens": 24,
+     "output_tokens": 10848,
+     "cache_read_tokens": 792406,
+     "cache_write_tokens": 192753
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "run": "watchdog",
+   "article": null,
+   "recorded": true,
+   "phases": [
+    {
+     "phase": "watchdog",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 28,
+     "output_tokens": 20677,
+     "cache_read_tokens": 1793375,
+     "cache_write_tokens": 125992
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "run": "watchdog",
+   "article": null,
+   "recorded": true,
+   "phases": [
+    {
+     "phase": "watchdog",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 54,
+     "output_tokens": 14683,
+     "cache_read_tokens": 3395244,
+     "cache_write_tokens": 112344
+    }
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "run": "watchdog",
+   "article": null,
+   "recorded": true,
+   "phases": [
+    {
+     "phase": "watchdog",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 30,
+     "output_tokens": 14169,
+     "cache_read_tokens": 1639733,
+     "cache_write_tokens": 95946
+    }
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "run": "etsy-listing-desk",
+   "article": null,
+   "recorded": false,
+   "phases": []
+  },
+  {
+   "date": "2026-12-22",
+   "run": "watchdog",
+   "article": null,
+   "recorded": true,
+   "phases": [
+    {
+     "phase": "watchdog",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 48,
+     "output_tokens": 18326,
+     "cache_read_tokens": 2895140,
+     "cache_write_tokens": 115731
+    }
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "run": "watchdog",
+   "article": null,
+   "recorded": true,
+   "phases": [
+    {
+     "phase": "watchdog",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 22,
+     "output_tokens": 6966,
+     "cache_read_tokens": 1134091,
+     "cache_write_tokens": 88989
+    }
+   ]
   }
  ]
 }

@@ -3584,6 +3584,22 @@
    ]
   },
   {
+   "id": "anthropic-speed-limit-pilot",
+   "date": "2026-12-21",
+   "headline": "Anthropic reports its first 14-day speed limit on AI self-improvement",
+   "text": "Anthropic reported on 21 December 2026 that it held a newly trained internal model, Model 8, back from capabilities research for 14 days while it could be used for safety work, and estimates that 0.3% of its use went to the paused work, against 12% for the previous model. Some rules could not be enforced and were lifted afterwards.",
+   "tags": [
+    "safety",
+    "self-improvement"
+   ],
+   "sources": [
+    {
+     "title": "Piloting a speed limit on AI self-improvement, Anthropic",
+     "url": "https://www.anthropic.com/news/piloting-a-speed-limit"
+    }
+   ]
+  },
+  {
    "id": "claude-opus-5-6-and-sonnet-5-6",
    "date": "2026-12-21",
    "headline": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6 and routes some research back to older models",
@@ -3617,6 +3633,38 @@
     {
      "title": "Introducing OpenAI Voyager",
      "url": "https://openai.com/index/voyager"
+    }
+   ]
+  },
+  {
+   "id": "metr-assesses-anthropic-agent-controls",
+   "date": "2026-12-22",
+   "headline": "METR publishes its independent assessment of Anthropic's agent control and monitoring",
+   "text": "METR, an independent evaluator, published on 22 December 2026 what two of its researchers found in two months inside Anthropic: agents had many simple ways around the blocking classifiers, and of 861 simulated attempts to start an unmonitored internal deployment none was flagged by a human reviewer.",
+   "tags": [
+    "safety",
+    "agents"
+   ],
+   "sources": [
+    {
+     "title": "Independent Assessment of Anthropic's Agent Control and Monitoring Systems, METR",
+     "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+    }
+   ]
+  },
+  {
+   "id": "openai-safety-cases-update",
+   "date": "2026-12-22",
+   "headline": "OpenAI requires an approved safety case for every research job that runs a model",
+   "text": "OpenAI wrote on 22 December 2026 that no research job using a model may run at the company without an approved safety case, enforced by a system it calls Control Room. It published a redacted case for a frontier training run, told of a six-week pause of research with large teams of agents in the autumn, and counted at least 41 pauses in model output from September to November, most from failing controls.",
+   "tags": [
+    "safety",
+    "self-improvement"
+   ],
+   "sources": [
+    {
+     "title": "An update on OpenAI's approach to safety cases",
+     "url": "https://openai.com/index/openai-safety-cases-update"
     }
    ]
   }

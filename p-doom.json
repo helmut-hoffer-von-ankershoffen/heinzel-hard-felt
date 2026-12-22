@@ -861,6 +861,49 @@
      "verdict": "sweep"
     }
    ]
+  },
+  {
+   "date": "2026-12-22",
+   "p_doom": 0.6,
+   "worried": 3,
+   "sorted": 5,
+   "headlines": [
+    {
+     "source": "METR",
+     "date": "2026-12-22",
+     "headline": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+     "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+     "verdict": "worry"
+    },
+    {
+     "source": "OpenAI",
+     "date": "2026-12-22",
+     "headline": "An update on OpenAI’s approach to safety cases",
+     "url": "https://openai.com/index/openai-safety-cases-update",
+     "verdict": "sweep"
+    },
+    {
+     "source": "Transformer",
+     "date": "2026-12-22",
+     "headline": "How do we pace the AI frontier?",
+     "url": "https://www.transformernews.ai/p/how-do-we-pace-the-ai-frontier-pacing-rsi-pause-compute-limits-safety",
+     "verdict": "worry"
+    },
+    {
+     "source": "The Verge",
+     "date": "2026-12-22",
+     "headline": "Mathematicians challenge OpenAI to show its receipts",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",
+     "verdict": "sweep"
+    },
+    {
+     "source": "Ars Technica",
+     "date": "2026-12-22",
+     "headline": "Congress just made it a lot harder for Trump to keep his trade truce with China",
+     "url": "https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/",
+     "verdict": "worry"
+    }
+   ]
   }
  ]
 }

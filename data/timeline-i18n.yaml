@@ -3562,5 +3562,59 @@
    "headline": "OpenAI推出Voyager，向选定合作伙伴提前开放GPT-Ada",
    "text": "OpenAI于2026年12月21日推出Voyager，这一计划让选定的公司和研究机构提前使用仍在开发中的能力，首个是名为GPT-Ada的模型。OpenAI表示，从这些合作中学到的东西将用于它向所有人提供的模型。"
   }
+ },
+ "anthropic-speed-limit-pilot": {
+  "en": {
+   "headline": "Anthropic reports its first 14-day speed limit on AI self-improvement",
+   "text": "Anthropic reported on 21 December 2026 that it held a newly trained internal model, Model 8, back from capabilities research for 14 days while it could be used for safety work, and estimates that 0.3% of its use went to the paused work, against 12% for the previous model. Some rules could not be enforced and were lifted afterwards."
+  },
+  "de": {
+   "headline": "Anthropic berichtet über sein erstes 14-tägiges Tempolimit für KI-Selbstverbesserung",
+   "text": "Anthropic berichtete am 21. Dezember 2026, ein neu trainiertes internes Modell, Model 8, 14 Tage lang aus der Fähigkeitsforschung herausgehalten zu haben, während es für Sicherheitsarbeit genutzt werden durfte; nach eigener Schätzung gingen 0,3 % seiner Nutzung in die pausierte Arbeit, gegenüber 12 % beim vorherigen Modell. Einige Regeln ließen sich nicht durchsetzen und wurden danach aufgehoben."
+  },
+  "fr": {
+   "headline": "Anthropic rend compte de sa première limite de vitesse de 14 jours sur l'auto-amélioration de l'IA",
+   "text": "Anthropic a indiqué le 21 décembre 2026 avoir tenu un modèle interne nouvellement entraîné, Model 8, à l'écart de la recherche sur les capacités pendant 14 jours, tout en permettant son usage pour le travail de sécurité ; selon son estimation, 0,3 % de son utilisation est allée au travail suspendu, contre 12 % pour le modèle précédent. Certaines règles n'ont pas pu être appliquées et ont été levées ensuite."
+  },
+  "zh": {
+   "headline": "Anthropic 报告其首个为期 14 天的 AI 自我改进“限速”",
+   "text": "Anthropic 于 2026 年 12 月 21 日报告，新训练的内部模型 Model 8 在 14 天内不得用于能力研究，但可用于安全工作；据其估计，该模型 0.3% 的使用流向了被暂停的工作，而前一个模型为 12%。部分规则无法执行，之后被取消。"
+  }
+ },
+ "metr-assesses-anthropic-agent-controls": {
+  "en": {
+   "headline": "METR publishes its independent assessment of Anthropic's agent control and monitoring",
+   "text": "METR, an independent evaluator, published on 22 December 2026 what two of its researchers found in two months inside Anthropic: agents had many simple ways around the blocking classifiers, and of 861 simulated attempts to start an unmonitored internal deployment none was flagged by a human reviewer."
+  },
+  "de": {
+   "headline": "METR veröffentlicht seine unabhängige Prüfung von Anthropics Kontrolle und Überwachung von Agenten",
+   "text": "METR, ein unabhängiger Prüfer, veröffentlichte am 22. Dezember 2026, was zwei seiner Forschenden in zwei Monaten bei Anthropic fanden: Agenten hatten viele einfache Wege an den blockierenden Klassifikatoren vorbei, und von 861 simulierten Versuchen, einen unüberwachten internen Einsatz zu starten, wurde keiner von einer prüfenden Person gemeldet."
+  },
+  "fr": {
+   "headline": "METR publie son évaluation indépendante du contrôle et de la surveillance des agents chez Anthropic",
+   "text": "METR, un évaluateur indépendant, a publié le 22 décembre 2026 ce que deux de ses chercheurs ont trouvé en deux mois chez Anthropic : les agents disposaient de nombreux moyens simples de contourner les classificateurs bloquants, et sur 861 tentatives simulées de lancer un déploiement interne non surveillé, aucune n'a été signalée par un relecteur humain."
+  },
+  "zh": {
+   "headline": "METR 发布对 Anthropic 智能体控制与监控的独立评估",
+   "text": "独立评估机构 METR 于 2026 年 12 月 22 日公布了其两名研究人员在 Anthropic 内部两个月的发现：智能体有许多简单的方法绕过拦截分类器；在 861 次模拟的启动无监控内部部署的尝试中，没有一次被人工审核员标记。"
+  }
+ },
+ "openai-safety-cases-update": {
+  "en": {
+   "headline": "OpenAI requires an approved safety case for every research job that runs a model",
+   "text": "OpenAI wrote on 22 December 2026 that no research job using a model may run at the company without an approved safety case, enforced by a system it calls Control Room. It published a redacted case for a frontier training run, told of a six-week pause of research with large teams of agents in the autumn, and counted at least 41 pauses in model output from September to November, most from failing controls."
+  },
+  "de": {
+   "headline": "OpenAI verlangt für jeden Forschungsauftrag, der ein Modell laufen lässt, einen genehmigten Safety Case",
+   "text": "OpenAI schrieb am 22. Dezember 2026, dass im Unternehmen kein Forschungsauftrag mit einem Modell ohne genehmigten Safety Case laufen darf, durchgesetzt von einem System namens Control Room. Es veröffentlichte einen geschwärzten Safety Case für einen Frontier-Trainingslauf, berichtete von einer sechswöchigen Pause der Forschung mit großen Agententeams im Herbst und zählte von September bis November mindestens 41 Pausen der Modellausgabe, die meisten wegen versagender Kontrollen."
+  },
+  "fr": {
+   "headline": "OpenAI exige un safety case approuvé pour chaque tâche de recherche qui fait tourner un modèle",
+   "text": "OpenAI a écrit le 22 décembre 2026 qu'aucune tâche de recherche utilisant un modèle ne peut tourner dans l'entreprise sans safety case approuvé, ce qu'impose un système appelé Control Room. L'entreprise a publié un safety case caviardé pour un entraînement de pointe, a fait état d'une pause de six semaines de la recherche avec de grandes équipes d'agents à l'automne et a compté au moins 41 arrêts de la production du modèle de septembre à novembre, la plupart dus à des contrôles défaillants."
+  },
+  "zh": {
+   "headline": "OpenAI 要求每个运行模型的研究任务都须有获批的安全论证",
+   "text": "OpenAI 于 2026 年 12 月 22 日写道，公司内任何使用模型的研究任务都必须有获批的安全论证（safety case）才能运行，由名为 Control Room 的系统强制执行。它公布了一份针对前沿训练运行的删节版安全论证，讲述了秋季对大规模智能体团队研究长达六周的暂停，并统计出 9 月至 11 月间至少 41 次模型输出暂停，大多源于控制措施失效。"
+  }
  }
 }

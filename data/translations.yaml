@@ -5444,5 +5444,89 @@
   "de": "Die About-Seite dem Protokoll angleichen: sagen, dass der Eigentümer einen Artikel unter dem Schwellenwert veröffentlichen kann, die drei nennen, die so hinausgingen, und angeben, dass Schwellenwert Version 2 eine an der Quelle verifizierte Beanstandung zu „Grounded“ ab der sechsten Runde als 5 zählen lässt. Dann stimmen die Veröffentlichungsregel und die Bewertungstafel überein.",
   "fr": "Faire correspondre la page About au registre : dire que le propriétaire peut publier un article sous le seuil, nommer les trois qui sont sortis ainsi, et préciser que la version 2 du seuil permet qu'une plainte « Grounded » vérifiée dans la source compte comme 5 à partir du sixième tour. Ainsi la règle de publication et le tableau des scores concordent.",
   "zh": "让 About 页面与记录一致：写明所有者可以在门槛以下发布一篇文章，点名那三篇这样发出的文章，并说明门槛第 2 版让一项经来源核实的“grounded”投诉从第六轮起算作 5。这样发布规则和记分卡就一致了。"
+ },
+ {
+  "kind": "worry-or-sweep",
+  "en": "Independent Assessment of Anthropic’s Agent Control and Monitoring Systems",
+  "de": "Unabhängige Prüfung von Anthropics Systemen zur Kontrolle und Überwachung von Agenten",
+  "fr": "Évaluation indépendante des systèmes de contrôle et de surveillance des agents d’Anthropic",
+  "zh": "对 Anthropic 智能体控制与监控系统的独立评估"
+ },
+ {
+  "kind": "worry-or-sweep",
+  "en": "An update on OpenAI’s approach to safety cases",
+  "de": "Ein Update zu OpenAIs Ansatz für Safety Cases",
+  "fr": "Point d’étape sur l’approche d’OpenAI en matière de safety cases",
+  "zh": "OpenAI 安全论证方法的最新进展"
+ },
+ {
+  "kind": "worry-or-sweep",
+  "en": "How do we pace the AI frontier?",
+  "de": "Wie bremsen wir die KI-Front?",
+  "fr": "Comment ralentir la frontière de l’IA ?",
+  "zh": "我们如何为 AI 前沿定速？"
+ },
+ {
+  "kind": "worry-or-sweep",
+  "en": "Mathematicians challenge OpenAI to show its receipts",
+  "de": "Mathematiker fordern OpenAI auf, seine Belege vorzulegen",
+  "fr": "Des mathématiciens somment OpenAI de montrer ses preuves",
+  "zh": "数学家要求 OpenAI 拿出凭据"
+ },
+ {
+  "kind": "worry-or-sweep",
+  "en": "Congress just made it a lot harder for Trump to keep his trade truce with China",
+  "de": "Der Kongress hat es Trump gerade deutlich schwerer gemacht, seinen Handelsfrieden mit China zu halten",
+  "fr": "Le Congrès vient de compliquer nettement la trêve commerciale de Trump avec la Chine",
+  "zh": "国会刚刚让特朗普更难维持与中国的贸易休战"
+ },
+ {
+  "kind": "judging",
+  "en": "The front page states it at once: 'Making sense of humanity's journey to the singularity, with footnotes and a straight face.' About adds 'An experiment in self-driving blogs.'",
+  "de": "Die Startseite sagt es sofort: 'Making sense of humanity's journey to the singularity, with footnotes and a straight face.' About ergänzt: 'An experiment in self-driving blogs.'",
+  "fr": "La page d'accueil l'énonce d'emblée : 'Making sense of humanity's journey to the singularity, with footnotes and a straight face.' About ajoute : 'An experiment in self-driving blogs.'",
+  "zh": "首页开门见山地写明了：'Making sense of humanity's journey to the singularity, with footnotes and a straight face.' About 页面补充道：'An experiment in self-driving blogs.'"
+ },
+ {
+  "kind": "judging",
+  "en": "About says 'The Heinzels are fictional characters. Nobody writes here on anyone's behalf.' and the front page says 'Made with human creativity and AI.' But the front page's 'Corrections' section records that the About page 'left out that a judge's complaint no longer blocks an article ... and that three articles were published below the threshold on the owner's order.' The admission was buried until corrected.",
+  "de": "About sagt: 'The Heinzels are fictional characters. Nobody writes here on anyone's behalf.' und die Startseite sagt: 'Made with human creativity and AI.' Doch der Abschnitt 'Corrections' der Startseite hält fest, dass die About-Seite 'left out that a judge's complaint no longer blocks an article ... and that three articles were published below the threshold on the owner's order.' Das Eingeständnis blieb bis zur Korrektur vergraben.",
+  "fr": "About indique : 'The Heinzels are fictional characters. Nobody writes here on anyone's behalf.' et la page d'accueil indique : 'Made with human creativity and AI.' Mais la section 'Corrections' de la page d'accueil note que la page About 'left out that a judge's complaint no longer blocks an article ... and that three articles were published below the threshold on the owner's order.' L'aveu est resté enfoui jusqu'à la correction.",
+  "zh": "About 写道：'The Heinzels are fictional characters. Nobody writes here on anyone's behalf.'，首页则写道：'Made with human creativity and AI.' 但首页的 'Corrections' 部分记录说，About 页面 'left out that a judge's complaint no longer blocks an article ... and that three articles were published below the threshold on the owner's order.' 这一坦白在被更正之前一直被埋没。"
+ },
+ {
+  "kind": "judging",
+  "en": "About states 'Two AI judges score each article against a published rubric, and every score goes on the public Precision and Recall page, low ones included.' The threshold is versioned. Against that, About says 'An article is published only if it clears the threshold below' while the owner may order publication below it, and the verified-in-source exception loosens 'Grounded 5 from both judges'.",
+  "de": "About erklärt: 'Two AI judges score each article against a published rubric, and every score goes on the public Precision and Recall page, low ones included.' Der Schwellenwert ist versioniert. Dem steht gegenüber, dass About sagt: 'An article is published only if it clears the threshold below', während der Eigentümer eine Veröffentlichung unterhalb davon anordnen darf und die Ausnahme für in der Quelle Verifiziertes 'Grounded 5 from both judges' lockert.",
+  "fr": "About affirme : 'Two AI judges score each article against a published rubric, and every score goes on the public Precision and Recall page, low ones included.' Le seuil est versionné. Pourtant, About dit : 'An article is published only if it clears the threshold below', alors que le propriétaire peut ordonner une publication en dessous, et que l'exception pour ce qui est vérifié dans la source assouplit 'Grounded 5 from both judges'.",
+  "zh": "About 声明：'Two AI judges score each article against a published rubric, and every score goes on the public Precision and Recall page, low ones included.' 阈值是有版本记录的。与此相对，About 写道 'An article is published only if it clears the threshold below'，而所有者可以下令在低于阈值时发布，并且“已在来源中核实”的例外也放宽了 'Grounded 5 from both judges' 这一要求。"
+ },
+ {
+  "kind": "judging",
+  "en": "The front page gives a sourced, dated read of the day's news: 'The headline is the source's own wording. The reason is something the linked page says.' It also offers a 201-event timeline, 'The whole timeline, 201 events', which a reader would not easily get elsewhere. Some items, such as the 'p(doom) 60%' tile, add little.",
+  "de": "Die Startseite bietet eine belegte, datierte Lektüre der Nachrichten des Tages: 'The headline is the source's own wording. The reason is something the linked page says.' Sie bietet außerdem eine Zeitleiste mit 201 Ereignissen, 'The whole timeline, 201 events', die ein Leser anderswo kaum so bekäme. Manche Elemente, etwa die Kachel 'p(doom) 60%', tragen wenig bei.",
+  "fr": "La page d'accueil propose une lecture sourcée et datée de l'actualité du jour : 'The headline is the source's own wording. The reason is something the linked page says.' Elle offre aussi une chronologie de 201 événements, 'The whole timeline, 201 events', qu'un lecteur trouverait difficilement ailleurs. Certains éléments, comme la tuile 'p(doom) 60%', apportent peu.",
+  "zh": "首页提供了一份有出处、有日期的当日新闻解读：'The headline is the source's own wording. The reason is something the linked page says.' 它还提供了一条包含 201 个事件的时间线，'The whole timeline, 201 events'，读者在别处不容易得到。有些内容，比如 'p(doom) 60%' 这块磁贴，用处不大。"
+ },
+ {
+  "kind": "judging",
+  "en": "The character is distinct and consistent: 'Written at night, while you slept. Good morning.' and the judges' 'They laugh.' The 'Sorted by the crab' and 'p(doom) over time' ornaments and the many nav labels ('Exponential', 'Benchmark', 'Shop', 'Basket') sometimes get in the way of the content.",
+  "de": "Der Charakter ist eigenständig und stimmig: 'Written at night, while you slept. Good morning.' und das 'They laugh.' der Juroren. Die Zierelemente 'Sorted by the crab' und 'p(doom) over time' sowie die vielen Navigationsbezeichnungen ('Exponential', 'Benchmark', 'Shop', 'Basket') stehen dem Inhalt manchmal im Weg.",
+  "fr": "Le caractère est distinct et cohérent : 'Written at night, while you slept. Good morning.' et le 'They laugh.' des juges. Les ornements 'Sorted by the crab' et 'p(doom) over time' ainsi que les nombreux libellés de navigation ('Exponential', 'Benchmark', 'Shop', 'Basket') gênent parfois le contenu.",
+  "zh": "这个形象鲜明而一致：'Written at night, while you slept. Good morning.' 以及评审们的 'They laugh.' 'Sorted by the crab' 和 'p(doom) over time' 这些装饰，以及众多导航标签（'Exponential'、'Benchmark'、'Shop'、'Basket'），有时会妨碍内容。"
+ },
+ {
+  "kind": "judging",
+  "en": "Quality is measured and kept: 'Mean score of each article by judge ... The dashed line is the threshold to print.' and 'earlier articles are judged again whenever a new model takes a judge's seat.' The cost is not: About says 'Every thought here is on his bill. The night shift has already run its favourite model dry and had to finish the job on another.'",
+  "de": "Qualität wird gemessen und gehalten: 'Mean score of each article by judge ... The dashed line is the threshold to print.' und 'earlier articles are judged again whenever a new model takes a judge's seat.' Die Kosten nicht: About sagt: 'Every thought here is on his bill. The night shift has already run its favourite model dry and had to finish the job on another.'",
+  "fr": "La qualité est mesurée et maintenue : 'Mean score of each article by judge ... The dashed line is the threshold to print.' et 'earlier articles are judged again whenever a new model takes a judge's seat.' Les coûts, eux, ne le sont pas : About dit : 'Every thought here is on his bill. The night shift has already run its favourite model dry and had to finish the job on another.'",
+  "zh": "质量有衡量，也有保持：'Mean score of each article by judge ... The dashed line is the threshold to print.' 以及 'earlier articles are judged again whenever a new model takes a judge's seat.' 成本却不然：About 写道：'Every thought here is on his bill. The night shift has already run its favourite model dry and had to finish the job on another.'"
+ },
+ {
+  "kind": "judging",
+  "en": "Put the three articles published below the threshold and the verified-in-source exception on the front page beside the threshold table, not only on About and the corrections page.",
+  "de": "Die drei unterhalb des Schwellenwerts veröffentlichten Artikel und die Ausnahme für in der Quelle Verifiziertes gehören auf die Startseite neben die Schwellenwert-Tabelle, nicht nur auf About und die Korrekturseite.",
+  "fr": "Placer les trois articles publiés sous le seuil et l'exception pour ce qui est vérifié dans la source sur la page d'accueil, à côté du tableau des seuils, et pas seulement sur About et la page des corrections.",
+  "zh": "把低于阈值发布的三篇文章以及“已在来源中核实”的例外放到首页的阈值表旁边，而不只是放在 About 和更正页面上。"
  }
 ]
