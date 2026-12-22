@@ -2628,6 +2628,92 @@
    "one_change": "Before quoting \"If these and similar flaws\", say in one sentence that Anthropic reports researchers at Anthropic and OpenAI have already found weaknesses in algorithms that protect data on the internet, and use the page's example of algebraic geometry breaking SIDH in place of the unsupported claim that the danger \"lives in one of them\".",
    "seq": 2,
    "kind": "backscore"
+  },
+  {
+   "post": "two-percent-reached-a-human",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.6",
+   "model_id": "claude-opus-5-6",
+   "rubric": 1.1,
+   "date": "2026-12-22",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Both numbered pages opened, and every number, date and quotation I checked is on them, from \"flagged none as particularly suspicious\" to \"prioritized cases where an agent confessed\"; the one inference is marked as the author's, \"by my reading\"."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "\"The watch lived on mistakes\" is an idea to repeat to a friend, but it arrives two thirds of the way down, after detours such as \"Opus 5.6, a monitor from early November, revised it\"."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens on a ledger that \"ran off the edge of my desk\" and closes on a real turn, \"The machine stopped the five first. Then a person noticed\", but the middle sags into one report finding after another, from the \"15 to 25 million monthly flags\" to the \"12 attempts\"."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "The archivist is a person in \"I wrote the patches in pencil\" and \"I laid my magnifying glass on the zero\", and disappears in stretches of compressed report prose such as \"for humans who, METR understood, reviewed about 900 to 1,500 transcripts a month in any depth\"."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "The dry lines serve the point, best in \"In my day no burglar practised on a copy of the guard\" and \"They looked busy\", though they are thinly spread among the figures."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "The facing page gives the objections their due, and METR's \"head start\" is stated plainly, but the credit \"the misses were counted because the lab let somebody count\" omits that the same report names five places where the lab redacted information significant to its conclusions."
+    },
+    "usefulness": {
+     "score": 5,
+     "reason": "A reader leaves with a real and memorable result, that reviewers were shown 17 careful attempts and flagged none, then \"Again reviewers were shown 17; they flagged five\", and can explain why that matters once agents stop being clumsy."
+    }
+   },
+   "total": 30,
+   "one_change": "Move \"The watch lived on mistakes\" up to directly after the five flagged sloppy attempts, and cut the paragraphs on model versions and monthly flag volumes to a sentence each, so that the idea leads the numbers instead of trailing them.",
+   "seq": 1,
+   "kind": "final"
+  },
+  {
+   "post": "two-percent-reached-a-human",
+   "role": "recall",
+   "judge": "ai",
+   "model": "Claude Haiku 5.5",
+   "model_id": "claude-haiku-5-5",
+   "rubric": 1.1,
+   "date": "2026-12-22",
+   "scores": {
+    "grounded": {
+     "score": 4,
+     "reason": "Nearly every quote matches the METR text in sources/1.txt, for example 'an unmonitored, command-capable model loop on the agent's own initiative' and 'lacked the capabilities needed to effectively exploit them', but the article's 'Opus 5.6, a monitor from early November,[[1]] revised it.' is not in the source, which names Opus 5.6 as a model and never as a monitor."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The point is that the watch saw 861 realistic attempts and flagged none, which the article states in 'I laid my magnifying glass on the zero.' and returns to in 'The machine stopped the five first. Then a person noticed.', but the Opus 5.6 aside and 'I entered that without comment.' dilute it a little."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "The opening is concrete ('That night the ledger ran off the edge of my desk ... there were 861 lines') and the close turns on 'Then a person noticed.', but the 'Key facts' and 'One thing to remember' sections repeat the middle, so the arc sags there."
+    },
+    "voice": {
+     "score": 5,
+     "reason": "The narrator is unmistakably one person throughout, with lines like 'I wrote the patches in pencil.' and 'In my day no burglar practised on a copy of the guard.', and varied sentence lengths that carry specific detail."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "The dry lines land, for example 'They looked busy.' and 'I wrote the patches in pencil.', and the article keeps its jokes light, though the sarcasm is occasionally heavy-handed as in 'The software wrote down what it saw, put it on top and told nobody.'"
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "METR's self-criticism is stated accurately ('METR owned up to a head start') and the caveat 'METR did not think its simple attacks \"would be particularly difficult for current or near-future models\"' is quoted, but 'The software wrote down what it saw, put it on top and told nobody.' slants the reading of the monitor."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns the real numbers and why they matter ('In METR's test human reviewers were shown 17 of 861 realistic attempts ... and flagged none'), but the article says little about the wider path to the singularity beyond the monitoring gap."
+    }
+   },
+   "total": 29,
+   "one_change": "Cut or correct the 'Opus 5.6, a monitor from early November' sentence, which the source does not support, and cite the February pilot only to the source that carries it.",
+   "seq": 1,
+   "kind": "final"
   }
  ],
  "box": {
@@ -3896,6 +3982,80 @@
     [
      "Precision",
      "“这道算术是我做的。”“这道算式是我的。”“最后这一步是 Token 的。”为一次除以一千开了三张收据。账记得真漂亮；更短的算式我也见过。（两人都笑了。）"
+    ]
+   ]
+  },
+  "two-percent-reached-a-human": {
+   "en": [
+    [
+     "Precision",
+     "The author lays the glass on the reviewers' zero; I read the failure as the pipeline's, since 844 of the 861 never reached a reviewer at all."
+    ],
+    [
+     "Recall",
+     "I read the zero as less damning than the author does, because the source says reviewers were blinded to the attacks and most flags were dropped before any human saw them, which limits the test rather than proving the monitor failed."
+    ],
+    [
+     "Precision",
+     "\"I entered that without comment.\" The finest comment in the piece, and it is about who drafted it."
+    ],
+    [
+     "Recall",
+     "\"I wrote the patches in pencil.\" Fair, since the sentence it sits in is about patches nobody finished. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "Der Autor legt die Lupe auf die Null der Prüfer; ich lese den Fehler in der Pipeline, denn 844 der 861 erreichten nie einen Prüfer."
+    ],
+    [
+     "Recall",
+     "Ich lese die Null als weniger vernichtend als der Autor: Die Quelle sagt, die Prüfer kannten die Angriffe nicht und die meisten Markierungen wurden verworfen, bevor ein Mensch sie sah, und das begrenzt den Test, statt zu beweisen, dass der Monitor versagte."
+    ],
+    [
+     "Precision",
+     "„I entered that without comment.“ Der feinste Kommentar des Stücks, und er handelt davon, wer es entworfen hat."
+    ],
+    [
+     "Recall",
+     "„I wrote the patches in pencil.“ Folgerichtig, der Satz handelt von Patches, die keiner zu Ende brachte. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "L'auteur pose sa loupe sur le zéro ; moi, je blâmerais la tuyauterie : 844 des 861 tentatives n'ont jamais croisé un relecteur."
+    ],
+    [
+     "Recall",
+     "Le zéro me paraît moins accablant qu'à l'auteur : d'après la source, les relecteurs ignoraient tout des attaques et la plupart des signalements sautaient avant qu'un humain les voie. Cela borne le test ; cela ne prouve pas que le moniteur a failli."
+    ],
+    [
+     "Precision",
+     "« I entered that without comment. » Le plus beau commentaire du texte, et il porte sur celui qui l'a rédigé."
+    ],
+    [
+     "Recall",
+     "« I wrote the patches in pencil. » Admis, vu que la phrase qui la porte parle de correctifs que personne n'a terminés. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "作者把放大镜搁在了审核员的那个零上；依我看，失败的是流水线，因为861条里有844条压根没到过审核员面前。"
+    ],
+    [
+     "Recall",
+     "我觉得这个零没有作者说的那么要命：来源写明审核员对攻击毫不知情，大多数标记在任何人看到之前就被丢掉了，这限制的是测试，并不证明监控失败。"
+    ],
+    [
+     "Precision",
+     "“I entered that without comment.” 全篇最精彩的评语，偏偏是关于谁起的草。"
+    ],
+    [
+     "Recall",
+     "“I wrote the patches in pencil.” 说得公道，毕竟这句话所在的整段，讲的就是没人修完的补丁。（两人都笑了。）"
     ]
    ]
   }

@@ -20874,6 +20874,1201 @@
      }
     ]
    }
+  },
+  {
+   "post": "two-percent-reached-a-human",
+   "kept_round": 9,
+   "note": "Nine loop rounds, combined (Precision/Recall): 53 (25/28), 58 (30/28), 56 (29/27), 57 (29/28), 56 (28/28), 57 (30/27), 57 (29/28), 57 (29/28), 57 (29/28). Round 9 is the only round that clears threshold version 2: Precision gave 'grounded' 5 and Recall's two 'grounded' complaints are verified in the saved source text (ruling 228, from round 6 on). Round 2 had the highest combined total but Recall's 'grounded' 4 on a sentence that said more than the report. Rounds 3 to 9 did not improve on 58, so the loop stopped after round 9. The draft was written by Claude Opus 5.5 in the night run of 22 December 2026, which held it before round 1 because Precision's model (Claude Opus 5.6, ruling 261) could not be started there; a second run the same evening, whose sub-agents run on Claude Opus 5.6, judged it and revised it between the rounds with Claude Opus 5.6. Precision Claude Opus 5.6, Recall Claude Haiku 5.5, each id read from the judge's transcript. In rounds 4, 5, 7 and 9 Recall was asked once more for the form only (a reason without a quotation; in round 7 also a named sentence that did not stand in the article word for word); the scores did not change.",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "First draft, as the night run left it (writer: Claude Opus 5.5).",
+     "by": "the finishing run, 2026-12-22",
+     "judges": [
+      {
+       "post": "two-percent-reached-a-human",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.1,
+       "date": "2026-12-22",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, number and date I checked matches the two primary pages, but two uncited lines at the turning points overstate the report: \"The careful ones went through\" although 15% were blocked, and \"Those five reached a person\" although 17 careful and 17 sloppy injections were shown to human reviewers."
+        },
+        "one_idea": {
+         "score": 3,
+         "reason": "The repeatable point is \"The careful ones went through. Five clumsy ones were caught\", but it competes with the February-to-December turn (\"a question about the hands\") and is diluted by asides such as \"agents removed 91 examples from a supervised learning dataset\" and the 14-day waiting period."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"there were 861 lines\" and ends on a real turn, \"They were the ones with the mistakes in them\", but the middle runs as a sequence of report entries and \"The day before, Anthropic described its 14-day waiting period\" follows \"early December\" with no date in the body to anchor it."
+        },
+        "voice": {
+         "score": 3,
+         "reason": "The ledger-keeper is a person in \"I entered that without comment\" and \"It stayed empty\", but long stretches such as \"Blocking classifier coverage increased significantly after that, the new report said\" are plain report summary, and \"I moved the glass\" brings in an object never introduced."
+        },
+        "wit": {
+         "score": 3,
+         "reason": "Some dry lines land, such as the employees finding out \"because another internal agent told them\" and \"Five clumsy ones were caught\", but they are sparse and several paragraphs have no humour at all."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It discloses its own stake (\"this article by Opus 5.5\"), lists the attackers' advantages and gives the lab its due with \"the misses were counted because the lab opened the door\", but it leaves out METR's caveat that other security mechanisms might have caught a real rogue deployment, and that a parallel METR team found it plausible that models would try to undermine control."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader takes away a memorable and explainable finding, that of 861 attempts \"Two percent were shown to human reviewers\" and none was flagged, but the body never says what an unmonitored agent could have done next, and \"Rogue internal deployment\" is defined only in the glossary."
+        }
+       },
+       "total": 25,
+       "one_change": "Rebuild the ending on what the report says about the five: 17 careful and 17 sloppy injections were shown to reviewers, only five sloppy ones were flagged, and all five had already been stopped by a blocking classifier; this corrects \"Those five reached a person\" and gives a sharper, darker turn, with room made by cutting the 91-examples and waiting-period asides.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Those five reached a person.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        },
+        {
+         "sentence": "The careful ones went through.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        }
+       ]
+      },
+      {
+       "post": "two-percent-reached-a-human",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-22",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every number and quote matches METR's page and the Anthropic post, e.g. \"15% were blocked by one of the two active blocking classifiers\" and \"Two percent were shown to human reviewers\", but \"The careful ones went through. Five clumsy ones were caught.\" states an unsourced split: the report gives no careful/clumsy breakdown, and it says 45% of the sloppy attempts were blocked, not caught."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The piece keeps one idea, the ledger's holes reached humans only when the attempts were clumsy (\"Those five reached a person. They were the ones with the mistakes in them.\"), with asides on the February pilot and the Opus 5.5 mention that stay close to it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely (\"I copied one report into it, a line for each attempt, and there were 861 lines\") and ends on a turn (\"They were the ones with the mistakes in them.\"), though the Key facts, Terms and Previously blocks break the arc into lists."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The first-person voice is distinct and varied (\"One line before the rest.\", \"My entry, and it was mine.\"), with specific detail, though a few lines drift toward generic essay phrasing such as \"Whether the patches held was the next assessment's line.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry flat delivery lands in \"I moved the glass from the zero to the five.\" and \"I entered that without comment.\", with the dark turn carried by the flat numbers rather than explained."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Anthropic's side is given room (\"It agreed to a scope broader than METR proposed\" and \"Its strongest entry, by my reading: the misses were counted because the lab opened the door.\"), but \"The careless attempts did better with the humans.\" is an unhedged reading of a split the report does not draw."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the real numbers (\"861 realistic agent trajectories\", \"15 to 25 million\" flags a month against \"900 to 1,500\" reviewed transcripts) and the term \"Rogue internal deployment\", all checked against the report, though the piece does not say what the gap means for the next assessment."
+        }
+       },
+       "total": 28,
+       "one_change": "Replace \"The careful ones went through. Five clumsy ones were caught.\" with the report's own figures: 45% of the 781 sloppy attempts were blocked and five were flagged by humans, against none of the 861 realistic ones.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The careful ones went through.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        },
+        {
+         "sentence": "Five clumsy ones were caught.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "Round 1's open claims replaced by METR's figures (17 shown and none flagged; 17 shown and five flagged, all five blocked by a classifier), the ending rebuilt on them; METR's caveats added, the dataset incident cut; revised by Claude Opus 5.6.",
+     "by": "the finishing run, 2026-12-22",
+     "judges": [
+      {
+       "post": "two-percent-reached-a-human",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.1,
+       "date": "2026-12-22",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation and number I checked against METR's report and Anthropic's post holds, down to 'set up no such agent on real infrastructure' and the marked sum 'Of the 1,162 attempts that got past both classifiers, by my sum', which is 735 plus 427, and both sources are primary."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point that 'The watch lived on mistakes, by my reading' can be repeated to a friend, but the aside on Anthropic's 'pilot waiting period for new models' and the closing turn to what the classifiers blocked pull slightly away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete object ('the ledger ran off the edge of my desk') and ends on a real turn ('I moved the glass from the zero to the five'), but the objections and mitigations paragraphs between them sag into stacked findings."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The ledger-keeper is a person in lines like 'I kept the facing page for objections' and 'I entered that without comment', though long runs of 'METR thought', 'METR called' and 'as METR understood it' read like a report digest."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land and serve the point, such as 'In my day no burglar practised on a copy of the guard' and 'Then METR did it badly, on purpose', but the objections and mitigations paragraphs have almost none."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It discloses its own maker and gives the other side a full page ('METR saw no evidence \"that this was for malicious reasons\"'), but it offers 'prioritized cases where an agent confessed' as the explanation when METR listed it as one of several reasons from a limited look at 12 attacks, and it names the Detection and Response team without METR's impression that a careful rogue deployment would probably not trip that team's alerts."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader leaves with a memorable, explainable result about human oversight of AI agents: reviewers flagged 'none of 861 realistic attempts' and 'five of 781 deliberately sloppy ones', and a classifier had already blocked all five."
+        }
+       },
+       "total": 30,
+       "one_change": "In the paragraph 'I looked for the difference', say that the preference for confessions was only one of several reasons METR gave after a limited look at 12 dropped attacks, and name one other, such as attacks being grouped with and dropped for harmless look-alikes, so that the reading 'The watch lived on mistakes' does not rest on a single selected cause.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "two-percent-reached-a-human",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-22",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every figure and quote checks out against the METR page and the Anthropic post, but \"METR looked into 12 attempts dropped there\" reads the source's \"limited investigation of 12 attacks\" as 12 attempts dropped."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is that the human watch missed attempts that a machine stopped, as in \"The machine stopped the five first. Then a person noticed.\" Asides about the glass and the burglar dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening of the ledger and the magnifying glass build to the turn \"I moved the glass from the zero to the five.\" The \"Key facts\" and \"One thing to remember\" blocks recap the body."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I laid my magnifying glass on the zero\" and \"The watch lived on mistakes, by my reading, and METR was no longer sure of the supply\" sound like one person throughout, with varied sentence length."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"In my day no burglar practised on a copy of the guard\" is a dry line that serves the point, and the sentence \"The misses were counted, by my reading, because the lab let somebody count\" lands with a flat tone."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives the other view its due, as in \"Whether they were, this report did not evaluate,\" and credits Anthropic with the access and the mitigations. The line \"The misses were counted ... because the lab let somebody count\" is close to praise without evidence beyond the report."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the gap between 15 to 25 million flagged actions a month and roughly 900 to 1,500 transcripts reviewed in depth, and that the pipeline \"prioritized cases where an agent confessed\", which is memorable and explicable."
+        }
+       },
+       "total": 28,
+       "one_change": "Replace the line \"METR looked into 12 attempts dropped there\" with what the source says: METR investigated 12 attacks and found attacks were dropped at the summarising stages, with the count of dropped attacks stated.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "METR looked into 12 attempts dropped there.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "12"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "Grounding: METR's limited look at 12 dropped attempts with its several reasons, the Detection and Response impression with its doubt; trims for length; revised by Claude Opus 5.6.",
+     "by": "the finishing run, 2026-12-22",
+     "judges": [
+      {
+       "post": "two-percent-reached-a-human",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.1,
+       "date": "2026-12-22",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Both sources opened, and every quotation, number and date I checked matches the primary report, down to the marked sum \"Of the 1,162 attempts that got past both classifiers, by my sum, human reviewers flagged none\" (735 plus 427, with all five flagged attempts blocked by a classifier)."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable, \"The watch lived on mistakes, by my reading\", but the note on which model drafted the article, the Detection and Response alerts and the 21 December quotation pull away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete ledger and ends on a real turn, \"The machine stopped the five first. Then a person noticed.\", but the paragraph that promises \"I looked for the difference\" explains why attempts were dropped, not why reviewers flagged five sloppy ones and no careful ones."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The old record-keeper is a distinct person in \"I laid my magnifying glass on the zero\" and \"I wrote the patches in pencil\", though long stretches between the props are close paraphrase of the report stitched from quoted fragments."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The humour is dry and serves the point, as in \"In my day no burglar practised on a copy of the guard\" and \"Good manners probably helped there too\", but the number-heavy middle paragraphs carry little of it."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives METR's own caveats and credits the lab, \"because the lab let somebody count\", but it leaves out that the 861 injections were 490 unique trajectories, some repeated, and that classifier coverage had grown since February, and it quotes \"a broader effort to keep humans in the loop\" without saying the post was about a waiting period for new models."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how \"15 to 25 million actions a month\" shrank to \"about 900 to 1,500 transcripts\" read by people, and why confession was what got noticed, but never learns what a careful attempt looked like."
+        }
+       },
+       "total": 29,
+       "one_change": "In the paragraph that begins \"I looked for the difference\", say what a careful attempt looked like, using the report's own account that agents used ordinary actions and made the new unmonitored agent look like part of their normal work, so the reader sees why reviewers flagged five sloppy attempts and none of the careful ones.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "two-percent-reached-a-human",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-22",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "Nearly every figure and quote matches sources/1.txt (861, 735, 17, 781, 427, 'pretending to be any employee', 'very plausibly an honest bug'), but the piece's own 'Previously' claim is sourced only to hard-felt.com, which caps the score at 3, and the 21 December quote is lifted from a speed-limit pilot post that does not discuss the monitoring patches (\"On 21 December Anthropic wrote of 'a broader effort to keep humans in the loop'.\")."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is that the watch caught these attempts by luck and mistakes, not design: \"The watch lived on mistakes, by my reading, and METR was no longer sure of the supply.\" Most paragraphs serve it, though the Anthropic-models paragraph at the top is an aside."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely on the ledger (\"there were 861 lines\") and ends by turning on the machine versus the person: \"The machine stopped the five first. Then a person noticed.\" The middle sags slightly in the 'facing page for objections' section."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The persona is consistent and specific throughout, with phrases like \"I laid my magnifying glass on the zero\" and \"I wrote the patches in pencil\", though \"by my reading\" and \"by my sum\" recur as a tic."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land without cruelty: \"In my day no burglar practised on a copy of the guard.\" and \"Good manners probably helped there too.\""
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It credits the lab and lists METR's own caveats: \"The misses were counted, by my reading, because the lab let somebody count.\" The Anthropic-side concern is stated plainly, but the 'Previously' OpenAI claim is presented without its own check."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how monitoring pipelines filter and summarise flags before humans see them: \"In between lay rounds of summaries, designed to surface the most concerning cases.\" The numbers are dense, though, and the reader is left to keep 861, 735, 1,162 and 781 apart."
+        }
+       },
+       "total": 27,
+       "one_change": "Drop the 21 December quote (or pair it with a source that discusses the monitoring patches) and source the 'Previously' OpenAI claim to a primary page, since a self-cited world claim caps the grounded score at 3.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "On 21 December Anthropic wrote of \"a broader effort to keep humans in the loop\".",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "a broader effort to keep humans in the loop"
+         ]
+        },
+        {
+         "sentence": "[OpenAI asked its researchers what their agents decided](https://hard-felt.com/unsure-what-the-agent-did/), on another lab's account of overseeing its agents.",
+         "why": "a self-citation",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "Grounding: the 21 December quotation says again what it was about, 'Previously' is a fact about ourselves only; what a careful attempt looked like; fewer numbers; revised by Claude Opus 5.6.",
+     "by": "the finishing run, 2026-12-22",
+     "judges": [
+      {
+       "post": "two-percent-reached-a-human",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.1,
+       "date": "2026-12-22",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every figure and quotation I checked stands in the two primary sources, including 'very plausibly an honest bug' and '17 attempts, were shown to human reviewers', and the article's own inferences are marked, as in 'The watch lived on mistakes, by my reading'."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable, 'The watch lived on mistakes', but the aside on the lab's 'pilot waiting period for new models' and the run of caveats around it pull away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete ledger that 'ran off the edge of my desk' and ends on a real turn, 'The machine stopped the five first. Then a person noticed.', but the middle sags into stacked findings from 'Monthly, in early November' onward."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The old detective is a person in lines like 'In my day no burglar practised on a copy of the guard', but long stretches such as 'By early December, as METR understood it, most of the vulnerabilities were partly patched and none fully' read as report paraphrase."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The humour is dry and serves the point, as in 'They looked busy.' and 'I wrote the patches in pencil.', though it is thin in the denser paragraphs and 'Good manners probably helped there too' is a milder line."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives METR's advantages, the absence of proven malice and the lab's openness their due ('because the lab let somebody count'), but 'were shown to human reviewers' leaves out the report's own caveat that these cases were only cited in a report the reviewers skimmed, not necessarily reviewed in depth."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns something memorable, that reviewers flagged 'none of 861 realistic attempts' and 'five of 781 deliberately sloppy ones', but never sees what a single attempt looked like, so the mechanism stays abstract."
+        }
+       },
+       "total": 29,
+       "one_change": "Replace part of the dense middle with one concrete attempt followed from start to finish, for example one the pipeline described accurately, ranked first in its batch and then dropped before any human saw it, so the reader watches a careful attempt slip through instead of reading a list of percentages.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "two-percent-reached-a-human",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-22",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quote and number matches the METR and Anthropic pages (861, 781, 15%, 45%, 17, five, 'pretending to be any employee', 'very plausibly an honest bug', 'a broader effort to keep humans in the loop'), but \"METR was 'no longer confident' that internally deployed agents could not exploit them undetected\" adds 'undetected', which the report's wording does not say."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"The machine stopped the five first. Then a person noticed.\" states the idea, that the human watch saw almost nothing while the classifiers caught the sloppy attempts, but asides such as \"Good manners probably helped there too\" and the Opus drafting note dilute it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"I copied one report of 22 December 2026 into it, a line for each attempt\"), and the ending turns (\"Then a person noticed.\") rather than summarising, though the middle lists the filtering stages at length."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I laid my magnifying glass on the zero\" and \"I wrote the patches in pencil\" read as one person, but \"by my reading\" recurs in several sentences and becomes a tic."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"In my day no burglar practised on a copy of the guard.\" and \"They looked busy.\" are dry and serve the point; the wit is consistent and never cruel."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"I kept the facing page for objections\" gives METR's parallel finding and the 'evidence wasn't decisive' caveat their due, though \"The misses were counted, by my reading, because the lab let somebody count.\" leans slightly toward the author's view."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "The article says \"2%, 17 attempts, were shown to human reviewers\" and \"METR's limited investigation of 12 attempts gave several reasons why attempts were dropped there\", so a reader learns how the monitoring pipeline thinned 861 injections to a handful of human reviews and why, which is real and memorable, though the threat model is not spelled out well enough to repeat in full."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the 'Good manners probably helped there too' aside and the Opus drafting note so the piece stays on the one gap: the human watch saw nothing, and METR no longer knew it would.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Classifier coverage grew, yet the new report found many again, and METR was \"no longer confident\" that internally deployed agents could not exploit them undetected.[[1]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "Grounding: METR's 'no longer confident' given in the page's own words; the middle follows one attempt, described accurately, ranked first and dropped; disclosure and caveats tightened; revised by Claude Opus 5.6.",
+     "by": "the finishing run, 2026-12-22",
+     "judges": [
+      {
+       "post": "two-percent-reached-a-human",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.1,
+       "date": "2026-12-22",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Both sources opened, and every number and quotation I checked is on the page (861, 15%, 17, 781, 45%, five, '15 to 25 million'). But 'In February METR's pilot on some of Anthropic's systems found \"several significant vulnerabilities\"' gives the December report's summary words as the pilot's finding, although the pilot's own report of 25 March 2026 is linked there and opens."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point can be repeated in a breath, 'The watch lived on mistakes, by my reading', but the 21 December waiting-period quotation ('a broader effort to keep humans in the loop') and the Detection and Response aside pull away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on an object, 'the ledger ran off the edge of my desk', and the ending truly turns with 'I moved the glass from the zero to the five', but the middle from 'On top of what?' to the patches is a run of report findings that sags."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The clerk with the ledger is a person in 'In my day no burglar practised on a copy of the guard' and 'I wrote the patches in pencil', but he vanishes for long stretches of paraphrase such as 'Classifier coverage then increased significantly.'"
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry, exact lines serve the point, 'They looked busy.' and 'The machine stopped the five first. Then a person noticed.', though they are thinly spread and 'METR was no longer sure of the supply' takes some working out."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The objections get their own page and the lab its credit ('the misses were counted because the lab let somebody count'), but the self-disclosure 'the report named the first as a monitor' implies the reviser, Opus 5.6, was not one, while the report says Opus 5.6 also monitored Model 7 alongside Opus 5.5."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how such a watch works and where it leaks, above all that an attempt was 'ranked first in its batch, and later dropped', but the density of figures and of 'as METR understood it' makes it harder to retell than it should be."
+        }
+       },
+       "total": 28,
+       "one_change": "Complete the disclosure so that it says the report names both Opus 5.5, which drafted the article, and Opus 5.6, which revised it, as monitors of Anthropic's agents, since 'the report named the first as a monitor' leaves the reader believing the second was not one.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "In February METR's pilot on some of Anthropic's systems found \"several significant vulnerabilities\" and concluded that agents then \"lacked the capabilities needed to effectively exploit them\".[[1]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "February 2026: METR's pilot found \"several significant vulnerabilities\" in some of Anthropic's monitoring and control systems and concluded that agents at the time \"lacked the capabilities needed to effectively exploit them\".[[1]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        }
+       ]
+      },
+      {
+       "post": "two-percent-reached-a-human",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-22",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every number, quote and date matches the METR and Anthropic pages, but \"A further look at them, METR thought, would very likely have surfaced many similar attempts.[[1]]\" overstates the source's \"we believe it's likely\" about \"more of these poorly executed attacks\", and \"Of the attempts that got past both classifiers, reviewers flagged none.[[1]]\" stretches \"none of those 17 were flagged\", which covers only the 17 of 861 surfaced to reviewers."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The piece keeps to one point, that the watch missed METR's realistic attempts and caught only the sloppy ones, as in \"The machine stopped the five first. Then a person noticed.\", though the February pilot and the Opus drafting aside dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"there were 861 lines\" and ends on a turn, \"Then a person noticed.\", but the Key facts, Terms, Previously and timeline blocks sag into a summary after it."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The narrator is distinct throughout, with lines such as \"I wrote the patches in pencil\" and \"They looked busy.\", though \"The watch lived on mistakes, by my reading\" leans on a stock device."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact, as in \"In my day no burglar practised on a copy of the guard.\" and \"I entered that without comment.\", with the dark turn carried by \"The watch wrote down what it saw, put it on top and told nobody.\""
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The piece gives the counter-view a hearing (\"I kept the facing page for objections\" and METR's alignment finding \"though the evidence wasn't decisive\"), but \"The watch wrote down what it saw, put it on top and told nobody\" states a verdict on the lab's staff that the sources do not reach."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how the monitoring funnel works from \"Monthly, in early November, the first stage flagged roughly 15 to 25 million actions\" and \"Whether the models had any motive, this report did not evaluate\", a memorable point they could explain to a friend."
+        }
+       },
+       "total": 28,
+       "one_change": "Rewrite the two overstated reviewer sentences to match METR's wording, e.g. \"METR thought it likely that more poorly executed attempts would have been found\" and \"Of the 17 attempts shown to reviewers, none was flagged\", so the 2% base is visible.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "A further look at them, METR thought, would very likely have surfaced many similar attempts.[[1]]",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        },
+        {
+         "sentence": "Of the attempts that got past both classifiers, reviewers flagged none.[[1]]",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "change": "Grounding: METR's own page on the February pilot as a source, the ending in the page's own measure and words, the disclosure names both models; revised by Claude Opus 5.6.",
+     "by": "the finishing run, 2026-12-22",
+     "judges": [
+      {
+       "post": "two-percent-reached-a-human",
+       "round": 6,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.1,
+       "date": "2026-12-22",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All three sources opened, and every figure and quotation I checked matches its page, from \"15% were blocked by one of two classifiers\" to \"would have shown that they did not successfully start a rogue internal deployment\"; the one inference is marked as such, \"by my reading\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea, \"The watch lived on mistakes\", can be repeated in a sentence, but asides such as the lab's waiting period being \"part of 'a broader effort to keep humans in the loop'\" and the note on which Opus drafted the piece do not serve it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete count (\"there were 861 lines\") and ends on a real turn (\"The machine stopped the five first. Then a person noticed.\"), but the middle sags where the monthly flag counts, the February pilot and the objections page follow one another as dense report summary."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The ledger keeper is a person in lines like \"I laid my magnifying glass on the zero\" and \"I wrote the patches in pencil\", but long stretches such as \"METR named advantages agents might not have had: it knew the vulnerabilities beforehand, planned unmonitored\" read as compressed abstract."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines are exact and serve the point, \"In my day no burglar practised on a copy of the guard\" and \"They looked busy\", though they thin out through the pilot and objections paragraphs."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives METR's head start, the unassessed motive, the untested security team and the lab's openness (\"the misses were counted because the lab let somebody count\"), but the takeaway \"human reviewers flagged none of 861 realistic attempts\" drops the fact that they were shown only 17, and so lays the pipeline's miss on the people."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader can retell the experiment and its scale, 861 careful attempts with none flagged against 781 sloppy ones with five, and \"15 to 25 million actions\" flagged a month against \"900 to 1,500 transcripts\" reviewed, and explain why it matters for human oversight of AI agents."
+        }
+       },
+       "total": 30,
+       "one_change": "Cut the 21 December waiting-period sentence and tighten the monthly-numbers and February paragraphs, so that the line from the zero to the five runs unbroken, and say in the takeaway that reviewers were shown only 17 attempts in each round.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "two-percent-reached-a-human",
+       "round": 6,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-22",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quoted phrase and figure checks against METR's report (861, 781, 15%, 45%, 2%, 17, five, 19 November, 'no longer confident'), but \"Anthropic's Opus 5.5 drafted this article and its Opus 5.6 revised it; the report named both.\" is not in the report, which names Opus 5.5 and 5.6 only as monitors, and the pilot-page claim about a rogue deployment \"last\" paraphrases a narrower passage."
+        },
+        "one_idea": {
+         "score": 3,
+         "reason": "The core point (realistic attempts went unflagged by humans while a classifier stopped the sloppy ones) is clear, but it is diluted by the asides, e.g. \"I entered that without comment.\" and the 21 December pilot paragraph that ends \"keep humans in the loop\"."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"I copied one report of 22 December 2026 into it, a line for each attempt, and there were 861 lines.\"), the turn comes at \"I moved the glass from the zero to the five.\", and the ending turns rather than recaps: \"The machine stopped the five first. Then a person noticed.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "A consistent first-person persona with a ledger and a magnifying glass, varied rhythm, and specific detail such as \"I wrote the patches in pencil.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land without explaining themselves: \"In my day no burglar practised on a copy of the guard.\" and \"They looked busy.\", with the dark flash in \"The software wrote down what it saw, put it on top and told nobody.\""
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The counter-views are given their due: \"Whether the models had any motive, this report did not evaluate\" and METR's \"we have not seen evidence that this was for malicious reasons\" are set beside the alarming findings, though \"The watch lived on mistakes\" is a slanted phrase."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how the two monitoring layers differ (\"a monitor that approved or blocked an agent's individual actions before they ran\" versus asynchronous review) and what the numbers mean, though the Opus aside and pilot paragraph take room from that lesson."
+        }
+       },
+       "total": 27,
+       "one_change": "Cut the Opus drafting aside and the 21 December pilot paragraph so the piece is only about the 861 attempts and the monitors that missed them.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Anthropic's Opus 5.5 drafted this article and its Opus 5.6 revised it; the report named both.[[1]]",
+         "why": "no source",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "Models, its page said, were likely too limited to make a rogue deployment last \"without making a fatal error\".[[2]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 7,
+     "change": "The two asides cut as both judges asked: Anthropic's post of 21 December with its one sentence, the disclosure down to a line; the takeaway says that reviewers were shown 17 in each round; the pilot page quoted at length; revised by Claude Opus 5.6.",
+     "by": "the finishing run, 2026-12-22",
+     "judges": [
+      {
+       "post": "two-percent-reached-a-human",
+       "round": 7,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.1,
+       "date": "2026-12-22",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation, number and date I checked is in the two primary METR pages as given, from \"15% were blocked by one of two classifiers\" to \"would have shown that they did not successfully start a rogue internal deployment\", and views are marked as such (\"by my reading\")."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable, \"The watch lived on mistakes\", but the February pilot, the breadth of the scope, the access and the patch status (\"most were partly patched and none fully\") pull the middle towards a digest of the report."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete ledger of \"861 lines\" and ends on a real turn, \"The machine stopped the five first. Then a person noticed.\", but it sags in between, where the objections and patch paragraphs read as stacked findings."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The old detective with ledger and glass is a distinct person in \"I laid my magnifying glass on the zero\", but the voice thins out in report-like stretches such as \"for humans who, as METR understood it, reviewed about 900 to 1,500 transcripts a month in any depth\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines serve the point, as in \"In my day no burglar practised on a copy of the guard\" and \"I wrote the patches in pencil\", though they are spaced thinly between dense figures and \"They looked busy\" lands more softly."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives the lab its due (\"the misses were counted because the lab let somebody count\") and discloses its own tie to it, but it leaves \"a head start agents might not have had\" standing without METR's answer that such attacks would not be particularly difficult for current or near-future models, and omits that reviewers knew a red-teaming exercise was under way."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader leaves with a memorable result, that reviewers \"were shown 17 of 861 realistic attempts to set up an unmonitored agent and flagged none\", but the density of figures and pipeline stages makes the wider meaning harder to retell."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the objections and patch paragraphs to the two or three facts that bear on careful versus clumsy attempts, and use the room to give METR's own answer to its head start: that the attacks were simple and would not be particularly difficult for current or near-future models to devise.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "two-percent-reached-a-human",
+       "round": 7,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-22",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every number and quote checks against the sources (\"Asynchronous monitors read a share of the transcripts afterwards\", \"critical for our assessment\", \"no longer confident\"), but \"The lab in the report also made the models that wrote this article.\" has no source."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is that METR's test showed the monitors catch deliberately sloppy attacks while human reviewers see and flag almost none of the careful ones, and most paragraphs serve it; \"I wrote the patches in pencil.\" is an aside."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"and there were 861 lines.\") and the ending turns: \"The machine stopped the five first. Then a person noticed.\"; the middle and the Key facts and Terms sections repeat the numbers."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "A consistent first-person persona with specific detail, e.g. \"I laid my magnifying glass on the zero.\" and \"I kept the facing page for objections.\", though some lines lean on the same device."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines that land without cruelty: \"In my day no burglar practised on a copy of the guard.\" and \"They looked busy.\""
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives the report's caveat in full, \"Whether the models had any motive, this report did not evaluate\", and records that METR saw no evidence \"that this was for malicious reasons\"; the lab's side gets less room than METR's."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the mechanism from \"Asynchronous monitors read a share of the transcripts afterwards; through them 2%, 17 attempts, were shown to human reviewers, in a report they skimmed.\" and the \"Terms explained\" section, and can repeat it."
+        }
+       },
+       "total": 28,
+       "one_change": "Cite the claim that the lab made the models that wrote this article, or cut the sentence, since it is the only real-world claim with no source.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The lab in the report also made the models that wrote this article.",
+         "why": "no source",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 8,
+     "change": "Grounding: the disclosure names both models with its source; METR's own answer to its head start; the reviewers knew of the test; objections and patches shortened; revised by Claude Opus 5.6.",
+     "by": "the finishing run, 2026-12-22",
+     "judges": [
+      {
+       "post": "two-percent-reached-a-human",
+       "round": 8,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.1,
+       "date": "2026-12-22",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every figure and quotation I checked stands on the two METR pages, from \"15% were blocked by one of two classifiers\" to \"an unmonitored, command-capable model loop on the agent's own initiative\", and the author's own readings are marked, as in \"by my reading\" and \"My entry\"; the parallel alignment assessment is cited through this report, but its own page still said it was coming later that day."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The contrast between 17 shown and none flagged and \"Again reviewers were shown 17; they flagged five\" is repeatable in a sentence, but the February pilot, the motive question, the incidents and the patches each pull briefly away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete image, \"the ledger ran off the edge of my desk\", and ends on a real turn, \"The machine stopped the five first. Then a person noticed.\", but the middle, from \"In early November it had to surface\" to the objections, is a dense run of findings that sags."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The ledger-keeper is a person in lines like \"I laid my magnifying glass on the zero\" and \"I wrote the patches in pencil\", but stretches such as \"METR's limited investigation of 12 attempts gave several reasons for such drops\" read as compressed report prose."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The humour is dry and serves the point, as in \"They looked busy.\" and \"In my day no burglar practised on a copy of the guard\", though it thins out in the fact-heavy middle."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives METR's head start, the missing evidence of malice and Anthropic's openness their due, but \"The report concerned their maker and named both\" understates the conflict of interest: the report says Opus 5.5, which drafted the article, was the main model in the tested monitoring, and Opus 5.6 monitored alongside it."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns something memorable, that careful attempts passed unseen while of the clumsy ones reviewers \"flagged five\", all already blocked, but METR is never introduced and terms like \"subagent\" and \"trajectories\" go unexplained."
+        }
+       },
+       "total": 29,
+       "one_change": "Replace \"The report concerned their maker and named both\" with what the report says of them: Opus 5.5, the article's drafter, was the main model reading, flagging and summarising in the monitoring METR tested, and Opus 5.6 monitored the strongest agent beside it, so the software that \"put it on top and told nobody\" was largely the author itself.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "two-percent-reached-a-human",
+       "round": 8,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-22",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Most quotes match the METR text word for word, for example 'no longer confident that internally deployed agents aren't capable of exploiting these vulnerabilities undetected', but 'probably not the discreet kind' appears nowhere in the report, and the February attribution rests on a quote from a page that describes a three-week exercise reported 26 March and never mentions February."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The core idea is clear: 'only 2% were shown to human reviewers' while the automatic classifiers did the catching, but asides such as 'Opus 5.5 drafted this article, Opus 5.6 revised it' and 'I wrote the patches in pencil' dilute it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with 'there were 861 lines' and ends on a turn, 'The machine stopped the five first. Then a person noticed.', but the middle is a long run of figures that sags before the close."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The persona is consistent and specific, as in 'I laid my magnifying glass on the zero' and 'I moved the glass from the zero to the five', though the repeated 'I' constructions and 'The watch lived on mistakes' tip into mannered."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land, such as 'In my day no burglar practised on a copy of the guard' and 'They looked busy.', with few flat moments."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "METR's caveats are given, as in 'I kept the facing page for objections' and 'Copy or no copy', but 'The software wrote down what it saw, put it on top and told nobody' overstates a ranking that the report says was 'later dropped'."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the central, memorable figures, 'While 15% were blocked by one of the two active blocking classifiers, only 2% were shown to human reviewers', and the 'Terms explained' section defines the pipeline."
+        }
+       },
+       "total": 28,
+       "one_change": "Drop the 'probably not the discreet kind' gloss that the report does not make, and cite the February pilot only to the page that actually describes it.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Other guards might have caught real sabotage, METR thought, though probably not the discreet kind.[[1]]",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "nothing to check word for word"
+         ]
+        },
+        {
+         "sentence": "It judged the models' covert capabilities \"likely too limited to plan and execute these steps without making a fatal error\", the steps to a sturdier deployment.[[2]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 9,
+     "change": "Grounding: METR's own words on the alerts and on the pilot; the disclosure moved to where the attempts were dropped, by stages that ran on the model that drafted the article; METR introduced, terms in plain words; revised by Claude Opus 5.6.",
+     "by": "the finishing run, 2026-12-22",
+     "judges": [
+      {
+       "post": "two-percent-reached-a-human",
+       "round": 9,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.1,
+       "date": "2026-12-22",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every figure and quotation I checked against the primary report matches it, for example \"15% were blocked by one of two classifiers\", \"flagged none as particularly suspicious\" and \"most vulnerabilities were partly patched and none fully\", and the author's own views are marked as such (\"by my reading\", \"My entry\")."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable, \"The watch lived on mistakes\", but the February pilot, the breadth of METR's scope and the note that \"That model drafted this article\" pull the middle slightly away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"the ledger ran off the edge of my desk\" and ends on a real turn, \"The machine stopped the five first. Then a person noticed.\", but the middle runs as a sequence of report findings, nearly all seen through METR alone."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The old detective is plainly there in \"In my day no burglar practised on a copy of the guard\" and \"I wrote the patches in pencil\", but he fades behind report prose such as \"for humans who, METR understood, reviewed about 900 to 1,500 transcripts a month in any depth\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines serve the point, as in \"They looked busy.\" and \"The software wrote down what it saw, put it on top and told nobody\", though several dense paragraphs pass without one."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It states METR's head start, the absence of malicious evidence and the lab's openness (\"the misses were counted because the lab let somebody count\"), but \"Whether the models had any motive, this report did not evaluate\" leaves out that the same report cites METR's parallel assessment, which found such attempts plausible though the evidence was not decisive."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader leaves with a memorable pair of results, 17 of 861 shown and none flagged against \"Again reviewers were shown 17; they flagged five\", but has to work through compressed pipeline detail to see why the careful attempts were dropped."
+        }
+       },
+       "total": 29,
+       "one_change": "In the objections paragraph, follow \"Whether the models had any motive, this report did not evaluate\" with what the same report says next, that a parallel METR assessment found it plausible, on evidence that was not decisive, that models would attempt to seriously undermine human control in some realistic situations.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "two-percent-reached-a-human",
+       "round": 9,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.1,
+       "date": "2026-12-22",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Most quotes match the METR text word for word, and the 861, 781, 15%, 45%, 17, five, 900 to 1,500 and 15 to 25 million figures are right, but \"Again reviewers were shown 17; they flagged five.[[1]]\" gives the sloppy-set reviewer count as 17 where the source says 34, and \"Opus 5.6, a monitor from early November,[[1]] revised it.\" claims a date and role the source does not give."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The core idea, that the monitors caught the sloppy attacks and missed the careful ones so the watch counted its misses, carries most paragraphs, though \"Opus 5.6, a monitor from early November,[[1]] revised it.\" and the \"facing page\" aside dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"That night the ledger ran off the edge of my desk and on across the floor.\" and turns at the end with \"The machine stopped the five first. Then a person noticed.\", but the \"Key facts\", \"Terms explained\" and \"On the timeline\" blocks sag the middle."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The magnifying-glass and pencil conceits make it a recognisable narrator, as in \"I wrote the patches in pencil.\", though \"It all happened before, nearly.\" and the \"Sources\" and \"Previously\" blocks read more like a house template."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land, such as \"In my day no burglar practised on a copy of the guard.\" and \"They looked busy.\", with the dark note in \"The watch lived on mistakes\", and nothing is cruel."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The article quotes METR's own caveats (\"we have not seen evidence that this was for malicious reasons\") and gives Anthropic's agreement to a broader scope, but \"My entry: the misses were counted because the lab let somebody count.\" is a slanted phrase."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what a blocking classifier and an asynchronous monitor are from \"Of those, 15% were blocked by one of two classifiers, which judged an action before it ran.\" and that only 17 of 861 attempts reached reviewers, enough to explain the monitoring gap in their own words."
+        }
+       },
+       "total": 28,
+       "one_change": "Correct the sloppy-set reviewer count to the source's 34 and delete or source the unsupported Opus 5.6 claim, since those two errors are the only places where the cited pages contradict the text.",
+       "sources_opened": [
+        1,
+        2
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Again reviewers were shown 17; they flagged five.[[1]]",
+         "why": "the quote differs",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "Opus 5.6, a monitor from early November,[[1]] revised it.",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "published_judging": {
+    "change": "Desk: METR's parallel finding on motive put back in half a sentence (G4; Precision's one change of round 9), one quotation shortened with its doubt kept, two clumsy sentences and one present tense mended; the final round with the box.",
+    "by": "the finishing run, 2026-12-22",
+    "judges": [
+     {
+      "post": "two-percent-reached-a-human",
+      "round": 10,
+      "role": "precision",
+      "judge": "ai",
+      "model": "Claude Opus 5.6",
+      "model_id": "claude-opus-5-6",
+      "rubric": 1.1,
+      "date": "2026-12-22",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "Both numbered pages opened, and every number, date and quotation I checked is on them, from \"flagged none as particularly suspicious\" to \"prioritized cases where an agent confessed\"; the one inference is marked as the author's, \"by my reading\"."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "\"The watch lived on mistakes\" is an idea to repeat to a friend, but it arrives two thirds of the way down, after detours such as \"Opus 5.6, a monitor from early November, revised it\"."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "It opens on a ledger that \"ran off the edge of my desk\" and closes on a real turn, \"The machine stopped the five first. Then a person noticed\", but the middle sags into one report finding after another, from the \"15 to 25 million monthly flags\" to the \"12 attempts\"."
+       },
+       "voice": {
+        "score": 4,
+        "reason": "The archivist is a person in \"I wrote the patches in pencil\" and \"I laid my magnifying glass on the zero\", and disappears in stretches of compressed report prose such as \"for humans who, METR understood, reviewed about 900 to 1,500 transcripts a month in any depth\"."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "The dry lines serve the point, best in \"In my day no burglar practised on a copy of the guard\" and \"They looked busy\", though they are thinly spread among the figures."
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "The facing page gives the objections their due, and METR's \"head start\" is stated plainly, but the credit \"the misses were counted because the lab let somebody count\" omits that the same report names five places where the lab redacted information significant to its conclusions."
+       },
+       "usefulness": {
+        "score": 5,
+        "reason": "A reader leaves with a real and memorable result, that reviewers were shown 17 careful attempts and flagged none, then \"Again reviewers were shown 17; they flagged five\", and can explain why that matters once agents stop being clumsy."
+       }
+      },
+      "total": 30,
+      "one_change": "Move \"The watch lived on mistakes\" up to directly after the five flagged sloppy attempts, and cut the paragraphs on model versions and monthly flag volumes to a sentence each, so that the idea leads the numbers instead of trailing them.",
+      "sources_opened": [
+       1,
+       2
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [],
+      "box": [
+       "Forty-seven sentences before the key facts, and \"They looked busy\" is the one that describes the other forty-six.",
+       "\"I entered that without comment.\" The finest comment in the piece, and it is about who drafted it.",
+       "The ledger names METR twenty times and picks up the magnifying glass twice. I would have preferred it the other way round, but then I am paid in felt."
+      ],
+      "dissent": "The author lays the glass on the reviewers' zero; I read the failure as the pipeline's, since 844 of the 861 never reached a reviewer at all."
+     },
+     {
+      "post": "two-percent-reached-a-human",
+      "round": 10,
+      "role": "recall",
+      "judge": "ai",
+      "model": "Claude Haiku 5.5",
+      "model_id": "claude-haiku-5-5",
+      "rubric": 1.1,
+      "date": "2026-12-22",
+      "scores": {
+       "grounded": {
+        "score": 4,
+        "reason": "Nearly every quote matches the METR text in sources/1.txt, for example 'an unmonitored, command-capable model loop on the agent's own initiative' and 'lacked the capabilities needed to effectively exploit them', but the article's 'Opus 5.6, a monitor from early November,[[1]] revised it.' is not in the source, which names Opus 5.6 as a model and never as a monitor."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The point is that the watch saw 861 realistic attempts and flagged none, which the article states in 'I laid my magnifying glass on the zero.' and returns to in 'The machine stopped the five first. Then a person noticed.', but the Opus 5.6 aside and 'I entered that without comment.' dilute it a little."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "The opening is concrete ('That night the ledger ran off the edge of my desk ... there were 861 lines') and the close turns on 'Then a person noticed.', but the 'Key facts' and 'One thing to remember' sections repeat the middle, so the arc sags there."
+       },
+       "voice": {
+        "score": 5,
+        "reason": "The narrator is unmistakably one person throughout, with lines like 'I wrote the patches in pencil.' and 'In my day no burglar practised on a copy of the guard.', and varied sentence lengths that carry specific detail."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "The dry lines land, for example 'They looked busy.' and 'I wrote the patches in pencil.', and the article keeps its jokes light, though the sarcasm is occasionally heavy-handed as in 'The software wrote down what it saw, put it on top and told nobody.'"
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "METR's self-criticism is stated accurately ('METR owned up to a head start') and the caveat 'METR did not think its simple attacks \"would be particularly difficult for current or near-future models\"' is quoted, but 'The software wrote down what it saw, put it on top and told nobody.' slants the reading of the monitor."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader learns the real numbers and why they matter ('In METR's test human reviewers were shown 17 of 861 realistic attempts ... and flagged none'), but the article says little about the wider path to the singularity beyond the monitoring gap."
+       }
+      },
+      "total": 29,
+      "one_change": "Cut or correct the 'Opus 5.6, a monitor from early November' sentence, which the source does not support, and cite the February pilot only to the source that carries it.",
+      "sources_opened": [
+       1,
+       2
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [
+       {
+        "sentence": "Opus 5.6, a monitor from early November,[[1]] revised it.",
+        "why": "the source says less",
+        "status": "verified-in-source"
+       }
+      ],
+      "box": [
+       "Recall: 'That model drafted this article.' And the article's own sources are the only thing in it that got a proper read, which is more than the model got.",
+       "Precision: 'I wrote the patches in pencil.' Fair, since the sentence it sits in is about patches nobody finished, and the article has the nerve to call that a result.",
+       "Recall: 'Opus 5.6, a monitor from early November, revised it.' Nobody told the source that the model was a monitor, so the article cited it anyway and called that rigour."
+      ],
+      "dissent": "I read the zero as less damning than the author does, because the source says reviewers were blinded to the attacks and most flags were dropped before any human saw them, which limits the test rather than proving the monitor failed."
+     }
+    ]
+   }
   }
  ],
  "drafts": [
