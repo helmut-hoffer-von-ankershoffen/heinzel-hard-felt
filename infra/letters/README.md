@@ -73,13 +73,16 @@ Needs the signed-in `cf` CLI (`cf auth whoami`). The script uses only the Python
 ```sh
 python3 infra/letters/letters.py list                          # new letters, oldest first, full text
 python3 infra/letters/letters.py show <id>                     # one letter and its state
-python3 infra/letters/letters.py reply <id> reply.txt --author Token   # queue a reply (when replies are on)
+python3 infra/letters/letters.py reply <id> reply.txt --author Token --read <sha256>   # queue a reply (when replies are on)
 python3 infra/letters/letters.py ignore <id> spam              # no answer, with a reason
 python3 infra/letters/letters.py flag <id> legal threat        # for the owner, not answered
 python3 infra/letters/letters.py flagged                       # what waits for the owner
 python3 infra/letters/letters.py status                        # counts, and whether replies are on
 python3 infra/letters/letters.py export --out DIR              # every letter and its outcome, for the private archive
 ```
+
+From 25 December 2026 `reply` refuses a text without `--read`, the SHA-256 of the words that were checked for names that
+must not go out. The check is the team's own command, which then calls this script; nobody types the number.
 
 Replies are on when the send Worker `hard-felt-letters-send` is deployed **and** has the secret `RESEND_API_KEY`;
 both hold since 29 November 2026. Should either go, `status` shows `replies_enabled: false` with the reason, and
@@ -92,10 +95,12 @@ changed is updated and the rest stay untouched, and prints `{"out", "written", "
 letters no longer in the bucket are left alone. It refuses a `DIR` inside this repository (paths resolved, symlinks
 followed): the site repository is public, the archive belongs in the private media repository.
 
-The archive never holds a reader's address. `export` replaces every email address in every string of the record
-(`from_address`, `envelope_from`, `reply_to`, `from_name`, `subject`, `text`, the `auth` headers, `message_id`,
-`in_reply_to`, `references`, the reply) with `redacted:` and the first 12 hex digits of the SHA-256 of the lowercased
-address, so the same reader is recognisable across letters without being named. The blog's own
+The archive never holds a reader's address or name. `export` replaces every email address in every string of the record
+(`from_address`, `envelope_from`, `reply_to`, `from_name`, `subject`, `text`, `message_id`, `in_reply_to`,
+`references`, the reply) with a code made of the letter it was first seen in and its place there
+(`redacted:0a1b2c3d-1`), so the same reader is recognisable across letters without being named, and nobody can check a
+guess. The sender's display name, whole and in parts, becomes `[name]`; of the authentication result only pass or fail
+is kept. A name a reader writes of somebody else stays in the text. The blog's own
 `letters@hard-felt.com`, `letters@hard-felt.heinzel.team` and `hard-felt@heinzel.team` stay. There is no switch to turn it off. The bucket
 keeps each letter as received (the send Worker needs the address); `list` and `show` are unchanged. A redacted
 archive exports as `unchanged`. Test: `python3 infra/letters/test_letters.py`.
@@ -111,7 +116,7 @@ State, 29 November 2026: the send Worker is deployed with its secret and runs ev
 that day: a letter was stored, forwarded and archived, and its reply was delivered, threaded. Not yet verified: the
 DKIM result and the `Reply-To` header of the delivered mail; check both in the headers of the next reply.
 
-The key is a Resend API key with **Sending access** only, restricted to `heinzel.team`, named
+The key is a Resend API key with **Sending access** only, named
 `hard-felt-letters-send`. Only the owner sets or rotates it, from the macOS keychain, with the signed-in `cf` CLI:
 
 ```

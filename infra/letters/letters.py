@@ -16,7 +16,7 @@ Commands (output is JSON on stdout; errors are JSON on stderr with exit code 1):
   letters.py flagged                   letters set aside for the owner
   letters.py status                    counts per state, and whether replies are turned on
   letters.py export --out DIR          every letter with its outcome, one JSON file each, for a private archive,
-                                       with every reader's address replaced by a pseudonym
+                                       without any reader's address or name
 
 Replies are on only when the send Worker is deployed and has its secret RESEND_API_KEY.
 
@@ -34,6 +34,7 @@ import re
 import subprocess
 import sys
 import tempfile
+from collections.abc import Iterator
 from pathlib import Path
 
 BUCKET = "hard-felt-letters"
@@ -41,6 +42,7 @@ SEND_WORKER = "hard-felt-letters-send"
 SEND_SECRET = "RESEND_API_KEY"  # noqa: S105 - the secret's name, not its value
 REPO = Path(__file__).resolve().parents[2]  # the public site repository
 MAX_WORDS = 120
+READ_SINCE = dt.date(2026, 12, 25)  # from this day on a reply needs --read: the team's own check of its words comes first
 PAGE = 1000
 MARKERS = ("replied", "ignored", "flagged")
 ID_RE = re.compile(r"^(\d{4})(\d{2})(\d{2})T\d{6}Z-[0-9a-f]{8}$")
@@ -193,6 +195,12 @@ def cmd_reply(args: argparse.Namespace) -> object:
     if not text or words > MAX_WORDS:
         message = f"the reply has {words} words; it must have 1 to {MAX_WORDS}"
         raise LettersError(message)
+    if not args.read and dt.datetime.now(dt.UTC).date() >= READ_SINCE:
+        message = "the words of the reply were not checked: queue it with the team's own command, never directly"
+        raise LettersError(message)
+    if args.read and args.read != hashlib.sha256(text.encode()).hexdigest():
+        message = "the reply is not the text that was read; queue it again with the team's own command"
+        raise LettersError(message)
     if not AUTHOR_RE.match(args.author):
         message = f"not an author name: {args.author!r}"
         raise LettersError(message)
@@ -254,36 +262,79 @@ def outcome_of(state: str, marker: dict | None) -> dict:
     return outcome
 
 
-def pseudonym(address: str) -> str:
-    """A reader's address as `redacted:` and the first 12 hex digits of the SHA-256 of the lowercased address.
+def strings(value: object) -> Iterator[str]:
+    """Every string of a record, the sender's address first."""
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, list):
+        for item in value:
+            yield from strings(item)
+    elif isinstance(value, dict):
+        for key in sorted(value, key=lambda k: k != "from_address"):
+            yield from strings(value[key])
 
-    The same reader gets the same placeholder in every letter, so letters can be told apart by sender without the
-    archive saying who the sender is.
+
+def pseudonyms(records: list[tuple[str, dict]]) -> dict[str, str]:
+    """{address in small letters: its code}, for the letters given oldest first.
+
+    A code names the letter an address was first seen in and its place there (`redacted:0a1b2c3d-1`). So the same
+    reader is recognised across letters, and nobody can check a guess: until December 2026 the code was a hash of the
+    address, which whoever guesses the address can compute.
     """
-    return "redacted:" + hashlib.sha256(address.lower().encode()).hexdigest()[:12]
+    found: dict[str, str] = {}
+    for letter_id, record in records:
+        here = 0
+        for address in (m.group(0).lower() for text in strings(record) for m in EMAIL_RE.finditer(text)):
+            if address not in OWN and address not in found:
+                here += 1
+                found[address] = f"redacted:{letter_id[-8:]}-{here}"
+    return found
 
 
-def redact(value: object) -> object:
-    """Every email address in every string of a letter or outcome replaced by its pseudonym, except the blog's own.
+def name_re(name: str) -> re.Pattern[str] | None:
+    """The sender's display name as it stands in the letter: whole, and each part of it of three letters or more."""
+    whole = " ".join(EMAIL_RE.sub(" ", name).split()).strip(" ()<>\"',;")
+    parts = [part for part in re.findall(r"[^\W\d_][\w'’-]{2,}", whole)]
+    words = [w for w in dict.fromkeys([whole, *parts]) if len(w) > 2]  # noqa: PLR2004 - "Al" is in every text
+    if not words:
+        return None
+    return re.compile(r"(?<!\w)(?:" + "|".join(re.escape(w) for w in words) + r")(?!\w)")
+
+
+def redact(value: object, codes: dict[str, str], name: re.Pattern[str] | None = None) -> object:
+    """A record without any reader's address (its code instead, the blog's own addresses excepted) or the sender's name.
 
     Applied to the whole record, so no field is missed: from_address, envelope_from, reply_to, from_name, subject,
-    text, the auth headers, message_id, in_reply_to, references, the reply. An already redacted record comes back
-    the same.
+    text, message_id, in_reply_to, references, the reply.
     """
     if isinstance(value, str):
-        return EMAIL_RE.sub(lambda m: m.group(0) if m.group(0).lower() in OWN else pseudonym(m.group(0)), value)
+        text = EMAIL_RE.sub(lambda m: m.group(0) if m.group(0).lower() in OWN else codes[m.group(0).lower()], value)
+        return name.sub("[name]", text) if name else text
     if isinstance(value, list):
-        return [redact(v) for v in value]
+        return [redact(v, codes, name) for v in value]
     if isinstance(value, dict):
-        return {k: redact(v) for k, v in value.items()}
+        return {k: redact(v, codes, name) for k, v in value.items()}
     return value
+
+
+def archived(record: dict, codes: dict[str, str]) -> dict:
+    """A letter and its outcome as the archive holds them. The authentication header names the sender's domain,
+    which for many a reader is a name: only what it said (pass or fail) is kept."""
+    letter = dict(record["letter"])
+    name = name_re(str(letter.get("from_name") or ""))
+    if isinstance(letter.get("auth"), dict):
+        letter["auth"] = {k: v for k, v in letter["auth"].items() if k in {"spf", "dkim", "dmarc"}}
+    if letter.get("from_name"):
+        letter["from_name"] = "[name]"
+    return redact({"letter": letter, "outcome": record["outcome"]}, codes, name)
 
 
 def cmd_export(args: argparse.Namespace) -> object:
     """Write every letter and its outcome to DIR/<yyyy>/<mm>/<id>.json, rewriting only what changed.
 
-    The archive never holds a reader's address: every address in the record is replaced by its pseudonym (`redact`),
-    the blog's own two addresses excepted. The bucket keeps the letter as received; only the export is redacted.
+    The archive never holds a reader's address or name (`archived`), the blog's own addresses excepted. The bucket
+    keeps the letter as received; only the export is redacted. All letters are read before the first is written: the
+    codes of the addresses go by the oldest letter each was seen in.
 
     Raises:
         LettersError: when DIR lies inside this public repository.
@@ -294,12 +345,16 @@ def cmd_export(args: argparse.Namespace) -> object:
         raise LettersError(message)
     states = ids_by_state()
     written = unchanged = 0
+    records = []
     for letter_id in sorted(states["inbox"]):
         path = path_of(letter_id)
         state = next((s for s in MARKERS if letter_id in states[s]), "new")
         marker = get_json(f"{state}/{path}") if state != "new" else None
-        record = redact({"letter": get_json(f"inbox/{path}"), "outcome": outcome_of(state, marker)})
-        text = json.dumps(record, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+        records.append((letter_id, {"letter": get_json(f"inbox/{path}"), "outcome": outcome_of(state, marker)}))
+    codes = pseudonyms(records)
+    for letter_id, record in records:
+        path = path_of(letter_id)
+        text = json.dumps(archived(record, codes), ensure_ascii=False, indent=2, sort_keys=True) + "\n"
         target = out / path[:4] / path[5:7] / f"{letter_id}.json"
         with contextlib.suppress(FileNotFoundError):
             if target.read_text(encoding="utf-8") == text:
@@ -325,6 +380,7 @@ def main() -> int:
     reply.add_argument("id")
     reply.add_argument("file")
     reply.add_argument("--author", required=True, help="the Heinzel who signs the reply")
+    reply.add_argument("--read", default="", help="SHA-256 of the text whose words were checked before")
     reply.set_defaults(run=cmd_reply)
     for command, state in (("ignore", "ignored"), ("flag", "flagged")):
         marker = sub.add_parser(command)
