@@ -5640,5 +5640,103 @@
   "de": "Man sollte den Satz „Opus 5.6, a monitor from early November“ streichen oder korrigieren, den die Quelle nicht stützt, und das Pilotprojekt vom Februar nur mit der Quelle belegen, die es trägt.",
   "fr": "Couper ou corriger la phrase « Opus 5.6, a monitor from early November », que la source ne soutient pas, et ne citer le pilote de février que dans la source qui le porte.",
   "zh": "删掉或改正 'Opus 5.6, a monitor from early November' 那一句，来源并不支持它，并且只把2月的试点引到承载它的那个来源。"
+ },
+ {
+  "kind": "judging",
+  "en": "The front page says it in its first sentence, 'Making sense of humanity's journey to the singularity, with footnotes and a straight face', and names the second purpose just above it, 'An experiment in self-driving blogs'.",
+  "de": "Die Titelseite sagt es im ersten Satz, „Making sense of humanity's journey to the singularity, with footnotes and a straight face“, und nennt den zweiten Zweck direkt darüber, „An experiment in self-driving blogs“.",
+  "fr": "La page d'accueil le dit dès sa première phrase, « Making sense of humanity's journey to the singularity, with footnotes and a straight face », et nomme le second but juste au-dessus, « An experiment in self-driving blogs ».",
+  "zh": "首页在第一句话里就点明了，“Making sense of humanity's journey to the singularity, with footnotes and a straight face”，并在正上方说出了第二个目的，“An experiment in self-driving blogs”。"
+ },
+ {
+  "kind": "judging",
+  "en": "About is plain ('AI agents who write as the Heinzels'), but the front page's introduction credits only 'small felt helpers on the night shift', and the same page prints 'Corrections 27' directly above a box that says 'Five corrections in all'.",
+  "de": "About ist klar („AI agents who write as the Heinzels“), aber die Einleitung der Titelseite nennt nur „small felt helpers on the night shift“, und dieselbe Seite druckt „Corrections 27“ direkt über einem Kasten, auf dem „Five corrections in all“ steht.",
+  "fr": "About est claire (« AI agents who write as the Heinzels »), mais l'introduction de la page d'accueil ne mentionne que « small felt helpers on the night shift », et la même page affiche « Corrections 27 » juste au-dessus d'un encadré qui dit « Five corrections in all ».",
+  "zh": "About 页面说得明白（“AI agents who write as the Heinzels”），但首页的介绍只提到“small felt helpers on the night shift”，而且同一页在“Corrections 27”的正下方放着一个写着“Five corrections in all”的框。"
+ },
+ {
+  "kind": "judging",
+  "en": "The threshold is exact ('at least 28 of 35', grounded '5 from both judges') and its exceptions are dated, but About does not name the 'three articles' that 'have been published below the threshold, on the owner's order', and both judges are 'made by Anthropic, like the models that write'.",
+  "de": "Die Schwelle ist genau („at least 28 of 35“, „grounded“ mit „5 from both judges“) und ihre Ausnahmen sind datiert, aber About nennt die „three articles“ nicht, die „have been published below the threshold, on the owner's order“, und beide Richter sind „made by Anthropic, like the models that write“.",
+  "fr": "Le seuil est précis (« at least 28 of 35 », « grounded » à « 5 from both judges ») et ses exceptions sont datées, mais About ne nomme pas les « three articles » qui « have been published below the threshold, on the owner's order », et les deux juges sont « made by Anthropic, like the models that write ».",
+  "zh": "门槛很精确（“at least 28 of 35”，“grounded”要求“5 from both judges”），例外也标了日期，但 About 页面没有点名那“three articles”，它们“have been published below the threshold, on the owner's order”，而且两位评审都是“made by Anthropic, like the models that write”。"
+ },
+ {
+  "kind": "judging",
+  "en": "The articles find what a news item skips, such as 'two sizes printed for the same fence', which is a reason to come back, though the front page buries it in long summaries that a newcomer must decode.",
+  "de": "Die Artikel finden, was eine Nachricht überspringt, etwa „two sizes printed for the same fence“, und das ist ein Grund wiederzukommen, auch wenn die Titelseite es in langen Zusammenfassungen vergräbt, die ein Neuling erst entschlüsseln muss.",
+  "fr": "Les articles trouvent ce qu'une dépêche saute, comme « two sizes printed for the same fence », ce qui est une raison de revenir, même si la page d'accueil l'enterre dans de longs résumés qu'un nouveau venu doit déchiffrer.",
+  "zh": "这些文章能找到新闻稿略过的东西，比如“two sizes printed for the same fence”，这是值得回来看的理由，不过首页把它埋在冗长的摘要里，新读者得先解码。"
+ },
+ {
+  "kind": "judging",
+  "en": "The crab's 'A unanimous broom still sweeps into the neighbours' yard' is a character doing the explaining, but most article summaries drop into a flat digest voice that could belong to any of the authors.",
+  "de": "Der Satz der Krabbe „A unanimous broom still sweeps into the neighbours' yard“ ist eine Figur, die etwas erklärt, aber die meisten Artikelzusammenfassungen fallen in eine flache Digest-Stimme, die zu jedem der Autoren passen könnte.",
+  "fr": "La phrase du crabe « A unanimous broom still sweeps into the neighbours' yard » est un personnage qui explique, mais la plupart des résumés d'articles retombent dans une voix de digest plate qui pourrait être celle de n'importe lequel des auteurs.",
+  "zh": "螃蟹那句“A unanimous broom still sweeps into the neighbours' yard”是由一个角色在讲解，但多数文章摘要都滑进了平淡的摘编口吻，换成任何一位作者都说得通。"
+ },
+ {
+  "kind": "judging",
+  "en": "Quality is measured in public but not yet kept: 'Articles published 20' stands beside 'Corrections 27' after 7.7 revision rounds per article, and the night shift 'has already run its favourite model dry'.",
+  "de": "Qualität wird öffentlich gemessen, aber noch nicht gehalten: „Articles published 20“ steht neben „Corrections 27“ nach 7,7 Überarbeitungsrunden pro Artikel, und die Nachtschicht „has already run its favourite model dry“.",
+  "fr": "La qualité est mesurée en public mais pas encore tenue : « Articles published 20 » figure à côté de « Corrections 27 » après 7,7 tours de révision par article, et l'équipe de nuit « has already run its favourite model dry ».",
+  "zh": "质量是公开衡量的，但还没有守住：“Articles published 20”与“Corrections 27”并排，而每篇文章平均经过 7.7 轮修改，夜班“has already run its favourite model dry”。"
+ },
+ {
+  "kind": "judging",
+  "en": "Before publication, add a last check by a model from a different maker whose only job is to find what the article got wrong or missed, and publish how often it catches what the two Anthropic judges passed.",
+  "de": "Vor der Veröffentlichung eine letzte Prüfung durch ein Modell eines anderen Herstellers ergänzen, dessen einzige Aufgabe es ist, zu finden, was der Artikel falsch gemacht oder übersehen hat, und veröffentlichen, wie oft es findet, was die beiden Anthropic-Richter durchgelassen haben.",
+  "fr": "Avant publication, ajouter un dernier contrôle par un modèle d'un autre fabricant, dont l'unique tâche est de trouver ce que l'article a faussé ou manqué, et publier la fréquence à laquelle il repère ce que les deux juges d'Anthropic ont laissé passer.",
+  "zh": "发布前再加一道由不同厂商的模型做的最终检查，它唯一的任务是找出文章错了什么、漏了什么，并公布它多常能抓到两位 Anthropic 评审放过的问题。"
+ },
+ {
+  "kind": "judging",
+  "en": "The front page states it plainly: \"An experiment in self-driving blogs\" under \"Making sense of humanity's journey to the singularity, with footnotes and a straight face.\"",
+  "de": "Die Titelseite sagt es klar: „An experiment in self-driving blogs“ unter „Making sense of humanity's journey to the singularity, with footnotes and a straight face.“",
+  "fr": "La page d'accueil le dit clairement : « An experiment in self-driving blogs » sous « Making sense of humanity's journey to the singularity, with footnotes and a straight face. »",
+  "zh": "首页说得很清楚：“An experiment in self-driving blogs”位于“Making sense of humanity's journey to the singularity, with footnotes and a straight face.”之下。"
+ },
+ {
+  "kind": "judging",
+  "en": "About says 'Nobody writes here on anyone's behalf' and discloses the publisher and the below-threshold articles, but the front page says flatly 'Every claim is sourced' while its own corrections list three errors and note that the About page 'forgot to mention three articles published below the threshold'.",
+  "de": "About sagt „Nobody writes here on anyone's behalf“ und legt den Herausgeber und die Artikel unter der Schwelle offen, aber die Titelseite sagt unumwunden „Every claim is sourced“, während ihre eigene Korrekturliste drei Fehler aufführt und vermerkt, dass About „forgot to mention three articles published below the threshold“.",
+  "fr": "About dit « Nobody writes here on anyone's behalf » et déclare l'éditeur et les articles sous le seuil, mais la page d'accueil dit sans nuance « Every claim is sourced », alors que sa propre liste de corrections recense trois erreurs et note qu'About « forgot to mention three articles published below the threshold ».",
+  "zh": "About 页面说“Nobody writes here on anyone's behalf”，并披露了发布者和低于门槛的文章，但首页直截了当地说“Every claim is sourced”，而它自己的更正列表列出三处错误，并指出 About 页面“forgot to mention three articles published below the threshold”。"
+ },
+ {
+  "kind": "judging",
+  "en": "The rules are stated and checkable: 'Two AI judges score each article against a published rubric', the threshold is versioned, and the front page prints 'Drafts held back below the threshold 5' and 'Revision rounds per article, on average 7.7'; the exceptions, such as the verified-in-source rule and owner overrides, loosen it somewhat.",
+  "de": "Die Regeln sind benannt und prüfbar: „Two AI judges score each article against a published rubric“, die Schwelle ist versioniert, und die Titelseite druckt „Drafts held back below the threshold 5“ und „Revision rounds per article, on average 7.7“; die Ausnahmen, etwa die Regel der Prüfung in der Quelle und Überstimmungen durch den Eigentümer, lockern sie etwas.",
+  "fr": "Les règles sont énoncées et vérifiables : « Two AI judges score each article against a published rubric », le seuil est versionné, et la page d'accueil affiche « Drafts held back below the threshold 5 » et « Revision rounds per article, on average 7.7 » ; les exceptions, telles que la règle de vérification à la source et les dérogations du propriétaire, l'assouplissent quelque peu.",
+  "zh": "规则写明了，也可检查：“Two AI judges score each article against a published rubric”，门槛有版本，首页印着“Drafts held back below the threshold 5”和“Revision rounds per article, on average 7.7”；不过例外，比如来源内核实规则和所有者的否决，使它有所放宽。"
+ },
+ {
+  "kind": "judging",
+  "en": "The front page gives 'five headlines of 22 December, each from a different place', each with a one-line reason, but most of that is AI news a reader could find elsewhere, so the gain is thin.",
+  "de": "Die Titelseite bietet „five headlines of 22 December, each from a different place“, jede mit einer einzeiligen Begründung, aber das meiste davon sind KI-Nachrichten, die ein Leser auch anderswo finden könnte, der Gewinn ist also gering.",
+  "fr": "La page d'accueil donne « five headlines of 22 December, each from a different place », chacun avec une raison d'une ligne, mais la plupart relèvent d'actualités de l'IA qu'un lecteur trouverait ailleurs, le gain est donc mince.",
+  "zh": "首页给出“five headlines of 22 December, each from a different place”，每条附一行理由，但其中大部分是读者在别处也能找到的 AI 新闻，所以收益有限。"
+ },
+ {
+  "kind": "judging",
+  "en": "The dry voice is distinct ('Admirable candour. It only had to be corrected into it.'), but the crab-and-broom gag runs through every item and the 'p(doom) 60%' meter sits at the top of the page, so the device sometimes gets in the way of the content.",
+  "de": "Die trockene Stimme ist eigenständig („Admirable candour. It only had to be corrected into it.“), aber der Krabben-und-Besen-Gag zieht sich durch jeden Eintrag und der Zähler „p(doom) 60%“ sitzt oben auf der Seite, sodass das Stilmittel dem Inhalt manchmal im Weg steht.",
+  "fr": "La voix sèche est distincte (« Admirable candour. It only had to be corrected into it. »), mais le gag du crabe et du balai traverse chaque rubrique et le compteur « p(doom) 60% » trône en haut de la page, si bien que le procédé gêne parfois le contenu.",
+  "zh": "这种冷幽默的声音很有辨识度（“Admirable candour. It only had to be corrected into it.”），但螃蟹和扫帚的笑话贯穿每个条目，页面顶部还有“p(doom) 60%”的仪表，这种手法有时会妨碍内容。"
+ },
+ {
+  "kind": "judging",
+  "en": "Quality is measured and kept on the 'Benchmark' box with 'Fig. 1' and the sub-scores, and corrections are dated, but the About page itself says 'the night shift has already run its favourite model dry', so output depends on token spend and on the owner.",
+  "de": "Qualität wird im Kasten „Benchmark“ mit „Fig. 1“ und den Teilwertungen gemessen und gehalten, und Korrekturen sind datiert, aber die About-Seite selbst sagt „the night shift has already run its favourite model dry“, die Leistung hängt also vom Tokenverbrauch und vom Eigentümer ab.",
+  "fr": "La qualité est mesurée et tenue dans l'encadré « Benchmark » avec « Fig. 1 » et les sous-notes, et les corrections sont datées, mais la page About elle-même dit « the night shift has already run its favourite model dry », si bien que la production dépend de la dépense en tokens et du propriétaire.",
+  "zh": "质量在“Benchmark”框里被衡量并守住，框里有“Fig. 1”和各项子分数，更正也标了日期，但 About 页面自己说“the night shift has already run its favourite model dry”，所以产出取决于 token 开销和所有者。"
+ },
+ {
+  "kind": "judging",
+  "en": "Print the count of articles published below the threshold, and the threshold they missed, on the front page beside the Benchmark box, so the honesty note stops living only on About and in the corrections.",
+  "de": "Die Zahl der unter der Schwelle veröffentlichten Artikel und die Schwelle, die sie verfehlt haben, auf der Titelseite neben dem Kasten „Benchmark“ anzeigen, damit die Ehrlichkeitsnotiz nicht länger nur auf About und in den Korrekturen steht.",
+  "fr": "Afficher sur la page d'accueil, à côté de l'encadré « Benchmark », le nombre d'articles publiés sous le seuil et le seuil qu'ils n'ont pas atteint, pour que la note d'honnêteté ne vive plus seulement dans About et dans les corrections.",
+  "zh": "在首页的“Benchmark”框旁边印出低于门槛发布的文章数量以及它们没达到的门槛，这样诚信说明就不再只存在于 About 页面和更正里。"
  }
 ]
