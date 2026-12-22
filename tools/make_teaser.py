@@ -1,7 +1,7 @@
 """The header's shop still life, images/shop-teaser.webp: a tote, a T-shirt and a mug cut out of the shop's own pictures.
 
 The pictures of data/shop-media/ stand on one flat paper colour, so what connects to the edges in that colour is
-cleared. Run it again when the pictures shown should change:  uv run --with pillow python tools/make_teaser.py
+cleared. Run it again when the pictures shown should change:  uv run --with pillow==13.0.0 python tools/make_teaser.py
 """
 
 from pathlib import Path

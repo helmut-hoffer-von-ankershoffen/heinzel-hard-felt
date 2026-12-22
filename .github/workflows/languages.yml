@@ -31,7 +31,7 @@ jobs:
           persist-credentials: false
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
       - name: Build
-        run: uv run --with markdown python build.py
+        run: uv run --exclude-newer 2026-12-22 --with markdown==3.11.4 python build.py # one version, as the runs that built it
       - name: The built files are committed
         run: |
           git diff --exit-code

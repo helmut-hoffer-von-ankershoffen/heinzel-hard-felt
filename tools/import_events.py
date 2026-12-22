@@ -1,6 +1,6 @@
 """Import the team's researched events into the timeline: a directory of event files in, data/timeline.yaml out.
 
-Run: uv run --with pyyaml python tools/import_events.py <directory of event files>
+Run: uv run --with pyyaml==6.0.5 python tools/import_events.py <directory of event files>
 
 Each event file is Markdown with YAML frontmatter (title, date, tags, and a list of facts, each with its date and
 the source that was opened) and a body that opens with "# Title" and a paragraph on what happened. Only what may be

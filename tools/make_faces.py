@@ -1,6 +1,6 @@
 """The Heinzels' faces for the shop's small round pictures, cut close from their portraits.
 
-Run from the repository's root: `uv run --with pillow python tools/make_faces.py`; writes images/faces/<who>.jpg.
+Run from the repository's root: `uv run --with pillow==13.0.0 python tools/make_faces.py`; writes images/faces/<who>.jpg.
 """
 
 from pathlib import Path

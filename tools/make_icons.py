@@ -1,6 +1,6 @@
 """Make every icon of the site from its two masters; run after changing either.
 
-Run: uv run --with pillow python tools/make_icons.py   (needs rsvg-convert, e.g. `brew install librsvg`)
+Run: uv run --with pillow==13.0.0 python tools/make_icons.py   (needs rsvg-convert, e.g. `brew install librsvg`)
 
 Two masters, the same H in two weights, each the H as one path (`id="mark"`) on a paper tile (`id="tile"`):
 

@@ -86,8 +86,8 @@ The file is written by the private repository's renderer: `hm series site <this 
 language's cards and films and writes their `i18n` blocks from its translations.
 
 ```
-uv run --with markdown python build.py                                                  # with data/series.json
-uv run --with markdown python series.py --data tools/fixtures/series/series.json --drafts   # local preview only
+uv run --with markdown==3.11.4 python build.py                                                  # with data/series.json
+uv run --with markdown==3.11.4 python series.py --data tools/fixtures/series/series.json --drafts   # local preview only
 python3 -m unittest tools/test_series.py
 ```
 

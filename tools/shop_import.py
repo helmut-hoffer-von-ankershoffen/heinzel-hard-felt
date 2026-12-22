@@ -1,6 +1,6 @@
 """Bring the site's shop in line with the team's product list: data/shop.json and data/shop-media/.
 
-    uv run --with pyyaml --with pillow python tools/shop_import.py <products.yaml>
+    uv run --with pyyaml==6.0.5 --with pillow==13.0.0 python tools/shop_import.py <products.yaml>
 
 Beside the list lies `delivery.yaml` (VAT and shipping per country). While the shop is open, the public Storefront
 token is read from the Keychain item `hard-felt-fourthwall-storefront` if the owner saved one; it is made to be in a

@@ -1,6 +1,6 @@
 """The shop, built switched on from invented data, and its basket run in a browser.
 
-    uv run --with markdown --with pyyaml --with pillow --with playwright==1.65.2 python tools/test_shop.py
+    uv run --with markdown==3.11.4 --with pyyaml==6.0.5 --with pillow==13.0.0 --with playwright==1.65.2 python tools/test_shop.py
 
 Works on a copy of the tree, so nothing of the fixtures reaches this repository's pages. Fourthwall is stood in for:
 no request leaves the machine. `--keep DIR` leaves the built copy in DIR.

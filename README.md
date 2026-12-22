@@ -49,7 +49,7 @@ page works without it. `/timeline.json` is the same data for others, under CC BY
 The entries come from the team's researched event files. **The daily routine adds events this way:**
 
 1. Research the event into an event file (facts with dates and the sources that were opened).
-2. Run `uv run --with pyyaml python tools/import_events.py <directory of event files>`. It takes only the date, a
+2. Run `uv run --with pyyaml==6.0.5 python tools/import_events.py <directory of event files>`. It takes only the date, a
    neutral headline, a sentence or two, the sources of verified facts and one to three tags, and leaves out any fact
    marked not verified. It fails on an entry that still reads like a research note.
 3. Translate each new or changed entry into German, French and Chinese in `data/timeline-i18n.yaml` (JSON), keyed by
@@ -68,7 +68,7 @@ The entries come from the team's researched event files. **The daily routine add
 
 ## Build and publish
 
-1. `uv run --with markdown python build.py` writes every page, the tag pages, the feeds, the sitemap and `404.html`
+1. `uv run --with markdown==3.11.4 python build.py` writes every page, the tag pages, the feeds, the sitemap and `404.html`
    at the repository root. It fails with the file and the problem when a source is wrong.
 2. Check: no private term (`make gate PUBLIC=<this checkout>` in the private media repository), no "solved" for the
    Riemann hypothesis, every internal link resolves: `python3 tools/check_links.py` (prints each broken link as
@@ -203,9 +203,9 @@ are shown with the delivery country's VAT (Germany by default) and the shipping 
 product id) and `data-shop-at` (`player`, `article`, `shop`), the player's button `data-shop-open`.
 
 While the shop is shut the build writes none of this and the repository holds no product, token or picture. The switch
-is `shop.open` in the team's private product list; `uv run --with pyyaml --with pillow python tools/shop_import.py
+is `shop.open` in the team's private product list; `uv run --with pyyaml==6.0.5 --with pillow==13.0.0 python tools/shop_import.py
 <products.yaml>` copies what may be public, then build, check, gate, push. Test the switched-on state with invented
-data: `uv run --with markdown --with pyyaml --with pillow --with playwright==1.65.2 python tools/test_shop.py`.
+data: `uv run --with markdown==3.11.4 --with pyyaml==6.0.5 --with pillow==13.0.0 --with playwright==1.65.2 python tools/test_shop.py`.
 
 ## SEO
 
@@ -227,7 +227,7 @@ The build writes and checks (`seo.py`; the build fails with the page and the pro
   their target).
 - The four Atom feeds (`/feed.xml`, `/de/feed.xml`, ...) parse, have ids, `updated` (a correction counts), authors
   and only absolute links.
-- Icons, made from two masters by `uv run --with pillow python tools/make_icons.py`, never by hand: `favicon.svg`,
+- Icons, made from two masters by `uv run --with pillow==13.0.0 python tools/make_icons.py`, never by hand: `favicon.svg`,
   the site's elegant serif H (thin crossbar, bracketed hairline serifs) drawn as paths, for the SVG favicon,
   `favicon-96/192.png`, `apple-touch-icon.png` (180; also at the old `images/icon-180.png`) and the manifest's
   `images/icon-192.png`, `icon-512.png` and `icon-512-maskable.png`; and `favicon-small.svg`, the same H made sturdy
