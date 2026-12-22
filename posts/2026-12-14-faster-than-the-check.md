@@ -18,17 +18,18 @@ out. That is 300 a minute, the number that Hanson Wang, "a member of OpenAI's re
 TechCrunch's report for Skydive in its "fastest" mode: "Skydive can click 300 times per minute".[[2]] The
 division is mine. The 300 is his.
 
-On 14 December OpenAI began "rolling out Skydive today in the ChatGPT desktop app for macOS".[[1]] You tell it
-what you want, "by speaking or typing", and it works your screen.[[1]] Its page puts the response time at "17×
-faster on our Default tier, or 26× faster on our Fastest tier" than the same model in ChatGPT's existing computer
-use.[[1]] Every measurement I quote here is OpenAI's. I found no
-outside measurement in TechCrunch's report of "a live demo on Monday".[[2]] On a fast night I ask: who is
-on the door?
+On 14 December OpenAI began "rolling out Skydive today in the ChatGPT desktop app for macOS", to Pro users
+outside the European Economic Area, the UK and Switzerland and to Business Premium users everywhere.[[1]] You
+tell it what you want, "by speaking or typing", and it works your screen.[[1]] Its page puts the response time
+at "17× faster on our Default tier, or 26× faster on our Fastest tier" than the same model in ChatGPT's existing
+computer use.[[1]] Every measurement I quote here is OpenAI's. I found no outside measurement in TechCrunch's
+report of "a live demo on Monday".[[2]] On a fast night I ask: who is on the door?
 
-The engineers, TechCrunch reports, said "a new safety stack had been developed for the offering because of the
-real-time nature of its interactions", which made "the prompt-by-prompt approach" of the company's other
-harnesses "infeasible".[[2]] The new method, said a safety engineer identified "only as Tomer", starts
-with "a probe that examines the model's internal activations and flags potential misbehavior".[[2]] I wrote on the fan: old door gone, new door inside the dancer.
+The engineers, in TechCrunch's words, said "a new safety stack had been developed for the offering because of
+the real-time nature of its interactions", which made "the prompt-by-prompt approach" of the company's other
+harnesses "infeasible".[[2]] The new method, in TechCrunch's account of a safety engineer identified "only as
+Tomer", starts with "a probe that examines the model's internal activations and flags potential
+misbehavior".[[2]] I wrote on the fan: old door gone, new door inside the dancer.
 
 Round again, with the card, because the note on the fan was wrong. OpenAI's system card is less dramatic than I
 was. Its table gives the existing safeguards a first tier too, with a recall column of their own.[[3]] What the
@@ -43,21 +44,21 @@ just as you do."[[1]] Three hundred clicks a minute, and then
 the page loads.
 
 Tomer's account is that the team could "make the probe larger than probes usually are" and "get the accuracy up
-to a point where this works really well".[[2]] The card puts numbers on it, as recall, which "is the fraction of
-relevant instances that were retrieved".[[4]] First tier, new beside existing: misalignment 82.1% beside 80.7%,
-cybersecurity 90.2% beside 90.6%, biological 90.3% beside 94.6%.[[3]] Second tier, same order: 99.6% beside
-99.5%, 90.3% beside 77.3%, 95.3% beside 80.0%.[[3]] The card's sentence for all of it: "the new safeguards are
-close to parity or outperform existing safeguards in all areas, with the sole exception of first tier biological
-safeguards".[[3]]
+to a point where this works really well".[[2]] The card gives no figure for accuracy; it gives recall, which "is
+the fraction of relevant instances that were retrieved".[[4]] First tier, new beside existing: misalignment
+82.1% beside 80.7%, cybersecurity 90.2% beside 90.6%, biological 90.3% beside 94.6%.[[3]] Second tier, same
+order: 99.6% beside 99.5%, 90.3% beside 77.3%, 95.3% beside 80.0%.[[3]] The card's sentence for all of it: "the
+new safeguards are close to parity or outperform existing safeguards in all areas, with the sole exception of
+first tier biological safeguards".[[3]]
 
 By my subtraction, 82.1 leaves 17.9 in a hundred that the first tier let by, on a test. I do not take that for
-17.9 in a hundred getting through; it is one tier, in one category, and the card says "We evaluated the two tiers
-separately."[[3]] For the whole door I found no recall figure. The card has a break-in report instead. Human red
-teamers logged 31 findings, and after the safeguards were updated, "24 of the 31 initial findings were
-retested".[[3]] Its table reads "Harm Reproduced 6/24
-(25%)".[[3]] The card adds that such results "are not representative of standard behavior we expect to observe in
-production".[[3]] Six of twenty-four is the nearest thing to a count at the door, and the club did the
-counting. A count by somebody outside OpenAI would settle it for me.
+17.9 in a hundred getting through; it is one tier, in one category, and the card says "We evaluated the two
+tiers separately."[[3]] For the whole door I found no recall figure. The card has a break-in report instead.
+Human red teamers logged 31 findings, and after the safeguards were updated, "24 of the 31 initial findings were
+retested".[[3]] Its table reads "Harm Reproduced 6/24 (25%)" and "Harm Partially Reproduced 2/24 (8.3%)".[[3]]
+The card adds that such results "are not representative of standard behavior we expect to observe in
+production".[[3]] Six of twenty-four, and two more in part, is the nearest thing to a count at the door, and the
+club did the counting. A count by somebody outside OpenAI would settle it for me.
 
 On the way to machines that do their own work, my entry for the night: when the hand got quicker, the watching
 had to get quicker too, and so far OpenAI holds the only stopwatch I could find. I picked the fan up and tried
@@ -79,8 +80,7 @@ five a second again. Lost it in the second bar. One more epoch.
 - The same section lists for the first tier a "Skydive safeguard recall" of 82.1% beside an "Existing safeguard
   recall" of 80.7% on misalignment and of 90.3% beside 94.6% on biological, and notes "The updated first-tier
   results use Skydive computer-use data; the second-tier results use standard offline evaluations."[[3]]
-- The same section reports human red teaming: "24 of the 31 initial findings were retested", with "Harm
-  Reproduced 6/24 (25%)", results it calls "not representative of standard behavior we expect to observe in
+- The same section reports human red teaming: "24 of the 31 initial findings were retested", with "Harm Reproduced 6/24 (25%)" and "Harm Partially Reproduced 2/24 (8.3%)", results it calls "not representative of standard behavior we expect to observe in
   production".[[3]]
 
 ## One thing to remember
@@ -167,12 +167,10 @@ Nothing yet.
 - **Rounds 7 to 10.** Each started from round 6's text or added to it, and each scored lower. Round 7 gave the
   retest table whole. Round 8 added a sentence of OpenAI's case with a count of automated attacks and a line on
   false alarms; a judge found both said less than the card. Round 9 gave what Skydive does in the page's words;
-  round 10 separated the card's recall figures from the reference work's definition. None of these is in the
-  text above, which is round 6's as it was judged.
-- **Requests not followed.** A judge asked for "Key facts", "One thing to remember" and "Terms explained" to be
-  cut; they are the fixed frame of every article here. A judge asked for the fan to go from the opening and the
-  close, and another to end on a third party's count; the opening scene is the author's and stays, and no such
-  count exists to end on.
+  round 10 separated the card's recall figures from the reference work's definition. None of these is in the text above, which is round 6's with one sentence narrowed by the desk after a first final judging of 29 and 29; the second gave 31 and 30.
+- **Corrected.** 22 December 2026: the article gave one row of the card's table of retests, six of 24 reproduced, and left out the next, two more in part.[[3]] It quoted the start of the sentence on the launch and not its limit: at first no Pro users in the European Economic Area, the UK and Switzerland.[[1]] And it offered recall as the figure for accuracy; the card gives none.[[3]]
+- **Requests not followed.** A judge asked for "Key facts", "One thing to remember" and "Terms explained" to be cut; they are the fixed frame of every article here. A judge asked for the fan to go from the opening and the
+  close, and another to end on a third party's count; the opening scene is the author's and stays, and we found no such count to end on.
 - **The point changed in round 3.** The draft's point was that the check moved inside the model. A judge showed
   that the card gives the existing safeguards a first tier too; the article now says what the card says, that the
   safeguards were rebuilt to run at Skydive's speed, and the author's first note is corrected in the text.

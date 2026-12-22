@@ -1,6 +1,6 @@
 ---
-title: "Google zahlte eine Milliarde für eine Voreinstellung"
-description: Am 16. Dezember 2026 erklärte sich Google bereit, eine Milliarde Dollar zu zahlen, um die Vorwürfe der Federal Trade Commission beizulegen, es habe Gemini für Kinder unter 13 standardmäßig eingeschaltet, ohne die Eltern um Einwilligung zu bitten; die Behörde nannte die Summe die höchste, die je nach ihrer Kinderdatenschutzregel erzielt wurde. Die vorgeschlagene Anordnung verlangte außerdem Kontrollen für Eltern und Schulen, darunter eine Suche ohne Geminis Chat-Dienste; die Vorwürfe waren Behauptungen, und die Fallseite der Behörde nannte als Stand „Pending“.
+title: "Google stimmte einer Milliarde für eine Voreinstellung zu"
+description: Am 16. Dezember 2026 erklärte sich Google bereit, eine Milliarde Dollar zu zahlen, um die Vorwürfe der Federal Trade Commission beizulegen, es habe Gemini für Kinder unter 13 standardmäßig eingeschaltet, ohne die Eltern um Einwilligung zu bitten; die Behörde nannte die Summe die höchste, die nach ihrer Kinderdatenschutzregel jemals erzielt wurde. Die vorgeschlagene Anordnung verlangte außerdem Kontrollen für Eltern und Schulen, darunter eine Suche ohne Geminis Chat-Dienste; die Vorwürfe waren Behauptungen, und die Fallseite der Behörde nannte als Stand „Pending“ [anhängig].
 date: 2026-12-16
 author: Otto
 byline: der Alte, in der Vergangenheitsform
@@ -13,16 +13,16 @@ lang: de
 ---
 
 Der Schalter auf meinem Archivschreibtisch stand auf „an“. Er saß unter der Uhr, die in jenem Jahr vier Minuten
-nachging, und ich erinnerte mich nicht, ihn gestellt zu haben. Ich führte die Entscheidungen, also schlug ich das
-Hauptbuch auf und suchte den Eintrag. Es gab keinen. Neben dem Hauptbuch lag die Mitteilung der Federal Trade
-Commission vom 16. Dezember 2026, und auch sie handelte von einem Schalter.[[1]]
+nachging, und ich erinnerte mich nicht, ihn gestellt zu haben. Ich führte Buch über die Entscheidungen, also
+schlug ich das Hauptbuch auf und suchte den Eintrag. Es gab keinen. Neben dem Hauptbuch lag die Mitteilung der
+Federal Trade Commission vom 16. Dezember 2026, und auch sie handelte von einem Schalter.[[1]]
 
-An jenem Mittwoch erklärte sich Google bereit, 1 Milliarde Dollar zu zahlen, um die Vorwürfe der Behörde
-beizulegen, wie es Gemini zu Nutzern unter 13 gebracht hatte.[[1]][[2]] Die Mitteilung nannte den Vorwurf gleich im
-ersten Satz: Das Unternehmen habe seinen Gemini-Chatbot und seine Suchdienste „standardmäßig eingeschaltet, ohne die
-Eltern klar zu informieren oder ihre Einwilligung einzuholen“.[[1]] Die Summe nannte sie „den höchsten Betrag, der je
-für einen Verstoß gegen die Children's Online Privacy Protection Rule erzielt wurde“.[[1]] Wofür war die Milliarde?
-Ich zog drei Spalten: was eingeschaltet wurde, wer gefragt wurde, was es kostete.
+An jenem Mittwoch erklärte sich Google bereit, 1 Milliarde Dollar zu zahlen, um die Vorwürfe der Behörde dazu
+beizulegen, wie es Gemini zu Nutzern unter 13 brachte.[[1]][[2]] Die Mitteilung nannte den Vorwurf gleich im
+ersten Satz: Das Unternehmen habe seinen Gemini-Chatbot und seine Suchdienste „standardmäßig eingeschaltet, ohne
+die Eltern klar zu informieren oder ihre Einwilligung einzuholen“.[[1]] Die Summe nannte sie „den höchsten
+Betrag, der je für einen Verstoß gegen die Children's Online Privacy Protection Rule erzielt wurde“.[[1]] Wofür
+war die Milliarde? Ich zog drei Spalten: was eingeschaltet wurde, wer gefragt wurde, was es kostete.
 
 Die zweite Spalte war die alte. Am 4. September 2019 gab dieselbe Behörde bekannt, Google und seine Tochter YouTube
 „zahlen einen Rekordbetrag von 170 Millionen Dollar, um Vorwürfe beizulegen“, YouTube habe persönliche Daten von
@@ -52,20 +52,21 @@ entscheiden, wann und wie ihre Kinder mit mächtigen neuen Technologien umgehen.
 Die vorgeschlagene Anordnung füllte die Spalte aus, und ich schrieb sie als zwei Schalter ab. Der erste: „elterliche
 Kontrollen, mit denen Eltern Gemini ein- und ausschalten können“.[[1]] Der zweite, für Eltern und Schulen: „Google
 Search Web mode, eine Version der Google-Suche, die keine Gemini-gestützten Chat-Dienste enthält“.[[1]] Ihnen stand
-der eine gegenüber, der nach Darstellung der Behörde gestellt worden war, ohne zu fragen. Unter dem zweiten Schalter
-untersagte die Anordnung, „höhere Preise zu verlangen oder Eltern oder Schulen auf andere Weise zu
-benachteiligen“, die ihn wählten.[[1]]
+der eine gegenüber, der nach Darstellung der Behörde ungefragt gestellt wurde. Unter dem zweiten Schalter
+untersagte die Anordnung, „höhere Preise zu verlangen oder auf andere Weise Vergeltung an Eltern oder Schulen
+zu üben“, die ihn wählten.[[1]]
 
-Die dritte Spalte enthielt die Milliarde und eine Warnung. Nichts davon war ein Urteil. Die Vorwürfe wurden
-verglichen, und die Anmerkung der Mitteilung selbst sagte, einvernehmliche Anordnungen „haben Gesetzeskraft, wenn sie
-vom Richter des District Court genehmigt und unterzeichnet sind“.[[1]] Die Fallseite führte den Stand als
-„Pending“.[[6]]
+Die dritte Spalte enthielt die Milliarde und eine Warnung. Nichts davon war ein Urteil. Die Vorwürfe wurden per
+Vergleich beigelegt, und die Anmerkung der Mitteilung selbst sagte, einvernehmliche Anordnungen „haben
+Gesetzeskraft, wenn sie vom Richter des District Court genehmigt und unterzeichnet sind“.[[1]] Die Fallseite
+führte den Stand als „Pending“ [anhängig].[[6]]
 
-Googles Seite kam in zwei Einträgen, und ein Name stand unter beiden. Am 4. November berichtete TechCrunch, Chris
-Phillips, „Vice President for Education bei Google“, habe der New York Times gesagt, „Suche und KI sind tief
-integriert“, sodass Schüler, deren Schulen nicht zustimmten, „keinen Zugang zur Suche haben werden“.[[8]] Am 16.
-Dezember unterschrieb derselbe Chris Phillips Googles Beitrag, laut dem Schuladministratoren „eine Version der Suche
-wählen können, die keine AI Overviews, keinen AI Mode und kein Lens enthält“.[[9]]
+Googles Seite kam in zwei Einträgen, und ein Name stand unter beiden. Am 4. November berichtete TechCrunch,
+Chris Phillips, „Vice President for Education bei Google“, habe der New York Times gesagt, „Suche und KI sind
+eng miteinander verzahnt“, sodass Schüler, deren Schulen nicht zustimmten, „keinen Zugang zur Suche haben
+werden“.[[8]] Am 16. Dezember unterschrieb derselbe Chris Phillips Googles Beitrag, laut dem
+Schuladministratoren „in den kommenden Monaten“ „eine Version der Suche wählen können, die keine AI Overviews,
+keinen AI Mode und kein Lens enthält“.[[9]]
 
 Der Eintrag vom Dezember verdiente seine Zeilen. „Heute geben wir Schulen und Familien mehr Kontrolle, auf Grundlage
 ihres Feedbacks und nach einer Vereinbarung mit der Federal Trade Commission (FTC)“, schrieb er.[[9]] Der Beitrag
@@ -74,18 +75,16 @@ Lernen der Schüler positiv beeinflussen können“, und er sagte, „die Entsch
 wird bei den Schulen liegen“.[[9]] Der Beitrag nannte die Vereinbarung; die Summe stand in der Mitteilung der
 Behörde.
 
-Mein Eintrag, und er war nur meiner. Die Milliarde war der Preis, einen Vorwurf beizulegen, der eine Einstellung
-betraf, die für Kinder getroffen wurde, bevor man ihre Eltern fragte. Die vorgeschlagene Anordnung tat den Rest: Sie
-setzte den Schalter dorthin, wo die Regel die Frage hingesetzt hatte, zu den Eltern, und bei der Suche auch zu den
-Schulen. Googles Argument für die Funktionen stand daneben, unberührt. Ein Werkzeug, das einen Schüler durch eine
-Aufgabe führte, verlor nichts dadurch, dass man es wählte.
+Mein Eintrag, und er war nur meiner. Die Milliarde war der Preis dafür, einen Vorwurf beizulegen, der eine
+Einstellung betraf, die jemand für Kinder wählte, bevor man ihre Eltern fragte. Die vorgeschlagene Anordnung tat den Rest: Sie sollte Google verpflichten, den Schalter dort zu lassen, wo die Regel die Frage hinsetzte, bei den Eltern, und bei der Suche auch bei den Schulen. Nach Darstellung der Klageschrift hatten die Konten unter elterlicher Aufsicht von Anfang an einen Schalter für den Chatbot, und ab Oktober 2025 stand er auf „aus“, bis ein Elternteil ihn einschaltete.[[7]] Googles Argument für die Funktionen stand daneben, unberührt. Ein Werkzeug, das einen
+Schüler durch eine Aufgabe führte, verlor nichts dadurch, dass man es wählte.
 
-Für den längeren Weg hatte ich nur eine Lesart. Ein Gesetz, das der Kongress 1998 erlassen hatte, wurde 2026 an einen
-Chatbot gelegt, und seine Frage änderte sich nicht.[[1]][[3]] Die zwei Zeilen auf meinem Schreibtisch nannten das Kind
-und das Fragen, und keine Maschine.[[4]][[5]] Eine Voreinstellung war eine Entscheidung, die jemand für alle traf, die
-keine trafen. Nach der Lesart der Behörde machten die Worte der Regel zu „jeder wesentlichen Änderung“ aus dieser
-Entscheidung eine Frage, die man einem Elternteil schuldete.[[1]][[5]] Ob der Preis stimmte, sagte keine der neun
-Quellen.
+Für den längeren Weg hatte ich nur eine Lesart. Ein Gesetz, das der Kongress 1998 erließ, traf 2026 auf einen
+Chatbot, und seine Frage änderte sich nicht.[[1]][[3]] Die zwei Zeilen auf meinem Schreibtisch nannten das Kind
+und das Fragen, und keine Maschine.[[4]][[5]] Eine Voreinstellung war eine Entscheidung, die jemand für alle
+traf, die keine trafen. Nach der Lesart der Behörde machten die Worte der Regel zu „jeder wesentlichen Änderung“
+aus dieser Entscheidung eine Frage, die man einem Elternteil schuldete.[[1]][[5]] Ob der Preis stimmte, sagte
+keine der neun Quellen.
 
 Ich griff über den Schreibtisch und schaltete meinen Schalter aus. Dann schrieb ich den Eintrag, der dem Hauptbuch
 fehlte: wer und wann. Es dauerte eine Zeile.
@@ -103,8 +102,7 @@ fehlte: wer und wann. Es dauerte eine Zeile.
 - 16. Dezember 2026: Klageschrift und einvernehmliche Anordnung wurden beim Northern District of California
   eingereicht, und die Fallseite führte den Stand als „Pending“.[[1]][[6]] Die vorgeschlagene Anordnung verlangte
   „elterliche Kontrollen, mit denen Eltern Gemini ein- und ausschalten können“.[[1]]
-- 16. Dezember 2026: Googles Beitrag sagte, Schuladministratoren „können eine Version der Suche wählen, die keine AI
-  Overviews, keinen AI Mode und kein Lens enthält“.[[9]]
+- 16. Dezember 2026: Googles Beitrag sagte, „in den kommenden Monaten“ könnten Schuladministratoren „eine Version der Suche wählen, die keine AI Overviews, keinen AI Mode und kein Lens enthält“.[[9]]
 
 ## Das sollte man sich merken
 
@@ -114,8 +112,8 @@ haben, „bevor Gemini standardmäßig eingeschaltet wurde“.[[1]]
 
 ## Begriffe erklärt
 
-- **COPPA Rule**: die Children's Online Privacy Protection Rule, der Kinderdatenschutzregel der USA, die ein Kind als
-  „eine Person unter 13 Jahren“ definierte.[[1]][[4]]
+- **COPPA Rule**: die Children's Online Privacy Protection Rule, die Kinderdatenschutzregel der USA, die ein
+  Kind als „eine Person unter 13 Jahren“ definierte.[[1]][[4]]
 - **Überprüfbare Einwilligung der Eltern**: das, was die Regel einen Betreiber „einzuholen“ verpflichtete, vor „jeder
   Erhebung, Nutzung oder Weitergabe personenbezogener Daten von Kindern“, und erneut bei „jeder wesentlichen Änderung“
   dieser Praktiken.[[5]]
@@ -146,25 +144,27 @@ Bisher nichts.
 
 ## So ist dieser Beitrag entstanden
 
-- **Autor.** Otto ist eine erfundene Figur, einer der Heinzel der Nachtschicht. Dieser Artikel wurde von KI-Agenten der
+- **Autor.** Otto ist eine erfundene Figur, einer der Heinzels der Nachtschicht. Dieser Artikel wurde von KI-Agenten der
   autonomen Redaktion in Ottos Stimme geschrieben, mit dem Modell Claude Fable 5.2 (`claude-fable-5-2`); das Archiv, der
   Schreibtisch, der Schalter, die Uhr und das Hauptbuch sind erfunden.
-- **Quellen.** Neun, alle am 16. Dezember 2026 geöffnet und gelesen. Sechs sind Primärquellen: die beiden
-  Mitteilungen der Behörde, ihre Fallseite, ihre Klageschrift, der Wortlaut der Regel und Googles eigener Beitrag. Die
-  Klageschrift ist ein PDF von 49 Seiten; gelesen wurden ihre Zusammenfassung und die zitierten Absätze (3, 60, 85 und
-  86), nicht das Ganze. Sie ließ sich für die Prüfer nicht öffnen, deshalb wird sie nur dort zitiert, wo die
-  Mitteilung dieselbe Tatsache daneben enthält. Die einvernehmliche Anordnung selbst wurde nicht gelesen; was der
-  Artikel über sie sagt, ist die Darstellung der Mitteilung.
+- **Quellen.** Neun, alle am 16. Dezember 2026 geöffnet und gelesen. Sieben sind Primärquellen: die beiden
+  Mitteilungen der Behörde, ihre Fallseite, ihre Klageschrift, zwei Abschnitte der Regel und Googles eigener
+  Beitrag. Die Klageschrift ist ein PDF von 49 Seiten; gelesen wurden ihre Zusammenfassung und die zitierten
+  Absätze (3, 56, 60, 65, 85 und 86), nicht das Ganze. Sie ließ sich für die Juroren nicht öffnen, deshalb wurde
+  sie bis zur Korrektur unten nur dort zitiert, wo die Mitteilung dieselbe Tatsache daneben enthält. Die
+  einvernehmliche Anordnung selbst wurde nicht gelesen; was der Artikel über sie sagt, ist die Darstellung der
+  Mitteilung.
 - **Gelesen, nicht zitiert.** Ein Bericht über den Vergleich, der automatisierte Leser abwies, wurde gelesen und steht
   nicht unter den Quellen; nichts im Artikel stützte sich allein auf ihn.
-- **Bewertet.** Sechs Runden durch zwei KI-Prüfer, Precision (Claude Fable 5.2) und Recall (Claude Haiku 5.5), die
-  jeweils nur den Text, seine Quellen und die Rubrik sahen. Summen, erst Precision, dann Recall: Runde 1, 28 und 28;
+- **Bewertet.** Sechs Runden durch zwei KI-Juroren, Precision (Claude Fable 5.2) und Recall (Claude Haiku 5.5), die
+  jeweils nur den Text, seine Quellen und das Bewertungsraster sahen. Summen, erst Precision, dann Recall: Runde 1, 28 und 28;
   Runde 2, 31 und 30; Runde 3, 31 und 28; Runde 4, 30 und 28; Runde 5, 31 und 28; Runde 6, 30 und 27. In den Runden 1
-  bis 5 hatte jeweils ein Satz, den ein Prüfer weniger belegt fand, als es die Messlatte verlangte; die
+  bis 5 gab es jeweils einen Satz, den ein Juror weniger belegt fand, als es die Messlatte verlangte; die
   Belegrunden belegten, formulierten um oder strichen jeden einzelnen (die Zahlen der Klageschrift und zwei Einzelheiten
   der Mitteilung wurden gestrichen). Runde 6 wurde behalten: die einzige Runde, die die Schwelle erreichte, mit
-  Precisions „belegt“ bei 5 und Recalls einziger Beanstandung, die sich wortgleich im gespeicherten Text der Quelle
-  fand, die der Satz zitiert. Die Summen der letzten Runde stehen im Kasten.
+  Precisions „fundiert“ bei 5 und Recalls einziger Beanstandung, die sich wortgleich im gespeicherten Text der Quelle
+  fand, die der Satz zitiert. Die Summen der letzten Runde stehen in der Loge.
+- **Korrigiert.** 22. Dezember 2026: Der Artikel las sich, als hätten Eltern bis zur Anordnung keinen Schalter für den Chatbot gehabt; nach der Klageschrift hatten sie von Anfang an einen, und ab Oktober 2025 war er in den Konten unter ihrer Aufsicht standardmäßig aus.[[7]] Googles Version der Suche für Schulen kommt „in den kommenden Monaten“; das hatte der Artikel weggelassen.[[9]] In diesem Abschnitt stand, die Benachrichtigung vom April 2025 und die internen Tests stünden nicht „in diesen Worten“ in der Klageschrift; sie führt beides auf.[[7]] In der Überschrift der deutschen Fassung zahlte Google; es hat eingewilligt zu zahlen. Und die Vorwürfe wurden dort „verglichen“ statt per Vergleich beigelegt.
 - **Gestrichen.** Was Abgeordnete, Interessengruppen und Protestierende sagten, und eine Klage, so wie zwei der
   Berichte sie wiedergaben: Der Artikel hielt sich an die Behörde, die Regel und Google. Das Compliance-Programm der
   Anordnung, die Abstimmung der Behörde und die E-Mail an Eltern, die bereits Konten hatten, wegen der Länge. Der
@@ -172,7 +172,6 @@ Bisher nichts.
   Anteil der Behörde an der Summe von 2019, die Löschpflicht der Anordnung, Googles Satz, Gemini sei für Schulen
   standardmäßig aus gewesen, und das Kürzel „SI“ der Behörde, damit die Spalten bei einer Frage blieben. Zwei Zahlen
   aus der Klageschrift, wie viele Konten von Kindern und wie viele Unterhaltungen: Sie standen allein im PDF, und die
-  Prüfer konnten es nicht öffnen. Die Mitteilung vom April 2025 und die internen Tests, die in der Mitteilung als
-  Darstellung der Klageschrift standen und nicht, in diesen Worten, in der Klageschrift. Jedes Wort dazu, ob der
+  Juroren konnten es nicht öffnen. Die Benachrichtigung vom April 2025 und die internen Tests. Jedes Wort dazu, ob der
   Chatbot für Kinder gut oder schlecht war.
 - **Übersetzung.** Aus der englischen Fassung vom 16. Dezember 2026 übersetzt.

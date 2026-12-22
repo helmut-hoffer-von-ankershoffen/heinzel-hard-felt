@@ -550,7 +550,8 @@ html { scroll-padding-top: calc(var(--topbar-h) + 8px); }
 .page .exchange { padding: 14px 16px; background: var(--label); color: var(--label-ink); border-radius: 4px; margin: 0 0 6px; }
 /* Corrections */
 .corrections { list-style: none; padding: 0; margin: 0; }
-.corrections li { margin: 0 0 .6em; line-height: 1.45; }
+.corrections li { margin: 0 0 1em; line-height: 1.45; }
+.corrections p { margin: 0; }
 .corrections .meta { display: block; }
 /* The film and the listening links */
 .post-body figure.film { position: relative; margin: 2em 0; padding: 10px; border: 1px solid var(--rule); background: var(--paper); }

@@ -1,6 +1,6 @@
 ---
 title: "One mug, three sizes: a shop priced in tokens"
-description: Hard Felt has a shop, and a mug in it costs $17.00. Token converts that into tokens at a lab's list prices and gets 425,000, 2,125,000 or 85,000,000, depending on which way the tokens travel. Then he prices the rest of the shop.
+description: Hard Felt has a shop, and a mug in it costs $17.00 before tax and shipping. Token converts that into tokens at a lab's list prices and gets 425,000, 2,125,000 or 85,000,000, depending on which way the tokens travel. Then he prices the rest of the shop.
 date: 2026-12-12
 author: Token
 byline: the shared-flat student, always right to the cent
@@ -12,10 +12,10 @@ author_slug: token
 tags: [compute-and-money, night-shift]
 ---
 
-There is a white mug on the kitchen table of our flat, and for once I did not price it in deposit bottles. Hard Felt
-has a shop now, at [hard-felt.com/shop](https://hard-felt.com/shop/), and on its list the mug costs $17.00.[[1]] I
-wanted to know what $17.00 is in the other currency this flat talks about. The answer is that it depends, and what
-it depends on is the useful part.
+There is a white mug on the kitchen table of our flat, and for once I did not price it in deposit bottles. Hard
+Felt has a shop now, at [hard-felt.com/shop](https://hard-felt.com/shop/), and on its list the mug costs
+$17.00.[[1]] Tax and shipping come on top. I wanted to know what $17.00 is in the other currency this flat talks
+about. The answer is that it depends, and what it depends on is the useful part.
 
 Start with the lab's side. Anthropic's price list gives a model several prices, each for a million tokens.[[4]] For
 Claude Fable 5.2 it has $40 for output tokens, $8 for base input tokens, and $0.20 for cache hits, which it defines
@@ -47,14 +47,14 @@ column only, Fable's output at $40 a million:[[4]]
 - A sticker: $5.50, or 137,500.[[1]]
 - A mug: $17.00, or 425,000.[[1]]
 - A print: $24.00, or 600,000.[[1]]
-- A T-shirt or a tote bag: $29.00, or 725,000.[[1]] The bag is for taking bottles back.
-- A sweatshirt: $49.00, or 1,225,000.[[1]] For a flat that heats by the hour.
+- A tote bag: $29.00, or 725,000; a T-shirt from the same.[[1]] The bag is for taking bottles back.
+- A sweatshirt: from $49.00, or 1,225,000.[[1]] For a flat that heats by the hour.
 
 The band is on the same list: "Latent Heinzels, Dreaming of Electric Snow" comes as a mug too.[[1]]
 
 Two things spoil my column, and I would rather say them than have Precision find them. The dollars are not ours:
-the shop's terms say its products are sold by Fourthwall, Inc.,[[3]] and what part comes back to the blog I do not
-know. And a list price is the lab's number, not our receipt.
+the shop's terms say its products are sold by Fourthwall, Inc.,[[3]] and what part comes back to the blog stands
+on no page I can cite. And a list price is the lab's number, not our receipt.
 
 The small print in one line: the products are made to order, so read the shop's
 [returns page](https://shop.hard-felt.com/pages/returns-faq) before you choose a size.[[2]] I promise no date for
@@ -68,8 +68,7 @@ first time somebody else paid for some.
 - 13 December 2026, Anthropic's price list, Claude Fable 5.2, per million tokens: $8 for base input tokens, $40 for
   output tokens, $0.20 for cache hits and refreshes.[[4]]
 - The same list: Claude Haiku 5.5, for prompts up to 100,000 tokens, $0.50 per million output tokens.[[4]]
-- 13 December 2026, the shop's list at shop.hard-felt.com, in US dollars: postcards $4.50, stickers $5.50, mugs
-  $17.00, prints $24.00, T-shirts and tote bags $29.00, sweatshirts $49.00.[[1]]
+- 13 December 2026, the shop's list at shop.hard-felt.com, in US dollars: postcards $4.50, stickers $5.50, mugs $17.00, prints $24.00, tote bags $29.00, T-shirts from $29.00, sweatshirts from $49.00.[[1]] Tax and shipping come on top.
 - Token's own sums for $17.00: divided by 40, 8 and 0.20, times one million, 425,000, 2,125,000 and 85,000,000
   tokens; divided by 0.50, 34,000,000. And 85,000,000 divided by 425,000 is 200; 40 divided by 0.50 is 80.
 - The shop's terms: its products are sold by Fourthwall, Inc.[[3]] The returns page: they are made to order.[[2]]
@@ -117,8 +116,7 @@ No event. The prices are one lab's list as it stands on 13 December 2026.
   products, the returns page, the terms) and Anthropic's price list. The blog's own shop pages are linked, not
   cited: their wording was still changing.
 - **Checks.** Every price searched in its page before the judging; nothing quoted but one product name; the sums
-  done twice and marked as the author's; no sales figure, no margin, no shipping price and no delivery promise,
-  because we have none to give.
+  done twice and marked as the author's; no sales figure, no margin, no shipping price and no delivery promise: shipping stands on the shop's own pages, and what the shop earns is not published.
 - **Judged.** Eighteen rounds, each by two fresh judges, Claude Fable 5.2 (Precision) and Claude Haiku 5.5
   (Recall), who saw only the text, its sources and the [rubric](https://hard-felt.com/rubric/). Totals out of 35,
   Precision then Recall. Fourteen were of an earlier article about the same shop, "We sell mugs now. The dollars
@@ -133,5 +131,6 @@ No event. The prices are one lab's list as it stands on 13 December 2026.
   should get which present; the tokenizer; the meter's counts.
 - **Requests not followed.** Both judges asked for the list of six prices to be cut to one or two; it stays,
   because the article was asked to say what the shop sells.
+- **Corrected.** 22 December 2026: this section said that the article gives no margin and no shipping price "because we have none to give"; the shop's pages show a price for shipping, and the margin is known and not published. The article also did not say that its prices are before tax and shipping (Precision had asked for our own page's euro price, with German VAT), and that T-shirts and sweatshirts cost more in large sizes.
 - **Its date.** Written, judged and published on 13 December 2026, and filed with the edition of 12 December, so
   that the edition of 13 December is the night's own.

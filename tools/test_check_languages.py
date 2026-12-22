@@ -31,6 +31,9 @@ POST = "no-lock-named"
 POST_FILE = "2026-12-05-no-lock-named.md"
 
 
+QUOTED = "2026-12-07-a-week-to-check.md"
+
+
 def copy_tree(to: Path) -> None:
     """The sources and the built site without pictures, audio or history."""
 
@@ -316,6 +319,18 @@ class Broken(unittest.TestCase):
         found = self.found(only=POST)
         self.assert_reported(found, f"fr/{POST}/index.html", "structure", "byline")
         self.assert_reported(found, f"fr/{POST}/index.html", "structure", "li ")
+
+    def test_quotations_left_in_english(self) -> None:
+        """The German article carries the English article's quotations as they stand (22 December 2026)."""
+        english = (self.root / "posts" / QUOTED).read_text(encoding="utf-8")
+        said = [q for q in re.findall(r'"([^"]{12,}?)"', cl.running(english)) if len(q.split()) > cl.LONG_WORDS][:20]
+        self.edit(f"posts/de/{QUOTED}", lambda s: s.replace("\n## ", "\n" + "".join(f"„{q}“ " for q in said) + "\n\n## ", 1))
+        self.assert_reported(self.found(), f"posts/de/{QUOTED}", "quotations", "still in English")
+
+    def test_a_later_change_never_reached_the_french(self) -> None:
+        """The English "How this was made" got the totals of two more rounds; the French did not (15 December 2026)."""
+        self.edit(f"posts/{QUOTED}", lambda s: s.rstrip() + " The desk's rounds gave 41 and 39, then 41 and 38.\n")
+        self.assert_reported(self.found(), f"posts/fr/{QUOTED}", "numbers", "41")
 
     def test_translation_note_missing(self) -> None:
         """A translated article ends "How this was made" with the note that it is a translation."""

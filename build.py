@@ -300,6 +300,8 @@ def frontmatter(path: Path) -> tuple[dict[str, str], str]:
     for line in head.splitlines():
         if not line.strip():
             continue
+        if ":" not in line:
+            fail(str(path.relative_to(ROOT)), f"the frontmatter line {line!r} is no `key: value`")
         key, _, value = line.partition(":")
         value = value.strip()
         if len(value) >= QUOTED_MIN and value[0] == value[-1] and value[0] in "\"'":
@@ -431,8 +433,8 @@ def version(lang: str, meta: dict[str, str], body: str, chrome: dict[str, dict[s
 
 
 def source_titles(markdown_list: str) -> list[str]:
-    """The link text of each numbered source, for the notes in the margin."""
-    return re.findall(r"^- \[([^\]]+)\]", markdown_list, flags=re.MULTILINE)
+    """The link text of each numbered source, for the notes in the margin; one line, also where the source wraps it."""
+    return [" ".join(x.split()) for x in re.findall(r"^- \[([^\]]+)\]", markdown_list, flags=re.MULTILINE)]
 
 
 def cite(match: re.Match[str], sources: list[str]) -> str:
@@ -1073,14 +1075,26 @@ def breadcrumbs(ctx: Ctx, *steps: tuple[str, str]) -> dict[str, object]:
     }
 
 
+def corrected(ctx: Ctx, slug: str) -> str:
+    """What was corrected, by name: the article's title in the page's language, or the section's."""
+    parts = {"timeline": "timeline", "worry-or-sweep": "worry_title", "about": "about"}
+    if slug in parts:
+        return ctx.t[parts[slug]]
+    files = sorted((ROOT / "posts" / ("" if ctx.lang == "en" else ctx.lang)).glob(f"????-??-??-{slug}.md"))
+    if not files:
+        fail("corrections.yaml", f"no article or section {slug!r}")
+    return frontmatter(files[0])[0]["title"]
+
+
 def correction_items(ctx: Ctx, limit: int = 0) -> str:
-    """The corrections, newest first, each dated and linked to its post."""
+    """The corrections, newest first, each dated, with the name of what was corrected, linked to it."""
     items = dated.newest_first(CORRECTIONS, key=lambda c: c["date"])
     if limit:
         items = items[:limit]
     rows = "".join(
-        f'<li><time class="meta" datetime="{c["date"]}">{long_date(date.fromisoformat(c["date"]), ctx.lang)}</time> '
-        f'<a href="{prefix(ctx.lang)}/{c["post"]}/">{esc(said_in(c["text"], ctx.lang, "corrections.yaml"))}</a></li>'
+        f'<li><p class="meta"><time datetime="{c["date"]}">{long_date(date.fromisoformat(c["date"]), ctx.lang)}</time> · '
+        f'<a href="{prefix(ctx.lang)}/{c["post"]}/">{esc(corrected(ctx, c["post"]))}</a></p>'
+        f'<p>{esc(said_in(c["text"], ctx.lang, "corrections.yaml"))}</p></li>'
         for c in items
     )
     return f'<ol class="corrections">{rows}</ol>' if rows else f"<p>{esc(ctx.t['corrections_empty'])}</p>"
@@ -1103,8 +1117,7 @@ CONCEPT_LINES = _RAW.get("concept_box", {})
 def concept(ctx: Ctx) -> str:
     """The concept of the blog, as the two critics judged it."""
     lines = said_in(CONCEPT_LINES, ctx.lang, "scorecard.yaml concept_box")
-    note = f'<p class="reasons-note">{esc(ctx.t["concept_note"])}</p>'
-    return scores.concept_section(CONCEPT, lines, labels(ctx), CONCEPT_LINES["en"]) + note
+    return scores.concept_section(CONCEPT, lines, labels(ctx), CONCEPT_LINES["en"])
 
 
 AUTHORS = {a["slug"]: a for a in json.loads((ROOT / "authors.yaml").read_text(encoding="utf-8"))}
@@ -1124,7 +1137,22 @@ def check_headline_tags(editions: list[dict[str, object]]) -> None:
                 fail("worry-or-sweep.yaml", f"{ed['date']} {e['headline'][:50]!r}: give 1 to {MAX_TAGS} tags of tags.yaml")
 
 
+def check_headline_repeats(editions: list[dict[str, object]]) -> None:
+    """A page the crab has sorted once is not sorted again: it would count twice in p(doom).
+
+    Two stand in the record from before the rule (editions of 14 and 19 December 2026).
+    """
+    seen: dict[str, str] = {}
+    for ed in sorted(editions, key=lambda x: str(x["date"])):
+        for e in ed["entries"]:
+            url = str(e["url"]).split("#")[0].rstrip("/")
+            if url in seen and str(ed["date"]) > "2026-12-22":
+                fail("worry-or-sweep.yaml", f"{ed['date']} {e['headline'][:50]!r} was sorted already on {seen[url]}")
+            seen.setdefault(url, str(ed["date"]))
+
+
 check_headline_tags(WOS)
+check_headline_repeats(WOS)
 
 
 def said_in[T](field: dict[str, T], lang: str, where: str) -> T:
@@ -1730,7 +1758,7 @@ def labels(ctx: Ctx) -> dict[str, str]:
         "scorecard_href": f"{pre}/precision-and-recall/",
         "rubric_href": f"{pre}/rubric/",
         "the_box_href": f"{pre}/precision-and-recall/",
-        "team_href": f"{pre}/about/#team",
+        "team_href": f"{pre}/team/",
         "lang": ctx.lang,
     }
 
@@ -2565,7 +2593,8 @@ def score_rows(ctx: Ctx, posts: list[Post]) -> str:
         rows.append(
             f'<tr><td><time datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time></td>'
             f'<td><a href="{p.path(ctx.lang)}">{esc(v.title)}</a></td>{cells}'
-            f'<td class="num">{sources}</td><td class="num">{v.notes}</td><td class="num">0</td></tr>'
+            f'<td class="num">{sources}</td><td class="num">{v.notes}</td>'
+            f'<td class="num">{sum(c["post"] == p.slug for c in CORRECTIONS)}</td></tr>'
         )
     return "".join(rows)
 
@@ -2861,8 +2890,34 @@ def redirect(rel: str, to: str, ctx: Ctx) -> None:
 SEEN: list[seo.Seen] = []  # every page written, as the head checks read it
 
 
+NOT_WORDS = re.compile(r"(<(script|style|svg|code|pre)\b[\s\S]*?</\2>|<[^>]+>)")
+
+
+def french_spaces(page: str) -> str:
+    """French typography: no line may break before : ; ! ? %, inside \u00ab \u00bb or within a number.
+
+    Writers type an ordinary space; the page gets the narrow or the wide no-break space French uses there. Tags,
+    scripts, drawings and code stay as they are.
+    """
+
+    def fix(words: str) -> str:
+        words = re.sub(r"\u00ab\s+", "\u00ab\u202f", words)
+        words = re.sub(r"\s+\u00bb", "\u202f\u00bb", words)
+        words = re.sub(r"[ \u00a0\n]+(?=[:;!?](?:[\s\u00bb)\]]|$))", "\u00a0", words)
+        words = re.sub(r"(?<=\d)\s(?=[%$\u20ac])", "\u00a0", words)
+        return re.sub(r"(?<=\d)[ \u00a0](?=\d{3}(?!\d))", "\u202f", words)
+
+    out, at = [], 0
+    for tag in NOT_WORDS.finditer(page):
+        out += [fix(page[at : tag.start()]), tag.group(0)]
+        at = tag.end()
+    return "".join(out) + fix(page[at:])
+
+
 def write(rel: str, text: str) -> None:
     """Write one generated file and mark each new directory on its way as built, so the next build can clear it."""
+    if rel.startswith("/fr/") and rel.endswith(".html"):
+        text = french_spaces(text)
     if rel.endswith(".html") and 'http-equiv="refresh"' not in text:
         lang = next((x for x in LIVE if x != "en" and rel.startswith(f"/{x}/")), "en")
         home = rel == f"{prefix(lang)}/index.html"

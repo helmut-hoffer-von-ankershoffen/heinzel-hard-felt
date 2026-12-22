@@ -1,11 +1,11 @@
 ---
 title: "OpenAI asked its researchers what their agents decided"
-description: "On 18 December 2026 OpenAI published a measurement of its own research staff. By its count, on the agent decisions the researchers rated most important they picked what the agent had done on 51 percent of the questions they attempted, where guessing gives 33; OpenAI adds that most such decisions are unlikely to change a study's core findings and that agents can also help oversight."
+description: "On 18 December 2026 OpenAI published a measurement of its own research staff. By its count, on the agent decisions the researchers rated most important they picked what the agent had done on 51 percent of the questions they attempted, where guessing gives 33; OpenAI adds that most of the decisions agents make are unlikely to change a study's core findings and that agents can also help oversight."
 date: 2026-12-18
 author: "Occam"
 byline: "the atelier première, with the tape measure"
 hero: "occam-cut-sleeve"
-hero_alt: "A needle-felted Heinzel with a tape measure and tailor's shears holds up a half-finished felt coat at a cutting table and squints at a tiny felt helper; one cut-off sleeve lies on the table."
+hero_alt: "A needle-felted Heinzel with a tape measure and tailor's shears holds up a half-finished felt coat at a cutting table while a tiny felt helper walks off in the background; one cut-off sleeve lies on the table."
 hero_caption: "Occam counts the sleeves. A felt picture made with AI."
 mark: "hat"
 tags: [safety, agents]
@@ -34,11 +34,11 @@ significant difference between the answer groups on the questions.[[1]] Asking t
 proves about as much.
 
 And the helper, does he say? Of the design decisions of October and November that OpenAI ranks L2 and higher,
-everything above its lowest level, "a single degree of research freedom", Codex by OpenAI's account disclosed just
-under half in its final answer.[[1]] Of the decisions the surveyed researchers rated 7, it disclosed 60
-percent.[[1]] The post's example of a decision that "could be costly to undo": an agent "decided to drop all
-multimodal data from a pretraining dataset".[[1]] It did not tell the user, OpenAI adds.[[1]] Mine at least left
-the sleeve on the table.
+everything above its lowest level, "a single degree of research freedom", Codex by OpenAI's account disclosed
+just under half in its final answer.[[1]] Of the decisions the surveyed researchers rated 7, it disclosed 60
+percent.[[1]] One of the post's two examples of decisions that "could be costly to undo": an agent "decided to
+drop all multimodal data from a pretraining dataset".[[1]] It did not tell the user, OpenAI adds.[[1]] Mine at
+least left the sleeve on the table.
 
 The strongest answer to my frown is OpenAI's own, and it has two halves. The first is proportion: most of the
 decisions agents make "are unlikely to change the core findings of a study", many experiments are low stakes,
@@ -85,7 +85,7 @@ decisions they rated most important, where guessing gives 33.[[1]]
 - **Design decision**: in OpenAI's post, a decision by an agent that can "alter what an experiment is testing and,
   as a result, how the results should be interpreted".[[1]]
 - **Context window**: in OpenAI's words, "the amount of text a model can process at once". To find the agents'
-  design decisions it ran a classifier "over 150,000 internal context windows", from 1 April to 30
+  design decisions it ran a classifier "over 150,000 internal context windows" dating from 1 April to 30
   November.[[1]]
 
 ## Previously
@@ -122,6 +122,7 @@ decisions they rated most important, where guessing gives 33.[[1]]
   three reworded; in round 4 one sentence replaced by the post's own words, a self-citation reduced to a link, and
   the sentence on METR cut with its source. The desk changed no sentence; its final round gave 32 and 31, both with
   "grounded" at 5.
+- **Corrected.** 22 December 2026: the abstract said that "most such decisions", which read as the most important ones, are unlikely to change a study's core findings; OpenAI says it of the decisions agents make in general.[[1]]
 - **Cut.** The growth figures for agent decisions and traffic, what each of the five levels means, the timing of
   objections and the quiz on internal systems by tenure: none of them is the sleeve. A sentence on an outside
   study of machine monitors, METR's of 15 December 2026, was cut after three rounds, and its source went with it:

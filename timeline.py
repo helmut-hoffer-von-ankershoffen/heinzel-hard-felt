@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import html
 import json
+import re
 from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date
@@ -142,6 +143,33 @@ class Timeline:
         return {e.id for e in self.events}
 
 
+SAME_DAYS, SAME_WORDS = 3, 0.7  # two headlines this close in time and words tell one event
+SMALL_WORDS = frozenset(
+    "a an and the of to in on for with by from over at as its it is are that says say said new after before into "
+    "their his her than more".split()
+)
+KNOWN_TWICE = {"four-states-sue-ai-labs-over-high-risk-ai", "four-states-sue-frontier-ai-developers"}
+
+
+def twice(events: list[Event]) -> list[tuple[Event, Event]]:
+    """Events within three days of each other whose headlines share most of their words.
+
+    Two runs found the same lawsuit on 16 December 2026 through two reports; their addresses had nothing in common.
+    """
+
+    def words(e: Event) -> set[str]:
+        return {w for w in re.findall(r"[a-z0-9.$-]{2,}", e.headline.lower().replace("'s", "")) if w not in SMALL_WORDS}
+
+    pairs = []
+    for i, b in enumerate(events):
+        for a in events[max(0, i - 40) : i]:
+            x, y = words(a), words(b)
+            near = (b.date - a.date).days <= SAME_DAYS
+            if near and x and y and len(x & y) / min(len(x), len(y)) >= SAME_WORDS:
+                pairs.append((a, b))
+    return pairs
+
+
 def load(path: Path, tags: set[str], fail: Callable[[str, str], None]) -> Timeline:
     """Read data/timeline.yaml, checking every event's tags against the vocabulary."""
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -163,6 +191,9 @@ def load(path: Path, tags: set[str], fail: Callable[[str, str], None]) -> Timeli
             )
         )
     events.sort(key=lambda e: (e.date, e.id))
+    for a, b in twice(events):
+        if {a.id, b.id} != KNOWN_TWICE:
+            fail("data/timeline.yaml", f"{b.id} tells the event of {a.id} again: skip one in data/timeline-edits.json")
     return Timeline(events=events, licence=data.get("licence", ""), about=data.get("about", ""))
 
 

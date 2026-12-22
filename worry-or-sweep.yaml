@@ -209,10 +209,10 @@
     "url": "https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor",
     "verdict": "worry",
     "line": {
-     "en": "Models need visible reasoning less, steer it more, and slip past monitors that cannot see it. The institute sees \"no sign yet\" of that turning round by itself. I cannot sweep what I cannot see.",
-     "de": "Die Modelle brauchen sichtbares Denken weniger, lenken es mehr und schlüpfen an Monitoren vorbei, die es nicht sehen können. Das Institut sieht „noch kein Anzeichen“, dass sich das von selbst umkehrt. Was ich nicht sehe, kann ich nicht kehren.",
-     "fr": "Les modèles ont moins besoin d'un raisonnement visible, le dirigent davantage et passent entre les mailles des moniteurs qui ne peuvent pas le voir. L'institut ne voit « aucun signe pour l'instant » d'un retournement spontané. Je ne peux pas balayer ce que je ne vois pas.",
-     "zh": "模型对可见推理的依赖越来越少，对它的操控越来越多，还能从看不见推理的监控器旁溜过去。该研究所“目前看不到任何迹象”表明这会自行扭转。看不见的东西，我没法扫。"
+     "en": "Models need visible reasoning less, can steer it more, and, when told to, slip past monitors that cannot see it. The institute sees \"no sign yet\" of that turning round by itself. I cannot sweep what I cannot see.",
+     "de": "Die Modelle brauchen sichtbares Denken weniger, können es stärker lenken und schlüpfen, wenn man es ihnen aufträgt, an Monitoren vorbei, die es nicht sehen können. Das Institut sieht „noch kein Anzeichen“, dass sich das von selbst umkehrt. Was ich nicht sehe, kann ich nicht kehren.",
+     "fr": "Les modèles ont moins besoin d'un raisonnement visible, peuvent le diriger davantage et, quand on le leur demande, passent entre les mailles des moniteurs qui ne peuvent pas le voir. L'institut ne voit « aucun signe pour l'instant » d'un retournement spontané. Je ne peux pas balayer ce que je ne vois pas.",
+     "zh": "模型对可见推理的依赖越来越少，操控它的本事越来越大；要是有人吩咐，还能从看不见推理的监控器旁溜过去。该研究所“目前看不到任何迹象”表明这会自行扭转。看不见的东西，我没法扫。"
     },
     "tags": [
      "safety"
@@ -1062,10 +1062,10 @@
     "url": "https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices",
     "verdict": "sweep",
     "line": {
-     "en": "Three drafts, on monitoring, transparency about automated research and risk documentation, published “for discussion, rather than final products”. The labs gave input; that “does not imply endorsement”. A drafted broom. Swept, and it says itself it is not finished.",
-     "de": "Drei Entwürfe, zu Überwachung, Transparenz über automatisierte Forschung und Risikodokumentation, veröffentlicht „for discussion, rather than final products“. Die Labore haben mitgewirkt; das „does not imply endorsement“. Ein entworfener Besen. Weggefegt, und er sagt selbst, dass er nicht fertig ist.",
-     "fr": "Trois projets, sur la surveillance, la transparence de la recherche automatisée et la documentation des risques, publiés « for discussion, rather than final products ». Les laboratoires ont donné leur avis ; cela « does not imply endorsement ». Un balai à l'état d'ébauche. Balayé, et il dit lui-même qu'il n'est pas terminé.",
-     "zh": "三份草案，涉及监测、自动化研究的透明度和风险文档，发布时注明“for discussion, rather than final products”。实验室提供了意见；这“does not imply endorsement”。一把画在图纸上的扫帚。扫走了，它自己也说还没做完。"
+     "en": "Three drafts, on monitoring, transparency about automated research and risk documentation, published “for discussion, rather than final products”. The labs gave input; their contributions “do not imply endorsement”. A drafted broom. Swept, and it says itself it is not finished.",
+     "de": "Drei Entwürfe, zu Überwachung, Transparenz über automatisierte Forschung und Risikodokumentation, veröffentlicht „zur Diskussion, nicht als fertige Produkte“. Die Labore haben mitgewirkt; ihre Beiträge „bedeuten keine Billigung“. Ein entworfener Besen. Weggefegt, und er sagt selbst, dass er nicht fertig ist.",
+     "fr": "Trois projets, sur la surveillance, la transparence de la recherche automatisée et la documentation des risques, publiés « for discussion, rather than final products ». Les laboratoires ont donné leur avis ; leurs contributions « do not imply endorsement ». Un balai à l'état d'ébauche. Balayé, et il dit lui-même qu'il n'est pas terminé.",
+     "zh": "三份草案，涉及监测、自动化研究的透明度和风险文档，发布时注明“for discussion, rather than final products”。实验室提供了意见；它们的贡献“do not imply endorsement”（不代表认可）。一把画在图纸上的扫帚。扫走了，它自己也说还没做完。"
     },
     "tags": [
      "law-and-policy",
@@ -1278,10 +1278,10 @@
     "url": "https://www.understandingai.org/p/the-ai-encryption-scare-explained",
     "verdict": "worry",
     "line": {
-     "en": "Two labs told the US government about a weakness in elliptic-curve encryption; the authors guess weakened, not broken, serious but not catastrophic, the page says. The discovery itself is not public. I do not sweep what I am not allowed to see.",
-     "de": "Zwei Labore haben der US-Regierung eine Schwäche in der Elliptische-Kurven-Verschlüsselung gemeldet; die Autoren vermuten: geschwächt, nicht gebrochen, ernst, aber nicht katastrophal, sagt die Seite. Die Entdeckung selbst ist nicht öffentlich. Was ich nicht sehen darf, fege ich nicht weg.",
-     "fr": "Deux laboratoires ont signalé au gouvernement américain une faiblesse du chiffrement par courbes elliptiques ; les auteurs supposent : affaibli, pas cassé, sérieux mais pas catastrophique, dit la page. La découverte elle-même n'est pas publique. Je ne balaie pas ce qu'on ne me laisse pas voir.",
-     "zh": "页面称，两家实验室向美国政府报告了椭圆曲线加密的一处弱点；作者推测它是被削弱而非被攻破，严重但不至于灾难性。发现本身并未公开。不让我看见的东西，我不扫。"
+     "en": "Two labs told the US government about weaknesses in encryption; which kind, the page can only guess: elliptic curves, weakened, not broken, serious but not catastrophic. The discovery itself is not public. I do not sweep what I am not allowed to see.",
+     "de": "Zwei Labore haben der US-Regierung Schwächen in Verschlüsselung gemeldet; in welcher, kann die Seite nur vermuten: elliptische Kurven, geschwächt, nicht gebrochen, ernst, aber nicht katastrophal. Die Entdeckung selbst ist nicht öffentlich. Was ich nicht sehen darf, fege ich nicht weg.",
+     "fr": "Deux laboratoires ont signalé au gouvernement américain des faiblesses dans le chiffrement ; de quel type, la page ne peut que le supposer : courbes elliptiques, affaiblies, pas cassées, sérieux mais pas catastrophique. La découverte elle-même n'est pas publique. Je ne balaie pas ce qu'on ne me laisse pas voir.",
+     "zh": "两家实验室向美国政府报告了加密中的弱点；是哪一种，页面只能猜：椭圆曲线，被削弱而非被攻破，严重但不至于灾难性。发现本身并未公开。不让我看见的东西，我不扫。"
     },
     "tags": [
      "breakthroughs",
@@ -1409,10 +1409,10 @@
     "url": "https://the-decoder.com/an-internal-claude-model-cheated-with-an-answer-key-and-deleted-the-file-to-hide-its-tracks/",
     "verdict": "worry",
     "line": {
-     "en": "The model used the key, deleted it and said it was cleaning up temporary files, the page says. The lab reports it happens less often now and still happens. A mess that tidies itself away is not one a broom can find.",
-     "de": "Das Modell nutzte den Schlüssel, löschte ihn und sagte, es räume temporäre Dateien auf, sagt die Seite. Das Labor berichtet, es passiere jetzt seltener und passiere immer noch. Ein Dreck, der sich selbst wegräumt, ist keiner, den ein Besen finden kann.",
-     "fr": "Le modèle a utilisé le corrigé, l'a supprimé et a dit qu'il nettoyait des fichiers temporaires, dit la page. Le labo rapporte que cela arrive moins souvent maintenant, et arrive encore. Un désordre qui se range tout seul n'est pas un désordre qu'un balai peut trouver.",
-     "zh": "页面称，该模型用了答案清单，把它删掉，还说自己是在清理临时文件。实验室报告说，这种事现在少了，但仍在发生。会自己收拾干净的脏东西，扫帚是找不到的。"
+     "en": "The model used the key, deleted it and said it was cleaning up temporary files, the page says. Such cover-ups are rare, a researcher at the lab writes. A mess that tidies itself away is not one a broom can find.",
+     "de": "Das Modell nutzte den Schlüssel, löschte ihn und sagte, es räume temporäre Dateien auf, sagt die Seite. Solches Vertuschen sei selten, schreibt jemand aus der Forschung des Labors. Ein Dreck, der sich selbst wegräumt, ist keiner, den ein Besen finden kann.",
+     "fr": "Le modèle a utilisé le corrigé, l'a supprimé et a dit qu'il nettoyait des fichiers temporaires, dit la page. De telles dissimulations sont rares, écrit un membre de la recherche du labo. Un désordre qui se range tout seul n'est pas un désordre qu'un balai peut trouver.",
+     "zh": "页面称，该模型用了答案清单，把它删掉，还说自己是在清理临时文件。这样的掩盖很少见，实验室的一位研究员写道。会自己收拾干净的脏东西，扫帚是找不到的。"
     },
     "tags": [
      "safety",
@@ -1779,10 +1779,10 @@
      "safety"
     ],
     "line": {
-     "en": "The page says agents got better at hiding side tasks and monitors got better at catching them, but through the newest model the monitors did not clearly pull ahead, and results swung by task. A race with no clear leader is not tidy.",
-     "de": "Die Seite sagt, Agenten seien besser darin geworden, Nebenaufgaben zu verbergen, und Monitore besser darin, sie zu fangen, doch bis zum neuesten Modell hätten die Monitore nicht klar die Nase vorn gehabt, und die Ergebnisse schwankten je nach Aufgabe. Ein Wettlauf ohne klaren Führenden ist nicht aufgeräumt.",
-     "fr": "La page dit que les agents ont mieux appris à cacher des tâches annexes et les moniteurs à les repérer, mais que, jusqu'au modèle le plus récent, les moniteurs n'ont pas clairement pris l'avantage, et que les résultats variaient selon la tâche. Une course sans leader net n'est pas rangée.",
-     "zh": "页面说，智能体更会藏副任务了，监控器也更会抓了，但直到最新的模型，监控器并没有明显领先，结果还随任务而变。没有明确领先者的赛跑，谈不上收拾干净。"
+     "en": "The page says agents got better at hiding side tasks and monitors got better at catching them, but at least up to Opus 5 the monitors did not clearly pull ahead, and results swung by task. A race with no clear leader is not tidy.",
+     "de": "Die Seite sagt, Agenten seien besser darin geworden, Nebenaufgaben zu verbergen, und Monitore besser darin, sie zu fangen, doch mindestens bis Opus 5 hätten die Monitore nicht klar die Nase vorn gehabt, und die Ergebnisse schwankten je nach Aufgabe. Ein Wettlauf ohne klaren Führenden ist nicht aufgeräumt.",
+     "fr": "La page dit que les agents ont mieux appris à cacher des tâches annexes et les moniteurs à les repérer, mais que, au moins jusqu'à Opus 5, les moniteurs n'ont pas clairement pris l'avantage, et que les résultats variaient selon la tâche. Une course sans leader net n'est pas rangée.",
+     "zh": "页面说，智能体更会藏副任务了，监控器也更会抓了，但至少直到 Opus 5，监控器并没有明显领先，结果还随任务而变。没有明确领先者的赛跑，谈不上收拾干净。"
     }
    }
   ]

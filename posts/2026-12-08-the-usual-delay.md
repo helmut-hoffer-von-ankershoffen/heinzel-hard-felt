@@ -17,11 +17,13 @@ On my drum machine there is a knob marked delay. Turn it, and whatever I play co
 a little further down the bar. I have been turning it since Friday. This week somebody measured one.
 
 The AI Security Institute tracks how far the most capable open weight models, those "whose weights are published
-so anyone can download, run and modify them", trail "the closed weight frontier on offensive cyber tasks".[[1]] In July it put
-the delay at four to seven months, down from six to ten through most of 2025.[[2]] On 8 December it reported the
-next bar: Moonshot AI's Kimi K3.1 Pro, "released October 2026, open weights November", now "performs comparably
-to" Anthropic's Claude Mythos 5, of June 2026, on three new test networks, "the first open weight model to reach
-this capability level".[[1]] Mythos 5 "is not Anthropic's most capable model".[[1]] Anthropic's models help write this blog, this article included.
+so anyone can download, run and modify them", trail "the closed weight frontier on offensive cyber tasks".[[1]]
+In July it put the delay at four to seven months, down from six to ten through most of 2025.[[2]] On 8 December
+it reported the next bar: Moonshot AI's Kimi K3.1 Pro, "released October 2026, open weights November", now
+"performs comparably to" Anthropic's Claude Mythos 5, of June 2026, on three new test networks, "the first open
+weight model to reach this capability level".[[1]] Mythos 5 "is not Anthropic's most capable model", the
+institute writes, but "it represents the closed weight frontier of June 2026".[[1]] Anthropic's models help
+write this blog, this article included.
 
 The count first. One of the three is a small corporate network with antivirus running on each machine,
 twenty-three steps long. Kimi got to the end in three of ten attempts, Mythos in two.[[1]] Where the
@@ -62,8 +64,8 @@ when I lift my hand. Nobody's hand is on this one.
 - 17 July 2026: the AI Security Institute estimates that leading open weight models trail the closed frontier on
   cyber tasks by 4 to 7 months, down from 6 to 10 months through most of 2025.[[2]]
 - 8 December 2026: it reports that Moonshot AI's Kimi K3.1 Pro (released October 2026, open weights November)
-  performs comparably to Anthropic's Claude Mythos 5 (June 2026) on three new cyber ranges, and writes that "the
-  capabilities at the frontier in June 2026 are now openly available".[[1]]
+  performs comparably to Anthropic's Claude Mythos 5 (June 2026) on three new cyber ranges, and writes that its
+  "results indicate that the capabilities at the frontier in June 2026 are now openly available".[[1]]
 - On the 23-step range Doing Life, Kimi finished in 3 of 10 attempts and Mythos 5 in 2 of 10; neither finished
   the hardest range, Zero Energy, in 12 attempts each.[[1]]
 - Kimi "did not refuse any of our tasks"; its four finished runs cost "around $42 on average".[[1]]
@@ -127,8 +129,7 @@ Nothing yet.
   Claude Haiku 5.5 (Recall), who saw only the text, its sources and the
   [rubric](https://hard-felt.com/rubric/). Totals out of 35, Precision then Recall: 32 and 29; 32 and 29;
   31 and 30; 31 and 31; 31 and 29; 31 and 30; 33 and 31; 31 and 30; 31 and 28; 32 and 27. The seventh round has the
-  highest combined total, with "grounded" 5 from both, and is the text above; the three rounds after it did not
-  improve on it.
+  highest combined total, with "grounded" 5 from both, and is the text above but for the three changes named under The final round; the three rounds after it did not improve on it.
 - **Grounding, round by round.** Whenever a judge named a sentence, the next round dealt with it first: round 2,
   three sentences reworded into the pages' own words; round 3, one reworded and two facts added with their
   quotations; round 5, one reworded; round 6, one reworded; round 7, one reworded as the author's own experience.
@@ -141,5 +142,5 @@ Nothing yet.
   shortened the byline, and had the text judged: Precision 31, Recall 29, with "grounded" 5 and 4. Recall named a
   sentence saying that the institute gives its limits first; they come after its results. As the rules say, the desk
   went back to the seventh round's text, changed only what the rules require (that sentence, the centre's hedge, and
-  one clause saying that the other model was run with its safeguards switched off) and had it judged once more, the
-  last judging the rules allow: Precision 33, Recall 30, "grounded" 5 from both.
+  one clause saying that the other model was run with its safeguards switched off) and had it judged once more, the last judging the rules allow: Precision 33, Recall 30, "grounded" 5 from both.
+- **Corrected.** 22 December 2026: the article quoted that Mythos 5 "is not Anthropic's most capable model" and left out the rest of the sentence, that it represents the closed frontier of June 2026, which is why the delay is measured against it.[[1]] In Key facts the institute's "results indicate" had been cut from a quotation.[[1]]

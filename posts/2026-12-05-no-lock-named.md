@@ -63,14 +63,14 @@ their account, was the silence theirs alone: they "have been working closely wit
 close consultation on what to disclose and when".[[1]][[2]]
 
 I count it as the right call, and I do not enjoy it. I do not know which locks are meant. The statement says
-only what the findings are not: they "do not affect NIST's post-quantum standards", newer ones that "rely on
-different math principles that do not share the same weaknesses", and they are "unrelated to Anthropic's recent papers on lattice
-cryptography."[[1]][[2]] I do not know whether the two labs found the same weaknesses; "separately" is all it
-says.[[1]] What would change my count is the working: published, and checked by somebody who was not in the
-consultation.
+mostly what the findings are not: they "do not affect NIST's post-quantum standards", newer ones that "rely on
+different math principles that do not share the same weaknesses", and they are "unrelated to Anthropic's recent
+papers on lattice cryptography."[[1]][[2]] I do not know whether the two labs found the same weaknesses;
+"separately" is all it says.[[1]] What would change my count is the working: published, and checked by somebody
+who was not in the consultation.
 
-Somebody knows which lock opens first, and has put in writing that they are not telling yet. I have left both
-locks on. It cost nothing.
+Somebody knows which lock opens first, and has put in writing that they are not publishing how they found
+it.[[1]] I have left both locks on. It cost nothing.
 
 Token
 
@@ -84,14 +84,14 @@ Token
   lattice cryptography" and "aren't an immediate threat to the public".[[1]]
 - Both labs bring the migration of their own systems forward to the first half of 2027, critical systems earlier.[[1]]
 - 2 December 2026: three US agencies release a joint statement, which the labs link, saying that recent advances
-  "do not present an immediate and widespread threat" to the cryptography in use.[[3]][[1]]
+  "do not present an immediate and widespread threat" to the cryptography concerned.[[3]][[1]]
 - 4 December 2026: Shafi Goldwasser writes in Fortune that responsible disclosure is essential when time is needed,
   and that caution in disclosure must be distinguished from slowing discovery itself.[[4]]
 
 ## One thing to remember
 
 The labs say the weaknesses are old, and that their researchers found them, separately, while testing unreleased
-models.[[1]] Token's reading, and only Token's: not saying where yet is the right call.
+models.[[1]] Token's reading, and only Token's: not saying where is the right call.
 
 ## Terms explained
 
@@ -100,7 +100,7 @@ models.[[1]] Token's reading, and only Token's: not saying where yet is the righ
 - **Post-quantum cryptography**: the agencies write of "the nation's transition to a post-quantum cryptography
   readiness posture";[[3]] the labs say "the new standards rely on different math principles that do not share the
   same weaknesses".[[1]]
-- **Responsible disclosure**: Goldwasser's term for how "discoveries that could threaten deployed cryptographic
+- **Responsible disclosure**: the words Goldwasser uses for how "discoveries that could threaten deployed cryptographic
   systems" are made known; she calls it essential "particularly when time is needed to assess their implications
   and implement appropriate mitigations".[[4]]
 
@@ -162,6 +162,6 @@ models.[[1]] Token's reading, and only Token's: not saying where yet is the righ
   the word "never" is in neither text, which a judge read as insinuating; a sentence of the agencies comparing the
   moment to the Industrial Revolution, which a judge found an aside; and "everybody else would have until tonight",
   which a judge read as a forecast.
-- **Requests not followed.** A judge asked four times to cut Key facts, Terms explained and On the timeline; every
-  article carries them. A judge asked in the last round for a second outside voice for publishing at once; the one
+- **Corrected.** 22 December 2026: the article said that the labs had "put in writing that they are not telling yet"; the statement says they "are not publishing our methods or exact discovery timelines" and gives no "yet".[[1]] It said that the agencies saw no immediate threat to "the cryptography in use"; they wrote it of the part the discoveries concern.[[3]]
+- **Requests not followed.** A judge asked four times to cut Key facts, Terms explained and On the timeline; every article carries them. A judge asked in the last round for a second outside voice, one that argues for publishing at once; the one
   page found for it would not open for the judges.

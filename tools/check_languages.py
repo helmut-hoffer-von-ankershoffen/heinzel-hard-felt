@@ -10,7 +10,8 @@ long sentence left in English; every text that the data files hold per language 
 `corrections.yaml`, `scorecard.yaml`, `worry-or-sweep.yaml`, `data/timeline-i18n.yaml`, `data/translations.yaml`)
 has all four, none empty, in the same shape; every tag in `tags.yaml` has its name and definitions in the four;
 every timeline event, outside headline and source note has its translation; `pages/` and `posts/` hold the same
-files per language, and a post's translations keep its date, tags, picture, sources and sections.
+files per language, and a post's translations keep its date, tags, picture, sources, sections and numbers and
+translate its quotations.
 
 Built site: the same pages exist under `/`, `/de`, `/fr` and `/zh`; the sitemap, each page's alternates and the
 feeds name all four; every post is in every feed; every page carries the navigation that stays at the top
@@ -320,6 +321,44 @@ def frontmatter(path: Path) -> tuple[dict[str, str], str]:
     return meta, body
 
 
+QUOTES_MIN, QUOTES_SHARE = 6, 3  # six quotations and more than a third of them left in English
+NUMBERS_LOST = 3  # numbers that a whole section of the English has and the translation does not
+
+
+def running(text: str) -> str:
+    """The words of a post without drawings, addresses, source numbers and markup."""
+    text = re.sub(r"<svg.*?</svg>", " ", text, flags=re.DOTALL)
+    return re.sub(r"\]\([^)]*\)|\[\[\d+\]\]|<[^>]+>", " ", text)
+
+
+def quotes_left(english: str, text: str) -> tuple[int, int]:
+    """How many of the English post's quotations stand untranslated in a translation, and how many there are.
+
+    The house translates them. On 22 December 2026 two articles carried half of theirs in English in all three
+    languages, for readers who came for their own.
+    """
+    flat = " ".join(running(text).split()).replace("\u2019", "'")
+    body = running(english).rpartition("\n## ")[0]  # "How this was made" quotes rules and names
+    said = re.findall(r'["\u201c]([^"\u201c\u201d]{12,}?)["\u201d]', " ".join(body.split()).replace("\u2019", "'"))
+    quotes = [q.strip(" .,;:") for q in said if len(q.split()) >= LONG_WORDS - 1]
+    return sum(q in flat for q in quotes), len(quotes)
+
+
+def numbers_lost(english: str, text: str) -> list[tuple[str, list[str]]]:
+    """The sections in which a translation lacks numbers of the English: a later change that never reached it.
+
+    Months are left out (a language may write "that day"), and so are a few numbers a language words differently
+    (a billion, ten hundred millions): only a section that lacks NUMBERS_LOST or more is named.
+    """
+    out = []
+    pairs = zip(re.split(r"^## ", running(english), flags=re.M), re.split(r"^## ", running(text), flags=re.M), strict=True)
+    for mine, theirs in pairs:
+        lost = Counter(n for n in numbers(mine) if n[0] != "M") - Counter(numbers(theirs))
+        if lost.total() >= NUMBERS_LOST:
+            out.append((theirs.partition("\n")[0].strip() or "the text", sorted(lost.elements())))
+    return out
+
+
 def check_files(root: Path, problems: Problems) -> None:  # noqa: C901, PLR0912
     """pages/ and posts/: the same files per language; a translated post keeps what is not words."""
     english = {p.name for p in (root / "pages").glob("*.md")} | (
@@ -363,6 +402,12 @@ def check_files(root: Path, problems: Problems) -> None:  # noqa: C901, PLR0912
                 problems.add(where, "sources", "cites other source numbers than the English")
             if len(re.findall(r"^## ", body, re.MULTILINE)) != len(re.findall(r"^## ", text, re.MULTILINE)):
                 problems.add(where, "sections", "another number of sections than the English")
+                continue
+            left, all_quotes = quotes_left(body, text)
+            if left >= QUOTES_MIN and left * QUOTES_SHARE > all_quotes:
+                problems.add(where, "quotations", f"{left} of {all_quotes} quotations are still in English")
+            for section, lost in numbers_lost(body, text):
+                problems.add(where, "numbers", f"{section}: the English says {', '.join(lost)}, this version does not")
 
 
 # --- The built site ----------------------------------------------------------------------------------------------

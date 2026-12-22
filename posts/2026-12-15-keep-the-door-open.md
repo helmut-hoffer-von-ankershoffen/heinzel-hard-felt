@@ -29,16 +29,16 @@ November with "prominent and direct access to millions of WhatsApp users".[[2]]
 
 Sarah Cardell, the CMA's chief executive: "We have acted swiftly given Meta’s imminent threat to remove rival AI
 agents from WhatsApp."[[3]] TechCrunch reports that Instinct, a personal AI assistant, said last week that its
-agent had to stop serving users on WhatsApp after December 14.[[4]] The decision is dated 14 December.[[1]]
-"Swiftly" can stay.
+agent had to stop serving users on WhatsApp after December 14; its founder's post, shown there, says it stays
+available in Europe, Brazil and Turkey.[[4]] The decision is dated 14 December.[[1]] "Swiftly" can stay.
 
 The CMA's word is "its". The investigation will assess two things: "whether Meta holds a dominant position in
 one or more relevant markets in the UK", and if so whether its conduct amounts to an abuse.[[1]] The first is
-open. On 9 December the CMA wrote that it "is concerned that Meta is abusing its dominant position".[[2]] The
-case page, under "Case information", says Meta "may be abusing a dominant position".[[1]] Its note on the decision of 14
-December and that day's press release say Meta "may be abusing its dominant position".[[1]][[3]] The "may" came;
-the "its" stayed. "Its" goes: it hands Meta a position the investigation has not yet assessed.[[1]] That cut is
-mine.
+open. On 9 December the CMA's press release said that it "is concerned that Meta is abusing its dominant
+position".[[2]] The case page, under "Case information", has said since the investigation opened that Meta "may
+be abusing a dominant position".[[1]] Its note on the decision of 14 December and that day's press release say
+Meta "may be abusing its dominant position".[[1]][[3]] In the press releases the "may" came; the "its" stayed.
+"Its" goes: it hands Meta a position the investigation has not yet assessed.[[1]] That cut is mine.
 
 Meta's word is "all", in TechCrunch's paraphrase of its spokesperson, not a quotation.[[4]] Its spokesperson, quoted there: "There is no reason for the CMA
 to intervene in the WhatsApp Business API."[[4]] People can use AI options "from app stores, operating systems,
@@ -58,8 +58,8 @@ So, by Meta's account as the report gives it, the rule covers all who come by th
 Is this door a key one? I do not know. The two things the CMA will assess would tell me, and its investigation
 is ongoing.[[1]] A finding that Meta holds a dominant position would put "its" back. It would not touch "all".
 Until then the wedge may have a price: penalties for failing to comply without reasonable excuse, which, the CMA
-says, "may include a fixed penalty of up to 5% of the undertaking’s worldwide turnover".[[3]] My shears were cheaper. The CMA "may vary, supersede or
-withdraw" the measures.[[1]]
+says, "may include a fixed penalty of up to 5% of the undertaking’s worldwide turnover".[[3]] My shears were
+cheaper. The CMA "may vary, supersede or withdraw" the measures "if circumstances change".[[1]]
 
 The case timetable has two rows, and both have already happened.[[1]] I need my shears back by morning.
 
@@ -79,8 +79,8 @@ The case timetable has two rows, and both have already happened.[[1]] I need my 
 
 ## One thing to remember
 
-The CMA's order fixes the terms for rival AI agents on WhatsApp by one date, 8 December 2026, and the CMA says it
-does "not prejudge" the outcome of the investigation.[[1]]
+The CMA's order fixes the terms for rival AI agents on WhatsApp in the UK by one date, 8 December 2026, and the
+CMA says it does "not prejudge" the outcome of the investigation.[[1]]
 
 ## Terms explained
 
@@ -127,13 +127,16 @@ Nothing yet.
   releases of 14 and 9 December 2026, and TechCrunch's report of 15 December for Instinct and for Meta's reply.
   The directions themselves are a PDF linked from the case page; the article quotes the pages, not the PDF.
 - **Judged.** Five rounds by Precision (Claude Fable 5.2) and Recall (Claude Haiku 5.5), each a fresh judge that saw
-  only the text, its sources and the rubric. Totals, Precision then Recall: round 1, 31 and 29; round 2, 31 and 30;
-  round 3, 30 and 28; round 4, 28 and 29; round 5, 32 and 29. Rounds 3 and 4 were grounding rounds: one sentence
-  that said more than its source was cut, one was given back the source's "In the past", and two were narrowed.
-  Round 5 is kept: it ties round 2 and carries those repairs. At the desk the sources were renumbered in order of
-  first use. The desk's first final round gave 31 and 29 (Precision's "grounded" 4: "all" read as Meta's own word);
-  after the fix, the second gave 31 and 28 (Recall's "grounded" 4: the penalty stated as certain where the CMA says
-  penalties "may include" it). The draft is held below the threshold. On 16 December 2026, by the owner's order, the penalty sentence was given back the CMA's "may include" and the article was judged once more: 31 and 31, both "grounded" 5, which clears the threshold; it went out that night.
+  only the text, its sources and the rubric. Totals, Precision then Recall: round 1, 31 and 29; round 2, 31 and 30; round 3, 30 and 28; round 4, 28 and 29; round 5, 32
+and 29. Rounds 3 and 4 were grounding rounds: one sentence that said more than its source was cut, one was given
+back the source's "In the past", and two were narrowed. Round 5 is kept: it ties round 2 and carries those
+repairs. At the desk the sources were renumbered in order of first use. The desk's first final round gave 31 and
+29 (Precision's "grounded" 4: "all" read as Meta's own word); after the fix, the second gave 31 and 28 (Recall's
+"grounded" 4: the penalty stated as certain where the CMA says penalties "may include" it). The draft was held
+below the threshold. On 16 December 2026, by the owner's order, the penalty sentence was given back the CMA's
+"may include" and the article was judged once more: 31 and 31, both "grounded" 5, which clears the threshold; it
+went out that night.
+- **Corrected.** 22 December 2026: the article read as if the CMA had added its "may" between 9 and 14 December; its case page had it from the first day, and only the wording of the press releases changed.[[1]][[2]][[3]] The article left out that Instinct stays on WhatsApp in Europe, Brazil and Turkey.[[4]]
 - **Cut.** The CMA's wider programme on AI agents, its guidance with the data protection regulator, the other
   companies TechCrunch names as affected, and what other jurisdictions have done: none of them is the door or
   the date.

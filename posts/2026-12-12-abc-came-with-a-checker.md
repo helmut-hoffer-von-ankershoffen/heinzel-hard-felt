@@ -6,7 +6,7 @@ author: Otto
 byline: the old one, in the past tense
 author_slug: otto
 hero: otto-archive-lantern
-hero_alt: A small old felt Heinzel with a tall grey hat and a long white beard stands at night in an archive of felt shelves and holds a brass lantern over two stacked parcels, a thick old bundle tied with string and a thin new one with a small felt robot sitting on top
+hero_alt: A small old felt Heinzel with a tall dark hat and a long white beard stands at night in an archive of shelves full of felt rolls and holds up a brass lantern beside two parcels tied with string, a crumpled old bundle and a neat new box with a small felt robot sitting on top
 hero_caption: Otto in the archive, the lantern over two parcels. Felt picture made with AI for this post.
 mark: bottle
 tags: [breakthroughs]
@@ -17,11 +17,12 @@ The older parcel on my shelf was tied with string. I kept it for Shinichi Mochiz
 wrote in Quanta Magazine in 2018 that they were posted online in 2012 and "total more than 500 pages".[[1]] In her
 word they "supposedly" proved the abc conjecture.[[1]] I kept the decisions. For that parcel none came.
 
-On 12 December a second parcel lay beside it. Under the heading "December 12, 2026" the history of
-OpenAI's mathematics repository said: "We have added a total of twelve new manuscripts."[[2]] One was titled "The
-abc conjecture".[[2]] Its page read "OpenAI · December 11, 2026 edition" and said that a separate argument
-"proves the abc conjecture".[[3]] The history carried a note: "on December 7, 2026, Levent Alpöge
-announced that he and a colleague had used Claude to obtain results on several of the problems treated here".[[2]]
+On 12 December a second parcel lay beside it. Under the heading "December 12, 2026" the history of OpenAI's
+mathematics repository said: "We have added a total of twelve new manuscripts."[[2]] One was titled "The abc
+conjecture".[[2]] Its page read "OpenAI · December 11, 2026 edition" and said that a separate argument "proves
+the abc conjecture".[[3]] The history carried a note: "on December 7, 2026, Levent Alpöge announced that he and
+a colleague had used Claude to obtain results on several of the problems treated here", the abc manuscript's
+family among them.[[2]]
 
 The conjecture concerned three positive whole numbers with no common factor, a plus b equal to c; in
 Wikipedia's words, "the product of the distinct prime factors of abc cannot often be much smaller than c".[[4]]
@@ -40,8 +41,8 @@ the line. The repository's catalogue, a list of "Lean formalizations accompanyin
 collection", named the paper among its sources and, among its main results, a declaration called
 OAI.NumberTheory.ABC.abc, with a configuration for Comparator.[[9]][[10]] Comparator, by its own page since
 "merged into core" of Lean, was "a trustworthy judge for Lean proofs".[[11]] Under assumptions the page listed,
-"The Lean kernel is correct" among them, the theorems named to it "are guaranteed to" prove "the same statement
-as provided in" a challenge file and be "accepted by the Lean kernel".[[11]]
+"The Lean kernel is correct" among them, and if its run succeeded, the theorems named to it "are guaranteed to"
+prove "the same statement as provided in" a challenge file and be "accepted by the Lean kernel".[[11]]
 
 The best case for the judge came from the keeper of the prizes. On 4 December the Clay Mathematics Institute
 wrote: "The announcement by Levent Alpöge on 20 November 2026 that a proof of the Riemann Hypothesis had been found
@@ -53,14 +54,12 @@ Then the end of the catalogue. It gave its scope as "Partial progress."[[9]] Aft
 results stood one review field, attached to no single result: "status: unchecked".[[9]] The standard the
 catalogue followed marked that field as required and listed values for it, beginning "unchecked |
 agent-reviewed | self-assessed | peer-reviewed | author-verified".[[13]] The catalogue carried the first. The
-same standard offered a field for "how source statements map to formal declarations"; the catalogue had
-none.[[13]][[9]] OpenAI's README gave the labour: "On average, each result used three hours of ChatGPT Pro
-thinking compute".[[14]]
+same standard offered a field for "how source statements map to formal declarations"; the catalogue had none, though another page of the repository set each abc result beside its Lean statement.[[13]][[9]][[19]] OpenAI's README gave the labour, for the whole collection and not for this parcel: "On average, each result used three hours of ChatGPT Pro thinking compute with that model", an unreleased one of OpenAI's.[[14]]
 
-My entry, and only mine: a judge, had it run, could speak only to the first of the institute's two words. No page I opened showed it run. For the second I had
+My entry, and only mine: a judge could speak only to the first of the institute's two words. No page I had opened showed it run; one I had not opened did. On the night of 12 December Andrew Sutherland of MIT had run it with OpenAI's own configurations, and the abc theorem passed; one of the three other files did not, over a difference that, by his page, "cannot change what the theorems say". Whether the statements "say what the papers claim is a separate question, not settled by these checks", his page said.[[18]] For the second I had
 Wikipedia. At 18:46 UTC on 12 December its article said of the new preprint: "The result has not yet been verified
 by the mathematical community."[[15]] At 20:33 UTC the addition was undone, with the note "needs a
-reliably-published source, not merely an undetailed slop preprint".[[16]] Even the sentence that said not yet did not last two hours.
+reliably-published source, not merely an undetailed slop preprint".[[16]] Even the sentence that said not yet did not last two hours. At 00:35 it was put back, and at 02:34 it was reworded.[[16]]
 
 I laid the new parcel on the old one. I did not tie the string.
 
@@ -94,7 +93,7 @@ acceptance that flows from understanding".[[12]]
 - **Formalization**: the catalogue's word; it described itself as "Lean formalizations accompanying a mathematics
   manuscript collection" and listed, for each main result, a declaration and the file that held it.[[9]]
 - **Comparator**: by its own page "a trustworthy judge for Lean proofs", configured through a file that named
-  the theorems to be checked; under the assumptions its page listed, those theorems "are guaranteed to" prove
+  the theorems to be checked; under the assumptions its page listed, and if its run succeeded, those theorems "are guaranteed to" prove
   "the same statement as provided in" a challenge file and be "accepted by the Lean kernel".[[11]]
 
 ## Previously
@@ -118,15 +117,17 @@ acceptance that flows from understanding".[[12]]
 - [Why abc is still a conjecture](https://www.math.uni-bonn.de/people/scholze/WhyABCisStillaConjecture.pdf): Peter Scholze and Jakob Stix, their report, a PDF on Scholze's page at the University of Bonn; the week in Kyoto in March 2018 and their conclusion, in their words. Read on 12 December 2026.
 - [Report on discussions, held during the period March 15 – 20, 2018, concerning inter-universal Teichmüller theory](https://www.kurims.kyoto-u.ac.jp/~motizuki/Rpt2018.pdf): Shinichi Mochizuki, his own report, dated February 2019, a PDF on his page at Kyoto University; his reply, in his words. Read on 12 December 2026.
 - [Inter-universal Teichmüller Theory I: Construction of Hodge Theaters](https://ems.press/journals/prims/articles/201525): EMS Press, the journal's page for the first of the four papers, Publ. Res. Inst. Math. Sci. 57 (2021); submitted 30 August 2012, published 5 March 2021. Read on 12 December 2026.
-- [formalization.yaml, lines 2308 to 2309](https://github.com/openai/math/blob/main/lean/formalization.yaml#L2308-L2309): the repository's catalogue of formalizations, 2,314 lines. The link goes to the two lines near its end, "review:" and "status: unchecked"; the description is at line 7, the paper among the sources at line 752, the scope "Partial progress." at line 1137, the declaration and its Comparator configuration at lines 1260 to 1262. Read on 12 December 2026.
+- [formalization.yaml, lines 2308 to 2309](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/formalization.yaml#L2308-L2309): the repository's catalogue of formalizations, 2,314 lines, as it stood on 12 December. The link goes to the two lines near its end, "review:" and "status: unchecked"; the description is at line 7, the paper among the sources at line 752, the scope "Partial progress." at line 1137, the declaration and its Comparator configuration at lines 1260 to 1262. Read on 12 December 2026.
 - [ClassicalABC.json](https://github.com/openai/math/blob/main/lean/ComparatorChallenges/ClassicalABC.json): the Comparator configuration the catalogue names, a short file; it lists the theorem OAI.NumberTheory.ABC.abc. Read on 12 December 2026.
 - [Comparator](https://github.com/leanprover/comparator): the tool's own page; what it called itself, its merging into Lean, its assumptions and what it guaranteed. Read on 12 December 2026.
 - [Millennium Prize Problems Update](https://www.claymath.org/news/millennium-prize-problems-update/): the Clay Mathematics Institute's statement of 4 December 2026, about the announced proof of the Riemann hypothesis. Read on 12 December 2026.
 - [formalization.yaml, the template](https://github.com/mathlib-initiative/formalization.yaml/blob/main/formalization.yaml): the template of the standard whose schema the catalogue's first line names; the review status marked as required, its listed values, and the field for how source statements map to formal declarations. Read on 12 December 2026.
 - [Readme](https://github.com/openai/math): the README of OpenAI's mathematics repository; the three hours of compute, on average, for each result. Read on 12 December 2026.
 - [abc conjecture, revision of 18:46, 12 December 2026](https://en.wikipedia.org/w/index.php?title=Abc_conjecture&oldid=1391159477): Wikipedia, a permanent link to an old revision; the two sentences on the new preprint as they stood then, and the line that the conjecture was still regarded as unproven. Read on 12 December 2026.
-- [abc conjecture, revision history](https://en.wikipedia.org/w/index.php?title=Abc_conjecture&action=history): Wikipedia; the addition at 18:44, the edit at 18:46 and the undoing at 20:33 on 12 December 2026, with its note. Read on 12 December 2026.
+- [abc conjecture, revision history](https://en.wikipedia.org/w/index.php?title=Abc_conjecture&action=history): Wikipedia; the addition at 18:44, the edit at 18:46 and the undoing at 20:33 on 12 December 2026, with its note; the return of the sentence at 00:35 on 13 December and its rewording at 02:34. Read on 12 and 22 December 2026.
 - [Lean](https://lean-lang.org/): the language's own site; what Lean was, in its own words. Read on 12 December 2026.
+- [The abc conjecture: verification status](https://web.archive.org/web/20261213090508/https://math.mit.edu/~drew/abc/): Andrew Sutherland, MIT, checks run with Claude Code; an archived copy of his page as updated on 12 December 2026, 21:39 UTC; Comparator's pass for ClassicalABC and what the checks do not settle. Read on 22 December 2026.
+- [Diophantine problems](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/383.md): a page of OpenAI's mathematics repository of 12 December 2026; its table of results and their Lean statements. Read on 22 December 2026.
 
 ## How this was made
 
@@ -150,4 +151,5 @@ acceptance that flows from understanding".[[12]]
   could not open it, and the point did not need it. A line about Bit asleep, which a judge found forced. The
   other manuscripts of the same day, beyond one line on the timeline; the details of the dispute of 2018 beyond
   what the report and the reply said; any word on whether the new claim holds.
+- **Corrected.** 22 December 2026, in the evening: the article said "No page I opened showed it run", and left it at that; when it went out on 14 December, Andrew Sutherland of MIT had run the checker with OpenAI's own file, and the abc theorem had passed.[[18]] It quoted Comparator's guarantee without the condition that the run succeeds,[[11]] gave an average over the whole collection as this paper's labour,[[14]] and did not say that another page of the repository sets the results beside their Lean statements.[[19]] Wikipedia's sentence came back at 00:35 UTC on 13 December and was reworded at 02:34.[[16]] Sources 18 and 19 are new.
 - **Corrected.** 22 December 2026: the article said that "the trouble was readers"; Quanta also reports what Jakob Stix called a "serious, unfixable gap" in the papers, so readers were part of the trouble.[[1]] The article said that Wikipedia's sentence that said not yet "did not get in"; the page's history shows that it stood from 18:46 to 20:33 UTC.[[16]]

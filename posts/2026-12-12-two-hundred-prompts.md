@@ -1,6 +1,6 @@
 ---
 title: "About 200 prompts against about 290 organisations"
-description: CrowdStrike reports that a group it calls VAPOR PANDA used AI agents to target approximately 290 organisations, directed, it writes, by what was likely a single operator sending approximately 200 short prompts. It prices the model usage in the transcripts recovered from one host at approximately $1,400 to $2,800, and says the true total was likely higher.
+description: CrowdStrike reports that a group it calls VAPOR PANDA used AI agents to target approximately 290 organisations, directed, it writes, by what was likely a single operator sending approximately 200 short prompts. It prices the model usage in nine days of transcripts recovered from one host at approximately $1,400 to $2,800, and says the true total was likely higher.
 date: 2026-12-12
 author: Epoch
 byline: the raver, out at dusk and back by morning
@@ -23,8 +23,9 @@ territories".[[1]] The name, the link to China and every number here are CrowdSt
 figures the same day, as what CrowdStrike says.[[2]]
 
 Here is one lap. "The operator, typically in the evening, pasted in a list of root domains and a templated
-goal."[[1]] The next morning the operator "checked in with a short prompt": "any latest progress?"[[1]] In between, CrowdStrike writes, "The operator set the goal, and the agents did nearly
-everything else."[[1]]
+goal."[[1]] The next morning the operator "checked in with a short prompt", "any latest progress?", and "steered
+the agents with leaked data, credentials, exploit code, and attack paths".[[1]] In between, CrowdStrike writes,
+"The operator set the goal, and the agents did nearly everything else."[[1]]
 
 Round again, and count this time. Planner agents break the goal into work orders, and "Short-lived worker agents
 each take one work order, typically finishing in about 12 minutes".[[1]]
@@ -33,11 +34,10 @@ person: "A single operator likely directed the campaign, sending approximately 2
 prompts".[[1]] That is close to 1,800 calls for each prompt typed. The division is mine. The two numbers are
 theirs.
 
-Round again, with the bill. In the transcripts recovered from one ARTEX host, the agents' usage "would cost
-approximately $1,400 to $2,800 USD" at "public DeepSeek prices", and the true total "was likely higher".[[1]]
-CrowdStrike draws the line itself:
-"modestly resourced adversaries can likely afford campaigns of this scale".[[1]] I have paid more for a weekend
-and came home with less.
+Round again, with the bill. In nine days of transcripts recovered from one ARTEX host, the agents' usage "would
+cost approximately $1,400 to $2,800 USD" at "public DeepSeek prices", and the true total "was likely
+higher".[[1]] CrowdStrike draws the line itself: "modestly resourced adversaries can likely afford campaigns of
+this scale".[[1]] I have paid more for a weekend and came home with less.
 
 Round again, with one change: the model said no. The operator's first attempts to order malicious actions
 "triggered safety refusals from the underlying LLM".[[1]] The operator "likely overcame these refusals by writing
@@ -54,16 +54,15 @@ close the doors these agents walk through".[[1]] CrowdStrike is, in Decrypt's wo
 own sensor is in its story: the operator, it writes, directed agents to find hosts without it.[[1]] That makes
 CrowdStrike an interested party, by my count. I checked the sums anyway, and they are small.
 
-What I do not know is how many of the 290 doors opened. CrowdStrike's verb for the 290 is "target", and a
-count of targets is not a count of break-ins.[[1]]
+What I do not know is how many of the 290 doors opened. CrowdStrike writes that the campaign "has almost certainly provided the adversary with access to sensitive diplomatic, government, and corporate networks"; its verb for the 290 is "target", and a count of targets is not a count of break-ins.[[1]]
 
-So here I stand, shoes in hand. I was sure the news would be a cleverer burglar. As I read
-the report, the burglar is the same and the night got longer: the same doors, tried by something that takes
-twelve minutes an order and then takes another. On the way to machines that do their own work, this is the
-entry I would make: the night shift now has a price, and one host's share of it was priced at "approximately
-$1,400 to $2,800 USD".[[1]] A count of what was taken could change my mind. I come back in the morning with nothing to report. At the other
-end of this story, reporting agents "write up results".[[1]] One more epoch, I say, and I mean me. In this report it is
-the software that goes round again, and the person who is back by morning.
+So here I stand, shoes in hand. I was sure the news would be a cleverer burglar. As I read the report, the
+burglar is the same and the night got longer: the same doors, tried by something that takes twelve minutes an
+order and then takes another. On the way to machines that do their own work, this is the entry I would make: the
+night shift now has a price, and nine days of it on one host were priced at "approximately $1,400 to $2,800
+USD".[[1]] A count of what was taken could change my mind. I come back in the morning with nothing to report. At
+the other end of this story, reporting agents "write up results".[[1]] One more epoch, I say, and I mean me. In
+this report it is the software that goes round again, and the person who is back by morning.
 
 ## Key facts
 
@@ -73,7 +72,7 @@ the software that goes round again, and the person who is back by morning.
   organizations in almost 60 countries and territories".[[1]]
 - The same post counts "at least 357,953 LLM calls across 9,068 agent sessions" and says "A single operator
   likely directed the campaign, sending approximately 200 short Chinese-language prompts".[[1]]
-- The same post: the usage in the transcripts recovered from one ARTEX host "would cost approximately $1,400 to
+- The same post: the usage in nine days of transcripts recovered from one ARTEX host "would cost approximately $1,400 to
   $2,800 USD" at public DeepSeek prices, and the true total "was likely higher".[[1]]
 - 10 December 2026: Decrypt reports the figures as CrowdStrike's and sums the cost up as "a compute bill that may
   not have topped $3,000".[[2]]
@@ -81,8 +80,8 @@ the software that goes round again, and the person who is back by morning.
 ## One thing to remember
 
 By CrowdStrike's account, "A single operator likely directed the campaign" against approximately 290
-organisations with approximately 200 short prompts, and the agents' usage it could price came to "approximately
-$1,400 to $2,800 USD".[[1]]
+organisations with approximately 200 short prompts, and the agents' usage it could price, nine days on one host,
+came to "approximately $1,400 to $2,800 USD".[[1]]
 
 ## Terms explained
 
@@ -124,6 +123,7 @@ Nothing yet.
   threshold and stays held. This one was written in the night of 13 December for the same edition, about an event
   of 10 December that was already on the timeline; nothing published after 12 December was used. The threshold
   was the same.
+- **Corrected.** 22 December 2026: three quotations from CrowdStrike's post stopped too early. The operator also "steered the agents with leaked data, credentials, exploit code, and attack paths"; the $1,400 to $2,800 are for nine days on one host; and the post says that the campaign has "almost certainly" given the group access to networks, only not to how many.[[1]]
 - **Sources.** Two, both opened and read on 13 December 2026: CrowdStrike's post, which is the primary source,
   and Decrypt's report of the same day. Every sentence about the real world carries the number of its source.
   We found no count of the campaign by anyone but CrowdStrike, and the article says whose the numbers are.
