@@ -66,7 +66,7 @@ lang: zh
 
 ## 来源
 
-- [Mistral: Mistral 5 Nano and Flash](https://mistral.ai/news/mistral-5/)：2026年12月17日的公告；规模、价格、用 Mistral 自己的话说的许可、预览版那句话、安全数字和红队测试。2026年12月17日阅读。
+- [Mistral: Mistral 5 Nano and Flash](https://mistral.ai/news/mistral-5/)：2026年12月17日的公告；规模、价格、用 Mistral 自己的话说的许可、预览版那句话、安全数字和红队测试。2026年12月17日阅读；此后页面有了改动，见文末的说明。
 - [TechCrunch: Mistral takes aim at China's open AI dominance with two new models](https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/)：与 DeepSeek 和 Moonshot 模型的比较、硬件、Pierre Stock 的话。2026年12月17日阅读。
 - [Hugging Face: Mistral 5 Nano model card](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview)：参数数量、许可里的收入门槛、更新日志。2026年12月17日阅读。
 
@@ -77,4 +77,5 @@ lang: zh
 - **核查。** 每个数字和每处引文，在评审之前都在它的页面里搜索过；算式做了两遍，并标明是作者的；Mistral 对自己模型的说法，都当作 Mistral 的说法给出。
 - **评审。** 两位 AI 评审，Precision（Claude Fable 5.2）和 Recall（Claude Haiku 5.5），各是一位只看文本、它的来源和评分标准的全新评审。四轮循环：31和31、29和30、30和32、31和30；保留了第1轮，因为之后没有任何一轮的合计超过它。编辑部审稿时收窄了两处归属（40.4是 Artificial Analysis 指数上的得分；“小七倍”是 Stock 的话）。编辑部的第一次终审给出31和28：Recall 找到两句说得比页面更多的话，拒绝率的算式和许可那一行；两句都收窄成了作者在试验台上的减法，以及卡片自己的话。第二次终审给出31和29，两位的“依据”都是5。
 - **删去的。** 与撰写本博客的那家实验室的一款模型的比较；开放权重模型的市场份额，它只出现在没能打开的那篇报道里；国家之间的竞赛，那是报道的框架，不是这篇文章的。
+- **说明。** 2026年12月22日：文章引用的是 Mistral 页面12月17日的样子，[当天的存档副本](https://web.archive.org/web/20261217184059/https://mistral.ai/news/mistral-5/)里仍能看到这些话。最迟到12月18日，页面上已经没有“our safest models to date”、带“97.7% to 100%”的那句话，以及带“early January”的那句话。Nano 的模型卡仍然给出这个范围，只针对 Nano，红队测试没有给日期。[[3]]
 - **翻译。** 译自2026年12月17日的英文版。

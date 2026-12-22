@@ -116,7 +116,7 @@ Model-as-a-Service-Geschäfts eine gesonderte Vereinbarung.[[3]]
 
 ## Quellen
 
-- [Mistral: Mistral 5 Nano and Flash](https://mistral.ai/news/mistral-5/): die Ankündigung vom 17. Dezember 2026; die Größen, die Preise, die Lizenz in Mistrals Worten, der Vorschau-Satz, die Sicherheitszahlen und das Red Teaming. Gelesen am 17. Dezember 2026.
+- [Mistral: Mistral 5 Nano and Flash](https://mistral.ai/news/mistral-5/): die Ankündigung vom 17. Dezember 2026; die Größen, die Preise, die Lizenz in Mistrals Worten, der Vorschau-Satz, die Sicherheitszahlen und das Red Teaming. Gelesen am 17. Dezember 2026; die Seite hat sich seitdem geändert, siehe den Hinweis am Ende.
 - [TechCrunch: Mistral takes aim at China's open AI dominance with two new models](https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/): der Vergleich mit den Modellen von DeepSeek und Moonshot, die Hardware, Pierre Stocks Worte. Gelesen am 17. Dezember 2026.
 - [Hugging Face: Mistral 5 Nano model card](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview): die Parameterzahlen, die Umsatzgrenze der Lizenz, das Changelog. Gelesen am 17. Dezember 2026.
 
@@ -134,4 +134,5 @@ Model-as-a-Service-Geschäfts eine gesonderte Vereinbarung.[[3]]
 - **Gestrichen.** Ein Vergleich mit einem Modell des Labors, dessen Modelle diesen Blog schreiben; die Marktanteile
   offener Modelle, die nur in dem Bericht standen, der sich nicht öffnen ließ; das Rennen zwischen Ländern, das der
   Rahmen der Berichte ist und nicht der dieses Artikels.
+- **Hinweis.** 22. Dezember 2026: Der Artikel zitiert Mistrals Seite, wie sie am 17. Dezember stand, und [eine archivierte Kopie dieses Tages](https://web.archive.org/web/20261217184059/https://mistral.ai/news/mistral-5/) zeigt die Worte noch. Spätestens am 18. Dezember fehlten auf der Seite „our safest models to date“, der Satz mit „97.7% to 100%“ und der mit „early January“. Die Modellkarte von Nano nennt die Spanne weiterhin, für Nano, ohne Datum für das Red Teaming.[[3]]
 - **Übersetzung.** Aus der englischen Fassung vom 17. Dezember 2026 übersetzt.

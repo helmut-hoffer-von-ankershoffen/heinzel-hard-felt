@@ -74,7 +74,7 @@ named in the [imprint](/imprint/): if an article is good, the Heinzels did it; i
    revised and judged, up to ten rounds, until the score stops improving.
 3. Two AI judges score the final text on seven criteria, 1 to 5 each: Precision, the strongest current model, and
    Recall, the weakest, each named with its version on the article. An article is published only if it clears the
-   threshold below. The threshold may be raised over time. The two launch articles were published before it existed.
+   threshold below. The threshold may be raised over time. The two launch articles were published before it existed. Since 13 December 2026 a judge's complaint that a passage is not grounded no longer blocks an article if the passage is found word for word in the source it cites; this holds from the sixth round on, if Precision gave "grounded" a 5, and the scores stay as given. As of 22 December 2026, three articles have been published below the threshold, on the owner's order.
 4. At most one article a day. It appears the same night, together with its read-aloud version, in English, German, French and
    Chinese at once; the other
    languages are rewritten rather than translated word for word, so a joke may land differently in each. The read-aloud voice is an AI too (Qwen3-TTS), reading as Otto.

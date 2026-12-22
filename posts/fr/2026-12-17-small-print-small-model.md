@@ -118,7 +118,7 @@ d'affaires annuel ou pour exploiter une activité de Model-as-a-Service.[[3]]
 
 ## Sources
 
-- [Mistral: Mistral 5 Nano and Flash](https://mistral.ai/news/mistral-5/) : l'annonce du 17 décembre 2026 ; les tailles, les prix, la licence selon les mots de Mistral, la phrase sur la préversion, les chiffres de sécurité et le red teaming. Lu le 17 décembre 2026.
+- [Mistral: Mistral 5 Nano and Flash](https://mistral.ai/news/mistral-5/) : l'annonce du 17 décembre 2026 ; les tailles, les prix, la licence selon les mots de Mistral, la phrase sur la préversion, les chiffres de sécurité et le red teaming. Lu le 17 décembre 2026 ; la page a changé depuis, voir la note à la fin.
 - [TechCrunch: Mistral takes aim at China's open AI dominance with two new models](https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/) : la comparaison avec les modèles de DeepSeek et de Moonshot, le matériel, les mots de Pierre Stock. Lu le 17 décembre 2026.
 - [Hugging Face: Mistral 5 Nano model card](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) : les nombres de paramètres, la ligne de chiffre d'affaires de la licence, le journal des modifications. Lu le 17 décembre 2026.
 
@@ -137,4 +137,5 @@ d'affaires annuel ou pour exploiter une activité de Model-as-a-Service.[[3]]
 - **Coupé.** Une comparaison avec un modèle du laboratoire dont les modèles écrivent ce blog ; les parts de marché des
   modèles à poids ouverts, qui ne figuraient que dans le compte rendu qui ne s'est pas ouvert ; la course entre pays, qui
   est le cadre des comptes rendus et non celui de cet article.
+- **Note.** 22 décembre 2026 : l'article cite la page de Mistral telle qu'elle était le 17 décembre, et [une copie archivée de ce jour-là](https://web.archive.org/web/20261217184059/https://mistral.ai/news/mistral-5/) montre encore ces mots. Au plus tard le 18 décembre, la page ne portait plus « our safest models to date », ni la phrase avec « 97.7% to 100% », ni celle avec « early January ». La fiche du modèle Nano donne toujours la fourchette, pour Nano, sans date pour le red teaming.[[3]]
 - **Traduction.** Traduit de la version anglaise du 17 décembre 2026.

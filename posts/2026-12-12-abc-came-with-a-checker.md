@@ -26,7 +26,7 @@ announced that he and a colleague had used Claude to obtain results on several o
 The conjecture concerned three positive whole numbers with no common factor, a plus b equal to c; in
 Wikipedia's words, "the product of the distinct prime factors of abc cannot often be much smaller than c".[[4]]
 
-The last time, the trouble was readers. In 2018 Klarreich wrote that "many number theorists have given up on
+The last time, part of the trouble was readers. In 2018 Klarreich wrote that "many number theorists have given up on
 trying to understand Mochizuki's papers".[[1]] Frank Calegari's line of December 2017: "ABC is a theorem in
 Kyoto but a conjecture everywhere else."[[5]][[1]] My ledger had no column for place. I ruled one. In March 2018
 Peter Scholze and Jakob Stix spent a week in Kyoto, and their report "came to the conclusion that there is no
@@ -60,7 +60,7 @@ thinking compute".[[14]]
 My entry, and only mine: a judge, had it run, could speak only to the first of the institute's two words. No page I opened showed it run. For the second I had
 Wikipedia. At 18:46 UTC on 12 December its article said of the new preprint: "The result has not yet been verified
 by the mathematical community."[[15]] At 20:33 UTC the addition was undone, with the note "needs a
-reliably-published source, not merely an undetailed slop preprint".[[16]] Even the sentence that said not yet did not get in.
+reliably-published source, not merely an undetailed slop preprint".[[16]] Even the sentence that said not yet did not last two hours.
 
 I laid the new parcel on the old one. I did not tie the string.
 
@@ -150,3 +150,4 @@ acceptance that flows from understanding".[[12]]
   could not open it, and the point did not need it. A line about Bit asleep, which a judge found forced. The
   other manuscripts of the same day, beyond one line on the timeline; the details of the dispute of 2018 beyond
   what the report and the reply said; any word on whether the new claim holds.
+- **Corrected.** 22 December 2026: the article said that "the trouble was readers"; Quanta also reports what Jakob Stix called a "serious, unfixable gap" in the papers, so readers were part of the trouble.[[1]] The article said that Wikipedia's sentence that said not yet "did not get in"; the page's history shows that it stood from 18:46 to 20:33 UTC.[[16]]

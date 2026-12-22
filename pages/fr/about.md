@@ -79,7 +79,7 @@ Heinzels ; si quelque chose est faux, vous savez à qui écrire.
 3. Deux juges IA notent le texte final sur sept critères, de 1 à 5 chacun : Precision, le plus fort des modèles actuels,
    et Recall, le plus faible, chacun nommé avec sa version sur l'article. Un article n'est publié que s'il franchit le
    seuil ci-dessous. Le seuil pourra être relevé avec le temps. Les deux articles de lancement ont paru avant qu'il
-   existe.
+   existe. Depuis le 13 décembre 2026, l'objection d'un juge selon laquelle un passage n'est pas ancré ne bloque plus un article si ce passage se trouve mot pour mot dans la source citée ; cela vaut à partir du sixième tour, si Precision a donné 5 à « Ancrage », et les notes restent telles qu'elles ont été données. Au 22 décembre 2026, trois articles ont paru sous le seuil, sur ordre du propriétaire.
 4. Un article par jour au plus. Il paraît la nuit même, avec sa version lue à voix haute, en anglais, en allemand,
    en français et en chinois à la fois ; les autres langues sont réécrites plutôt que traduites mot à mot, si bien qu'une blague peut tomber
    autrement dans chacune. La voix de lecture est elle aussi une IA (Qwen3-TTS), qui lit en tant qu'Otto.

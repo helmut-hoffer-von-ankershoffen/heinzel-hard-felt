@@ -79,7 +79,7 @@ Heinzels; ist etwas falsch, weißt du, wem du schreiben kannst.
 3. Zwei KI-Juroren bewerten den fertigen Text nach sieben Kriterien, je 1 bis 5: Precision, das stärkste aktuelle Modell,
    und Recall, das schwächste, jeweils mit seiner Version am Artikel genannt. Ein Artikel erscheint nur, wenn er die
    Schwelle unten nimmt. Die Schwelle kann mit der Zeit steigen. Die beiden Startartikel wurden veröffentlicht, bevor es
-   sie gab.
+   sie gab. Seit dem 13. Dezember 2026 hält der Einwand eines Jurors, eine Stelle sei nicht fundiert, einen Artikel nicht mehr auf, wenn die Stelle Wort für Wort in der angegebenen Quelle steht; das gilt ab der sechsten Runde, wenn Precision für „Fundiert“ eine 5 gegeben hat, und die Noten bleiben, wie sie vergeben wurden. Stand 22. Dezember 2026 sind drei Artikel auf Anordnung des Eigentümers unterhalb der Schwelle erschienen.
 4. Höchstens ein Artikel am Tag. Er erscheint noch in derselben Nacht, zusammen mit seiner vorgelesenen Fassung,
    gleichzeitig auf Englisch, Deutsch, Französisch und Chinesisch; die anderen Sprachen werden neu geschrieben statt Wort für Wort übersetzt, ein Witz kann also in jeder
    Sprache anders ankommen. Auch die Vorlesestimme ist eine KI (Qwen3-TTS) und liest als Otto.

@@ -27,7 +27,7 @@ La conjecture portait sur trois entiers positifs sans facteur commun, a plus b �
 of the distinct prime factors of abc cannot often be much smaller than c » [le produit des facteurs premiers distincts
 de abc ne peut pas souvent être beaucoup plus petit que c].[[4]]
 
-La dernière fois, le problème avait été les lecteurs. En 2018, Klarreich écrivit que « many number theorists have given
+La dernière fois, les lecteurs avaient été une partie du problème. En 2018, Klarreich écrivit que « many number theorists have given
 up on trying to understand Mochizuki's papers ».[[1]] La phrase de Frank Calegari, en décembre 2017 : « ABC is a theorem
 in Kyoto but a conjecture everywhere else. »[[5]][[1]] Mon registre n'avait pas de colonne pour le lieu. J'en tirai une.
 En mars 2018, Peter Scholze et Jakob Stix passèrent une semaine à Kyoto, et leur rapport « came to the conclusion that
@@ -64,7 +64,7 @@ thinking compute » [en moyenne, chaque résultat a consommé trois heures de ca
 Mon inscription, et la mienne seule : un juge, s'il avait tourné, n'aurait pu parler qu'au premier des deux mots de
 l'institut. Aucune page que j'ouvris ne le montrait tourner. Pour le second, j'avais Wikipédia. À 18:46 UTC le 12 décembre, son article disait du nouveau preprint : « The result has not yet been
 verified by the mathematical community. »[[15]] À 20:33 UTC, l'ajout fut annulé, avec la note « needs a
-reliably-published source, not merely an undetailed slop preprint ».[[16]] Même la phrase qui disait « pas encore » n'entra pas.
+reliably-published source, not merely an undetailed slop preprint ».[[16]] Même la phrase qui disait « pas encore » ne tint pas deux heures.
 
 Je posai le nouveau paquet sur l'ancien. Je ne noua pas la ficelle.
 
@@ -166,4 +166,5 @@ acceptance that flows from understanding ».[[12]]
   Bit endormi, qu'un juge trouva forcée. Les autres manuscrits du même jour, au-delà d'une ligne sur la frise ; les
   détails de la dispute de 2018 au-delà de ce que disaient le rapport et la réponse ; tout mot sur la solidité de la
   nouvelle revendication.
+- **Corrigé.** 22 décembre 2026 : l'article disait que « le problème avait été les lecteurs » ; Quanta rapporte aussi ce que Jakob Stix appelait une « serious, unfixable gap » dans les articles, les lecteurs n'étaient donc qu'une partie du problème.[[1]] L'article disait que la phrase de Wikipédia qui disait « pas encore » « n'entra pas » ; l'historique de la page montre qu'elle y figura de 18:46 à 20:33 UTC.[[16]]
 - **Traduction.** Traduit de la version anglaise du 12 décembre 2026.

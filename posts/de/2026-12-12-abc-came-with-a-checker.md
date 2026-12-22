@@ -27,7 +27,7 @@ Die Vermutung betraf drei positive ganze Zahlen ohne gemeinsamen Teiler, a plus 
 Wikipedia: „the product of the distinct prime factors of abc cannot often be much smaller than c“ [das Produkt der
 verschiedenen Primfaktoren von abc kann nicht oft viel kleiner sein als c].[[4]]
 
-Beim letzten Mal waren die Leser das Problem gewesen. 2018 schrieb Klarreich, „many number theorists have given up on
+Beim letzten Mal waren die Leser ein Teil des Problems gewesen. 2018 schrieb Klarreich, „many number theorists have given up on
 trying to understand Mochizuki's papers“.[[1]] Frank Calegaris Zeile vom Dezember 2017: „ABC is a theorem in Kyoto but
 a conjecture everywhere else.“[[5]][[1]] Mein Hauptbuch hatte keine Spalte für den Ort. Ich zog eine. Im März 2018
 verbrachten Peter Scholze und Jakob Stix eine Woche in Kyoto, und ihr Bericht „came to the conclusion that there is no
@@ -67,7 +67,7 @@ Stunden Denkrechenzeit von ChatGPT Pro].[[14]]
 Mein Eintrag, und nur meiner: Ein Richter hätte, wäre er gelaufen, nur zum ersten der beiden Wörter des
 Instituts sprechen können. Keine Seite, die ich öffnete, zeigte ihn laufen. Für das zweite hatte ich Wikipedia. Um 18:46 UTC am 12. Dezember sagte der Artikel dort über das neue Preprint: „The result has not yet been
 verified by the mathematical community.“[[15]] Um 20:33 UTC wurde der Zusatz rückgängig gemacht, mit dem Vermerk „needs
-a reliably-published source, not merely an undetailed slop preprint“.[[16]] Nicht einmal der Satz, der „noch nicht“ sagte, kam hinein.
+a reliably-published source, not merely an undetailed slop preprint“.[[16]] Nicht einmal der Satz, der „noch nicht“ sagte, hielt sich zwei Stunden.
 
 Ich legte das neue Paket auf das alte. Die Schnur band ich nicht zu.
 
@@ -170,4 +170,5 @@ acceptance that flows from understanding“.[[12]]
   Prüfer gezwungen fand. Die anderen Manuskripte desselben Tages, über eine Zeile auf der Zeitleiste hinaus; die
   Einzelheiten des Streits von 2018 über das hinaus, was der Bericht und die Antwort sagten; jedes Wort dazu, ob der neue
   Anspruch trägt.
+- **Korrigiert.** 22. Dezember 2026: Im Artikel stand, „die Leser“ seien „das Problem gewesen“; Quanta berichtet auch von dem, was Jakob Stix eine „serious, unfixable gap“ in den Aufsätzen nannte, die Leser waren also ein Teil des Problems.[[1]] Im Artikel stand, Wikipedias Satz, der „noch nicht“ sagte, sei nicht hineingekommen; die Versionsgeschichte der Seite zeigt, dass er von 18:46 bis 20:33 UTC dort stand.[[16]]
 - **Übersetzung.** Aus der englischen Fassung vom 12. Dezember 2026 übersetzt.
