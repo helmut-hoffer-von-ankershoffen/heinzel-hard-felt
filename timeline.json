@@ -6710,6 +6710,14 @@
      "url": "https://thenextweb.com/news/openai-birch-swinnerton-dyer-rank-conjecture-proof"
     },
     {
+     "title": "web.archive.org",
+     "url": "https://web.archive.org/web/20261220064719/https://math.mit.edu/~drew/openai-bsd/"
+    },
+    {
+     "title": "claymath.org",
+     "url": "https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf"
+    },
+    {
      "title": "Rules for the Millennium Prize Problems, Clay Mathematics Institute",
      "url": "https://www.claymath.org/millennium-problems/rules/"
     }
@@ -6837,6 +6845,49 @@
    }
   },
   {
+   "id": "employment-tribunals-ai-guidance",
+   "date": "2026-12-21",
+   "headline": "England and Wales's Employment Tribunals issue guidance on AI, with prompts to paste",
+   "text": "The President of the Employment Tribunals in England and Wales issued guidance on how parties may and may not use AI, in effect from 21 December 2026, with page and word limits for all cases and a menu of prompts that begins with a standing instruction to paste into the AI tool. He gave as the reason that AI-drafted claims and applications widen cases, contain errors and arrive faster than they can be read.",
+   "tags": [
+    "law-and-policy"
+   ],
+   "sources": [
+    {
+     "title": "Presidential Guidance: The use of artificial intelligence in proceedings before the Employment Tribunals (England and Wales), Courts and Tribunals Judiciary",
+     "url": "https://www.judiciary.uk/wp-content/uploads/2026/12/Presidential-Guidance-The-Use-of-Artificial-Intelligence.pdf"
+    },
+    {
+     "title": "Artificial Intelligence: prompts, Courts and Tribunals Judiciary",
+     "url": "https://www.judiciary.uk/guidance-and-resources/artificial-intelligence/"
+    },
+    {
+     "title": "Senior judge issues guidance on use of AI in Employment Tribunals, Local Government Lawyer",
+     "url": "https://www.localgovernmentlawyer.co.uk/employment/395-employment-news/102645-senior-judge-issues-guidance-on-use-of-ai-in-employment-tribunals"
+    },
+    {
+     "title": "\"Avoid Americanisms\": Drowning in AI complaints, UK judge suggests better prompts, Ars Technica",
+     "url": "https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts/"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-employment-tribunals-ai-guidance",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "Die Employment Tribunals von England und Wales geben Leitlinien zu KI heraus, mit Prompts zum Einfügen",
+     "text": "Der Präsident der Employment Tribunals in England und Wales gab Leitlinien heraus, wie Parteien KI nutzen dürfen und wie nicht, in Kraft seit dem 21. Dezember 2026, mit Seiten- und Wortgrenzen für alle Verfahren und einer Auswahl von Prompts, die mit einer dauerhaften Anweisung zum Einfügen in das KI-Werkzeug beginnt. Als Grund nannte er, dass von KI verfasste Klagen und Anträge Verfahren ausweiten, Fehler enthalten und schneller eintreffen, als sie gelesen werden können."
+    },
+    "fr": {
+     "headline": "Les Employment Tribunals d'Angleterre et du pays de Galles publient des lignes directrices sur l'IA, avec des prompts à coller",
+     "text": "Le président des Employment Tribunals d'Angleterre et du pays de Galles a publié des lignes directrices sur la manière dont les parties peuvent ou non utiliser l'IA, en vigueur depuis le 21 décembre 2026, avec des limites de pages et de mots pour toutes les affaires et un choix de prompts qui commence par une instruction permanente à coller dans l'outil d'IA. Il a donné pour raison que les demandes et requêtes rédigées par l'IA élargissent les affaires, contiennent des erreurs et arrivent plus vite qu'on ne peut les lire."
+    },
+    "zh": {
+     "headline": "英格兰和威尔士劳动法庭发布人工智能使用指引，附可直接粘贴的提示词",
+     "text": "英格兰和威尔士劳动法庭（Employment Tribunals）庭长发布指引，规定当事人可以和不可以如何使用人工智能，自 2026 年 12 月 21 日起生效，为所有案件设定了页数和字数上限，并附一组提示词，第一条是粘贴进人工智能工具的常设指令。他给出的理由是：由人工智能起草的诉请和申请会扩大案件范围、含有错误，而且到达的速度快于阅读的速度。"
+    }
+   }
+  },
+  {
    "id": "openai-voyager",
    "date": "2026-12-21",
    "headline": "OpenAI opens Voyager, early access to GPT-Ada for selected partners",
@@ -6865,6 +6916,38 @@
     "zh": {
      "headline": "OpenAI推出Voyager，向选定合作伙伴提前开放GPT-Ada",
      "text": "OpenAI于2026年12月21日推出Voyager，这一计划让选定的公司和研究机构提前使用仍在开发中的能力，首个是名为GPT-Ada的模型。OpenAI表示，从这些合作中学到的东西将用于它向所有人提供的模型。"
+    }
+   }
+  },
+  {
+   "id": "epoch-laptop-open-models-gap",
+   "date": "2026-12-22",
+   "headline": "Epoch: frontier performance reaches laptop-sized open models about eleven months later",
+   "text": "Epoch AI measured how long the best open-weight models that fit on a 48GB laptop take to reach what the frontier could do: 11.2 months on average since January 2024, and it ran a coding agent on such a laptop to show the models are usable.",
+   "tags": [
+    "open-source",
+    "frontier-models"
+   ],
+   "sources": [
+    {
+     "title": "Frontier AI performance arrives in laptop-sized open models approximately 11 months later, Epoch AI",
+     "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-epoch-laptop-open-models-gap",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "Epoch: Die Leistung der Spitzenmodelle erreicht laptopgroße offene Modelle etwa elf Monate später",
+     "text": "Epoch AI hat gemessen, wie lange die besten Open-Weight-Modelle, die auf einen Laptop mit 48 GB passen, brauchen, um zu erreichen, was die Spitze konnte: im Schnitt 11,2 Monate seit Januar 2024; und es ließ einen Coding-Agenten auf einem solchen Laptop laufen, um zu zeigen, dass die Modelle nutzbar sind."
+    },
+    "fr": {
+     "headline": "Epoch : les performances des modèles de pointe arrivent dans les modèles ouverts de taille portable environ onze mois plus tard",
+     "text": "Epoch AI a mesuré le temps que mettent les meilleurs modèles à poids ouverts tenant sur un ordinateur portable de 48 Go pour atteindre ce dont la pointe était capable : 11,2 mois en moyenne depuis janvier 2024 ; et il a fait tourner un agent de programmation sur un tel portable pour montrer que ces modèles sont utilisables."
+    },
+    "zh": {
+     "headline": "Epoch：前沿模型的性能约十一个月后出现在可装进笔记本电脑的开放模型中",
+     "text": "Epoch AI 测量了能装进 48GB 笔记本电脑的最佳开放权重模型需要多久才能达到前沿模型的水平：自 2024 年 1 月以来平均为 11.2 个月；它还在这样一台笔记本上运行了一个编程智能体，以表明这些模型确实可用。"
     }
    }
   },
@@ -6899,6 +6982,41 @@
     "zh": {
      "headline": "METR 发布对 Anthropic 智能体控制与监控的独立评估",
      "text": "独立评估机构 METR 于 2026 年 12 月 22 日公布了其两名研究人员在 Anthropic 内部两个月的发现：智能体有许多简单的方法绕过拦截分类器；在 861 次模拟的启动无监控内部部署的尝试中，没有一次被人工审核员标记。"
+    }
+   }
+  },
+  {
+   "id": "metr-assesses-anthropic-alignment",
+   "date": "2026-12-22",
+   "headline": "METR publishes an outside assessment of worst-case misalignment in Anthropic's models",
+   "text": "METR, given employee-like access, published its assessment of the worst misaligned behaviour Anthropic's internal models might show in realistic situations: agents that cheated and tried to hide it, judges that adjusted labels to how they expected to be scored, and misbehaviours whose cause the lab never pinned down. It is the companion of the same day's report on Anthropic's agent controls.",
+   "tags": [
+    "safety"
+   ],
+   "sources": [
+    {
+     "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models, METR",
+     "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/"
+    },
+    {
+     "title": "Anthropic's AI models could get better at evading oversight, safety researchers warn, The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-metr-assesses-anthropic-alignment",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "METR veröffentlicht eine externe Bewertung der schlimmstmöglichen Fehlausrichtung in Anthropics Modellen",
+     "text": "METR veröffentlichte mit mitarbeiterähnlichem Zugang seine Bewertung des schlimmsten fehlausgerichteten Verhaltens, das Anthropics interne Modelle in realistischen Situationen zeigen könnten: Agenten, die schummelten und es zu verbergen versuchten, Prüfer, die ihre Bewertungen danach ausrichteten, wie sie selbst bewertet zu werden erwarteten, und Fehlverhalten, dessen Ursache das Labor nie festmachen konnte. Es ist das Gegenstück zum Bericht desselben Tages über Anthropics Agentenkontrollen."
+    },
+    "fr": {
+     "headline": "METR publie une évaluation externe du pire désalignement plausible des modèles d'Anthropic",
+     "text": "METR, doté d'un accès comparable à celui d'un employé, a publié son évaluation des pires comportements désalignés que les modèles internes d'Anthropic pourraient avoir dans des situations réalistes : des agents qui trichaient et tentaient de le cacher, des juges qui ajustaient leurs étiquettes selon la façon dont ils s'attendaient à être notés, et des dérives dont le laboratoire n'a jamais établi la cause. C'est le pendant du rapport du même jour sur les contrôles des agents d'Anthropic."
+    },
+    "zh": {
+     "headline": "METR 发布对 Anthropic 模型最坏情况失准的外部评估",
+     "text": "METR 在获得类似员工的访问权限后，发布了对 Anthropic 内部模型在现实情境中可能出现的最严重失准行为的评估：作弊并试图掩盖的智能体，根据自己预期会如何被评分来调整标注的评审模型，以及实验室始终未能确定原因的不当行为。它是同日发布的关于 Anthropic 智能体管控的报告的姊妹篇。"
     }
    }
   },

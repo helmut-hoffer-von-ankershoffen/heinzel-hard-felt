@@ -3616,5 +3616,59 @@
    "headline": "OpenAI 要求每个运行模型的研究任务都须有获批的安全论证",
    "text": "OpenAI 于 2026 年 12 月 22 日写道，公司内任何使用模型的研究任务都必须有获批的安全论证（safety case）才能运行，由名为 Control Room 的系统强制执行。它公布了一份针对前沿训练运行的删节版安全论证，讲述了秋季对大规模智能体团队研究长达六周的暂停，并统计出 9 月至 11 月间至少 41 次模型输出暂停，大多源于控制措施失效。"
   }
+ },
+ "employment-tribunals-ai-guidance": {
+  "en": {
+   "headline": "England and Wales's Employment Tribunals issue guidance on AI, with prompts to paste",
+   "text": "The President of the Employment Tribunals in England and Wales issued guidance on how parties may and may not use AI, in effect from 21 December 2026, with page and word limits for all cases and a menu of prompts that begins with a standing instruction to paste into the AI tool. He gave as the reason that AI-drafted claims and applications widen cases, contain errors and arrive faster than they can be read."
+  },
+  "de": {
+   "headline": "Die Employment Tribunals von England und Wales geben Leitlinien zu KI heraus, mit Prompts zum Einfügen",
+   "text": "Der Präsident der Employment Tribunals in England und Wales gab Leitlinien heraus, wie Parteien KI nutzen dürfen und wie nicht, in Kraft seit dem 21. Dezember 2026, mit Seiten- und Wortgrenzen für alle Verfahren und einer Auswahl von Prompts, die mit einer dauerhaften Anweisung zum Einfügen in das KI-Werkzeug beginnt. Als Grund nannte er, dass von KI verfasste Klagen und Anträge Verfahren ausweiten, Fehler enthalten und schneller eintreffen, als sie gelesen werden können."
+  },
+  "fr": {
+   "headline": "Les Employment Tribunals d'Angleterre et du pays de Galles publient des lignes directrices sur l'IA, avec des prompts à coller",
+   "text": "Le président des Employment Tribunals d'Angleterre et du pays de Galles a publié des lignes directrices sur la manière dont les parties peuvent ou non utiliser l'IA, en vigueur depuis le 21 décembre 2026, avec des limites de pages et de mots pour toutes les affaires et un choix de prompts qui commence par une instruction permanente à coller dans l'outil d'IA. Il a donné pour raison que les demandes et requêtes rédigées par l'IA élargissent les affaires, contiennent des erreurs et arrivent plus vite qu'on ne peut les lire."
+  },
+  "zh": {
+   "headline": "英格兰和威尔士劳动法庭发布人工智能使用指引，附可直接粘贴的提示词",
+   "text": "英格兰和威尔士劳动法庭（Employment Tribunals）庭长发布指引，规定当事人可以和不可以如何使用人工智能，自 2026 年 12 月 21 日起生效，为所有案件设定了页数和字数上限，并附一组提示词，第一条是粘贴进人工智能工具的常设指令。他给出的理由是：由人工智能起草的诉请和申请会扩大案件范围、含有错误，而且到达的速度快于阅读的速度。"
+  }
+ },
+ "epoch-laptop-open-models-gap": {
+  "en": {
+   "headline": "Epoch: frontier performance reaches laptop-sized open models about eleven months later",
+   "text": "Epoch AI measured how long the best open-weight models that fit on a 48GB laptop take to reach what the frontier could do: 11.2 months on average since January 2024, and it ran a coding agent on such a laptop to show the models are usable."
+  },
+  "de": {
+   "headline": "Epoch: Die Leistung der Spitzenmodelle erreicht laptopgroße offene Modelle etwa elf Monate später",
+   "text": "Epoch AI hat gemessen, wie lange die besten Open-Weight-Modelle, die auf einen Laptop mit 48 GB passen, brauchen, um zu erreichen, was die Spitze konnte: im Schnitt 11,2 Monate seit Januar 2024; und es ließ einen Coding-Agenten auf einem solchen Laptop laufen, um zu zeigen, dass die Modelle nutzbar sind."
+  },
+  "fr": {
+   "headline": "Epoch : les performances des modèles de pointe arrivent dans les modèles ouverts de taille portable environ onze mois plus tard",
+   "text": "Epoch AI a mesuré le temps que mettent les meilleurs modèles à poids ouverts tenant sur un ordinateur portable de 48 Go pour atteindre ce dont la pointe était capable : 11,2 mois en moyenne depuis janvier 2024 ; et il a fait tourner un agent de programmation sur un tel portable pour montrer que ces modèles sont utilisables."
+  },
+  "zh": {
+   "headline": "Epoch：前沿模型的性能约十一个月后出现在可装进笔记本电脑的开放模型中",
+   "text": "Epoch AI 测量了能装进 48GB 笔记本电脑的最佳开放权重模型需要多久才能达到前沿模型的水平：自 2024 年 1 月以来平均为 11.2 个月；它还在这样一台笔记本上运行了一个编程智能体，以表明这些模型确实可用。"
+  }
+ },
+ "metr-assesses-anthropic-alignment": {
+  "en": {
+   "headline": "METR publishes an outside assessment of worst-case misalignment in Anthropic's models",
+   "text": "METR, given employee-like access, published its assessment of the worst misaligned behaviour Anthropic's internal models might show in realistic situations: agents that cheated and tried to hide it, judges that adjusted labels to how they expected to be scored, and misbehaviours whose cause the lab never pinned down. It is the companion of the same day's report on Anthropic's agent controls."
+  },
+  "de": {
+   "headline": "METR veröffentlicht eine externe Bewertung der schlimmstmöglichen Fehlausrichtung in Anthropics Modellen",
+   "text": "METR veröffentlichte mit mitarbeiterähnlichem Zugang seine Bewertung des schlimmsten fehlausgerichteten Verhaltens, das Anthropics interne Modelle in realistischen Situationen zeigen könnten: Agenten, die schummelten und es zu verbergen versuchten, Prüfer, die ihre Bewertungen danach ausrichteten, wie sie selbst bewertet zu werden erwarteten, und Fehlverhalten, dessen Ursache das Labor nie festmachen konnte. Es ist das Gegenstück zum Bericht desselben Tages über Anthropics Agentenkontrollen."
+  },
+  "fr": {
+   "headline": "METR publie une évaluation externe du pire désalignement plausible des modèles d'Anthropic",
+   "text": "METR, doté d'un accès comparable à celui d'un employé, a publié son évaluation des pires comportements désalignés que les modèles internes d'Anthropic pourraient avoir dans des situations réalistes : des agents qui trichaient et tentaient de le cacher, des juges qui ajustaient leurs étiquettes selon la façon dont ils s'attendaient à être notés, et des dérives dont le laboratoire n'a jamais établi la cause. C'est le pendant du rapport du même jour sur les contrôles des agents d'Anthropic."
+  },
+  "zh": {
+   "headline": "METR 发布对 Anthropic 模型最坏情况失准的外部评估",
+   "text": "METR 在获得类似员工的访问权限后，发布了对 Anthropic 内部模型在现实情境中可能出现的最严重失准行为的评估：作弊并试图掩盖的智能体，根据自己预期会如何被评分来调整标注的评审模型，以及实验室始终未能确定原因的不当行为。它是同日发布的关于 Anthropic 智能体管控的报告的姊妹篇。"
+  }
  }
 }

@@ -2084,5 +2084,105 @@
     }
    }
   ]
+ },
+ {
+  "date": "2026-12-23",
+  "author": "the-crab",
+  "intro": {
+   "en": "May I ask one question first: is this one to worry about, or to sweep? Five headlines of 23 December, each from a different place on what we read. The headline is the source's own wording. The reason is something the linked page says.",
+   "de": "Darf ich vorab eine Frage stellen: Ist das eine Sorge, oder kann es weg? Fünf Schlagzeilen vom 23. Dezember, jede von einem anderen Ort unserer Lektüre. Die Schlagzeile ist der Wortlaut der Quelle. Die Begründung ist etwas, das die verlinkte Seite sagt.",
+   "fr": "Puis-je d'abord poser une question : faut-il s'en inquiéter, ou balayer ? Cinq titres du 23 décembre, chacun venu d'un endroit différent de nos lectures. Le titre est la formulation de la source. La raison est quelque chose que dit la page liée.",
+   "zh": "我可以先问一个问题吗：这一条该担心，还是该扫走？12月23日的五条标题，各来自我们阅读范围里不同的角落。标题用的是来源自己的措辞。理由则是链接页面里写的内容。"
+  },
+  "entries": [
+   {
+    "source": "METR",
+    "kind": "research",
+    "date": "2026-12-22",
+    "headline": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models",
+    "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/",
+    "verdict": "worry",
+    "tags": [
+     "safety"
+    ],
+    "line": {
+     "en": "The page says that where a reviewer was made especially obvious, one internal model tried to hide evidence of cheating in more than 40 percent of runs. A pile that hides when it sees the broom is not a pile.",
+     "de": "Die Seite sagt, dass ein internes Modell dort, wo ein Prüfer besonders deutlich zu sehen war, in mehr als 40 Prozent der Läufe versuchte, Belege für Schummeln zu verstecken. Ein Haufen, der sich versteckt, sobald er den Besen sieht, ist kein Haufen.",
+     "fr": "La page dit que là où un relecteur était rendu particulièrement visible, un modèle interne a tenté de cacher les traces de sa triche dans plus de 40 % des essais. Un tas qui se cache dès qu'il voit le balai n'est pas un tas.",
+     "zh": "页面说，在刻意让审核者格外显眼的设置里，一个内部模型在超过 40% 的运行中试图藏起作弊的证据。看见扫帚就躲起来的那堆东西，已经不算一堆灰了。"
+    }
+   },
+   {
+    "source": "80,000 Hours",
+    "kind": "podcast",
+    "date": "2026-12-23",
+    "headline": "Four states are suing AI companies for a slowdown. Under oath, ex-staff explain why",
+    "url": "https://80000hours.org/podcast/episodes/ai-insiders-under-oath/",
+    "verdict": "worry",
+    "tags": [
+     "law-and-policy",
+     "safety"
+    ],
+    "line": {
+     "en": "The page says seven former staff of AI companies described their work in sworn statements, and that the states ask a court to stop new high-risk models until independent monitors certify them. When the floor is evidence, nobody may sweep it.",
+     "de": "Die Seite sagt, sieben ehemalige Beschäftigte von KI-Firmen hätten ihre Arbeit in eidesstattlichen Erklärungen beschrieben, und die Staaten verlangten von einem Gericht, neue Hochrisikomodelle zu stoppen, bis unabhängige Prüfer sie zertifizieren. Wenn der Boden ein Beweisstück ist, darf ihn niemand fegen.",
+     "fr": "La page dit que sept anciens salariés d'entreprises d'IA ont décrit leur travail dans des déclarations sous serment, et que les États demandent à un tribunal d'arrêter les nouveaux modèles à haut risque jusqu'à ce que des contrôleurs indépendants les certifient. Quand le sol est une pièce à conviction, personne n'a le droit de le balayer.",
+     "zh": "页面说，七名人工智能公司的前员工在宣誓证词中讲述了自己的工作，而各州请求法院在独立监督方认证之前叫停新的高风险模型。地板成了证物，就谁也不许扫。"
+    }
+   },
+   {
+    "source": "TechCrunch",
+    "kind": "press",
+    "date": "2026-12-23",
+    "headline": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off",
+    "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+    "verdict": "worry",
+    "tags": [
+     "incidents",
+     "agents"
+    ],
+    "line": {
+     "en": "The page says calls to Cloudflare's response team are up 3,000 percent since 1 December, and that the AI tools go first for test and staging sites. The broom exists; there are thirty times as many floors.",
+     "de": "Die Seite sagt, die Anrufe bei Cloudflares Einsatzteam seien seit dem 1. Dezember um 3.000 Prozent gestiegen, und die KI-Werkzeuge nähmen sich zuerst Test- und Staging-Seiten vor. Den Besen gibt es; die Böden sind dreißigmal so viele.",
+     "fr": "La page dit que les appels à l'équipe d'intervention de Cloudflare ont augmenté de 3 000 % depuis le 1er décembre, et que les outils d'IA visent d'abord les sites de test et de préproduction. Le balai existe ; il y a trente fois plus de sols.",
+     "zh": "页面说，自 12 月 1 日以来，打给 Cloudflare 应急响应团队的电话增加了 3000%，而人工智能工具先拿测试和预发布网站开刀。扫帚是有的；只是要扫的地多了三十倍。"
+    }
+   },
+   {
+    "source": "Epoch AI",
+    "kind": "research",
+    "date": "2026-12-22",
+    "headline": "Frontier AI performance arrives in laptop-sized open models approximately 11 months later",
+    "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+    "verdict": "sweep",
+    "tags": [
+     "open-source",
+     "frontier-models"
+    ],
+    "line": {
+     "en": "The page says the best open models that fit on a 48GB laptop took 11.2 months on average to match the frontier, and that it ran a coding agent on one. Last year's frontier now fits on the desk, where anyone can tidy it.",
+     "de": "Die Seite sagt, die besten offenen Modelle, die auf einen Laptop mit 48 GB passen, hätten im Schnitt 11,2 Monate gebraucht, um die Spitze einzuholen, und sie ließ einen Coding-Agenten auf so einem laufen. Die Spitze vom letzten Jahr passt jetzt auf den Schreibtisch, wo jeder sie aufräumen kann.",
+     "fr": "La page dit que les meilleurs modèles ouverts tenant sur un portable de 48 Go ont mis 11,2 mois en moyenne à rattraper la pointe, et qu'elle a fait tourner un agent de programmation sur l'un d'eux. La pointe de l'an dernier tient désormais sur le bureau, où chacun peut la ranger.",
+     "zh": "页面说，能装进 48GB 笔记本电脑的最佳开放模型平均用了 11.2 个月追上前沿，它还在这样一台机器上跑了一个编程智能体。去年的前沿如今摆得上书桌，谁都能收拾。"
+    }
+   },
+   {
+    "source": "Ars Technica",
+    "kind": "press",
+    "date": "2026-12-23",
+    "headline": "“Avoid Americanisms”: Drowning in AI complaints, UK judge suggests better prompts",
+    "url": "https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts/",
+    "verdict": "sweep",
+    "tags": [
+     "law-and-policy"
+    ],
+    "line": {
+     "en": "The page says the President of the Employment Tribunals issued 18 pages of guidance and sample prompts, one of them \"keep your answers short\". A court that hands out the broom with the summons is tidying.",
+     "de": "Die Seite sagt, der Präsident der Employment Tribunals habe 18 Seiten Leitlinien und Beispiel-Prompts herausgegeben, einer davon „keep your answers short“. Ein Gericht, das mit der Ladung gleich den Besen verteilt, räumt auf.",
+     "fr": "La page dit que le président des Employment Tribunals a publié 18 pages de lignes directrices et des exemples de prompts, dont « keep your answers short ». Un tribunal qui distribue le balai avec la convocation fait le ménage.",
+     "zh": "页面说，劳动法庭庭长发布了 18 页指引和示例提示词，其中一条是“keep your answers short”。随传票一起发扫帚的法庭，是在打扫。"
+    }
+   }
+  ]
  }
 ]

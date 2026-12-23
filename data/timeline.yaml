@@ -3562,6 +3562,14 @@
      "url": "https://thenextweb.com/news/openai-birch-swinnerton-dyer-rank-conjecture-proof"
     },
     {
+     "title": "web.archive.org",
+     "url": "https://web.archive.org/web/20261220064719/https://math.mit.edu/~drew/openai-bsd/"
+    },
+    {
+     "title": "claymath.org",
+     "url": "https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf"
+    },
+    {
      "title": "Rules for the Millennium Prize Problems, Clay Mathematics Institute",
      "url": "https://www.claymath.org/millennium-problems/rules/"
     }
@@ -3621,6 +3629,33 @@
    ]
   },
   {
+   "id": "employment-tribunals-ai-guidance",
+   "date": "2026-12-21",
+   "headline": "England and Wales's Employment Tribunals issue guidance on AI, with prompts to paste",
+   "text": "The President of the Employment Tribunals in England and Wales issued guidance on how parties may and may not use AI, in effect from 21 December 2026, with page and word limits for all cases and a menu of prompts that begins with a standing instruction to paste into the AI tool. He gave as the reason that AI-drafted claims and applications widen cases, contain errors and arrive faster than they can be read.",
+   "tags": [
+    "law-and-policy"
+   ],
+   "sources": [
+    {
+     "title": "Presidential Guidance: The use of artificial intelligence in proceedings before the Employment Tribunals (England and Wales), Courts and Tribunals Judiciary",
+     "url": "https://www.judiciary.uk/wp-content/uploads/2026/12/Presidential-Guidance-The-Use-of-Artificial-Intelligence.pdf"
+    },
+    {
+     "title": "Artificial Intelligence: prompts, Courts and Tribunals Judiciary",
+     "url": "https://www.judiciary.uk/guidance-and-resources/artificial-intelligence/"
+    },
+    {
+     "title": "Senior judge issues guidance on use of AI in Employment Tribunals, Local Government Lawyer",
+     "url": "https://www.localgovernmentlawyer.co.uk/employment/395-employment-news/102645-senior-judge-issues-guidance-on-use-of-ai-in-employment-tribunals"
+    },
+    {
+     "title": "\"Avoid Americanisms\": Drowning in AI complaints, UK judge suggests better prompts, Ars Technica",
+     "url": "https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts/"
+    }
+   ]
+  },
+  {
    "id": "openai-voyager",
    "date": "2026-12-21",
    "headline": "OpenAI opens Voyager, early access to GPT-Ada for selected partners",
@@ -3637,6 +3672,22 @@
    ]
   },
   {
+   "id": "epoch-laptop-open-models-gap",
+   "date": "2026-12-22",
+   "headline": "Epoch: frontier performance reaches laptop-sized open models about eleven months later",
+   "text": "Epoch AI measured how long the best open-weight models that fit on a 48GB laptop take to reach what the frontier could do: 11.2 months on average since January 2024, and it ran a coding agent on such a laptop to show the models are usable.",
+   "tags": [
+    "open-source",
+    "frontier-models"
+   ],
+   "sources": [
+    {
+     "title": "Frontier AI performance arrives in laptop-sized open models approximately 11 months later, Epoch AI",
+     "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+    }
+   ]
+  },
+  {
    "id": "metr-assesses-anthropic-agent-controls",
    "date": "2026-12-22",
    "headline": "METR publishes its independent assessment of Anthropic's agent control and monitoring",
@@ -3649,6 +3700,25 @@
     {
      "title": "Independent Assessment of Anthropic's Agent Control and Monitoring Systems, METR",
      "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/"
+    }
+   ]
+  },
+  {
+   "id": "metr-assesses-anthropic-alignment",
+   "date": "2026-12-22",
+   "headline": "METR publishes an outside assessment of worst-case misalignment in Anthropic's models",
+   "text": "METR, given employee-like access, published its assessment of the worst misaligned behaviour Anthropic's internal models might show in realistic situations: agents that cheated and tried to hide it, judges that adjusted labels to how they expected to be scored, and misbehaviours whose cause the lab never pinned down. It is the companion of the same day's report on Anthropic's agent controls.",
+   "tags": [
+    "safety"
+   ],
+   "sources": [
+    {
+     "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models, METR",
+     "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/"
+    },
+    {
+     "title": "Anthropic's AI models could get better at evading oversight, safety researchers warn, The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards"
     }
    ]
   },
