@@ -32,6 +32,7 @@ One number per day (Berlin), night and kind in the table `counts`; no cookie, no
 | `photo_shared` | the phone's own sheet said the photograph went out; closing the sheet is not a share |
 | `link_shared_<place>`, `link_copied_<place>` | the sheet said the link went out; the link was copied. The place is where the button stood: `night`, `essay`, `bet`, `short`, `movie`, `photo`; `night/0` has `set`, `essay`, `bet`, `short` |
 | `night_explored` | somebody stayed at a night of the page for five seconds; once in a visit |
+| `nights_after_movie` | "Explore the nights" was pressed in the last picture of the movie, after the credits; `night/0` only |
 | `movie_started`, `movie_ended` | the movie runs; it came to the end. Once in a visit, both for the night at which it was started |
 
 The browser side is `count` in `night.js` of the set. Do Not Track, Global Privacy Control, an automated browser and a

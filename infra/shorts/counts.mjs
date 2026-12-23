@@ -4,7 +4,7 @@ import { asksNotToCount, day, smallText } from "./stats.mjs";
 
 // A link counts with the place where its button stood.
 const links = (...places) => places.flatMap((place) => [`link_shared_${place}`, `link_copied_${place}`]);
-const WHOLE = new Set(links("set", "essay", "bet", "short"));
+const WHOLE = new Set(["nights_after_movie", ...links("set", "essay", "bet", "short")]);
 const NIGHT = new Set([
 	"photo_taken", "photo_saved", "photo_shared",
 	"movie_started", "movie_ended", "night_explored",

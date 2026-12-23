@@ -104,16 +104,17 @@ test("what happens in the set counts up, by night and kind and day, and nothing 
 	await tell({ key: "night/8", kind: "photo_taken" });
 	await tell({ key: "night/8", kind: "link_shared_essay" });
 	await tell({ key: "night/0", kind: "link_copied_set" });
-	assert.deepEqual(rows(), ["night/0 link_copied_set 1", "night/8 link_shared_essay 1", "night/8 photo_taken 2"]);
+	await tell({ key: "night/0", kind: "nights_after_movie" });
+	assert.deepEqual(rows(), ["night/0 link_copied_set 1", "night/0 nights_after_movie 1", "night/8 link_shared_essay 1", "night/8 photo_taken 2"]);
 	assert.deepEqual(columns(), ["day", "key", "kind", "n"]);
 	assert.deepEqual(days(), [new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date())]);
-	assert.equal(asked.length, 4);
+	assert.equal(asked.length, 5);
 	assert.ok(asked.every((key) => /^[0-9a-f]{64}$/.test(key))); // the limiter sees a hash, never an address
 });
 
 test("only what is on the list", async () => {
 	for (const body of ["", "x", "null", "[]", '"night/8"', { key: "night/8" }, { key: "night/15", kind: "photo_taken" }, { key: "night/08", kind: "photo_taken" }, { key: "defined/1", kind: "photo_taken" },
-		{ key: "night/8", kind: "photo" }, { key: "night/8", kind: "constructor" }, { key: "constructor", kind: "photo_taken" }, { key: ["night/8"], kind: "photo_taken" }, { key: "night/0", kind: "photo_taken" }, { key: "night/8", kind: "link_shared_set" },
+		{ key: "night/8", kind: "photo" }, { key: "night/8", kind: "constructor" }, { key: "constructor", kind: "photo_taken" }, { key: ["night/8"], kind: "photo_taken" }, { key: "night/0", kind: "photo_taken" }, { key: "night/8", kind: "link_shared_set" }, { key: "night/8", kind: "nights_after_movie" },
 		{ key: "night/8", kind: "photo_taken", who: "me" }, { key: "night/8", kind: "photo_taken" + "x".repeat(100) }]) {
 		assert.equal((await tell(body)).status, 400, JSON.stringify(body));
 	}
