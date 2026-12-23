@@ -14,7 +14,12 @@ together.
 | `POST /likes/<slug>/<n>`, body `on` or `off` | `{"key":"<slug>/<n>","likes":N}`; never below 0 |
 | `POST /stats` | 204. Write only: **there is no public read of the statistics** |
 
-A POST needs `Origin: https://hard-felt.com` (or the old host), else 403. 30 requests per 60 s per address and
+The hearts of the band's New Year's Eve set use the same Worker and table, at `https://latent-heinzels.com/likes`:
+`night/<1-14>` is a place of the set, `night/<0-14>/<film>` a short film there (`night/8/1-defined`). That site's
+build publishes the list of its keys as `/night-keys.json`; nothing else can be counted there. Each site reads and
+counts only its own keys. Its privacy notice (repository latentheinzels, `privacy/`, section 7) says the same.
+
+A POST needs `Origin: https://hard-felt.com` (or the old host), for the set `https://latent-heinzels.com`, else 403. 30 requests per 60 s per address and
 route (the address only feeds a hash for the limiter), else 429.
 
 `POST /stats` body, at most 2 KB and 10 events:
@@ -87,7 +92,7 @@ visit, and on withdrawal.
 
 ## Deploy
 
-From this directory: `npm ci && npx cf deploy`. Schema (repeatable):
+From this directory: `npm test && npm ci && npx cf deploy`. Schema (repeatable):
 `npx cf d1 query eac05f5b-168a-441f-8d8e-7301c5268be2 --sql="$(cat schema.sql)"`.
 
-Read-only check: `curl -s https://hard-felt.com/likes`
+Read-only check: `curl -s https://hard-felt.com/likes` and `curl -s https://latent-heinzels.com/likes`

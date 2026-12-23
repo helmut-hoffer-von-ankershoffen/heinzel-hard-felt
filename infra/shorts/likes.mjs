@@ -1,4 +1,6 @@
 // Like counter for Shorts (one aggregate number per short, nothing about who clicked) and the daily totals (stats.mjs).
+// It also counts the hearts of the band's New Year's Eve set at latent-heinzels.com/likes, the same way: "night/8" is a
+// place of the set, "night/8/1-defined" a short film there.
 import { collect, purge } from "./stats.mjs";
 
 const ORIGIN = "https://hard-felt.com";
@@ -7,6 +9,11 @@ const ORIGINS = new Set([ORIGIN, "https://hard-felt.heinzel.team"]);
 const KEYS_URL = `${ORIGIN}/shorts/keys.json`;
 const ARTICLE_KEYS_URL = `${ORIGIN}/stats-keys.json`;
 const KEY = /^[a-z0-9]+(-[a-z0-9]+)*\/[1-9]\d*$/;
+
+// The set's keys are the band site's: only its pages may count them, and only the ones it has published.
+const BAND = "https://latent-heinzels.com";
+const NIGHT = { origins: new Set([BAND]), keys: `${BAND}/night-keys.json`, key: /^night\/(([1-9]|1[0-4])|(\d|1[0-4])\/[1-9]\d?(-[a-z0-9]+)+)$/, rows: "key LIKE 'night/%'" };
+const SHORTS = { origins: ORIGINS, keys: KEYS_URL, key: KEY, rows: "key NOT LIKE 'night/%'" };
 
 function reply(status, body, cache = "no-store", extra = {}) {
 	return new Response(typeof body === "string" ? body : JSON.stringify(body), {
@@ -66,7 +73,8 @@ export default {
 	},
 
 	async fetch(request, env) {
-		const { pathname, search } = new URL(request.url);
+		const { origin, pathname, search } = new URL(request.url);
+		const site = origin === BAND ? NIGHT : SHORTS;
 
 		// Until 12 December 2026 the Shorts were "series": the old addresses move for good.
 		if (pathname === "/series" || pathname.startsWith("/series/")) {
@@ -84,19 +92,19 @@ export default {
 
 		if (pathname === "/likes") {
 			if (request.method !== "GET") return reply(405, "Method not allowed", "no-store", { Allow: "GET" });
-			const { results } = await env.DB.prepare("SELECT key, n FROM likes ORDER BY key").all();
+			const { results } = await env.DB.prepare(`SELECT key, n FROM likes WHERE ${site.rows} ORDER BY key`).all();
 			const likes = Object.fromEntries(results.map((row) => [row.key, row.n]));
 			return reply(200, { version: 1, likes }, "public, max-age=60");
 		}
 
 		const key = pathname.startsWith("/likes/") ? pathname.slice("/likes/".length) : "";
-		if (!KEY.test(key)) return reply(404, "Not found");
+		if (!site.key.test(key) || (site === SHORTS && key.startsWith("night/"))) return reply(404, "Not found");
 		if (request.method !== "POST") return reply(405, "Method not allowed", "no-store", { Allow: "POST" });
-		if (!ORIGINS.has(request.headers.get("Origin"))) return reply(403, "Forbidden");
+		if (!site.origins.has(request.headers.get("Origin"))) return reply(403, "Forbidden");
 		if (await limited(request, env, key)) return reply(429, "Too many requests", "no-store", { "Retry-After": "60" });
 		const vote = await shortBody(request);
 		if (vote !== "on" && vote !== "off") return reply(400, 'Body must be "on" or "off"');
-		if (!(await listed(KEYS_URL)).includes(key)) return reply(404, "Not found");
+		if (!(await listed(site.keys)).includes(key)) return reply(404, "Not found");
 
 		const statement =
 			vote === "on"

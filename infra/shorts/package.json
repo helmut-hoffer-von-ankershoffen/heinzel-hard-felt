@@ -2,6 +2,9 @@
   "name": "hard-felt-shorts",
   "private": true,
   "type": "module",
+  "scripts": {
+    "test": "node --test test.mjs"
+  },
   "description": "Counts likes on Shorts under hard-felt.heinzel.team/likes",
   "devDependencies": {
     "cf": "1.0.0-beta.26",
