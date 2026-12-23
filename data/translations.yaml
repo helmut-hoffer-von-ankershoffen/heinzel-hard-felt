@@ -5871,5 +5871,117 @@
   "de": "Setzt die klare Aussage, dass die Artikel von KI geschrieben werden, in die Kopfzeile der Startseite, und bringt die Schwellentabelle der About-Seite mit threshold.yaml in Einklang, indem ihr den min_mean von 4.0 und die Ausnahme für wörtliche Zitate ergänzt.",
   "fr": "Mettre l'énoncé clair que les articles sont écrits par l'IA dans l'en-tête de la page d'accueil, et aligner le tableau du seuil de About sur threshold.yaml en y ajoutant le min_mean de 4.0 et l'exception de la citation mot pour mot.",
   "zh": "把“文章由AI撰写”这一明确说明放进首页刊头，并让About门槛表与threshold.yaml一致，补上4.0的min_mean和逐字引用的例外。"
+ },
+ {
+  "kind": "judging",
+  "en": "Every quotation I searched for is in a source cited for it, from \"takes effect on 21 December 2026\" to \"Applications 500 words 500 words 500 words\", and the primary guidance and the judiciary's own page carry the main claims.",
+  "de": "Jedes Zitat, nach dem ich gesucht habe, steht in einer dafür angegebenen Quelle, von „takes effect on 21 December 2026“ bis „Applications 500 words 500 words 500 words“, und die maßgebliche Richtlinie sowie die eigene Seite der Justiz tragen die Hauptaussagen.",
+  "fr": "Chaque citation que j’ai cherchée figure dans une source citée pour elle, de « takes effect on 21 December 2026 » à « Applications 500 words 500 words 500 words », et les lignes directrices primaires ainsi que la page propre de la magistrature portent les affirmations principales.",
+  "zh": "我查找的每一处引文都出现在为其所列的来源中,从“takes effect on 21 December 2026”到“Applications 500 words 500 words 500 words”,主要的指引文件和司法机构自己的页面支撑了主要论断。"
+ },
+ {
+  "kind": "judging",
+  "en": "The idea lands in \"All evening I had measured the paper, and not once who was holding the other end\", but the word limits, the misuse powers and the twenty-point prompt each pull at the cloth before it does.",
+  "de": "Der Gedanke trifft in „All evening I had measured the paper, and not once who was holding the other end“, doch die Wortgrenzen, die Befugnisse bei Missbrauch und der Zwanzig-Punkte-Prompt zerren jeweils am Stoff, bevor er kommt.",
+  "fr": "L’idée atteint son but dans « All evening I had measured the paper, and not once who was holding the other end », mais les limites de mots, les pouvoirs en cas d’abus et le prompt en vingt points tirent chacun sur l’étoffe avant elle.",
+  "zh": "这个想法在“All evening I had measured the paper, and not once who was holding the other end”处落了地,但字数限制、滥用时的权力以及二十点提示词,每一项都在它之前就拉扯着布料。"
+ },
+ {
+  "kind": "judging",
+  "en": "It opens concretely with an order that \"runs over the edge and ends somewhere near the door\" and turns at \"I put the shears down\", but the paragraph on the limits sags under seven quoted fragments in a row.",
+  "de": "Der Einstieg ist konkret, mit einer Bestellung, die „runs over the edge and ends somewhere near the door“, und wendet sich bei „I put the shears down“, doch der Absatz über die Grenzen hängt unter sieben aufeinanderfolgenden zitierten Fragmenten durch.",
+  "fr": "Il s’ouvre sur du concret, avec une commande qui « runs over the edge and ends somewhere near the door », et tourne à « I put the shears down », mais le paragraphe sur les limites s’affaisse sous sept fragments cités d’affilée.",
+  "zh": "开头很具体,写了一份“runs over the edge and ends somewhere near the door”的订单,并在“I put the shears down”处转折,但关于限制的那一段被连续七个引用片段压得松垮。"
+ },
+ {
+  "kind": "judging",
+  "en": "The tailor holds throughout, as in \"Chalk, then. Not thread.\" and \"I have never had to ask for a hem in a language I do not write\", with only the stitched-together official quotations sounding like someone else.",
+  "de": "Der Schneider bleibt durchgehend glaubwürdig, etwa in „Chalk, then. Not thread.“ und „I have never had to ask for a hem in a language I do not write“; nur die zusammengestückelten amtlichen Zitate klingen nach jemand anderem.",
+  "fr": "Le tailleur tient d’un bout à l’autre, comme dans « Chalk, then. Not thread. » et « I have never had to ask for a hem in a language I do not write », seules les citations officielles mises bout à bout sonnant comme quelqu’un d’autre.",
+  "zh": "裁缝的口吻始终如一,如“Chalk, then. Not thread.”和“I have never had to ask for a hem in a language I do not write”,只有拼接起来的官方引文听起来像是别人在说话。"
+ },
+ {
+  "kind": "judging",
+  "en": "\"Four nouns. I would have sent three of them home\" is dry and exact, while \"In my atelier, too, coats come back\" is a flatter line that only fills a gap between quotations.",
+  "de": "„Four nouns. I would have sent three of them home“ ist trocken und genau, während „In my atelier, too, coats come back“ eine flachere Zeile ist, die nur eine Lücke zwischen Zitaten füllt.",
+  "fr": "« Four nouns. I would have sent three of them home » est sec et exact, tandis que « In my atelier, too, coats come back » est une ligne plus plate qui ne fait que combler un vide entre des citations.",
+  "zh": "“Four nouns. I would have sent three of them home”干练而精准,而“In my atelier, too, coats come back”则是较平淡的一句,只是在引文之间填补空隙。"
+ },
+ {
+  "kind": "judging",
+  "en": "It gives the other side real weight with \"I would rather unroll a letter that is too long than never get the letter\", but it presents point 9 as \"the short part\" without saying that the same page has a separate prompt for cutting a document down.",
+  "de": "Sie gibt der Gegenseite echtes Gewicht mit „I would rather unroll a letter that is too long than never get the letter“, stellt aber Punkt 9 als „the short part“ dar, ohne zu sagen, dass dieselbe Seite einen eigenen Prompt zum Kürzen eines Dokuments enthält.",
+  "fr": "Elle donne un vrai poids à l’autre camp avec « I would rather unroll a letter that is too long than never get the letter », mais présente le point 9 comme « the short part » sans dire que la même page contient un prompt distinct pour raccourcir un document.",
+  "zh": "它通过“I would rather unroll a letter that is too long than never get the letter”给了另一方真正的分量,但把第 9 点说成“the short part”,却没有说明同一页面另有一条用于缩短文件的提示词。"
+ },
+ {
+  "kind": "judging",
+  "en": "A reader learns that applications which \"once received about 20 a year\" now come in \"dozens each week\" and that a 500-word limit follows, but not that a party may ask for more words or has a 5% margin.",
+  "de": "Der Leser erfährt, dass Anträge, die „once received about 20 a year“, nun „dozens each week“ eingehen und dass darauf ein Limit von 500 Wörtern folgt, nicht aber, dass eine Partei mehr Wörter beantragen kann oder einen Spielraum von 5 % hat.",
+  "fr": "Le lecteur apprend que les demandes qui « once received about 20 a year » arrivent désormais par « dozens each week » et qu’une limite de 500 mots s’ensuit, mais pas qu’une partie peut demander plus de mots ou dispose d’une marge de 5 %.",
+  "zh": "读者得知,过去“once received about 20 a year”的申请现在每周来“dozens each week”,随之而来的是 500 词的限制,但不知道当事方可以申请更多字数,或享有 5% 的余量。"
+ },
+ {
+  "kind": "judging",
+  "en": "Thin the run of quoted fragments in the paragraph on the limits and use the space to say that the judiciary's page also offers a prompt for cutting a long document down, which is the real counterpart to the 500-word limit.",
+  "de": "Die Reihe zitierter Fragmente im Absatz über die Grenzen ausdünnen und den gewonnenen Platz nutzen, um zu sagen, dass die Seite der Justiz auch einen Prompt zum Kürzen eines langen Dokuments anbietet, das eigentliche Gegenstück zum 500-Wörter-Limit.",
+  "fr": "Alléger la suite de fragments cités dans le paragraphe sur les limites et employer la place gagnée pour dire que la page de la magistrature propose aussi un prompt pour raccourcir un long document, ce qui est le véritable pendant de la limite de 500 mots.",
+  "zh": "减少关于限制那一段中连串的引用片段,用腾出的篇幅说明司法机构的页面还提供了一条用于缩短长文件的提示词,这才是 500 词限制真正的对应物。"
+ },
+ {
+  "kind": "judging",
+  "en": "Nearly every quoted sentence matches its source word for word, such as \"The effect is like putting treacle rather than oil into a machine.\", but \"finalised more than two months after the guidance takes effect\" differs from the PDF's \"after this guidance takes effect\".",
+  "de": "Fast jeder zitierte Satz stimmt wortgetreu mit seiner Quelle überein, etwa „The effect is like putting treacle rather than oil into a machine.“, doch „finalised more than two months after the guidance takes effect“ weicht vom „after this guidance takes effect“ des PDFs ab.",
+  "fr": "Presque chaque phrase citée correspond mot pour mot à sa source, comme « The effect is like putting treacle rather than oil into a machine. », mais « finalised more than two months after the guidance takes effect » diffère du « after this guidance takes effect » du PDF.",
+  "zh": "几乎每一句引文都与来源逐字相符,例如“The effect is like putting treacle rather than oil into a machine.”,但“finalised more than two months after the guidance takes effect”与 PDF 中的“after this guidance takes effect”不同。"
+ },
+ {
+  "kind": "judging",
+  "en": "\"Chalk, then. Not thread.\" carries the point, but the Key facts, Terms explained and timeline sections repeat it as a list.",
+  "de": "„Chalk, then. Not thread.“ trägt den Gedanken, doch die Abschnitte Key facts, Terms explained und die Zeitleiste wiederholen ihn als Liste.",
+  "fr": "« Chalk, then. Not thread. » porte le propos, mais les sections Key facts, Terms explained et la chronologie le répètent sous forme de liste.",
+  "zh": "“Chalk, then. Not thread.”传达了要点,但 Key facts、Terms explained 和时间线几个部分又以列表形式把它重复了一遍。"
+ },
+ {
+  "kind": "judging",
+  "en": "\"I followed the order to the last yard.\" opens on the hem and \"The customer may check my count.\" ends on a turn, though the Key facts block sags after it.",
+  "de": "„I followed the order to the last yard.“ beginnt beim Saum, und „The customer may check my count.“ endet mit einer Wendung, doch der Key-facts-Block hängt danach durch.",
+  "fr": "« I followed the order to the last yard. » s’ouvre sur l’ourlet et « The customer may check my count. » se termine sur un retournement, mais le bloc Key facts s’affaisse ensuite.",
+  "zh": "“I followed the order to the last yard.”从下摆开篇,“The customer may check my count.”以一个转折收尾,但其后的 Key facts 部分显得松垮。"
+ },
+ {
+  "kind": "judging",
+  "en": "\"I put the shears down. Somebody needed that sentence.\" reads as one plain, specific person throughout.",
+  "de": "„I put the shears down. Somebody needed that sentence.“ liest sich durchgehend wie eine schlichte, bestimmte Person.",
+  "fr": "« I put the shears down. Somebody needed that sentence. » se lit d’un bout à l’autre comme la voix d’une seule personne, simple et précise.",
+  "zh": "“I put the shears down. Somebody needed that sentence.”读起来始终像是一个朴素而具体的人。"
+ },
+ {
+  "kind": "judging",
+  "en": "\"Four nouns. I would have sent three of them home.\" is dry and exact, though \"Chalk, then. Not thread.\" explains its own joke.",
+  "de": "„Four nouns. I would have sent three of them home.“ ist trocken und genau, doch „Chalk, then. Not thread.“ erklärt seinen eigenen Witz.",
+  "fr": "« Four nouns. I would have sent three of them home. » est sec et exact, mais « Chalk, then. Not thread. » explique sa propre plaisanterie.",
+  "zh": "“Four nouns. I would have sent three of them home.”干练而精准,但“Chalk, then. Not thread.”把自己的笑点解释了出来。"
+ },
+ {
+  "kind": "judging",
+  "en": "\"I would rather unroll a letter that is too long than never get the letter.\" gives the President's access argument its due, while \"Chalk, then.\" leans a little.",
+  "de": "„I would rather unroll a letter that is too long than never get the letter.“ würdigt das Zugangsargument des Präsidenten angemessen, während „Chalk, then.“ ein wenig zu sehr stützt.",
+  "fr": "« I would rather unroll a letter that is too long than never get the letter. » rend à l’argument d’accès du Président ce qui lui revient, tandis que « Chalk, then. » appuie un peu trop.",
+  "zh": "“I would rather unroll a letter that is too long than never get the letter.”充分照顾到了院长关于获取途径的论点,而“Chalk, then.”则略显用力。"
+ },
+ {
+  "kind": "judging",
+  "en": "The reader learns the one-row application limit, \"Applications 500 words 500 words 500 words\", and that an over-long paper may be \"simply return it\".",
+  "de": "Der Leser erfährt das Limit von einer Zeile für Anträge, „Applications 500 words 500 words 500 words“, und dass ein zu langes Schriftstück womöglich „simply return it“.",
+  "fr": "Le lecteur apprend la limite d’une ligne pour les demandes, « Applications 500 words 500 words 500 words », et qu’un document trop long peut être « simply return it ».",
+  "zh": "读者得知申请这一行的限制,“Applications 500 words 500 words 500 words”,以及过长的文件可以“simply return it”。"
+ },
+ {
+  "kind": "judging",
+  "en": "Quote the PDF's exact wording on when the limits apply, and say plainly that the primary PDF would not open for the author's own check, so the reader can weigh the table's source.",
+  "de": "Den genauen Wortlaut des PDFs dazu zitieren, wann die Limits gelten, und klar sagen, dass sich das primäre PDF für die eigene Prüfung des Autors nicht öffnen ließ, damit der Leser die Quelle der Tabelle einschätzen kann.",
+  "fr": "Citer le libellé exact du PDF sur le moment où les limites s’appliquent, et dire clairement que le PDF primaire ne s’est pas ouvert pour la vérification de l’auteur lui-même, afin que le lecteur puisse peser la source du tableau.",
+  "zh": "引用 PDF 中关于这些限制何时适用的确切措辞,并明确说明主要 PDF 无法打开供作者自己核对,以便读者权衡该表格的来源。"
  }
 ]

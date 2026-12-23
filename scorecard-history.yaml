@@ -22069,6 +22069,1121 @@
      }
     ]
    }
+  },
+  {
+   "post": "the-court-writes-a-prompt",
+   "kept_round": 7,
+   "note": "Seven loop rounds, combined (Precision/Recall): 57 (28/29), 58 (29/29), 58 (30/28), 62 (30/32), 56 (30/26), 56 (30/26), 59 (30/29). Round 4 had the highest combined total but 'grounded' 4 from both judges. Round 7 started again from round 4's text with every later grounding repair carried; Precision gave 'grounded' 5 and Recall's three 'grounded' complaints (the guidance PDF would not open for its fetch) are verified word for word in the saved source text (ruling 228, threshold version 3, from round 6 on), so round 7 is the only round that clears and is kept. Rounds 5 to 7 did not improve on 62, three in a row, so the loop stopped. The run renumbered the sources before round 4 (old 1, 6, 4, 3, 2, 5 became 1 to 6); the in-source checks of rounds 1 to 3 were read against the renumbered saved texts and are only indicative. Writer Claude Opus 5.6; Precision Claude Opus 5.6 (its id asked of the agent before round 1: claude-opus-5-6), Recall Claude Haiku 5.5. Desk: two final rounds (the first did not clear on Recall's grounded 4 for a sentence that quoted nothing; the second, after only the required fixes, cleared: Precision 30, Recall 29 with its one complaint verified in source).",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "First draft (writer: Claude Opus 5.6).",
+     "by": "the night run, 2026-12-23",
+     "judges": [
+      {
+       "post": "the-court-writes-a-prompt",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-23",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "The quotations match the pages opened, but the President's own words, such as \"The effect is like putting treacle rather than oil into a machine\", and the word limits are cited only to news reports although the judiciary's page [4] links the guidance itself as a PDF, and \"That is 25 words of mercy\" reads the margin as an extra 25 words where source 3 says the limits \"include a permitted margin of 5%\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is easy to repeat, that a tribunal swamped by machine-made length needs \"nearly 700 words\" to ask for brevity, but the no-sympathy passage, the invented-cases aside and the queue figure pull slightly away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete order that \"starts on my cutting table, runs over the edge\" and closes on \"Two fingers shorter. Three words.\", with a real turn at \"I had only measured the paper\", though the middle runs through points 8, 9 and 13 like a list."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tailor is a distinct person in \"I put my tape along the standing instruction\" and \"I would not have given them\", but paragraphs such as \"The limits are defaults: they apply to documents finalised more than two months after the guidance takes effect\" fall back into plain news summary."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines serve the point, best in \"the help does not pay for paper\" and \"I put them down again. Somebody needed that sentence\", while \"So you ask for no sympathy, in writing\" is milder."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The other side gets its full due in the President's own words, and the author corrects himself with \"For someone who could not write the letter at all, a letter that is too long is an improvement\", while also disclosing that \"Claude wrote this article\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns memorable facts, from \"about 20 a year\" to \"dozens each week\" and a court-issued prompt saying \"Do not express sympathy\", but the text leaves out what happens to a party who breaks the limits or misuses AI."
+        }
+       },
+       "total": 28,
+       "one_change": "Open and cite the Presidential Guidance PDF linked from the judiciary's page for the President's words, the word limits and the 5 percent margin, and correct or drop \"That is 25 words of mercy\" according to what its appendix on limits says.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "An application gets 500 words, AI or no AI, with a margin of 5 percent.",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "That is 25 words of mercy.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "The limits are defaults: they apply to documents finalised more than two months after the guidance takes effect, unless the tribunal orders otherwise.",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "Tribunals must have regard to it, but are not bound by it.",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "Applications for interim relief: \"The Employment Tribunals in Great Britain once received about 20 a year. They now receive dozens each week.\"",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "The Employment Tribunals in Great Britain once received about 20 a year. They now receive dozens each week"
+         ]
+        },
+        {
+         "sentence": "Lengthy applications for reconsideration \"now sometimes arrive within minutes of a published judgment, suggesting that the judgment has not been properly read and that the application has not been carefully prepared\".",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "now sometimes arrive within minutes of a published judgment, suggesting that the judgment has not been properly read and that the application has not been carefully prepared"
+         ]
+        },
+        {
+         "sentence": "\"All this material must be read. Every application must be decided. The effect is like putting treacle rather than oil into a machine.\"",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "All this material must be read. Every application must be decided. The effect is like putting treacle rather than oil into a machine"
+         ]
+        },
+        {
+         "sentence": "AI tools, the President says, \"tend to agree with the person using them, and to overstate that person's chances of success\".",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "tend to agree with the person using them, and to overstate that person's chances of success"
+         ]
+        },
+        {
+         "sentence": "Claude is one of the tools the guidance names, and Claude wrote this article.",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "\"Used with care, AI can improve access to justice.\"",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "Used with care, AI can improve access to justice"
+         ]
+        },
+        {
+         "sentence": "The tribunal \"will not penalise a party simply for using AI\"; it \"will respond in proportion to any misuse\".",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "will not penalise a party simply for using AI",
+          "will respond in proportion to any misuse"
+         ]
+        }
+       ]
+      },
+      {
+       "post": "the-court-writes-a-prompt",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-23",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quote checks out word for word against the opened sources (for example, 'The Employment Tribunals in Great Britain once received about 20 a year. They now receive dozens each week.'), but the count 'Twenty points, and by my count nearly 700 words.' has no source: the judiciary page gives no word count."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The piece holds one idea, that the two cuts (people's applications and the AI instruction) follow from one guidance, and most paragraphs serve it, though the paragraph on the President's access-to-justice reasons pulls slightly toward a second idea."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely ('An order came to the atelier tonight. It starts on my cutting table...') and ends on a turn ('Two fingers shorter. Three words.'), with a middle section that restates the two cuts before it reaches the turn."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The voice is distinct and consistent throughout, as in 'I put my tape along the standing instruction' and 'I reached for the shears, naturally', with varied sentence length and specific detail."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry humour holds across the piece, as in 'The effect is like putting treacle rather than oil into a machine' used as a frame and 'Two fingers shorter. Three words.' as a close, though the middle is more earnest than funny."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The piece states the President's own reasons, including 'Used with care, AI can improve access to justice', and the access-to-justice paragraph gives the other side its due, but 'I would not have given them' is an unmarked personal verdict on the limits."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the 500-word limit with its 5 percent margin, the default's date conditions, the standing instruction and the President's reasons, which is real and specific but stays mostly about one guidance document rather than the wider journey to the singularity."
+        }
+       },
+       "total": 29,
+       "one_change": "Drop the unsourced 'nearly 700 words' count or replace it with a measured figure, and cite Personnel Today for the Claude example so the claim that the guidance names Claude is tied to the page that says it.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Twenty points, and by my count nearly 700 words.[[4]]",
+         "why": "no source",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "Grounding first: the President's words attributed to the report that quotes them, the limits and the date to the reports that give them; a sum of our own on the margin and a word count of our own cut; the steps after misuse added; the queue figure cut.",
+     "by": "the night run, 2026-12-23",
+     "judges": [
+      {
+       "post": "the-court-writes-a-prompt",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-23",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All five sources opened and the quotations and figures I checked match them, but the central document is never opened although the article says \"It is a PDF, linked from the judiciary's page of prompts\", so the word limits, the margin and the President's words all rest on trade-press reports of an available primary."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"There are two cuts\", one for people and one for the machine, is an idea a reader could repeat, though the asides on Claude, on invented cases and on \"Will two cuts do?\" loosen it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with an order that \"starts on my cutting table, runs over the edge and ends somewhere near the door\" and ends on a turn, \"Two fingers shorter. Three words.\", but the middle walks from quotation to quotation and the change of mind comes late and quickly."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The tailor holds throughout with specific trade detail and varied sentences, as in \"I know that last one. Coats come back too.\" and \"Chalk, then. Not thread.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Four nouns. I would have sent three of them home.\" is dry and exact, and \"Somebody needed that sentence\" adds the dark flash, while \"That one could work for me\" is flatter."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The case for AI is given in the President's own words and the author concedes \"I had only measured the paper\", but \"That is what it takes to ask for brevity\" slants, since only point 9 of the twenty asks for short answers and the rest cover accuracy, sources and confidentiality."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the 500-word limit, its legal weight and the jump from \"about 20 a year\" to \"dozens each week\", but the body leaves to the key facts that grounds of claim may run to 4,000 words and that most interim relief applications fail."
+        }
+       },
+       "total": 29,
+       "one_change": "Open the President's guidance PDF that the judiciary's page links to, and cite the word limits, the 5% margin, the consequences of misuse and his quotations directly to it instead of to Local Government Lawyer and Solicitor News.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "It is a PDF, linked from the judiciary's page of prompts;[[4]] I quote him as Local Government Lawyer quotes him.[[1]]",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "An application stops at 500 words, as Solicitor News sets out the guidance's table, whether or not AI has been used.[[3]]",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "The line gives a little, \"a permitted margin of 5%\", and it counts for documents finalised more than two months after the guidance takes effect, unless the tribunal orders otherwise.[[3]]",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "a permitted margin of 5%"
+         ]
+        },
+        {
+         "sentence": "What hangs over it without permission may be returned.[[3]]",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "For misuse of AI, the steps a tribunal might take include \"giving a document little or no weight, or declining to read it until it is rewritten, or simply returning it\".[[1]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "That is what it takes to ask for brevity.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      },
+      {
+       "post": "the-court-writes-a-prompt",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-23",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quoted passage checks out verbatim in the raw sources (e.g. \"The Employment Tribunals in Great Britain once received about 20 a year. They now receive dozens each week.\" in source 1, and \"Keep your answers short, unless I ask for more.\" in source 4), but the interim-relief definition paraphrases the statutory deadline as \"within seven days after the employment ends\" where section 128 says \"before the end of the period of seven days immediately following the effective date of termination\", and the \"first prompt ... of 20 points\" wording is not in the raw judiciary text, only in the fetched page summary."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article's single idea is that asking the machine for brevity costs more than cutting the human's paper, and it stays on that line from \"Chalk, then. Not thread.\" through to \"Somebody needed that sentence.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely (\"An order came to the atelier tonight\") and ends on a turn (\"Two fingers shorter. Three words.\"), though the Key facts and Terms sections sag a little in the middle."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The tailor's-workshop voice is consistent and specific throughout (\"He brings his own tape\", \"Coats come back too\"), with varied sentence length and no stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines such as \"Four nouns. I would have sent three of them home.\" and \"I had only measured the paper.\" land well, mostly light, with the dark note in the returned-coats line."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives the President's reason for keeping AI (\"Used with care, AI can improve access to justice.\") and concedes that \"I would rather unroll a letter that is too long than never get the letter.\", so the other view gets its due."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the concrete word limits (500 words default, 5% margin, two-month rule) and that the guidance is not binding, which is real and memorable, though the article never explains the wider singularity link the rubric asks for."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the Key facts list and the Terms section into the body so the middle stops sagging, and replace the interim-relief paraphrase with the statute's own wording about the seven days following the effective date of termination.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Interim relief: something an employee who complains of unfair dismissal for one of certain reasons listed in the law may ask the tribunal for; the application must be made within seven days after the employment ends.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "21 December 2026: the date on the judiciary's page of AI prompts, whose first prompt is a standing instruction of 20 points.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "Grounding: the note that the guidance is an uncited PDF cut; the limits' existence sourced to the judiciary's own page; the interim relief term in the statute's words; a key fact the page did not hold cut; 'most of these applications fail' added; a slanted line on brevity cut.",
+     "by": "the night run, 2026-12-23",
+     "judges": [
+      {
+       "post": "the-court-writes-a-prompt",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-23",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation and number I checked matches its cited page, but the Presidential Guidance itself, linked as a PDF from source 4, is never cited, so its limits and legal status rest on trade press: \"An application stops at 500 words; the grounds of a claim may run to 4,000 in some cases, with a margin of 5 percent.\""
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point lands in \"All evening I had measured the paper, and not once who was holding the other end\", though the aside \"Claude wrote this article. It was told to be short\" and the detour through point 6 loosen the line from length to access."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with an order that \"starts on my cutting table, runs over the edge\", and turns well when \"I put the shears down\", but the last beat, \"Two fingers shorter. Three words.\", never says which words were kept and leaves the reader guessing."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The tailor is specific and consistent throughout, as in \"I thought about that with the paper round my ankles\" and \"Chalk, then. Not thread.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact at its best, \"Four nouns. I would have sent three of them home\", while \"Coats come back too\" is flatter and the closing joke is too cryptic to land fully."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives the case for AI in the President's own words, that it \"can help people who do not have a lawyer, whose first language is not English\", and concedes \"I would rather unroll a letter that is too long than never get the letter\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that a court system now offers a prompt containing \"Do not invent laws, cases, authorities, quotations, facts or events\" alongside word limits, but is not told that the limits apply whether or not AI was used."
+        }
+       },
+       "total": 30,
+       "one_change": "Open and cite the Presidential Guidance itself for the word limits, the date of effect and its non-binding status, and say with it that the limits apply whether or not AI was used.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "An application stops at 500 words; the grounds of a claim may run to 4,000 in some cases, with a margin of 5 percent.",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "The limits count for documents finalised more than two months after the guidance takes effect, unless the tribunal orders otherwise.",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "What hangs over the line without permission may be returned.",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "The guidance took effect on 21 December, Personnel Today reports, and is not law: tribunals must have regard to it, but are not bound by it.",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "Personnel Today lists Claude among the guidance's examples of AI tools.",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      },
+      {
+       "post": "the-court-writes-a-prompt",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-23",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Most quotes check out word for word against the opened pages (\"Check first the limits in Appendix B\", point 9 and point 6 of the standing instruction, \"treacle rather than oil\", the 500-word limit, the seven-day s.128 wording), but \"Coats come back too.\" has no source and \"somebody has to sit down with those\" does not appear in the opened Local Government Lawyer page."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The piece keeps to one idea, that a short answer is the only cut worth keeping and the people the rules serve should not be cut, though the national-security aside and the Claude line pull slightly away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete image (\"An order came to the atelier tonight\"), splits into two cuts, and ends on a turn (\"Two fingers shorter. Three words.\") rather than a summary."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"Four nouns. I would have sent three of them home.\" and \"I would rather unroll a letter that is too long than never get the letter\" read as one plainly spoken person, with varied sentence length and specific detail."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines (\"It was told to be short.\", \"I put the shears down. Somebody needed that sentence.\") land on exact facts, with the dark edge kept light."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives the President's access-to-justice view its due (\"'will not penalise a party simply for using AI'\", \"whose first language is not English\") before turning, and criticises the rules rather than the judge."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the concrete limits (500 words for an application, 4,000 for grounds, the two-month rule, the 21 December date) and that the guidance is not binding, which is a real and memorable fact about how courts meet AI."
+        }
+       },
+       "total": 28,
+       "one_change": "Source or cut \"Coats come back too.\" and \"somebody has to sit down with those\", the two lines that the opened pages do not support.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Coats come back too.",
+         "why": "no source",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "AI tools also produce long documents very quickly, he says, and somebody has to sit down with those.",
+         "why": "no source",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "Grounding: the guidance itself (a PDF) added as a source, always beside a web page with the same words; sources renumbered in order of first use by the run; two unsourced lines reworded or cut; the close made plain.",
+     "by": "the night run, 2026-12-23",
+     "judges": [
+      {
+       "post": "the-court-writes-a-prompt",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-23",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every figure, date and quotation I checked is supported (the PDF's text came from the saved copy, because the web fetch returned it unreadable), but the misuse passage \"giving a document little or no weight, or declining to read it until it is rewritten, or simply returning it\" quotes a trade paper's rewording, although paragraph 70.2 of the primary guidance says it directly."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point lands in \"All evening I had measured the paper, and not once who was holding the other end\", but the word limits, the misuse steps, the twenty-point prompt and the invented-cases aside each pull at it before it arrives."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete and the ending turns with \"two fingers shorter\", but the paragraph from \"An application stops at 500 words\" to \"Chalk, then. Not thread.\" sags into a list of rules."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The tailor is present and specific throughout, as in \"I have never had to ask for a hem in a language I do not write\", with varied sentences and no stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Four nouns. I would have sent three of them home\" and \"the help does not pay for paper\" are dry and exact, while \"In my atelier, too, coats come back\" is flatter and the middle section has little humour."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives the case for AI in the President's own words, \"Responsible use of AI can properly be encouraged\", states that tribunals \"are not bound by it\", and turns the criticism on the narrator rather than on the people who file."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that interim relief applications went from \"about 20 a year\" to \"dozens each week\" and that a court now offers a prompt for the litigant's AI tool, but what the change means beyond these tribunals is left thin."
+        }
+       },
+       "total": 30,
+       "one_change": "Cut the chalk-line paragraph to the 500-word limit, the fact that it applies with or without AI, and what happens to a document over it, quoting the last from paragraph 70.2 of the guidance itself, so that the turn to who is \"holding the other end\" comes sooner.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "For misuse of AI, the steps a tribunal might take include \"giving a document little or no weight, or declining to read it until it is rewritten, or simply returning it\".",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "giving a document little or no weight, or declining to read it until it is rewritten, or simply returning it"
+         ]
+        }
+       ]
+      },
+      {
+       "post": "the-court-writes-a-prompt",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-23",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quoted line matches the raw source text, but the article's own primary citation, the judiciary PDF [[2]], did not return text on live fetch, so \"The guidance took effect on 21 December; tribunals must have regard to it, but are not bound by it.\" is verified only against the raw file 2.txt, which does hold it."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "The article's single idea, that the tribunal's chalk-line limits on paper should be paired with a fair reading of AI's use, is carried by every paragraph, as in \"Chalk, then. Not thread.\" and \"I would rather unroll a letter that is too long than never get the letter.\""
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens concretely with \"An order came to the atelier tonight.\" and ends on a turn rather than a recap with \"Three words. The customer may check my count.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The tailor's voice is consistent throughout, with specific detail and varied sentence length, as in \"I went down it with the tape, looking for the short part.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry humour lands in lines like \"Four nouns. I would have sent three of them home.\" and \"Somebody needed that sentence.\", though some jokes are flatter, as in \"He brings his own tape.\""
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The article gives the President's pro-AI position its due with \"Responsible use of AI can properly be encouraged.\" and \"The tribunal will not penalise a party simply for using AI.\", not just the limits."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the 500-word default limit, the two-month rule and the standing prompt's point 9, as stated in \"The default limit for an application is 500 words, whether or not AI has been used.\", though the wider journey to the singularity is barely touched."
+        }
+       },
+       "total": 32,
+       "one_change": "Name the source and date of each number in the key facts section and state plainly that the 4,000-word figure applies only to the open track, so a reader can check the one figure most likely to be misread.",
+       "sources_opened": [
+        1,
+        3,
+        4,
+        5,
+        6
+       ],
+       "sources_failed": [
+        {
+         "n": 2,
+         "what": "pdf text not extracted"
+        }
+       ],
+       "grounded_sentences": [
+        {
+         "sentence": "The guidance took effect on 21 December; tribunals must have regard to it, but are not bound by it.",
+         "why": "would not open",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "Grounding: the steps after misuse paraphrased; date and 'not bound' in Personnel Today's words; the limits paragraph thinned; the 4,000 figure moved to Key facts with its track.",
+     "by": "the night run, 2026-12-23",
+     "judges": [
+      {
+       "post": "the-court-writes-a-prompt",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-23",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quotation matches its source word for word, but the guidance is said to say it \"takes effect from 21 December 2026\" and that tribunals \"must have regard to it, but are not bound by it\", which is Personnel Today's wording, while the primary PDF reads \"takes effect on 21 December 2026\" and \"must have regard to this guidance but are not bound by it\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point that length is a burden but the person behind it matters more lands in \"not once who was holding the other end\", though the dense limits paragraph and the tour of the twenty points make the reader wait for it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"An order came to the atelier tonight\" and turns at \"I put the shears down\", but the chalk-line paragraph sags under five rules in a row."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The tailor is unmistakable throughout, as in \"I know returns. In my atelier nothing has ever come back shorter.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Four nouns. I would have sent three of them home.\" is dry and exact, while \"Three words. The customer may check my count.\" is a milder close and the middle has few jokes."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives the other side its full due in the President's own words, that AI \"can help people who do not have a lawyer, whose first language is not English\", and concedes \"I would rather unroll a letter that is too long than never get the letter.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that applications for interim relief went from \"about 20 a year\" to \"dozens each week\" and that a court now offers a prompt with \"Keep your answers short\", but the body never explains interim relief and leaves it to the terms at the end."
+        }
+       },
+       "total": 30,
+       "one_change": "Quote the date of effect and the \"not bound\" line from the Presidential Guidance itself, and thin the chalk-line paragraph to the 500-word limit and what happens beyond it, so the turn to the person holding the paper comes sooner.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The guidance \"takes effect from 21 December 2026\", and tribunals \"must have regard to it, but are not bound by it\".",
+         "why": "the quote differs",
+         "status": "open",
+         "missing": [
+          "takes effect from 21 December 2026",
+          "must have regard to it, but are not bound by it"
+         ]
+        },
+        {
+         "sentence": "The guidance on AI in the Employment Tribunals in England and Wales \"takes effect from 21 December 2026\"; tribunals \"must have regard to it, but are not bound by it\".",
+         "why": "the quote differs",
+         "status": "open",
+         "missing": [
+          "takes effect from 21 December 2026",
+          "must have regard to it, but are not bound by it"
+         ]
+        }
+       ]
+      },
+      {
+       "post": "the-court-writes-a-prompt",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-23",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "The 500-word figure is presented as the limit for \"an application\" (\"stops at 500 words\"), but Appendix B of the guidance sets 500 words only for short-track ET1 and ET3 documents, with 1,000 for standard track and 4,000 for open track, and the \"takes effect\" and \"not bound by it\" quotations differ from the primary wording (\"takes effect on\", \"must have regard to this guidance but are not bound by it\"). The interim-relief, treacle, Appendix B open-track, point 6 and point 9 quotations match their sources."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The piece holds one idea, that the tribunal's paper limits fall hardest on the people who most need AI help, and its paragraphs keep returning to that point (\"All evening I had measured the paper, and not once who was holding the other end.\")."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely (\"An order came to the atelier tonight\") and ends on a turn rather than a recap (\"Three words. The customer may check my count.\"), though the middle sags into a long run of tape-and-shears metaphor."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tailor's voice is consistent and specific throughout, as in \"Chalk, then. Not thread.\" and \"I put the shears down. Somebody needed that sentence.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry humour lands on exact facts, as in \"Four nouns. I would have sent three of them home.\", with no cruelty."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives the President's pro-AI points their due (\"Responsible use of AI can properly be encouraged.\"), though \"The help does not pay for paper\" is a slight slant."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns the point-9 and point-6 instructions and the access argument, but the 500-word claim in \"Key facts\" would leave them with a wrong limit for most applications."
+        }
+       },
+       "total": 26,
+       "one_change": "Replace the 500-word line with the Appendix B track table (500 words short track, 1,000 standard, 4,000 open) and cite the guidance's Appendix B directly rather than the secondary news sources.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "An application finalised more than two months after the guidance takes effect stops at 500 words, whether or not AI has been used, unless the tribunal orders otherwise.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "The guidance \"takes effect from 21 December 2026\", and tribunals \"must have regard to it, but are not bound by it\".",
+         "why": "the quote differs",
+         "status": "open",
+         "missing": [
+          "takes effect from 21 December 2026",
+          "must have regard to it, but are not bound by it"
+         ]
+        },
+        {
+         "sentence": "The guidance on AI in the Employment Tribunals in England and Wales \"takes effect from 21 December 2026\"; tribunals \"must have regard to it, but are not bound by it\".",
+         "why": "the quote differs",
+         "status": "open",
+         "missing": [
+          "takes effect from 21 December 2026",
+          "must have regard to it, but are not bound by it"
+         ]
+        },
+        {
+         "sentence": "The default limit for an application is 500 words, whether or not AI has been used, for documents finalised more than two months after the guidance takes effect, unless the tribunal orders otherwise.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "The guidance sets a default limit of 500 words for an application, and the judiciary's website offers parties an instruction for their AI tool that says, in point 9 of 20: \"Keep your answers short, unless I ask for more.\"",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "Keep your answers short, unless I ask for more"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "change": "Grounding: date and 'not bound' in the guidance's own words; an application told apart from the claim, 500 words on every track; interim relief explained in the body; the two-month condition added by the run.",
+     "by": "the night run, 2026-12-23",
+     "judges": [
+      {
+       "post": "the-court-writes-a-prompt",
+       "round": 6,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-23",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation matches its cited source word for word, including \"The effect is like putting treacle rather than oil into a machine\", and the 500-word limit is in the guidance's own Appendix B table; the PDF (source 2) came back from the fetch as unreadable binary, so I checked it in the supplied raw text."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea that length has a person behind it lands in \"All evening I had measured the paper, and not once who was holding the other end\", but the tribunal limits, the standing instruction and the warning against invention each pull at it for a while."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"An order came to the atelier tonight\" and turns well at \"I put the shears down\", but the \"first cut\" paragraph sags under stacked rules and the ending on \"Three words\" is neat rather than deep."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The tailor is a distinct person throughout, as in \"I went down it with the tape, looking for the short part\" and \"I thought about that with the paper round my ankles\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Four nouns. I would have sent three of them home\" is dry and exact, while \"I know returns. In my atelier nothing has ever come back shorter\" is more forced."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives the case for AI its due with \"I would rather unroll a letter that is too long than never get the letter\", but \"Chalk, then. Not thread\" makes the limits sound softer than the guidance, which says they \"must be complied with\" unless the tribunal orders otherwise."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that interim relief applications went from \"about 20 a year\" to \"dozens each week\" and that a court now hands out a prompt saying \"Keep your answers short\", though what this says about the wider journey with AI is left mostly implied."
+        }
+       },
+       "total": 30,
+       "one_change": "Correct \"Chalk, then. Not thread\" by adding that the guidance says the limits must be complied with unless the tribunal orders otherwise, and thin the rules in that paragraph so the turn to the person holding the other end arrives sooner.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "the-court-writes-a-prompt",
+       "round": 6,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-23",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quoted sentence matches the judiciary guidance, the Judiciary AI page, the Personnel Today and Local Government Lawyer pages, or s.128 word for word, but \"After misuse of AI, a document may be given little or no weight, or be sent back.\" paraphrases the source's \"return\" as \"sent back\", and the primary PDF could not be decoded by WebFetch."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"There are two cuts.\" frames the piece around one idea, that the paper's limits and the machine's brevity rule should not stop a person who needs help, with only small asides (the hem, the customer's card) competing with it."
+        },
+        "structure": {
+         "score": 3,
+         "reason": "The opening is concrete (\"An order came to the atelier tonight.\") and the two cuts give a real arc, but the \"Key facts\", \"One thing to remember\" and \"Previously\" sections recap the body and sag the ending."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"Four nouns. I would have sent three of them home.\" and \"Somebody needed that sentence.\" give a specific, plainly human narrator throughout, with only a few generic phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Three words. The customer may check my count.\" is a dry closer that serves the point, with the \"treacle\" and \"four nouns\" lines landing flatly."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"The President has a better one\" and \"Whoever has to may well send me too much\" give the President's view and the people AI can help their due, though \"Somebody needed that sentence\" slants a little toward the narrator."
+        },
+        "usefulness": {
+         "score": 3,
+         "reason": "A reader learns the 500-word default, the two-months rule and what the President says about interim relief, which is real, but little of it bears on humanity's journey to the singularity."
+        }
+       },
+       "total": 26,
+       "one_change": "Cut the \"Key facts\", \"One thing to remember\" and \"Previously\" sections so the piece ends on the customer's three-word count.",
+       "sources_opened": [
+        1,
+        3,
+        4,
+        5,
+        6
+       ],
+       "sources_failed": [
+        {
+         "n": 2,
+         "what": "pdf unreadable by fetch"
+        }
+       ],
+       "grounded_sentences": [
+        {
+         "sentence": "After misuse of AI, a document may be given little or no weight, or be sent back.",
+         "why": "the quote differs",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 7,
+     "change": "Started again from round 4's text (the best combined total), every grounding repair of rounds 5 and 6 carried; the steps after misuse in the guidance's own words; 'must be complied with' for the limits beside 'not bound' for the guidance.",
+     "by": "the night run, 2026-12-23",
+     "judges": [
+      {
+       "post": "the-court-writes-a-prompt",
+       "round": 7,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-23",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation I checked matches the primary guidance or the judiciary's page word for word, from \"The effect is like putting treacle rather than oil into a machine\" to point 9's \"Keep your answers short, unless I ask for more\", and the 500-word limit with its two-month delay is as Appendix B gives it."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point that length costs the reader but may be the price of being heard lands in \"I would rather unroll a letter that is too long than never get the letter\", though the interim relief figures and the bound-or-not-bound aside (\"Chalk, then. Not thread.\") pull a little away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with an order that \"runs over the edge and ends somewhere near the door\" and turns well at \"I put the shears down\", but the first-cut paragraph sags under a run of quoted rules and the \"two cuts\" frame blurs once a third, real cut arrives."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tailor is a distinct person in \"I went down it with the tape, looking for the short part\", but the voice recedes where quotations are stitched together, as in the verbless \"Applications for interim relief, which 'keeps a dismissed employee's job or pay in place until the final hearing':\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact in \"Four nouns. I would have sent three of them home.\" and \"the help does not pay for paper\", while lines such as \"He brings his own tape\" and \"In my atelier, too, coats come back\" are milder and lean on the same metaphor."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives the case for AI in the President's own words, that it \"can help people who do not have a lawyer, whose first language is not English\", discloses that Claude \"wrote this article and was told to be short\", and says plainly that tribunals \"are not bound by it\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that interim relief applications went from \"about 20 a year\" to \"dozens each week\" and that a court now publishes a 20-point instruction for chatbots, but the wider meaning for life with AI is left mostly to \"who was holding the other end\"."
+        }
+       },
+       "total": 30,
+       "one_change": "Thin the first-cut paragraph to the 500-word limit, its start date and one consequence, leaving the \"must be complied with\" and \"not bound by it\" quotations to the key facts, so the tailor's voice carries the reader faster to the moment the shears go down.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "the-court-writes-a-prompt",
+       "round": 7,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-23",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quoted phrase I checked is in the raw source text or the opened news and legislation pages, including \"keeps a dismissed employee's job or pay in place until the final hearing\" and \"Do not invent laws, cases, authorities, quotations, facts or events.\", but the primary PDF would not open through WebFetch, so its quotes rest on sources/2.txt alone."
+        },
+        "one_idea": {
+         "score": 3,
+         "reason": "The piece mixes two threads, the tribunal's word limits and the machine's standing instruction, and the access point (\"I thought about that with the paper round my ankles\") competes with the cutting metaphor."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely (\"An order came to the atelier tonight\") and turns at the end with \"Three words. The customer may check my count.\" rather than recapping."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "\"Chalk, then. Not thread.\" and \"Four nouns. I would have sent three of them home.\" make it unmistakably one tailor's voice throughout."
+        },
+        "wit": {
+         "score": 5,
+         "reason": "Lines such as \"He brings his own tape.\" and \"In my atelier, too, coats come back.\" are dry, exact and mostly light, with a flash of the dark in \"the paper round my ankles.\""
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives the President's case for access (\"Responsible use of AI can properly be encouraged.\") its due before concluding, though the cutting-room framing leans against the limits."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the 500-word default for applications, the two-month start rule, the 21 December 2026 effective date and the point-6 instruction, which they can repeat."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the Key facts and Terms sections, which repeat the body, so the three-word ending lands without a recap before it.",
+       "sources_opened": [
+        1,
+        3,
+        4,
+        5,
+        6
+       ],
+       "sources_failed": [
+        {
+         "n": 2,
+         "what": "pdf body compressed"
+        }
+       ],
+       "grounded_sentences": [
+        {
+         "sentence": "The limits \"must be complied with\" and \"apply in every case unless the tribunal orders otherwise\".[[2]]",
+         "why": "would not open",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "For misuse of AI, the list of what a tribunal may do includes: \"Give a document little or no weight, or decline to read it until it is rewritten, or simply return it\".[[2]]",
+         "why": "would not open",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "As for the guidance as a whole, tribunals \"must have regard to this guidance but are not bound by it\".[[2]]",
+         "why": "would not open",
+         "status": "verified-in-source"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  ],
  "drafts": [

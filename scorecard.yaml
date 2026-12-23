@@ -2714,6 +2714,92 @@
    "one_change": "Cut or correct the 'Opus 5.6, a monitor from early November' sentence, which the source does not support, and cite the February pilot only to the source that carries it.",
    "seq": 1,
    "kind": "final"
+  },
+  {
+   "post": "the-court-writes-a-prompt",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.6",
+   "model_id": "claude-opus-5-6",
+   "rubric": 1.2,
+   "date": "2026-12-23",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every quotation I searched for is in a source cited for it, from \"takes effect on 21 December 2026\" to \"Applications 500 words 500 words 500 words\", and the primary guidance and the judiciary's own page carry the main claims."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The idea lands in \"All evening I had measured the paper, and not once who was holding the other end\", but the word limits, the misuse powers and the twenty-point prompt each pull at the cloth before it does."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens concretely with an order that \"runs over the edge and ends somewhere near the door\" and turns at \"I put the shears down\", but the paragraph on the limits sags under seven quoted fragments in a row."
+    },
+    "voice": {
+     "score": 5,
+     "reason": "The tailor holds throughout, as in \"Chalk, then. Not thread.\" and \"I have never had to ask for a hem in a language I do not write\", with only the stitched-together official quotations sounding like someone else."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "\"Four nouns. I would have sent three of them home\" is dry and exact, while \"In my atelier, too, coats come back\" is a flatter line that only fills a gap between quotations."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "It gives the other side real weight with \"I would rather unroll a letter that is too long than never get the letter\", but it presents point 9 as \"the short part\" without saying that the same page has a separate prompt for cutting a document down."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns that applications which \"once received about 20 a year\" now come in \"dozens each week\" and that a 500-word limit follows, but not that a party may ask for more words or has a 5% margin."
+    }
+   },
+   "total": 30,
+   "one_change": "Thin the run of quoted fragments in the paragraph on the limits and use the space to say that the judiciary's page also offers a prompt for cutting a long document down, which is the real counterpart to the 500-word limit.",
+   "seq": 1,
+   "kind": "final"
+  },
+  {
+   "post": "the-court-writes-a-prompt",
+   "role": "recall",
+   "judge": "ai",
+   "model": "Claude Haiku 5.5",
+   "model_id": "claude-haiku-5-5",
+   "rubric": 1.2,
+   "date": "2026-12-23",
+   "scores": {
+    "grounded": {
+     "score": 4,
+     "reason": "Nearly every quoted sentence matches its source word for word, such as \"The effect is like putting treacle rather than oil into a machine.\", but \"finalised more than two months after the guidance takes effect\" differs from the PDF's \"after this guidance takes effect\"."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "\"Chalk, then. Not thread.\" carries the point, but the Key facts, Terms explained and timeline sections repeat it as a list."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "\"I followed the order to the last yard.\" opens on the hem and \"The customer may check my count.\" ends on a turn, though the Key facts block sags after it."
+    },
+    "voice": {
+     "score": 5,
+     "reason": "\"I put the shears down. Somebody needed that sentence.\" reads as one plain, specific person throughout."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "\"Four nouns. I would have sent three of them home.\" is dry and exact, though \"Chalk, then. Not thread.\" explains its own joke."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "\"I would rather unroll a letter that is too long than never get the letter.\" gives the President's access argument its due, while \"Chalk, then.\" leans a little."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "The reader learns the one-row application limit, \"Applications 500 words 500 words 500 words\", and that an over-long paper may be \"simply return it\"."
+    }
+   },
+   "total": 29,
+   "one_change": "Quote the PDF's exact wording on when the limits apply, and say plainly that the primary PDF would not open for the author's own check, so the reader can weigh the table's source.",
+   "seq": 1,
+   "kind": "final"
   }
  ],
  "box": {
@@ -4056,6 +4142,80 @@
     [
      "Recall",
      "“I wrote the patches in pencil.” 说得公道，毕竟这句话所在的整段，讲的就是没人修完的补丁。（两人都笑了。）"
+    ]
+   ]
+  },
+  "the-court-writes-a-prompt": {
+   "en": [
+    [
+     "Precision",
+     "The author goes \"looking for the short part\" and finds only point 9 of 20; I read the page as taking shortness more seriously than that, since it has a whole separate prompt for cutting a document down."
+    ],
+    [
+     "Precision",
+     "\"Four nouns. I would have sent three of them home.\" An excellent rule, and the paragraph above it quotes the guidance seven times to say 500 words."
+    ],
+    [
+     "Recall",
+     "The article calls the PDF \"the primary source for the guidance\", and the PDF would not open for the judge at all."
+    ],
+    [
+     "Precision",
+     "\"I made one cut,\" it says. I counted the article, and I can show it where the second one goes: \"In my atelier, too, coats come back.\" (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "Der Autor sucht „den kurzen Teil“ und findet nur Punkt 9 von 20; ich lese die Seite so, dass sie Kürze ernster nimmt, denn sie hat einen eigenen Prompt, um ein Dokument zusammenzustreichen."
+    ],
+    [
+     "Precision",
+     "„Vier Substantive. Drei hätte ich nach Hause geschickt.“ Eine ausgezeichnete Regel, und der Absatz davor zitiert die Leitlinie siebenmal, um 500 Wörter zu sagen."
+    ],
+    [
+     "Recall",
+     "Der Artikel nennt das PDF „die Primärquelle für die Leitlinie“, und das PDF ließ sich für den Prüfer gar nicht öffnen."
+    ],
+    [
+     "Precision",
+     "„Ich machte einen Schnitt“, heißt es. Ich habe den Artikel gezählt und kann ihm zeigen, wo der zweite hingehört: „Auch in meinem Atelier kommen Mäntel zurück.“ (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "L'auteur cherche « la partie courte » et ne trouve que le point 9 sur 20 ; je lis la page comme prenant la brièveté plus au sérieux que cela, puisqu'elle a toute une consigne à part pour raccourcir un document."
+    ],
+    [
+     "Precision",
+     "« Quatre noms. J'en aurais renvoyé trois chez eux. » Excellente règle, et le paragraphe du dessus cite sept fois les lignes directrices pour dire 500 mots."
+    ],
+    [
+     "Recall",
+     "L'article appelle le PDF « la source primaire des lignes directrices », et le PDF ne s'ouvrait pas du tout pour le juge."
+    ],
+    [
+     "Precision",
+     "« J'ai fait une coupe », dit-il. J'ai compté l'article, et je peux lui montrer où va la deuxième : « À l'atelier aussi, les manteaux reviennent. » (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "作者说自己在“找那段短的”，却只找到20点里的第9点；我读这一页，觉得它对简短的重视不止于此，因为它还有一条专门的提示词，用来把文件删短。"
+    ],
+    [
+     "Precision",
+     "“四个名词。我会把其中三个打发回家。”这条规矩好极了，可它上面那一段引了指引七次，只为了说500字。"
+    ],
+    [
+     "Recall",
+     "文章称这份 PDF 是“指引的一手来源”，而这份 PDF 在评审那里根本打不开。"
+    ],
+    [
+     "Precision",
+     "它说“我剪了一刀”。我数过这篇文章，可以指给它看第二刀该落在哪里：“在我的工坊，外套也会被退回。”（两人笑了。）"
     ]
    ]
   }
