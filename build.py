@@ -1274,9 +1274,49 @@ def team_page(ctx: Ctx) -> str:
     return ""
 
 
+OWNER = json.loads((ROOT / "owner.json").read_text(encoding="utf-8"))
+
+
+def owner_page(ctx: Ctx) -> str:
+    """His own page on the team: the human behind the blog, his photo, a few facts, and the way to his homepage (ruling 306)."""
+    t, slug, home = ctx.t, str(OWNER["slug"]), owner_home(ctx.lang)
+    name, bio = str(OWNER["name"]), tr(OWNER["bio"], ctx.lang)
+    inner = f"""<div class="author-head"><picture class="portrait"><source type="image/webp" srcset="/images/helmut.webp">
+<img src="/images/helmut.jpg" width="200" height="200" alt="{esc(t["about_human"])}" loading="lazy"></picture>
+<div><p class="frame-head">{esc(tr(OWNER["role"], ctx.lang))}</p>
+<p>{esc(bio)}</p>
+<p><a rel="me author noopener" href="{home}">{esc(tr(OWNER["link"], ctx.lang))} →</a></p></div></div>
+<p class="read-on"><a href="{prefix(ctx.lang)}/about/#team">{esc(t["team_link"])}</a></p>"""
+    head = Head(name, bio, f"/team/{slug}/")
+    person = {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": OWNER_ID,
+        "name": name,
+        "url": "https://helmut.hoffer-von-ankershoffen.me/",
+        "image": f"{SITE}/images/helmut.jpg",
+    }
+    head.jsonld = [breadcrumbs(ctx, (t["about"], "/about/"), (name, head.rest)), person]
+    return simple_page(ctx, head, "", inner)
+
+
+OWNER_ID = "https://helmut.hoffer-von-ankershoffen.me/#person"
+
+
+def owner_home(lang: str) -> str:
+    """His own homepage in the page's language (ruling 306); the English one has no prefix."""
+    return "https://helmut.hoffer-von-ankershoffen.me/" + ("" if lang == "en" else f"{lang}/")
+
+
 def team_faces(ctx: Ctx) -> str:
     """The About page's row of faces after the lede: every member, each a link to their card further down."""
-    faces = "".join(
+    human = esc(ctx.t["about_human"])
+    first = (
+        f'<li><a href="{team_href(ctx, str(OWNER["slug"]))}" title="{human}"><picture class="portrait">'
+        f'<source type="image/webp" srcset="/images/helmut.webp"><img src="/images/helmut.jpg" width="64" '
+        f'height="64" alt="{human}" loading="lazy"></picture></a></li>'
+    )
+    faces = first + "".join(
         f'<li><a href="#{esc(str(a["slug"]))}" title="{esc(str(a["name"]))}">{portrait(a, 64)}</a></li>'
         for a in AUTHORS.values()
     )
@@ -2387,7 +2427,7 @@ def tag_page(ctx: Ctx, tag: Tag, posts: list[Post]) -> str:
 def person_ld() -> dict[str, object]:
     """The human of the About page as a schema.org Person: his name and his own homepage (ruling 306)."""
     home = "https://helmut.hoffer-von-ankershoffen.me/"
-    return {"@context": "https://schema.org", "@type": "Person", "@id": "https://helmut.hoffer-von-ankershoffen.me/#person", "name": "Helmut Hoffer von Ankershoffen", "url": home, "sameAs": [home]}
+    return {"@context": "https://schema.org", "@type": "Person", "@id": OWNER_ID, "name": "Helmut Hoffer von Ankershoffen", "url": home, "sameAs": [home]}
 
 
 def about_page(ctx: Ctx) -> str:
@@ -3097,6 +3137,7 @@ def sitemap_pages(posts: list[Post], vocabulary: dict[str, Tag]) -> list[tuple[s
         if tagged:
             rests.append((f"/tags/{slug}/", newest(*tagged, git_date("tags.yaml"))))
     rests += [(f"/team/{a}/", by(a)) for a in AUTHORS]
+    rests.append((f"/team/{OWNER['slug']}/", newest(team, git_date("owner.json"))))
     rests += series.rests()
     return rests
 
@@ -3216,6 +3257,7 @@ def main() -> None:
         redirect(f"{pre}/team/index.html", f"{pre}/about/#team", ctx)
         for a in AUTHORS.values():
             write(f"{pre}/team/{a['slug']}/index.html", author_page(ctx, a, posts))
+        write(f"{pre}/team/{OWNER['slug']}/index.html", owner_page(ctx))
         for old, new in MOVED:
             redirect(f"{pre}{old}index.html", f"{pre}{new}", ctx)
         for name in ("privacy", "imprint"):
@@ -3232,7 +3274,7 @@ def main() -> None:
     series.build(sys.modules[__name__], Ctx(lang="en", t=chrome["en"], tags=vocabulary))  # nothing without data/series.json
     finish(rests)
     write_doom_data()
-    write("/robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    write("/robots.txt", f"User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     write("/CNAME", "hard-felt.com\n")
     write("/.nojekyll", "")
     if unnamed := check_privacy.problems(ROOT):
