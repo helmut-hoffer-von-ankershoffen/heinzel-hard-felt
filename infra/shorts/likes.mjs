@@ -1,6 +1,6 @@
 // Like counter for Shorts (one aggregate number per short, nothing about who clicked) and the daily totals (stats.mjs).
 // It also counts the hearts of the band's New Year's Eve set at latent-heinzels.com/likes, the same way: "night/8" is a
-// place of the set, "night/8/1-defined" a short film there. What else happens there is counted at /count (counts.mjs).
+// place of the set, "night/0" the set as a whole, "night/8/1-defined" a short film there. What else happens there is counted at /count (counts.mjs).
 import { count } from "./counts.mjs";
 import { collect, purge } from "./stats.mjs";
 
@@ -13,7 +13,7 @@ const KEY = /^[a-z0-9]+(-[a-z0-9]+)*\/[1-9]\d*$/;
 
 // The set's keys are the band site's: only its pages may count them, and only the ones it has published.
 const BAND = "https://latent-heinzels.com";
-const NIGHT = { origins: new Set([BAND]), keys: `${BAND}/night-keys.json`, key: /^night\/(([1-9]|1[0-4])|(\d|1[0-4])\/[1-9]\d?(-[a-z0-9]+)+)$/, rows: "key LIKE 'night/%'" };
+const NIGHT = { origins: new Set([BAND]), keys: `${BAND}/night-keys.json`, key: /^night\/(\d|1[0-4])(\/[1-9]\d?(-[a-z0-9]+)+)?$/, rows: "key LIKE 'night/%'" };
 const SHORTS = { origins: ORIGINS, keys: KEYS_URL, key: KEY, rows: "key NOT LIKE 'night/%'" };
 
 function reply(status, body, cache = "no-store", extra = {}) {

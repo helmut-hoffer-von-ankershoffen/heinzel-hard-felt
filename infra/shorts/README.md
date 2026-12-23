@@ -16,7 +16,7 @@ together.
 | `POST https://latent-heinzels.com/count`, body `{"key":"night/8","kind":"photo_taken"}` | 204. Write only, as above; anything not on the list below: 400 |
 
 The hearts of the band's New Year's Eve set use the same Worker and table, at `https://latent-heinzels.com/likes`:
-`night/<1-14>` is a place of the set, `night/<0-14>/<film>` a short film there (`night/8/1-defined`). That site's
+`night/<1-14>` is a place of the set, `night/0` the set as a whole, `night/<0-14>/<film>` a short film there (`night/8/1-defined`). That site's
 build publishes the list of its keys as `/night-keys.json`; nothing else can be counted there. Each site reads and
 counts only its own keys. Its privacy notice (repository latentheinzels, `privacy/`, section 7) says the same.
 

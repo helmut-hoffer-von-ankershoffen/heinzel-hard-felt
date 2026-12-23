@@ -47,6 +47,14 @@ test("a place and a short film of the set count up and down, never below nothing
 	assert.equal((await (await post(BAND, "night/0/2-last-time", "off")).json()).likes, 0);
 });
 
+test("the set as a whole has a heart of its own, once the site has published it", async () => {
+	files[`${BAND}/night-keys.json`].push("night/0");
+	assert.deepEqual(await (await post(BAND, "night/0")).json(), { key: "night/0", likes: 1 });
+	assert.deepEqual(await read(BAND), { "night/0": 1 });
+	assert.equal((await (await post(BAND, "night/0", "off")).json()).likes, 0);
+	assert.equal((await post(FELT, "night/0")).status, 404);
+});
+
 test("each site reads its own numbers only", async () => {
 	await post(BAND, "night/1");
 	await post(FELT, "defined/1");
@@ -56,7 +64,7 @@ test("each site reads its own numbers only", async () => {
 });
 
 test("only the keys the set has published", async () => {
-	for (const key of ["night/2", "night/8/9-not-there", "night/99", "night/0", "night/15/1-defined", "night/8/", "night/8/1-Defined", "night/8/1-defined/x", "night/", "night/8/a", "defined"]) {
+	for (const key of ["night/2", "night/8/9-not-there", "night/99", "night/0", "night/00", "night/08", "night/15", "night/15/1-defined", "night/8/", "night/8/1-Defined", "night/8/1-defined/x", "night/", "night/8/a", "defined"]) {
 		assert.equal((await post(BAND, key)).status, 404, key);
 	}
 	assert.deepEqual(await read(BAND), {});
