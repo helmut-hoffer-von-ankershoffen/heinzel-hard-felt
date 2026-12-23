@@ -10,6 +10,9 @@ fallback. Likes: one aggregate count per Short at `/likes` (read only, JSON), no
 file, `data/series.json`, written by the renderer in the private repository. Without that file nothing is built.
 A working example with placeholder media: `tools/fixtures/series/series.json`.
 
+A Short's own page carries three Shorts before it and eight after it; `shorts.js` fetches the others from `/shorts/` as
+soon as the page stands and puts them at their places, so a page does not grow with the number of Shorts.
+
 In the stream Down/Up, Right/Left and a sideways swipe move to the next and previous Short; on a Short with several
 pictures Right/Left and the swipe go through them first.
 
@@ -18,6 +21,9 @@ pictures Right/Left and the swipe go through them first.
 - Only items with `"approved": true` (the owner's yes) are built; a series with no approved item is left out.
 - Every series needs `"reveal": "public"`; anything else fails the build. Sealed Universe material never gets a page.
 - Every picture and film named must exist; a quoted line needs a source; links are `https://`.
+- A film may lie in the band's media store instead (`src` is `https://latent-heinzels.com/media/hard-felt/shorts/media/<name>-<hash>.mp4`,
+  the hash of its content, and `poster` its first frame beside the data): 224 films of the New Year's Eve set would have
+  doubled this repository. The page policy and the privacy notice name that host. A changed film gets a new name.
 - **Every Short is on the site in all four languages** (`/shorts/`, `/de/shorts/`, `/fr/shorts/`, `/zh/shorts/`),
   its cards and film drawn in that language, or the build fails: each series and item carries `i18n` for de, fr and
   zh, and each item a `transcript`. The series' titles and the characters' names stay English.
@@ -65,6 +71,8 @@ pictures Right/Left and the swipe go through them first.
    "i18n": {"de": {"title": "...", "still": {}, "slides": [], "film": {}, "lines": [], "transcript": [],
                    "caption": null}, "fr": {}, "zh": {}},   // same shapes and counts as the English
    "sources": [{"title": "...", "url": "https://..."}],
+   "set_track": 8,                       // only for a Short of the band's DJ set: its track; links that place (data/set.json)
+   "order": 1,                           // only for many published on one day: their order, 1 first, after the day's own Shorts
    "instagram": "https://... the post, or null", "youtube": "https://... or null"
   }]
  }]

@@ -31,6 +31,7 @@ import scores
 import seo
 import series
 import shop
+import signs
 import timeline
 import translated
 import updated
@@ -3022,6 +3023,7 @@ def write(rel: str, text: str) -> None:
         wrong = dated.ascending(text)
         if wrong:
             fail(rel, f"a dated list runs oldest first ({wrong[0]} before {wrong[1]}); sort it with dated.newest_first")
+        text = signs.as_text(text)  # the very last step: nothing after it reads the words
     path = ROOT / rel.lstrip("/")
     path.parent.mkdir(parents=True, exist_ok=True)
     d = path.parent

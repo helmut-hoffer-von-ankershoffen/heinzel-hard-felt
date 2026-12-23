@@ -439,7 +439,13 @@ def is_stub(text: str) -> bool:
 # The Shorts' pictures and films: every language has its own, drawn in its words (series.py, SERIES.md), under
 # /shorts/media/ with the language and the content's hash in the name. They compare as one file; `check_shorts`
 # makes sure a page shows its own language's.
-SHORTS_MEDIA = re.compile(r"/shorts/media/(?:(de|fr|zh)-)?([a-z0-9-]+?)(?:-[0-9a-f]{8})?-[0-9a-f]{8}(\.[a-z0-9]+)")
+# A film too large for this repository has the same name in the band's media store (series.STORE).
+SHORTS_MEDIA = re.compile(
+    r"(?:https://latent-heinzels\.com/media/hard-felt)?/shorts/media/(?:(de|fr|zh)-)?([a-z0-9-]+?)"
+    r"(?:-[0-9a-f]{8})?-[0-9a-f]{8}(\.[a-z0-9]+)"
+)
+# A Short of the band's DJ set links its place there, in the page's own language.
+SET_PLACE = re.compile(r"https://latent-heinzels\.com(?:/(de|fr|zh))?/stay-close-until-we-see-the-light/(\d+)/")
 SHARED = ("/shorts/accents.css", "/shorts/keys.json")  # one file for all languages
 
 
@@ -464,6 +470,10 @@ class Urls:
             return url.partition("?")[0] + "?share"
         if url in {OWNER_HOME + f"{x}/" for x in ("de", "fr", "zh")}:  # his homepage per language is one target (ruling 306)
             return OWNER_HOME
+        if (place := SET_PLACE.fullmatch(url)) and (place.group(1) or "en") == lang:
+            return f"~set/{place.group(2)}"
+        if (film := SHORTS_MEDIA.fullmatch(url)) and url.startswith("https://"):
+            return f"~media/{film.group(2)}{film.group(3)}"
         site = url.startswith(SITE) and (len(url) == len(SITE) or url[len(SITE)] in "/#?")
         path = (url[len(SITE) :] or "/") if site else url
         if not path.startswith("/") or path.startswith("//"):

@@ -47,6 +47,7 @@ import re
 import struct
 import sys
 import threading
+import time
 import traceback
 from collections.abc import Callable
 from pathlib import Path
@@ -2086,6 +2087,9 @@ SHORTS_PROBE = """(el) => {
 }"""
 
 
+SLOW_STEP = 2.0  # seconds; a busy Mac needs some, a page that hangs needs more
+
+
 def shorts_sweep(pw: Playwright, base: str, only: int | None = None) -> int:
     """The Shorts stream on an iPhone in WebKit and in Chromium, tall and short, a phone on its side and a desktop:
     for every Short, the band at its foot (words and buttons) never covers a word of the card (a film's first four
@@ -2116,6 +2120,10 @@ def shorts_sweep(pw: Playwright, base: str, only: int | None = None) -> int:
                 page.wait_for_timeout(250)
                 key = el.get_attribute("data-key")
                 problems += [f"shorts {engine} {name} {key}: {p}" for p in el.evaluate(SHORTS_PROBE)]
+                began = time.monotonic()  # with a film element per Short Safari took seconds here (24 December 2026)
+                page.evaluate("1")
+                if (took := time.monotonic() - began) > SLOW_STEP:
+                    problems.append(f"shorts {engine} {name} {key}: the page answers after {took:.1f} s")
         except PlaywrightError as error:
             problems.append(f"shorts {engine} {name}: stuck at {stuck(error)}: {str(error).splitlines()[0][:160]}")
         ctx.close()

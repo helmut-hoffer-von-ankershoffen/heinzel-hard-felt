@@ -238,6 +238,9 @@ The build writes and checks (`seo.py`; the build fails with the page and the pro
   another size or is older than its master, or a master has a `<text>`. `site.webmanifest` and `theme-color` use the
   paper colour (`theme.js` switches it with the theme).
 
+Signs: an iPhone draws a character such as ↗ as a small blue picture. `signs.py` puts the sign for "as text" (U+FE0E)
+after it, in the words of a page and only there, as the build's last step; `tools/test_signs.py` reads the built pages.
+
 ## Daily data and what each change regenerates
 
 - `scorecard.yaml`: every judging, never overwritten (JSON, which is valid YAML). `scorecard-history.yaml`: every round.

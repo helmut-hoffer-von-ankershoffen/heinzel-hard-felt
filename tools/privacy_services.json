@@ -14,7 +14,7 @@
   {"name": "Etsy", "does": "our second shop", "hosts": ["www.etsy.com"]},
   {"name": "Instagram", "does": "a channel of ours", "hosts": ["www.instagram.com"]},
   {"name": "YouTube", "does": "a channel of ours", "hosts": ["www.youtube.com"]},
-  {"name": "the band's site", "as": {"en": "the band's site", "de": "der Website der Band", "fr": "site du groupe", "zh": "乐队的网站"}, "does": "one film in an article plays from there; the notice may not name the band (seo.py)", "hosts": ["latent-heinzels.com"]},
+  {"name": "the band's site", "as": {"en": "the band's site", "de": "der Website der Band", "fr": "site du groupe", "zh": "乐队的网站"}, "does": "one film in an article and the films of the set's Shorts play from there; the notice may not name the band (seo.py)", "hosts": ["latent-heinzels.com"]},
   {"name": "heinzel.team", "does": "the site of the Heinzel software", "hosts": ["heinzel.team"]}
  ],
  "no_service": {

@@ -5,10 +5,13 @@ Run:  python3 -m unittest tools/test_series.py  (standard library only; reads to
 
 from __future__ import annotations
 
+import html
 import json
 import sys
 import tempfile
+import types
 import unittest
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -66,6 +69,72 @@ class Guards(unittest.TestCase):
         path = variant(lambda d: d["series"][0]["items"][0].update(instagram="http://example.com/x"))
         with self.assertRaises(series.ContractError):
             series.load(path, drafts=True)
+
+
+class TheSet(unittest.TestCase):
+    """A Short of the band's DJ set leads back to its place there, in the reader's language; every other Short says nothing."""
+
+    def link(self, lang: str, track: int | None) -> str:
+        path = variant(lambda d: d["series"][0]["items"][0].update(set_track=track))
+        found = next(i for i in series.load(path, drafts=True).series[0].items if i.n == 1)
+        site = types.SimpleNamespace(BAND="https://band.example")
+        out = types.SimpleNamespace(b=site, lang=lang, pre="" if lang == "en" else f"/{lang}", t=series.STRINGS[lang], esc=html.escape)
+        return series.set_link(out, found)
+
+    def test_nothing_without_the_field(self) -> None:
+        self.assertEqual(self.link("en", None), "")
+
+    def test_the_place_in_four_languages(self) -> None:
+        for lang, address, words in (("en", "/stay-close-until-we-see-the-light/8/", "From track 8, Sisyphos, Berlin\u00a0→"), ("de", "/de/stay-close-until-we-see-the-light/8/", "Aus Track 8, Sisyphos, Berlin\u00a0→"),
+                                     ("fr", "/fr/stay-close-until-we-see-the-light/8/", "Du morceau 8, Sisyphos, Berlin\u00a0→"), ("zh", "/zh/stay-close-until-we-see-the-light/8/", "来自第8首，Sisyphos，柏林\u00a0→")):
+            self.assertEqual(self.link(lang, 8), f'<a href="https://band.example{address}">{words}</a>')
+
+    def test_a_place_without_a_club(self) -> None:
+        self.assertIn(">From track 1, Kiritimati\u00a0→<", self.link("en", 1))
+        self.assertIn(">From track 14, Berlin\u00a0→<", self.link("en", 14))
+
+    def test_an_unknown_track_fails(self) -> None:
+        with self.assertRaises(series.ContractError):
+            self.link("en", 15)
+
+    def test_every_place_has_four_languages(self) -> None:
+        places = series.set_places()
+        self.assertEqual(sorted(places, key=int), [str(n) for n in range(1, 15)])
+        self.assertTrue(all(set(x["place"]) == {"en", "de", "fr", "zh"} and all(x["place"].values()) for x in places.values()))
+
+
+class FilmsInTheStore(unittest.TestCase):
+    """A film too large for this repository lies in the band's media store, under its content's name, with a poster here."""
+
+    NAME = series.STORE + "de-snapshot-5-film-0123abcd.mp4"
+
+    def film(self, **more: object) -> object:
+        def change(d: dict) -> None:
+            d["series"][0]["items"][0]["film"] = {
+                "src": self.NAME, "poster": "placeholder-a.jpg", "width": 1080, "height": 1920, "sound": True,
+                "seconds": 13, "music": True, **more,
+            }  # fmt: skip
+
+        return next(i for i in series.load(variant(change), drafts=True).series[0].items if i.n == 1).film
+
+    def test_it_is_taken_as_it_is(self) -> None:
+        film = self.film()
+        self.assertTrue(film.stored and film.playable)
+
+    def test_another_address_or_no_poster_fails(self) -> None:
+        for wrong in ({"src": "https://example.org/a-film-0123abcd.mp4"}, {"src": series.STORE + "a.mp4"}, {"poster": "none.jpg"}, {"poster": None}):
+            with self.assertRaises(series.ContractError):
+                self.film(**wrong)
+
+
+class TheOrderOfADay(unittest.TestCase):
+    """The newest day first; within a day the day's own Shorts, then a set published together, in its own order."""
+
+    def test_rank(self) -> None:
+        day = [("2026-12-23", 2, 7), ("2026-12-23", 0, 5), ("2026-12-24", 0, 1), ("2026-12-23", 1, 9), ("2026-12-23", 0, 6)]
+        items = [types.SimpleNamespace(date=date.fromisoformat(d), order=o, n=n) for d, o, n in day]
+        ranked = sorted(items, key=series.Item.rank.fget, reverse=True)
+        self.assertEqual([i.n for i in ranked], [1, 6, 5, 9, 7])
 
 
 class CardsAreNeverCropped(unittest.TestCase):

@@ -275,6 +275,12 @@ class Broken(unittest.TestCase):
         self.edit(f"zh/{POST}/index.html", lambda s: s.replace('class="post-body"', 'class="post-body zh-body"', 1))
         self.assert_reported(self.found(only=POST), f"zh/{POST}/index.html", "structure", "zh-body")
 
+    def test_the_set_is_linked_in_the_pages_own_language(self) -> None:
+        """A place of the band's DJ set is one target in four languages; the wrong language is another one."""
+        norm = cl.Urls(set()).norm
+        self.assertEqual(norm("https://latent-heinzels.com/stay-close-until-we-see-the-light/8/", "en"), norm("https://latent-heinzels.com/de/stay-close-until-we-see-the-light/8/", "de"))
+        self.assertNotEqual(norm("https://latent-heinzels.com/stay-close-until-we-see-the-light/8/", "en"), norm("https://latent-heinzels.com/stay-close-until-we-see-the-light/8/", "de"))
+
     def test_german_date_became_a_list(self) -> None:
         """A German date at the start of a paragraph ("5. Dezember ...") rendered as an ordered list."""
         self.edit(

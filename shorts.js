@@ -13,6 +13,8 @@
 // tap, the film does not run silently: its poster shows with a big play button, and one tap (or Enter, Space) plays it
 // with sound. The sound button or a tap on the film mutes, for this visit only. One film at a time.
 // The address follows the Short in view, so it can be forwarded; ?series= filters.
+// A Short's own page carries only its neighbours: the others come from /shorts/ (data-rest) and take their places around
+// them, so every page stays small and the stream is the same everywhere.
 // A film plays once, then the stream moves on to the next Short (without motion where the reader asks for less). It
 // stays where the reader is reading, sharing, touching or has scrolled; the last one stops. A film that stopped shows
 // the play button and plays again on a tap.
@@ -193,15 +195,10 @@
     var f = el.querySelector(".short-frame");
     if (b && f && b.offsetHeight) f.style.setProperty("--band", Math.ceil(b.offsetHeight) + "px");
   }
-  shorts.forEach(band);
-  if (window.ResizeObserver) {
-    var sized = new ResizeObserver(function (entries) {
-      entries.forEach(function (en) { band(en.target.closest(".short")); });
-    });
-    shorts.forEach(function (el) { var b = el.querySelector(".short-band"); if (b) sized.observe(b); });
-  } else {
-    window.addEventListener("resize", function () { shorts.forEach(band); });
-  }
+  var sized = window.ResizeObserver && new ResizeObserver(function (entries) {
+    entries.forEach(function (en) { band(en.target.closest(".short")); });
+  });
+  if (!sized) window.addEventListener("resize", function () { shorts.forEach(band); });
   var select = document.querySelector(".stream-filter select");
   var current = null;
   var params = new URLSearchParams(location.search);
@@ -216,7 +213,7 @@
 
   // The film in view has played to its end and rests there.
   function over() {
-    var v = current && current.querySelector(".short-film");
+    var v = current && current.querySelector("video.short-film");
     return !!v && v.ended;
   }
 
@@ -224,13 +221,13 @@
   function unlock() {
     if (unlocked) return;
     unlocked = true;
-    [].forEach.call(stream.querySelectorAll(".short-film"), function (v) {
+    [].forEach.call(stream.querySelectorAll("video.short-film"), function (v) {
       if (v.paused && !(current && current.contains(v))) v.load();
     });
   }
 
   function start(el) {
-    var v = el && el.querySelector(".short-film");
+    var v = el && el.querySelector("video.short-film");
     if (!v) return;
     var button = el.querySelector(".short-play");
     if (!v.src) v.src = v.dataset.src; // taken away after a refusal; set again inside the tap
@@ -246,10 +243,14 @@
     });
   }
 
+  function setPressed() {
+    [].forEach.call(document.querySelectorAll(".short-sound"), function (b) { b.setAttribute("aria-pressed", String(sound)); });
+  }
+
   function setSound(on) {
     if (visit && on !== sound) note(visit.key, on ? "sound_on" : "sound_off");
     sound = on;
-    [].forEach.call(document.querySelectorAll(".short-sound"), function (b) { b.setAttribute("aria-pressed", String(on)); });
+    setPressed();
     unlock();
     start(current);
   }
@@ -258,7 +259,7 @@
   function near(el) {
     if (!el) return;
     [].forEach.call(el.querySelectorAll("img[loading=lazy]"), function (i) { i.loading = "eager"; });
-    var v = el.querySelector(".short-film[data-poster]");
+    var v = el.querySelector("video.short-film[data-poster]");
     if (v) { v.poster = v.dataset.poster; v.removeAttribute("data-poster"); }
   }
 
@@ -269,13 +270,66 @@
   function wake(el) {
     if (!el) return;
     near(el);
-    var v = el.querySelector(".short-film");
+    var v = el.querySelector("video.short-film");
     if (v && !v.src) { v.preload = played ? "auto" : "none"; v.src = v.dataset.src; }
+  }
+
+  // The films. Safari's work on each step grows with the number of film elements on a page, loaded or not: with 93 of
+  // them a step took a second and more (measured on 24 December 2026). So a few Shorts around the one in view have one,
+  // the others keep a note of theirs. The elements move along and are never made anew: on an iPhone the permission for
+  // sound belongs to the element.
+  var SEATS = 5;
+  var seats = []; // [film element, its Short]
+
+  function unseat(el) {
+    var v = el.querySelector("video.short-film");
+    if (!v) return;
+    var slot = document.createElement("span");
+    slot.className = "short-film";
+    el.film = {};
+    [].forEach.call(v.attributes, function (a) { if (a.name !== "src") el.film[a.name] = a.value; });
+    v.pause();
+    v.replaceWith(slot);
+  }
+
+  function away(el) {
+    var list = visible(), k = list.indexOf(el);
+    return k < 0 ? Infinity : Math.abs(k - list.indexOf(current));
+  }
+
+  function seat(el) {
+    if (!el || !el.film) return;
+    var from = seats.reduce(function (a, b) { return away(b[1]) > away(a[1]) ? b : a; });
+    if (away(from[1]) <= away(el)) return;
+    var v = from[0];
+    unseat(from[1]);
+    while (v.attributes.length) v.removeAttribute(v.attributes[0].name);
+    for (var name in el.film) v.setAttribute(name, el.film[name]);
+    v.load(); // lets go of the film it had
+    el.querySelector("span.short-film").replaceWith(v);
+    el.film = null;
+    from[1] = el;
+  }
+
+  // The Short in view and two on each side; what stands further away lets go of its file.
+  function settle() {
+    [0, 1, -1, 2, -2].forEach(function (d) { seat(neighbour(d)); });
+    seats.forEach(function (s) {
+      if (away(s[1]) <= 2 || !s[0].hasAttribute("src")) return;
+      s[0].pause();
+      s[0].removeAttribute("src");
+      s[0].load();
+    });
   }
 
   function after(el) {
     var list = visible();
     return list[list.indexOf(el) + 1];
+  }
+
+  function neighbour(d) {
+    var list = visible();
+    return list[list.indexOf(current) + d];
   }
 
   // The film in view runs: now the next one may load, and the picture to share may be fetched.
@@ -285,7 +339,7 @@
     wake(after(current));
     prefetch(current.querySelector(".share"));
   }
-  [].forEach.call(stream.querySelectorAll(".short-film"), function (v) { v.addEventListener("playing", running); });
+  stream.addEventListener("playing", running, true); // a film's events do not bubble: caught on the way down
   stream.addEventListener("pointerdown", function (ev) {
     var box = ev.target.closest(".share");
     if (box) prefetch(box);
@@ -365,7 +419,7 @@
     current.querySelector(".short-play").hidden = false;
   }
 
-  [].forEach.call(stream.querySelectorAll(".short-film"), function (v) { v.addEventListener("ended", ended); });
+  stream.addEventListener("ended", ended, true);
 
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "visible") { resume(); return; }
@@ -385,9 +439,10 @@
     current = el;
     steps();
     shorts.forEach(function (x) {
-      var v = x.querySelector(".short-film");
+      var v = x.querySelector("video.short-film");
       if (v && x !== el) v.pause();
     });
+    settle();
     wake(el);
     var list = visible();
     near(list[list.indexOf(el) - 1]);
@@ -408,7 +463,18 @@
   var seen = new IntersectionObserver(function (entries) {
     entries.forEach(function (en) { if (en.isIntersecting) enter(en.target); });
   }, { root: stream, threshold: 0.6 });
-  shorts.forEach(function (el) { seen.observe(el); });
+
+  // A Short joins the stream: its band is measured, it is watched for coming into view, and the filter holds for it.
+  function join(el) {
+    var b = el.querySelector(".short-band");
+    var v = el.querySelector("video.short-film");
+    if (v && seats.length < SEATS) seats.push([v, el]); else unseat(el);
+    band(el);
+    if (sized && b) sized.observe(b);
+    el.hidden = !!filter && el.dataset.series !== filter;
+    seen.observe(el);
+  }
+  shorts.forEach(join);
 
   function applyFilter(keepStart) {
     shorts.forEach(function (el) { el.hidden = !!filter && el.dataset.series !== filter; });
@@ -431,22 +497,20 @@
     unfilter.hidden = !filter;
     unfilter.addEventListener("click", function (ev) { ev.preventDefault(); setFilter(""); });
   }
-  [].forEach.call(stream.querySelectorAll(".short-series"), function (a) {
-    a.addEventListener("click", function (ev) {
-      if (!select.querySelector('option[value="' + a.dataset.series + '"]')) return;
-      ev.preventDefault();
-      setFilter(filter === a.dataset.series ? "" : a.dataset.series);
-    });
+  stream.addEventListener("click", function (ev) {
+    var a = ev.target.closest(".short-series");
+    if (!a || !select.querySelector('option[value="' + a.dataset.series + '"]')) return;
+    ev.preventDefault();
+    setFilter(filter === a.dataset.series ? "" : a.dataset.series);
   });
 
   // The gallery pages: dots follow the sideways scroll.
-  [].forEach.call(stream.querySelectorAll(".short-pages"), function (row) {
-    var dots = row.parentNode.querySelectorAll(".short-dot");
-    row.addEventListener("scroll", function () {
-      var k = Math.round(row.scrollLeft / Math.max(row.clientWidth, 1));
-      [].forEach.call(dots, function (d, j) { d.classList.toggle("on", j === k); });
-    }, { passive: true });
-  });
+  stream.addEventListener("scroll", function (ev) {
+    var row = ev.target;
+    if (!row.classList || !row.classList.contains("short-pages")) return;
+    var k = Math.round(row.scrollLeft / Math.max(row.clientWidth, 1));
+    [].forEach.call(row.parentNode.querySelectorAll(".short-dot"), function (d, j) { d.classList.toggle("on", j === k); });
+  }, { capture: true, passive: true });
 
   // Previous and next beside the film (desktop). Past the last Short stands the end of the stream.
   var end = stream.querySelector(".stream-end");
@@ -553,4 +617,37 @@
     enter(first);
   }
   stream.focus({ preventScroll: true });
+
+  // The other Shorts, from the page that holds them all, each at its place. The Short in view does not move.
+  function fill(all) {
+    if (touching) { setTimeout(function () { fill(all); }, 200); return; }
+    var was = current ? current.getBoundingClientRect().top : 0;
+    var place = shorts[0]; // what a new one goes before, until the first one already here is met
+    var last = null;
+    var fresh = [];
+    all.forEach(function (el) {
+      var here = document.getElementById(el.id);
+      if (here) { last = here; return; }
+      el = document.importNode(el, true);
+      if (last) last.after(el); else place.before(el);
+      if (last) last = el;
+      fresh.push(el);
+    });
+    shorts = [].slice.call(stream.querySelectorAll(".short"));
+    fresh.forEach(join);
+    allLikes();
+    if (sound !== true) setPressed();
+    if (current) stream.scrollTop += current.getBoundingClientRect().top - was;
+    if (current) { settle(); near(neighbour(-1)); near(neighbour(1)); }
+    steps();
+  }
+
+  if (stream.dataset.rest && window.fetch && window.DOMParser) {
+    fetch(stream.dataset.rest)
+      .then(function (r) { return r.ok ? r.text() : ""; })
+      .then(function (text) {
+        if (text) fill([].slice.call(new DOMParser().parseFromString(text, "text/html").querySelectorAll(".stream .short")));
+      })
+      .catch(function () { /* offline: the neighbours are here */ });
+  }
 })();

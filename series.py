@@ -38,6 +38,10 @@ import shop
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "series.json"
+SET = ROOT / "data" / "set.json"  # the places of the band's DJ set, by track number, for the Shorts that belong to it
+STORE = "https://latent-heinzels.com/media/hard-felt/shorts/media/"  # films too large for this repository (SERIES.md)
+STORED = re.compile(re.escape(STORE) + r"(?:(?:de|fr|zh)-)?[a-z0-9-]+-[0-9a-f]{8}\.mp4")
+BEFORE, AFTER = 3, 8  # a Short's own page carries this many of its neighbours; shorts.js fetches the others from /shorts/
 POSTERS = ROOT / "data" / "posters"  # each film's first frame, made once by the build and committed
 VERSION = 1
 KINDS = ("card", "comic", "postcard", "reel")
@@ -48,6 +52,8 @@ HOUSE_LINE = "AI-made. Written at night, while you slept."
 
 # The strings of the series pages: English here, German, French and Chinese below with the same keys.
 EN = {
+    "from_set": "From track {n}, {where}",
+    "set_and": ", ",
     "index_title": "Shorts",
     "index_intro": "The Heinzels' Shorts: one signed line, card, strip or postcard at a time, sent by Hard Felt.",
     "no": "No.",
@@ -112,6 +118,8 @@ EN = {
     "stop": ". ",
 }
 DE = {
+    "from_set": "Aus Track {n}, {where}",
+    "set_and": ", ",
     "index_title": "Shorts",
     "index_intro": "Die Shorts der Heinzels: eine signierte Zeile, Karte, Bildfolge oder Postkarte nach der anderen, verschickt von Hard Felt.",
     "no": "Nr.",
@@ -176,6 +184,8 @@ DE = {
     "stop": ". ",
 }
 FR = {
+    "from_set": "Du morceau {n}, {where}",
+    "set_and": ", ",
     "index_title": "Shorts",
     "index_intro": "Les Shorts des Heinzels : une ligne, une carte, un strip ou une carte postale signés, un à la fois, envoyés par Hard Felt.",
     "no": "N°",
@@ -240,6 +250,8 @@ FR = {
     "stop": ". ",
 }
 ZH = {
+    "from_set": "来自第{n}首，{where}",
+    "set_and": "，",
     "index_title": "短片",
     "index_intro": "Heinzel 们的短片：一次一句署名的话、一张卡片、一段漫画或一张明信片，由 Hard Felt 发出。",
     "no": "第",
@@ -339,6 +351,12 @@ class Film:
     sound: bool
     seconds: float
     music: bool = False  # the sound is a real music theme, not the code-made sound the owner rejected
+    poster: str = ""  # the first frame of a film in the store, a file beside the data
+
+    @property
+    def stored(self) -> bool:
+        """The film lies in the media store, not in this repository; its name carries its content's hash."""
+        return self.src.startswith("https://")
 
     @property
     def playable(self) -> bool:
@@ -383,6 +401,8 @@ class Item:
     series: Series | None = None
     transcript: list[str] = field(default_factory=list)  # every word on the cards, in their order
     article: str = ""  # the slug of the Hard Felt article it comes from (ruling 225); the page links it
+    set_track: int = 0  # the track of the band's DJ set it belongs to; the page links that place
+    order: int = 0  # its place among many published on one day, 1 first; 0 for every other Short
     i18n: dict = field(default_factory=dict)
 
     @property
@@ -390,6 +410,12 @@ class Item:
         """The item's address."""
         assert self.series
         return f"{self.series.pre}/shorts/{self.series.slug}/{self.n}/"
+
+    @property
+    def rank(self) -> tuple[date, bool, int, int]:
+        """What puts it before another in the stream, highest first: the newer day; within a day the day's own Shorts
+        before a set published together, and the set in its own order."""
+        return (self.date, not self.order, -self.order, self.n)
 
 
 @dataclass
@@ -516,12 +542,29 @@ def film(obj: object, base: Path, where: str) -> Film | None:
         bool(need(obj, "sound", bool, where)),
         float(need(obj, "seconds", float, where)),  # type: ignore[arg-type]
         obj.get("music") is True,
+        opt(obj, "poster"),
     )
+    if f.stored:
+        if not STORED.fullmatch(f.src):
+            raise fail(where, f"a film outside this repository is {STORE}<name>-<hash>.mp4")
+        if not (base / f.poster).is_file():
+            raise fail(where, f"no poster {f.poster!r}: a film in the store needs its first frame beside the data")
+        return f
     if not f.src.endswith(".mp4"):
         raise fail(where, "a film is an .mp4 file")
     if not (base / f.src).is_file():
         raise fail(where, f"no file {f.src}")
     return f
+
+
+def set_places() -> dict[str, dict]:
+    """The places of the band's DJ set, by track number."""
+    return json.loads(SET.read_text(encoding="utf-8"))["tracks"] if SET.is_file() else {}
+
+
+def set_home() -> str:
+    """The folder of the set on the band's site."""
+    return json.loads(SET.read_text(encoding="utf-8"))["home"]
 
 
 def item(obj: dict[str, object], base: Path, where: str) -> Item:
@@ -544,6 +587,9 @@ def item(obj: dict[str, object], base: Path, where: str) -> Item:
     for line in lines:
         if line.cite and not sources:
             raise fail(where, "a quoted line needs the source it was copied from")
+    track = int(need(obj, "set_track", int, where)) if obj.get("set_track") is not None else 0  # type: ignore[call-overload]
+    if track and str(track) not in set_places():
+        raise fail(where, f"`set_track` {track} is not a track of the set ({SET.name})")
     title = str(need(obj, "title", str, where))
     if not title.strip() or len(title) > ITEM_TITLE:
         raise fail(where, f"`title` is 1 to {ITEM_TITLE} characters")
@@ -563,6 +609,8 @@ def item(obj: dict[str, object], base: Path, where: str) -> Item:
         approved=obj.get("approved") is True,
         transcript=[str(x) for x in obj.get("transcript") or []],  # type: ignore[union-attr]
         article=str((obj.get("article") or {}).get("slug", "")),  # type: ignore[union-attr]
+        set_track=track,
+        order=int(need(obj, "order", int, where)) if obj.get("order") is not None else 0,  # type: ignore[call-overload]
         i18n=dict(obj.get("i18n") or {}),  # type: ignore[arg-type]
     )
 
@@ -730,7 +778,9 @@ class Out:
         return self.b.prefix(self.lang)
 
     def url(self, src: str) -> str:
-        """The site path of a media file; copied on first use."""
+        """The site path of a media file; copied on first use. A film in the store has its address already."""
+        if src.startswith("https://"):
+            return src
         if src not in self.media:
             # the content's hash in the name: a replaced file gets a new address, past every cache
             digest = hashlib.sha256((self.data.base / src).read_bytes()).hexdigest()[:8]
@@ -750,8 +800,11 @@ def poster(o: Out, f: Film) -> str:
     """A film's poster: its first frame, in the film's own shape, so the player neither shows bars nor jumps.
 
     Named by the film's content and committed, so ffmpeg runs only for a new or changed film and the built files stay
-    the same on any machine. A film from outside `data/` (the fixtures) gets its frame in a temporary folder.
+    the same on any machine. A film from outside `data/` (the fixtures) gets its frame in a temporary folder; one in
+    the store brings its own.
     """
+    if f.stored:
+        return o.url(f.poster)
     source = o.data.base / f.src
     digest = hashlib.sha256(source.read_bytes()).hexdigest()[:8]
     folder = POSTERS if source.resolve().is_relative_to(ROOT / "data") else Path(tempfile.gettempdir())
@@ -942,6 +995,16 @@ def spoken(i: Item) -> str:
     return " ".join((f"{x.who}: " if x.who else "") + x.text for x in i.lines)
 
 
+def meta_words(o: Out, i: Item) -> str:
+    """The meta description of a Short: its title and words, and who sends it where they are too few (seo.py: 50
+    columns at least, a Chinese character counts two)."""
+    assert i.series
+    said = o.t["item_meta"].format(title=i.title, words=spoken(i))
+    if o.b.seo.width(said) < o.b.seo.DESC_MIN:
+        said += gap(o) + o.t["share_text"].format(series=i.series.title, who=i.series.signed)
+    return said
+
+
 def item_ld(o: Out, i: Item) -> dict[str, object]:
     """What a search engine is told about one Short: a video with its transcript, or a creative work with its text."""
     b, s = o.b, i.series
@@ -957,7 +1020,7 @@ def item_ld(o: Out, i: Item) -> dict[str, object]:
     }
     if i.film and i.film.playable:
         data |= {"@type": "VideoObject", "thumbnailUrl": f"{b.SITE}{o.url(i.still.src)}",
-                 "contentUrl": f"{b.SITE}{o.url(i.film.src)}", "uploadDate": i.date.isoformat(),
+                 "contentUrl": o.url(i.film.src) if i.film.stored else f"{b.SITE}{o.url(i.film.src)}", "uploadDate": i.date.isoformat(),
                  "duration": f"PT{round(i.film.seconds)}S", "transcript": text}
     else:
         data |= {"@type": "CreativeWork", "image": f"{b.SITE}{o.url(i.still.src)}",
@@ -1036,6 +1099,15 @@ ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"
 ICON_MORE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>'
 
 
+def set_link(o: Out, i: Item) -> str:
+    """The way back to the place of the band's DJ set this Short belongs to, in the reader's language; else empty."""
+    if not i.set_track:
+        return ""
+    at = set_places()[str(i.set_track)]
+    where = o.t["set_and"].join(x for x in (at["club"], at["place"][o.lang]) if x)
+    return f'<a href="{o.b.BAND}{o.pre}/{set_home()}/{i.set_track}/">{o.esc(o.t["from_set"].format(n=i.set_track, where=where))}\u00a0→</a>'
+
+
 def short(o: Out, s: Series, i: Item, eager: bool) -> str:
     """One Short in the stream: full screen, the picture or film, the words over it, like, share, sound, more."""
     e = o.esc
@@ -1069,6 +1141,7 @@ def short(o: Out, s: Series, i: Item, eager: bool) -> str:
         rows = "".join(f"<p>{e(x)}</p>" for x in i.transcript)
         words += f'<section class="series-transcript"><h4>{e(o.t["transcript"])}</h4>{rows}</section>'
     caption = " ".join(x for x in (i.caption, s.caption_end or HOUSE_LINE) if x)
+    place = set_link(o, i)
     sources = ""
     if i.sources:
         rows = "".join(f'<li><a href="{x.url}" rel="noopener">{e(x.title)}</a></li>' for x in i.sources)
@@ -1093,8 +1166,8 @@ def short(o: Out, s: Series, i: Item, eager: bool) -> str:
   {ground}
   <div class="short-frame">
     <div class="short-media">{media}</div>
-    <div class="short-band">
-    <div class="short-info">
+    <div class="short-band{" from-set" if place else ""}">
+    <div class="short-info">{f'<p class="short-set">{place}</p>' if place else ""}
       <p class="short-kicker"><a class="short-series" href="{o.pre}/shorts/?series={s.slug}" data-series="{s.slug}" title="{e(o.t["only"])}">{e(s.title)}</a> · {e(item_label(i))}</p>
       <h2 class="short-title"><a href="{i.path}">{e(i.title)}</a></h2>
       <p class="short-by">{signed_by(o, s)} · <time class="short-date" datetime="{i.date.isoformat()}">{o.b.long_date(i.date, o.lang)}</time></p>
@@ -1113,7 +1186,7 @@ def short(o: Out, s: Series, i: Item, eager: bool) -> str:
           {source_article}
           {sources}
           {elsewhere}
-          <p class="short-sheet-more"><a href="{s.path}">{e(o.t["back_series"])}{gap(o)}{e(s.title)} →</a></p>
+          {f'<p class="short-sheet-more">{place}</p>' if place else ""}<p class="short-sheet-more"><a href="{s.path}">{e(o.t["back_series"])}{gap(o)}{e(s.title)} →</a></p>
         </div>
       </details>
     </div>{shop.short_keep(o.b, o.ctx, f"{s.slug}/{i.n}", i.title)}
@@ -1124,16 +1197,18 @@ def short(o: Out, s: Series, i: Item, eager: bool) -> str:
 
 def stream_page(o: Out, start: Item | None) -> str:
     """The Shorts as a full-screen vertical stream (shorts.js: snap, autoplay with sound, address follows the Short).
-    /shorts/ starts at the newest; /shorts/<slug>/<n>/ is the same stream opened at that Short, with its own preview."""
+    /shorts/ starts at the newest and holds every Short; /shorts/<slug>/<n>/ is the same stream opened at that Short,
+    with its own preview: it carries its neighbours, and shorts.js puts the others around them from /shorts/ (every Short
+    on every page grew with the square of their number)."""
     b, e = o.b, o.esc
-    items = sorted(((s, i) for s in o.data.series for i in s.items), key=lambda x: (x[1].date, x[1].n), reverse=True)
+    items = sorted(((s, i) for s in o.data.series for i in s.items), key=lambda x: x[1].rank, reverse=True)
     rest = (start.path if start else f"{o.pre}/shorts/").removeprefix(o.pre)
     if start:
         s0 = start.series
         assert s0
         head = b.Head(
             f"{s0.title}, {item_label(start)}: {start.title}",
-            o.t["item_meta"].format(title=start.title, words=spoken(start)),
+            meta_words(o, start),
             rest,
             kind="article",
             doc_title=doc_title(s0, start),
@@ -1153,8 +1228,12 @@ def stream_page(o: Out, start: Item | None) -> str:
                      "inLanguage": b.HTML_LANG[o.lang], "publisher": b.publisher()}],
             large=True,
         )
+    shown = items
+    if start:
+        at = next(k for k, (_, i) in enumerate(items) if i is start)
+        shown = items[max(0, at - BEFORE) : at + AFTER + 1]
     shorts = "\n".join(
-        short(o, s, i, eager=(i is start) or (start is None and k == 0)) for k, (s, i) in enumerate(items)
+        short(o, s, i, eager=(i is start) or (start is None and k == 0)) for k, (s, i) in enumerate(shown)
     )
     options = f'<option value="">{e(o.t["all"])}</option>' + "".join(
         f'<option value="{s.slug}">{e(s.title)}</option>' for s in o.data.series
@@ -1163,6 +1242,8 @@ def stream_page(o: Out, start: Item | None) -> str:
         tile(o, s.items[0], f"{s.signed} · {s.cadence}", s.title, s.path) for s in o.data.series
     )
     start_attr = f' data-start="{start.series.slug}-{start.n}"' if start and start.series else ""
+    if len(shown) < len(items):
+        start_attr += f' data-rest="{o.pre}/shorts/"'
     # the site's masthead stays in the page (every page has the navigation); the stream hides it while it runs
     body = f"""{b.masthead(o.ctx, rest, home=False)}
 <div class="stream-app">
@@ -1211,7 +1292,7 @@ def team_section(b: ModuleType, ctx: object, head: str, note: str, signs: str) -
         side = ""  # two who sign one series share its picture: each gets their half
         if len(mine[0].owners) == 2:
             side = " is-left" if mine[0].owners[0].name == name else " is-right"
-        newest = max((i for s in mine for i in s.items), key=lambda i: (i.date, i.n))
+        newest = max((i for s in mine for i in s.items), key=lambda i: i.rank)
         first = mine[0]
         line = ", ".join(signs.format(title=s.title) for s in mine[:1]) + ("" if len(mine) == 1 else f" +{len(mine) - 1}")
         href = f"{o.pre}/shorts/?series={first.slug}"
@@ -1235,7 +1316,7 @@ def teaser(b: ModuleType, ctx: object, title: str, more: str, count: int = 6) ->
         return ""
     data = localize(load(DATA, drafts=False), ctx.lang)  # type: ignore[attr-defined]
     o = Out(b, ctx, data, False)
-    items = sorted((i for s in data.series for i in s.items), key=lambda i: (i.date, i.n), reverse=True)[:count]
+    items = sorted((i for s in data.series for i in s.items), key=lambda i: i.rank, reverse=True)[:count]
     if not items:
         return ""
     e = o.esc
@@ -1274,7 +1355,7 @@ def stamp(i: Item) -> str:
 def feed(o: Out, items: list[Item], title: str, rest: str) -> str:
     """An Atom feed of items, each with its still, text and caption."""
     e, site = o.esc, o.b.SITE
-    items = sorted(items, key=lambda i: (i.date, i.n), reverse=True)
+    items = sorted(items, key=lambda i: i.rank, reverse=True)
     updated = stamp(items[0]) if items else datetime.now(UTC).isoformat()
     entries = []
     for i in items:
@@ -1395,7 +1476,7 @@ def build(b: ModuleType, ctx: object) -> list[str]:
         for lang in ("en", *LANGS)
         for s in localize(data, lang).series
         for i in s.items
-        if i.film and i.film.playable
+        if i.film and i.film.playable and not i.film.stored
     ]
     stills = [data.base / i.still.src for lang in ("en", *LANGS) for s in localize(data, lang).series for i in s.items]
     kept = {
