@@ -1030,8 +1030,6 @@ th .avatar img { --av: 32px; }
 .card-title { font: 600 1.45rem/1.15 var(--serif); margin: 0; letter-spacing: -.005em; text-wrap: balance; }
 .card-title a { text-decoration: none; }
 .card-title a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-.card-desc { margin: 0; font-style: italic; color: var(--muted); font-size: 1rem; line-height: 1.5; }
-:lang(zh-Hans) .card-desc { font-style: normal; }
 .card .entry-author { margin: 0; }
 .cards:has(> .card:only-child) { grid-template-columns: 1fr; }
 .cards > .card:only-child { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 34px; }
@@ -2388,3 +2386,26 @@ details.score-detail > summary:focus-visible { outline: 2px solid var(--ink); ou
 details.score-detail[open] { padding-bottom: 1.4em; }
 .sd-link { font: 400 .86rem var(--sans); }
 @media (prefers-reduced-motion: reduce) { details.score-detail > summary::before { transition: none; } }
+
+/* --- Shorter ways (23 December 2026): older articles as lines, what to read next, an article's masthead on a phone --- */
+.older { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.older li { display: grid; grid-template-columns: 11rem minmax(0, 1fr) auto; align-items: center; gap: 2px 20px; min-height: 64px; padding: 6px 0; border-bottom: 1px solid var(--rule); }
+.older a { font: 600 1.15rem/1.25 var(--serif); text-decoration: none; }
+.older a:hover, .older a:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; }
+.read-next { max-width: 54rem; margin: 54px auto; padding-top: 26px; border-top: 1px solid var(--rule); }
+.read-next .contents-head { margin-bottom: 18px; }
+.read-next .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.read-next .card { padding-bottom: 8px; } /* room for the last line's descenders */
+.read-next .back { margin-top: 22px; }
+@media (max-width: 640px) {
+  .older li { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding: 10px 0; }
+  .older time { grid-column: 1 / -1; }
+  .older a { font-size: 1.08rem; hyphens: auto; }
+  .read-next .cards { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .read-next .card { grid-template-columns: 7rem minmax(0, 1fr); gap: 4px 14px; align-content: start; }
+  .read-next .card-picture { grid-row: 1 / span 2; align-self: start; padding: 4px; }
+  .read-next .card-title { font-size: 1.2rem; }
+  /* the article begins on the first screen: the mark and the name are enough here, the rest is one line below in the navigation */
+  .masthead-inner:not(.masthead-shop):not(.masthead-compact) .mast { grid-template-columns: minmax(0, 1fr); padding: 12px 0 8px; }
+  .masthead-inner:not(.masthead-shop):not(.masthead-compact) :is(.cover, .experiment, .doom-teaser) { display: none; }
+}

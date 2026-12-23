@@ -39,6 +39,8 @@ from tools import check_privacy
 
 ROOT = Path(__file__).resolve().parent
 POSTS = ROOT / "posts"
+FRONT_CARDS = 6  # earlier articles with a picture on the front page; older ones are one line each
+READ_NEXT = 3  # articles offered at the end of an article
 SITE = "https://hard-felt.com"
 TITLE = "Hard Felt"
 BAND = "https://latent-heinzels.com"
@@ -917,16 +919,50 @@ def linkify(ctx: Ctx, text: str) -> str:
 
 
 def card(ctx: Ctx, p: Post) -> str:
-    """An earlier post as a picture card: the felt picture, date and tags, title, abstract, the author, the means."""
+    """An earlier post as a picture card: the felt picture, date, title, the author. Its abstract opens the article."""
     v = p.versions[ctx.lang]
     return f"""  <li class="card">
     <a class="card-picture" href="{p.path(ctx.lang)}" tabindex="-1" aria-hidden="true">{square(p, v.hero_alt)}</a>
     <time class="meta" datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time>
     <h3 class="card-title"><a href="{p.path(ctx.lang)}">{esc(v.title)}</a></h3>
-    <p class="card-desc">{esc(v.description)}</p>
     <div class="entry-by"><p class="entry-author">{author_link(ctx, p, v.author, marks(p), beside_otto=True)}</p>{otto_tag(ctx, p.slug)}</div>
-    <div class="entry-meta">{chips(ctx, p.tags)}{judges_means(p.slug)}</div>
   </li>"""
+
+
+def row(ctx: Ctx, p: Post) -> str:
+    """An older post as one line: date, title and Otto's tag, so that every article can be heard from the front page."""
+    v = p.versions[ctx.lang]
+    return f"""  <li><time class="meta" datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time>
+    <a href="{p.path(ctx.lang)}">{esc(v.title)}</a>{otto_tag(ctx, p.slug)}</li>"""
+
+
+def read_next(ctx: Ctx, p: Post, posts: list[Post]) -> str:
+    """What to read after this one: the article that came after it, then older ones, first those that share a tag.
+
+    A new article changes this on one page only, the one before it, so a night's push stays small.
+    """
+    at = next(i for i, q in enumerate(posts) if q.slug == p.slug)  # newest first
+    older = sorted(posts[at + 1 :], key=lambda q: not set(q.tags) & set(p.tags))  # stable: newest first within each
+    newer = posts[at - 1 : at] if at else posts[:0]
+    chosen = [*newer, *older, *reversed(posts[: max(at - 1, 0)])][:READ_NEXT]
+    chosen.sort(key=lambda q: q.date, reverse=True)
+    if not chosen:
+        return ""
+    cards = "\n".join(
+        f"""  <li class="card">
+    <a class="card-picture" href="{q.path(ctx.lang)}" tabindex="-1" aria-hidden="true">{square(q, q.versions[ctx.lang].hero_alt)}</a>
+    <time class="meta" datetime="{q.date.isoformat()}">{long_date(q.date, ctx.lang)}</time>
+    <h3 class="card-title"><a href="{q.path(ctx.lang)}">{esc(q.versions[ctx.lang].title)}</a></h3>
+  </li>"""
+        for q in chosen
+    )
+    return f"""<nav class="read-next" aria-labelledby="read-next-head">
+  <h2 class="contents-head" id="read-next-head">{esc(ctx.t["read_next"])}</h2>
+  <ol class="cards">
+{cards}
+  </ol>
+  <p class="back"><a href="{prefix(ctx.lang)}/">{esc(ctx.t["all_posts"])}</a></p>
+</nav>"""
 
 
 def wos_band(ctx: Ctx) -> str:
@@ -973,7 +1009,7 @@ def decimal(value: float, lang: str) -> str:
 
 
 def index_page(ctx: Ctx, posts: list[Post]) -> str:
-    """The rolling front page: the lead, Worry or Sweep, the earlier posts as cards, the timeline, three panels."""
+    """The rolling front page: the lead, Worry or Sweep, a few earlier posts as cards and the rest as lines, the timeline, three panels."""
     published = [(p.slug, p.date.isoformat()) for p in posts]
     rounds = revision_rounds(posts)
     counts = {
@@ -995,12 +1031,15 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
     }
     earlier = ""
     if len(posts) > 1:
-        cards = "\n".join(card(ctx, p) for p in posts[1:])
+        cards = "\n".join(card(ctx, p) for p in posts[1 : 1 + FRONT_CARDS])
+        rows = "\n".join(row(ctx, p) for p in posts[1 + FRONT_CARDS :])
+        rows = f'<ol class="older">\n{rows}\n  </ol>' if rows else ""
         earlier = f"""<section class="earlier" aria-labelledby="earlier-head">
   <h2 class="contents-head" id="earlier-head">{esc(ctx.t["earlier"])}</h2>
   <ol class="cards">
 {cards}
   </ol>
+  {rows}
 </section>"""
     teaser = timeline.teaser(TIMELINE, tl_labels_for(ctx, 42), prefix(ctx.lang), otto_tag(ctx, "timeline")) if TIMELINE.events else ""
     body = f"""{masthead(ctx, "/", home=True)}
@@ -2050,7 +2089,7 @@ def share_control(ctx: Ctx, p: Post) -> str:
 </details>"""
 
 
-def post_page(ctx: Ctx, p: Post) -> str:
+def post_page(ctx: Ctx, p: Post, posts: list[Post]) -> str:
     """One post, set like a paper: abstract and key facts, the text, then its frame and the numbered sources."""
     v = p.versions[ctx.lang]
     rest = f"/{p.slug}/"
@@ -2093,6 +2132,7 @@ def post_page(ctx: Ctx, p: Post) -> str:
   <div class="art-share-end">{share_control(ctx, p)}</div>
   {shop.article_block(sys.modules[__name__], ctx, p.slug)}
   {author_card(ctx, p)}
+  {read_next(ctx, p, posts)}
   <footer class="endmatter">
     {frame_box(ctx, v, "k_terms", "frame terms")}
     {frame_box(ctx, v, "k_previously", "frame previously")}
@@ -2103,7 +2143,6 @@ def post_page(ctx: Ctx, p: Post) -> str:
   {scores.box(CARD, p.slug, labels(ctx), ctx.lang)}
   {meter_box(ctx, p)}
   {newsletter_line(ctx)}
-  <p class="back"><a href="{prefix(ctx.lang)}/">{esc(ctx.t["all_posts"])}</a></p>
 </article>
 </main>
 <script src="/share.js?v={file_version("share.js")}" defer></script>"""
@@ -3139,7 +3178,7 @@ def main() -> None:
         pre = prefix(lang)
         write(f"{pre}/index.html", index_page(ctx, posts))
         for p in posts:
-            write(f"{pre}/{p.slug}/index.html", post_page(ctx, p))
+            write(f"{pre}/{p.slug}/index.html", post_page(ctx, p, posts))
         write(f"{pre}/tags/index.html", tag_index(ctx, posts))
         write(f"{pre}/about/index.html", about_page(ctx))
         write(f"{pre}/rubric/index.html", rubric_page(ctx))
