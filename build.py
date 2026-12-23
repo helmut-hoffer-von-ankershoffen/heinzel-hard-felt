@@ -1339,7 +1339,7 @@ def team_inner(ctx: Ctx) -> str:
 <section class="team-group team-desk" aria-labelledby="team-desk"><h2 id="team-desk">{esc(t["team_desk"])}</h2>
 <p class="team-note">{esc(t["team_desk_note"])}</p>
 <ul class="team-cards">{group("desk")}</ul></section>
-<p class="team-not">{esc(t["team_not"])}</p>"""
+<p class="team-not">{esc(t["team_not"])} <a href="#human">{esc(t["team_see"])}</a></p>"""
     return f"""<section class="about-team" id="team" aria-labelledby="team-head">
 <h2 id="team-head">{esc(t["about_team"])}</h2>
 <p class="team-intro">{esc(t["team_intro"])}</p>
