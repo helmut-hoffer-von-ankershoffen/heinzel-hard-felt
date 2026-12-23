@@ -2384,6 +2384,12 @@ def tag_page(ctx: Ctx, tag: Tag, posts: list[Post]) -> str:
     return page(ctx, head, body)
 
 
+def person_ld() -> dict[str, object]:
+    """The human of the About page as a schema.org Person: his name and his own homepage (ruling 306)."""
+    home = "https://helmut.hoffer-von-ankershoffen.me/"
+    return {"@context": "https://schema.org", "@type": "Person", "@id": "https://helmut.hoffer-von-ankershoffen.me/#person", "name": "Helmut Hoffer von Ankershoffen", "url": home, "sameAs": [home]}
+
+
 def about_page(ctx: Ctx) -> str:
     """The About page: what Hard Felt is and who writes it, from pages/about.md and its translations."""
     name = "about.md" if ctx.lang == "en" else f"{ctx.lang}/about.md"
@@ -2410,7 +2416,7 @@ def about_page(ctx: Ctx) -> str:
   <p class="back"><a href="{prefix(ctx.lang)}/">{esc(ctx.t["all_posts"])}</a></p>
 </article>
 </main>"""
-    return page(ctx, Head(meta["title"], meta["description"], "/about/"), body)
+    return page(ctx, Head(meta["title"], meta["description"], "/about/", jsonld=[person_ld()]), body)
 
 
 def rubric_page(ctx: Ctx) -> str:

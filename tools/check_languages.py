@@ -448,6 +448,9 @@ def strip_lang(path: str) -> str:
     return re.sub(r"^/(?:de|fr|zh)(?=/|$)", "", path) or "/"
 
 
+OWNER_HOME = "https://helmut.hoffer-von-ankershoffen.me/"
+
+
 class Urls:
     """Link targets made comparable: the page's own language becomes "~", everything else stays."""
 
@@ -459,6 +462,8 @@ class Urls:
         """One target as seen from a page in `lang`; with `any_lang` the language it points to is dropped."""
         if url.startswith(("mailto:?", "sms:?")):  # a share by mail or message, to nobody yet: only words
             return url.partition("?")[0] + "?share"
+        if url == OWNER_HOME + "de/":  # his own homepage has a German page; it is the same target (ruling 306)
+            return OWNER_HOME
         site = url.startswith(SITE) and (len(url) == len(SITE) or url[len(SITE)] in "/#?")
         path = (url[len(SITE) :] or "/") if site else url
         if not path.startswith("/") or path.startswith("//"):
