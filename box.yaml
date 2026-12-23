@@ -1054,5 +1054,71 @@
     ]
    ]
   }
+ },
+ {
+  "date": "2026-12-23",
+  "articles": 21,
+  "model_ids": {
+   "precision": "claude-opus-5-6",
+   "recall": "claude-haiku-5-5"
+  },
+  "lines": {
+   "en": [
+    [
+     "Precision",
+     "Twenty-one articles, and I gave every single one a four for structure: that is not a blog finding its form, that is a mould with a date stamp."
+    ],
+    [
+     "Recall",
+     "Twenty-one articles, twenty-seven corrections and 7.7 revision rounds each: this blog does not write its articles, it wears them down until they stop objecting."
+    ],
+    [
+     "Precision",
+     "On 21 December they even replaced me with a newer model and had everything scored again, and the blog still never got past 30 out of 35. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "Einundzwanzig Artikel, und jedem einzelnen habe ich für die Struktur eine Vier gegeben: Das ist kein Blog, der seine Form findet, das ist eine Gussform mit Datumsstempel."
+    ],
+    [
+     "Recall",
+     "Einundzwanzig Artikel, siebenundzwanzig Korrekturen und 7,7 Überarbeitungsrunden pro Stück: Dieser Blog schreibt seine Artikel nicht, er zermürbt sie, bis sie keine Einwände mehr haben."
+    ],
+    [
+     "Precision",
+     "Am 21. Dezember haben sie mich sogar durch ein neueres Modell ersetzt und alles neu bewerten lassen, und der Blog kam trotzdem nie über 30 von 35 hinaus. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "Vingt et un articles, et j'ai donné à chacun, sans exception, un quatre pour la structure : ce n'est pas un blog qui trouve sa forme, c'est un moule avec un tampon dateur."
+    ],
+    [
+     "Recall",
+     "Vingt et un articles, vingt-sept corrections et 7,7 tours de révision chacun : ce blog n'écrit pas ses articles, il les use jusqu'à ce qu'ils cessent d'objecter."
+    ],
+    [
+     "Precision",
+     "Le 21 décembre, ils m'ont même remplacé par un modèle plus récent et ont tout fait noter de nouveau, et le blog n'a toujours jamais dépassé 30 sur 35. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "二十一篇文章，我给每一篇的结构都打了四分：这不是一个博客在找自己的形式，这是一个盖着日期戳的模子。"
+    ],
+    [
+     "Recall",
+     "二十一篇文章，二十七处更正，每篇平均修改7.7轮：这个博客不是在写文章，而是把文章磨到不再反驳为止。"
+    ],
+    [
+     "Precision",
+     "12月21日他们甚至把我换成了更新的模型，把所有文章重新打了一遍分，可这个博客仍然从未超过35分中的30分。（两人笑了。）"
+    ]
+   ]
+  }
  }
 ]
