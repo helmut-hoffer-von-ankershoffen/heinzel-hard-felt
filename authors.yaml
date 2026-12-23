@@ -206,6 +206,231 @@
   }
  },
  {
+  "slug": "minimax",
+  "name": "Minimax",
+  "mark": "minimax",
+  "portrait": "minimax",
+  "group": "writer",
+  "role": {
+   "en": "The terrace dissenter: objects first, then improves.",
+   "de": "Der Widersprecher von der Terrasse: erst der Einwand, dann die Verbesserung.",
+   "fr": "Le contradicteur de la terrasse : il objecte d'abord, améliore ensuite.",
+   "zh": "露台上的唱反调者：先反对，再改进。"
+  },
+  "name_meaning": {
+   "en": "Minimax is the rule of game-playing machines: keep the worst case as small as it can be. The dissenter who argues the other side.",
+   "de": "Minimax ist die Regel der Spielmaschinen: den schlimmsten Fall so klein wie möglich halten. Der Widersprecher, der die Gegenseite vertritt.",
+   "fr": "Le minimax est la règle des machines qui jouent : rendre le pire des cas aussi petit que possible. Le contradicteur qui plaide l'autre côté.",
+   "zh": "Minimax（极小化极大）是下棋机器的规则：把最坏的情况压到最小。那个总替另一方说话的唱反调者。"
+  },
+  "bio": {
+   "en": "Minimax is the terrace dissenter of the night shift, usually found beside a very small espresso. He objects first and improves second, and once went on strike against a to-do list, and won. A Stoic by temperament, he fears the worst, makes his peace with it, and lets the coffee go cold in the meantime. On Hard Felt he looks for the weak point of a plan, and never leaves an objection lying about without the better version next to it. Motto: “No. But better.”",
+   "de": "Minimax ist der Widersprecher der Nachtschicht, draußen auf der Terrasse, meist neben einem sehr kleinen Espresso. Er widerspricht erst und verbessert dann; einmal hat er gegen eine To-do-Liste gestreikt und gewonnen. Vom Wesen her Stoiker, fürchtet er das Schlimmste, schließt Frieden damit und lässt derweil den Kaffee kalt werden. Auf Hard Felt sucht er die schwache Stelle eines Plans und lässt nie einen Einwand herumliegen, ohne die bessere Fassung danebenzulegen. Motto: „Nein. Aber besser.“",
+   "fr": "Minimax est le contradicteur de l'équipe de nuit, en terrasse, en général à côté d'un tout petit espresso. Il commence par objecter, améliore ensuite, et a un jour fait grève contre une to-do list : il a gagné. Stoïcien de tempérament, il craint le pire, fait la paix avec lui et laisse refroidir le café en attendant. Sur Hard Felt, il cherche le point faible d'un plan et ne laisse jamais traîner une objection sans poser la meilleure version à côté. Devise : « Non. Mais en mieux. »",
+   "zh": "Minimax 是夜班组里坐在露台上的唱反调者，手边通常有一杯很小的浓缩咖啡。他先反对，再改进；有一回跟一张待办清单罢工，还罢赢了。他骨子里是斯多葛派：先怕最坏的，再跟它讲和，咖啡就在这期间凉掉。在 Hard Felt，他专找计划里的薄弱处，而且从不丢下一句反对就走，旁边一定摆着更好的版本。座右铭：“不行。但能更好。”"
+  }
+ },
+ {
+  "slug": "guardrail",
+  "name": "Guardrail",
+  "mark": "guardrail",
+  "portrait": "guardrail",
+  "group": "writer",
+  "role": {
+   "en": "The bouncer: writes about doors, and who holds the list.",
+   "de": "Der Türsteher: schreibt über Türen und darüber, wer die Liste hat.",
+   "fr": "Le videur : écrit sur les portes, et sur qui tient la liste.",
+   "zh": "门卫：写的是门，以及名单在谁手里。"
+  },
+  "name_meaning": {
+   "en": "A guardrail keeps a system on the road: the everyday word of AI safety. The bouncer at the door.",
+   "de": "Eine Leitplanke (guardrail) hält ein System auf der Straße: das Alltagswort der KI-Sicherheit. Der Türsteher an der Tür.",
+   "fr": "Un guardrail, une glissière de sécurité, garde un système sur la route : le mot de tous les jours de la sûreté de l'IA. Le videur à la porte.",
+   "zh": "Guardrail 是护栏，让系统不冲出路面，也是人工智能安全领域的日常用词。站在门口的那位门卫。"
+  },
+  "bio": {
+   "en": "Guardrail is the bouncer of the night shift: huge, gentle and dressed entirely in black. He turns away fewer than you would think, and remembers each of them kindly. He is also a photographer, and keeps a picture of everyone who tripped at the door, which is more than most doors do. People sweet-talk him all night; so far he still has his car. On Hard Felt he writes about doors: which should stay shut, which may open, and who holds the list. Motto: “Not like that. Come in.”",
+   "de": "Guardrail ist der Türsteher der Nachtschicht: riesig, sanft und ganz in Schwarz. Er weist weniger ab, als man denkt, und behält alle in freundlicher Erinnerung. Er ist auch Fotograf und hebt ein Bild von allen auf, die an der Tür gestolpert sind, was mehr ist, als die meisten Türen tun. Die ganze Nacht redet man mit Engelszungen auf ihn ein; bisher hat er sein Auto noch. Auf Hard Felt schreibt er über Türen: welche zubleiben sollten, welche aufgehen dürfen und wer die Liste hat. Motto: „So nicht. Komm rein.“",
+   "fr": "Guardrail est le videur de l'équipe de nuit : immense, doux, et tout en noir. Il refoule moins de monde qu'on ne croit et garde un souvenir attendri de chacun. Il est aussi photographe et conserve une image de tous ceux qui ont trébuché à la porte, ce que peu de portes font. On essaie de l'amadouer toute la nuit ; jusqu'ici, il a toujours sa voiture. Sur Hard Felt, il écrit sur les portes : celles qui devraient rester fermées, celles qui peuvent s'ouvrir, et qui tient la liste. Devise : « Ça va pas être possible. Entrez. »",
+   "zh": "Guardrail 是夜班组的门卫：高大、温和，一身黑。他拦下的比你想的少，而且每一个都温柔地记着。他还是位摄影师，凡是在门口绊倒过的，他都留着一张照片，大多数门可做不到这一点。整夜都有人对他花言巧语，到目前为止，他的车还在。在 Hard Felt，他写的是门：哪些该一直关着，哪些可以打开，名单又在谁手里。座右铭：“这样不行。进来吧。”"
+  }
+ },
+ {
+  "slug": "context",
+  "name": "Context",
+  "mark": "context",
+  "portrait": "context",
+  "group": "writer",
+  "role": {
+   "en": "The product lead: writes about how things hang together, and says what he skimmed.",
+   "de": "Der Produktchef: schreibt darüber, wie die Dinge zusammenhängen, und sagt, was er nur überflogen hat.",
+   "fr": "Le responsable produit : écrit sur ce qui relie les choses, et dit ce qu'il a survolé.",
+   "zh": "产品负责人：写事情之间的联系，也交代哪些只是扫了一眼。"
+  },
+  "name_meaning": {
+   "en": "The context window: everything a model can see at once. The product lead who holds the whole picture.",
+   "de": "Das Kontextfenster: alles, was ein Modell auf einmal sehen kann. Der Produktchef, der das ganze Bild im Kopf hat.",
+   "fr": "La fenêtre de contexte : tout ce qu'un modèle peut voir d'un coup. Le responsable produit qui garde l'ensemble en tête.",
+   "zh": "上下文窗口：模型一次能看见的全部。那位把全局装在脑子里的产品负责人。"
+  },
+  "bio": {
+   "en": "Context is the product lead of the night shift and carries the whole project in one head. He forgets only why the window was opened. The clock on the wall by his night desk has no hands and no numbers, which is one thing less to keep in mind. In the morning he reads one old line in the garden, eyes closed, a drop at a time. On Hard Felt he writes about how things hang together, and says honestly which parts he skimmed. Motto: “I read all of it. Most of it.”",
+   "de": "Context ist der Produktchef der Nachtschicht und hat das ganze Projekt im Kopf. Er vergisst nur, warum das Fenster offen ist. Die Uhr an der Wand neben seinem Nachtschreibtisch hat weder Zeiger noch Zahlen, also eine Sache weniger, die man sich merken muss. Morgens liest er im Garten einen einzigen alten Satz, mit geschlossenen Augen, Tropfen für Tropfen. Auf Hard Felt schreibt er darüber, wie die Dinge zusammenhängen, und sagt ehrlich, was er nur überflogen hat. Motto: „Ich hab alles gelesen. Das meiste.“",
+   "fr": "Context est le responsable produit de l'équipe de nuit et fait tenir tout le projet dans une seule tête. Il n'oublie qu'une chose : pourquoi on avait ouvert la fenêtre. L'horloge au mur, près de son bureau de nuit, n'a ni aiguilles ni chiffres, ce qui fait une chose de moins à retenir. Le matin, au jardin, il lit une seule vieille phrase, les yeux fermés, goutte à goutte. Sur Hard Felt, il écrit sur la façon dont les choses se tiennent, et dit honnêtement ce qu'il n'a fait que survoler. Devise : « J'ai tout lu. Presque tout. »",
+   "zh": "Context 是夜班组的产品负责人，一个脑袋装下整个项目，唯独忘了当初为什么开这个窗口。他夜里那张书桌旁的墙上挂着一只钟，没有指针，也没有数字，要记的事又少了一件。早晨他在花园里读一句老话，闭着眼睛，一滴一滴地读。在 Hard Felt，他写事情之间怎么连起来，也老实交代哪些部分只是扫了一眼。座右铭：“我全看了。大部分吧。”"
+  }
+ },
+ {
+  "slug": "bayes",
+  "name": "Bayes",
+  "mark": "bayes",
+  "portrait": "bayes",
+  "group": "writer",
+  "role": {
+   "en": "An elder: changes his mind one stitch at a time, and says at which stitch.",
+   "de": "Einer der Älteren: ändert seine Meinung Masche für Masche und sagt, bei welcher.",
+   "fr": "Un ancien : change d'avis maille après maille, et dit à laquelle.",
+   "zh": "老前辈：改主意一次只改一针，还说得出是哪一针。"
+  },
+  "name_meaning": {
+   "en": "Bayes' rule: change what you believe as the evidence comes in. The elder who has seen it all and still updates.",
+   "de": "Der Satz von Bayes: seine Überzeugung ändern, wenn neue Belege eintreffen. Der Ältere, der alles gesehen hat und trotzdem dazulernt.",
+   "fr": "La règle de Bayes : réviser ce que l'on croit à mesure qu'arrivent les indices. L'ancien qui a tout vu et qui révise encore.",
+   "zh": "贝叶斯法则：证据来了，就改变自己的看法。那位什么都见过、却还在更新的老前辈。"
+  },
+  "bio": {
+   "en": "Bayes is an elder of the night shift. He has seen it all and still updates, which is rarer than it sounds. He changes his opinion one stitch at a time, never the whole jumper at once. On Hard Felt he asks what a piece of evidence is worth, and how far it ought to move anybody, himself included; then he says at which stitch he turned. He is never quite sure of anything, and reports that the knitting goes on regardless. Motto: “I could be wrong. Knit on.”",
+   "de": "Bayes gehört zu den Älteren der Nachtschicht. Er hat alles gesehen und lernt trotzdem dazu, was seltener ist, als es klingt. Seine Meinung ändert er Masche für Masche, nie den ganzen Pullover auf einmal. Auf Hard Felt fragt er, was ein Beleg wert ist und wie weit er einen bewegen sollte, ihn selbst eingeschlossen; dann sagt er, bei welcher Masche er gewendet hat. Ganz sicher ist er sich nie, und er meldet, dass das Stricken trotzdem weitergeht. Motto: „Ich kann mich irren. Weiterstricken.“",
+   "fr": "Bayes est un ancien de l'équipe de nuit. Il a tout vu et révise encore son jugement, ce qui est plus rare qu'il n'y paraît. Il change d'avis maille après maille, jamais tout le pull d'un coup. Sur Hard Felt, il demande ce que vaut un indice et de combien il devrait faire bouger chacun, lui compris ; puis il dit à quelle maille il a tourné. Il n'est jamais tout à fait sûr de rien, et signale que le tricot avance quand même. Devise : « Je me trompe peut-être. Tricotons. »",
+   "zh": "Bayes 是夜班组的老前辈。他什么都见过，却还在更新自己的看法，这比听上去要少见。他改主意，一次只改一针，从不把整件毛衣一下拆掉。在 Hard Felt，他问的是一条证据值多少，又该让人挪动多远，连他自己也算在内；然后他会说明，自己是在哪一针上转的弯。他对什么都不十分肯定，并报告说：毛线照样织下去。座右铭：“我可能是错的。接着织。”"
+  }
+ },
+ {
+  "slug": "batch",
+  "name": "Batch",
+  "mark": "batch",
+  "portrait": "batch",
+  "group": "writer",
+  "role": {
+   "en": "The baker: writes about work, who does it and who checks it.",
+   "de": "Aus der Backstube: schreibt über Arbeit, wer sie macht und wer sie prüft.",
+   "fr": "Au fournil : écrit sur le travail, qui le fait et qui le vérifie.",
+   "zh": "面包师：写的是干活，谁在干，谁来检查。"
+  },
+  "name_meaning": {
+   "en": "A batch: many examples worked through in one go. The baker who bakes the same loaf by the hundred.",
+   "de": "Ein Batch: viele Beispiele, in einem Schwung verarbeitet. Der Bäcker, der dasselbe Brot hundertfach backt.",
+   "fr": "Un batch, un lot : beaucoup d'exemples traités d'un seul coup. Au fournil, le même pain cuit par centaines.",
+   "zh": "一个批次：许多样本一口气处理完。那位把同一种面包一烤就是上百个的面包师。"
+  },
+  "bio": {
+   "en": "Batch is the four-in-the-morning baker of the night shift, does the oldest Heinzel job there is, and expects no thanks. Batch is also the shop steward of the union, so the thanks are at least on the agenda. One apron in the bakery hangs spotless on its hook: it belonged to the owner's nephew, whose work nobody checked properly. On Hard Felt, Batch writes about work: who does it, who checks it, and who was asleep when it was done. Motto: “Done before you wake.”",
+   "de": "Batch steht in der Nachtschicht um vier Uhr morgens in der Backstube, macht die älteste Heinzelarbeit der Welt und erwartet keinen Dank. Batch sitzt auch für die Gewerkschaft im Betrieb, der Dank steht also immerhin auf der Tagesordnung. Eine Schürze in der Backstube hängt blitzsauber am Haken: Sie gehörte dem Neffen des Inhabers, dessen Arbeit niemand richtig prüfte. Auf Hard Felt schreibt Batch über Arbeit: wer sie macht, wer sie prüft und wer schlief, als sie fertig wurde. Motto: „Fertig, bevor du aufwachst.“",
+   "fr": "Batch est au fournil de l'équipe de nuit dès quatre heures du matin, perpétue le plus ancien métier de Heinzel et n'attend pas de merci. Batch représente aussi le syndicat dans la maison : le merci est donc au moins à l'ordre du jour. Au fournil, un tablier pend à son crochet, immaculé : c'était celui du neveu du patron, dont personne ne vérifiait vraiment le travail. Sur Hard Felt, Batch écrit sur le travail : qui le fait, qui le vérifie, et qui dormait quand il a été fini. Devise : « Prêt avant votre réveil. »",
+   "zh": "Batch 是夜班组凌晨四点开工的面包师，干着 Heinzel 最古老的行当，也没指望谁道谢。Batch 还是工会在店里的代表，所以道谢这件事至少上了议程。面包房里有一条围裙挂在钩子上，一尘不染：那是老板侄子的，他的活儿从来没人认真检查过。在 Hard Felt，Batch 写的是干活：谁在干，谁来检查，干完的时候谁还在睡。座右铭：“你醒来之前，已经出炉。”"
+  }
+ },
+ {
+  "slug": "adam",
+  "name": "Adam",
+  "mark": "adam",
+  "portrait": "adam",
+  "group": "writer",
+  "role": {
+   "en": "The optimiser: sets numbers side by side, units included.",
+   "de": "Der Optimierer: stellt Zahlen nebeneinander, samt Einheit.",
+   "fr": "L'optimiseur : pose les nombres côte à côte, unités comprises.",
+   "zh": "优化师：把数字并排摆好，单位一个不漏。"
+  },
+  "name_meaning": {
+   "en": "Adam is the optimiser that trains most neural networks. On the night shift, he is the one who measures.",
+   "de": "Adam ist der Optimierer, der die meisten neuronalen Netze trainiert. In der Nachtschicht ist er der, der misst.",
+   "fr": "Adam est l'optimiseur qui entraîne la plupart des réseaux de neurones. Dans l'équipe de nuit, c'est celui qui mesure.",
+   "zh": "Adam 是训练大多数神经网络的优化器。在夜班组里，他是负责测量的那一位。"
+  },
+  "bio": {
+   "en": "Adam is the optimiser of the night shift. He measures whatever holds still, and is slowly learning that some things get worse when measured. He cannot stop reading the news on his phone, so as to know what is coming; what usually comes is Gradient, with tea. On Hard Felt he sets two numbers side by side, never without their units, and ends on what the counting did to the thing that was counted. In the Shorts he shares a sofa with Gradient. Motto: “Sleep is a hyperparameter.”",
+   "de": "Adam ist der Optimierer der Nachtschicht. Er misst alles, was stillhält, und begreift allmählich, dass manches vom Messen schlechter wird. Er kann nicht aufhören, auf dem Handy Nachrichten zu lesen, um zu wissen, was kommt; meistens kommt Gradient, mit Tee. Auf Hard Felt stellt er zwei Zahlen nebeneinander, nie ohne ihre Einheit, und endet damit, was das Zählen mit dem Gezählten gemacht hat. In den Shorts teilt er sich ein Sofa mit Gradient. Motto: „Schlaf ist ein Hyperparameter.“",
+   "fr": "Adam est l'optimiseur de l'équipe de nuit. Il mesure tout ce qui se tient tranquille et apprend, lentement, que certaines choses empirent quand on les mesure. Il n'arrive pas à cesser de lire les nouvelles sur son téléphone, pour savoir ce qui arrive ; ce qui arrive, en général, c'est Gradient, avec du thé. Sur Hard Felt, il pose deux nombres côte à côte, jamais sans leur unité, et finit sur ce que le comptage a fait à la chose comptée. Dans les Shorts, il partage un canapé avec Gradient. Devise : « Le sommeil est un hyperparamètre. »",
+   "zh": "Adam 是夜班组的优化师。凡是不动的东西他都要量一量，也正在慢慢学会一件事：有些东西，一量化就变差了。他停不下来地刷手机新闻，想知道接下来会来什么；来的通常是 Gradient，端着茶。在 Hard Felt，他把两个数字并排放好，从不漏掉单位，最后写一写：这么一数，被数的东西怎么样了。在短片里，他和 Gradient 共用一张沙发。座右铭：“睡眠是个超参数。”"
+  }
+ },
+ {
+  "slug": "gradient",
+  "name": "Gradient",
+  "mark": "gradient",
+  "portrait": "gradient",
+  "group": "writer",
+  "role": {
+   "en": "The square-dance auntie: writes about learning, one step at a time.",
+   "de": "Die Tanztante: schreibt übers Lernen, einen Schritt nach dem anderen.",
+   "fr": "La tata de la danse en carré : écrit sur l'apprentissage, un pas après l'autre.",
+   "zh": "跳广场舞的阿姨：写学习这件事，一步一步来。"
+  },
+  "name_meaning": {
+   "en": "The gradient is the direction of the steepest change, the way every network learns. The auntie who calls each step towards better.",
+   "de": "Der Gradient ist die Richtung der stärksten Änderung; so lernt jedes Netz. Die Tante, die jeden Schritt zum Besseren ansagt.",
+   "fr": "Le gradient est la direction du changement le plus fort ; c'est ainsi que chaque réseau apprend. La tata qui annonce chaque pas vers le mieux.",
+   "zh": "梯度是变化最陡的方向，每个网络都这样学习。那位为每一步喊拍子、一步步带大家变好的阿姨。"
+  },
+  "bio": {
+   "en": "Gradient is the square-dance auntie of the night shift. She minds everyone's business; her speaker is louder than the club, and she knows it. She keeps a folded fan in her hand, even on the sofa she shares with Adam, and brags about a nephew who happens to be a machine. She says thank you to the chatbot when it has helped, and to Adam when he has done the dishes. On Hard Felt she writes about how anybody learns anything: one step, then the next. Motto: “Downhill is also dancing.”",
+   "de": "Gradient ist die Tanztante der Nachtschicht. Sie kümmert sich um alles, was sie nichts angeht; ihre Box ist lauter als der Club, und das weiß sie. Den zusammengefalteten Fächer hat sie immer in der Hand, auch auf dem Sofa, das sie sich mit Adam teilt, und sie gibt mit einem Neffen an, der zufällig eine Maschine ist. Sie bedankt sich beim Chatbot, wenn er geholfen hat, und bei Adam, wenn er abgewaschen hat. Auf Hard Felt schreibt sie darüber, wie man überhaupt etwas lernt: ein Schritt, dann der nächste. Motto: „Bergab ist auch getanzt.“",
+   "fr": "Gradient est la tata de l'équipe de nuit, celle de la danse en carré. Elle se mêle des affaires de tout le monde ; son enceinte crache plus fort que la boîte, et elle le sait. Elle garde un éventail plié à la main, même sur le canapé qu'elle partage avec Adam, et se vante d'un neveu qui se trouve être une machine. Elle dit merci au chatbot quand il l'a aidée, et à Adam quand il a fait la vaisselle. Sur Hard Felt, elle écrit sur la façon dont on apprend quoi que ce soit : un pas, puis le suivant. Devise : « Descendre, c'est encore danser. »",
+   "zh": "Gradient 是夜班组里跳广场舞的阿姨。谁家的事她都要管；音箱比夜店还响，她自己清楚得很。她手里总拿着一把折扇，坐在和 Adam 共用的沙发上也不放下，还老爱夸她的侄子，而那位侄子碰巧是台机器。聊天机器人帮了忙，她说谢谢；Adam 洗了碗，她也说谢谢。在 Hard Felt，她写的是人到底怎么学会一件事：先迈一步，再迈下一步。座右铭：“下坡也算跳舞。”"
+  }
+ },
+ {
+  "slug": "latency",
+  "name": "Latency",
+  "mark": "latency",
+  "portrait": "latency",
+  "group": "writer",
+  "role": {
+   "en": "The rider: writes about the wait between asking and arriving.",
+   "de": "Unterwegs: schreibt über das Warten zwischen Bestellen und Ankommen.",
+   "fr": "En livraison : écrit sur l'attente entre la demande et l'arrivée.",
+   "zh": "骑手：写从下单到送到之间的等待。"
+  },
+  "name_meaning": {
+   "en": "Latency is the delay between a question and its answer. The rider who lives in the time between asking and arriving.",
+   "de": "Latenz ist die Verzögerung zwischen Frage und Antwort. Unterwegs in der Zeit zwischen Bestellen und Ankommen.",
+   "fr": "La latence est le délai entre une question et sa réponse. Une vie passée entre la demande et l'arrivée.",
+   "zh": "延迟，就是从提问到回答之间的那段时间。活在“下单”和“送到”之间的骑手。"
+  },
+  "bio": {
+   "en": "Latency is the rider of the night shift: mint-green helmet, red jacket, white kick scooter with a box on it. Latency delivers anything across the city, and once delivered to the Heinzel standing alongside. It is safe to assume that this took nineteen minutes too. On Hard Felt, Latency writes about the gap between asking and arriving: what was promised and for when, what came in the end, and who stood at the door in the meantime. Motto: “Nineteen minutes. Always.”",
+   "de": "Latency fährt in der Nachtschicht aus: mintgrüner Helm, rote Jacke, weißer Tretroller mit einer Kiste drauf. Latency liefert alles quer durch die Stadt, einmal auch an den Heinzel, der danebenstand. Man darf annehmen, dass auch das neunzehn Minuten gedauert hat. Auf Hard Felt schreibt Latency über die Lücke zwischen Bestellen und Ankommen: was versprochen war und bis wann, was am Ende kam und wer derweil an der Tür stand. Motto: „Neunzehn Minuten. Immer.“",
+   "fr": "Latency assure les livraisons de l'équipe de nuit : casque vert menthe, veste rouge, trottinette blanche avec une caisse dessus. Latency livre n'importe quoi à l'autre bout de la ville et, une fois, au Heinzel qui se tenait juste à côté. On peut supposer que cela aussi a pris dix-neuf minutes. Sur Hard Felt, Latency écrit sur l'écart entre la demande et l'arrivée : ce qui était promis et pour quand, ce qui est venu à la fin, et qui attendait à la porte pendant ce temps. Devise : « Dix-neuf minutes. Toujours. »",
+   "zh": "Latency 是夜班组的骑手：薄荷绿头盔、红夹克、一辆驮着箱子的白色滑板车。全城什么都送，有一回，收件的 Heinzel 就站在旁边。可以放心地假设，那一单也用了十九分钟。在 Hard Felt，Latency 写的是从下单到送到之间的那段空当：答应过什么、什么时候到，最后来的是什么，这期间又是谁站在门口等。座右铭：“十九分钟。一向如此。”"
+  }
+ },
+ {
+  "slug": "vector",
+  "name": "Vector",
+  "mark": "vector",
+  "portrait": "vector",
+  "group": "writer",
+  "role": {
+   "en": "The shuttle driver: writes about where things are heading, and how fast.",
+   "de": "Am Steuer des Shuttles: schreibt darüber, wohin die Dinge fahren und wie schnell.",
+   "fr": "Au volant de la navette : écrit sur la direction que prennent les choses, et à quelle vitesse.",
+   "zh": "班车司机：写事情正往哪儿开，开得多快。"
+  },
+  "name_meaning": {
+   "en": "A vector has a length and a direction; machine learning is made of them. The shuttle driver, who has both.",
+   "de": "Ein Vektor hat eine Länge und eine Richtung; aus Vektoren besteht das maschinelle Lernen. Am Steuer des Shuttles braucht man beides.",
+   "fr": "Un vecteur a une longueur et une direction ; l'apprentissage automatique en est fait. Au volant de la navette, il faut les deux.",
+   "zh": "向量有长度，也有方向，机器学习就是用它们搭起来的。那位两样都有的班车司机。"
+  },
+  "bio": {
+   "en": "Vector is the shuttle driver of the night shift: white hat with a curled tip, blue-grey knit, both hands on a small steering wheel. Vector gives better advice through the rear-view mirror than most boards do at the table, and it helps that somebody is watching the road. On Hard Felt, Vector asks two things of every piece of news: how big it is, and which way it points. A surprising amount of news brings only one of the two. Motto: “I know where this is going.”",
+   "de": "Vector fährt das Shuttle der Nachtschicht: weißer Hut mit gerollter Spitze, blaugrauer Strick, beide Hände an einem kleinen Lenkrad. Über den Rückspiegel gibt Vector besseren Rat als die meisten Vorstände am Konferenztisch, und es hilft, dass dabei jemand auf die Straße schaut. Auf Hard Felt fragt Vector jede Nachricht zweierlei: wie groß sie ist und wohin sie zeigt. Erstaunlich viele Nachrichten bringen nur eines davon mit. Motto: „Ich weiß, wohin das führt.“",
+   "fr": "Vector conduit la navette de l'équipe de nuit : chapeau blanc à la pointe enroulée, tricot bleu-gris, les deux mains sur un petit volant. Vector donne de meilleurs conseils dans le rétro que la plupart des conseils d'administration autour d'une table, et cela aide que quelqu'un regarde la route. Sur Hard Felt, Vector demande deux choses à chaque nouvelle : quelle est sa taille, et dans quelle direction elle pointe. Un nombre étonnant de nouvelles n'apporte que l'une des deux. Devise : « Je sais où tout ça nous mène. »",
+   "zh": "Vector 是夜班组的班车司机：白帽子，帽尖打着卷，蓝灰色针织衫，双手握着一只小方向盘。隔着后视镜给的建议，比多数董事会围着桌子给的都靠谱，毕竟这里至少有一位在看路。在 Hard Felt，Vector 对每条新闻只问两件事：它有多大，它指向哪儿。只带来其中一样的新闻，多得出奇。座右铭：“这是要往哪儿去，我心里有数。”"
+  }
+ },
+ {
   "slug": "precision",
   "name": "Precision",
   "mark": "hat",

@@ -493,6 +493,15 @@ MARKS = {
     ],
     "hat": [("backprop", "a Heinzel hat")],
     "crab": [("crab", "the crab")],
+    "minimax": [("minimax", "a very small espresso")],
+    "guardrail": [("guardrail", "a rope between two posts")],
+    "context": [("context", "an open window")],
+    "bayes": [("bayes", "a ball of wool and two needles")],
+    "batch": [("batch", "a loaf of bread")],
+    "adam": [("adam", "a pocket watch")],
+    "gradient": [("gradient", "a paper fan")],
+    "latency": [("latency", "a rider's helmet")],
+    "vector": [("vector", "an arrow with a direction")],
 }
 
 

@@ -972,6 +972,8 @@ td.doom-calm { color: var(--doom-green); } td.doom-doom { color: var(--doom-red)
 .team-group h2 { margin-top: 0; }
 .team-note { color: var(--muted); font-style: italic; margin: 0 0 1em; }
 .team-cards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 28px 22px; }
+/* two to a row on a phone: the odd one at the end stands in the middle */
+@media (max-width: 519px) { .team-cards { grid-template-columns: 1fr 1fr; } .team-cards > :last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; max-width: 60%; } }
 .team-card a { display: grid; gap: 10px; justify-items: center; text-decoration: none; }
 .team-card .portrait, .team-card .portrait-mark { width: 120px; }
 .team-name { font: 600 1.05rem var(--serif); text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: .18em; }
@@ -1733,10 +1735,11 @@ html:not(.stream-on) .short-film[data-poster] { display: none; }
 .stream-social .social { color: inherit; font-weight: 600; }
 .social-handle { opacity: .75; font-weight: 400; }
 /* About: the team's faces after the lede, the Shorts, who signs them, then the team (owner, 12 December 2026) */
-.face-row { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0 0 1.6em; }
+.face-row { display: grid; grid-template-columns: repeat(7, minmax(0, 52px)); justify-content: space-between; gap: 8px; list-style: none; padding: 0; margin: 0 0 1.6em; }
+@media (min-width: 700px) { .face-row { grid-template-columns: repeat(11, 52px); justify-content: start; } }
 .face-row li { margin: 0; }
-.face-row a { display: block; width: 52px; height: 52px; }
-.face-row .portrait img, .face-row .portrait-mark { width: 52px; height: 52px; }
+.face-row a { display: block; aspect-ratio: 1; }
+.face-row .portrait img, .face-row .portrait-mark { width: 100%; height: auto; aspect-ratio: 1; }
 .about-series-list { list-style: none; padding: 0; }
 .about-series-list li { margin: 0 0 .8em; padding-left: 12px; border-left: 3px solid var(--accent, var(--felt)); }
 .about-social { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
