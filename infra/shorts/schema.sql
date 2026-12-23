@@ -5,6 +5,9 @@ CREATE TABLE IF NOT EXISTS likes (key TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAU
 -- Aggregates, the only thing kept for good: one number per day, page, language and metric.
 CREATE TABLE IF NOT EXISTS stats (day TEXT NOT NULL, key TEXT NOT NULL, lang TEXT NOT NULL, metric TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, key, lang, metric));
 
+-- The band's New Year's Eve set (counts.mjs): one number per day (Berlin), place and kind. Nothing else is written down.
+CREATE TABLE IF NOT EXISTS counts (day TEXT NOT NULL, key TEXT NOT NULL, kind TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, key, kind));
+
 -- Daily uniques, everyone: a hash of IP address and browser with the day's random salt. Both deleted the next day.
 CREATE TABLE IF NOT EXISTS salt (day TEXT PRIMARY KEY, salt TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS seen (day TEXT NOT NULL, hash TEXT NOT NULL, key TEXT NOT NULL, PRIMARY KEY (day, hash, key));

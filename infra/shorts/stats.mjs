@@ -28,7 +28,7 @@ const sha256 = async (text) => hex(await crypto.subtle.digest("SHA-256", new Tex
 
 const done = () => new Response(null, { status: 204, headers: { "Cache-Control": "no-store" } });
 
-async function smallText(request, max) {
+export async function smallText(request, max) {
 	if (!request.body) return "";
 	const reader = request.body.getReader();
 	const decoder = new TextDecoder();
@@ -44,6 +44,12 @@ async function smallText(request, max) {
 		}
 		text += decoder.decode(value, { stream: true });
 	}
+}
+
+// Readers who ask not to be tracked, and programs that say what they are, are not counted.
+export function asksNotToCount(request) {
+	const agent = request.headers.get("User-Agent") ?? "";
+	return request.headers.get("DNT") === "1" || request.headers.get("Sec-GPC") === "1" || !agent || BOTS.test(agent);
 }
 
 async function todaysSalt(env, today) {
@@ -70,9 +76,7 @@ export async function collect(request, env, { reply, limited, keys }) {
 		return done();
 	}
 	if (!LANGS.has(data.lang) || !Array.isArray(data.events) || data.events.length > MAX_EVENTS) return reply(400, "Bad request");
-	// Readers who ask not to be tracked, and programs that say what they are, are not counted.
-	const agent = request.headers.get("User-Agent") ?? "";
-	if (request.headers.get("DNT") === "1" || request.headers.get("Sec-GPC") === "1" || !agent || BOTS.test(agent)) return done();
+	if (asksNotToCount(request)) return done();
 
 	const known = await keys();
 	const events = data.events.filter((e) => Array.isArray(e) && (known.has(e[0]) || e[0] === "shop") && counted(e[1]));
@@ -95,6 +99,7 @@ export async function collect(request, env, { reply, limited, keys }) {
 	if (viewed.length) {
 		// The address and browser name only feed this hash; they are never stored or logged.
 		const ip = request.headers.get("CF-Connecting-IP") ?? "";
+		const agent = request.headers.get("User-Agent");
 		const hash = await sha256(`${await todaysSalt(env, today)}\n${ip}\n${agent}`);
 		const see = env.DB.prepare("INSERT OR IGNORE INTO seen (day, hash, key) VALUES (?1, ?2, ?3)");
 		for (const key of new Set([...viewed, "*"])) statements.push(see.bind(today, hash, key));

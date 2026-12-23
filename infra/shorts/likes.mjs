@@ -1,6 +1,7 @@
 // Like counter for Shorts (one aggregate number per short, nothing about who clicked) and the daily totals (stats.mjs).
 // It also counts the hearts of the band's New Year's Eve set at latent-heinzels.com/likes, the same way: "night/8" is a
-// place of the set, "night/8/1-defined" a short film there.
+// place of the set, "night/8/1-defined" a short film there. What else happens there is counted at /count (counts.mjs).
+import { count } from "./counts.mjs";
 import { collect, purge } from "./stats.mjs";
 
 const ORIGIN = "https://hard-felt.com";
@@ -88,6 +89,12 @@ export default {
 			if (request.method !== "POST") return reply(405, "Method not allowed", "no-store", { Allow: "POST" });
 			if (!ORIGINS.has(request.headers.get("Origin"))) return reply(403, "Forbidden");
 			return collect(request, env, { reply, limited, keys: countable });
+		}
+
+		if (pathname === "/count" && origin === BAND) {
+			if (request.method !== "POST") return reply(405, "Method not allowed", "no-store", { Allow: "POST" });
+			if (!NIGHT.origins.has(request.headers.get("Origin"))) return reply(403, "Forbidden");
+			return count(request, env, { reply, limited });
 		}
 
 		if (pathname === "/likes") {

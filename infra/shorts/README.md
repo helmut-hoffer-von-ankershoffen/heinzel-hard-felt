@@ -13,11 +13,34 @@ together.
 | `GET /likes` | `{"version":1,"likes":{"<slug>/<n>":3}}`, cached 60 s |
 | `POST /likes/<slug>/<n>`, body `on` or `off` | `{"key":"<slug>/<n>","likes":N}`; never below 0 |
 | `POST /stats` | 204. Write only: **there is no public read of the statistics** |
+| `POST https://latent-heinzels.com/count`, body `{"key":"night/8","kind":"photo_taken"}` | 204. Write only, as above; anything not on the list below: 400 |
 
 The hearts of the band's New Year's Eve set use the same Worker and table, at `https://latent-heinzels.com/likes`:
 `night/<1-14>` is a place of the set, `night/<0-14>/<film>` a short film there (`night/8/1-defined`). That site's
 build publishes the list of its keys as `/night-keys.json`; nothing else can be counted there. Each site reads and
 counts only its own keys. Its privacy notice (repository latentheinzels, `privacy/`, section 7) says the same.
+
+### What happens in the set: `POST /count`
+
+One number per day (Berlin), night and kind in the table `counts`; no cookie, no identifier, no address, no browser name
+(`counts.mjs`, which holds the whole list). `night/1` to `night/14` are the places, `night/0` is the set as a whole.
+
+| Kind | Counted when |
+| --- | --- |
+| `photo_taken` | the print of a photograph lies there |
+| `photo_saved` | Save was pressed, or the picture was copied; once for a photograph |
+| `photo_shared` | the phone's own sheet said the photograph went out; closing the sheet is not a share |
+| `link_shared_<place>`, `link_copied_<place>` | the sheet said the link went out; the link was copied. The place is where the button stood: `night`, `essay`, `bet`, `short`, `movie`, `photo`; `night/0` has `set`, `essay`, `bet`, `short` |
+| `night_explored` | somebody stayed at a night of the page for five seconds; once in a visit |
+| `movie_started`, `movie_ended` | the movie runs; it came to the end. Once in a visit, both for the night at which it was started |
+
+The browser side is `count` in `night.js` of the set. Do Not Track, Global Privacy Control, an automated browser and a
+bot's user agent are not counted. The limiter is the one below. The owner reads it with `hm band stats`
+(heinzel-media), or:
+
+```sh
+cf d1 query eac05f5b-168a-441f-8d8e-7301c5268be2 --sql "SELECT key, kind, SUM(n) AS n FROM counts GROUP BY key, kind ORDER BY key, kind"
+```
 
 A POST needs `Origin: https://hard-felt.com` (or the old host), for the set `https://latent-heinzels.com`, else 403. 30 requests per 60 s per address and
 route (the address only feeds a hash for the limiter), else 429.
@@ -95,4 +118,5 @@ visit, and on withdrawal.
 From this directory: `npm test && npm ci && npx cf deploy`. Schema (repeatable):
 `npx cf d1 query eac05f5b-168a-441f-8d8e-7301c5268be2 --sql="$(cat schema.sql)"`.
 
-Read-only check: `curl -s https://hard-felt.com/likes` and `curl -s https://latent-heinzels.com/likes`
+Read-only check: `curl -s https://hard-felt.com/likes`, `curl -s https://latent-heinzels.com/likes`, and
+`curl -s -o /dev/null -w '%{http_code}' https://latent-heinzels.com/count` (405: it only takes a POST)

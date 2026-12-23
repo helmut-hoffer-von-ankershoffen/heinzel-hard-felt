@@ -7,21 +7,26 @@ import worker from "./likes.mjs";
 
 const FELT = "https://hard-felt.com";
 const BAND = "https://latent-heinzels.com";
-let env, allowed, files;
+let env, allowed, asked, files, rows, columns, days;
 
 beforeEach(() => {
 	const db = new DatabaseSync(":memory:");
-	db.exec(readFileSync(new URL("schema.sql", import.meta.url), "utf8").match(/CREATE TABLE IF NOT EXISTS likes [^;]*;/)[0]);
+	for (const [table] of readFileSync(new URL("schema.sql", import.meta.url), "utf8").matchAll(/CREATE TABLE IF NOT EXISTS (likes|counts) [^;]*;/g)) db.exec(table);
+	rows = () => db.prepare("SELECT key, kind, n FROM counts ORDER BY key, kind").all().map((row) => Object.values(row).join(" "));
+	columns = () => db.prepare("SELECT name FROM pragma_table_info('counts')").all().map((row) => row.name);
+	days = () => db.prepare("SELECT DISTINCT day FROM counts").all().map((row) => row.day);
 	const prepare = (query, params = []) => {
 		const bound = () => (params.length ? [Object.fromEntries(params.map((v, i) => [`?${i + 1}`, v]))] : []);
 		return {
 			bind: (...values) => prepare(query, values),
 			all: async () => ({ results: db.prepare(query).all(...bound()) }),
+			run: async () => db.prepare(query).run(...bound()),
 			first: async () => db.prepare(query).get(...bound()) ?? null,
 		};
 	};
 	allowed = true;
-	env = { DB: { prepare }, LIMIT: { limit: async () => ({ success: allowed }) } };
+	asked = [];
+	env = { DB: { prepare }, LIMIT: { limit: async ({ key }) => (asked.push(key), { success: allowed }) } };
 	files = {
 		[`${FELT}/shorts/keys.json`]: ["defined/1", "night/1"],
 		[`${FELT}/stats-keys.json`]: ["post/a"],
@@ -77,4 +82,50 @@ test("the limits against abuse hold for the set, too", async () => {
 	allowed = false;
 	assert.equal((await post(BAND, "night/1")).status, 429);
 	assert.deepEqual(await read(BAND), {});
+});
+
+const PHONE = { "User-Agent": "Mozilla/5.0 (iPhone)", "CF-Connecting-IP": "192.0.2.7" };
+const tell = (body, more = {}, site = BAND) =>
+	worker.fetch(new Request(`${site}/count`, { method: "POST", body: typeof body === "string" ? body : JSON.stringify(body), headers: { Origin: BAND, ...PHONE, ...more } }), env);
+
+test("what happens in the set counts up, by night and kind and day, and nothing else is kept", async () => {
+	const answer = await tell({ key: "night/8", kind: "photo_taken" });
+	assert.equal(answer.status, 204);
+	assert.equal(await answer.text(), "");
+	assert.equal(answer.headers.get("Set-Cookie"), null);
+	await tell({ key: "night/8", kind: "photo_taken" });
+	await tell({ key: "night/8", kind: "link_shared_essay" });
+	await tell({ key: "night/0", kind: "link_copied_set" });
+	assert.deepEqual(rows(), ["night/0 link_copied_set 1", "night/8 link_shared_essay 1", "night/8 photo_taken 2"]);
+	assert.deepEqual(columns(), ["day", "key", "kind", "n"]);
+	assert.deepEqual(days(), [new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date())]);
+	assert.equal(asked.length, 4);
+	assert.ok(asked.every((key) => /^[0-9a-f]{64}$/.test(key))); // the limiter sees a hash, never an address
+});
+
+test("only what is on the list", async () => {
+	for (const body of ["", "x", "null", "[]", '"night/8"', { key: "night/8" }, { key: "night/15", kind: "photo_taken" }, { key: "night/08", kind: "photo_taken" }, { key: "defined/1", kind: "photo_taken" },
+		{ key: "night/8", kind: "photo" }, { key: "night/8", kind: "constructor" }, { key: "constructor", kind: "photo_taken" }, { key: ["night/8"], kind: "photo_taken" }, { key: "night/0", kind: "photo_taken" }, { key: "night/8", kind: "link_shared_set" },
+		{ key: "night/8", kind: "photo_taken", who: "me" }, { key: "night/8", kind: "photo_taken" + "x".repeat(100) }]) {
+		assert.equal((await tell(body)).status, 400, JSON.stringify(body));
+	}
+	assert.deepEqual(rows(), []);
+});
+
+test("the counts have no public read, belong to the band's pages, and hold against a flood", async () => {
+	assert.equal((await worker.fetch(new Request(`${BAND}/count`, { headers: PHONE }), env)).status, 405);
+	assert.equal((await tell({ key: "night/8", kind: "photo_taken" }, { Origin: FELT })).status, 403);
+	assert.equal((await tell({ key: "night/8", kind: "photo_taken" }, {}, FELT)).status, 404);
+	allowed = false;
+	assert.equal((await tell({ key: "night/8", kind: "photo_taken" })).status, 429);
+	assert.deepEqual(rows(), []);
+	await post(FELT, "defined/1");
+	assert.deepEqual(await read(BAND), {});
+});
+
+test("who asks not to be counted is not, and neither are programs", async () => {
+	for (const more of [{ DNT: "1" }, { "Sec-GPC": "1" }, { "User-Agent": "Googlebot/2.1" }, { "User-Agent": "" }]) {
+		assert.equal((await tell({ key: "night/8", kind: "movie_started" }, more)).status, 204);
+	}
+	assert.deepEqual(rows(), []);
 });

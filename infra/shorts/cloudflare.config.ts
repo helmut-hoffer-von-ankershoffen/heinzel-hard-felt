@@ -1,4 +1,4 @@
-// Counts likes on Shorts and on the band's New Year's Eve set at /likes* and daily totals at /stats (write only), purges hourly, and sends the old /series/ addresses to /shorts/ (301). Deploy from this directory with
+// Counts likes on Shorts and on the band's New Year's Eve set at /likes* and daily totals at /stats and, for the set, at /count (write only), purges hourly, and sends the old /series/ addresses to /shorts/ (301). Deploy from this directory with
 // `npm ci && npx cf deploy`.
 import { bindings, defineConfig, triggers } from "cf/config";
 
@@ -20,6 +20,7 @@ export default defineConfig({
 			triggers.fetch({ pattern: "hard-felt.com/series*", zone: "hard-felt.com" }),
 			triggers.fetch({ pattern: "hard-felt.com/stats", zone: "hard-felt.com" }),
 			triggers.fetch({ pattern: "latent-heinzels.com/likes*", zone: "latent-heinzels.com" }),
+			triggers.fetch({ pattern: "latent-heinzels.com/count", zone: "latent-heinzels.com" }),
 			triggers.scheduled({ schedule: "17 * * * *" }),
 		],
 		observability: { enabled: true, logs: { enabled: true, invocationLogs: false } },
