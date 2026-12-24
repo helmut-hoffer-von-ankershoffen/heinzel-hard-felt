@@ -4,8 +4,8 @@ import { asksNotToCount, day, smallText } from "./stats.mjs";
 
 // A link counts with the place where its button stood.
 const links = (...places) => places.flatMap((place) => [`link_shared_${place}`, `link_copied_${place}`]);
-// "Follow us" was pressed: over the running movie for its night, at the end and on the front page for the whole set.
-const FOLLOW = ["follow_youtube", "follow_instagram"];
+// "Follow us" was pressed: in the movie and its menu for its night, after the credits for the whole set.
+const FOLLOW = ["follow_youtube", "follow_instagram", "follow_soundcloud", "follow_x"];
 const WHOLE = new Set(["nights_after_movie", ...FOLLOW, ...links("set", "essay", "bet", "short")]);
 const NIGHT = new Set([
 	"photo_taken", "photo_saved", "photo_shared",
