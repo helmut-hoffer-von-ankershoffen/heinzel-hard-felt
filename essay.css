@@ -27,6 +27,10 @@
 .es-sound { position: absolute; right: 10px; bottom: 10px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: rgb(12 6 5 / .72); color: #fff; font: 600 .85rem/1 var(--sans); cursor: pointer; }
 .post-body .es-film figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; margin: 6px 0 0; font: 600 .92rem/1.4 var(--sans); }
 .es-film figcaption a { display: inline-block; padding: 11px 0; }
+.es-film figcaption a.es-tube { flex: 1 0 100%; display: flex; align-items: center; justify-content: center; gap: 8px; box-sizing: border-box; min-height: 48px; margin: 6px 0 2px; padding: 4px 14px; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--paper); color: var(--ink); text-decoration: none; }
+.es-tube svg { flex: none; width: 20px; height: 20px; fill: currentColor; }
+.es-film figcaption a.es-tube:hover { background: var(--ink); color: var(--paper); }
+.es-tube:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 @media (min-width: 1100px) {
   .post-body figure.es-film { float: right; width: 17.5rem; margin: .4em calc(-1 * (var(--margin) + var(--gap))) 1.2em 1.8em; }
   .post .post-body:has(.es-film) .sidenote { display: none; }

@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import essay  # noqa: E402
 
 FOUR = {"en": "a", "de": "b", "fr": "c", "zh": "d"}
-WORDS = "track nth set play pause seek film sound_on sound_off whole_night whole_set youtube bets bets_note decides series all out coming".split()
+WORDS = "track nth set play pause seek film sound_on sound_off whole_night whole_set youtube youtube_track bets bets_note decides series all out coming".split()
 
 
 def entry(no: int, **over: object) -> dict:
@@ -27,6 +27,7 @@ def post(slug: str, day: str) -> SimpleNamespace:
 
 class Essays(unittest.TestCase):
     def setUp(self) -> None:
+        essay._TUBE = {"0": "https://www.youtube.com/playlist?list=L", "1": "https://www.youtube.com/watch?v=V&list=L", "8": "https://youtu.be/F?t=1547"}
         essay._RAW = {"opening": entry(0, teased=True), "one": entry(1), "eight": entry(8, teased=True, film="https://latent-heinzels.com/media/film-08-1a2b3c4d.mp4", film_seconds=69, film_shows="A yard.")}
         self.t = {f"es_{k}": f"{k} {{n}}" for k in WORDS}
         self.posts = [post("eight", "2026-12-28"), post("one", "2026-12-25"), post("opening", "2026-12-24"), post("article", "2026-12-23")]
@@ -108,6 +109,16 @@ class Essays(unittest.TestCase):
         self.assertNotIn("<video", essay.film("one", self.t, "en"))
         self.assertEqual(essay.bets("one", self.t, "zh").count("<li"), 2)
         self.assertIn(">example.org<", essay.bets("one", self.t, "zh"))
+
+    def test_one_button_to_youtube_and_nothing_loaded_from_there(self) -> None:
+        for slug, words, address in (("one", "youtube_track", "https://www.youtube.com/watch?v=V&amp;list=L"), ("opening", "youtube", "https://www.youtube.com/playlist?list=L")):
+            figure = essay.film(slug, self.t, "de")
+            self.assertEqual(figure.count("youtu"), 2)  # its address and its word
+            self.assertIn(f'<a class="es-tube" target="_blank" rel="noopener" href="{address}">', figure)
+            self.assertIn(f"</svg>{words} {{n}}</a>", figure)
+        essay._TUBE.pop("1")
+        with self.assertRaises(SystemExit):
+            essay.check({"opening", "one", "eight"})
 
     def test_an_article_stays_as_it_is(self) -> None:
         self.assertEqual([essay.player("article", self.t, "en"), essay.bets("article", self.t, "en"), essay.series_line("article", self.t, "en"), essay.head_tags("article", str)], [""] * 4)

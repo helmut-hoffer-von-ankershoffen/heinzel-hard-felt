@@ -4,8 +4,10 @@ An essay is a post like every other. What it has beside one stands in `data/essa
 
     {"no": 5, "online": "2026-12-24", "teased": false,
      "title": "Summit", "place": <4>, "audio": "https://latent-heinzels.com/media/...mp3", "seconds": 286,
-     "film": "https://latent-heinzels.com/media/...mp4", "film_seconds": 69, "film_shows": "...", or all three absent, "youtube": "https://..." or absent, "short": {"fr": "..."} or absent,
+     "film": "https://latent-heinzels.com/media/...mp4", "film_seconds": 69, "film_shows": "...", or all three absent, "short": {"fr": "..."} or absent,
      "bets": [{"bet": <4>, "odds": 75, "decides": "https://...", "silent": <4>}]}
+
+Where the button under each film leads on YouTube stands alone in `data/essays-youtube.json`, by the essay's number: to change one, change its line and build.
 
 <4> is a text in the four languages. Number 0 is the opening essay: its track is the whole set, its night the set's own page.
 
@@ -32,11 +34,13 @@ if TYPE_CHECKING:
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "essays.yaml"
+TUBE = ROOT / "data" / "essays-youtube.json"
 LANGS = ("en", "de", "fr", "zh")
 SET = "https://latent-heinzels.com"
 FOLDER = "stay-close-until-we-see-the-light"
 NIGHTS = 14
 _RAW: dict[str, dict] = json.loads(DATA.read_text(encoding="utf-8")) if DATA.is_file() else {}
+_TUBE: dict[str, str] = json.loads(TUBE.read_text(encoding="utf-8")) if TUBE.is_file() else {}
 
 
 def _stop(slug: str, problem: str) -> None:
@@ -54,7 +58,7 @@ def check(slugs: set[str]) -> None:
     for slug, e in _RAW.items():
         if slug not in slugs:
             _stop(slug, "no such post")
-        if unknown := set(e) - {"no", "online", "teased", "title", "place", "audio", "seconds", "film", "film_seconds", "film_shows", "youtube", "bets", "short"}:
+        if unknown := set(e) - {"no", "online", "teased", "title", "place", "audio", "seconds", "film", "film_seconds", "film_shows", "bets", "short"}:
             _stop(slug, f"unknown {', '.join(sorted(unknown))}")
         if e["no"] in numbers or not 0 <= e["no"] <= NIGHTS:
             _stop(slug, f"number {e['no']} is taken or no night of the set")
@@ -67,6 +71,11 @@ def check(slugs: set[str]) -> None:
             _four(slug, "silent", b["silent"], empty=True)
             if not 1 <= b["odds"] <= 99:
                 _stop(slug, "odds are percent, 1 to 99")
+    if set(_TUBE) != {str(n) for n in numbers}:
+        raise SystemExit("build failed: data/essays-youtube.json: one address for each essay, by its number")
+    for n, address in _TUBE.items():
+        if urlparse(address).scheme != "https" or urlparse(address).hostname not in {"www.youtube.com", "youtu.be"}:
+            raise SystemExit(f"build failed: data/essays-youtube.json: {n}: an https address on www.youtube.com or youtu.be")
 
 
 def today() -> date:
@@ -135,7 +144,7 @@ def player(slug: str, t: dict[str, str], lang: str) -> str:
 
 
 def film(slug: str, t: dict[str, str], lang: str) -> str:
-    """The short film of the night, upright, silent and in a loop until somebody taps for the sound; under it the way to the whole one."""
+    """The short film of the night, upright, silent and in a loop until somebody taps for the sound; under it the button to YouTube and the way to the whole night."""
     e = of(slug)
     if not e:
         return ""
@@ -149,10 +158,11 @@ def film(slug: str, t: dict[str, str], lang: str) -> str:
     else:
         size = 'width="546" height="700"' if n == 0 else 'width="720" height="1280"'  # the opening essay shows the set's own cover
         inner = f'<a href="{movie}"><img src="{still}" {size} loading="lazy" alt="{escape(t["es_film"])}"></a>'
-    tube = f' <a rel="noopener" href="{escape(e["youtube"])}">{escape(t["es_youtube"])}</a>' if e.get("youtube") else ""
+    # a plain link: nothing of YouTube is loaded before the tap
+    tube = f'''<a class="es-tube" target="_blank" rel="noopener" href="{escape(_TUBE[str(n)])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>{escape(t["es_youtube_track" if n else "es_youtube"])}</a>'''
     return f"""<figure class="es-film">
     <div class="es-frame{" es-still" if not e.get("film") else ""}">{inner}</div>
-    <figcaption><a href="{movie}">{escape(t["es_whole_set" if n == 0 else "es_whole_night"])}</a>{tube}</figcaption>
+    <figcaption>{tube}<a href="{movie}">{escape(t["es_whole_set" if n == 0 else "es_whole_night"])}</a></figcaption>
   </figure>"""
 
 
