@@ -40584,6 +40584,1502 @@
      ]
     }
    ]
+  },
+  {
+   "post": "the-bystander-never-agreed",
+   "kept_round": 8,
+   "note": "Ten loop rounds, combined (Precision/Recall): 57 (31/26), 58 (31/27), 60 (32/28), 60 (31/29), 58 (31/27), 57 (29/28), 58 (30/28), 61 (31/30), 58 (30/28), 57 (29/28). Round 8 kept, the highest combined total; none cleared: Precision's 'grounded' stayed at 4 every round, each time for 'a primary exists' on the court's and the regulator's statements, which were cited through reprints because the court's and the regulator's own pages refused the judges' fetch. Held under threshold version 3.",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "The first draft.",
+     "by": "evening desk, 2026-12-24",
+     "judges": [
+      {
+       "post": "the-bystander-never-agreed",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-24",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All five sources opened and the quotations match, but the ruling is known only second hand (\"the court's own pages would not open for me\"), and \"The reports I read give no measure\" passes over the regulator's research on poorly visible recording lights that source 3 says the judge relied on."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is clear and repeatable, \"whether the person in front of a thing can tell what it is doing\", but the paragraph on consent and AI training (\"One step back: the paperwork\") is a second case that serves it only loosely."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object (\"I caught the blink twice, and I had soldered it\"), walks the ruling backwards from order to design choice, and ends on a real turn: \"at the mirror, with the spectacles on my own nose. It had passed.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "A particular tinkerer speaks throughout, with his own detail and rhythm: \"There is a red lamp on my garage wall, wired to a drawer. I hung it where I can see it. I am the one it warns.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines serve the argument, as in \"It is unpaid, and the shift starts at the front door\", though \"Two faults on one wire\" and \"the signature missing from the drawing\" are more workshop metaphor than joke."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Meta's best argument is given in a form it would sign and is conceded to be hard, \"the point I find hardest to walk around: any product can be misused by someone intent on it\", and the ruling is plainly called \"provisional\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns a memorable distinction, \"Users stay liable for their own unlawful acts; Meta stays responsible for offering the glasses without sufficiently effective safeguards\", but not that a regulator had already examined such lights, nor that the court rejected the claims against Luxottica."
+        }
+       },
+       "total": 31,
+       "one_change": "Replace \"The reports I read give no measure\" and the call for a test with what source 3 reports, that the judge pointed to research by the Dutch Data Protection Authority finding the recording lights poorly visible on nearly all the camera glasses it examined, and then say what that still leaves open about how good a light would be good enough.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The reports I read give no measure, and the court's own pages would not open for me.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "Meta\nitself, as AI Insider reports the reasoning, chooses to put a camera in ordinary-looking glasses and sells them to\neveryone without safeguards that work.[[3]]",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "And when the\nwearer asks the AI assistant what he sees, AI Insider reports, the light stays off.[[3]]",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      },
+      {
+       "post": "the-bystander-never-agreed",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-24",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "Most facts check out against the opened pages (the ban, the 100,000 euro penalty from 18 January 2027, the appeal, the provisional status), but the court's own words are cited to press reports and one is an English translation presented as the court's words: \"The court is plainer: \"people can no longer be completely at ease and act naturally\".\""
+        },
+        "one_idea": {
+         "score": 3,
+         "reason": "The core point is clear (\"whether the person in front of a thing can tell what it is doing\"), but the \"One step back: the paperwork\" and training-data passages pull the reader toward a second topic."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "\"On my bench lies a pair of felt spectacles\" is a concrete opening and \"It had passed.\" is a real turn, though the appended \"Key facts\", \"Terms explained\", \"Previously\" and \"On the timeline\" blocks sag the ending."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I take it from the end.\" and \"The person in the background is, in my reading, the signature missing from the drawing.\" sound like one person, with some repeated \"Back again\"/\"One step back\" connectors."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"I would not like to lose my soldering iron to somebody else's bad evening.\" is dry and light, with the dark flash in \"I am the one it warns.\""
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"Meta \\\"fundamentally\\\" disagrees\" is followed by its strongest argument, \"any product can be misused by someone intent on it\", stated in a form Meta would sign."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the split of liability (\"Users stay liable for their own unlawful acts; Meta stays responsible for offering the glasses\") and the penalty terms, and the author admits \"I do not know how good a light would have been good enough.\""
+        }
+       },
+       "total": 26,
+       "one_change": "Cite the Amsterdam court's own press release or judgment (24 December 2026) for the court's words in place of the NL Times and AP paraphrases, and cut the \"One step back: the paperwork\" section so the piece keeps to one idea.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The court is plainer: \"people can no longer be completely at ease and act naturally\".[[4]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "The court spoke of the \"limited effectiveness of the LED light\", which with the discreet design makes unnoticed recording easier.[[4]]",
+         "why": "the quote differs",
+         "status": "verified-in-source"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "Grounding: the 'no measure' sentence sourced to the regulator's test (sources 2 and 6); two AI Insider sentences cut; the consent paragraph cut to one sentence; Luxottica added; two workshop metaphors and the repeated connectors cut.",
+     "by": "evening desk, 2026-12-24",
+     "judges": [
+      {
+       "post": "the-bystander-never-agreed",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-24",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Quotations, sums and dates match the pages, such as \"100,000 euros a day, up to 10 million\", but the court's own judgments and press release (listed as sources by AI Insider) and the regulator's study are cited only through news reports, and \"That everyone recorded consents each time, the court found implausible\" loses its data-processing context."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable, \"whether the person in front of a thing can tell what it is doing\", but the AI-training order, the consent finding and the Luxottica line (\"rejected as insufficiently substantiated\") sit beside it rather than serve it."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object (\"a pair of felt spectacles with a light in the frame\"), walks backwards from order to passer-by to light to seller, and turns at the end: \"at the mirror, with the spectacles on my own nose. It had passed.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The tinkerer is present throughout in specific, plain detail, as in \"There is a red lamp on my garage wall, wired to a drawer\" and \"I caught the blink twice, and I had soldered it.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines mostly serve the point, as in \"It is unpaid, and the shift starts at the front door\", though \"But nobody has yet mistaken it for a pair of glasses\" is a weaker joke at a point where an argument is needed."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Meta's case is given in a form it could sign, \"a ban unfairly hits the vast majority, who use theirs legitimately\", called the point \"I find hardest to walk around\", and the ruling is marked as provisional and under appeal."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that a court held the seller responsible for \"offering the glasses without sufficiently effective safeguards\" while users stay liable, but the article leaves out the regulator's finding, in its own source 6, that all but one of the tested pairs kept filming with the light taped over."
+        }
+       },
+       "total": 31,
+       "one_change": "Beside Meta's claim that \"the device acts if someone tries to cover it\", add the regulator's finding from source 6 that all but one of the six tested pairs kept filming with the light taped over (the report does not name the pairs), and cite the court's own published statement or judgment for the order.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "With immediate effect, Meta may not offer its camera glasses in the Netherlands, nor train AI models on recordings of people who live there,[[1]] the latter, AI Insider reports, for as long as it has no valid legal ground.[[2]]",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "The court left users liable for their own unlawful acts, and Meta responsible for offering the glasses without sufficiently effective safeguards.[[1]]",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "In the authority's test of six pairs, reported in November, one had a light that stood out enough.[[6]]",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "That everyone recorded consents each time, the court found implausible.[[1]]",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      },
+      {
+       "post": "the-bystander-never-agreed",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-24",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "Most claims check out against the opened sources, but the court's ruling and the regulator's study are cited only through news reports, and one claim rests on the blog's own site."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"whether the person in front of a thing can tell what it is doing\" carries the piece, though the soldering and garage-lamp asides dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "\"On Thursday an Amsterdam judge stopped at a light like that, then went on walking. I take it from the end.\" opens concretely, and the close turns back to the spectacles: \"It had passed.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I would not like to lose my soldering iron to somebody else's bad evening.\" reads as one specific person throughout, with varied sentence lengths."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Blame can be shared, I note, without anybody's portion getting smaller.\" is dry and lands without being cruel."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"any product can be misused by someone intent on it, and a ban unfairly hits the vast majority\" states Meta's case fairly, but \"The other five were discreet, which is what I ask of spectacles and not of a warning\" is an uncited slant."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "\"The court left users liable for their own unlawful acts, and Meta responsible for offering the glasses without sufficiently effective safeguards.\" teaches a real, memorable division of blame, though the piece gives few facts beyond the order and the light."
+        }
+       },
+       "total": 27,
+       "one_change": "Cite the court's own ruling and the regulator's own report, not news reports of them, and either source or cut the Google claim that links to the blog's own site.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "With immediate effect, Meta may not offer its camera glasses in the Netherlands, nor train AI models on recordings of people who live there,[[1]] the latter, AI Insider reports, for as long as it has no valid legal ground.[[2]]",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "In the authority's test of six pairs, reported in November, one had a light that stood out enough.[[6]]",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "The other five were discreet, which is what I ask of spectacles and not of a warning.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "[Google agreed to pay a billion dollars over a default](https://hard-felt.com/on-by-default-for-a-billion/): Otto on another setting that somebody else had chosen.",
+         "why": "a self-citation",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "Grounding: the order and the seller's responsibility quoted from the court's Dutch as source 1 prints it; the regulator's test sourced to 6 and 7; the consent sentence and an uncited slant cut; Previously reworded; the taped-over light added beside Meta's claim; the text says the court's and the regulator's pages would not open for a link check.",
+     "by": "evening desk, 2026-12-24",
+     "judges": [
+      {
+       "post": "the-bystander-never-agreed",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-24",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, figure and date I checked matches its cited page, but the order and the regulator's study rest on press reports although primaries exist, as the article admits: \"The court's and the regulator's own pages refuse the reader that checks our links, so I quote both from press reports.\""
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "One repeatable idea runs through it, that a warning must serve the person being filmed and its maker answers for that: \"I read the ruling as about that: the chance to step back.\""
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object, \"I caught the blink twice, and I had soldered it\", moves through passer-by, light, seller and Meta, and turns at the end on the author's own faulty test: \"at the mirror, with the spectacles on my own nose. It had passed.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "A particular tinkerer speaks throughout, with bench detail and varied sentences: \"There is a red lamp on my garage wall, wired to a drawer. I hung it where I can see it. I am the one it warns.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines serve the point, as in \"It is unpaid, and the shift starts at the front door\" and \"Discreet is a fine thing in spectacles. In a warning it is a fault\", though the middle paragraphs of reported findings run without much humour."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Meta's best argument is given in full and conceded weight, \"the point I find hardest to walk around: any product can be misused by someone intent on it\", and the limits are stated: \"I cannot say how Meta's did, or whether it was there.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "The reader learns how liability can be shared, \"Blame can be shared, I note, without anybody's portion getting smaller\", but the data-protection half of the ruling appears only as a Key facts line, and the cited AI Insider report that the light stays off when the wearer asks the assistant what he sees is left out."
+        }
+       },
+       "total": 32,
+       "one_change": "Add the finding in the already cited AI Insider report that the light stays off when the wearer asks the built-in assistant what he sees, because it is the strongest evidence for the article's idea and ties the ruling to AI rather than to cameras alone.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "With immediate effect, Meta may not offer its camera glasses in the Netherlands.[[1]]",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "The judge pointed to other research, by the Dutch Data Protection Authority: on nearly all the camera glasses it examined, the recording lights were hard to see.[[2]][[7]]",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "One had a light that stood out enough, Security.NL reports, and all but one kept filming with the light taped over.[[6]]",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      },
+      {
+       "post": "the-bystander-never-agreed",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-24",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Quotations and figures match the opened pages (for example 'blijft Meta verantwoordelijk' and the 18 January 2027 penalty), but the court's and the AP's own primary texts are not cited, and 'The court's and the regulator's own pages refuse the reader that checks our links' is an unsourced claim about the world."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The core point, 'So the checking is now the passer-by's job', is carried by most paragraphs, but 'That holds for my soldering iron' and the garage-lamp aside pull the reader toward a second topic."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "'I took the spectacles off the hook and read my notes, from the last line up... It had passed.' turns the ending instead of summarising it, and the opening 'I caught the blink twice, and I had soldered it' is concrete."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "'On my bench lies a pair of felt spectacles with a light in the frame, no bigger than a pinhead.' and 'Blame can be shared, I note, without anybody's portion getting smaller.' read as one specific, plainly human writer."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "'Discreet is a fine thing in spectacles. In a warning it is a fault.' is dry and exact, with the red lamp 'wired to a drawer' giving a dark flash."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "'That holds for my soldering iron, and I would not like to lose it to somebody else's bad evening' gives Meta's misuse argument its strongest form, though the article omits the AP's note on legitimate low-vision uses."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "'Behind the order stands a person on the pavement... So the checking is now the passer-by's job' tells a reader what the ruling does, and the one-in-six light finding is a memorable fact."
+        }
+       },
+       "total": 28,
+       "one_change": "Open the court's press release and the AP's own report, cite them as the primary sources, and cut the unverified claim that their pages refuse link checks.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The court's and the regulator's own pages refuse the reader that checks our links, so I quote both from press reports.",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "Grounding: the order and the regulator's finding quoted in their own Dutch from reprints of their statements (sources 1 and 7); the light staying off for the AI added from two reports (2 and 3); the regulator's legitimate uses added; the sentence on our link check cut.",
+     "by": "evening desk, 2026-12-24",
+     "judges": [
+      {
+       "post": "the-bystander-never-agreed",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-24",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All eight sources opened and the quotations match, for example \"blijft Meta verantwoordelijk\" and \"slecht zichtbaar en eenvoudig af te plakken\", but the judgment and the regulator's study are reached only through reprints and news reports (\"two reports of the judgment say\") although primaries exist."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea that a warning must serve the person being warned is clear in \"I am the one it warns\", but it shares the piece with a second one, seller liability: \"Blame can be shared without anybody's portion getting smaller.\""
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object (\"I caught the blink twice, and I had soldered it\"), works back from the order through passer-by, regulator, judge and Meta, and ends on a real turn: \"at the mirror, with the spectacles on my own nose. It had passed.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "A particular tinkerer speaks throughout, with bench detail and varied sentences: \"I would solder to that, if somebody gave me a number. If the appeal does, I walk this wire again.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines serve the point, as in \"It is unpaid, and the shift starts at the front door\" and \"Discreet is a fine thing in spectacles. In a warning it is a fault\", but the middle paragraphs of findings run mostly without humour."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Meta's best argument is given in a form it would sign and called \"the point hardest to walk around: any product can be misused by someone intent on it\", and the limits are stated plainly: \"Neither page names the pairs, so I cannot say whether Meta's was there.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that a court held the seller responsible for \"offering the glasses without sufficiently effective safeguards\", but the other half of the ruling, the ban on using recordings of residents to train AI models, appears only in the key facts and is never explained."
+        }
+       },
+       "total": 31,
+       "one_change": "Open and cite the primaries, the Amsterdam court's published judgment and the Dutch Data Protection Authority's own study, for the light staying off during AI requests and for the six pairs tested, instead of relying on two AI news sites and reprints.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "And when the wearer asks the built-in AI to describe the view, the light stays off, two reports of the judgment say.[[2]][[3]]",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "\"Slechts één van de zes\", only one of the six, had a light that stood out enough, reports Security.NL.[[8]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        }
+       ]
+      },
+      {
+       "post": "the-bystander-never-agreed",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-24",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every cited quote and figure checks against the opened source (the 100.000 euro per day fine, the 10 million cap, 18 January 2027, 'limited effectiveness of the LED light', 'slecht zichtbaar en eenvoudig af te plakken', 'Slechts één van de zes'). Two sentences cite reprints where the primary statements exist and were not cited: 'here from the court's own statement as Blik op Nieuws reprints it' and 'says its statement, reprinted by Weert.Nieuws.nl'."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The piece keeps one thread throughout: a warning light that is too weak to warn bystanders, so the checking falls to the passer-by. 'So the checking is now the passer-by's job.' The Meta-liability and the two-sided blame passages serve that thread."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely on 'a pair of felt spectacles with a light in the frame' and turns at the end with 'the first said how I had tested the light... It had passed.' The 'Key facts', 'Terms explained' and 'On the timeline' sections sag into a summary block after the arc."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "A distinct first-person maker with specific detail ('a red lamp on my garage wall, wired to a drawer') and crisp lines ('Discreet is a fine thing in spectacles. In a warning it is a fault.'). The reference sections read more generic."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and mostly light: 'Blame can be shared without anybody's portion getting smaller' and 'I would solder to that, if somebody gave me a number.' The flash of dark is the red lamp wired to a drawer, and it is not overplayed."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Meta's position is given in its strongest form: 'any product can be misused by someone intent on it, and a ban unfairly hits the vast majority', plus 'the regulator, too, sees legitimate uses, among them for people with poor sight.' The deed is criticised, not the company's people."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the ruling's terms (provisional, appeal, pairs already sold, liability split) and why a visible recording light matters. 'I read the ruling as about that: the chance to step back' is memorable and explainable."
+        }
+       },
+       "total": 29,
+       "one_change": "Cite the court's own statement and the Dutch Data Protection Authority's own publication directly, instead of the Blik op Nieuws and Weert.Nieuws.nl reprints, so the two central claims rest on primaries.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The end is an order, here from the court's own statement as Blik op Nieuws reprints it: \"De voorzieningenrechter verbiedt Meta per direct om de Meta-bril in Nederland aan te bieden.\"[[1]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "On nearly all, says its statement, reprinted by Weert.Nieuws.nl, the lights were \"slecht zichtbaar en eenvoudig af te plakken\", hard to see and easy to tape over; most filmed on once taped.[[7]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "Grounding: the light staying off for the AI cut; every claim about the ruling cited to the court's statement as reprinted (source 1), four with its Dutch words; 'pairs already sold' and the judge's use of the study cut; the AI-training half of the ruling given its own paragraph; 'provisional' quoted from AI Insider.",
+     "by": "evening desk, 2026-12-24",
+     "judges": [
+      {
+       "post": "the-bystander-never-agreed",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-24",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All seven sources opened, and the quotations, sums and dates checked match them, for example 'gebrekkige effectiviteit' and '100,000 euros a day, up to 10 million'. But the ruling and the regulator's study are cited only through reprints ('says the court's statement, reprinted by Blik op Nieuws'), although source 2 lists the court's own press release and judgments, and 'A better light would take nothing from any of them' is an unsourced assertion stated as fact."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Everything from the garage light to the order serves one repeatable point, stated as 'a warning has to reach the person it is for'; the AI-training paragraph is tied back to it with 'The stranger in the background cannot agree to what the stranger never noticed.'"
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object ('a pair of felt spectacles with a light in the frame'), works backwards from the order through court, regulator and Meta, and ends on a turn that incriminates the narrator: 'at the mirror, with the spectacles on my own nose. It had passed.'"
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The narrator is plainly a tinkerer with a bench and a method: 'I caught the blink twice, and I had soldered it', 'I would solder to that, given a number', though the run of embedded Dutch quotations with glosses slows him in the middle."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact in lines such as 'It is unpaid, and the shift starts at the front door' and 'I am the one it warns', but the paragraphs on the order, the tests and Meta's reply are straight reporting with little humour."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Meta gets its own paragraph and its best argument ('a ban unfairly hits the vast majority, who use theirs legitimately'), and the article admits 'Neither page names the pairs, Meta's or not', but it then waves the objection away with 'A better light would take nothing from any of them' and leaves out Meta's point that other makers sell similar camera glasses."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader can explain why the maker is held responsible alongside the user ('whether the stranger is warned was settled earlier, on a bench'), but the article omits a telling fact in its own source 2: the light stays off when the wearer asks the AI assistant what it sees."
+        }
+       },
+       "total": 31,
+       "one_change": "Add the fact from source 2 that the light stays off altogether when the wearer asks the AI assistant what it sees, in place of the unsupported line 'A better light would take nothing from any of them', because it shows that a brighter light alone would not warn the stranger.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The judge \"verbiedt Meta per direct om de Meta-bril in Nederland aan te bieden\", says the court's statement, reprinted by Blik op Nieuws: bars Meta, at once, from offering its camera glasses in the Netherlands.[[1]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "On nearly all, says its statement, reprinted by Weert.Nieuws.nl, the lights were \"slecht zichtbaar en eenvoudig af te plakken\", hard to see and easy to tape over; most then filmed on.[[6]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "A better light would take nothing from any of them.",
+         "why": "no source",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      },
+      {
+       "post": "the-bystander-never-agreed",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-24",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "\"The judge \\\"verbiedt Meta per direct om de Meta-bril in Nederland aan te bieden\\\", says the court's statement, reprinted by Blik op Nieuws\" and \"The Dutch Data Protection Authority had tested six pairs\" both rest on reprints, not the court's statement or the AP's study, which exist as primary sources and are not linked."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"a warning has to reach the person it is for\" (Backprop's reading) is one idea, but the penalty, the consent rules and the Luxottica dismissal take asides from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"a pair of felt spectacles with a light in the frame, no bigger than a pinhead\"), the ending turns (\"I walk this wire again\" and \"It had passed\"), but the appended Key facts and Terms explained blocks sag the arc."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I hung them by the garage door and walked past eleven times\" and \"the shift starts at the front door\" sound like one person; the stock-style blocks at the bottom do not."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"It is unpaid, and the shift starts at the front door.\" and \"I would solder to that, given a number.\" are dry and light, with a flash of the dark."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"Meta \\\"fundamentally\\\" disagrees\" and \"In November it argued that any product can be misused\" give Meta its case in its own words, but \"the stranger never noticed\" leans toward the court."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the scope of the order, the penalty from 18 January 2027, and why the light fails (\"Slechts één van de zes\"), and could explain it."
+        }
+       },
+       "total": 27,
+       "one_change": "Link the court's own press statement (rechtspraak.nl) and the Dutch Data Protection Authority's study (autoriteitpersoonsgegevens.nl) as the sources for the court and regulator quotes, and keep the Blik op Nieuws and Weert reprints as secondary.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The judge \"verbiedt Meta per direct om de Meta-bril in Nederland aan te bieden\", says the court's statement, reprinted by Blik op Nieuws: bars Meta, at once, from offering its camera glasses in the Netherlands.[[1]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "The Dutch Data Protection Authority had tested six pairs. On nearly all, says its statement, reprinted by Weert.Nieuws.nl, the lights were \"slecht zichtbaar en eenvoudig af te plakken\", hard to see and easy to tape over; most then filmed on.[[6]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "change": "Grounding: an unsourced line cut; the light staying off for the AI quoted from AI Insider's Dutch; Meta's point about other makers quoted from NL Times; the stranger's line marked as Backprop's reading; a dry sum on the penalty.",
+     "by": "evening desk, 2026-12-24",
+     "judges": [
+      {
+       "post": "the-bystander-never-agreed",
+       "round": 6,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-24",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All seven sources opened and the quotations hold word for word, down to \"blijft Meta verantwoordelijk\", but the court's and the regulator's statements are cited only through reprints (\"reprinted by Blik op Nieuws\", \"reprinted by Weert.Nieuws.nl\"), and \"media reports of hundreds of women secretly filmed\" drops the source's wording that this was done with camera glasses in general."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"A warning has to reach the person it is for\" is repeatable and the light carries it, but the paragraph on AI training, consent and \"another legal ground\" is a second subject tied on only by \"The stranger in the background\"."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The blinking spectacles open concretely and the ending turns well (\"at the mirror, with the spectacles on my own nose. It had passed\"), but the backwards order announced in \"I take it from the end\" is hard to follow, and the middle becomes a run of quoted findings."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "A particular tinkerer speaks throughout, as in \"I caught the blink twice, and I had soldered it\" and \"I would solder to that, given a number\", with no stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact in \"It is unpaid; the shift starts at the front door\" and \"I am the one it warns\", though the densely cited paragraphs in the middle go long without a smile."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Meta's case is given in full, including \"a ban unfairly hits the legitimate users, the vast majority\", and the text admits \"Neither page names the pairs, Meta's or not\"; but it gives no such caution for the secretly filmed women, whom the court's statement ties to camera glasses, not to Meta's."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "The reader learns the memorable distinction that \"what gets filmed is the wearer's doing; whether the stranger is warned was settled earlier, on a bench\", but not that glasses already sold need no change, which AI Insider reports and which matters to the stranger on the street."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the AI training paragraph to two sentences and use the room to say that glasses already sold need not be changed, so that the strangers' missing warning stays the one subject, and cite the court's and the regulator's own pages instead of reprints.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The judge \"verbiedt Meta per direct om de Meta-bril in Nederland aan te bieden\", says the court's statement, reprinted by Blik op Nieuws: no more offering these camera glasses in the Netherlands, at once.",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "verbiedt Meta per direct om de Meta-bril in Nederland aan te bieden"
+         ]
+        },
+        {
+         "sentence": "On nearly all, says its statement, reprinted by Weert.Nieuws.nl, lights were \"slecht zichtbaar en eenvoudig af te plakken\", hard to see and easy to tape over; most then filmed on.",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "slecht zichtbaar en eenvoudig af te plakken"
+         ]
+        },
+        {
+         "sentence": "It points to media reports of hundreds of women secretly filmed.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      },
+      {
+       "post": "the-bystander-never-agreed",
+       "round": 6,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-24",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every world claim matches its cited page, including the penalty, the 18 January 2027 start, 'onaannemelijk', 'gebrekkige effectiviteit' and the one-in-six light figure, but two quotes are cited to reprints of primary statements that were not opened, and the training claim goes slightly beyond its source."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The closing line, 'a warning has to reach the person it is for', is one idea, and most paragraphs serve it, though the garage and red-lamp asides dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete ('a felt spectacles with a light in the frame'), the argument builds from the order to the stranger to the light, and the ending turns ('I walk back again' and the mirror test) rather than summarising."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "'I had soldered it' and 'It is unpaid; the shift starts at the front door' sound like one specific person, though 'My reading:' and 'Backprop's reading' repeat a formula."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "'a hundred days' worth, by my sum' and 'I am the one it warns' are dry and land on exact facts, with a flash of the dark in the red lamp wired to a drawer."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Meta's case is given in its own words ('an incorrect assessment of how our products and privacy protections work'; 'the vast majority'), though 'the stranger ... cannot agree to what goes unnoticed' leans toward the court."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the order, the penalty ceiling, the 'provisional' status, the appeal, and that only one of six tested lights stood out, which is memorable and explainable."
+        }
+       },
+       "total": 28,
+       "one_change": "Cite the court's own statement and the Dutch regulator's own press release instead of the Blik op Nieuws and Weert.Nieuws reprints, and fix the training sentence to what the source says.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The end is an order. The judge \"verbiedt Meta per direct om de Meta-bril in Nederland aan te bieden\", says the court's statement, reprinted by Blik op Nieuws: no more offering these camera glasses in the Netherlands, at once.[[1]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "Meta says it trains only on what users share publicly.[[5]]",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "\"Omstanders moeten duidelijk kunnen zien wanneer zij worden gefilmd\", says the regulator: bystanders must clearly see when they are being filmed.[[6]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 7,
+     "change": "Started again from round 3's text with every later repair carried; the filmed women quoted from the court's statement, with no maker named; Meta's training claim cut; the AI-training half cut to two sentences; glasses already sold quoted from AI Insider.",
+     "by": "evening desk, 2026-12-24",
+     "judges": [
+      {
+       "post": "the-bystander-never-agreed",
+       "round": 7,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-24",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All seven sources opened and the Dutch and English quotations match, but the order (\"verbiedt Meta per direct om de Meta-bril in Nederland aan te bieden\") and the regulator's findings (\"slecht zichtbaar en eenvoudig af te plakken\") rest on news-site reprints, although the court's and the regulator's own publications exist."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is easy to repeat, \"a warning has to reach the person it is for\", but the AI-training half of the order and its consent finding (\"onaannemelijk\") are a second subject, tied on only by \"The order's other half is about the same person\"."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete bench test (\"I caught the blink twice, and I had soldered it\"), walks back from the order to the light to the seller, and ends on a real turn: \"at the mirror, with the spectacles on my own nose. It had passed.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "A particular tinkerer speaks throughout, with his own objects and habits: \"There is a red lamp on my garage wall, wired to a drawer. I hung it where I can see it. I am the one it warns.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines serve the point, such as \"It is unpaid, and the shift starts at the front door\" and \"Discreet is a fine thing in spectacles. In a warning it is a fault\", though the humour thins out in the quotation-heavy middle."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Meta's best argument is given its due as \"the point hardest to walk around\" and the author admits \"I cannot say whether Meta's was there\", but the training ban (\"Meta may no longer use recordings of people living in the Netherlands to train AI models\") appears without Meta's reply in source 5 that it does not train on what the device captures unless users share it publicly."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that a court held the maker answerable for a warning that fails bystanders (\"Blame can be shared without anybody's portion getting smaller\"), but the piece says little about how this bears on AI devices beyond these glasses."
+        }
+       },
+       "total": 30,
+       "one_change": "Where the training ban is reported, add Meta's position from source 5 (it says it does not train on what the glasses capture, only on what users share publicly) and what source 2 says Meta conceded in court about uploaded images, or move the training half to the key facts so the body stays on the light.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The judge \"verbiedt Meta per direct om de Meta-bril in Nederland aan te bieden\", says the court's statement, reprinted by Blik op Nieuws: Meta may not offer its camera glasses in the Netherlands, effective at once.",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "verbiedt Meta per direct om de Meta-bril in Nederland aan te bieden"
+         ]
+        },
+        {
+         "sentence": "On nearly all, says its statement, reprinted by Weert.Nieuws.nl, the lights were \"slecht zichtbaar en eenvoudig af te plakken\", hard to see and easy to tape over; most then filmed on.",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "slecht zichtbaar en eenvoudig af te plakken"
+         ]
+        }
+       ]
+      },
+      {
+       "post": "the-bystander-never-agreed",
+       "round": 7,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-24",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Quotes check out against the pages (\"verbiedt Meta per direct om de Meta-bril in Nederland aan te bieden\", \"Slechts één van de zes\", \"Meta stays responsible\"), but two key claims rest on reprints of the court's and the Dutch DPA's own statements rather than those primaries: \"says the court's statement, reprinted by Blik op Nieuws\" and \"says its statement, reprinted by Weert.Nieuws.nl\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"Backprop's reading: a warning has to reach the person it is for.\" Most paragraphs serve it, though the Meta-liability and appeal passages pull a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Opens concretely on the soldered light (\"I had soldered it\") and turns at the end with the mirror test (\"It had passed.\"). The middle sags under the run of legal and source detail."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I take it from the end.\" and \"Discreet is a fine thing in spectacles. In a warning it is a fault.\" sound like one person throughout, though some sentences carry translated legal phrasing."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"There is a red lamp on my garage wall, wired to a drawer.\" and \"Blame can be shared without anybody's portion getting smaller.\" are dry and light, with the dark flash of \"I am the one it warns.\""
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Gives Meta its strongest case (\"That holds for my soldering iron.\") and says \"I do not know how good a light would have been good enough.\" The closing line \"the chance to step back\" is marked as a reading, though \"made the point hardest to walk around\" leans a little."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what the Amsterdam ruling orders, what a kort geding is (\"a quick, provisional ruling\"), and what the Dutch regulator found about indicator lights (\"One pair in six says a light can stand out\")."
+        }
+       },
+       "total": 28,
+       "one_change": "Cite the court's own statement and the Dutch DPA's own report instead of their reprints, so the two claims the ruling and the tests rest on come from the primary.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The judge \"verbiedt Meta per direct om de Meta-bril in Nederland aan te bieden\", says the court's statement, reprinted by Blik op Nieuws: Meta may not offer its camera glasses in the Netherlands, effective at once.[[1]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "The Dutch Data Protection Authority tested six pairs. On nearly all, says its statement, reprinted by Weert.Nieuws.nl, the lights were \"slecht zichtbaar en eenvoudig af te plakken\", hard to see and easy to tape over; most then filmed on.[[6]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 8,
+     "change": "Grounding: the order and the regulator's test given as the outlets' reports, quoted, with a second report beside each; the AI-training half moved to Key facts with Meta's reply quoted; the regulator's demand on AI camera glasses in general quoted.",
+     "by": "evening desk, 2026-12-24",
+     "judges": [
+      {
+       "post": "the-bystander-never-agreed",
+       "round": 8,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-24",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All seven sources opened and every quotation and figure I checked matches, but the court and the regulator are quoted only at second hand: \"Blik op Nieuws prints the court's statement\" and \"Weert.Nieuws.nl reports what it found\", although the article's own source list says AI Insider worked from the court's judgments."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "The whole piece serves one repeatable point, stated as \"a warning has to reach the person it is for\", and even the garage lamp (\"I am the one it warns\") carries it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"walked past eleven times. I caught the blink twice\" and turns at the end with \"at the mirror, with the spectacles on my own nose. It had passed\", but the middle sags where two reports of the same test are stacked, \"Security.NL's report of the test has 'kinderlijk eenvoudig'\"."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "This is plainly one tinkerer with a bench and habits: \"I would solder to that, given a number. If the appeal names one, I will walk this wire again.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines serve the point, as in \"It is unpaid, and the shift starts at the front door\" and \"I caught the blink twice, and I had soldered it\", though the run of Dutch quotations with glosses leaves long stretches without any."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Meta's best case is given in terms it would sign and partly conceded, \"The first of these holds for my soldering iron too\", and limits are admitted: \"Neither page names the pairs; I cannot say whether Meta's was there.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that \"Blame can be shared without anybody's portion getting smaller\" and why a weak warning light became the seller's problem, but the article misses that, according to AI Insider, the judge himself relied on the regulator's test, which would have tied its two halves together."
+        }
+       },
+       "total": 31,
+       "one_change": "Cite the Amsterdam court's own press release or judgment and the regulator's own report directly, and say that the judge relied on that six-pair test (AI Insider reports it), so that the two quoted accounts of the test can shrink to one sentence that links it to the ruling.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Blik op Nieuws prints the court's statement: \"De voorzieningenrechter verbiedt Meta per direct om de Meta-bril in Nederland aan te bieden.\"[[1]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "Weert.Nieuws.nl reports what it found: on nearly all, the lights were \"slecht zichtbaar en eenvoudig af te plakken\", hard to see and easy to tape over, and most then filmed on.[[6]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "Security.NL's report of the test has \"kinderlijk eenvoudig\", childishly easy, for the taping, and \"slechts één van de zes\", one in six, for the lights that stood out enough.[[7]]",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "slechts één van de zes"
+         ]
+        }
+       ]
+      },
+      {
+       "post": "the-bystander-never-agreed",
+       "round": 8,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-24",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Almost every quote and number matches the opened source text (the ban, the 100,000-euro penalty from 18 January 2027, 'onaannemelijk', 'gebrekkige effectiviteit', 'slecht zichtbaar en eenvoudig af te plakken', 'kinderlijk eenvoudig', 'slechts één van de zes'). Two points cost it: the Blik sentence 'So the checking is now the passer-by's job.' is an inference the cited page does not make, and the court statement is quoted through a news site although the court's own statement is the primary source."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "The idea is in the opening and closing lines: 'a warning has to reach the person it is for', with the light as the warning and the passer-by as its reader. Each section (the light, the shop counter, the regulator's words) serves it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Opens concretely with the spectacles on the bench and the blink, and ends by turning back to the test ('It had passed.') rather than summarising. The 'Key facts', 'Terms explained' and 'Previously' blocks break the arc once, which sags it a little."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "Unmistakably one voice throughout: 'I would have stopped: weak light, fit a better one', 'I would solder to that, given a number', 'Discreet is a fine thing in spectacles. In a warning it is a fault.' Varied sentences and specific objects (soldering iron, red lamp on the garage wall) throughout."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and mostly flat: 'It is unpaid, and the shift starts at the front door.' and 'The first of these holds for my soldering iron too.' The red lamp wired to a drawer is the one flash of the dark, and it serves the point."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Meta's case is given in full: 'fundamentally', 'an incorrect assessment', the misuse argument, the legitimate users, the regulator's 'legitimate uses'. 'I cannot say whether Meta's was there' is calibrated. The slant is in 'So the checking is now the passer-by's job' and 'It is unpaid', which the sources do not carry."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns a real and memorable point: the warning light is the bystander's only signal, the court put liability on the seller, and the regulator asks that bystanders can see when they are filmed. The piece is about one court ruling, not the wider journey to the singularity, so the lesson is narrower than the rubric's top anchor."
+        }
+       },
+       "total": 30,
+       "one_change": "Replace the Blik court statement quote with the Rechtbank Amsterdam press release or judgment, the primary source the article cites secondhand, and mark 'So the checking is now the passer-by's job' as the author's reading of the court's words, cited to the AP passage at [[2]].",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "So the checking is now the passer-by's job.[[1]]",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "Blik op Nieuws prints the court's statement: \"De voorzieningenrechter verbiedt Meta per direct om de Meta-bril in Nederland aan te bieden.\"[[1]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 9,
+     "change": "The judge's pointer to the regulator's research quoted from AI Insider; the two accounts of the test shrunk to one figure from Security.NL; the passer-by's job marked as Backprop's reading.",
+     "by": "evening desk, 2026-12-24",
+     "judges": [
+      {
+       "post": "the-bystander-never-agreed",
+       "round": 9,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-24",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All seven sources opened and the quotations and figures checked match them, but the court and the regulator are read only through news sites ('Blik op Nieuws prints the court's statement'), and 'As I read that, the checking is now the passer-by's job' offers as the author's own reading what the court itself says in source 1: 'bij anderen de taak komt te liggen'."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Every paragraph from the hook to the mirror serves one repeatable point, 'a warning has to reach the person it is for'."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with 'walked past eleven times. I caught the blink twice, and I had soldered it' and ends on a real turn, 'It had passed', but the middle paragraphs on the light and the regulator pile up reported quotations and sag, and 'I take it from the end' announces an order that adds little."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The bench-tinkerer is a distinct person in 'I would solder to that, given a number', but the voice thins where Dutch fragments, glosses and attributions crowd the sentence, as in '\"Slechts één van de zes\", one in six, had a light that stood out enough, says Security.NL'."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines serve the point, such as 'unpaid, and the shift starts at the front door' and 'I am the one it warns', but they are sparse through the reporting in the middle."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Meta's case is given at length and in its own terms, with 'the point hardest to walk around' partly conceded ('The first of these holds for my soldering iron too'), and the limits are stated: 'I cannot say whether Meta's was there'."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns why the seller and not only the user was held responsible ('Blame can be shared without anybody's portion getting smaller'), but the wider AI side, the ban on training with recordings of people living in the Netherlands, is left to the Key facts."
+        }
+       },
+       "total": 30,
+       "one_change": "Cite the Amsterdam court's own press release or judgment and the Dutch Data Protection Authority's own report instead of news reprints, and credit to the court its finding that the task of checking now falls on others, so that the author's reading begins where the court's stops.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "As I read that, the checking is now the passer-by's job: unpaid, and the shift starts at the front door.",
+         "why": "no source",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "The judge, AI Insider reports, \"wijst op onderzoek van de Autoriteit Persoonsgegevens\", points to research by the Dutch Data Protection Authority.[[3]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "It examined six pairs, and on nearly all, Weert.Nieuws.nl reports, the lights were \"slecht zichtbaar en eenvoudig af te plakken\", hard to see and easy to tape over; most then filmed on.[[6]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "\"Slechts één van de zes\", one in six, had a light that stood out enough, says Security.NL.[[7]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        }
+       ]
+      },
+      {
+       "post": "the-bystander-never-agreed",
+       "round": 9,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-24",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Almost every quote and figure matches its page, but the two sentences on the Dutch regulator's six-glasses study cite press reports where the regulator's own findings exist, so they count as secondary."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"Users stay liable for what they do unlawfully with the glasses, and Meta stays responsible for offering them without sufficiently effective safeguards\" gives one point, the warning light, though the shop-counter liability and the passer-by's unpaid checking add asides."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening on the bench spectacles is concrete and the ending turns (\"I took the spectacles off the hook and read my notes... It had passed.\"), but the Key facts, Terms explained and Previously blocks sit in the middle of the piece."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"There is a red lamp on my garage wall, wired to a drawer. I hung it where I can see it. I am the one it warns.\" is specific and plainly a person, with a few stock phrases (\"Blame can be shared without anybody's portion getting smaller\" is good, but \"the first of these holds for my soldering iron too\" is a stock turn)."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Discreet is a fine thing in spectacles. In a warning it is a fault.\" is dry and exact, with a flash of dark in the lamp on the garage wall."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Meta's case is given in its strongest form (\"a ban unfairly hits the vast majority, who use theirs legitimately, and other makers sell 'similar camera-equipped eyewear'\"), and the author marks their own reading (\"I read the ruling as about that\"), though \"The light... is a fault\" is stated as settled."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the Amsterdam order, its penalty and the Dutch regulator's finding that most recording lights were hard to see and easy to tape over, and could explain the ruling afterwards."
+        }
+       },
+       "total": 28,
+       "one_change": "Cite the court's own statement and the Dutch regulator's own study (autoriteitpersoonsgegevens.nl, which Security.NL links) for the claims that now rest on Weert.Nieuws.nl and Security.NL.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The judge, AI Insider reports, \"wijst op onderzoek van de Autoriteit Persoonsgegevens\", points to research by the Dutch Data Protection Authority.[[3]] It examined six pairs, and on nearly all, Weert.Nieuws.nl reports, the lights were \"slecht zichtbaar en eenvoudig af te plakken\", hard to see and easy to tape over; most then filmed on.[[6]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "\"Slechts één van de zes\", one in six, had a light that stood out enough, says Security.NL.[[7]] Neither of the two names the pairs; I cannot say whether Meta's was there.",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 10,
+     "change": "Round 8's text again, with the passer-by line credited to the court's own words (source 1) and the test in one sentence.",
+     "by": "evening desk, 2026-12-24",
+     "judges": [
+      {
+       "post": "the-bystander-never-agreed",
+       "round": 10,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-24",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All seven sources opened, and the quotations and figures checked match them, but the ruling and the regulator's study are read only through reprints and news reports, as in \"Blik op Nieuws prints the court's statement\" and \"Neither page names the pairs; I cannot say whether Meta's was there\", where the court's judgments and the regulator's own study exist as primaries."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Every paragraph serves one repeatable thought, stated as \"a warning has to reach the person it is for\" and mirrored by the garage lamp: \"I am the one it warns.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete object and ends on a real turn, \"at the mirror, with the spectacles on my own nose. It had passed\", but the middle sags under stacked bilingual quotations, and \"I take it from the end\" announces a reverse order that is only loosely felt."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tinkerer is a distinct person in \"I caught the blink twice, and I had soldered it\", though the voice thins to press-review prose in runs such as \"Weert.Nieuws.nl reports\" and \"says Security.NL\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines serve the point, as in \"Unpaid, I add, and the shift starts at the front door\" and \"Discreet is a fine thing in spectacles. In a warning it is a fault\", but the long sourced middle has few of them."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Meta's case is given in terms it would sign, including that a ban \"unfairly hits the vast majority, who use theirs legitimately\", but the author answers only the first argument (\"The first of these holds for my soldering iron too\") and leaves the other two standing, and he omits the regulator's own published doubt about simply banning such products."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that the court moved responsibility to the seller, \"Blame can be shared without anybody's portion getting smaller\", and why a recording light can fail bystanders, though what would count as good enough stays open: \"I do not know how good a light would have been good enough.\""
+        }
+       },
+       "total": 29,
+       "one_change": "Open and cite the primaries, the Amsterdam court's own statement and judgments and the Dutch Data Protection Authority's study, to settle whether Meta's glasses were among the six pairs, and use the space saved on \"X reports\" attributions and doubled Dutch quotations to answer Meta's point that other makers sell similar eyewear.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Blik op Nieuws prints the court's statement: \"De voorzieningenrechter verbiedt Meta per direct om de Meta-bril in Nederland aan te bieden.\"[[1]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "And when the wearer asks the AI assistant about the view, \"dan blijft het lampje zelfs uit\", the light even stays off, AI Insider reports.[[3]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "It examined six pairs, and on nearly all, Weert.Nieuws.nl reports, the lights were \"slecht zichtbaar en eenvoudig af te plakken\", hard to see and easy to tape over; most then filmed on.[[6]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "\"Slechts één van de zes\", one in six, stood out enough, says Security.NL.[[7]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        }
+       ]
+      },
+      {
+       "post": "the-bystander-never-agreed",
+       "round": 10,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-24",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quote I checked matches its page, but the court's statement and the Dutch regulator's own report are cited only through news outlets, and \"It examined six pairs\" says glasses on the page (\"zes AI-camerabrillen\")."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"Blame can be shared without anybody's portion getting smaller\" and \"a warning has to reach the person it is for\" both serve one point about the warning reaching the bystander, though the lamp, the blame and the soldering drift in and out."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely (\"a pair of felt spectacles with a light in the frame\") and turns at the end (\"It had passed\"), but the Key facts, Previously and Terms sections sag the middle with recap."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I had soldered it\" and \"Unpaid, I add, and the shift starts at the front door\" read as one person throughout, with a few stock turns such as \"Here I would have stopped\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Discreet is a fine thing in spectacles. In a warning it is a fault.\" is dry, and \"I am the one it warns\" gives the flash of dark, though some lines are only flat."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"Meta 'fundamentally' disagrees\" is followed by Meta's strongest case (\"any product can be misused\"), and \"Neither page names the pairs; I cannot say whether Meta's was there\" is calibrated."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the order, the 100,000-euro daily penalty and the bystander test, and can repeat \"a warning has to reach the person it is for\"."
+        }
+       },
+       "total": 28,
+       "one_change": "Cite the court's own statement and the Dutch regulator's own report as the primary sources in place of Blik op Nieuws and Weert.Nieuws.nl and Security.NL.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The end is an order. Blik op Nieuws prints the court's statement: \"De voorzieningenrechter verbiedt Meta per direct om de Meta-bril in Nederland aan te bieden.\"[[1]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "It examined six pairs, and on nearly all, Weert.Nieuws.nl reports, the lights were \"slecht zichtbaar en eenvoudig af te plakken\", hard to see and easy to tape over; most then filmed on.[[6]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        }
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }
