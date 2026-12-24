@@ -27,7 +27,7 @@ def post(slug: str, day: str) -> SimpleNamespace:
 
 class Essays(unittest.TestCase):
     def setUp(self) -> None:
-        essay._RAW = {"opening": entry(0, teased=True), "one": entry(1), "eight": entry(8, teased=True, film="https://latent-heinzels.com/media/x.mp4")}
+        essay._RAW = {"opening": entry(0, teased=True), "one": entry(1), "eight": entry(8, teased=True, film="https://latent-heinzels.com/media/film-08-1a2b3c4d.mp4", film_seconds=69, film_shows="A yard.")}
         self.t = {f"es_{k}": f"{k} {{n}}" for k in WORDS}
         self.posts = [post("eight", "2026-12-28"), post("one", "2026-12-25"), post("opening", "2026-12-24"), post("article", "2026-12-23")]
         self.day("2026-12-24")
@@ -99,6 +99,10 @@ class Essays(unittest.TestCase):
         self.assertLess(body.index("<p>2</p>"), body.index("es-film"))
         self.assertLess(body.index("es-film"), body.index("<p>4</p>"))
         self.assertIn("/movie/8/", body)
+        self.assertIn("/images/essays/film-08.jpg?v=1a2b3c4d", body)
+        said = essay.film_ld(self.posts[0], self.t, "en", "https://hard-felt.com")[0]
+        self.assertEqual((said["@type"], said["duration"]), ("VideoObject", "PT69S"))
+        self.assertEqual(essay.film_ld(self.posts[3], self.t, "en", ""), [])
         self.assertNotIn(" src=", body.split("<noscript>")[0].split("<video")[1])  # nothing loads before it is seen
         self.assertIn("/movie/1/", essay.film("one", self.t, "en"))
         self.assertNotIn("<video", essay.film("one", self.t, "en"))

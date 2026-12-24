@@ -2218,7 +2218,7 @@ def post_page(ctx: Ctx, p: Post, posts: list[Post]) -> str:
         large=True,
         doc_title=f"{esc(short)} {SEP} {TITLE}" if (short := essay.short(p.slug, ctx.lang)) else "",
     )
-    head.jsonld = [post_ld(ctx, p, head), breadcrumbs(ctx, (v.title, rest))]
+    head.jsonld = [post_ld(ctx, p, head), breadcrumbs(ctx, (v.title, rest)), *essay.film_ld(p, ctx.t, ctx.lang, SITE)]
     return page(ctx, head, once(body))
 
 

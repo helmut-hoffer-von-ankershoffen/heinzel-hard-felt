@@ -4,7 +4,7 @@ An essay is a post like every other. What it has beside one stands in `data/essa
 
     {"no": 5, "online": "2026-12-24", "teased": false,
      "title": "Summit", "place": <4>, "audio": "https://latent-heinzels.com/media/...mp3", "seconds": 286,
-     "film": "https://latent-heinzels.com/media/...mp4" or absent, "youtube": "https://..." or absent, "short": {"fr": "..."} or absent,
+     "film": "https://latent-heinzels.com/media/...mp4", "film_seconds": 69, "film_shows": "...", or all three absent, "youtube": "https://..." or absent, "short": {"fr": "..."} or absent,
      "bets": [{"bet": <4>, "odds": 75, "decides": "https://...", "silent": <4>}]}
 
 <4> is a text in the four languages. Number 0 is the opening essay: its track is the whole set, its night the set's own page.
@@ -54,7 +54,7 @@ def check(slugs: set[str]) -> None:
     for slug, e in _RAW.items():
         if slug not in slugs:
             _stop(slug, "no such post")
-        if unknown := set(e) - {"no", "online", "teased", "title", "place", "audio", "seconds", "film", "youtube", "bets", "short"}:
+        if unknown := set(e) - {"no", "online", "teased", "title", "place", "audio", "seconds", "film", "film_seconds", "film_shows", "youtube", "bets", "short"}:
             _stop(slug, f"unknown {', '.join(sorted(unknown))}")
         if e["no"] in numbers or not 0 <= e["no"] <= NIGHTS:
             _stop(slug, f"number {e['no']} is taken or no night of the set")
@@ -141,9 +141,9 @@ def film(slug: str, t: dict[str, str], lang: str) -> str:
         return ""
     n = e["no"]
     movie = f"{home(lang)}movie/{n}/" if n else f"{home(lang)}movie/"
-    still = f"/images/essays/film-{n:02}.jpg"
+    still = picture_of(e)
     if e.get("film"):
-        inner = f"""<video class="es-video" muted loop playsinline preload="none" poster="{still}" width="1080" height="1920" data-src="{escape(e["film"])}" aria-label="{escape(t["es_film"])}"></video>
+        inner = f"""<video class="es-video" muted loop playsinline preload="none" poster="{still}" width="720" height="1280" data-src="{escape(e["film"])}" aria-label="{escape(t["es_film"])}: {escape(e["title"])}"></video>
       <button class="es-sound" type="button" aria-pressed="false" data-on="{escape(t["es_sound_off"])}" data-off="{escape(t["es_sound_on"])}" hidden>{escape(t["es_sound_on"])}</button>
       <noscript><video controls playsinline preload="none" poster="{still}" src="{escape(e["film"])}"></video></noscript>"""
     else:
@@ -154,6 +154,33 @@ def film(slug: str, t: dict[str, str], lang: str) -> str:
     <div class="es-frame{" es-still" if not e.get("film") else ""}">{inner}</div>
     <figcaption><a href="{movie}">{escape(t["es_whole_set" if n == 0 else "es_whole_night"])}</a>{tube}</figcaption>
   </figure>"""
+
+
+def picture_of(e: dict) -> str:
+    """The film's cover; its address changes with the film, so that nobody sees the picture of an older cut."""
+    cut = Path(e["film"]).stem.rpartition("-")[2] if e.get("film") else ""
+    return f"/images/essays/film-{e['no']:02}.jpg" + (f"?v={cut}" if cut else "")
+
+
+def film_ld(p: object, t: dict[str, str], lang: str, site: str) -> list[dict[str, object]]:
+    """The film as structured data for search engines; nothing for a post without one."""
+    e = of(p.slug)
+    if not e or not e.get("film"):
+        return []
+    return [
+        {
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            "name": f"{e['title']}, {e['place'][lang]}",
+            "description": f"{t['es_film']}: {e['title']}. {t['es_nth'].replace('{n}', str(e['no']))}.",
+            "thumbnailUrl": f"{site}{picture_of(e)}",
+            "uploadDate": f"{e['online']}T08:00:00+01:00",
+            "duration": f"PT{e['film_seconds']}S",
+            "contentUrl": e["film"],
+            "transcript": f"What the film shows: {e['film_shows']}",
+            "inLanguage": "en",
+        }
+    ]
 
 
 def with_film(body: str, slug: str, t: dict[str, str], lang: str) -> str:
