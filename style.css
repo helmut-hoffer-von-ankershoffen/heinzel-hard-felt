@@ -1275,13 +1275,13 @@ main > .tag-shop { max-width: 52rem; margin-left: auto; margin-right: auto; }
 .ep-toc button:not([data-state="idle"]) .pp .ic { color: var(--paper); }
 .ep-toc button:not([data-state="idle"]) .d { color: var(--ink); }
 
-/* Fixed to the foot, above the browser's own bars: --vv-lift (listen.js) is what the layout viewport reaches below
-   what the browser draws, 0 where the two agree. */
+/* Fixed to the foot, above the browser's own bars: --vv-lift (listen.js) is what Safari's layout viewport reaches below
+   what it draws, 0 where the two agree and in every other browser. */
 /* The felt bar at the foot: the page's own hem. On a phone it is always there (idle, it offers this page's audio
    or today's episode); on a wide screen it is a strip the width of the text, there whenever something is in the
    player (playing, or paused with its place kept), also beside the page's own tag. Above the consent banner
    while that is up. */
-.vv-gauge { position: fixed; left: 0; bottom: 0; width: 0; height: 0; visibility: hidden; pointer-events: none; }
+.vv-gauge { position: fixed; left: 0; top: 0; bottom: 0; width: 0; visibility: hidden; pointer-events: none; }
 .dock { position: fixed; z-index: 29; left: 0; right: 0; bottom: calc(var(--consent-room, 0px) + var(--vv-lift, 0px)); color: var(--band-ink); background: url(/fibre.svg) 0 0 / 240px 240px, var(--band); box-shadow: 0 -6px 16px color-mix(in srgb, #000 22%, transparent); padding: 0 max(12px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(14px, env(safe-area-inset-left, 0px)); -webkit-touch-callout: none; }
 .dock[hidden] { display: none; }
 html.asking .dock { padding-bottom: 4px; }

@@ -136,21 +136,31 @@
     if (node.textContent !== value) node.textContent = value;
   }
   // ----- above the browser's own bars -----
-  // What is fixed to the foot is laid out against the layout viewport. A phone's browser can draw less than that
-  // (Safari on iOS 26 cuts fixed content off at its bottom toolbar when the two disagree), and then the bar's
-  // controls are out of sight. The visual viewport says what is drawn: whatever the layout viewport reaches below
-  // it is handed to the stylesheet as --vv-lift, which raises the bar, the full player and the consent banner.
+  // What is fixed to the foot stands there by the stylesheet alone (bottom: 0). Safari itself can draw less than it
+  // lays out (iOS 26 cut fixed content off at its bottom toolbar when its two viewports disagreed), and then the bar's
+  // controls are out of sight: there whatever the layout viewport reaches below the visual one is handed to the
+  // stylesheet as --vv-lift, which raises the bar, the full player and the consent banner.
+  // Only there. Chrome and every other browser on an iPhone keep fixed content above their own toolbars, but lay the
+  // page out under them for a moment while it opens and correct that without an event: a lift taken in that moment
+  // stayed, and the bars hung a hand's breadth too high until the first scroll (the owner's iPhone, 24 December 2026).
+  // For the same reason a gap in Safari counts only once it has held, and is looked at again as long as it is there.
   // Nothing while zoomed in (the visual viewport is then a part of the page) or while a keyboard is up.
   var gauge = document.body.appendChild(el("i", "vv-gauge"));
-  var lifting = 0;
+  var safari = /\bVersion\/[\d.]+.* Safari\//.test(navigator.userAgent); // the others name themselves (CriOS, FxiOS) or nothing
+  var HELD = 200; // milliseconds
+  var lifting = 0, last = 0, since = 0, again = 0;
   function lift() {
     lifting = 0;
     var view = window.visualViewport, gap = 0;
-    if (view && Math.abs(view.scale - 1) < 0.01) {
+    if (safari && view && Math.abs(view.scale - 1) < 0.01) {
       gap = Math.round(gauge.getBoundingClientRect().bottom - (view.offsetTop + view.height));
       if (gap < 2 || gap > 160) gap = 0;
     }
-    set(root, "--vv-lift", gap + "px");
+    var now = Date.now();
+    if (gap !== last) { last = gap; since = now; }
+    if (!gap || now - since >= HELD) set(root, "--vv-lift", gap + "px");
+    window.clearTimeout(again);
+    if (gap) again = window.setTimeout(relift, 250);
   }
   function relift() {
     if (!lifting) lifting = window.requestAnimationFrame ? window.requestAnimationFrame(lift) : window.setTimeout(lift, 50);
@@ -159,6 +169,7 @@
     window.visualViewport.addEventListener("resize", relift);
     window.visualViewport.addEventListener("scroll", relift);
   }
+  if (safari && window.ResizeObserver) new ResizeObserver(relift).observe(gauge); // the layout viewport changes without an event, too
   window.addEventListener("resize", relift);
   window.addEventListener("orientationchange", relift);
   window.addEventListener("pageshow", relift);

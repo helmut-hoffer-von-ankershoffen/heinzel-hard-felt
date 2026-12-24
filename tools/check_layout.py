@@ -53,7 +53,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from playwright.sync_api import Error as PlaywrightError
-from playwright.sync_api import ConsoleMessage, Page, Playwright, sync_playwright
+from playwright.sync_api import Browser, ConsoleMessage, Page, Playwright, sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -1036,7 +1036,7 @@ FOOT = """() => {
 # browser does when it draws less than it lays out (window.__short pixels less), zoomed (__scale) or not.
 SHORT_VIEW = """(() => {
   const real = window.visualViewport, fake = new EventTarget();
-  window.__short = 0; window.__scale = 1;
+  window.__short = window.__atStart || 0; window.__scale = 1;
   for (const name of ['offsetLeft', 'offsetTop', 'pageLeft', 'pageTop', 'width']) Object.defineProperty(fake, name, {get: () => real[name]});
   Object.defineProperty(fake, 'height', {get: () => real.height - window.__short});
   Object.defineProperty(fake, 'scale', {get: () => window.__scale});
@@ -1058,7 +1058,7 @@ def listen_foot(pw: Playwright, base: str, say: Callable[[str], None], only: str
         if only not in (None, engine):
             continue
         browser = getattr(pw, engine).launch()
-        for short in (False, True):
+        for short in (False, True) if engine == "webkit" else (False,):  # only Safari is ever lifted (listen.js)
             where = f"foot {engine} {device}{', a short visual viewport' if short else ''}"
             ctx = browser.new_context(**pw.devices[device])
             if short:
@@ -1104,7 +1104,48 @@ def listen_foot(pw: Playwright, base: str, say: Callable[[str], None], only: str
             except PlaywrightError as error:
                 say(f"{where}: stuck at {stuck(error)}: {str(error).splitlines()[0][:200]}")
             ctx.close()
+        if engine == "webkit":
+            foot_while_opening(browser, pw.devices[device], base, say)
         browser.close()
+
+
+CHROME_IOS = "Mozilla/5.0 (iPhone; CPU iPhone OS 27_2 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) CriOS/143.0.7499.92 Mobile/15E148 Safari/604.1"
+# Every value --vv-lift takes from the first moment on.
+LIFTS = """(() => {
+  window.__lifts = [];
+  const note = () => { const v = document.documentElement.style.getPropertyValue('--vv-lift').trim(); if (v && v !== window.__lifts.at(-1)) window.__lifts.push(v); };
+  new MutationObserver(note).observe(document, {attributes: true, subtree: true, attributeFilter: ['style']});
+})()"""
+SETTLES = "document.addEventListener('DOMContentLoaded', () => setTimeout(() => { window.__short = 0; }, 100))"
+
+
+def foot_while_opening(browser: Browser, device: dict, base: str, say: Callable[[str], None]) -> None:
+    """The bars stand at the foot from the first picture on (the owner's iPhone, Chrome, 24 December 2026).
+
+    An iPhone's browser lays the page out 130 px below what it draws while the page opens, and corrects that without an
+    event. Chrome: never a lift. Safari: a gap that goes by itself is none; one that stays raises the bars, and when it
+    goes without an event they come down again."""
+    for name, agent in (("Chrome on an iPhone", CHROME_IOS), ("Safari", device["user_agent"])):
+        ctx = browser.new_context(**(device | {"user_agent": agent}))
+        ctx.add_init_script("window.__atStart = 130;" + SHORT_VIEW + ";" + LIFTS + ";" + SETTLES)
+        page = ctx.new_page()
+        page.set_default_timeout(15000)
+        try:
+            page.goto(base + "/", wait_until="domcontentloaded")
+            page.wait_for_selector(".dock:not([hidden])")
+            page.wait_for_timeout(900)
+            if (seen := page.evaluate("window.__lifts")) != ["0px"]:
+                say(f"foot {name}, opening: the bars were lifted: {seen}")
+            page.evaluate("window.__view(37)")
+            page.wait_for_timeout(700)
+            want = "37px" if name == "Safari" else "0px"
+            if (now := page.evaluate(LIFT)) != want:
+                say(f"foot {name}, a gap that stays: lifted by {now}, not {want}")
+            page.evaluate("window.__short = 0")
+            page.wait_for_function(f"() => ({LIFT})() === '0px'")
+        except PlaywrightError as error:
+            say(f"foot {name}, opening: stuck at {stuck(error)}: {str(error).splitlines()[0][:200]}")
+        ctx.close()
 
 
 CC_LISTEN = {"": "Listen", "/de": "Anhören", "/fr": "Écouter", "/zh": "收听"}
