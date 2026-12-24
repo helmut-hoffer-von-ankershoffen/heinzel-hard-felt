@@ -280,6 +280,7 @@ class Broken(unittest.TestCase):
         norm = cl.Urls(set()).norm
         self.assertEqual(norm("https://latent-heinzels.com/stay-close-until-we-see-the-light/8/", "en"), norm("https://latent-heinzels.com/de/stay-close-until-we-see-the-light/8/", "de"))
         self.assertNotEqual(norm("https://latent-heinzels.com/stay-close-until-we-see-the-light/8/", "en"), norm("https://latent-heinzels.com/stay-close-until-we-see-the-light/8/", "de"))
+        self.assertEqual(norm("https://latent-heinzels.com/stay-close-until-we-see-the-light/movie/8/", "en"), norm("https://latent-heinzels.com/zh/stay-close-until-we-see-the-light/movie/8/", "zh"))
 
     def test_german_date_became_a_list(self) -> None:
         """A German date at the start of a paragraph ("5. Dezember ...") rendered as an ordered list."""

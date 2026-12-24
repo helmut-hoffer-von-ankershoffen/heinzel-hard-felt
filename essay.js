@@ -1,0 +1,65 @@
+// An essay's track and its short film. One sound at a time on a page: whatever starts stops the other.
+(function () {
+  "use strict";
+  var box = document.querySelector(".es-track"), clip = document.querySelector(".es-video");
+  var audio = box && box.querySelector("audio");
+  var clock = function (s) { s = Math.floor(s); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
+
+  if (box) {
+    var button = box.querySelector(".es-button"), line = box.querySelector(".es-line"), now = box.querySelector(".es-now"), dragging = false;
+    var show = function () {
+      var on = !audio.paused && !audio.ended;
+      button.setAttribute("aria-pressed", String(on));
+      button.setAttribute("aria-label", on ? button.dataset.pause : button.dataset.play);
+      box.classList.toggle("begun", on || audio.currentTime > 0);
+      if (!dragging) line.value = String(Math.floor(audio.currentTime));
+      now.textContent = clock(dragging ? Number(line.value) : audio.currentTime);
+      line.style.setProperty("--p", (Number(line.value) / Number(line.max)) * 100 + "%");
+      line.setAttribute("aria-valuetext", now.textContent);
+    };
+    button.hidden = false;
+    line.hidden = false;
+    button.addEventListener("click", function () { if (audio.paused) audio.play().catch(show); else audio.pause(); });
+    line.addEventListener("input", function () { dragging = true; show(); });
+    line.addEventListener("change", function () { dragging = false; audio.currentTime = Number(line.value); show(); });
+    ["play", "pause", "timeupdate", "ended", "seeked"].forEach(function (n) { audio.addEventListener(n, show); });
+    show();
+  }
+
+  document.addEventListener("play", function (event) {
+    var other = event.target;
+    document.querySelectorAll("audio, video").forEach(function (m) {
+      if (m === other || m.muted || other.muted) return;
+      if (m === clip) hush(true); else m.pause();
+    });
+  }, true);
+
+  if (!clip) return;
+  var sound = document.querySelector(".es-sound");
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
+  function hush(quiet) {
+    clip.muted = quiet;
+    sound.setAttribute("aria-pressed", String(!quiet));
+    sound.textContent = quiet ? sound.dataset.off : sound.dataset.on;
+  }
+  function run() {
+    if (!clip.src) clip.src = clip.dataset.src;
+    return clip.play();
+  }
+  // A tap turns the sound on or off, and starts a film that has not run by itself.
+  function tap() {
+    var quiet = !clip.muted && !clip.paused;
+    hush(quiet);
+    if (!quiet && audio && !audio.paused) audio.pause();
+    if (clip.paused) run().catch(function () {});
+  }
+  sound.hidden = false;
+  sound.addEventListener("click", tap);
+  clip.addEventListener("click", tap);
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (seen) {
+      if (!seen[seen.length - 1].isIntersecting) clip.pause();
+      else if (!still) run().catch(function () {});
+    }, { threshold: 0.35 }).observe(clip);
+  }
+})();

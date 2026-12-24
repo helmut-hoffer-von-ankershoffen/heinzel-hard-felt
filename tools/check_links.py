@@ -51,6 +51,7 @@ def listen_problems(page: str, *, front: bool) -> list[str]:
     for gone in ("listen-box", "ringbtn", "otto-cap", "otto-by", "updated-line"):
         if re.search(rf'class="[^"]*\b{gone}\b', page):
             problems.append(f"{gone} is gone from the site: the tag is the one trigger and the top bar says when")
+    page = re.sub(r'<section class="es-track".*?</section>', "", page, flags=re.DOTALL)  # an essay's own track (essay.py)
     players = AUDIO.findall(page)
     if 'class="dock"' not in page and not players:
         return problems

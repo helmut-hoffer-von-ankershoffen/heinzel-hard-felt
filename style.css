@@ -2429,3 +2429,7 @@ details.score-detail[open] { padding-bottom: 1.4em; }
   .masthead-inner:not(.masthead-shop):not(.masthead-compact) .mast { grid-template-columns: minmax(0, 1fr); padding: 12px 0 8px; }
   .masthead-inner:not(.masthead-shop):not(.masthead-compact) :is(.cover, .experiment, .doom-teaser) { display: none; }
 }
+
+/* /essays/: the series, out and to come, each with its one line. */
+.es-cards .es-one { margin: 6px 0 0; font-size: .92rem; line-height: 1.45; color: var(--muted); }
+.es-band { max-width: var(--stage); margin: 0 auto 44px; }

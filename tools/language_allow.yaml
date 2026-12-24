@@ -9,6 +9,11 @@
    "page": "shorts/.*",
    "line": "(p|p\\.series-line|p\\.series-caption) .*\\{(100000|10|80 8000|8000|10000 18 8|18 800|2027 50000|2027 5|2026 320 504 M10|2026 32 504 M10|925000|925|15 1945 M9|150 1945 M9)\\}",
    "reason": "Chinese counts in ten thousands and says a discount by what is left to pay: 10万 is 100,000, 打两折 is 80 percent off"
+  },
+  {
+   "page": "essays/.*",
+   "line": "p\\.es-one .*",
+   "reason": "an essay's one line is its abstract in the reader's language: it may name the year once more, and Chinese writes 50,000 as 5万"
   }
  ],
  "about": "What may differ between the English, German, French and Chinese versions of a page, for tools/check_languages.py. JSON, which is valid YAML. Every entry needs a reason; an entry that matches nothing fails the check, so remove what is no longer needed. The navigation that stays at the top and the language switch cannot be allowed here.",

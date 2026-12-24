@@ -40,6 +40,19 @@ required for editions after 13 December 2026) carry one to three of the same tag
 then its Exponential entries and its p(doom) headlines, each newest first, then the shop's products whose `tags`
 (in `data/shop.json`) hold it, while the shop is open; `/tags/` counts all four.
 
+## The essays of "The year ahead"
+
+An essay is a post like every other; `hm articles essays write` (the private repository) makes it from the one original that
+the band's site uses too. What it has beside it stands in `data/essays.yaml` (JSON; the form is at the head of `essay.py`): its
+number, its track, its short film, its bets. `essay.css` and `essay.js` are loaded by essays only. The film loads when it is on the
+screen, the track after a press; the privacy notice says so.
+
+All fifteen are public since 24 December 2026, in the sitemap and on `/essays/`. The date of a post is its planned day: before it
+(Berlin time) the essay is on no list, not in the feeds and not on the front page, except the three `teased`. The first build of a day
+brings its essays in; until then `essay-due.js` does it on the front page and on `/essays/`. `HARD_FELT_TODAY=2026-12-28 python
+build.py` builds a day to come (never commit that). In the structured data `datePublished` is `online`, the true day.
+`python3 -m unittest tools/test_essay.py` proves all of it.
+
 ## The timeline
 
 `/timeline/` is the field month by month since June 2025, built from `data/timeline.yaml` (JSON, which is valid

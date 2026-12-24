@@ -41,6 +41,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import essay  # noqa: E402  (the site's own module, beside build.py)
+
 ROOT = Path(__file__).resolve().parent.parent
 ALLOW = Path(__file__).resolve().parent / "language_allow.yaml"
 SITE = "https://hard-felt.com"
@@ -63,7 +66,7 @@ POST_ENGLISH = ("events", "author_slug")  # read from the English post only  # f
 LONG_WORDS, LONG_CHARS = 4, 25  # from here on a text that equals the English is taken for untranslated
 VOID = frozenset(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"])
 URL_ATTRS = frozenset({"href", "src", "action", "poster", "data-src", "data-href", "data-url"})
-PRESENCE = frozenset({"title", "placeholder", "aria-label", "aria-description", "aria-roledescription", "label", "data-none", "data-one", "data-many"})
+PRESENCE = frozenset({"title", "placeholder", "aria-label", "aria-description", "aria-roledescription", "label", "data-none", "data-one", "data-many", "data-play", "data-pause", "data-on", "data-off"})
 MAX_VALUE = 80
 EN = ["January", "February", "March", "April", "May", "June"]
 EN += ["July", "August", "September", "October", "November", "December"]
@@ -344,6 +347,17 @@ def quotes_left(english: str, text: str) -> tuple[int, int]:
     return sum(q in flat for q in quotes), len(quotes)
 
 
+def in_thousands(text: str) -> str:
+    """Chinese counts in ten thousands: 50万 is 500000, 1.6万 is 16000, 3万8000 is 38000, 2亿 is 200000000."""
+
+    def full(m: re.Match[str]) -> str:
+        whole = round(float(m[1].replace(",", "")) * {"万": 10_000, "亿": 100_000_000}[m[2]])
+        said = whole + int(m[3] or 0)
+        return f"{said} / {said / 1_000_000:g}" if said >= 1_000_000 else str(said)  # the English says "320 million"
+
+    return re.sub(r"(\d[\d,]*(?:\.\d+)?)\s?([万亿])(?:(\d{1,4})(?!\d))?", full, text)
+
+
 def numbers_lost(english: str, text: str) -> list[tuple[str, list[str]]]:
     """The sections in which a translation lacks numbers of the English: a later change that never reached it.
 
@@ -353,7 +367,7 @@ def numbers_lost(english: str, text: str) -> list[tuple[str, list[str]]]:
     out = []
     pairs = zip(re.split(r"^## ", running(english), flags=re.M), re.split(r"^## ", running(text), flags=re.M), strict=True)
     for mine, theirs in pairs:
-        lost = Counter(n for n in numbers(mine) if n[0] != "M") - Counter(numbers(theirs))
+        lost = Counter(n for n in numbers(mine) if n[0] != "M") - Counter(numbers(in_thousands(theirs)))
         if lost.total() >= NUMBERS_LOST:
             out.append((theirs.partition("\n")[0].strip() or "the text", sorted(lost.elements())))
     return out
@@ -445,7 +459,7 @@ SHORTS_MEDIA = re.compile(
     r"(?:-[0-9a-f]{8})?-[0-9a-f]{8}(\.[a-z0-9]+)"
 )
 # A Short of the band's DJ set links its place there, in the page's own language.
-SET_PLACE = re.compile(r"https://latent-heinzels\.com(?:/(de|fr|zh))?/stay-close-until-we-see-the-light/(\d+)/")
+SET_PLACE = re.compile(r"https://latent-heinzels\.com(?:/(de|fr|zh))?/stay-close-until-we-see-the-light/((?:movie/)?(?:\d+/)?)")
 SHARED = ("/shorts/accents.css", "/shorts/keys.json")  # one file for all languages
 
 
@@ -923,6 +937,8 @@ def check_feeds(root: Path, problems: Problems) -> None:  # noqa: C901
     """Every post is published in every language: its page and its feed entry, with the same dates and tags."""
     slugs = [p.name[11:-3] for p in sorted((root / "posts").glob("*.md"))]
     entries = {}
+    days = {p.stem[11:]: p.stem[:10] for p in (root / "posts").glob("*.md")}
+    to_come = {s for s in slugs if essay.of(s) and days.get(s, "") > essay.today().isoformat()}  # public, on no list before its day
     for lang in LANGS:
         pre = "" if lang == "en" else f"{lang}/"
         feed = root / f"{pre}feed.xml"
@@ -944,7 +960,10 @@ def check_feeds(root: Path, problems: Problems) -> None:  # noqa: C901
         for slug in slugs:
             if not (root / f"{pre}{slug}/index.html").exists():
                 problems.add(f"{pre}{slug}/index.html", "unpublished", f"the post {slug} has no {lang} page")
-            if f"/{slug}/" not in [e[0] for e in entries[lang]]:
+            listed = f"/{slug}/" in [e[0] for e in entries[lang]]
+            if slug in to_come and listed:
+                problems.add(f"{pre}feed.xml", "unpublished", f"the essay {slug} is in the {lang} feed before its day")
+            if slug not in to_come and not listed:
                 problems.add(f"{pre}feed.xml", "unpublished", f"the post {slug} is not in the {lang} feed")
     for lang in OTHERS:
         if lang in entries and "en" in entries and [e[:3] for e in entries[lang]] != [e[:3] for e in entries["en"]]:

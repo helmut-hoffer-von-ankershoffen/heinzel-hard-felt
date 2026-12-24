@@ -313,7 +313,10 @@ def order_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:
             url = f"{lang}/{post}/"
             page.goto(base + url, wait_until="domcontentloaded")
             tops = page.evaluate(script, list(ORDER))
-            missing = [s for s, t in zip(ORDER, tops, strict=True) if t is None and s != ".endmatter .previously"]
+            optional = {".endmatter .previously"}
+            if page.locator(".post.essay").count():  # an essay explains its terms where it uses them and tells no event (essay.py)
+                optional |= {".endmatter .terms", ".endmatter .timeline"}
+            missing = [s for s, t in zip(ORDER, tops, strict=True) if t is None and s not in optional]
             seen = [t for t in tops if t is not None]
             if missing or seen != sorted(seen):
                 problems += 1

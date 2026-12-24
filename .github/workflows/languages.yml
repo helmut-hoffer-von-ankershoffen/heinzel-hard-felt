@@ -50,6 +50,8 @@ jobs:
         run: python3 -m unittest tools/test_timeline.py
       - name: No sign turns into a coloured picture on an iPhone
         run: python3 -m unittest tools/test_signs.py
+      - name: The essays, each on its day
+        run: python3 -m unittest tools/test_essay.py
       - name: Chart date labels never overlap
         run: python3 -m unittest tools/test_axis.py
       - name: The layout check picks what a change can affect

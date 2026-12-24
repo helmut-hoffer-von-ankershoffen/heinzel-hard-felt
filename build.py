@@ -25,6 +25,7 @@ import axis
 import checkpoint
 import dated
 import doom
+import essay
 import markdown
 import meter
 import scores
@@ -59,7 +60,7 @@ REQUIRED = frozenset({"title", "description", "date", "author", "byline", "tags"
 RESERVED = frozenset(
     {*LANGS, "tags", "posts", "pages", "parts", "images", "about", "rubric", "scorecard", "feed.xml"}
     | {"letters", "corrections", "worry-or-sweep", "privacy", "imprint", "timeline", "data", "tools"}
-    | {"the-box", "sources", "authors", "p-broom", "p-doom", "team", "precision-and-recall", "the-meter", "shop"}
+    | {"the-box", "sources", "authors", "p-broom", "p-doom", "team", "precision-and-recall", "the-meter", "shop", "essays"}
 )
 MAX_TAGS = 3
 # The threshold to print: each judge's total, "grounded" from both, and every criterion.
@@ -951,6 +952,7 @@ def read_next(ctx: Ctx, p: Post, posts: list[Post]) -> str:
 
     A new article changes this on one page only, the one before it, so a night's push stays small.
     """
+    posts = dated.newest_first({q.slug: q for q in [*posts, p]}.values(), key=lambda q: (q.date, q.order, q.slug))
     at = next(i for i, q in enumerate(posts) if q.slug == p.slug)  # newest first
     older = sorted(posts[at + 1 :], key=lambda q: not set(q.tags) & set(p.tags))  # stable: newest first within each
     newer = posts[at - 1 : at] if at else posts[:0]
@@ -1039,6 +1041,7 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
             "english": take["lines"]["en"],
         },
     }
+    posts = [p for p in essay.first(posts) if p not in essay.teased(EVERY)]  # no picture twice on the front page
     earlier = ""
     if len(posts) > 1:
         cards = "\n".join(card(ctx, p) for p in posts[1 : 1 + FRONT_CARDS])
@@ -1057,7 +1060,9 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
 {lead(ctx, posts[0]) if posts else ""}
 {newsletter_line(ctx)}
 {wos_band(ctx)}
+{essay.band(EVERY, ctx.t, ctx.lang, long_date, square)}
 {earlier}
+{essay.due(EVERY, file_version, lambda p: card(ctx, p))}
 {teaser}
 <div class="panels">
   {scores.quality_panel(CARD, published, labels(ctx), extras)}
@@ -1893,6 +1898,7 @@ def link_timeline(posts: list[Post], lang: str = "en") -> None:
 
 TIMELINE_META = json.loads((ROOT / "data" / "timeline-meta.yaml").read_text(encoding="utf-8"))
 STAMPS: dict[str, updated.Stamp] = {}
+EVERY: list[Post] = []  # with the essays whose day has not come: public, on no list yet (essay.py)
 PUBLISHED: list[Post] = []  # every post, newest first, once main() has read them
 
 
@@ -1954,7 +1960,7 @@ def topbar_updated(ctx: Ctx, *, home: bool) -> str:
 def site_part(ctx: Ctx, key: str) -> tuple[str, str]:
     """A part of the blog: its name in the page's language and its page."""
     t, pre = ctx.t, prefix(ctx.lang)
-    newest = PUBLISHED[0].path(ctx.lang) if PUBLISHED else f"{pre}/"
+    newest = essay.first(PUBLISHED)[0].path(ctx.lang) if PUBLISHED else f"{pre}/"
     return {
         "articles": (t["upd_articles"], newest),
         "timeline_scanned": (t["upd_scanned"], f"{pre}/timeline/"),
@@ -2157,7 +2163,7 @@ def post_page(ctx: Ctx, p: Post, posts: list[Post]) -> str:
 </details>"""
     body = f"""{masthead(ctx, rest, home=False)}
 <main id="main">
-<article class="post" data-article="{p.slug}">
+<article class="post{" essay" if essay.of(p.slug) else ""}" data-article="{p.slug}">
   <header class="post-head">
     <h1 class="post-title">{esc(v.title)}</h1>
     <p class="byline">{author_link(ctx, p, v.author, marks(p), beside_otto=True)}</p>
@@ -2167,6 +2173,7 @@ def post_page(ctx: Ctx, p: Post, posts: list[Post]) -> str:
     {chips(ctx, p.tags)}
     {share_control(ctx, p)}
   </header>
+  {essay.player(p.slug, ctx.t, ctx.lang)}
   <figure class="hero">
     {picture(p, v.hero_alt, "hero-picture", "(min-width: 1100px) 1040px, 100vw")}
     <figcaption>{esc(v.hero_caption)}</figcaption>
@@ -2175,9 +2182,9 @@ def post_page(ctx: Ctx, p: Post, posts: list[Post]) -> str:
     <p class="standfirst"><span class="abstract-label">{esc(ctx.t["abstract"])}</span> {esc(v.description)}</p>
     {frame_box(ctx, v, "k_facts", "frame facts")}
     <div class="post-body">
-{v.body}
+{essay.with_film(v.body, p.slug, ctx.t, ctx.lang)}
     </div>
-  </div>
+  </div>{essay.bets(p.slug, ctx.t, ctx.lang)}{essay.series_line(p.slug, ctx.t, ctx.lang)}
   {frame_box(ctx, v, "k_remember", "frame remember")}
   <div class="art-share-end">{share_control(ctx, p)}</div>
   {shop.article_block(sys.modules[__name__], ctx, p.slug)}
@@ -2195,7 +2202,7 @@ def post_page(ctx: Ctx, p: Post, posts: list[Post]) -> str:
   {newsletter_line(ctx)}
 </article>
 </main>
-<script src="/share.js?v={file_version("share.js")}" defer></script>"""
+<script src="/share.js?v={file_version("share.js")}" defer></script>{essay.head_tags(p.slug, file_version)}"""
     image = hero_image(p, v.hero_alt) or cover(ctx)
     author_url = (
         f"{SITE}{team_href(ctx, p.author_slug)}" if p.author_slug in AUTHORS else f"{SITE}{prefix(ctx.lang)}/about/#team"
@@ -2207,8 +2214,9 @@ def post_page(ctx: Ctx, p: Post, posts: list[Post]) -> str:
         rest,
         "article",
         image=image,
-        article=Article(stamp(p), modified(p), author_url, tag_names),
+        article=Article(went_online(p), modified(p), author_url, tag_names),
         large=True,
+        doc_title=f"{esc(short)} {SEP} {TITLE}" if (short := essay.short(p.slug, ctx.lang)) else "",
     )
     head.jsonld = [post_ld(ctx, p, head), breadcrumbs(ctx, (v.title, rest))]
     return page(ctx, head, once(body))
@@ -2225,7 +2233,7 @@ def modified(p: Post) -> str:
     if not dates:
         return ""
     when = datetime.fromisoformat(f"{max(dates)}T12:00:00+00:00")
-    return max(when, datetime.fromisoformat(stamp(p))).isoformat()
+    return max(when, datetime.fromisoformat(went_online(p))).isoformat()
 
 
 def post_ld(ctx: Ctx, p: Post, head: Head) -> dict[str, object]:
@@ -2866,6 +2874,11 @@ def stamp(p: Post) -> str:
     return datetime(p.date.year, p.date.month, p.date.day, 8, p.order, tzinfo=UTC).isoformat()
 
 
+def went_online(p: Post) -> str:
+    """The true day a page went public, for search engines: an essay stands under its address before its planned day."""
+    return f"{essay.online(p).isoformat()}T{stamp(p).partition('T')[2]}"
+
+
 def feed(ctx: Ctx, posts: list[Post]) -> str:
     """The Atom feed of one language, with each post's full text and its tags as categories."""
     pre = prefix(ctx.lang)
@@ -3089,8 +3102,8 @@ def sitemap_pages(posts: list[Post], vocabulary: dict[str, Tag]) -> list[tuple[s
     def newest(*days: str) -> str:
         return max(d for d in days if d)
 
-    post_day = {p.slug: modified(p)[:10] or p.date.isoformat() for p in posts}
-    posts_day = newest(*post_day.values())
+    post_day = {p.slug: modified(p)[:10] or essay.online(p).isoformat() for p in EVERY}
+    posts_day = newest(*(post_day[p.slug] for p in posts))
     corrected = newest(*(c["date"] for c in CORRECTIONS)) if CORRECTIONS else ""
     edition = newest(*(e["date"] for e in WOS)) if WOS else ""
     scanned = TIMELINE_META["last_scanned"]
@@ -3128,7 +3141,9 @@ def sitemap_pages(posts: list[Post], vocabulary: dict[str, Tag]) -> list[tuple[s
         ("/imprint/", git_date("pages/legal/imprint.html", "pages/legal/*/imprint.html")),
         ("/timeline/", newest(scanned, chrome)),
     ]
-    rests += [(f"/{p.slug}/", post_day[p.slug]) for p in posts]
+    rests += [(f"/{p.slug}/", post_day[p.slug]) for p in EVERY]
+    if essays := [post_day[p.slug] for p in EVERY if essay.of(p.slug)]:
+        rests.append(("/essays/", newest(*essays, chrome)))
     if shop.is_open():
         rests += shop.rests(newest(git_date("data/shop.json"), chrome))
     for slug in vocabulary:
@@ -3223,20 +3238,24 @@ def main() -> None:
     """Build every page in every language."""
     vocabulary = load_tags()
     chrome = load_chrome()
-    posts = load_posts(vocabulary, chrome)
+    EVERY.extend(load_posts(vocabulary, chrome))
+    essay.check({p.slug for p in EVERY})
+    posts = essay.posts_of(EVERY)
     PUBLISHED.extend(posts)
     link_timeline(posts)
     clear()
     shorts = series.load(series.DATA, drafts=False).series if series.DATA.is_file() else []
-    shop.check({f"{s.slug}/{i.n}" for s in shorts for i in s.items}, {p.slug for p in posts})
+    shop.check({f"{s.slug}/{i.n}" for s in shorts for i in s.items}, {p.slug for p in EVERY})
     shop.copy_media(sys.modules[__name__])
     rests = sitemap_pages(posts, vocabulary)
     for lang in LIVE:
         ctx = Ctx(lang=lang, t=chrome[lang], tags=vocabulary)
         pre = prefix(lang)
         write(f"{pre}/index.html", index_page(ctx, posts))
-        for p in posts:
+        for p in EVERY:
             write(f"{pre}/{p.slug}/index.html", post_page(ctx, p, posts))
+        if inner := essay.overview(EVERY, ctx.t, lang, long_date, square):
+            write(f"{pre}/essays/index.html", simple_page(ctx, Head(ctx.t["es_title"], ctx.t["es_intro"], "/essays/"), ctx.t["es_intro"], inner + essay.due_script(file_version)))
         write(f"{pre}/tags/index.html", tag_index(ctx, posts))
         write(f"{pre}/about/index.html", about_page(ctx))
         write(f"{pre}/rubric/index.html", rubric_page(ctx))
@@ -3269,7 +3288,7 @@ def main() -> None:
         write(f"{pre}/feed.xml", feed(ctx, posts))
     link_timeline(posts)
     write("/timeline.json", timeline.as_json(TIMELINE, SITE))
-    write("/stats-keys.json", json.dumps([f"post/{p.slug}" for p in posts]) + "\n")  # what stats may count
+    write("/stats-keys.json", json.dumps([f"post/{p.slug}" for p in EVERY]) + "\n")  # what stats may count
     write("/updated.json", updated.as_json(stamps(), SITE))
     write("/usage.json", meter.as_json(USAGE, SITE))
     write("/404.html", not_found(Ctx(lang="en", t=chrome["en"], tags=vocabulary)))
@@ -3281,9 +3300,10 @@ def main() -> None:
     write("/.nojekyll", "")
     if unnamed := check_privacy.problems(ROOT):
         fail("pages/legal/", "the privacy notice: " + "; ".join(unnamed))
-    used = sorted({t for p in posts for t in p.tags})
+    used = sorted({t for p in EVERY for t in p.tags})
+    waiting = len(EVERY) - len(posts)
     sys.stdout.write(
-        f"built {len(posts)} posts in {len(LIVE)} languages: {', '.join(p.slug for p in posts)}; "
+        f"built {len(posts)} posts{f' and {waiting} essays to come' if waiting else ''} in {len(LIVE)} languages: {', '.join(p.slug for p in posts)}; "
         f"{len(vocabulary)} tags, {len(used)} in use\n"
     )
 

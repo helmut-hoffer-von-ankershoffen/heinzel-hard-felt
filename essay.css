@@ -1,0 +1,52 @@
+/* What an essay has beside an article: its track as one quiet line, the upright film of its night in the text, its bets. */
+.es-kicker { font: 600 .68rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.es-track { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 0 14px; max-width: 44rem; margin: 0 auto 30px; padding: 6px 12px 6px 6px; background: var(--paper); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.es-track.begun { position: sticky; top: var(--shop-top); z-index: 6; }  /* --shop-top: what the stuck navigation covers */
+.es-button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--ink); color: var(--paper); cursor: pointer; }
+.es-button svg { width: 26px; height: 26px; fill: currentColor; }
+.es-button .off, .es-button[aria-pressed="true"] .on { display: none; }
+.es-button[aria-pressed="true"] .off { display: inline; }
+.es-button[hidden], .es-line[hidden], .es-sound[hidden] { display: none; }
+.es-name { margin: 0; font: 500 1rem/1.35 var(--serif); }
+.es-name .es-kicker { display: block; }
+.es-name a { display: inline-block; padding: 3px 0; font-weight: 600; }
+.es-place { color: var(--muted); font-size: .92rem; }
+.es-time { margin: 0; font: 500 .82rem/1 var(--sans); font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+.es-line { -webkit-appearance: none; appearance: none; display: none; grid-column: 1 / -1; width: 100%; height: 28px; margin: 0; background: linear-gradient(var(--ink), var(--ink)) 0 50% / var(--p, 0%) 3px no-repeat, linear-gradient(var(--muted), var(--muted)) 0 50% / 100% 1px no-repeat; cursor: pointer; }
+.es-track.begun .es-line { display: block; }
+.es-line::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); }
+.es-line::-moz-range-thumb { width: 14px; height: 14px; border: 0; border-radius: 50%; background: var(--ink); }
+.es-track noscript { grid-column: 1 / -1; }
+
+.post-body figure.es-film { width: min(100%, 23rem); margin: 2em auto; }
+.es-frame { position: relative; aspect-ratio: 9 / 16; background: #0c0605; }
+.post-body .es-frame :is(video, img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+.post-body .es-still img { height: auto; }
+.es-frame.es-still { aspect-ratio: auto; }
+.es-video { cursor: pointer; }
+.es-sound { position: absolute; right: 10px; bottom: 10px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: rgb(12 6 5 / .72); color: #fff; font: 600 .85rem/1 var(--sans); cursor: pointer; }
+.post-body .es-film figcaption { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; margin: 6px 0 0; font: 600 .92rem/1.4 var(--sans); }
+.es-film figcaption a { display: inline-block; padding: 11px 0; }
+@media (min-width: 1100px) {
+  .post-body figure.es-film { float: right; width: 17.5rem; margin: .4em calc(-1 * (var(--margin) + var(--gap))) 1.2em 1.8em; }
+  .post .post-body:has(.es-film) .sidenote { display: none; }
+}
+
+.es-bets { max-width: 46rem; margin: 3em auto; padding: 26px 28px 10px; background: var(--fibre) 0 0 / 240px 240px, var(--label); color: var(--label-ink); outline: 1px dashed color-mix(in srgb, var(--label-ink) 40%, transparent); outline-offset: -7px; }
+.es-bets .frame-head { color: var(--label-ink); }
+.es-note { margin: 0 0 12px; font-style: italic; }
+:lang(zh-Hans) .es-note { font-style: normal; }
+.es-bets ul { list-style: none; margin: 0; padding: 0; }
+.es-bets li { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); gap: 0 18px; padding: 18px 0; border-top: 1px dashed color-mix(in srgb, var(--label-ink) 45%, transparent); }
+.es-odds { margin: 0; font: 600 1.1rem/1 var(--serif); white-space: nowrap; }
+.es-odds b { font-size: 2.9rem; font-weight: 600; letter-spacing: -.02em; }
+.es-bet { margin: 0 0 6px; font-size: 1.12rem; line-height: 1.4; }
+.es-fine { margin: 0; font: 500 .82rem/1.45 var(--sans); }
+.es-fine a { color: inherit; }
+.es-all { max-width: var(--text); margin: 2.4em auto; text-align: center; font: 600 1rem/1.4 var(--sans); }
+.es-all a { display: inline-block; padding: 12px 0; }
+@media (max-width: 640px) {
+  .es-bets { padding: 24px 20px 8px; }
+  .es-bets li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .es-odds b { font-size: 2.4rem; }
+}
