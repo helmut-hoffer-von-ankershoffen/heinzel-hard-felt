@@ -105,10 +105,12 @@ test("what happens in the set counts up, by night and kind and day, and nothing 
 	await tell({ key: "night/8", kind: "link_shared_essay" });
 	await tell({ key: "night/0", kind: "link_copied_set" });
 	await tell({ key: "night/0", kind: "nights_after_movie" });
-	assert.deepEqual(rows(), ["night/0 link_copied_set 1", "night/0 nights_after_movie 1", "night/8 link_shared_essay 1", "night/8 photo_taken 2"]);
+	await tell({ key: "night/0", kind: "follow_instagram" });
+	await tell({ key: "night/8", kind: "follow_youtube" });
+	assert.deepEqual(rows(), ["night/0 follow_instagram 1", "night/0 link_copied_set 1", "night/0 nights_after_movie 1", "night/8 follow_youtube 1", "night/8 link_shared_essay 1", "night/8 photo_taken 2"]);
 	assert.deepEqual(columns(), ["day", "key", "kind", "n"]);
 	assert.deepEqual(days(), [new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date())]);
-	assert.equal(asked.length, 5);
+	assert.equal(asked.length, 7);
 	assert.ok(asked.every((key) => /^[0-9a-f]{64}$/.test(key))); // the limiter sees a hash, never an address
 });
 
