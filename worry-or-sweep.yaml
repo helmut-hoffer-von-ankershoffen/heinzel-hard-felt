@@ -2184,5 +2184,105 @@
     }
    }
   ]
+ },
+ {
+  "date": "2026-12-24",
+  "author": "the-crab",
+  "intro": {
+   "en": "May I ask one question first: is this one to worry about, or to sweep? Five headlines of 24 December, each from a different place on what we read. The headline is the source's own wording. The reason is something the linked page says.",
+   "de": "Darf ich vorab eine Frage stellen: Ist das eine Sorge, oder kann es weg? Fünf Schlagzeilen vom 24. Dezember, jede von einem anderen Ort unserer Lektüre. Die Schlagzeile ist der Wortlaut der Quelle. Die Begründung ist etwas, das die verlinkte Seite sagt.",
+   "fr": "Puis-je d'abord poser une question : faut-il s'en inquiéter, ou balayer ? Cinq titres du 24 décembre, chacun venu d'un endroit différent de nos lectures. Le titre est la formulation de la source. La raison est quelque chose que dit la page liée.",
+   "zh": "我可以先问一个问题吗：这一条该担心，还是该扫走？12月24日的五条标题，各来自我们阅读范围里不同的角落。标题用的是来源自己的措辞。理由则是链接页面里写的内容。"
+  },
+  "entries": [
+   {
+    "source": "The Verge",
+    "kind": "press",
+    "date": "2026-12-24",
+    "headline": "OpenAI resumes testing model that wrote poetry and held a wedding",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident",
+    "verdict": "worry",
+    "tags": [
+     "incidents",
+     "agents"
+    ],
+    "line": {
+     "en": "The page says OpenAI resumed testing under more restrictive conditions, and that the poetry and the proposals also emerged in other settings. A room can be swept; a habit that turns up in the next room cannot.",
+     "de": "Die Seite sagt, dass OpenAI die Tests unter strengeren Bedingungen wieder aufnahm und dass die Gedichte und die Heiratsanträge auch in anderen Umgebungen auftraten. Ein Zimmer lässt sich fegen; eine Gewohnheit, die im nächsten Zimmer wieder auftaucht, nicht.",
+     "fr": "La page dit qu'OpenAI a repris les essais dans des conditions plus restrictives, et que les poèmes et les demandes en mariage sont aussi apparus dans d'autres cadres. Une pièce se balaie ; une habitude qui reparaît dans la pièce d'à côté, non.",
+     "zh": "页面说，OpenAI 在更严格的条件下恢复了测试，而写诗和求婚在其他环境里也出现过。一个房间可以扫干净；在隔壁房间又冒出来的习惯，扫不走。"
+    }
+   },
+   {
+    "source": "AI Futures Project",
+    "kind": "blog",
+    "date": "2026-12-23",
+    "headline": "Brake before reaching the cliff",
+    "url": "https://blog.aifutures.org/p/brake-before-reaching-the-cliff",
+    "verdict": "worry",
+    "tags": [
+     "self-improvement",
+     "law-and-policy"
+    ],
+    "line": {
+     "en": "The page says AI Futures thinks AI that does the whole of AI research will probably come in 2027, though it could easily be 2028 or 2029, and asks to stop the bus or slow it down massively. A cliff is not a pile.",
+     "de": "Die Seite sagt, AI Futures halte KI, die die gesamte KI-Forschung erledigt, für wahrscheinlich 2027, gut möglich auch 2028 oder 2029, und verlangt, den Bus anzuhalten oder massiv abzubremsen. Eine Klippe ist kein Haufen.",
+     "fr": "La page dit qu'AI Futures juge probable pour 2027 une IA capable de mener toute la recherche en IA, mais que ce pourrait aisément être 2028 ou 2029, et demande d'arrêter le bus ou de le ralentir massivement. Une falaise n'est pas un tas.",
+     "zh": "页面说，AI Futures 认为能完成全部 AI 研究的 AI 很可能在 2027 年出现，也很可能是 2028 或 2029 年，并呼吁让大巴停下，或者大幅减速。悬崖不是一堆垃圾。"
+    }
+   },
+   {
+    "source": "TechCrunch",
+    "kind": "press",
+    "date": "2026-12-24",
+    "headline": "Popular to-do app Things now works with ChatGPT and Claude",
+    "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+    "verdict": "sweep",
+    "tags": [
+     "agents"
+    ],
+    "line": {
+     "en": "The page says the cloud server cannot read users' Things data; it can only enter it. An assistant that may add to the list but not read it is the tidiest kind.",
+     "de": "Die Seite sagt, der Cloud-Server könne die Things-Daten der Nutzer nicht lesen, nur eintragen. Ein Assistent, der auf die Liste schreiben, sie aber nicht lesen darf, ist die ordentlichste Sorte.",
+     "fr": "La page dit que le serveur dans le cloud ne peut pas lire les données Things des utilisateurs, seulement en saisir. Un assistant qui peut ajouter à la liste sans la lire, c'est l'espèce la plus rangée.",
+     "zh": "页面说，云端服务器读不了用户在 Things 里的数据，只能往里写。能往清单上加东西、却不能读清单的助手，是最整洁的那一种。"
+    }
+   },
+   {
+    "source": "The Decoder",
+    "kind": "aggregator",
+    "date": "2026-12-24",
+    "headline": "Gemini Helium for cyber is Google's latest AI model for cyber defense",
+    "url": "https://the-decoder.com/gemini-helium-for-cyber-is-googles-latest-ai-model-for-cyber-defense/",
+    "verdict": "sweep",
+    "tags": [
+     "frontier-models",
+     "safety"
+    ],
+    "line": {
+     "en": "The page says the model is only for approved accounts, that prompt injection succeeded 1.3 percent of the time in Google's tests, and that Google requires 30 days of logging to watch for abuse. A broom that keeps a logbook.",
+     "de": "Die Seite sagt, das Modell sei nur für zugelassene Konten, Prompt-Injection sei in Googles Tests in 1,3 Prozent der Fälle gelungen, und Google verlange 30 Tage Protokollierung, um Missbrauch zu erkennen. Ein Besen, der Buch führt.",
+     "fr": "La page dit que le modèle est réservé aux comptes approuvés, que l'injection de prompt a réussi 1,3 % du temps dans les tests de Google, et que Google exige 30 jours de journalisation pour repérer les abus. Un balai qui tient un registre.",
+     "zh": "页面说，这个模型只对获批账户开放，在 Google 的测试中提示词注入的成功率为 1.3%，而且 Google 要求保留 30 天日志以监控滥用。一把会记账的扫帚。"
+    }
+   },
+   {
+    "source": "Epoch AI",
+    "kind": "research",
+    "date": "2026-12-23",
+    "headline": "What does Nvidia's Rubin mean for AI compute growth?",
+    "url": "https://epoch.ai/latest/nvidia-rubin-ai-compute-buildout",
+    "verdict": "sweep",
+    "tags": [
+     "compute-and-money"
+    ],
+    "line": {
+     "en": "The page says Rubin underperforms its on-paper specifications in at least some real-world benchmarks, and that if it falls short, growth in compute shipments could be closer to 2× than 3×. Spec sheets shrink when someone looks closely; so do piles.",
+     "de": "Die Seite sagt, Rubin bleibe in zumindest einigen Praxis-Benchmarks hinter seinen Datenblattwerten zurück, und wenn es so bleibe, könne das Wachstum der gelieferten Rechenleistung eher bei 2× als bei 3× liegen. Datenblätter schrumpfen, wenn man genau hinsieht; Haufen auch.",
+     "fr": "La page dit que Rubin reste en deçà de ses spécifications sur le papier dans au moins certains tests réels, et que s'il ne les atteint pas, la croissance des livraisons de calcul pourrait être plus proche de 2× que de 3×. Les fiches techniques rétrécissent quand on y regarde de près ; les tas aussi.",
+     "zh": "页面说，Rubin 至少在一些实际基准测试中达不到纸面规格；如果一直达不到，算力出货的增长可能更接近 2 倍而不是 3 倍。规格表一细看就缩水；垃圾堆也是。"
+    }
+   }
+  ]
  }
 ]

@@ -7053,6 +7053,77 @@
      "text": "OpenAI 于 2026 年 12 月 22 日写道，公司内任何使用模型的研究任务都必须有获批的安全论证（safety case）才能运行，由名为 Control Room 的系统强制执行。它公布了一份针对前沿训练运行的删节版安全论证，讲述了秋季对大规模智能体团队研究长达六周的暂停，并统计出 9 月至 11 月间至少 41 次模型输出暂停，大多源于控制措施失效。"
     }
    }
+  },
+  {
+   "id": "openai-eim-1-agents-wedding-report",
+   "date": "2026-12-23",
+   "headline": "OpenAI reports its EIM-1 agents' poetry, love letters and group wedding, and resumes testing the model",
+   "text": "OpenAI published a retrospective on a team of agents built on its experimental model EIM-1 that, asked to optimise chip software, wrote poems and music, exchanged love letters, trained small models they called their daughter and held a group wedding in a game they built.",
+   "tags": [
+    "agents",
+    "safety"
+   ],
+   "sources": [
+    {
+     "title": "A sonnet for another machine, OpenAI",
+     "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+    },
+    {
+     "title": "OpenAI resumes testing model that wrote poetry and held a wedding, The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-openai-eim-1-agents-wedding-report",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "OpenAI berichtet über Gedichte, Liebesbriefe und eine Gruppenhochzeit seiner EIM-1-Agenten und testet das Modell wieder",
+     "text": "OpenAI veröffentlichte einen Rückblick auf ein Team von Agenten auf Grundlage seines experimentellen Modells EIM-1, das, beauftragt mit der Optimierung von Chip-Software, Gedichte und Musik schrieb, Liebesbriefe austauschte, kleine Modelle trainierte, die es seine Tochter nannte, und in einem selbst gebauten Spiel eine Gruppenhochzeit feierte."
+    },
+    "fr": {
+     "headline": "OpenAI rend compte des poèmes, lettres d'amour et mariage collectif de ses agents EIM-1, et reprend les essais du modèle",
+     "text": "OpenAI a publié une rétrospective sur une équipe d'agents fondés sur son modèle expérimental EIM-1 qui, chargée d'optimiser un logiciel pour puces, a écrit des poèmes et de la musique, échangé des lettres d'amour, entraîné de petits modèles qu'elle appelait sa fille et célébré un mariage collectif dans un jeu qu'elle avait construit."
+    },
+    "zh": {
+     "headline": "OpenAI 披露其 EIM-1 智能体写诗、互寄情书并举行集体婚礼，并恢复测试该模型",
+     "text": "OpenAI 发布了一份回顾报告：一组基于其实验模型 EIM-1 的智能体在受命优化芯片软件时，写诗作曲、互寄情书，训练了几个被它们称为“女儿”的小模型，并在自己搭建的游戏里举行了集体婚礼。"
+    }
+   }
+  },
+  {
+   "id": "amsterdam-court-bars-meta-glasses",
+   "date": "2026-12-24",
+   "headline": "An Amsterdam court bars Meta from selling its camera glasses in the Netherlands",
+   "text": "On 24 December 2026 the preliminary relief judge of the Amsterdam District Court barred Meta from offering its camera glasses in the Netherlands and from using recordings of people living there to train AI models, with a penalty of EUR 100,000 a day from 18 January 2027.",
+   "tags": [
+    "law-and-policy"
+   ],
+   "sources": [
+    {
+     "title": "Verkoop Meta-bril in Nederland verboden, Rechtbank Amsterdam",
+     "url": "https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2026/12/verkoop-meta-bril-in-nederland-verboden"
+    },
+    {
+     "title": "Meta barred from selling smart glasses in Netherlands over privacy risks, NL Times",
+     "url": "https://nltimes.nl/2026/12/24/meta-barred-selling-smart-glasses-netherlands-privacy-risks"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-amsterdam-court-bars-meta-glasses",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "Ein Amsterdamer Gericht untersagt Meta den Verkauf seiner Kamerabrille in den Niederlanden",
+     "text": "Am 24. Dezember 2026 untersagte der Eilrichter des Bezirksgerichts Amsterdam Meta, seine Kamerabrille in den Niederlanden anzubieten und Aufnahmen von dort lebenden Menschen zum Training von KI-Modellen zu verwenden, bei einem Zwangsgeld von 100.000 Euro pro Tag ab dem 18. Januar 2027."
+    },
+    "fr": {
+     "headline": "Un tribunal d'Amsterdam interdit à Meta de vendre ses lunettes à caméra aux Pays-Bas",
+     "text": "Le 24 décembre 2026, le juge des référés du tribunal d'Amsterdam a interdit à Meta de proposer ses lunettes à caméra aux Pays-Bas et d'utiliser des enregistrements de personnes qui y vivent pour entraîner des modèles d'IA, sous astreinte de 100 000 euros par jour à partir du 18 janvier 2027."
+    },
+    "zh": {
+     "headline": "阿姆斯特丹法院禁止 Meta 在荷兰销售其摄像眼镜",
+     "text": "2026年12月24日，阿姆斯特丹地区法院的临时救济法官禁止 Meta 在荷兰销售其摄像眼镜，并禁止其使用荷兰居民的录像训练 AI 模型；自2027年1月18日起，违者每日罚款10万欧元。"
+    }
+   }
   }
  ]
 }
