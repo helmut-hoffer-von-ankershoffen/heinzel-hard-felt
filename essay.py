@@ -203,6 +203,13 @@ def with_film(body: str, slug: str, t: dict[str, str], lang: str) -> str:
     return "</p>\n".join(parts[:at]) + "</p>\n" + figure + "\n" + "</p>\n".join(parts[at:])
 
 
+def with_track(body: str, slug: str, t: dict[str, str], lang: str) -> str:
+    """The article's text with its track after the second paragraph (the owner, 25 December 2026: in the text, not under it)."""
+    line = player(slug, t, lang)
+    parts = body.split("</p>\n", 2)
+    return f"{'</p>\n'.join(parts[:2])}</p>\n{line}\n{parts[2]}" if line and len(parts) == 3 else f"{line}\n{body}"
+
+
 def bets(slug: str, t: dict[str, str], lang: str) -> str:
     """The author's own bets, marked as such: how sure, what exactly, who counts, and what holds if nobody does."""
     e = of(slug)

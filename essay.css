@@ -1,6 +1,8 @@
 /* What an essay has beside an article: its track as one quiet line, the upright film of its night in the text, its bets. */
 .es-kicker { font: 600 .68rem/1.3 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .es-track { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; align-items: center; gap: 0 14px; max-width: 44rem; margin: 0 auto 30px; padding: 6px 12px 6px 6px; background: var(--paper); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.post-body .es-track { margin: 1.4em auto 1.8em; }
+.post-body .es-track p { margin: 0; }
 .es-track.begun { position: sticky; top: var(--shop-top); z-index: 6; }  /* --shop-top: what the stuck navigation covers */
 .es-button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--ink); color: var(--paper); cursor: pointer; }
 .es-button svg { width: 26px; height: 26px; fill: currentColor; }

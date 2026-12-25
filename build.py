@@ -18,7 +18,6 @@ import sys
 from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime
 from pathlib import Path
-from urllib.parse import quote
 from typing import NoReturn
 
 import axis
@@ -2212,36 +2211,6 @@ def with_brief(ctx: Ctx, v: Version, slug: str, body: str) -> str:
     return f"{first}{end}{line}\n{rest}" if end else f"{body}\n{line}"
 
 
-def share_control(ctx: Ctx, p: Post) -> str:
-    """An article's share control (share.js): the system share sheet where the browser has one, else this menu of
-    plain links, which also opens without script. Nothing is loaded from anyone. `data-share` names the target of a
-    press and `data-article` the article, for counting."""
-    t = ctx.t
-    title, send = p.versions[ctx.lang].title, send_line(p.versions[ctx.lang])  # a friend gets a sentence, not a title
-    url = f"{SITE}{p.path(ctx.lang)}"
-    u, ti, said, both = (quote(x, safe="") for x in (url, title, send, f"{send} {url}"))
-    who = f'data-article="{p.slug}"'
-    strings = json.dumps({"done": t["art_share_copied"], "failed": t["art_share_failed"]}, ensure_ascii=False)
-    links = "".join(
-        f'<li><a data-share="{key}" {who} href="{esc(href)}" target="_blank" rel="noopener noreferrer">{name}</a></li>'
-        for key, name, href in (
-            ("threads", "Threads", f"https://www.threads.com/intent/post?text={both}"),
-            ("x", "X", f"https://x.com/intent/post?text={said}&url={u}"),
-            ("linkedin", "LinkedIn", f"https://www.linkedin.com/sharing/share-offsite/?url={u}"),
-            ("whatsapp", "WhatsApp", f"https://wa.me/?text={both}"),
-        )
-    )
-    mail = esc(f"mailto:?subject={ti}&body={both}")
-    return f"""<details class="art-share" data-send="{esc(send)}">
-  <summary {who}>{ICON_SEND}<span>{esc(t["art_share"])}</span></summary>
-  <ul>
-    <li class="art-copy" hidden><button type="button" data-share="copy" {who} data-strings="{esc(strings)}">{esc(t["art_share_copy"])}</button></li>
-    <li><a data-share="email" {who} href="{mail}">{esc(t["art_share_mail"])}</a></li>
-    {links}
-  </ul>
-</details>"""
-
-
 def post_page(ctx: Ctx, p: Post, posts: list[Post]) -> str:
     """One post, set like a paper: abstract and key facts, the text, then its frame and the numbered sources."""
     v = p.versions[ctx.lang]
@@ -2260,7 +2229,7 @@ def post_page(ctx: Ctx, p: Post, posts: list[Post]) -> str:
 </details>"""
     meta = f"""<p class="post-meta"><time class="meta" datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time></p>
     {chips(ctx, p.tags)}
-    <div class="post-acts">{heart(ctx, p.slug)}{share_control(ctx, p)}</div>"""
+    <div class="post-acts">{heart(ctx, p.slug)}</div>"""
     body = f"""{masthead(ctx, rest, home=False)}
 <main id="main">
 <article class="post{" essay" if essay.of(p.slug) else ""}" data-article="{p.slug}" data-send="{esc(send_line(v))}">
@@ -2273,7 +2242,6 @@ def post_page(ctx: Ctx, p: Post, posts: list[Post]) -> str:
     {otto_tag(ctx, p.slug, cls=" post-tag")}
     <div class="post-more">{meta}</div>
   </header>
-  {essay.player(p.slug, ctx.t, ctx.lang)}
   <figure class="hero">
     {picture(p, v.hero_alt, "hero-picture", "(min-width: 1100px) 1040px, 100vw")}
     <figcaption>{esc(v.hero_caption)}</figcaption>
@@ -2283,7 +2251,7 @@ def post_page(ctx: Ctx, p: Post, posts: list[Post]) -> str:
     {frame_box(ctx, v, "k_facts", "frame facts")}
     <div class="post-text">
     <div class="post-body">
-{with_brief(ctx, v, p.slug, essay.with_film(v.body, p.slug, ctx.t, ctx.lang))}
+{with_brief(ctx, v, p.slug, essay.with_track(essay.with_film(v.body, p.slug, ctx.t, ctx.lang), p.slug, ctx.t, ctx.lang))}
     </div>
     {friend_end(ctx, p)}
     </div>
@@ -2306,7 +2274,7 @@ def post_page(ctx: Ctx, p: Post, posts: list[Post]) -> str:
   {newsletter_line(ctx)}
 </article>
 </main>
-<script src="/share.js?v={file_version("share.js")}" defer></script>{essay.head_tags(p.slug, file_version, clip=True)}"""
+{essay.head_tags(p.slug, file_version, clip=True)}"""
     image = hero_image(p, v.hero_alt) or cover(ctx)
     author_url = (
         f"{SITE}{team_href(ctx, p.author_slug)}" if p.author_slug in AUTHORS else f"{SITE}{prefix(ctx.lang)}/about/#team"
