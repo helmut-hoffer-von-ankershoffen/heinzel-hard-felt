@@ -47,6 +47,7 @@
     if (box.open && held) close();
     else { held = true; open("press"); }
   });
+  box.querySelector(".friend-close")?.addEventListener("click", () => close(true));
   box.addEventListener("pointerenter", event => {
     if (event.pointerType !== "mouse" || !mouse.matches) return;
     clearTimeout(timer);

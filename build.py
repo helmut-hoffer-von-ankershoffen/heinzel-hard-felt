@@ -2698,6 +2698,7 @@ def friend_button(ctx: Ctx, rest: str, *, article: bool = False) -> str:
 <details class="friend" data-call="{esc(series.STRINGS[ctx.lang]["stay_call"])}" data-thanks="{esc(t["friend_thanks"])}" data-form="{NEWSLETTER_FORM}" data-form-strings="{esc(json.dumps({k: t["form_" + k] for k in ("say", "title", "own")}, ensure_ascii=False))}">
   <summary>{ICON_FRIEND}<span>{esc(t["friend"])}</span></summary>
   <div class="friend-in">
+  <button type="button" class="friend-close" aria-label="{esc(t["shop_close"])}"><span aria-hidden="true">×</span></button>
   <p class="friend-call">{esc(t["friend_call"])}</p>
   <p class="fw-why">{esc(t["friend_why"])}</p>
   {friend_ways(ctx, "foot", campaign)}

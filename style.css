@@ -1341,6 +1341,11 @@ html.listen-small.asking .dock { padding-bottom: 0; }
 .friend-in { position: absolute; right: 0; bottom: calc(100% + 8px); width: min(26rem, calc(100vw - 24px)); padding: 14px 14px 12px; border-radius: 14px; background: var(--paper-tex) 0 0 / 300px 300px, var(--paper); border: 1px solid var(--rule); box-shadow: 0 10px 34px color-mix(in srgb, #000 34%, transparent); }
 .friend-in::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 10px; } /* the way from the button to the card belongs to both */
 .friend-in .friend-call { margin: 0 2px 2px; font: 600 1.5rem/1.2 var(--serif); }
+/* The cross at the right of the card (the owner, 25 December 2026). It stays in sight while the card scrolls; the lines beside it make room. */
+.friend-close { display: none; }
+.js .friend-close { display: grid; place-items: center; position: sticky; top: 0; z-index: 2; width: 44px; height: 44px; margin: -8px -8px -36px auto; padding: 0; border: 0; border-radius: 50%; background: var(--paper); color: var(--ink); font: 400 1.6rem/1 var(--sans); cursor: pointer; }
+.js .friend-in > p { padding-right: 34px; }
+.js .friend-in .fw-form p { padding: 0 36px; }
 .fw-why { margin: 0 2px 12px; font: 400 1rem/1.35 var(--serif); text-wrap: pretty; }
 .fw { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
 .fw > :is(a, button) { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 48px; margin: 0; padding: 6px 14px; border: 1px solid var(--rule); border-radius: 8px; color: var(--ink); background: none; font: 600 .98rem/1.2 var(--sans); text-align: left; text-decoration: none; white-space: nowrap; cursor: pointer; }

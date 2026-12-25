@@ -85,7 +85,7 @@ class FriendAgain(unittest.TestCase):
                         page.wait_for_timeout(700)
                         if page.locator(".consent-decline").is_visible():
                             page.locator(".consent-decline").click()
-                        self.twice(page, "details.friend", "details.friend > summary", "details.friend > summary")
+                        self.twice(page, "details.friend", "details.friend > summary", ".friend-close")
                     with self.subTest(engine=engine.name, width=width, where="shorts"):
                         page.goto(f"{self.base}/shorts/")
                         page.wait_for_timeout(2500)
