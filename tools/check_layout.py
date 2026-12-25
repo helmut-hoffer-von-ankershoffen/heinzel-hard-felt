@@ -54,7 +54,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from playwright.sync_api import Error as PlaywrightError
-from playwright.sync_api import Browser, BrowserContext, ConsoleMessage, Page, Playwright, sync_playwright
+from playwright.sync_api import Browser, BrowserContext, ConsoleMessage, Page, Playwright, Route, sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -1755,6 +1755,16 @@ FRIEND_ROW = """() => {
 FRIEND_SCREENS = (("webkit", 390, 664), ("chromium", 320, 568), ("chromium", 1280, 800))
 
 
+def stand_in(asked: list[str]) -> Callable[[Route], None]:
+    """Answers for Substack's form and notes that it was asked."""
+
+    def answer(route: Route) -> None:
+        asked.append(route.request.url)
+        route.fulfill(status=200, content_type="text/html", body="<input>")
+
+    return answer
+
+
 def friend_row(page: Page, want: int) -> list:
     """The small buttons that are there, once they are `want` in number, or after three seconds (they fade, and a Mac may be busy)."""
     row = page.evaluate(FRIEND_ROW)
@@ -1780,7 +1790,7 @@ def friend_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:  # n
                 where = f"{lang}{path} {width}x{height} {engine}: friend"
                 ctx = browser.new_context(viewport={"width": width, "height": height}, has_touch=phone)
                 asked: list[str] = []
-                ctx.route("https://hardfelt.substack.com/**", lambda r, asked=asked: (asked.append(r.request.url), r.fulfill(status=200, content_type="text/html", body="<input>"))[0])
+                ctx.route("https://hardfelt.substack.com/**", stand_in(asked))
                 ctx.add_init_script("delete Navigator.prototype.share; Object.defineProperty(navigator, 'clipboard', {value: {writeText: t => (window.copied = t, Promise.resolve())}});")
                 page = ctx.new_page()
                 page.set_default_timeout(15000)
