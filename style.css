@@ -310,7 +310,6 @@ html { scroll-padding-top: calc(var(--topbar-h) + 8px); }
 .quality { padding: 20px 18px 18px; border: 1px solid var(--rule); background: color-mix(in srgb, var(--paper) 70%, var(--label)); }
 .frame-head { color: var(--muted); margin: 0 0 .8em; font-weight: 600; }
 .frame-head a { text-decoration: none; }
-.headlines { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 16px; }
 .headline { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 6px; font-family: var(--sans); }
 .headline .who { font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 .headline .big { grid-column: 1 / -1; font: 600 1.9rem/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; margin-top: 4px; }
@@ -478,7 +477,6 @@ html { scroll-padding-top: calc(var(--topbar-h) + 8px); }
 .means .num { font: 600 1.05rem var(--serif); font-variant-numeric: lining-nums tabular-nums; }
 .box figcaption { color: color-mix(in srgb, var(--label-ink) 75%, transparent); }
 .box .fig-no { color: var(--label-ink); }
-.figure-small .fig { max-width: 28rem; margin: 0 auto; }
 .exchange { border-top: 1px solid color-mix(in srgb, var(--label-ink) 25%, transparent); padding-top: 14px; }
 .exchange .line { margin: 0 0 .55em; font-size: 1.05rem; line-height: 1.45; }
 .speaker { font: 600 .68rem var(--sans); letter-spacing: .12em; text-transform: uppercase; margin-right: .6em; }
@@ -524,9 +522,7 @@ html { scroll-padding-top: calc(var(--topbar-h) + 8px); }
 .box-front .fig text { fill: color-mix(in srgb, var(--label-ink) 75%, transparent); }
 .box-front .m-recall { fill: var(--label); }
 .headline { grid-template-columns: auto 1fr; column-gap: 8px; }
-.headline .avatar { grid-row: span 2; }
 .headline .avatar img { --av: 44px; }
-.headlines { grid-template-columns: repeat(2, 1fr); }
 .criteria { width: 100%; border-collapse: collapse; font: 400 .78rem var(--sans); margin: 10px 0 4px; }
 .criteria th, .criteria td { padding: 4px 4px; border-bottom: 1px solid color-mix(in srgb, var(--label-ink) 15%, transparent); }
 .criteria th { text-align: left; font-weight: 500; }
@@ -657,7 +653,6 @@ html.asking body { padding-bottom: calc(var(--consent-room, 0px) + 20px); }
   .standfirst { font-size: 1.15rem; }
   main { padding-top: 24px; }
   .box { padding: 60px 14px 18px; }
-  .headlines .big { font-size: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -1413,17 +1408,20 @@ html.asking .dock { padding-bottom: 4px; }
    Letters and Corrections side by side under it. Below 1000px the single narrow column stays as it was. */
 @media (min-width: 1000px) {
   .panels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .panels .box-front { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(16rem, 1fr) minmax(0, 2.2fr); grid-template-rows: auto auto 1fr auto auto auto auto; column-gap: 40px; align-items: start; padding: 22px 26px 18px; }
+  .panels .box-front { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(16rem, 1fr) minmax(0, 2.2fr); grid-template-rows: auto auto 1fr auto auto auto auto auto; column-gap: 40px; align-items: start; padding: 22px 26px 18px; }
   .box-front > * { min-width: 0; }
   .box-front .box-picture { grid-column: 1; grid-row: 1 / span 2; margin: -50px 0 14px -6px; }
   .box-front .frame-head { grid-column: 2; grid-row: 1; margin: 0 0 12px; }
-  .box-front .headlines { grid-column: 1; grid-row: 3; margin: 0; }
-  .box-front > .figure { grid-column: 2; grid-row: 2 / span 2; margin: 0; }
-  .box-front .exchange { grid-column: 1 / -1; grid-row: 4; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 34px; margin: 22px 0 0; padding-top: 16px; border-top: 1px solid color-mix(in srgb, var(--label-ink) 25%, transparent); }
+  .box-front .judge { display: contents; }
+  .box-front .judge-precision .headline { grid-column: 1; grid-row: 3; }
+  .box-front .judge-precision .judge-figs { grid-column: 2; grid-row: 2 / span 2; }
+  .box-front .judge-recall .headline { grid-column: 1; grid-row: 4; margin-top: 26px; }
+  .box-front .judge-recall .judge-figs { grid-column: 2; grid-row: 4; margin-top: 26px; }
+  .box-front .exchange { grid-column: 1 / -1; grid-row: 5; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 34px; margin: 22px 0 0; padding-top: 16px; border-top: 1px solid color-mix(in srgb, var(--label-ink) 25%, transparent); }
   .box-front .exchange .line { margin: 0; }
-  .box-front .dateline { grid-column: 1 / -1; grid-row: 5; margin: 10px 0 0; }
-  .box-front .box-links { grid-column: 1 / -1; grid-row: 6; margin-top: 8px; }
-  .box-front .sub-scores { grid-column: 1 / -1; grid-row: 7; }
+  .box-front .dateline { grid-column: 1 / -1; grid-row: 6; margin: 10px 0 0; }
+  .box-front .box-links { grid-column: 1 / -1; grid-row: 7; margin-top: 8px; }
+  .box-front .sub-scores { grid-column: 1 / -1; grid-row: 8; }
   .box-front .exchange .line p { font-size: .98rem; }
   .box-front .exchange .line-recall { flex-direction: row; text-align: left; }
 }
@@ -2434,3 +2432,89 @@ details.score-detail[open] { padding-bottom: 1.4em; }
 /* /essays/: the series, out and to come, each with its one line. */
 .es-cards .es-one { margin: 6px 0 0; font-size: .92rem; line-height: 1.45; color: var(--muted); }
 .es-band { max-width: var(--stage); margin: 0 auto 44px; }
+
+/* Which model gave which score (judges.py, ruling 330): two lines at most, the day's thin with open shapes, the newest
+   model's strong with filled ones. A model is told by its shape and its name; ink only, as everywhere on this paper. */
+.judge { --jd-ink: var(--ink); --jd-soft: var(--muted); --jd-ground: var(--paper); margin: 0 0 30px; }
+.box-front .judge { --jd-ink: var(--label-ink); --jd-soft: color-mix(in srgb, var(--label-ink) 75%, transparent); --jd-ground: var(--label); }
+.judge .headline { grid-template-columns: auto auto minmax(0, 1fr); column-gap: 10px; align-items: center; align-content: start; align-self: start; row-gap: 5px; margin: 0 0 14px; }
+.judge .headline .avatar-link, .judge .headline > .avatar { grid-row: 1 / span 2; }
+.judge .headline .who { grid-column: 2 / -1; grid-row: 1; line-height: 1.2; }
+.judge .headline .big { grid-column: 2; grid-row: 2; margin: 0; line-height: 1.2; }
+.judge .headline .of { grid-column: 3; grid-row: 2; align-self: end; font-size: .8rem; }
+.judge .headline .model { grid-column: 1 / -1; min-height: 0; margin-top: 4px; font-size: .82rem; font-weight: 600; color: var(--jd-ink); }
+.jd-was { grid-column: 1 / -1; font-size: .78rem; line-height: 1.4; color: var(--jd-soft); font-variant-numeric: lining-nums tabular-nums; }
+.judge-figs { min-width: 0; }
+.judge-figs .figure { margin: 0 0 20px; }
+.jd-head { margin: 0 0 8px !important; font: 600 .86rem/1.35 var(--sans); color: var(--jd-ink); }
+.jd-legend { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font: 400 .76rem/1.4 var(--sans); color: var(--jd-ink); font-variant-numeric: lining-nums tabular-nums; }
+.jd-legend li { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+.jd-legend svg { flex: none; }
+.jd-who { color: var(--jd-soft); }
+.jd-sample { width: 30px; height: 14px; overflow: visible; }
+.jd-plot { touch-action: manipulation; }
+.jd-fig .tick, .judge .jd-track .tick { font-size: 11.5px; }
+.jd-fig .tick-end { text-anchor: end; }
+.judge .jd-fig text, .judge .jd-track text { fill: var(--jd-soft); }
+.jd-narrow { display: none; }
+.jd-seat { stroke: var(--jd-ink); stroke-width: 1; }
+.judge .jd-fig .jd-name { fill: var(--jd-ink); font-size: 11.5px; font-weight: 600; paint-order: stroke; stroke: var(--jd-ground); stroke-width: 4px; stroke-linejoin: round; }
+.jd-name-end { text-anchor: end; }
+.jd-day-l { fill: none; stroke: var(--jd-ink, var(--ink)); stroke-width: 1; opacity: .65; }
+.jd-now-l { fill: none; stroke: var(--jd-ink, var(--ink)); stroke-width: 2.2; stroke-linejoin: round; }
+.jd-old-l { fill: none; stroke: var(--jd-ink); stroke-width: 1.2; }
+.jd-day-m { fill: var(--jd-ground, var(--paper)); stroke: var(--jd-ink, var(--ink)); stroke-width: 1.3; stroke-linejoin: round; }
+.jd-now-m { fill: var(--jd-ink, var(--ink)); stroke: var(--jd-ground, var(--paper)); stroke-width: .8; }
+.jd-old-m { fill: var(--jd-ink); }
+.jd-dot { fill: var(--doom-grey); }
+.box .jd-day-m { fill: var(--label); }
+.jd-old { opacity: .38; display: none; }
+.jd-all { width: 1.05rem; height: 1.05rem; margin: 6px 8px 6px 0; accent-color: var(--jd-ink); vertical-align: middle; }
+.jd-switch { font: 500 .78rem var(--sans); color: var(--jd-ink); cursor: pointer; display: inline-block; padding: 10px 0; vertical-align: middle; }
+.jd-all:checked ~ .jd-plot .jd-old { display: inline; }
+.jd-hit { fill: transparent; cursor: pointer; }
+.jd-hit:hover, .jd-hit.on { fill: color-mix(in srgb, var(--jd-ink) 11%, transparent); }
+.jd-read { min-height: 4.5em; margin: 6px 0 0 !important; padding: 0; font: 400 .8rem/1.45 var(--sans); color: var(--jd-soft); font-variant-numeric: lining-nums tabular-nums; }
+.jd-read b { display: block; color: var(--jd-ink); font-weight: 600; }
+.jd-read span, .jd-read i { display: block; }
+.judge .grid { stroke: color-mix(in srgb, var(--jd-ink) 20%, transparent); }
+.judge figcaption { color: var(--jd-soft); }
+.jd-rows { list-style: none; margin: 0; padding: 0; }
+.jd-rows li { display: grid; grid-template-columns: minmax(0, 14.5rem) minmax(0, 1fr) 2.2rem; align-items: center; gap: 0 14px; margin: 0; font: 400 .8rem/1.35 var(--sans); color: var(--jd-ink); }
+.jd-rows .num { font: 600 1rem var(--serif); text-align: right; font-variant-numeric: lining-nums tabular-nums; }
+.jd-track { display: block; width: 100%; height: auto; overflow: visible; }
+.jd-page .headline { max-width: 24rem; }
+.jd-rounds { width: 100%; border-collapse: collapse; margin: 4px 0 20px; font: 400 .8rem/1.4 var(--sans); }
+.jd-rounds caption { text-align: left; font: 600 .66rem var(--sans); letter-spacing: .12em; text-transform: uppercase; padding: 0 0 6px; }
+.jd-rounds th, .jd-rounds td { text-align: left; vertical-align: top; padding: 6px 8px 6px 0; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+.jd-rounds .num { text-align: right; padding-right: 0; font: 600 1rem var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.jd-by { margin: 0; font: 400 .74rem/1.45 var(--sans); font-variant-numeric: lining-nums; }
+.all-scores th, .all-scores td { width: 36%; }
+.all-scores th:first-child { width: 28%; }
+.all-scores tbody th { text-transform: none; letter-spacing: 0; font-weight: 400; font-size: .86rem; color: var(--ink); vertical-align: top; border: 0; padding: 4px 8px; }
+.all-scores tbody td { border: 0; padding: 4px 8px; }
+.all-scores tbody .article th { width: auto; border-top: 1px solid var(--rule); padding-top: 12px; }
+.all-scores tbody .article a { font-weight: 600; }
+.all-scores tbody .article small { display: block; font-size: .74rem; color: var(--muted); }
+.all-scores tbody tr:has(+ .article) > * { padding-bottom: 12px; }
+.all-scores td > .num { font: 600 1rem var(--serif); margin-right: 4px; }
+.all-scores td > .jd-by { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.all-scores .is-same { color: var(--muted); }
+.pr-overview dd small { display: block; margin-top: 2px; font: 400 .74rem/1.4 var(--sans); color: var(--muted); }
+.post-body .jd-legend, .post-body .jd-rows { padding: 0; margin-left: 0; margin-right: 0; }
+.post-body .jd-legend { margin: 0 0 6px; }
+.post-body .jd-rows { margin: 0; }
+.post-body .jd-legend li, .post-body .jd-rows li { margin: 0; }
+.post-body .judge figcaption { margin-left: 0; margin-right: 0; }
+.jm-model { color: var(--muted); font-weight: 400; }
+@media (max-width: 719px) { .jm-model { display: none; } }
+@media (max-width: 640px) {
+  .jd-read { min-height: 7.3em; }
+  .jd-wide { display: none; }
+  .jd-narrow { display: block; }
+  .jd-rows li { grid-template-columns: minmax(0, 1fr) 2.2rem; padding: 0 0 8px; }
+  .jd-rows .jd-row-name { grid-column: 1 / -1; }
+  .jd-rows .jd-scale span { display: none; }
+}
+@media (min-width: 641px) and (max-width: 999px) { .box-front .judge { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 0 26px; } }
+@media (min-width: 1000px) { .box-front .judge .headline { margin-bottom: 0; } }

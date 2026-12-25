@@ -267,6 +267,13 @@ after it, in the words of a page and only there, as the build's last step; `tool
 ## Daily data and what each change regenerates
 
 - `scorecard.yaml`: every judging, never overwritten (JSON, which is valid YAML). `scorecard-history.yaml`: every round.
+  Each record names `model`, `model_id` and `date`, or the build stops. What a judging was is worked out by `judges.py`,
+  never typed: the round an article came out with is "on its day"; another model's judging afterwards is a look back
+  (`kind: backscore`, the build refuses one that says otherwise); a model that has looked back holds the seat, one that
+  never did only stood in. A new model scores the older articles again a few a night (the team's `hm articles judge
+  lookback`), and the figures fill up by themselves. `tools/test_judges.py` proves it, also with five invented
+  generations: `python3 tools/test_judges.py --page OUT.html` draws them. `judges.js` says an article's scores where
+  somebody points; without it the figures stand and each article keeps a tooltip.
 - `box.yaml`: the critics' take on the whole blog. Regenerate it (two fresh sub-agents, Precision on the strongest
   model, Recall on the smallest, given only the scorecard summary and the articles' titles and abstracts) whenever an
   article is published, a correction is made or a back-scoring is recorded; append, never overwrite.

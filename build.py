@@ -27,6 +27,7 @@ import clip
 import dated
 import doom
 import essay
+import judges
 import markdown
 import meter
 import scores
@@ -867,14 +868,12 @@ def newsletter_line(ctx: Ctx) -> str:
     )
 
 
-def judges_means(slug: str) -> str:
-    """The two judges' means of a post, in small figures."""
+def judges_means(ctx: Ctx, slug: str, *, named: bool = False) -> str:
+    """The two judges' means of a post, in small figures; the model in the label, and in words where there is room."""
     latest = CARD.latest(slug)
+    words = ctx.t | {"lang": ctx.lang}
     parts = [
-        f'<span class="jm"><svg class="key" viewBox="0 0 14 14" aria-hidden="true">{scores.mark(role, 7, 7, 4.5)}</svg>'
-        f"{latest[role].mean:.1f}</span>"
-        for role in ("precision", "recall")
-        if role in latest
+        judges.small(latest, role, scores.mark(role, 7, 7, 4.5), words, named=named) for role in scores.ROLES if role in latest
     ]
     return f'<span class="judges-means">{"".join(parts)}</span>' if parts else ""
 
@@ -888,7 +887,7 @@ def entry(ctx: Ctx, p: Post) -> str:
       <h3 class="entry-title"><a href="{p.path(ctx.lang)}">{esc(v.title)}</a></h3>
       <p class="entry-desc">{esc(v.description)}</p>
       <p class="entry-author">{author_link(ctx, p, v.author, marks(p))}</p>
-      <div class="entry-meta">{chips(ctx, p.tags)}{judges_means(p.slug)}</div>
+      <div class="entry-meta">{chips(ctx, p.tags)}{judges_means(ctx, p.slug, named=True)}</div>
     </div>
     <a class="entry-picture" href="{p.path(ctx.lang)}" tabindex="-1" aria-hidden="true">{square(p, v.hero_alt)}</a>
   </li>"""
@@ -903,7 +902,7 @@ def lead(ctx: Ctx, p: Post) -> str:
     return f"""<article class="lead">
   <p class="kicker"><span class="meta">{esc(ctx.t["latest"])}</span>
     <time class="meta" datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time>{chips(ctx, p.tags)}
-    {judges_means(p.slug)}</p>
+    {judges_means(ctx, p.slug, named=True)}</p>
   <h2 class="lead-title"><a href="{p.path(ctx.lang)}">{esc(v.title)}</a></h2>
   <div class="entry-by lead-by"><p class="byline">{author_link(ctx, p, v.author, marks(p), beside_otto=True)}</p>{otto_tag(ctx, p.slug)}</div>
   <a class="lead-picture" href="{p.path(ctx.lang)}" tabindex="-1" aria-hidden="true">
@@ -1021,9 +1020,19 @@ def decimal(value: float, lang: str) -> str:
     return text.replace(".", ",") if lang in {"de", "fr"} else text
 
 
+def judged_articles(ctx: Ctx, posts: list[Post]) -> list[judges.Article]:
+    """The articles that are out, as the judges' figures name them."""
+    return [judges.Article(p.slug, p.date.isoformat(), p.versions[ctx.lang].title, p.path(ctx.lang)) for p in posts]
+
+
+def judges_script() -> str:
+    """What says an article's scores when somebody points at it; the figures stand without it."""
+    return f'\n<script src="/judges.js?v={file_version("judges.js")}" defer></script>'
+
+
 def index_page(ctx: Ctx, posts: list[Post]) -> str:
     """The rolling front page: the lead, Worry or Sweep, a few earlier posts as cards and the rest as lines, the timeline, three panels."""
-    published = [(p.slug, p.date.isoformat()) for p in posts]
+    published = judged_articles(ctx, posts)
     rounds = revision_rounds(posts)
     counts = {
         ctx.t["q_posts"]: str(len(posts)),
@@ -1035,6 +1044,7 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
     take_lines = said_in(take["lines"], ctx.lang, "box.yaml")
     extras = {
         "counts": counts,
+        "script": judges_script(),
         "take": {
             "date": take["date"],
             "articles": take["articles"],
@@ -1167,8 +1177,10 @@ def rolling_corrections(ctx: Ctx) -> str:
 </section>"""
 
 
-CARD = scores.load(ROOT / "scorecard.yaml")
 _RAW = json.loads((ROOT / "scorecard.yaml").read_text(encoding="utf-8"))
+for _why in judges.problems(_RAW["records"]):  # no score without its model and its day (ruling 330)
+    fail("scorecard.yaml", _why)
+CARD = scores.load(ROOT / "scorecard.yaml")
 CONCEPT = _RAW.get("concept", [])
 CONCEPT_LINES = _RAW.get("concept_box", {})
 
@@ -1407,18 +1419,18 @@ def team_inner(ctx: Ctx) -> str:
 </section>"""
 
 
-def voices(role: str) -> tuple[str, str, list[str]]:
-    """The model voicing a referee today, since when, and the earlier ones, from the scorecard data."""
+def voices(role: str) -> tuple[str, str, list[tuple[str, bool]]]:
+    """The model in a referee's seat, since when, and the earlier ones with whether each only stood in: from the scorecard data."""
     firsts: dict[str, str] = {}
-    for j in sorted((j for j in CARD.judgings if j.role == role), key=lambda j: (j.date, j.seq)):
+    for j in sorted((j for j in CARD.judgings if j.role == role), key=lambda j: (j.date, j.seq, j.at)):
         firsts.setdefault(j.model, j.date)
-    for c in CONCEPT:
-        if c["role"] == role:
-            firsts.setdefault(c["model"], c["date"])
-    if not firsts:
+    seats = CARD.judge(role, []).seats
+    if not seats:
         return "", "", []
-    latest = max(CARD.judgings, key=lambda j: (j.role == role, j.date, j.seq)).model
-    return latest, firsts[latest], [m for m in firsts if m != latest]
+    seated = {s.model for s in seats}
+    now = seats[-1].model
+    since = min([firsts[now], *(c["date"] for c in CONCEPT if c["role"] == role and c["model"] == now)])
+    return now, since, [(m, m not in seated) for m in firsts if m != now]
 
 
 def judged_list(ctx: Ctx, role: str, posts: list[Post]) -> str:
@@ -1437,7 +1449,7 @@ def judged_list(ctx: Ctx, role: str, posts: list[Post]) -> str:
                 j.seq,
                 judged_row(
                     ctx,
-                    t["pr_kind_article"],
+                    f"{t['pr_kind_article']} · {j.model}",
                     j.date,
                     str(j.rubric),
                     (f'<a href="{href}">{esc(title)}</a>', f"{j.total}/35"),
@@ -1448,7 +1460,7 @@ def judged_list(ctx: Ctx, role: str, posts: list[Post]) -> str:
         (
             c["date"],
             0,
-            judged_row(ctx, t["pr_kind_concept"], c["date"], str(c["rubric"]), (concept_link, f"{c['total']}/30")),
+            judged_row(ctx, f"{t['pr_kind_concept']} · {c['model']}", c["date"], str(c["rubric"]), (concept_link, f"{c['total']}/30")),
         )
         for c in CONCEPT
         if c["role"] == role
@@ -1474,7 +1486,8 @@ def voice_line(ctx: Ctx, role: str) -> str:
     if not model:
         return ""
     when = long_date(date.fromisoformat(since), ctx.lang)
-    rest = ctx.t["pr_earlier"].format(list=", ".join(earlier)) if earlier else ctx.t["pr_earlier_none"]
+    names = [ctx.t["jd_voice_stood"].format(model=m) if stood else m for m, stood in earlier]
+    rest = ctx.t["pr_earlier"].format(list=", ".join(names)) if names else ctx.t["pr_earlier_none"]
     return f"{esc(ctx.t['pr_voiced'].format(model=model, date=when))} {esc(rest)}"
 
 
@@ -2687,24 +2700,37 @@ def legal_page(ctx: Ctx, name: str) -> str:
 
 
 def score_rows(ctx: Ctx, posts: list[Post]) -> str:
-    """One table row per post: date, title, the latest mean per judge, sources, notes, corrections."""
+    """Every article, both judges: the score of its day and the newest model's, each with the model; sources, notes, corrections."""
+    both = [CARD.judge(role, judged_articles(ctx, posts)) for role in scores.ROLES]
+    places = [{a.slug: i for i, a in enumerate(judge.articles)} for judge in both]
+
+    def cell(judge: judges.Judge, j: scores.Judging | None, css: str = "") -> str:
+        if j is None:
+            return f"<td>{esc(ctx.t['not_yet'])}</td>"
+        when = judges.day(j.date, ctx.lang)
+        return (
+            f'<td{css}><b class="num">{judges.num(j.mean, ctx.lang)}</b> <span class="jd-by" title="{esc(when)}">'
+            f"{judges.key(judge.shape[j.model_id], judges.css_of(j, judge.newest))} {esc(j.model)}</span></td>"
+        )
+
     rows = []
     for p in posts:
-        latest = CARD.latest(p.slug)
-        cells = "".join(
-            f'<td class="num">{latest[r].mean:.1f}</td>'
-            if r in latest
-            else f'<td class="num">{esc(ctx.t["not_yet"])}</td>'
-            for r in ("precision", "recall")
-        )
         v = p.versions[ctx.lang]
         sources = numbered(v.frame.get("sources", "")).count('<li id="source-')
-        rows.append(
-            f'<tr><td><time datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time></td>'
-            f'<td><a href="{p.path(ctx.lang)}">{esc(v.title)}</a></td>{cells}'
-            f'<td class="num">{sources}</td><td class="num">{v.notes}</td>'
-            f'<td class="num">{sum(c["post"] == p.slug for c in CORRECTIONS)}</td></tr>'
-        )
+        counts = (("sc_sources", sources), ("sc_notes", v.notes), ("sc_corrections", sum(c["post"] == p.slug for c in CORRECTIONS)))
+        for k, (judge, at) in enumerate(zip(both, places, strict=True)):
+            i = at.get(p.slug)
+            first, now = (None, None) if i is None else (judge.first[i], judge.now[i])
+            same = ' class="is-same"' if now is not None and now is first else ""
+            if k == 0:
+                rows.append(
+                    f'<tr class="article"><th colspan="3" scope="colgroup"><a href="{p.path(ctx.lang)}">{esc(v.title)}</a>'
+                    f'<small><time datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time> · '
+                    f"{' · '.join(f'{esc(ctx.t[name])} {n}' for name, n in counts)}</small></th></tr>"
+                )
+            rows.append(
+                f'<tr><th scope="row">{esc(ctx.t["role_" + judge.role])}</th>{cell(judge, first)}{cell(judge, now, same)}</tr>'
+            )
     return "".join(rows)
 
 
@@ -2723,21 +2749,30 @@ def overview(ctx: Ctx, posts: list[Post]) -> str:
     t = ctx.t
     judged = [p for p in posts if {"precision", "recall"} <= set(CARD.latest(p.slug))]
     newest = judged[0]  # posts come newest first
-    def mean(role: str) -> str:
-        return f"{sum(CARD.latest(p.slug)[role].total for p in judged) / len(judged):.1f}".replace(
-            ".", "," if ctx.lang in {"de", "fr"} else "."
-        )
+    both = {role: CARD.judge(role, judged_articles(ctx, posts)) for role in scores.ROLES}
+
+    def mean(role: str) -> tuple[str, str]:
+        judge = both[role]
+        of = [j.total for j in judge.now if j]
+        now = f"{decimal(sum(of) / len(of), ctx.lang)}/35"
+        if len(judge.seats) == 1 and not judge.standins:
+            return now, judge.newest.model
+        day = decimal(sum(j.total for j in judge.first) / len(judge.first), ctx.lang)
+        return now, f"{judge.newest.model} · {t['jd_was'].format(score=f'{day}/35')}"
+
     cleared = sum(has_cleared(p) for p in judged)
     nl = CARD.latest(newest.slug)
     cells = [
         (t["ov_judged"], str(len(judged))),
-        (t["ov_mean_precision"], f"{mean('precision')}/35"),
-        (t["ov_mean_recall"], f"{mean('recall')}/35"),
+        (t["ov_mean_precision"], *mean("precision")),
+        (t["ov_mean_recall"], *mean("recall")),
         (t["ov_cleared"], f"{round(100 * cleared / len(judged))} % ({cleared}/{len(judged)})"),
         (t["ov_newest"], f"{nl['precision'].total}/35 · {nl['recall'].total}/35"),
         (t["ov_threshold"], f"{MIN_TOTAL}/35"),
     ]
-    items = "".join(f"<div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>" for k, v in cells)
+    items = "".join(
+        f"<div><dt>{esc(k)}</dt><dd>{esc(v)}{''.join(f'<small>{esc(x)}</small>' for x in more)}</dd></div>" for k, v, *more in cells
+    )
     return f'<section class="pr-overview" aria-label="{esc(t["ov_head"])}"><h2>{esc(t["ov_head"])}</h2><dl>{items}</dl></section>'
 
 
@@ -2760,17 +2795,12 @@ def score_detail(ctx: Ctx, p: Post, is_open: bool = False) -> str:
     cleared = has_cleared(p)
     verdict = t["cleared"] if cleared else t["not_cleared"]
     totals = "".join(
-        f"<p><b>{esc(t['role_' + role])}</b> ({esc(j.model)}): {esc(t['sc_total'])} {j.total}/35. "
+        f"<p><b>{esc(t['role_' + role])}</b> ({esc(j.model)}, {esc(judges.day(j.date, ctx.lang))}): {esc(t['sc_total'])} {j.total}/35. "
         f"{esc(t['one_change'])}: {said(j.one_change, ctx)}</p>"
         for role, j in (("precision", pr), ("recall", rc))
         if j
     )
-    older = [j for j in CARD.history(p.slug) if j not in latest.values()]
-    hist = "".join(
-        f"<li>{esc(j.date)}, rubric v{esc(j.rubric)}, {esc(t['role_' + j.role])} ({esc(j.model)}): {j.total}/35</li>"
-        for j in older
-    )
-    hist_html = f"<h4>{esc(t['history'])}</h4><ul>{hist}</ul>" if hist else ""
+    record = judges.rounds_table(CARD.judgings, p.slug, labels(ctx)) if latest else ""
     v = p.versions[ctx.lang]
     n = lambda j: f"{j.total}/35" if j else esc(t["not_yet"])
     return f"""<details class="score-detail" id="{p.slug}"{" open" if is_open else ""}>
@@ -2783,7 +2813,7 @@ def score_detail(ctx: Ctx, p: Post, is_open: bool = False) -> str:
 <th class="num" colspan="2">{critic_head(ctx, "recall")}</th></tr></thead>
 <tbody>{rows}</tbody></table></div>
 {totals}
-{hist_html}
+{record}
 </details>"""
 
 
@@ -2813,18 +2843,14 @@ def exchange_html(ctx: Ctx, take: dict[str, object]) -> str:
 def pr_page(ctx: Ctx, posts: list[Post]) -> str:
     """Precision and Recall: the two in their box, what they judge, their take, the concept, every score, the method."""
     t = ctx.t
-    head_cells = "".join(f'<th class="num">{critic_head(ctx, r)}</th>' for r in ("precision", "recall"))
-    table = f"""<div class="table-wrap"><table class="scores-table">
-<thead><tr><th>{esc(t["sc_post"])}</th><th></th>{head_cells}<th class="num">{esc(t["sc_sources"])}</th>
-<th class="num">{esc(t["sc_notes"])}</th><th class="num">{esc(t["sc_corrections"])}</th></tr></thead>
+    table = f"""<div class="table-wrap"><table class="scores-table all-scores">
+<thead><tr><th>{esc(t["sc_post"])}</th><th>{esc(t["jd_t_day"])}</th><th>{esc(t["jd_t_now"])}</th></tr></thead>
 <tbody>{score_rows(ctx, posts)}</tbody></table></div>"""
-    published = [(p.slug, p.date.isoformat()) for p in posts]
-    figure = f"""<figure class="figure">{scores.quality_figure(CARD, published, t | {"lang": ctx.lang})}
-<figcaption><span class="fig-no">{esc(t["fig"])} 1.</span> {esc(t["fig3_caption"])}</figcaption></figure>"""
+    figure = f'<div class="jd-page">{scores.judge_blocks(CARD, judged_articles(ctx, posts), labels(ctx))}</div>'
     method = "".join(
         f"<p>{esc(t[k].format(rubric=CARD.rubric))}</p>" for k in ("sc_method_1", "sc_method_2", "sc_method_3")
     )
-    judges = "".join(f"<li>{esc(t[k])}</li>" for k in ("pr_judge_1", "pr_judge_2", "pr_judge_3"))
+    kinds = "".join(f"<li>{esc(t[k])}</li>" for k in ("pr_judge_1", "pr_judge_2", "pr_judge_3"))
     earlier = "".join(exchange_html(ctx, take) for take in dated.newest_first(TAKES[:-1], key=lambda x: x["date"]))
     earlier_html = f"<h2>{esc(t['what_before'])}</h2>{earlier}" if earlier else ""
     inner = f"""<figure class="hero box-hero">{scores.picture_of_the_box("box-photo")}</figure>
@@ -2834,7 +2860,7 @@ def pr_page(ctx: Ctx, posts: list[Post]) -> str:
 <h2>{esc(t["sc_over_time"])}</h2>
 {figure}
 <h2>{esc(t["pr_judge_head"])}</h2>
-<ul class="pr-judges">{judges}</ul>
+<ul class="pr-judges">{kinds}</ul>
 <h2>{esc(t["pr_take_head"])}</h2>
 {exchange_html(ctx, TAKES[-1])}
 <div id="concept">{concept(ctx)}</div>
@@ -2846,7 +2872,7 @@ def pr_page(ctx: Ctx, posts: list[Post]) -> str:
 {method}
 <p><a href="{prefix(ctx.lang)}/rubric/">{esc(t["rubric_link"])} →</a></p>
 <h2>{esc(t["sc_caveats"])}</h2>
-<p>{esc(t["sc_caveat"])}</p>"""
+<p>{esc(t["sc_caveat"])}</p>{judges_script()}"""
     return simple_page(ctx, Head(t["pr_title"], t["pr_intro"], "/precision-and-recall/"), t["pr_intro"], inner, sub=t["pr_sub"])
 
 
