@@ -2,7 +2,8 @@
 // Guardrail's felt hand comes in and taps beside it, or Pip looks over its edge, and the button answers with a wobble; at the
 // question to stay (under an article, at the end of the Shorts and in their sheet) one of three climbs onto the edge of the
 // large button, whichever way that is, and leans over its words (`rule.end.point` would let the hand tap at them); when Substack's form is open he stands on the edge of
-// its card, around which a sewn line runs once. They are decoration: no press reaches them, no reader
+// its card, around which a sewn line runs once. A small one does the same at the letter's button under "The facts, briefly",
+// and in the Shorts the red hat wobbles and one looks over its edge. They are decoration: no press reaches them, no reader
 // hears of them, nothing moves the page, and their pictures load only when they come. One at a time, never while a menu, a
 // player or the whole consent text is open, never again on this page once somebody has pressed one of the ways. Who asked for
 // less motion sees them stand. Nothing is stored. While one
@@ -15,6 +16,8 @@
     foot: { first: [1.5, 4], next: [8, 24], most: 8, stay: [1.4, 2.6], hand: 1 / 2, taps: [2, 4] }, // hand: how often the hand, else Pip
     end: { first: [0, 0], move: [3, 8], who: ["pip", "context", "bit"], seam: true, // there with the first sight of the button
       point: false, hand: [2.5, 4], again: [9, 16], taps: [2, 4], most: 5 }, // point: after a while the hand taps at its words; off: three of ten test readers, themselves AIs, took it there for a sales trick (25 December 2026)
+    row: 0.6, // how large he is at the letter under the facts
+    hat: { first: [2, 4], next: [8, 20], most: 8, stay: [0.8, 1.4], high: 48 }, // the Shorts: seconds after a film has begun; high: pixels at most
     small: 760, // up to this width Pip at the foot is smaller and gone within three seconds
     pointed: 8,
   };
@@ -25,7 +28,7 @@
   const row = box?.closest(".friend-row");
   if (!row || !Element.prototype.animate) return;
   const button = box.querySelector("summary");
-  const hosts = [...document.querySelectorAll(".friend-end, .stay-sheet")]; // where the question stands
+  const hosts = [...document.querySelectorAll(".friend-end, .stay-sheet, .keep-row")]; // where the question stands
   const phone = () => innerWidth <= rule.small;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const between = ([a, b]) => a + Math.random() * (b - a);
@@ -56,10 +59,13 @@
   const edge = () => {
     const sheet = hosts.find(host => host.open);
     for (const host of sheet ? [sheet] : hosts) {
-      const node = host.querySelector(".fw-form iframe") || host.querySelector(".fw > .fw-letter");
+      const small = host.matches(".keep-row"); // the row under the facts: its form opens below it
+      const card = small ? host.nextElementSibling : host;
+      const form = card?.querySelector(small ? ":scope > iframe" : ".fw-form iframe");
+      const node = form || host.querySelector(small ? "[data-friend='newsletter']" : ".fw > .fw-letter");
       const at = node?.getBoundingClientRect();
       if (!at?.width || (node.matches("iframe") && at.top - node.previousElementSibling.getBoundingClientRect().bottom < 60)) continue; // a low screen keeps the room for the address field
-      if (at.top < innerHeight - 6 && at.top > (sheet ? 0 : 90)) return { host, node, at };
+      if (at.top < innerHeight - 6 && at.top > (sheet ? 0 : 90)) return { host: form ? card : host, node, at, size: small && !form ? rule.row : 1 };
     }
     return null;
   };
@@ -97,6 +103,7 @@
     who.node.remove();
     who.seam?.remove();
     who.tap?.remove();
+    who.sign?.cancel();
     if (here === who) here = null;
   }
 
@@ -152,7 +159,8 @@
       // Over the beginning of the button's words, or their end; on the card at its corner.
       const words = on.node.querySelector?.("b")?.getBoundingClientRect() || { left: on.at.left + 66, right: on.at.right - 66 };
       const wide = who.node.offsetWidth;
-      const x = who.turned ? Math.min(words.right + 62, on.at.right - 4) - wide : Math.max(words.left - 62, on.at.left + 4);
+      const lean = 62 * on.size;
+      const x = who.turned ? Math.min(words.right + lean, on.at.right - 4) - wide : Math.max(words.left - lean, on.at.left + 4);
       put(who.node, { top: `${on.at.top - all.top - high + down}px`, left: `${x - all.left}px` });
       if (who.tap) { // the hand at the other end of the words, its tip on the button's edge
         const tip = who.turned ? words.left + 14 : words.right - 14;
@@ -184,8 +192,9 @@
   }
   // He takes his place, on the button or on the card; there a sewn line runs around it once.
   async function settle(who) {
-    const { host, node } = edge();
+    const { host, node, size } = edge();
     who.on = node;
+    who.node.style.setProperty("--k", size);
     who.next = Infinity;
     if (rule.end.seam && node.matches("iframe")) who.seam = seam(host);
     place(who);
@@ -230,17 +239,103 @@
     return line;
   }
 
+  // ----- in the Shorts -----
+  // The hat among a film's round buttons: its sign wobbles, never the button, and one looks over its edge where there is free
+  // room above it: not over a line of words, and not higher than the dark ground the buttons stand on, where the film has words.
+  const stream = document.querySelector(".stream-app");
+  let film = null; // the Short on the screen
+  let came = 0;
+  let begun = Infinity;
+  let nextHat = Infinity;
+  let hats = 0;
+  const meets = (a, b) => a.left < b.right + 3 && a.right > b.left - 3 && a.top < b.bottom + 2 && a.bottom > b.top - 2;
+  function room(hat) {
+    const at = hat.getBoundingClientRect();
+    const ground = film.querySelector(".short-band")?.getBoundingClientRect();
+    const beside = ground && ground.top > at.top - 20; // a wide screen: the buttons stand beside the film
+    const high = Math.min(rule.hat.high, beside ? Infinity : at.top - (ground?.top ?? at.top - rule.hat.high));
+    if (high < 30) return null;
+    const words = [...film.querySelectorAll(".short-set, .short-kicker, .short-title")].flatMap(line => { const all = document.createRange(); all.selectNodeContents(line); return [...all.getClientRects()]; });
+    const size = high / 84;
+    const sides = Math.random() < 0.5 ? [false, true] : [true, false];
+    for (const step of [0, 8, 16, 24]) for (const turned of sides) for (const way of [1, -1]) {
+      const face = (at.left + at.right) / 2 + step * way;
+      const left = turned ? face - 48 * size : face - 62 * size;
+      const box_ = { left, right: left + 110 * size, top: at.top - high, bottom: at.top };
+      if (box_.left > 2 && box_.right < innerWidth - 2 && !words.some(each => meets(box_, each))) return { at, size, high, turned, x: turned ? face + 78 * size - 140 * size : face - 78 * size };
+    }
+    return null;
+  }
+  async function look() {
+    const hat = film.querySelector(".short-stay");
+    const sign = hat.querySelector("svg");
+    hats += 1;
+    if (!calm.matches && now() > hush) wobbling = sign.animate([0, -14, 12, -9, 6, 0].map(turn => ({ transform: `rotate(${turn}deg)` })), { duration: 750, easing: "ease-in-out" });
+    const free_ = room(hat);
+    if (!free_) { await under(hat, sign); return; }
+    const name = choose();
+    const who = { at: "hat", what: name, turned: free_.turned, film, ...make(`pr-climb pr-${name}`, name) };
+    here = who;
+    await who.picture.decode().catch(() => {});
+    if (here !== who || !who.picture.naturalWidth || !busyless()) { gone(who); return; }
+    last = name;
+    who.node.classList.toggle("turned", who.turned);
+    hat.parentNode.append(who.node);
+    const all = hat.parentNode.getBoundingClientRect();
+    put(who.node, { "--k": free_.size, left: `${free_.x - all.left}px`, top: `${free_.at.top - all.top - free_.high + 1}px` });
+    await move(who.picture, [{ translate: "0 105%" }, { translate: "0 -5%", offset: 0.75 }, { translate: "0 0" }], 0.55, { easing: "ease-out" });
+    if (here === who) await move(who.picture, [{ rotate: "0deg" }, { rotate: "8deg" }, { rotate: "2deg" }, { rotate: "8deg" }, { rotate: "0deg" }], 1.1, { easing: "ease-in-out" });
+    await wait(between(rule.hat.stay));
+    if (here === who) await move(who.picture, [{ translate: "0 0" }, { translate: "0 105%" }], 0.4, { easing: "ease-in", fill: "forwards" });
+    gone(who);
+  }
+  // No free room above it (a line of words stands there): then Bit, who has no hat of his own, looks out from under this one,
+  // inside the round button.
+  async function under(hat, sign) {
+    const who = { at: "hat", what: "bit", film, ...make("pr-in", "bit") };
+    here = who;
+    await who.picture.decode().catch(() => {});
+    if (here !== who || !who.picture.naturalWidth || !busyless()) { gone(who); return; }
+    hat.prepend(who.node);
+    if (calm.matches) sign.style.translate = "0 -30%";
+    else {
+      await wait(0.6); // after the wobble
+      const up_ = [{ translate: "0 0" }, { translate: "0 -30%", offset: 0.14 }, { translate: "0 -24%", offset: 0.2 }, { translate: "0 -30%", offset: 0.86 }, { translate: "0 0" }];
+      who.sign = sign.animate(up_, { duration: 3000, easing: "ease-in-out" });
+      move(who.picture, [{ translate: "0 110%" }, { translate: "0 0", offset: 0.16 }, { translate: "0 0", rotate: "-7deg", offset: 0.42 }, { translate: "0 0", rotate: "7deg", offset: 0.66 }, { translate: "0 0", offset: 0.84 }, { translate: "0 110%" }], 3, { easing: "ease-in-out" });
+    }
+    await wait(2.9);
+    gone(who);
+    sign.style.translate = "";
+  }
+  const busyless = () => rule.on && !document.hidden && !pressed && root.classList.contains("stream-on")
+    && !open("dialog[open], .short-more[open], .stay-thanks, .consent-all") && !document.activeElement?.matches("select");
+  function shorts() {
+    const middle = innerHeight / 2;
+    const on = [...stream.querySelectorAll(".short")].find(each => { const at = each.getBoundingClientRect(); return at.height && Math.abs((at.top + at.bottom) / 2 - middle) < innerHeight / 4; }) || null;
+    if (on !== film) { film = on; came = now(); begun = Infinity; }
+    if (here?.at === "hat" && (here.film !== film || !busyless())) gone(here);
+    if (!film?.querySelector(".short-stay")) return;
+    const video = film.querySelector("video");
+    if (begun === Infinity && (video ? !video.paused && video.currentTime > 0 : true)) { begun = now(); if (nextHat === Infinity) nextHat = begun + between(rule.hat.first); }
+    if (here || hats >= rule.hat.most || !busyless() || now() < nextHat || now() < begun + 1 || now() < came + 1) return;
+    nextHat = Infinity;
+    look().finally(() => { nextHat = now() + between(rule.hat.next); });
+  }
+
   // ----- who comes when -----
   setInterval(() => {
+    if (stream && root.classList.contains("stream-on")) shorts();
     const may = free();
     const at = stands();
     if (at && !was) next = now() + between(rule.foot.first);
     was = !!at;
     const on = edge();
     if (!chosen && !here && may && near()) { chosen = choose(); picture(chosen); }
-    if (here?.node.isConnected) { root.dataset.pointed = here.at === "foot" ? "button" : "letter"; until = now() + rule.pointed; }
+    if (here?.node.isConnected) { root.dataset.pointed = here.at === "end" ? "letter" : "button"; until = now() + rule.pointed; }
     else if (root.dataset.pointed && now() > until) delete root.dataset.pointed;
     if (!on) climb = Infinity; else if (climb === Infinity) climb = now() + between(rule.end.first);
+    if (here?.at === "hat") return;
     if (here) {
       if (!here.node.isConnected) return; // his picture is on the way
       const form = here.at === "end" && !!on?.node.matches("iframe");

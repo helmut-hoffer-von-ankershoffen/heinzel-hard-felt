@@ -1378,6 +1378,11 @@ html.listen-small.asking .dock { padding-bottom: 0; }
   .keep-row svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .keep-row b { font-weight: 600; }
   .keep-row + .fw-form { display: block; margin-bottom: 1.4em; }
+  /* Where the two do not fit side by side the letter stands above: so the free room over the row is always the letter's own */
+  .js .keep-row { position: relative; flex-wrap: wrap-reverse; margin-top: 44px; }
+  .keep-row > :is(small, .fw-copy) { order: -1; }
+  .keep-row > .fw-copy { order: -2; }
+  .keep-row + .fw-form { position: relative; }
   .keep-row > .fw-copy { flex: 1 0 100%; }
   .keep-row > small { flex: 1 0 100%; margin-top: -2px; color: var(--muted); font: 400 .74rem/1.35 var(--sans); text-align: center; }
   .keep-row > *:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
@@ -2755,11 +2760,16 @@ html.stream-on .stay-card { height: 100%; }
 .js :is(.friend-end, .stay-sheet) > .fw:not(.typing) { margin-top: calc(var(--climb) + 4px); }
 .js :is(.friend-end, .stay-sheet) > .fw.typing { margin-top: 0; }
 .js :is(.friend-end, .stay-sheet) > .fw.typing .fw-form p { margin-bottom: calc(var(--climb) + 8px); }
-@media (max-height: 620px) { .js :is(.friend-end, .stay-sheet) > .fw.typing .fw-form p { margin-bottom: 12px; } } /* there the address field matters more */
-.pr-climb { width: 140px; height: var(--climb); }
-.pr-pip img { left: 16px; top: 14px; height: 118px; transform: rotate(58deg); }
-.pr-context img { left: 20px; top: 5px; height: 118px; transform: rotate(18deg); }
-.pr-bit img { left: 18px; top: 3px; height: 88px; transform: rotate(20deg); }
+.js .keep-row + .fw-form p { margin-bottom: 92px; }
+@media (max-height: 620px) { .js :is(:is(.friend-end, .stay-sheet) > .fw.typing .fw-form, .keep-row + .fw-form) p { margin-bottom: 12px; } } /* there the address field matters more */
+.pr-climb { width: calc(140px * var(--k, 1)); height: calc(84px * var(--k, 1)); }
+.pr-pip img { left: calc(16px * var(--k, 1)); top: calc(14px * var(--k, 1)); height: calc(118px * var(--k, 1)); transform: rotate(58deg); }
+.pr-context img { left: calc(20px * var(--k, 1)); top: calc(5px * var(--k, 1)); height: calc(118px * var(--k, 1)); transform: rotate(18deg); }
+.pr-bit img { left: calc(18px * var(--k, 1)); top: calc(3px * var(--k, 1)); height: calc(88px * var(--k, 1)); transform: rotate(20deg); }
+.short-stay { position: relative; }
+.short-stay > svg { position: relative; z-index: 1; }
+.pr-in { inset: 0; border-radius: 50%; }
+.pr-in img { left: 12%; top: 38%; height: 118%; }
 .pr-seam { overflow: visible; }
 .pr-seam rect { width: calc(100% - 4px); height: calc(100% - 4px); fill: none; stroke: #fff; stroke-width: 6; stroke-dasharray: 1; }
 .pr-seam .pr-thread { stroke: var(--hat); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 9 7; }

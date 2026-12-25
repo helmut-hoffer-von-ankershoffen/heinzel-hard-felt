@@ -51,7 +51,7 @@ An article has a heart (`heart`): beside "Share", at the foot and first in the q
 `hardfelt-liked` that the Shorts use too: read it again before every change. Whoever gives it is asked once to stay in touch.
 
 The Heinzels are the promoters (`promoters.js`, `images/promoters/`): a felt hand or Pip at "Become a friend", one of three on the large
-button of the question to stay. They are decoration (no press, no reader, no layout shift), and every timing stands in the one object
+button of the question to stay, a small one at the letter under the facts, and in the Shorts one at the red hat, or under it. They are decoration (no press, no reader, no layout shift), and every timing stands in the one object
 `rule` at the head of the script: `on: false` sends them all home.
 
 ## Tags
