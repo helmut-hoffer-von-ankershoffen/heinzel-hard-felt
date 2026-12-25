@@ -2194,7 +2194,7 @@ def keep_row(ctx: Ctx, slug: str) -> str:
     t = ctx.t
     letter = f"{NEWSLETTER}?utm_source=hard-felt&utm_medium=friend&utm_campaign={slug}&utm_content=top"
     strings = esc(json.dumps({"done": t["friend_copied"], "copy": t["copy_word"]}, ensure_ascii=False))
-    return f"""<div class="keep-row"><button type="button" data-friend="share" data-friend-at="top" data-strings="{strings}" hidden>{ICON_SEND}<b>{esc(t["keep_send"])}</b></button><a data-friend="newsletter" data-friend-at="top" href="{esc(letter)}" rel="noopener">{LOGO_NEWSLETTER}<b>{esc(t["friend_letter"])}</b></a><small>{esc(t["form_before"])}</small></div>"""
+    return f"""<div class="keep-row"><button type="button" data-friend="share" data-friend-at="top" data-strings="{strings}" hidden>{ICON_SEND}<b>{esc(t["keep_send"])}</b></button><a data-friend="newsletter" data-friend-at="top" href="{esc(letter)}" rel="noopener">{LOGO_NEWSLETTER}<b>{esc(t["friend_letter"])}</b></a></div>"""
 
 
 def with_brief(ctx: Ctx, v: Version, slug: str, body: str) -> str:
