@@ -2115,12 +2115,17 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
 .shop-terms { max-width: var(--text); margin: 0 auto 36px; padding: 0 var(--gutter-r) 0 var(--gutter-l); font: 400 .82rem/1.5 var(--sans); color: var(--muted); }
 .shop-terms ul { padding-left: 1.1em; }
 
-/* Wide screens: the sections stay too, under the top strip (the owner, 13 December 2026); a short window scrolls
-   both away. The paper runs to the window's edges by a shadow, so nothing shows beside the stuck line. */
+/* Wide screens: one line stays at a time, as on a phone (the owner, 25 December 2026; both stayed since the 13th): the top
+   strip while the masthead goes by, then the sections with Hard Felt's mark push it out and take its place; a short window
+   scrolls both away. The paper runs to the window's edges by a shadow, so nothing shows beside the stuck line. */
 @media (min-width: 600px) and (min-height: 521px) {
-  :root { --nav-h: 43px; }
-  html { scroll-padding-top: calc(var(--topbar-h) + var(--nav-h) + 8px); }
-  .sitebar { position: sticky; top: var(--topbar-h); z-index: 24; background: var(--paper); box-shadow: 0 0 0 100vmax var(--paper), 0 1px 0 100vmax var(--rule); clip-path: inset(0 -100vmax -1px); }
+  :root { --nav-h: 43px; --topbar-h: 0px; }
+  html { scroll-padding-top: calc(var(--nav-h) + 8px); }
+  .top { display: block; }
+  .sitenav { align-items: center; }
+  .sitenav a.nav-home:first-child { display: inline-flex; align-items: center; gap: 8px; }
+  .nav-mark { display: block; width: 26px; height: 26px; margin: -7px 0; border-radius: 4px; } /* the line keeps its height */
+  .sitebar { position: sticky; top: 0; z-index: 24; background: var(--paper); box-shadow: 0 0 0 100vmax var(--paper), 0 1px 0 100vmax var(--rule); clip-path: inset(0 -100vmax -1px); }
   .tl-scrub { top: calc(var(--topbar-h) + var(--nav-h)); }
   .article-grid .facts { top: calc(var(--topbar-h) + var(--nav-h) + 16px); }
 }
