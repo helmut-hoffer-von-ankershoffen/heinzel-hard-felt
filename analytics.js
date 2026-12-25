@@ -141,6 +141,40 @@
     });
   });
 
+  // "Become a friend" (friend.js), the share buttons (share.js) and how far an article is read (stats.js), under Google's
+  // own names where they are true: a press on the newsletter is not a sign_up, which happens at Substack, unseen by us.
+  // Sent under the same condition as the audio, each with the page and its language; a link that leaves goes as a beacon.
+  function tell(name, more) {
+    if (choice !== "allow-2" || !loaded || !window.gtag) return;
+    const slug = document.querySelector("article.post[data-article]")?.dataset.article;
+    window.gtag("event", name, {
+      article: slug || location.pathname, page_language: (root.lang || "en").slice(0, 2), transport_type: "beacon", ...more
+    });
+  }
+  document.addEventListener("hardfelt:friend", event => {
+    const d = event.detail || {};
+    if (d.what === "open") tell("friend_open", { place: String(d.at || ""), how: String(d.how || "") });
+  });
+  document.addEventListener("hardfelt:read", event => {
+    tell("article_progress", { percent: Number(event.detail?.percent) || 0 });
+  });
+  function pressed(event) {
+    const button = event.target.closest?.("[data-friend], [data-share]");
+    if (!button || (event.type === "auxclick" && event.button !== 1)) return;
+    const { friend, share } = button.dataset;
+    const place = button.dataset.friendAt || "article";
+    if (friend === "newsletter") tell("newsletter_open", { place });
+    else if (friend && friend !== "share") tell("follow", { channel: friend, place });
+    else {
+      const article = (button.closest("[data-article]") || document.querySelector("article.post[data-article]"))?.dataset.article;
+      tell("share", {
+        method: share || "friend", content_type: article ? "article" : "page", item_id: article || location.pathname, place
+      });
+    }
+  }
+  document.addEventListener("click", pressed, true);
+  document.addEventListener("auxclick", pressed, true);
+
   banner.querySelector(".consent-decline").addEventListener("click", () => decide("decline"));
   banner.querySelector(".consent-allow").addEventListener("click", () => decide("allow-2"));
 

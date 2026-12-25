@@ -48,15 +48,28 @@ A POST needs `Origin: https://hard-felt.com` (or the old host), for the set `htt
 route (the address only feeds a hash for the limiter), else 429.
 
 `POST /stats` body, at most 2 KB and 10 events:
-`{"v":1,"lang":"en","vid":"<uuid, only after Accept>","events":[["<key>","<metric>"]]}`, or on withdrawal
+`{"v":1,"lang":"en","from":"<origin>","vid":"<uuid, only after Accept>","events":[["<key>","<metric>"]]}`, or on withdrawal
 `{"v":1,"forget":"<uuid>"}`. Keys: `<series>/<n>` (listed in `/shorts/keys.json`) and `post/<slug>` (listed in
-`/stats-keys.json`); others are dropped. Requests with `DNT: 1`, `Sec-GPC: 1` or a bot's user agent are answered
+`/stats-keys.json`), and `page/<first folder>` for every other page (`page/home`; not on the Worker's list: `page/other`);
+others are dropped. Requests with `DNT: 1`, `Sec-GPC: 1` or a bot's user agent are answered
 and not counted. The browser side is `stats.js` (and `shorts.js` for a Short's visit); it sends nothing with Do Not
 Track, Global Privacy Control or an automated browser.
 
 Articles' share buttons are counted when they carry `data-share="<target>"` inside an element with
 `data-article="<slug>"` (or on an article page). Targets: native, copy, email, messages, whatsapp, telegram,
 signal, x, linkedin, facebook, bluesky, mastodon, threads, reddit, hackernews, wechat, weibo, other.
+
+### From reader to friend
+
+"Become a friend" (`friend.js`) is counted by `stats.js`, each thing once in a visit of a page, for the article or the page:
+`friend_open` (and `friend_open_<foot|end>_<hover|press>`), `friend_press` (any way), `friend_<newsletter|instagram|youtube|share>_<foot|end>`.
+Markup: `data-friend="<way>"` with `data-friend-at="foot|end"`; opening is the event `hardfelt:friend`
+(`{what:"open", at, how}`). A press is not yet a subscriber or a follower: that happens at Substack, Instagram and YouTube.
+
+`from` is one word for where the page was opened from: newsletter, instagram, youtube, x, search, band, friend (an address that was
+shared, `utm_source=friend`), other, direct, inside (another page of ours). The browser makes it from `utm_source` and the
+page before, and sends nothing else of them. The steps view, page_view, read_50, finished, friend_open, friend_press and
+friend_<way> are kept once more as `from_<origin>_<step>`: totals like every other. Since 25 December 2026.
 
 ## Reading (the owner's tools)
 
@@ -65,6 +78,7 @@ With the owner's Cloudflare sign-in (`npx cf auth whoami`, or wrangler). Each ro
 ```sh
 cf d1 query eac05f5b-168a-441f-8d8e-7301c5268be2 --sql "SELECT json FROM report_shorts   WHERE day BETWEEN '2026-12-01' AND '2026-12-31' ORDER BY day, key, lang"
 cf d1 query eac05f5b-168a-441f-8d8e-7301c5268be2 --sql "SELECT json FROM report_articles WHERE day BETWEEN '2026-12-01' AND '2026-12-31' ORDER BY day, key, lang"
+cf d1 query eac05f5b-168a-441f-8d8e-7301c5268be2 --sql "SELECT json FROM report_friends  WHERE day BETWEEN '2026-12-25' AND '2026-12-31' ORDER BY day, key, lang"
 cf d1 query eac05f5b-168a-441f-8d8e-7301c5268be2 --sql "SELECT json FROM report_visitors WHERE day BETWEEN '2026-12-01' AND '2026-12-31' ORDER BY day, key"
 ```
 
@@ -84,6 +98,9 @@ cf d1 query eac05f5b-168a-441f-8d8e-7301c5268be2 --sql "SELECT json FROM report_
  "audio_plays":2,"audio_completes":1,"shares":1,"share_targets":{"whatsapp":1},"shop_clicks":0,"shop_products":{}}
 // shop (view report_shop, same query): links pressed on the /shop/ page itself
 {"day":"2026-12-12","key":"shop","lang":"en","shop_clicks":3,"shop_products":{"pip-asks-1-mug":2,"all":1}}
+// friends (view report_friends, same query): one per day, article or page, and page language; only what happened is there
+{"day":"2026-12-26","key":"post/the-usual-delay","lang":"en","counts":{"friend_open":3,"friend_open_foot_hover":3,"friend_press":1,
+ "friend_newsletter_foot":1,"from_instagram_view":9,"from_instagram_read_50":4,"from_instagram_friend_open":3}}
 // visitors: one per day and page, and one with key "*" for the whole of the counted pages
 {"day":"2026-12-12","key":"*","visitors":40,"consented":9,"returning":4,"repeat_views":6}
 ```
@@ -117,7 +134,7 @@ visit, and on withdrawal.
 
 ## Deploy
 
-From this directory: `npm test && npm ci && npx cf deploy`. Schema (repeatable):
+From this directory, on a current `main`: `npm test && npm ci && npx cf deploy`. Schema (repeatable; before the Worker when a view changes):
 `npx cf d1 query eac05f5b-168a-441f-8d8e-7301c5268be2 --sql="$(cat schema.sql)"`.
 
 Read-only check: `curl -s https://hard-felt.com/likes`, `curl -s https://latent-heinzels.com/likes`, and

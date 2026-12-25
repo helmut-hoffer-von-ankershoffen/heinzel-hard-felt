@@ -1,5 +1,6 @@
-// Our own counting of articles and Shorts. No third-party code. Sent in batches to /stats (same site): the page, what
-// happened and the page's language. No cookie, nothing about the reader. Only after Accept on the consent banner does
+// Our own counting of articles, Shorts and pages. No third-party code. Sent in batches to /stats (same site): the page,
+// what happened, the page's language and one word for where the visit came from. No cookie, nothing about the reader.
+// Only after Accept on the consent banner does
 // a random ID, kept in this browser for at most 13 months, go along, so that returning visitors can be counted;
 // declining or withdrawing deletes it here and on the server. Nothing is counted with Do Not Track or Global Privacy
 // Control, or from an automated browser. The privacy notice says all this: change both together.
@@ -14,6 +15,30 @@
   var queue = [];
   var queued = null; // the ID the waiting events go with
   var timer = 0;
+
+  // Where this page was opened from, as one word: worked out here, once, from the address (utm_source) and the page
+  // before. The address of that page is never sent or kept, only the word. "inside" is another page of ours.
+  var KINDS = [
+    ["friend", /^friend$/, null],
+    ["newsletter", /^(newsletter|substack|hardfelt|email)$/, /(^|\.)substack\.com$/],
+    ["instagram", /^(instagram|ig)$/, /(^|\.)instagram\.com$/],
+    ["youtube", /^(youtube|yt)$/, /(^|\.)(youtube\.com|youtu\.be)$/],
+    ["x", /^(x|twitter)$/, /(^|\.)(x\.com|twitter\.com|t\.co)$/],
+    ["band", /^(band|latent-heinzels|latentheinzels)$/, /(^|\.)latent-heinzels\.com$|^latent-?heinzels\.heinzel\.team$/],
+    ["search", /^(google|bing|duckduckgo|search)$/,
+      /^(www\.)?google\.[a-z.]+$|^com\.google\.android\.googlequicksearchbox$|(^|\.)(bing|duckduckgo|ecosia|startpage|qwant|baidu|sogou|so|yandex)\.(com|org|ru)$|(^|\.)search\.(yahoo|brave)\.[a-z.]+$/]
+  ];
+  var from = (function () {
+    var said = "";
+    var host = "";
+    try { said = (new URLSearchParams(location.search).get("utm_source") || "").toLowerCase(); } catch (err) { /* none */ }
+    try { host = new URL(document.referrer).hostname.toLowerCase(); } catch (err) { /* none */ }
+    if (host === location.hostname || /(^|\.)hard-felt\.com$/.test(host)) return "inside";
+    var i;
+    for (i = 0; said && i < KINDS.length; i++) if (KINDS[i][1].test(said)) return KINDS[i][0];
+    for (i = 0; host && i < KINDS.length; i++) if (KINDS[i][2] && KINDS[i][2].test(host)) return KINDS[i][0];
+    return said || host ? "other" : "direct";
+  })();
 
   function read(key) {
     try { return localStorage.getItem(key); } catch (err) { return null; }
@@ -58,7 +83,7 @@
     timer = 0;
     var lang = (document.documentElement.lang || "en").slice(0, 2);
     while (queue.length) {
-      var body = { v: 1, lang: lang, events: queue.splice(0, 10) };
+      var body = { v: 1, lang: lang, from: from, events: queue.splice(0, 10) };
       if (queued && read(CONSENT) === "allow-2") body.vid = queued;
       navigator.sendBeacon("/stats", JSON.stringify(body));
     }
@@ -117,10 +142,50 @@
     send();
   }, true);
 
-  // --- The article on this page: seen, how far read, how long. ---
+  // --- "Become a friend" (friend.js): the menu opened, and each of its ways pressed: any element with
+  // data-friend="newsletter|instagram|youtube|share" and data-friend-at="foot|end". Each thing counts once in a visit
+  // of the page, so that the numbers are visits, not presses. The first press leaves the page: sent at once. ---
   var article = document.querySelector("article.post[data-article]");
-  if (!article) return;
-  var key = "post/" + article.getAttribute("data-article");
+  var key = article ? "post/" + article.getAttribute("data-article")
+    : "page/" + (location.pathname.replace(/^\/(de|fr|zh)(?=\/|$)/, "").split("/")[1] || "home").replace(/\.html$/, "");
+  var told = {};
+
+  function once(metric) {
+    if (told[metric]) return;
+    told[metric] = true;
+    note(key, metric);
+  }
+
+  document.addEventListener("hardfelt:friend", function (ev) {
+    var d = ev.detail || {};
+    if (d.what !== "open") return;
+    once("friend_open");
+    once("friend_open_" + d.at + "_" + d.how);
+  });
+
+  function befriend(ev) {
+    var way = ev.target.closest && ev.target.closest("[data-friend]");
+    if (!way || (ev.type === "auxclick" && ev.button !== 1)) return;
+    once("friend_press");
+    once("friend_" + way.getAttribute("data-friend") + "_" + way.getAttribute("data-friend-at"));
+    send();
+  }
+  document.addEventListener("click", befriend, true);
+  document.addEventListener("auxclick", befriend, true); // the middle button: a new tab
+
+  // --- Any other page: that it was looked at, no more. ---
+  if (!article) {
+    var look = function () {
+      if (document.visibilityState === "visible") {
+        setTimeout(function () { if (document.visibilityState === "visible") once("page_view"); }, 520);
+      }
+    };
+    document.addEventListener("visibilitychange", look);
+    look();
+    return;
+  }
+
+  // --- The article on this page: seen, how far read, how long. ---
   var text = article.querySelector(".post-body") || article;
   var ms = 0;
   var since = 0;
@@ -135,6 +200,11 @@
     return ms + (since ? performance.now() - since : 0);
   }
 
+  // For Google Analytics, which hears it only after Accept (analytics.js).
+  function reached(percent) {
+    document.dispatchEvent(new CustomEvent("hardfelt:read", { detail: { percent: percent } }));
+  }
+
   function view() {
     if (seen) return;
     seen = true;
@@ -147,12 +217,12 @@
     if (!box.height) return;
     var share = (window.innerHeight - box.top) / box.height;
     [25, 50, 75].forEach(function (mark) {
-      if (depth < mark && share * 100 >= mark && window.scrollY > 0) { view(); depth = mark; note(key, "read_" + mark); }
+      if (depth < mark && share * 100 >= mark && window.scrollY > 0) { view(); depth = mark; note(key, "read_" + mark); reached(mark); }
     });
     if (finished || share < 0.98) return;
     // The end in view counts as finished only after 15 seconds on the page: a flick to the foot is not reading.
     clearTimeout(wait);
-    if (spent() >= 15000) { finished = true; view(); note(key, "finished"); }
+    if (spent() >= 15000) { finished = true; view(); note(key, "finished"); reached(100); }
     else wait = setTimeout(scrolled, 15000 - spent() + 50);
   }
 
