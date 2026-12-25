@@ -4,6 +4,7 @@
 .post-body .es-track { margin: 1.4em auto 1.8em; }
 .post-body .es-track p { margin: 0; }
 .es-track.begun { position: sticky; top: var(--shop-top); z-index: 6; }  /* --shop-top: what the stuck navigation covers */
+.post-body .es-track.afloat { position: fixed; z-index: 23; left: var(--gutter-l); right: var(--gutter-r); margin: 0 auto; }
 .es-button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--ink); color: var(--paper); cursor: pointer; }
 .es-button svg { width: 26px; height: 26px; fill: currentColor; }
 .es-button .off, .es-button[aria-pressed="true"] .on { display: none; }

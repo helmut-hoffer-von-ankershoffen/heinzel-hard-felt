@@ -12,9 +12,9 @@
   // Seconds, from and to: chance picks between them. More or less of them: turn here. A test may change it (window.promoters.rule).
   const rule = {
     on: true,
-    foot: { first: [1.5, 4], next: [4, 12], most: 8, stay: [1.4, 2.6], hand: 1 / 2, taps: [2, 4] }, // hand: how often the hand, else Pip
+    foot: { first: [1.5, 4], next: [8, 24], most: 8, stay: [1.4, 2.6], hand: 1 / 2, taps: [2, 4] }, // hand: how often the hand, else Pip
     end: { first: [0, 0], move: [3, 8], who: ["pip", "context", "bit"], seam: true, // there with the first sight of the button
-      point: false, hand: [2.5, 4], again: [9, 16], taps: [2, 4], most: 5 }, // point: after a while the hand taps at its words; off, for five of ten readers took it there for a sales trick (25 December 2026)
+      point: false, hand: [2.5, 4], again: [9, 16], taps: [2, 4], most: 5 }, // point: after a while the hand taps at its words; off: three of ten test readers, themselves AIs, took it there for a sales trick (25 December 2026)
     small: 760, // up to this width Pip at the foot is smaller and gone within three seconds
     pointed: 8,
   };

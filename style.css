@@ -1398,10 +1398,10 @@ html.listen-small.asking .dock { padding-bottom: 0; }
 @media (min-width: 390px) and (max-width: 519px) { [data-article] .friend-end .fw > :is([data-friend="newsletter"], [data-friend="share"]):not(.fw-letter) { justify-content: center; } }
 @media (max-width: 519px) { .friend-end .fw > :is(a, button):not(.fw-letter) { justify-content: center; gap: 6px; padding: 6px 4px; font-size: .8rem; } .friend-end .fw > :not(.fw-letter) svg { width: 18px; height: 18px; } }
 @media (max-width: 389px) { .friend-end .fw { grid-template-columns: minmax(0, 1fr); } .friend-end .fw > :is(a, button):not(.fw-letter) { justify-content: flex-start; gap: 12px; padding: 6px 14px; font-size: .98rem; } }
-/* When the two small buttons are there (friend.js, `html.stay`): not in a page's first screen, not while the consent question
-   is open, not while the same question stands at the end of the text. What plays keeps its bar in any case. */
+/* The small buttons are always there (the owner, 25 December 2026). Only while the same question stands at the end of the text
+   (friend.js, no `html.stay`) the heart and the hat step aside, and the player if it is silent: what plays can always be paused. */
 .js .friend, .js .heart-foot, .listen-small .dock { transition: opacity .25s, visibility .25s, bottom .25s; }
-.js:not(.stay) .friend:not([open]), .js:not(.stay) .heart-foot, .js.listen-small:not(.stay) .dock { opacity: 0; visibility: hidden; pointer-events: none; }
+.js:not(.stay) .friend:not([open]), .js:not(.stay) .heart-foot, .js.listen-small:not(.stay) .dock:not([data-state="playing"], [data-state="loading"]) { opacity: 0; visibility: hidden; pointer-events: none; }
 html:is(.stream-on, .listen-open) .friend-row { display: none; }
 @media (max-width: 1099px) { html:not(.listen-small).listen-on .friend-row { bottom: calc(var(--consent-room, 0px) + var(--vv-lift, 0px) + var(--dock-room, 0px) + 10px); } }
 .dk-short i { font-style: normal; }

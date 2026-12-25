@@ -24,6 +24,21 @@
     line.addEventListener("change", function () { dragging = false; audio.currentTime = Number(line.value); show(); });
     ["play", "pause", "timeupdate", "ended", "seeked"].forEach(function (n) { audio.addEventListener(n, show); });
     show();
+    // Begun, the line sticks under the navigation as long as the text is on the screen. Below the text it goes on standing
+    // there, so that the track can be paused from anywhere on the page; a spacer keeps its place, nothing jumps.
+    var text = box.parentElement, space = document.createElement("div"), due = 0;
+    var follow = function () {
+      due = 0;
+      var top = parseFloat(getComputedStyle(box).top) || 0;
+      var below = box.classList.contains("begun") && text.getBoundingClientRect().bottom < top + box.offsetHeight + 24;
+      if (below === box.classList.contains("afloat")) return;
+      if (below) { var style = getComputedStyle(box); space.style.height = box.offsetHeight + "px"; space.style.margin = style.marginTop + " 0 " + style.marginBottom; box.after(space); } else space.remove();
+      box.classList.toggle("afloat", below);
+    };
+    var soon = function () { due = due || requestAnimationFrame(follow); };
+    addEventListener("scroll", soon, { passive: true });
+    addEventListener("resize", soon);
+    audio.addEventListener("play", soon);
   }
 
   document.addEventListener("play", function (event) {
