@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import essay  # noqa: E402
 
 FOUR = {"en": "a", "de": "b", "fr": "c", "zh": "d"}
-WORDS = "track nth set play pause seek film sound_on sound_off whole_night whole_set youtube youtube_track bets bets_note decides series all out coming".split()
+WORDS = "track nth set play pause seek film sound_on sound_off whole_night whole_set youtube youtube_track bets bets_note decides series all hear_night hear_set out coming".split()
 
 
 def entry(no: int, **over: object) -> dict:

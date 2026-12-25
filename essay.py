@@ -225,9 +225,14 @@ def bets(slug: str, t: dict[str, str], lang: str) -> str:
 
 
 def series_line(slug: str, t: dict[str, str], lang: str) -> str:
-    """The way to the other fourteen, under the essay."""
-    pre = "" if lang == "en" else f"/{lang}"
-    return f'\n  <p class="es-all"><a href="{pre}/essays/">{escape(t["es_all"])}</a></p>' if of(slug) else ""
+    """Under the essay the way back to its night on the band's site, where one hears and sees it (from the opening one to "Your number"), then the way to the other fourteen."""
+    e = of(slug)
+    if not e:
+        return ""
+    n, pre = e["no"], "" if lang == "en" else f"/{lang}"
+    colon = {"fr": "\u00a0: ", "zh": "："}.get(lang, ": ")
+    back = f'<a href="{home(lang)}{n}/">{escape(t["es_hear_night"])}{colon}<span lang="en">{escape(e["title"])}</span></a>' if n else f'<a href="{home(lang)}2027/#your-number">{escape(t["es_hear_set"])}</a>'
+    return f'\n  <p class="es-all">{back}</p>\n  <p class="es-all"><a href="{pre}/essays/">{escape(t["es_all"])}</a></p>'
 
 
 def _card(p: object, lang: str, long_date: Callable, square: Callable, *, line: bool) -> str:

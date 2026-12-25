@@ -458,8 +458,8 @@ SHORTS_MEDIA = re.compile(
     r"(?:https://latent-heinzels\.com/media/hard-felt)?/shorts/media/(?:(de|fr|zh)-)?([a-z0-9-]+?)"
     r"(?:-[0-9a-f]{8})?-[0-9a-f]{8}(\.[a-z0-9]+)"
 )
-# A Short of the band's DJ set links its place there, in the page's own language.
-SET_PLACE = re.compile(r"https://latent-heinzels\.com(?:/(de|fr|zh))?/stay-close-until-we-see-the-light/((?:movie/)?(?:\d+/)?)")
+# A Short of the band's DJ set links its place there, in the page's own language; the opening essay "Your number" on the page about 2027.
+SET_PLACE = re.compile(r"https://latent-heinzels\.com(?:/(de|fr|zh))?/stay-close-until-we-see-the-light/((?:movie/)?(?:\d+/)?|2027/#your-number)")
 SHARED = ("/shorts/accents.css", "/shorts/keys.json")  # one file for all languages
 
 
