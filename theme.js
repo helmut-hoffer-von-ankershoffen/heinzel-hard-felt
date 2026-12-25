@@ -12,6 +12,25 @@
   if (kept === "light" || kept === "dark") root.dataset.theme = kept;
   root.classList.add("js");
 
+  // Whoever comes from outside (a post, a search, an app that names nothing) finds "The facts, briefly" open; who comes from
+  // another page of ours finds it closed. Decided while the page is still being read, so nothing moves afterwards.
+  let before = "";
+  try {
+    before = new URL(document.referrer).hostname;
+  } catch {
+    // Nobody says where from: outside.
+  }
+  if (before !== location.hostname && !/(^|\.)hard-felt\.com$/.test(before)) {
+    const reading = new MutationObserver(() => {
+      const brief = document.querySelector("details.brief");
+      if (!brief) return;
+      brief.open = true;
+      reading.disconnect();
+    });
+    reading.observe(root, { childList: true, subtree: true });
+    document.addEventListener("DOMContentLoaded", () => reading.disconnect());
+  }
+
   // The browser bar takes the paper's colour of the theme in use (data-light and data-dark on the meta tag).
   function paint() {
     const meta = document.querySelector('meta[name="theme-color"]');

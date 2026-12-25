@@ -2695,7 +2695,7 @@ def friend_button(ctx: Ctx, rest: str, *, article: bool = False) -> str:
     t = ctx.t
     campaign = re.sub(r"[^a-z0-9]+", "-", rest.lower()).strip("-") or "front"
     return f"""<div class="friend-row">{heart(ctx, rest.strip("/"), "foot") if article else ""}
-<details class="friend" data-thanks="{esc(t["friend_thanks"])}" data-form="{NEWSLETTER_FORM}" data-form-strings="{esc(json.dumps({k: t["form_" + k] for k in ("say", "title", "own")}, ensure_ascii=False))}">
+<details class="friend" data-call="{esc(series.STRINGS[ctx.lang]["stay_call"])}" data-thanks="{esc(t["friend_thanks"])}" data-form="{NEWSLETTER_FORM}" data-form-strings="{esc(json.dumps({k: t["form_" + k] for k in ("say", "title", "own")}, ensure_ascii=False))}">
   <summary>{ICON_FRIEND}<span>{esc(t["friend"])}</span></summary>
   <div class="friend-in">
   <p class="friend-call">{esc(t["friend_call"])}</p>

@@ -146,10 +146,36 @@
     });
   }
 
-  // Whoever came from Instagram finds it before X (stats.js knows the word; it runs after this script).
+  // ----- which way is the large one -----
+  // Where somebody comes from is where he follows most easily: from Instagram or YouTube that way is the large button, for
+  // everybody else, in every language, the letter. Then "Follow us" and why stand above it, and the letter comes second,
+  // smaller, with its own words. The large one is always the first in its `.fw` and has the class `fw-letter`. stats.js
+  // knows where from; it runs after this script. The Shorts have an order of their own (shorts.js) for the question at
+  // their end.
+  const NAMES = { instagram: "Instagram", youtube: "YouTube" };
+  function enlarge(ways, name) {
+    const way = ways.querySelector(`[data-friend='${name}']`);
+    const letter = ways.querySelector(".fw-letter");
+    if (!way || !letter || way === letter || !box.dataset.call) return; // all of it or nothing: never a torn row
+    const after = [letter, ways.querySelector(".fw-note")]; // what a press on the letter opens stays under it
+    const asks = ways.closest(".friend-end");
+    if (asks) {
+      const call = document.createElement("h2");
+      call.textContent = box.querySelector(".friend-call").textContent;
+      ways.before(call, ways.querySelector(".fw-why"));
+      ways.querySelector(".fw-or").remove(); // "Or follow us": here that comes first
+      after.unshift(...asks.querySelectorAll(":scope > h2:not(:has(+ .fw-why)), :scope > p:not(.fw-why)")); // the letter's own two lines
+    }
+    letter.classList.remove("fw-letter");
+    ways.append(...after.filter(Boolean));
+    way.classList.add("fw-letter");
+    way.querySelector("b").textContent = box.dataset.call.replace("{way}", NAMES[name]);
+    ways.prepend(way);
+  }
   document.addEventListener("DOMContentLoaded", () => {
-    if (window.hfStats?.from !== "instagram") return;
-    for (const way of document.querySelectorAll("a[data-friend='instagram']")) way.parentNode.querySelector("[data-friend='x']").before(way);
+    const name = window.hfStats?.from;
+    if (!NAMES[name]) return;
+    for (const ways of document.querySelectorAll(".friend-in .fw, article.post[data-article] .friend-end .fw")) enlarge(ways, name);
   });
 
   // ----- the article's heart -----

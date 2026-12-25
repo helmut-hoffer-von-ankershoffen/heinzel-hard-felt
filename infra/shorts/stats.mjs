@@ -9,6 +9,8 @@ const PLACES = ["top", "foot", "end", "short", "card"];
 const WAYS = ["newsletter", "instagram", "youtube", "x", "share"];
 const FRIEND = [
 	"friend_open", "friend_press", "friend_heart", "friend_card",
+	// marks beside these, never to be added: a Heinzel pointed (at the button, at the letter), opened or pressed meanwhile
+	"friend_pointed", "friend_pointed_button", "friend_pointed_letter", "friend_open_pointed", "friend_press_pointed",
 	...PLACES.flatMap((at) => [`friend_open_${at}_hover`, `friend_open_${at}_press`, `friend_open_${at}_heart`, ...WAYS.map((way) => `friend_${way}_${at}`)]),
 ];
 // Where a visit came from, as the one word the browser made of it. These steps are also kept per word, from_<word>_<step>:

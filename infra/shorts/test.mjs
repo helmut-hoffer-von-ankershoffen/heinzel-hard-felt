@@ -210,3 +210,11 @@ test("a Short has the same way, and X is one more", async () => {
 	]);
 	assert.equal(report("report_shorts")[0].completes, 1);
 });
+
+test("that a Heinzel pointed is a mark beside the press, for the page and never a second press", async () => {
+	await collected([["post/a", "friend_pointed"], ["post/a", "friend_pointed_letter"], ["post/a", "friend_press"], ["post/a", "friend_press_pointed"], ["post/a", "friend_newsletter_end"], ["post/a", "friend_pointed_moon"]], { from: "x" });
+	assert.deepEqual(kept(), [
+		"post/a en friend_newsletter_end 1", "post/a en friend_pointed 1", "post/a en friend_pointed_letter 1", "post/a en friend_press 1", "post/a en friend_press_pointed 1",
+		"post/a en from_x_friend_newsletter 1", "post/a en from_x_friend_press 1",
+	]);
+});

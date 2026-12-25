@@ -1,7 +1,7 @@
 // The Heinzels are our promoters (owner, 25 December 2026). By chance, now and then: at the small button "Become a friend"
 // Guardrail's felt hand comes in and taps beside it, or Pip looks over its edge, and the button answers with a wobble; at the
 // question to stay (under an article, at the end of the Shorts and in their sheet) one of three climbs onto the edge of the
-// large button, whichever way that is, and leans over its words; now and then he steps back and the hand taps at them; when Substack's form is open he stands on the edge of
+// large button, whichever way that is, and leans over its words (`rule.end.point` would let the hand tap at them); when Substack's form is open he stands on the edge of
 // its card, around which a sewn line runs once. They are decoration: no press reaches them, no reader
 // hears of them, nothing moves the page, and their pictures load only when they come. One at a time, never while a menu, a
 // player or the whole consent text is open, never again on this page once somebody has pressed one of the ways. Who asked for
@@ -14,7 +14,7 @@
     on: true,
     foot: { first: [1.5, 4], next: [4, 12], most: 8, stay: [1.4, 2.6], hand: 1 / 2, taps: [2, 4] }, // hand: how often the hand, else Pip
     end: { first: [0, 0], move: [3, 8], who: ["pip", "context", "bit"], seam: true, // there with the first sight of the button
-      hand: [2.5, 4], again: [9, 16], taps: [2, 4], most: 5 }, // after a while the hand taps at its words
+      point: false, hand: [2.5, 4], again: [9, 16], taps: [2, 4], most: 5 }, // point: after a while the hand taps at its words; off, for five of ten readers took it there for a sales trick (25 December 2026)
     small: 760, // up to this width Pip at the foot is smaller and gone within three seconds
     pointed: 8,
   };
@@ -247,7 +247,7 @@
       if (!may || (here.at === "foot" ? !at || pressed : !on || (pressed && !form))) { if (here.at === "foot") next = now() + between(rule.foot.next); gone(here); return; }
       if (here.at === "end" && here.on !== on.node) { on.host.append(here.node); here.seam?.remove(); settle(here); return; }
       place(here);
-      if (here.at === "end" && !calm.matches && now() > here.hand && here.on.matches(".fw-letter")) { point(here); return; }
+      if (rule.end.point && here.at === "end" && !calm.matches && now() > here.hand && here.on.matches(".fw-letter")) { point(here); return; }
       // Somebody is in the form: he keeps still.
       if (here.at === "end" && now() > here.next && document.activeElement?.tagName !== "IFRAME") {
         here.next = now() + between(rule.end.move);

@@ -158,6 +158,25 @@
     note(at || key, metric);
   }
 
+  // Now and then a Heinzel points at the button or at the letter; while it does and shortly after, <html data-pointed>
+  // says at which. That a visit saw one, and that it opened or pressed meanwhile, are marks beside the counts above, never
+  // counts of their own to be added; without the mark everything counts as ever.
+  function pointed() {
+    var at = document.documentElement.getAttribute("data-pointed");
+    return at === "button" || at === "letter" ? at : "";
+  }
+  function saw() {
+    if (!pointed()) return;
+    var sheet = document.querySelector("dialog[open][data-friend-key]"); // in the stream: for the Short in view
+    var at = sheet && sheet.getAttribute("data-friend-key");
+    once("friend_pointed", at);
+    once("friend_pointed_" + pointed(), at);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(saw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-pointed"] });
+  }
+  saw();
+
   document.addEventListener("hardfelt:friend", function (ev) {
     var d = ev.detail || {};
     if (d.what === "heart") {
@@ -167,6 +186,7 @@
     if (d.what === "card") once("friend_card", d.key);
     if (d.what !== "open") return;
     once("friend_open", d.key);
+    if (pointed()) once("friend_open_pointed", d.key);
     once("friend_open_" + d.at + "_" + d.how, d.key);
   });
 
@@ -176,6 +196,7 @@
     var of = way.closest("[data-friend-key]");
     of = of && of.getAttribute("data-friend-key");
     once("friend_press", of);
+    if (pointed()) once("friend_press_pointed", of);
     once("friend_" + way.getAttribute("data-friend") + "_" + way.getAttribute("data-friend-at"), of);
     send();
   }
