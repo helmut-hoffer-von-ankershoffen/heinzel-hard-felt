@@ -18,6 +18,10 @@
 // A film plays once, then the stream moves on to the next Short (without motion where the reader asks for less). It
 // stays where the reader is reading, sharing, touching or has scrolled; the last one stops. A film that stopped shows
 // the play button and plays again on a tap.
+// To stay ("Become a friend"): the hat beside heart and share opens one sheet for the whole stream, and the film waits;
+// after the first heart of a visit the same ways stand small above it; after three films seen to the end they come once
+// as a card between two Shorts. Who came from Instagram, YouTube or X finds that way first (stats.js knows the word).
+// Nothing of it is stored; stats.js counts, for the Short in view.
 (function () {
   "use strict";
   var files = {}; // picture address -> File, once fetched
@@ -112,6 +116,7 @@
     try { liked = JSON.parse(localStorage.getItem(LIKED)) || liked; } catch (err) { /* as it was */ }
     var on = !liked[key];
     if (on) liked[key] = 1; else delete liked[key];
+    if (on) thank(button);
     try { localStorage.setItem(LIKED, JSON.stringify(liked)); } catch (err) { /* private mode: not kept */ }
     counts[key] = Math.max((counts[key] || 0) + (on ? 1 : -1), 0);
     note(key, on ? "like" : "unlike");
@@ -147,6 +152,7 @@
   }
 
   document.addEventListener("click", function (ev) {
+    if (thanks && !ev.target.closest(".stay-thanks, .short-like")) hush(); // a press elsewhere: it goes, the press counts
     if (closePanels(ev.target.closest(".share")) && !ev.target.closest("a, button, summary, select, label")) {
       ev.preventDefault();
       return;
@@ -168,6 +174,7 @@
     if (button) { copy(button); return; }
     var sent = ev.target.closest(".share-fallback a");
     if (sent) { noteShare(sent, /^sms:/.test(sent.href) ? "messages" : "email"); return; }
+    if (ev.target.closest(".short-stay")) { openStay(ev.target.closest(".short-stay")); return; }
     var heart = ev.target.closest(".short-like");
     if (heart) { like(heart); return; }
     if (ev.target.closest(".short-play, .short-film") && over()) { start(current); return; }
@@ -184,6 +191,164 @@
   });
 
   [].forEach.call(document.querySelectorAll(".share:not(.short-share)"), prefetch);
+
+  // --- To stay: the ways of build.py's friend_ways, in the sheet, in the thanks after a heart and on the card. ---
+  var stay = document.querySelector(".stay-sheet");
+  var between = document.querySelector(".stay-between");
+  var card = null; // between two Shorts, once in a visit
+  var onCard = false;
+  var thanks = null;
+  var thanked = false;
+
+  // Where the visitor came from is the way that comes first and largest, else it is the letter, which otherwise goes last.
+  // The card asks to follow, so there it is Instagram for whoever came from elsewhere, and the button says "Follow us".
+  function firstWay(ways, call) {
+    var from = window.hfStats && window.hfStats.from;
+    from = /^(instagram|youtube|x)$/.test(from || "") ? from : call ? "instagram" : "";
+    var way = ways && from && ways.querySelector('[data-friend="' + from + '"]');
+    if (!way) return;
+    var letter = ways.querySelector(".fw-letter");
+    letter.classList.remove("fw-letter");
+    ways.append(letter);
+    way.classList.add("fw-letter");
+    if (call) way.querySelector("b").textContent = call.replace("{way}", { instagram: "Instagram", youtube: "YouTube", x: "X" }[from]);
+    ways.prepend(way);
+  }
+  document.addEventListener("DOMContentLoaded", function () { // after friend.js, which has a word on the order, too
+    [].forEach.call(document.querySelectorAll(".stay-sheet .fw, .friend-end .fw"), function (ways) { firstWay(ways); });
+    if (between) firstWay(between.content.querySelector(".fw"), between.content.querySelector(".stay-card").dataset.call);
+  });
+
+  function tell(detail) {
+    document.dispatchEvent(new CustomEvent("hardfelt:friend", { detail: detail }));
+  }
+
+  // The Short in view: for the counting, and in the letter's address, so that both know which one it was.
+  function aim(box) {
+    var key = current ? current.dataset.key : "";
+    if (!key) return "";
+    box.setAttribute("data-friend-key", key);
+    [].forEach.call(box.querySelectorAll('[data-friend="newsletter"]'), function (a) {
+      a.href = a.href.replace(/utm_campaign=[^&]*/, "utm_campaign=" + key.replace("/", "-"));
+    });
+    return key;
+  }
+
+  // To a friend goes the Short in view, not the page's first one: caught on the way down, before friend.js.
+  function send(ev) {
+    var button = ev.target.closest('[data-friend="share"]');
+    if (!button || !current) return;
+    ev.stopPropagation();
+    var box = current.querySelector(".share");
+    var data = { title: box.dataset.title, text: box.dataset.text, url: box.dataset.url + "?utm_source=friend" };
+    var label = button.querySelector("b");
+    var word = label.textContent;
+    function copyIt() {
+      var said = JSON.parse(button.dataset.strings).done;
+      var done = navigator.clipboard && navigator.clipboard.writeText
+        ? navigator.clipboard.writeText(data.text + " " + data.url) : Promise.reject(new Error("no clipboard"));
+      done.catch(function () { said = box.dataset.url.replace(/^https:\/\//, ""); }).then(function () {
+        label.textContent = said;
+        setTimeout(function () { label.textContent = word; }, 2600);
+      });
+    }
+    if (!navigator.share) { copyIt(); return; }
+    sharing = true;
+    navigator.share(data).then(function () { sharing = false; }, function (err) {
+      sharing = false;
+      if (!err || err.name !== "AbortError") copyIt();
+    });
+  }
+
+  function ready(box) {
+    [].forEach.call(box.querySelectorAll('[data-friend="share"]'), function (b) { b.hidden = false; });
+    box.addEventListener("click", send, true);
+  }
+
+  function hush() {
+    if (!thanks) return;
+    clearTimeout(thanks.timer);
+    thanks.remove();
+    thanks = null;
+  }
+
+  // Small, above the heart, after the first one of this visit. It goes by itself unless a hand or the focus is on it.
+  function thank(button) {
+    if (thanked || !stay || !current || !current.contains(button)) return;
+    thanked = true;
+    thanks = document.createElement("div");
+    thanks.className = "stay-thanks";
+    var line = document.createElement("p");
+    line.setAttribute("role", "status");
+    line.textContent = stay.dataset.thanks;
+    thanks.append(line, stay.querySelector(".fw").cloneNode(true));
+    [].forEach.call(thanks.querySelectorAll(".fw > *"), function (way) {
+      if (!way.hasAttribute("aria-label")) way.setAttribute("aria-label", way.querySelector("b").textContent);
+    });
+    ready(thanks);
+    var key = aim(thanks);
+    button.closest(".short-actions").append(thanks);
+    var mine = thanks;
+    function later() {
+      mine.timer = setTimeout(function () {
+        if (mine.matches(":hover, :focus-within")) later(); else if (thanks === mine) hush();
+      }, 8000);
+    }
+    later();
+    tell({ what: "open", at: "short", how: "heart", key: key });
+  }
+
+  var waiting = false; // a film stopped for the sheet goes on after it
+  function openStay(button) {
+    if (!stay || stay.open || !current) return;
+    hush();
+    closePanels();
+    var v = current.querySelector("video.short-film");
+    waiting = !!v && !v.paused && !v.ended;
+    if (waiting) v.pause();
+    pause();
+    var key = aim(stay);
+    stay.style.translate = "";
+    if (stay.showModal) stay.showModal(); else stay.setAttribute("open", "");
+    stay.querySelector("h2").focus({ preventScroll: true }); // its name is read first; no ring around the closing cross
+    stay.back = button;
+    tell({ what: "open", at: "short", how: "press", key: key });
+  }
+  if (stay) {
+    ready(stay);
+    stay.addEventListener("close", function () {
+      resume();
+      if (waiting) start(current);
+      waiting = false;
+      if (stay.back) stay.back.focus({ preventScroll: true });
+    });
+    var shut = function () { if (stay.close) stay.close(); else stay.removeAttribute("open"); };
+    stay.querySelector(".stay-close").addEventListener("click", shut);
+    // A press beside the sheet falls on the dialog itself, outside its box.
+    stay.addEventListener("click", function (ev) {
+      var box = stay.getBoundingClientRect();
+      if (ev.target === stay && (ev.clientY < box.top || ev.clientX < box.left || ev.clientX > box.right)) shut();
+    });
+    // Down with a finger: the sheet follows it and goes, or springs back.
+    var from = null;
+    var by = 0;
+    stay.addEventListener("touchstart", function (ev) {
+      from = ev.touches.length === 1 && stay.scrollTop <= 0 ? ev.touches[0].clientY : null;
+      by = 0;
+    }, { passive: true });
+    stay.addEventListener("touchmove", function (ev) {
+      if (from === null) return;
+      by = Math.max(0, ev.touches[0].clientY - from);
+      stay.style.translate = "0 " + by + "px";
+    }, { passive: true });
+    ["touchend", "touchcancel"].forEach(function (type) {
+      stay.addEventListener(type, function () {
+        if (from === null) return;
+        from = null;
+        if (type === "touchend" && by > 70) shut(); else stay.style.translate = "";
+      }, { passive: true });
+    });
+  }
 
   if (!stream) return;
 
@@ -398,9 +563,30 @@
     stream.addEventListener(type, function (ev) { touching = ev.touches.length > 0; }, { passive: true });
   });
 
+  // Three different films seen to the end: the card comes once, where the next Short would have been.
+  var whole = {};
+  function carding(el) {
+    whole[el.dataset.key] = true;
+    if (card || !between || Object.keys(whole).length < 3 || !after(el)) return;
+    card = document.importNode(between.content, true).firstElementChild;
+    ready(card);
+    aim(card);
+    el.after(card);
+    new IntersectionObserver(function (entries) {
+      onCard = entries[entries.length - 1].isIntersecting;
+      if (!onCard) return;
+      leave();
+      hush();
+      var v = current && current.querySelector("video.short-film");
+      if (v) v.pause();
+      tell({ what: "card", key: card.getAttribute("data-friend-key") });
+      steps();
+    }, { root: stream, threshold: 0.6 }).observe(card);
+  }
+
   // The reader is busy with this Short or has moved off it: the stream stays where it is.
   function held(el) {
-    return touching || sharing || document.visibilityState !== "visible" ||
+    return touching || sharing || !!(stay && stay.open) || !!thanks || document.visibilityState !== "visible" ||
       !!el.querySelector(".short-more[open], .share-fallback:not([hidden])") ||
       Math.abs(el.getBoundingClientRect().top - stream.getBoundingClientRect().top) > 8;
   }
@@ -412,9 +598,10 @@
       note(visit.key, visit.loops ? "repeat" : "complete");
       visit.loops += 1;
     }
-    var next = after(current) || stream.querySelector(".stream-end");
+    carding(current);
+    var next = (card && current.nextElementSibling === card && card) || after(current) || stream.querySelector(".stream-end");
     if (next && !held(current)) {
-      // After the last Short the stream moves on to its end, which opens with the shop.
+      // After the last Short the stream moves on to its end, which opens with the question to stay.
       next.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" });
       // A swipe or a tap may stop the scroll on the way: then the old film can still be played again.
     }
@@ -437,6 +624,7 @@
   function enter(el) {
     if (current === el) return;
     closePanels();
+    hush();
     arrive(el);
     current = el;
     steps();
@@ -521,7 +709,7 @@
   var atEnd = false;
   function steps() {
     if (!prev) return;
-    prev.disabled = !atEnd && visible().indexOf(current) <= 0;
+    prev.disabled = !atEnd && !onCard && visible().indexOf(current) <= 0;
     forth.disabled = atEnd;
     stream.parentNode.classList.toggle("at-end", atEnd);
   }
@@ -537,14 +725,14 @@
   // The player changes height when the consent question comes or goes: the Short in view stays in view.
   if (window.ResizeObserver) {
     new ResizeObserver(function () {
-      if (current && !atEnd) current.scrollIntoView({ block: "start" });
+      if (current && !atEnd) (onCard ? card : current).scrollIntoView({ block: "start" });
     }).observe(stream);
   }
 
   function go(d) {
     var list = visible();
     var k = list.indexOf(current);
-    if (atEnd && d < 0) k += 1;
+    if ((atEnd || onCard) && d < 0) k += 1;
     var next = list[k + d];
     if (next) next.scrollIntoView({ behavior: "smooth", block: "start" });
     else if (d > 0) stream.querySelector(".stream-end").scrollIntoView({ behavior: "smooth", block: "start" });

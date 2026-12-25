@@ -144,7 +144,7 @@
   }, true);
 
   // --- "Become a friend" (friend.js): a heart given to the article, the menu opened, and each of its ways pressed: any element with
-  // data-friend="newsletter|instagram|youtube|x|share" and data-friend-at="foot|end|short|card". Each thing counts once in a visit
+  // data-friend="newsletter|instagram|youtube|x|share" and data-friend-at="top|foot|end|short|card". Each thing counts once in a visit
   // of the page, so that the numbers are visits, not presses. The first press leaves the page: sent at once. ---
   var article = document.querySelector("article.post[data-article]");
   var key = article ? "post/" + article.getAttribute("data-article")

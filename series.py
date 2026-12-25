@@ -52,6 +52,13 @@ HOUSE_LINE = "AI-made. Written at night, while you slept."
 
 # The strings of the series pages: English here, German, French and Chinese below with the same keys.
 EN = {
+    "stay_three": "Three down.",
+    "stay_three_line": "They make a new one most days.",
+    "stay_more": "Want the next one, too?",
+    "stay_more_line": "A new Short comes most days, here, on Instagram and on YouTube.",
+    "stay_call": "Follow us on {way}",
+    "stay_letter": "The stories by email",
+    "story": "The story behind it",
     "from_set": "From track {n}, {where}",
     "set_and": ", ",
     "index_title": "Shorts",
@@ -118,6 +125,13 @@ EN = {
     "stop": ". ",
 }
 DE = {
+    "stay_three": "Drei geschafft.",
+    "stay_three_line": "An den meisten Tagen machen sie einen neuen.",
+    "stay_more": "Willst du auch den nächsten?",
+    "stay_more_line": "An den meisten Tagen kommt ein neuer Short, hier, auf Instagram und auf YouTube.",
+    "stay_call": "Folg uns auf {way}",
+    "stay_letter": "Die Geschichten per Mail",
+    "story": "Die Geschichte dahinter",
     "from_set": "Aus Track {n}, {where}",
     "set_and": ", ",
     "index_title": "Shorts",
@@ -184,6 +198,13 @@ DE = {
     "stop": ". ",
 }
 FR = {
+    "stay_three": "Et de trois.",
+    "stay_three_line": "Ils en font un nouveau la plupart des jours.",
+    "stay_more": "Voulez-vous aussi le prochain ?",
+    "stay_more_line": "Un nouveau Short arrive la plupart des jours, ici, sur Instagram et sur YouTube.",
+    "stay_call": "Suivez-nous sur {way}",
+    "stay_letter": "Les histoires par e-mail",
+    "story": "L’histoire derrière",
     "from_set": "Du morceau {n}, {where}",
     "set_and": ", ",
     "index_title": "Shorts",
@@ -250,6 +271,13 @@ FR = {
     "stop": ". ",
 }
 ZH = {
+    "stay_three": "看完三条了。",
+    "stay_three_line": "他们大多数日子都会做一条新的。",
+    "stay_more": "下一条也想看吗？",
+    "stay_more_line": "大多数日子都有新的短片：在这里、在 Instagram 和 YouTube 上。",
+    "stay_call": "在 {way} 关注我们",
+    "stay_letter": "用邮件收故事",
+    "story": "背后的故事",
     "from_set": "来自第{n}首，{where}",
     "set_and": "，",
     "index_title": "短片",
@@ -1085,6 +1113,7 @@ def series_page(o: Out, s: Series) -> str:
 {cta_box(o, s)}
 <p class="series-watch"><a href="{o.pre}/shorts/?series={s.slug}">{e(o.t["watch"])} →</a></p>
 <ul class="series-grid">{tiles}</ul>
+{stay_end(o, s.slug)}
 {follow(o, s)}
   </div>
 </article>
@@ -1106,6 +1135,55 @@ def set_link(o: Out, i: Item) -> str:
     at = set_places()[str(i.set_track)]
     where = o.t["set_and"].join(x for x in (at["club"], at["place"][o.lang]) if x)
     return f'<a href="{o.b.BAND}{o.pre}/{set_home()}/{i.set_track}/">{o.esc(o.t["from_set"].format(n=i.set_track, where=where))}\u00a0→</a>'
+
+
+def source_post(o: Out, s: Series, i: Item) -> object | None:
+    """The published article this Short comes from, or None; one that is named and not published fails the build."""
+    if not i.article:
+        return None
+    post = next((p for p in o.b.PUBLISHED if p.slug == i.article), None)
+    if post is None:
+        raise fail(f"{s.slug} No. {i.n}", f"`article` {i.article!r} is not a published article")
+    return post
+
+
+def stay_ways(o: Out, at: str, campaign: str) -> str:
+    """The build's ways to stay. The letter has other words here: it brings the night's stories, no Shorts."""
+    ways, e = o.b.friend_ways(o.ctx, at, campaign), o.esc
+    letter = f'<b>{e(o.ctx.t["friend_letter"])}</b>'
+    if letter not in ways:
+        raise fail("friend_ways", "the letter has no label to replace")
+    return ways.replace(letter, f'<b>{e(o.t["stay_letter"])}</b>')
+
+
+def stay_end(o: Out, campaign: str) -> str:
+    """The question to stay after the last Short of a list, with the same ways as after an article."""
+    e = o.esc
+    return f"""<section class="friend-end" aria-label="{e(o.ctx.t["friend_call"])}">
+  <h2>{e(o.t["stay_more"])}</h2>
+  <p>{e(o.t["stay_more_line"])}</p>
+  <p class="friend-call">{e(o.ctx.t["friend_call"])}</p>
+  <p class="fw-why">{e(o.ctx.t["friend_why"])}</p>
+  {stay_ways(o, "end", campaign)}
+</section>"""
+
+
+def stay_parts(o: Out, campaign: str) -> str:
+    """What the stream needs to ask somebody to stay (shorts.js): the sheet the hat opens, whose ways also stand in the
+    small thanks after a heart, and the card that comes once between two Shorts. Without script none of it is there: then
+    the page's own button at the foot folds out."""
+    e, t = o.esc, o.ctx.t
+    return f"""<dialog class="stay-sheet" aria-labelledby="stay-title" data-thanks="{e(t["friend_thanks"])}">
+  <button type="button" class="stay-close" aria-label="{e(o.t["close"])}"><span aria-hidden="true">×</span></button>
+  <h2 id="stay-title" tabindex="-1">{e(t["friend_call"])}</h2>
+  <p class="fw-why">{e(t["friend_why"])}</p>
+  {stay_ways(o, "short", campaign)}
+</dialog>
+<template class="stay-between"><section class="stay-card" aria-label="{e(t["friend_call"])}" data-call="{e(o.t["stay_call"])}"><div class="stay-paper">
+  <h2>{e(o.t["stay_three"])}</h2>
+  <p>{e(o.t["stay_three_line"])}</p>
+  {stay_ways(o, "card", campaign)}
+</div></section></template>"""
 
 
 def short(o: Out, s: Series, i: Item, eager: bool) -> str:
@@ -1142,15 +1220,15 @@ def short(o: Out, s: Series, i: Item, eager: bool) -> str:
         words += f'<section class="series-transcript"><h4>{e(o.t["transcript"])}</h4>{rows}</section>'
     caption = " ".join(x for x in (i.caption, s.caption_end or HOUSE_LINE) if x)
     place = set_link(o, i)
+    post = source_post(o, s, i)
+    # one line above everything else in the band: the place in the set, or the article the Short comes from
+    above = place or (f'<a href="{post.path(o.lang)}">{e(o.t["story"])}\u00a0→</a>' if post else "")
     sources = ""
     if i.sources:
         rows = "".join(f'<li><a href="{x.url}" rel="noopener">{e(x.title)}</a></li>' for x in i.sources)
         sources = f'<h4>{e(o.t["sources"])}</h4><ol class="references">{rows}</ol>'
     source_article = ""
-    if i.article:
-        post = next((p for p in o.b.PUBLISHED if p.slug == i.article), None)
-        if post is None:
-            raise fail(f"{s.slug} No. {i.n}", f"`article` {i.article!r} is not a published article")
+    if post:
         source_article = (
             f'<p class="meta series-article">{e(o.t["from_article"])}: '
             f'<a href="{post.path(o.lang)}">{e(post.versions[o.lang].title)}</a></p>'
@@ -1166,8 +1244,8 @@ def short(o: Out, s: Series, i: Item, eager: bool) -> str:
   {ground}
   <div class="short-frame">
     <div class="short-media">{media}</div>
-    <div class="short-band{" from-set" if place else ""}">
-    <div class="short-info">{f'<p class="short-set">{place}</p>' if place else ""}
+    <div class="short-band{" from-set" if above else ""}">
+    <div class="short-info">{f'<p class="short-set">{above}</p>' if above else ""}
       <p class="short-kicker"><a class="short-series" href="{o.pre}/shorts/?series={s.slug}" data-series="{s.slug}" title="{e(o.t["only"])}">{e(s.title)}</a> · {e(item_label(i))}</p>
       <h2 class="short-title"><a href="{i.path}">{e(i.title)}</a></h2>
       <p class="short-by">{signed_by(o, s)} · <time class="short-date" datetime="{i.date.isoformat()}">{o.b.long_date(i.date, o.lang)}</time></p>
@@ -1175,6 +1253,7 @@ def short(o: Out, s: Series, i: Item, eager: bool) -> str:
     <div class="short-actions">
       <button type="button" class="short-btn short-like" aria-pressed="false" data-key="{s.slug}/{i.n}" aria-label="{e(o.t["like"])}">{ICON_HEART}<span class="short-count"></span></button>
       {share.replace('class="share-go"', f'class="share-go short-btn" aria-label="{e(o.t["share"])}"').replace(f">{e(o.t['share'])}</a>", f">{ICON_SHARE}</a>", 1)}
+      <button type="button" class="short-btn short-stay" aria-haspopup="dialog" aria-label="{e(o.ctx.t["friend"])}" title="{e(o.ctx.t["friend"])}">{o.b.ICON_FRIEND}</button>
       {sound}
       <details class="short-more"><summary class="short-btn" aria-label="{e(o.t["more"])}">{ICON_MORE}</summary>
         <div class="short-sheet">
@@ -1244,6 +1323,7 @@ def stream_page(o: Out, start: Item | None) -> str:
     start_attr = f' data-start="{start.series.slug}-{start.n}"' if start and start.series else ""
     if len(shown) < len(items):
         start_attr += f' data-rest="{o.pre}/shorts/"'
+    campaign = f"{start.series.slug}-{start.n}" if start and start.series else "shorts"
     # the site's masthead stays in the page (every page has the navigation); the stream hides it while it runs
     body = f"""{b.masthead(o.ctx, rest, home=False)}
 <div class="stream-app">
@@ -1262,6 +1342,7 @@ def stream_page(o: Out, start: Item | None) -> str:
 {shorts}
 <section class="stream-end" aria-label="{e(o.t["makers"])}">
   <p class="stream-end-lead">{e(o.t["end"])}</p>
+  {stay_end(o, campaign)}
   <a class="shop-end" href="{o.pre}/shop/"><span class="shop-end-art"><img src="/images/token-mug-count-square.jpg" width="768" height="768" alt="{e(o.t["shop_alt"])}" loading="lazy" decoding="async"><span class="shop-end-line">{e(o.t["shop_line"])}</span></span><span class="shop-end-go">{e(o.t["shop_go"])} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11v9h14v-9M3 7h18v4H3zM12 7v13M12 7C9 7 7.5 6 7.5 4.8 7.5 3.8 8.3 3 9.3 3 11 3 12 5.5 12 7c0-1.5 1-4 2.7-4 1 0 1.8.8 1.8 1.8C16.5 6 15 7 12 7"/></svg></span><span class="shop-end-sub">{e(o.t["shop_sub"])}</span></a>
   <h2 class="frame-head">{e(o.t["makers"])}</h2>
   <ul class="series-grid">{tiles}</ul>
@@ -1269,6 +1350,7 @@ def stream_page(o: Out, start: Item | None) -> str:
   <p class="series-links"><a href="{o.pre}/">{e(o.t["end_home"])}</a> <a href="{o.pre}/shorts/atom.xml">{e(o.t["all_feed"])}</a></p>
 </section>
 </main>
+{stay_parts(o, campaign)}
 </div>"""
     return finish_page(o, head, body, start.series if start else None)
 

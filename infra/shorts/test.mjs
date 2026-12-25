@@ -173,7 +173,7 @@ test("a page that is no article counts under its first folder, and never as a Sh
 });
 
 test("an origin is one of the known words or nothing, and an unknown step is dropped", async () => {
-	for (const from of ["https://example.com/who", "Instagram", 7, null, undefined]) await collected([["post/a", "view"], ["post/a", "page_view"], ["post/a", "friend_x_foot"], ["post/b", "view"]], { from });
+	for (const from of ["https://example.com/who", "Instagram", 7, null, undefined]) await collected([["post/a", "view"], ["post/a", "page_view"], ["post/a", "friend_nobody_foot"], ["post/b", "view"]], { from });
 	assert.deepEqual(kept(), ["post/a en view 5"]);
 	await collected([["defined/1", "view"], ["shop", "shop_click"]], { from: "x" });
 	assert.deepEqual(kept(), ["defined/1 en from_x_view 1", "defined/1 en view 1", "post/a en view 5", "shop en shop_click 1"]);
@@ -202,9 +202,11 @@ test("a heart is a step of the way, and the menu it opens says so", async () => 
 
 test("a Short has the same way, and X is one more", async () => {
 	await collected([["defined/1", "complete"], ["defined/1", "friend_open"], ["defined/1", "friend_open_short_press"], ["defined/1", "friend_press"], ["defined/1", "friend_x_short"], ["defined/1", "friend_card"], ["defined/1", "friend_x_nowhere"]], { from: "instagram" });
+	await collected([["post/a", "friend_newsletter_top"], ["post/a", "friend_share_top"]]);
 	assert.deepEqual(kept(), [
 		"defined/1 en complete 1", "defined/1 en friend_card 1", "defined/1 en friend_open 1", "defined/1 en friend_open_short_press 1", "defined/1 en friend_press 1", "defined/1 en friend_x_short 1",
 		"defined/1 en from_instagram_complete 1", "defined/1 en from_instagram_friend_open 1", "defined/1 en from_instagram_friend_press 1", "defined/1 en from_instagram_friend_x 1",
+		"post/a en friend_newsletter_top 1", "post/a en friend_share_top 1",
 	]);
 	assert.equal(report("report_shorts")[0].completes, 1);
 });

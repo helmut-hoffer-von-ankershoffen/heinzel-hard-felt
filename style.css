@@ -1825,7 +1825,7 @@ html:not(.stream-on) .short-film[data-poster] { display: none; }
 .about-team { margin-top: 2.4em; }
 .team-card:target { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 6px; }
 /* The Shorts stream, one layout for every Short (12 December 2026). The film or picture keeps the top of the frame;
-   the words and the four buttons share one band at its foot. A film's bottom fifth is blank by design: the band may
+   the words and the five buttons share one band at its foot. A film's bottom fifth is blank by design: the band may
    lie over that blank, never higher, so no word on a card is ever covered (tools/check_layout.py measures it). When
    the band is taller than the blank (a short window), the film shrinks instead. A tall screen's spare room goes to
    the top, behind the head. The poster (4:5) keeps to the top of the film's box, clear of the band. --band is the band's height,
@@ -2667,3 +2667,45 @@ details.score-detail[open] { padding-bottom: 1.4em; }
   .top-article .topbar-tools, .top-article .langs a, .top-article .theme-switch { min-height: 36px; }
   .top-article .theme-switch { height: 36px; padding: 6px 10px; }
 }
+
+/* ----- To stay, in the Shorts (shorts.js, series.py): the hat among a Short's buttons, the sheet it opens, the small
+   thanks after a heart, the card between two Shorts, the question at the end of the stream. The ways are `.fw`. ----- */
+html:not(.stream-on) .short-stay { display: none; }
+.short-band .short-stay svg { width: 25px; height: 25px; stroke: none; }
+.short-band .short-actions { position: relative; inset: auto; gap: 5px; } /* five now: the series and its number keep their line on a phone */
+@media (min-aspect-ratio: 5/4) and (min-width: 560px) {
+  .short-band .short-btn, .short-band .short-actions .share-go { width: min(44px, calc(var(--col) * .175)); height: min(44px, calc(var(--col) * .175)); }
+  .short-band .short-actions { gap: 2px; }
+}
+.stay-sheet { position: fixed; inset: auto 0 0; width: min(100%, 26rem); max-width: none; max-height: 88dvh; margin: 0 auto; padding: 30px 18px calc(env(safe-area-inset-bottom) + 20px); border: 0; border-radius: 18px 18px 0 0; overflow-y: auto; overscroll-behavior: contain; color: var(--ink); background: var(--paper-tex) 0 0 / 300px 300px, var(--paper); box-shadow: 0 -10px 40px rgba(0,0,0,.5); text-align: center; }
+.stay-sheet::before { content: ""; position: absolute; top: 9px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 25%, transparent); }
+.stay-sheet::backdrop { background: rgba(0,0,0,.5); }
+.stay-sheet h2, .stay-paper h2 { margin: 0 40px 4px; font: 600 1.5rem/1.2 var(--serif); color: var(--ink); }
+.stay-sheet p, .stay-paper p { margin: 0 0 14px; font: 400 1.02rem/1.35 var(--serif); color: var(--ink); }
+.stay-close { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--ink); font: 400 1.6rem/1 var(--sans); cursor: pointer; }
+:is(.stay-sheet, .stay-card, .stay-thanks, .friend-end) .fw > :not(.fw-letter) small { display: none; }
+@media (prefers-reduced-motion: no-preference) { .stay-sheet[open] { animation: stay-up .22s ease-out; } @keyframes stay-up { from { transform: translateY(40%); opacity: .3; } } }
+.stay-thanks { position: absolute; z-index: 4; right: 0; bottom: calc(100% + 12px); width: max-content; max-width: calc(100vw - 28px); padding: 10px 12px 12px; border-radius: 14px; color: var(--ink); background: var(--paper-tex) 0 0 / 300px 300px, var(--paper); box-shadow: 0 8px 28px rgba(0,0,0,.55); text-shadow: none; }
+.stay-thanks p { margin: 0 0 8px; font: 600 1rem/1.3 var(--serif); text-align: center; }
+.stay-thanks .fw { display: flex; justify-content: center; gap: 6px; }
+.stay-thanks .fw > *, .stay-thanks .fw .fw-letter { flex: none; box-sizing: border-box; width: 44px; height: 44px; min-height: 0; padding: 0; justify-content: center; }
+.stay-thanks .fw :is(b, span) { display: none; }
+/* one row, a whole sentence, one line for each way, wherever the Shorts ask */
+:is(.stream-end, .series-page) .friend-end .fw { max-width: 24rem; grid-template-columns: minmax(0, 1fr); }
+:is(.stream-end, .series-page) .friend-end .fw > :is(a, button):not(.fw-letter) { justify-content: flex-start; gap: 12px; padding: 6px 14px; font-size: .98rem; }
+:is(.stream-end, .series-page) .friend-end .friend-call { margin: 0 0 2px; font: 600 1.25rem/1.2 var(--serif); }
+:is(.stream-end, .series-page) .friend-end .fw-why { margin: 0 auto 12px; }
+/* a heart with its number leaves the series less room: its name may take two lines, its number never falls into one of its own */
+@container (min-width: 341px) { .short-band .short-kicker { display: flex; align-items: baseline; column-gap: .3em; white-space: nowrap; letter-spacing: .04em; } }
+.short-band .short-series { white-space: normal; }
+.short-band .short-like:has(.short-count:not(:empty)) { padding: 0 9px 0 7px; gap: 3px; }
+@media (min-aspect-ratio: 5/4) and (min-width: 560px) { .stay-thanks { left: 0; right: auto; } }
+.stay-sheet h2:focus { outline: none; }
+.stay-card { box-sizing: border-box; height: 100dvh; scroll-snap-align: start; scroll-snap-stop: always; display: grid; place-items: center; padding: calc(env(safe-area-inset-top) + 60px) 16px calc(env(safe-area-inset-bottom) + 24px); }
+html.stream-on .stay-card { height: 100%; }
+.stay-paper, .stream-end .friend-end { width: 100%; max-width: 24rem; box-sizing: border-box; margin: 0 auto; padding: 26px 18px 20px; border: 0; border-radius: 16px; color: var(--ink); background: var(--paper-tex) 0 0 / 300px 300px, var(--paper); text-align: center; }
+.series-page .friend-end h2 { margin: 0; font: 600 1.5rem/1.2 var(--serif); letter-spacing: normal; text-transform: none; }
+.series-page .friend-end h2::before { content: none; }
+.stream-end .friend-end { max-width: 30rem; margin: 0 auto 2.6em; }
+.stream-end .fw > * { color: var(--ink); }
+.stream-end .fw .fw-letter { color: #fff; }
