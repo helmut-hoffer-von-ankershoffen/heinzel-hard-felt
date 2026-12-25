@@ -63,13 +63,13 @@ signal, x, linkedin, facebook, bluesky, mastodon, threads, reddit, hackernews, w
 ### From reader to friend
 
 "Become a friend" (`friend.js`) is counted by `stats.js`, each thing once in a visit of a page, for the article or the page:
-`friend_heart` (the article was given a heart; each press is `like` or `unlike` beside it, as for a Short), `friend_open` (and `friend_open_<foot|end>_<hover|press|heart>`), `friend_press` (any way), `friend_<newsletter|instagram|youtube|share>_<foot|end>`.
-Markup: `data-friend="<way>"` with `data-friend-at="foot|end"`; opening is the event `hardfelt:friend`
+`friend_heart` (the article was given a heart; each press is `like` or `unlike` beside it, as for a Short), `friend_open` (and `friend_open_<foot|end>_<hover|press|heart>`), `friend_press` (any way), `friend_<newsletter|instagram|youtube|x|share>_<foot|end|short|card>`. In the stream they count for the Short in view; `friend_card` is the card between two Shorts, in view.
+Markup: `data-friend="<way>"` with `data-friend-at="foot|end|short|card"`; opening is the event `hardfelt:friend`
 (`{what:"open", at, how}`), a heart the same event (`{what:"heart", on}`; the button has no `data-friend`, for a heart is no way to stay). A press is not yet a subscriber or a follower: that happens at Substack, Instagram and YouTube.
 
 `from` is one word for where the page was opened from: newsletter, instagram, youtube, soundcloud, x, search, band, friend (an address that was
 shared, `utm_source=friend`), other, direct, inside (another page of ours). The browser makes it from `utm_source` and the
-page before, and sends nothing else of them. The steps view, page_view, read_50, finished, friend_heart, friend_open, friend_press and
+page before, and sends nothing else of them. The steps view, page_view, read_50, finished, complete and like (a Short), friend_heart, friend_open, friend_press and
 friend_<way> are kept once more as `from_<origin>_<step>`: totals like every other. Since 25 December 2026.
 
 ## Reading (the owner's tools)

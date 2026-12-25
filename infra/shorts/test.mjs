@@ -176,7 +176,7 @@ test("an origin is one of the known words or nothing, and an unknown step is dro
 	for (const from of ["https://example.com/who", "Instagram", 7, null, undefined]) await collected([["post/a", "view"], ["post/a", "page_view"], ["post/a", "friend_x_foot"], ["post/b", "view"]], { from });
 	assert.deepEqual(kept(), ["post/a en view 5"]);
 	await collected([["defined/1", "view"], ["shop", "shop_click"]], { from: "x" });
-	assert.deepEqual(kept(), ["defined/1 en view 1", "post/a en view 5", "shop en shop_click 1"]);
+	assert.deepEqual(kept(), ["defined/1 en from_x_view 1", "defined/1 en view 1", "post/a en view 5", "shop en shop_click 1"]);
 	await collected([["post/a", "view"]], { from: "soundcloud" });
 	assert.ok(kept().includes("post/a en from_soundcloud_view 1"));
 });
@@ -198,4 +198,13 @@ test("an article has a heart like a Short, once the site has published it, and o
 test("a heart is a step of the way, and the menu it opens says so", async () => {
 	await collected([["post/a", "friend_heart"], ["post/a", "friend_open"], ["post/a", "friend_open_foot_heart"]], { from: "x" });
 	assert.deepEqual(kept(), ["post/a en friend_heart 1", "post/a en friend_open 1", "post/a en friend_open_foot_heart 1", "post/a en from_x_friend_heart 1", "post/a en from_x_friend_open 1"]);
+});
+
+test("a Short has the same way, and X is one more", async () => {
+	await collected([["defined/1", "complete"], ["defined/1", "friend_open"], ["defined/1", "friend_open_short_press"], ["defined/1", "friend_press"], ["defined/1", "friend_x_short"], ["defined/1", "friend_card"], ["defined/1", "friend_x_nowhere"]], { from: "instagram" });
+	assert.deepEqual(kept(), [
+		"defined/1 en complete 1", "defined/1 en friend_card 1", "defined/1 en friend_open 1", "defined/1 en friend_open_short_press 1", "defined/1 en friend_press 1", "defined/1 en friend_x_short 1",
+		"defined/1 en from_instagram_complete 1", "defined/1 en from_instagram_friend_open 1", "defined/1 en from_instagram_friend_press 1", "defined/1 en from_instagram_friend_x 1",
+	]);
+	assert.equal(report("report_shorts")[0].completes, 1);
 });

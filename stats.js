@@ -99,7 +99,7 @@
     else if (!timer) timer = setTimeout(send, 10000);
   }
 
-  window.hfStats = { note: note, flush: send };
+  window.hfStats = { note: note, flush: send, from: from };
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") send(); });
   window.addEventListener("pagehide", send);
   document.addEventListener("hardfelt:consent", tidy);
@@ -144,17 +144,18 @@
   }, true);
 
   // --- "Become a friend" (friend.js): a heart given to the article, the menu opened, and each of its ways pressed: any element with
-  // data-friend="newsletter|instagram|youtube|share" and data-friend-at="foot|end". Each thing counts once in a visit
+  // data-friend="newsletter|instagram|youtube|x|share" and data-friend-at="foot|end|short|card". Each thing counts once in a visit
   // of the page, so that the numbers are visits, not presses. The first press leaves the page: sent at once. ---
   var article = document.querySelector("article.post[data-article]");
   var key = article ? "post/" + article.getAttribute("data-article")
     : "page/" + (location.pathname.replace(/^\/(de|fr|zh)(?=\/|$)/, "").split("/")[1] || "home").replace(/\.html$/, "");
   var told = {};
 
-  function once(metric) {
+  // In the stream of the Shorts the Short in view is meant, not the page: `at` is its key (data-friend-key, shorts.js).
+  function once(metric, at) {
     if (told[metric]) return;
     told[metric] = true;
-    note(key, metric);
+    note(at || key, metric);
   }
 
   document.addEventListener("hardfelt:friend", function (ev) {
@@ -163,16 +164,19 @@
       note(key, d.on === false ? "unlike" : "like"); // every press, as for a Short; the step only once in a visit
       if (d.on !== false) once("friend_heart");
     }
+    if (d.what === "card") once("friend_card", d.key);
     if (d.what !== "open") return;
-    once("friend_open");
-    once("friend_open_" + d.at + "_" + d.how);
+    once("friend_open", d.key);
+    once("friend_open_" + d.at + "_" + d.how, d.key);
   });
 
   function befriend(ev) {
     var way = ev.target.closest && ev.target.closest("[data-friend]");
     if (!way || (ev.type === "auxclick" && ev.button !== 1)) return;
-    once("friend_press");
-    once("friend_" + way.getAttribute("data-friend") + "_" + way.getAttribute("data-friend-at"));
+    var of = way.closest("[data-friend-key]");
+    of = of && of.getAttribute("data-friend-key");
+    once("friend_press", of);
+    once("friend_" + way.getAttribute("data-friend") + "_" + way.getAttribute("data-friend-at"), of);
     send();
   }
   document.addEventListener("click", befriend, true);
