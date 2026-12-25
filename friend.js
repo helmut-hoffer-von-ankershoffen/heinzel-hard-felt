@@ -159,15 +159,22 @@
 
   // ----- when the two small buttons are there -----
   // On an article once a quarter of its text has been read, on another page after one screen; never in the first screen,
-  // not while the consent question is open (html.asking) and not while the question at the end is on the screen.
+  // not while the consent question is open (html.asking) and not while the question at the end is on the screen. In an
+  // article on a narrow screen, where they would lie on the text, only while the reader goes back up a little (or uses the
+  // Tab key): reading on takes them away, looking for something brings them.
   const root = document.documentElement;
   const body = document.querySelector("article.post .post-body");
   const end = document.querySelector(".friend-end");
+  const narrow = matchMedia("(max-width: 1099px)");
   let reached = false;
   let due = 0;
+  let turn = scrollY; // where the reader last turned round
+  let up = false;
   function look() {
     due = 0;
     const high = innerHeight;
+    if (up ? scrollY < turn : scrollY > turn) turn = scrollY;
+    else if (Math.abs(scrollY - turn) > (up ? 12 : 32)) { up = !up; turn = scrollY; }
     if (!reached) {
       const box = body?.getBoundingClientRect();
       reached = box?.height
@@ -177,12 +184,13 @@
     const first = scrollY < Math.min(high * 0.6, root.scrollHeight - high - 60);
     const foot = end?.getBoundingClientRect();
     const asked = !!foot?.height && foot.top < high && foot.bottom > 0;
-    root.classList.toggle("stay", reached && !first && !asked && !root.classList.contains("asking"));
+    root.classList.toggle("stay", reached && (up || !body || !narrow.matches) && !first && !asked && !root.classList.contains("asking"));
   }
   const soon = () => { due ||= requestAnimationFrame(look); };
   addEventListener("scroll", soon, { passive: true });
   addEventListener("resize", soon);
   addEventListener("load", soon);
+  addEventListener("keydown", event => { if (event.key === "Tab" && !up) { up = true; turn = scrollY; look(); } });
   document.addEventListener("hardfelt:consent", () => setTimeout(look)); // analytics.js closes the question after it tells
   look();
 })();

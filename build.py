@@ -2185,7 +2185,17 @@ def who_line(ctx: Ctx, p: Post, author: str) -> str:
     return " · ".join(f"<span>{x}</span>" for x in parts)
 
 
-def with_brief(ctx: Ctx, v: Version, body: str) -> str:
+def keep_row(ctx: Ctx, slug: str) -> str:
+    """For whoever has no time now: beside the closed facts, two quiet ways, to keep or send this page (the system's own
+    sheet, friend.js) and the letter. They stand in the text's flow, so nothing has to lie on the text while somebody
+    reads (climbed for, 25 December 2026)."""
+    t = ctx.t
+    letter = f"{NEWSLETTER}?utm_source=hard-felt&utm_medium=friend&utm_campaign={slug}&utm_content=top"
+    strings = esc(json.dumps({"done": t["friend_copied"], "copy": t["copy_word"]}, ensure_ascii=False))
+    return f"""<div class="keep-row"><button type="button" data-friend="share" data-friend-at="top" data-strings="{strings}" hidden>{ICON_SEND}<b>{esc(t["keep_send"])}</b></button><a data-friend="newsletter" data-friend-at="top" href="{esc(letter)}" rel="noopener">{LOGO_NEWSLETTER}<b>{esc(t["friend_letter"])}</b></a></div>"""
+
+
+def with_brief(ctx: Ctx, v: Version, slug: str, body: str) -> str:
     """A phone reads the text first: the abstract and the key facts wait there in one closed line after the first
     paragraph. A wide screen shows them beside the text as ever (style.css shows one of the two)."""
     facts = f'<h2 class="frame-head">{esc(ctx.t["k_facts"])}</h2>\n  {v.frame["k_facts"]}' if "k_facts" in v.frame else ""
@@ -2193,7 +2203,8 @@ def with_brief(ctx: Ctx, v: Version, body: str) -> str:
   <summary>{esc(ctx.t["brief"])}</summary>
   <p>{esc(v.description)}</p>
   {facts}
-</details>"""
+</details>
+{keep_row(ctx, slug)}"""
     first, end, rest = body.partition("</p>\n")
     return f"{first}{end}{line}\n{rest}" if end else f"{body}\n{line}"
 
@@ -2269,7 +2280,7 @@ def post_page(ctx: Ctx, p: Post, posts: list[Post]) -> str:
     {frame_box(ctx, v, "k_facts", "frame facts")}
     <div class="post-text">
     <div class="post-body">
-{with_brief(ctx, v, essay.with_film(v.body, p.slug, ctx.t, ctx.lang))}
+{with_brief(ctx, v, p.slug, essay.with_film(v.body, p.slug, ctx.t, ctx.lang))}
     </div>
     {friend_end(ctx, p)}
     </div>

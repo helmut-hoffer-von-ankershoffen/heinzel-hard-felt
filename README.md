@@ -38,7 +38,9 @@ sources"; the minutes from the English text's words, the sources counted), the p
 The abstract and the key facts wait in one closed line after the first paragraph (`with_brief`), the date, the tags and "Share" after
 the text. The question at the end (`friend_end`) stands directly after the last sentence at every width. The small player and
 "Become a friend" at the foot come once a quarter of the text has been read, elsewhere after one screen, and are gone while the
-consent question or the question at the end is on the screen (`friend.js`, `html.stay`).
+consent question or the question at the end is on the screen (`friend.js`, `html.stay`). In an article on a narrow screen (up to
+1099 px) they come only while the reader goes back up, or with the Tab key; what they offer stands quietly in the text instead, under
+the closed facts (`keep_row`, up to 760 px): keep or send this page, and the letter.
 
 An article has a heart (`heart`): beside "Share", at the foot and first in the question at the end, one count at `/likes`
 (`post/<slug>`, the same in the four languages; `infra/shorts/likes.mjs`). That a reader gave it stays in the browser, in the entry

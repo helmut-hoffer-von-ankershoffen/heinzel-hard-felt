@@ -1349,6 +1349,17 @@ html.listen-small.asking .dock { padding-bottom: 0; }
 .fw-copy button { flex: none; min-height: 44px; padding: 0 14px; border: 1px solid var(--ink); border-radius: 6px; background: var(--ink); color: var(--paper); font: 600 .9rem/1 var(--sans); cursor: pointer; }
 @media (hover: hover) { .fw > *:hover { border-color: var(--ink); } .fw .fw-letter:hover { background: #8f3220; } .friend > summary:hover { background: var(--label); } }
 .fw > *:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.keep-row, .keep-row + .fw-form { display: none; }
+@media (max-width: 760px) {
+  .keep-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 1.4em; }
+  .keep-row > :is(button, a) { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; margin: 0; padding: 6px 8px; border: 1px solid var(--rule); border-radius: 8px; color: var(--ink); background: none; font: 600 .84rem/1.2 var(--sans); text-decoration: none; white-space: nowrap; hyphens: none; cursor: pointer; }
+  .keep-row > [hidden] { display: none; }
+  .keep-row svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .keep-row b { font-weight: 600; }
+  .keep-row + .fw-form { display: block; margin-bottom: 1.4em; }
+  .keep-row > .fw-copy { flex: 1 0 100%; }
+  .keep-row > *:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+}
 .friend-end { max-width: var(--text); margin: 1.6em auto 2em; padding: 22px 0 24px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); text-align: center; }
 .friend-end h2 { margin: 0; font: 600 1.5rem/1.2 var(--serif); text-wrap: balance; }
 .friend-end > p { margin: 8px auto 16px; max-width: 32rem; color: var(--ink); font: 400 1.02rem/1.42 var(--serif); text-wrap: pretty; }
@@ -1460,7 +1471,7 @@ html:is(.stream-on, .listen-open) .friend-row { display: none; }
   .fb:hover, .otto-tag:hover .otto-say { transform: none; }
   .fb[data-state="loading"]::after, .ep-toc button[data-state="loading"] .pp::after, .otto-tag[data-state="loading"] b::before { animation: none; }
 }
-@media print { .dock, .sheet, .otto-slot, .friend-row, .friend-end, .post-acts { display: none; } }
+@media print { .dock, .sheet, .otto-slot, .friend-row, .friend-end, .keep-row, .post-acts { display: none; } }
 
 /* The front page's hero tag, under the purpose; the change list at the foot */
 .masthead-home .otto-hero { margin: 10px 0 0; }
