@@ -70,6 +70,7 @@ SCALE_TOP = 5
 MIN_CRITERION = 3
 QUOTED_MIN = 2
 SEP = "\N{MIDDLE DOT}"  # between a page's name and the site's in <title>
+SEARCH: dict[str, dict[str, list[str]]] = json.loads((ROOT / "search.json").read_text(encoding="utf-8"))
 # The paper of style.css (--paper), light and dark: the browser bar and the installed site's colours.
 PAPER = {"light": "#f6f2e8", "dark": "#1d1c1a"}
 LICENCE = "https://creativecommons.org/licenses/by/4.0/"
@@ -720,6 +721,7 @@ class Head:
     rest: str
     kind: str = "website"
     doc_title: str = ""
+    shared: str = ""  # what a link preview shows as the title, when it is not `title`
     meta: str = ""
     image: Image | None = None
     article: Article | None = None
@@ -737,7 +739,7 @@ def cover(ctx: Ctx) -> Image:
 
 def head_tags(ctx: Ctx, head: Head) -> str:
     """The preview tags: Open Graph and Twitter, with the picture and, on a post, its dates, author and tags."""
-    title = esc(head.title)
+    title = esc(head.shared or head.title)
     description = esc(seo.clip(head.meta or head.description))
     image = head.image or cover(ctx)
     lines = [
@@ -776,6 +778,11 @@ def head_tags(ctx: Ctx, head: Head) -> str:
 
 def page(ctx: Ctx, head: Head, body: str) -> str:
     """The shared page shell: head, the given body, the colophon."""
+    # what a search result and a link preview say of the pages that are no article (search.json): never the page's own first
+    # sentence once more, and what somebody finds there
+    found = SEARCH.get(head.rest, {}).get(ctx.lang)
+    if found:
+        head = replace(head, doc_title=found[0], shared=found[0].removesuffix(f" {SEP} {TITLE}"), meta=found[1] or head.meta)
     title, rest = head.title, head.rest
     url = SITE + (prefix(ctx.lang) + rest)
     full_title = head.doc_title or f"{title} {SEP} {TITLE}"
@@ -1146,7 +1153,8 @@ def home_ld(ctx: Ctx) -> dict[str, object]:
                 "@id": f"{SITE}{prefix(ctx.lang)}/#website",
                 "url": f"{SITE}{prefix(ctx.lang)}/",
                 "name": TITLE,
-                "description": ctx.t["meta_home"],
+                "alternateName": ["Hard Felt AI", "hard-felt.com"],
+                "description": SEARCH["/"][ctx.lang][1],
                 "inLanguage": HTML_LANG[ctx.lang],
                 "publisher": {"@id": f"{SITE}/#publisher"},
                 "license": LICENCE,

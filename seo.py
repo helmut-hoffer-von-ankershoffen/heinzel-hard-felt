@@ -327,9 +327,9 @@ def _meta(text: str, attr: str, name: str) -> list[str]:
 
 
 def _identity_head(rel: str, text: str, title: str, fail: Callable[[str, str], None]) -> None:
-    """The title suffix, og:site_name and the JSON-LD website and publisher carry the site's own name."""
+    """The title, og:site_name and the JSON-LD website and publisher carry the site's own name."""
     page_title = re.search(r"<title>(.*?)</title>", text, re.DOTALL)
-    if page_title and not (page_title.group(1).endswith(f" {title}") or page_title.group(1).startswith(f"{title} ")):
+    if page_title and not re.search(rf"(?<!\w){re.escape(title)}(?![A-Za-z0-9])", page_title.group(1)):
         fail(rel, f"<title> does not carry the site's name {title!r}")
     for value in _meta(text, "property", "og:site_name") + _meta(text, "name", "application-name"):
         if value != title:
