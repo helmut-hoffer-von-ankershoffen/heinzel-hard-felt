@@ -116,7 +116,6 @@
     try { liked = JSON.parse(localStorage.getItem(LIKED)) || liked; } catch (err) { /* as it was */ }
     var on = !liked[key];
     if (on) liked[key] = 1; else delete liked[key];
-    if (on) thank(button);
     try { localStorage.setItem(LIKED, JSON.stringify(liked)); } catch (err) { /* private mode: not kept */ }
     counts[key] = Math.max((counts[key] || 0) + (on ? 1 : -1), 0);
     note(key, on ? "like" : "unlike");
@@ -127,6 +126,7 @@
         .then(function (d) { if (d && typeof d.likes === "number") { counts[key] = d.likes; showLike(button); } })
         .catch(function () { /* offline: the count catches up later */ });
     }
+    if (on) thank(button); // last: whatever happens there, the heart is given
   }
 
   if (document.querySelector(".short-like") && window.fetch) {
@@ -284,7 +284,9 @@
     line.setAttribute("role", "status");
     line.textContent = stay.dataset.thanks;
     thanks.append(line, stay.querySelector(".fw").cloneNode(true));
-    [].forEach.call(thanks.querySelectorAll(".fw > *"), function (way) {
+    [].forEach.call(thanks.querySelectorAll(".fw > :not([data-friend])"), function (more) { more.remove(); }); // signs only
+    thanks.querySelector(".fw").classList.remove("typing"); // the sheet's form may be open: here is none
+    [].forEach.call(thanks.querySelectorAll(".fw > [data-friend]"), function (way) {
       if (!way.hasAttribute("aria-label")) way.setAttribute("aria-label", way.querySelector("b").textContent);
     });
     ready(thanks);
