@@ -1,6 +1,21 @@
 // Daily totals for Shorts and articles, and unique and returning visitors. See README.md and schema.sql.
 // Nothing here has a public read: the owner's tools read the database with his Cloudflare sign-in.
 const TARGETS = ["native", "copy", "email", "messages", "whatsapp", "telegram", "signal", "x", "linkedin", "facebook", "bluesky", "mastodon", "threads", "reddit", "hackernews", "wechat", "weibo", "other"];
+// "Become a friend" (friend.js): opened, and which way was pressed, at the foot of a page or the end of an article.
+const PLACES = ["foot", "end"];
+const WAYS = ["newsletter", "instagram", "youtube", "share"];
+const FRIEND = [
+	"friend_open", "friend_press",
+	...PLACES.flatMap((at) => [`friend_open_${at}_hover`, `friend_open_${at}_press`, ...WAYS.map((way) => `friend_${way}_${at}`)]),
+];
+// Where a visit came from, as the one word the browser made of it. These steps are also kept per word, from_<word>_<step>:
+// a total like every other, beside the page's own.
+const FROM = new Set(["newsletter", "instagram", "youtube", "x", "search", "band", "friend", "other", "direct", "inside"]);
+const STEPS = new Set(["view", "page_view", "read_50", "finished", "friend_open", "friend_press", ...PLACES.flatMap((at) => WAYS.map((way) => `friend_${way}_${at}`))]);
+const step = (metric) => metric.replace(/_(foot|end)$/, "");
+// Pages that are no article and no Short count under their first folder; what is not on the list is "other".
+const PAGE = /^page\/[a-z0-9-]{1,40}$/;
+const PAGES = new Set(["home", "about", "authors", "corrections", "essays", "imprint", "judges", "letters", "listen", "p-broom", "p-doom", "precision-and-recall", "privacy", "rubric", "scorecard", "series", "shop", "shorts", "sources", "tags", "team", "the-box", "the-meter", "timeline", "worry-or-sweep"]);
 const METRICS = new Set([
 	"view", "like", "unlike", "sound_off", "sound_on", "complete", "repeat",
 	"watch_0-5", "watch_5-15", "watch_15-30", "watch_30-60", "watch_60+",
@@ -9,7 +24,9 @@ const METRICS = new Set([
 	"audio_play", "audio_complete",
 	"shop_open", "shop_click",
 	...TARGETS.map((t) => `share_${t}`),
+	...FRIEND,
 ]);
+const ON_PAGES = new Set(["page_view", ...FRIEND]);
 // A shop link also says which product (data/shop.json ids).
 const PRODUCT = /^product_[a-z0-9]+(-[a-z0-9]+)*$/;
 const counted = (metric) => METRICS.has(metric) || (typeof metric === "string" && metric.length <= 80 && PRODUCT.test(metric));
@@ -59,7 +76,22 @@ async function todaysSalt(env, today) {
 	return (await env.DB.prepare("SELECT salt FROM salt WHERE day = ?1").bind(today).first()).salt;
 }
 
-// POST body: {"v":1,"lang":"en","vid":"<uuid, only after Accept>","events":[["<key>","<metric>"], ...]}
+// What of a batch may be counted, as [key, metric].
+function countable(events, known) {
+	const found = [];
+	for (const event of events) {
+		if (!Array.isArray(event)) continue;
+		const [key, metric] = event;
+		if (known.has(key) || key === "shop") {
+			if (counted(metric)) found.push([key, metric]);
+		} else if (typeof key === "string" && PAGE.test(key) && ON_PAGES.has(metric)) {
+			found.push([PAGES.has(key.slice(5)) ? key : "page/other", metric]);
+		}
+	}
+	return found;
+}
+
+// POST body: {"v":1,"lang":"en","from":"instagram","vid":"<uuid, only after Accept>","events":[["<key>","<metric>"], ...]}
 // or, on withdrawal, {"v":1,"forget":"<uuid>"}.
 export async function collect(request, env, { reply, limited, keys }) {
 	if (await limited(request, env, "stats")) return reply(429, "Too many requests", "no-store", { "Retry-After": "60" });
@@ -79,13 +111,17 @@ export async function collect(request, env, { reply, limited, keys }) {
 	if (asksNotToCount(request)) return done();
 
 	const known = await keys();
-	const events = data.events.filter((e) => Array.isArray(e) && (known.has(e[0]) || e[0] === "shop") && counted(e[1]));
+	const events = countable(data.events, known);
 	if (!events.length) return done();
 	const today = day();
 	const statements = [];
 
 	const totals = new Map();
-	for (const [key, metric] of events) totals.set(`${key} ${metric}`, (totals.get(`${key} ${metric}`) ?? 0) + 1);
+	const one = (key, metric) => totals.set(`${key} ${metric}`, (totals.get(`${key} ${metric}`) ?? 0) + 1);
+	for (const [key, metric] of events) {
+		one(key, metric);
+		if (FROM.has(data.from) && STEPS.has(metric) && /^(post|page)\//.test(key)) one(key, `from_${data.from}_${step(metric)}`);
+	}
 	const add = env.DB.prepare(
 		"INSERT INTO stats (day, key, lang, metric, n) VALUES (?1, ?2, ?3, ?4, ?5) " +
 			"ON CONFLICT (day, key, lang, metric) DO UPDATE SET n = n + excluded.n",

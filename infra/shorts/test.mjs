@@ -7,14 +7,19 @@ import worker from "./likes.mjs";
 
 const FELT = "https://hard-felt.com";
 const BAND = "https://latent-heinzels.com";
-let env, allowed, asked, files, rows, columns, days;
+let env, allowed, asked, files, rows, columns, days, kept, report;
 
 beforeEach(() => {
 	const db = new DatabaseSync(":memory:");
-	for (const [table] of readFileSync(new URL("schema.sql", import.meta.url), "utf8").matchAll(/CREATE TABLE IF NOT EXISTS (likes|counts) [^;]*;/g)) db.exec(table);
+	for (const [table] of readFileSync(new URL("schema.sql", import.meta.url), "utf8").matchAll(/CREATE TABLE IF NOT EXISTS (likes|counts|stats|salt|seen|visitor_keys) [^;]*;/g)) db.exec(table);
 	rows = () => db.prepare("SELECT key, kind, n FROM counts ORDER BY key, kind").all().map((row) => Object.values(row).join(" "));
 	columns = () => db.prepare("SELECT name FROM pragma_table_info('counts')").all().map((row) => row.name);
 	days = () => db.prepare("SELECT DISTINCT day FROM counts").all().map((row) => row.day);
+	kept = () => db.prepare("SELECT key, lang, metric, n FROM stats ORDER BY key, metric").all().map((row) => Object.values(row).join(" "));
+	report = (view) => {
+		for (const [made] of readFileSync(new URL("schema.sql", import.meta.url), "utf8").matchAll(/CREATE VIEW [^;]*;/g)) if (made.includes(`VIEW ${view} `)) db.exec(made);
+		return db.prepare(`SELECT json FROM ${view} ORDER BY key`).all().map((row) => JSON.parse(row.json));
+	};
 	const prepare = (query, params = []) => {
 		const bound = () => (params.length ? [Object.fromEntries(params.map((v, i) => [`?${i + 1}`, v]))] : []);
 		return {
@@ -26,7 +31,7 @@ beforeEach(() => {
 	};
 	allowed = true;
 	asked = [];
-	env = { DB: { prepare }, LIMIT: { limit: async ({ key }) => (asked.push(key), { success: allowed }) } };
+	env = { DB: { prepare, batch: async (all) => Promise.all(all.map((one) => one.run())) }, LIMIT: { limit: async ({ key }) => (asked.push(key), { success: allowed }) } };
 	files = {
 		[`${FELT}/shorts/keys.json`]: ["defined/1", "night/1"],
 		[`${FELT}/stats-keys.json`]: ["post/a"],
@@ -140,4 +145,36 @@ test("who asks not to be counted is not, and neither are programs", async () => 
 		assert.equal((await tell({ key: "night/8", kind: "movie_started" }, more)).status, 204);
 	}
 	assert.deepEqual(rows(), []);
+});
+
+const collected = (events, more = {}) =>
+	worker.fetch(new Request(`${FELT}/stats`, { method: "POST", body: JSON.stringify({ v: 1, lang: "en", events, ...more }), headers: { Origin: FELT, ...PHONE } }), env);
+
+test("from reader to friend: the steps count for the article, and once more for where the visit came from", async () => {
+	assert.equal((await collected([["post/a", "view"], ["post/a", "read_25"], ["post/a", "read_50"], ["post/a", "friend_open"], ["post/a", "friend_open_foot_hover"], ["post/a", "friend_press"], ["post/a", "friend_newsletter_foot"]], { from: "instagram" })).status, 204);
+	assert.deepEqual(kept(), [
+		"post/a en friend_newsletter_foot 1", "post/a en friend_open 1", "post/a en friend_open_foot_hover 1", "post/a en friend_press 1",
+		"post/a en from_instagram_friend_newsletter 1", "post/a en from_instagram_friend_open 1", "post/a en from_instagram_friend_press 1", "post/a en from_instagram_read_50 1", "post/a en from_instagram_view 1",
+		"post/a en read_25 1", "post/a en read_50 1", "post/a en view 1",
+	]);
+	const [row] = report("report_friends");
+	assert.equal(row.counts.from_instagram_view, 1);
+	assert.equal(row.counts.view, undefined); // in report_articles, as before
+	assert.deepEqual(report("report_articles").map((one) => [one.key, one.views, one.shares]), [["post/a", 1, 0]]);
+});
+
+test("a page that is no article counts under its first folder, and never as a Short", async () => {
+	await collected([["page/home", "page_view"], ["page/home", "friend_instagram_foot"], ["page/nobody-knows", "page_view"], ["page/home", "view"], ["page/../x", "page_view"], ["page/home", "read_50"]], { from: "direct" });
+	assert.deepEqual(kept(), [
+		"page/home en friend_instagram_foot 1", "page/home en from_direct_friend_instagram 1", "page/home en from_direct_page_view 1", "page/home en page_view 1",
+		"page/other en from_direct_page_view 1", "page/other en page_view 1",
+	]);
+	assert.deepEqual(report("report_shorts"), []);
+});
+
+test("an origin is one of the known words or nothing, and an unknown step is dropped", async () => {
+	for (const from of ["https://example.com/who", "Instagram", 7, null, undefined]) await collected([["post/a", "view"], ["post/a", "page_view"], ["post/a", "friend_x_foot"], ["post/b", "view"]], { from });
+	assert.deepEqual(kept(), ["post/a en view 5"]);
+	await collected([["defined/1", "view"], ["shop", "shop_click"]], { from: "x" });
+	assert.deepEqual(kept(), ["defined/1 en view 1", "post/a en view 5", "shop en shop_click 1"]);
 });

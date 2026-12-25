@@ -44,7 +44,7 @@ CREATE VIEW report_shorts AS SELECT day, key, lang, json_object(
   'shop_opens', SUM(n * (metric = 'shop_open')),
   'shop_clicks', SUM(n * (metric = 'shop_click')),
   'shop_products', json((SELECT json_group_object(substr(t.metric, 9), t.n) FROM stats t WHERE t.day = s.day AND t.key = s.key AND t.lang = s.lang AND substr(t.metric, 1, 8) = 'product_'))
-) AS json FROM stats s WHERE lang <> '*' AND substr(key, 1, 5) <> 'post/' AND key <> 'shop' GROUP BY day, key, lang;
+) AS json FROM stats s WHERE lang <> '*' AND substr(key, 1, 5) <> 'post/' AND substr(key, 1, 5) <> 'page/' AND key <> 'shop' GROUP BY day, key, lang;
 
 DROP VIEW IF EXISTS report_articles;
 CREATE VIEW report_articles AS SELECT day, key, lang, json_object(
@@ -74,3 +74,10 @@ CREATE VIEW report_visitors AS SELECT day, key, json_object(
   'visitors', SUM(n * (metric = 'visitors')), 'consented', SUM(n * (metric = 'consented')),
   'returning', SUM(n * (metric = 'returning')), 'repeat_views', SUM(n * (metric = 'repeat_views'))
 ) AS json FROM stats WHERE lang = '*' GROUP BY day, key;
+
+-- "Become a friend", and where visits came from: articles (post/...) and the other pages (page/...).
+DROP VIEW IF EXISTS report_friends;
+CREATE VIEW report_friends AS SELECT day, key, lang, json_object(
+  'day', day, 'key', key, 'lang', lang, 'counts', json_group_object(metric, n)
+) AS json FROM stats
+WHERE lang <> '*' AND (substr(metric, 1, 7) = 'friend_' OR substr(metric, 1, 5) = 'from_' OR metric = 'page_view') GROUP BY day, key, lang;
