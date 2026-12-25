@@ -990,6 +990,49 @@
      "verdict": "sweep"
     }
    ]
+  },
+  {
+   "date": "2026-12-25",
+   "p_doom": 0.4,
+   "worried": 2,
+   "sorted": 5,
+   "headlines": [
+    {
+     "source": "LessWrong",
+     "date": "2026-12-25",
+     "headline": "Trying to recreate OpenAI's EIM-1 incident with GPT-6.3 Astra and Claude Opus 5.6",
+     "url": "https://www.lesswrong.com/posts/ckHux8GrYi6qBArAH/trying-to-recreate-openai-s-eim-1-incident-with-gpt-6-3",
+     "verdict": "sweep"
+    },
+    {
+     "source": "Don't Worry About the Vase",
+     "date": "2026-12-25",
+     "headline": "METR at Anthropic: The Control Report",
+     "url": "https://thezvi.substack.com/p/metr-at-anthropic-the-control-report",
+     "verdict": "worry"
+    },
+    {
+     "source": "The Decoder",
+     "date": "2026-12-25",
+     "headline": "FlashCUA is a fast, open-source alternative to OpenAI's Skydive for computer use",
+     "url": "https://the-decoder.com/flashcua-is-a-fast-open-source-alternative-to-openais-skydive-for-computer-use/",
+     "verdict": "sweep"
+    },
+    {
+     "source": "DeepSeek",
+     "date": "2026-12-25",
+     "headline": "Search API now supports image search",
+     "url": "https://api-docs.deepseek.com/updates",
+     "verdict": "sweep"
+    },
+    {
+     "source": "MIT Technology Review",
+     "date": "2026-12-24",
+     "headline": "AI is giving people an extreme case of future shock",
+     "url": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
+     "verdict": "worry"
+    }
+   ]
   }
  ]
 }

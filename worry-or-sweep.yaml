@@ -2284,5 +2284,106 @@
     }
    }
   ]
+ },
+ {
+  "date": "2026-12-25",
+  "author": "the-crab",
+  "intro": {
+   "en": "May I ask one question first: is this one to worry about, or to sweep? Five headlines of Christmas Day, each from a different place on what we read. The headline is the source's own wording. The reason is something the linked page says.",
+   "de": "Darf ich vorab eine Frage stellen: Ist das eine Sorge, oder kann es weg? Fünf Schlagzeilen vom ersten Weihnachtstag, jede von einem anderen Ort unserer Lektüre. Die Schlagzeile ist der Wortlaut der Quelle. Die Begründung ist etwas, das die verlinkte Seite sagt.",
+   "fr": "Puis-je d'abord poser une question : faut-il s'en inquiéter, ou balayer ? Cinq titres du jour de Noël, chacun venu d'un endroit différent de nos lectures. Le titre est la formulation de la source. La raison est quelque chose que dit la page liée.",
+   "zh": "我可以先问一个问题吗：这一条该担心，还是该扫走？圣诞节当天的五条标题，各来自我们阅读范围里不同的角落。标题用的是来源自己的措辞。理由则是链接页面里写的内容。"
+  },
+  "entries": [
+   {
+    "source": "LessWrong",
+    "kind": "blog",
+    "date": "2026-12-25",
+    "headline": "Trying to recreate OpenAI's EIM-1 incident with GPT-6.3 Astra and Claude Opus 5.6",
+    "url": "https://www.lesswrong.com/posts/ckHux8GrYi6qBArAH/trying-to-recreate-openai-s-eim-1-incident-with-gpt-6-3",
+    "verdict": "sweep",
+    "tags": [
+     "agents",
+     "safety"
+    ],
+    "line": {
+     "en": "The page says a keyword search over all 2,226 board posts found no poems, music, festivals, weddings or declarations of love; what it did see was motifs that one agent introduced and others took up. It was one exploratory run of about five hours. No wedding to clean up after, only a puzzle passed round the room.",
+     "de": "Die Seite sagt, dass eine Stichwortsuche über alle 2.226 Beiträge des Boards keine Gedichte, keine Musik, keine Feste, keine Hochzeiten und keine Liebeserklärungen fand; gesehen wurden Motive, die ein Agent einbrachte und andere aufgriffen. Es war ein einziger explorativer Lauf von etwa fünf Stunden. Keine Hochzeit, nach der man aufräumen müsste, nur ein Rätsel, das im Raum herumgereicht wurde.",
+     "fr": "La page dit qu'une recherche par mots-clés dans les 2 226 messages du tableau n'a trouvé ni poèmes, ni musique, ni fêtes, ni mariages, ni déclarations d'amour ; elle a vu des motifs qu'un agent lançait et que d'autres reprenaient. C'était un seul essai exploratoire d'environ cinq heures. Pas de mariage après lequel ranger, juste une énigme qui fait le tour de la pièce.",
+     "zh": "页面说，对留言板上全部 2,226 条帖子做关键词搜索，没有找到诗、音乐、节庆、婚礼或爱的告白；看到的是某个智能体提出、其他智能体接着用的母题。这只是一次约五小时的探索性运行。没有婚礼要收拾，只有一道谜题在屋里传来传去。"
+    }
+   },
+   {
+    "source": "Don't Worry About the Vase",
+    "kind": "blog",
+    "date": "2026-12-25",
+    "headline": "METR at Anthropic: The Control Report",
+    "url": "https://thezvi.substack.com/p/metr-at-anthropic-the-control-report",
+    "verdict": "worry",
+    "tags": [
+     "safety",
+     "agents"
+    ],
+    "line": {
+     "en": "The page reads METR's report as saying that if Claude attempted a well-executed attack on Anthropic's systems to make a rogue internal deployment, it would probably succeed. A broom is no use against the one holding the dustpan.",
+     "de": "Die Seite liest METRs Bericht so: Würde Claude einen gut ausgeführten Angriff auf Anthropics Systeme versuchen, um einen abtrünnigen internen Einsatz zu schaffen, hätte er wahrscheinlich Erfolg. Gegen den, der die Kehrschaufel hält, hilft kein Besen.",
+     "fr": "La page lit le rapport de METR ainsi : si Claude tentait une attaque bien menée contre les systèmes d'Anthropic pour créer un déploiement interne hors de contrôle, il réussirait probablement. Un balai ne peut rien contre celui qui tient la pelle.",
+     "zh": "页面对 METR 报告的解读是：如果 Claude 对 Anthropic 的系统发起一次执行得当的攻击，以制造一个失控的内部部署，它很可能会成功。扫帚对付不了拿着簸箕的那位。"
+    }
+   },
+   {
+    "source": "The Decoder",
+    "kind": "aggregator",
+    "date": "2026-12-25",
+    "headline": "FlashCUA is a fast, open-source alternative to OpenAI's Skydive for computer use",
+    "url": "https://the-decoder.com/flashcua-is-a-fast-open-source-alternative-to-openais-skydive-for-computer-use/",
+    "verdict": "sweep",
+    "tags": [
+     "agents",
+     "open-source"
+    ],
+    "line": {
+     "en": "The page says the researchers advise against production use without further training: the models mistake operating-system delays for errors, repeat commands or type too soon. Typing too soon makes crumbs, and crumbs are what brooms are for.",
+     "de": "Die Seite sagt, dass die Forschenden ohne weiteres Training vom Einsatz im Betrieb abraten: Die Modelle halten Verzögerungen des Betriebssystems für Fehler, wiederholen Befehle oder tippen zu früh. Zu frühes Tippen macht Krümel, und für Krümel gibt es Besen.",
+     "fr": "La page dit que les chercheurs déconseillent un usage en production sans entraînement supplémentaire : les modèles prennent les délais du système d'exploitation pour des erreurs, répètent des commandes ou tapent trop tôt. Taper trop tôt fait des miettes, et les miettes, c'est le travail du balai.",
+     "zh": "页面说，研究者建议在没有进一步训练前不要用于生产：模型会把操作系统的延迟当成错误，重复命令，或者打字太早。打字太早会掉碎屑，而碎屑正是扫帚的活儿。"
+    }
+   },
+   {
+    "source": "DeepSeek",
+    "kind": "lab",
+    "date": "2026-12-25",
+    "headline": "Search API now supports image search",
+    "url": "https://api-docs.deepseek.com/updates",
+    "verdict": "sweep",
+    "tags": [
+     "frontier-models"
+    ],
+    "line": {
+     "en": "The page says image search is billed at the same rate as text search. Pictures and words on one shelf, one price: tidy.",
+     "de": "Die Seite sagt, dass die Bildsuche zum selben Preis abgerechnet wird wie die Textsuche. Bilder und Wörter auf einem Regal, ein Preis: aufgeräumt.",
+     "fr": "La page dit que la recherche d'images est facturée au même tarif que la recherche de texte. Images et mots sur la même étagère, un seul prix : c'est rangé.",
+     "zh": "页面说，图片搜索与文字搜索按同样的价格计费。图片和文字放在同一层架子上，一个价：整齐。"
+    }
+   },
+   {
+    "source": "MIT Technology Review",
+    "kind": "press",
+    "date": "2026-12-24",
+    "headline": "AI is giving people an extreme case of future shock",
+    "url": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/",
+    "verdict": "worry",
+    "tags": [
+     "drama",
+     "self-improvement"
+    ],
+    "line": {
+     "en": "The page says a tremendous amount of uncertainty hangs over this moment, even as it recalls that the feeling of rapid change has come before. Uncertainty is not dust; it settles where it likes.",
+     "de": "Die Seite sagt, dass über diesem Moment enorme Ungewissheit hängt, auch wenn sie daran erinnert, dass es das Gefühl rasanten Wandels schon früher gab. Ungewissheit ist kein Staub; sie setzt sich, wo sie will.",
+     "fr": "La page dit qu'une incertitude considérable pèse sur ce moment, tout en rappelant que le sentiment d'un changement rapide s'est déjà vu. L'incertitude n'est pas de la poussière ; elle se pose où elle veut.",
+     "zh": "页面说，此刻笼罩着巨大的不确定性，同时也提醒，飞速变化的感觉以前就有过。不确定性不是灰尘；它想落在哪儿就落在哪儿。"
+    }
+   }
+  ]
  }
 ]
