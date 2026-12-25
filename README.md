@@ -44,7 +44,7 @@ then its Exponential entries and its p(doom) headlines, each newest first, then 
 
 An essay is a post like every other; `hm articles essays write` (the private repository) makes it from the one original that
 the band's site uses too. What it has beside it stands in `data/essays.yaml` (JSON; the form is at the head of `essay.py`): its
-number, its track, its short film, its bets. `essay.css` and `essay.js` are loaded by essays only. The film loads when it is on the
+number, its track, its short film, its bets. `essay.css` and `essay.js` are loaded by essays and by articles with a short beside them. The film loads when it is on the
 screen, the track after a press; the privacy notice says so.
 
 All fifteen are public since 24 December 2026, in the sitemap and on `/essays/`. The date of a post is its planned day: before it
@@ -52,6 +52,16 @@ All fifteen are public since 24 December 2026, in the sitemap and on `/essays/`.
 brings its essays in; until then `essay-due.js` does it on the front page and on `/essays/`. `HARD_FELT_TODAY=2026-12-28 python
 build.py` builds a day to come (never commit that). In the structured data `datePublished` is `online`, the true day.
 `python3 -m unittest tools/test_essay.py` proves all of it.
+
+## The short beside an article
+
+Every article has a short of the band beside it: on a wide screen in the margin under the key facts, on a narrow one after the text.
+A page holds only an empty place (`clip.py`) that `clip.js` fills from `/clips.json`, the one list for the whole site.
+
+**To promote a new album:** put its shorts into `films` of `data/clips.json` (their pictures into `images/clips/`), name the album in
+`front`, and build. Only `/clips.json` changes, and every article shows a film of the new album. An empty `front` goes back to the films
+chosen in `articles`; an article nobody chose for gets the least used of those that share a tag with it, and keeps it.
+`python3 -m unittest tools/test_clip.py` proves it.
 
 ## The timeline
 

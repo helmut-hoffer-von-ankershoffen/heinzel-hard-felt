@@ -287,8 +287,10 @@ def overview(posts: list, t: dict[str, str], lang: str, long_date: Callable, squ
     return out
 
 
-def head_tags(slug: str, version: Callable) -> str:
-    """An essay's own style sheet and script. Other pages load neither, the front page and /essays/ only the sheet."""
-    if not of(slug):
+def head_tags(slug: str, version: Callable, *, clip: bool = False) -> str:
+    """The style sheet and script of an essay, and of an article with the place for a `clip` beside it (clip.py). Other pages load
+    neither, the front page and /essays/ only the sheet."""
+    if not of(slug) and not clip:
         return ""
-    return f'\n<link rel="stylesheet" href="/essay.css?v={version("essay.css")}">\n<script src="/essay.js?v={version("essay.js")}" defer></script>'
+    fill = "" if of(slug) else f'\n<script src="/clip.js?v={version("clip.js")}" defer></script>'
+    return f'\n<link rel="stylesheet" href="/essay.css?v={version("essay.css")}">\n<script src="/essay.js?v={version("essay.js")}" defer></script>' + fill

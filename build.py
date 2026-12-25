@@ -23,6 +23,7 @@ from typing import NoReturn
 
 import axis
 import checkpoint
+import clip
 import dated
 import doom
 import essay
@@ -2184,6 +2185,7 @@ def post_page(ctx: Ctx, p: Post, posts: list[Post]) -> str:
     <div class="post-body">
 {essay.with_film(v.body, p.slug, ctx.t, ctx.lang)}
     </div>
+    {clip.place(p.slug, ctx.t, ctx.lang)}
   </div>{essay.bets(p.slug, ctx.t, ctx.lang)}{essay.series_line(p.slug, ctx.t, ctx.lang)}
   {frame_box(ctx, v, "k_remember", "frame remember")}
   <div class="art-share-end">{share_control(ctx, p)}</div>
@@ -2202,7 +2204,7 @@ def post_page(ctx: Ctx, p: Post, posts: list[Post]) -> str:
   {newsletter_line(ctx)}
 </article>
 </main>
-<script src="/share.js?v={file_version("share.js")}" defer></script>{essay.head_tags(p.slug, file_version)}"""
+<script src="/share.js?v={file_version("share.js")}" defer></script>{essay.head_tags(p.slug, file_version, clip=True)}"""
     image = hero_image(p, v.hero_alt) or cover(ctx)
     author_url = (
         f"{SITE}{team_href(ctx, p.author_slug)}" if p.author_slug in AUTHORS else f"{SITE}{prefix(ctx.lang)}/about/#team"
@@ -3240,6 +3242,7 @@ def main() -> None:
     chrome = load_chrome()
     EVERY.extend(load_posts(vocabulary, chrome))
     essay.check({p.slug for p in EVERY})
+    clip.check({p.slug for p in EVERY}, set(vocabulary))
     posts = essay.posts_of(EVERY)
     PUBLISHED.extend(posts)
     link_timeline(posts)
@@ -3287,6 +3290,7 @@ def main() -> None:
         shop.write_pages(sys.modules[__name__], ctx)
         write(f"{pre}/feed.xml", feed(ctx, posts))
     link_timeline(posts)
+    write("/clips.json", clip.listing(EVERY))
     write("/timeline.json", timeline.as_json(TIMELINE, SITE))
     write("/stats-keys.json", json.dumps([f"post/{p.slug}" for p in EVERY]) + "\n")  # what stats may count
     write("/updated.json", updated.as_json(stamps(), SITE))

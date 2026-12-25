@@ -1,7 +1,7 @@
 // An essay's track and its short film. One sound at a time on a page: whatever starts stops the other.
 (function () {
   "use strict";
-  var box = document.querySelector(".es-track"), clip = document.querySelector(".es-video");
+  var box = document.querySelector(".es-track"), clip = null, sound = null;
   var audio = box && box.querySelector("audio");
   var clock = function (s) { s = Math.floor(s); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
 
@@ -34,8 +34,6 @@
     });
   }, true);
 
-  if (!clip) return;
-  var sound = document.querySelector(".es-sound");
   var still = matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
   function hush(quiet) {
     clip.muted = quiet;
@@ -53,13 +51,21 @@
     if (!quiet && audio && !audio.paused) audio.pause();
     if (clip.paused) run().catch(function () {});
   }
-  sound.hidden = false;
-  sound.addEventListener("click", tap);
-  clip.addEventListener("click", tap);
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (seen) {
-      if (!seen[seen.length - 1].isIntersecting) clip.pause();
-      else if (!still) run().catch(function () {});
-    }, { threshold: 0.35 }).observe(clip);
+  // The film of the page: an essay has it in its text, beside an article clip.js brings it and calls this.
+  function begin() {
+    clip = document.querySelector(".es-video");
+    sound = document.querySelector(".es-sound");
+    if (!clip || !sound) return;
+    sound.hidden = false;
+    sound.addEventListener("click", tap);
+    clip.addEventListener("click", tap);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (seen) {
+        if (!seen[seen.length - 1].isIntersecting) clip.pause();
+        else if (!still) run().catch(function () {});
+      }, { threshold: 0.35 }).observe(clip);
+    }
   }
+  window.hardFeltFilm = begin;
+  begin();
 })();
