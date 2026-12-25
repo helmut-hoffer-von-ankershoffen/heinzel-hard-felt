@@ -27,7 +27,7 @@ SWEEPS = {
     "newsletter": r"newsletter|colophon",
     "usage": r"meter|table-wrap|model-id",
     "order": r"post-body|endmatter|meter-box|\bbox\b",
-    "friend": r"friend|heart|\bfw\b|fw-|post-who|brief|wordmark|post-more|post-text|top-article|post-head|consent",
+    "friend": r"friend|heart|\bfw\b|fw-|post-who|brief|wordmark|post-more|post-text|post-head|consent",
 }
 # Scripts and what they reach; a script not named here means everything.
 SCRIPTS = {

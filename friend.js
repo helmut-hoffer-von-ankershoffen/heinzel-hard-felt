@@ -184,6 +184,7 @@
     const first = scrollY < Math.min(high * 0.6, root.scrollHeight - high - 60);
     const foot = end?.getBoundingClientRect();
     const asked = !!foot?.height && foot.top < high && foot.bottom > 0;
+    root.classList.toggle("aside", asked); // the consent question steps aside, unanswered: it lay on the buttons of this one
     root.classList.toggle("stay", reached && (up || !body || !narrow.matches) && !first && !asked && !root.classList.contains("asking"));
   }
   const soon = () => { due ||= requestAnimationFrame(look); };

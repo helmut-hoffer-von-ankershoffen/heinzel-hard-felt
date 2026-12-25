@@ -648,6 +648,10 @@ main > .entries, main > .contents-head { max-width: 52rem; margin-left: auto; ma
 .consent-panel .consent-choices { display: flex; flex-wrap: wrap; gap: 10px; }
 .consent-panel[data-choice="allow"] .consent-accept, .consent-panel:not([data-choice="allow"]) .consent-withdraw { display: none; }
 html.asking body { padding-bottom: calc(var(--consent-room, 0px) + 20px); }
+/* While the question at the end of a text is on the screen the consent question steps aside, unanswered (friend.js): it comes back with
+   the next lines, nothing is loaded meanwhile and no answer still counts as none. */
+.consent { transition: transform .25s, visibility .25s; }
+html.aside .consent { transform: translateY(105%); visibility: hidden; }
 
 @media (max-width: 560px) {
   .masthead-inner .wordmark { max-width: 10rem; }
@@ -2615,7 +2619,7 @@ details.score-detail[open] { padding-bottom: 1.4em; }
 /* room for the three at the foot of a phone: Otto's face and the sign say "Listen", the minutes stand on the picture above */
 @media (max-width: 439px) { .listen-small:has(.heart-foot) .dk-short { display: none; } .listen-small:has(.heart-foot) .dock { padding-right: 12px; } }
 
-/* An article's first screen on a phone (owner, 25 December 2026): a low bar with the languages, the wordmark on the paper, the sections, the title,
+/* An article's first screen on a phone (owner, 25 December 2026): below the page's head, which is every page's: the title,
    what happened and why it is odd, who writes, the picture, and then the text begins. The abstract and the key facts wait
    in one closed line after the first paragraph, the date, the tags and the share button after the text. */
 .post-who, .brief { display: none; }
@@ -2623,24 +2627,18 @@ details.score-detail[open] { padding-bottom: 1.4em; }
 .article-grid > .post-more { display: none; }
 .hook { max-width: 40rem; margin: 0 auto .9em; font: 400 1.25rem/1.4 var(--serif); text-wrap: balance; }
 @media (max-width: 760px) {
-  .top-article .topbar .greeting, .top-article .topbar-upd, .top-article :is(.cover, .experiment, .doom-teaser) { display: none; }
-  .top-article .topbar-tools { justify-content: flex-end; }
-  .top-article .mast { display: block; padding: 7px 0 5px; }
-  .top-article .masthead-title { text-align: left; }
-  .top-article .wordmark { width: 10.4rem; max-width: 100%; }
-  .top-article ~ .stitch-row { display: none; }
-  .top-article ~ main { padding-top: 8px; }
-  .post > .post-head { position: relative; margin: 0 auto 9px; }
-  .post > .post-head .post-title { margin: 0 0 .28em; font-size: clamp(1.75rem, 8.4vw, 2.7rem); line-height: 1.06; }
+  main:has(> article[data-article]) { padding-top: 8px; }
+  .post[data-article] > .post-head { position: relative; margin: 0 auto 9px; }
+  .post[data-article] > .post-head .post-title { margin: 0 0 .28em; font-size: clamp(1.75rem, 8.4vw, 2.7rem); line-height: 1.06; }
   .hook { margin-bottom: .5em; font-size: 1.06rem; line-height: 1.34; }
-  .post > .post-head :is(.byline, .affiliation, .post-more) { display: none; }
+  .post[data-article] > .post-head :is(.byline, .affiliation, .post-more) { display: none; }
   .post-who { display: block; margin: 0; color: var(--muted); font: 500 .82rem/1.45 var(--sans); }
   .post-who a { color: var(--ink); font-weight: 600; }
   .post-who span { white-space: nowrap; }
   /* the one way to listen: Otto's tag, sewn onto the corner of the picture */
-  .post > .post-head .post-tag { position: absolute; z-index: 2; top: calc(100% + 12px); left: 13px; margin: 0; }
-  .post > .hero { margin-bottom: 12px; }
-  .post > .hero figcaption { position: absolute; inset: auto 7px 7px; margin: 0; padding: 20px 9px 5px; color: #fff; background: linear-gradient(transparent, rgb(12 10 8 / .82) 55%); font-size: .74rem; line-height: 1.3; }
+  .post[data-article] > .post-head .post-tag { position: absolute; z-index: 2; top: calc(100% + 12px); left: 13px; margin: 0; }
+  .post[data-article] > .hero { margin-bottom: 12px; }
+  .post[data-article] > .hero figcaption { position: absolute; inset: auto 7px 7px; margin: 0; padding: 20px 9px 5px; color: #fff; background: linear-gradient(transparent, rgb(12 10 8 / .82) 55%); font-size: .74rem; line-height: 1.3; }
   .post .article-grid > :is(.standfirst, .facts) { display: none; }
   .brief { display: block; margin: 0 0 1em; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: .98rem; line-height: 1.5; }
   .brief > summary { display: flex; align-items: center; gap: 9px; min-height: 46px; font: 600 .92rem/1.3 var(--sans); list-style: none; cursor: pointer; }
@@ -2662,8 +2660,4 @@ details.score-detail[open] { padding-bottom: 1.4em; }
   .consent p { flex-basis: 100%; }
   .consent > .consent-choices { flex: 1 0 100%; }
   .consent > .consent-choices button { min-height: 40px; padding: 2px 14px; }
-}
-@media (max-width: 599px) {  /* the navigation takes the bar's place as soon as the page moves, so the bar may be low */
-  .top-article .topbar-tools, .top-article .langs a, .top-article .theme-switch { min-height: 36px; }
-  .top-article .theme-switch { height: 36px; padding: 6px 10px; }
 }

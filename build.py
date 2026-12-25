@@ -631,7 +631,7 @@ def sections(t: dict) -> list[tuple[str, str]]:
     ]
 
 
-def masthead(ctx: Ctx, rest: str, *, home: bool, compact: bool = False, article: bool = False) -> str:
+def masthead(ctx: Ctx, rest: str, *, home: bool, compact: bool = False) -> str:
     """The top bar (greeting, languages, theme; fixed) and the masthead: the felt cover and wordmark, the purpose on the front page, the sections."""
     t, pre = ctx.t, prefix(ctx.lang)
     tag = "h1" if home else "p"
@@ -658,7 +658,7 @@ def masthead(ctx: Ctx, rest: str, *, home: bool, compact: bool = False, article:
         return f'{head} data-short="{esc(short[href])}">{mark if home else ""}<span>{esc(label)}</span></a>'
 
     nav = "".join(nav_link(href, label) for href, label in links)
-    return f"""<div class="top{" top-article" if article else ""}">
+    return f"""<div class="top">
 <div class="topbar">
   <p class="greeting">{esc(t["signoff"])}</p>
   <div class="topbar-tools">
@@ -2258,7 +2258,7 @@ def post_page(ctx: Ctx, p: Post, posts: list[Post]) -> str:
     meta = f"""<p class="post-meta"><time class="meta" datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time></p>
     {chips(ctx, p.tags)}
     <div class="post-acts">{heart(ctx, p.slug)}{share_control(ctx, p)}</div>"""
-    body = f"""{masthead(ctx, rest, home=False, article=True)}
+    body = f"""{masthead(ctx, rest, home=False)}
 <main id="main">
 <article class="post{" essay" if essay.of(p.slug) else ""}" data-article="{p.slug}" data-send="{esc(send_line(v))}">
   <header class="post-head">

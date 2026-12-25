@@ -1665,12 +1665,7 @@ BAR = """(mobile) => {
   if (langs.length !== 4) out.push('language links: ' + langs.length);
   if (langs.filter(a => a.getAttribute('aria-current') === 'page').length !== 1) out.push('aria-current on the language links');
   const upd = [...document.querySelectorAll('.topbar-upd time span')].find(e => getComputedStyle(e).display !== 'none');
-  const thin = innerWidth <= 760 && document.querySelector('.top-article');  // an article on a phone: a low bar, the wordmark on the paper
-  if (thin) {
-    const mark = document.querySelector('.masthead .wordmark');
-    if (!mark || mark.getBoundingClientRect().height < 34) out.push('an article has no large wordmark on the paper');
-    if (upd && upd.offsetWidth || document.querySelector('.greeting').offsetWidth) out.push('the bar of an article holds more than the languages and the switch');
-  } else if (!upd || !/\\d/.test(upd.textContent)) out.push('last updated missing');
+  if (!upd || !/\\d/.test(upd.textContent)) out.push('last updated missing');
   if (!toggle || getComputedStyle(toggle).display === 'none') out.push('theme switch missing');
   const short = innerHeight <= 520;
   const top = Math.round(bar.getBoundingClientRect().top);
@@ -1694,7 +1689,7 @@ BAR = """(mobile) => {
   for (const el of [...langs, toggle]) {
     if (!el) continue;
     const r = el.getBoundingClientRect();
-    if (r.width < need - 0.5 || r.height < (thin && innerWidth < 600 ? 36 : need) - 0.5) out.push('small target ' + (el.textContent.trim() || 'theme') + ' ' + r.width + 'x' + r.height);
+    if (r.width < need - 0.5 || r.height < need - 0.5) out.push('small target ' + (el.textContent.trim() || 'theme') + ' ' + r.width + 'x' + r.height);
   }
   const tops = new Set([...langs, toggle].filter(Boolean).map(el => Math.round(el.getBoundingClientRect().top)));
   if (tops.size > 1) out.push('the tools wrap');
@@ -1798,6 +1793,24 @@ def friend_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:  # n
                 if width == 390 and page.locator(".consent").bounding_box()["height"] > high:  # noqa: PLR2004
                     problems.append(f"{where}: the consent question is higher than it may be: {page.locator('.consent').bounding_box()['height']}")
                 reader = "() => { const b = document.querySelector('.post-body'); window.scrollTo(0, b ? b.getBoundingClientRect().top + scrollY + b.offsetHeight * .45 : innerHeight * 2); }"
+                if path != "/":  # the box over the page steps aside while the question at the end is on the screen, and comes back
+                    middle = """() => { const e = document.querySelector('.friend-end'); window.scrollTo(0, e.getBoundingClientRect().top + scrollY - 60); }"""
+                    page.evaluate(middle)
+                    page.wait_for_timeout(500)
+                    hit = page.evaluate("""async () => { const out = [];
+                      for (const e of document.querySelectorAll('.heart-end, .friend-end .fw > [data-friend]')) {
+                        e.scrollIntoView({block: "center", behavior: "instant"});
+                        await new Promise(done => setTimeout(done, 350));
+                        const r = e.getBoundingClientRect(), t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+                        if (!t || !e.contains(t)) out.push(e.textContent.trim());
+                      }
+                      return out; }""")
+                    if hit:
+                        problems.append(f"{where}: something lies on the question at the end while the consent question is open: {hit}")
+                    page.evaluate(reader)
+                    page.wait_for_timeout(500)
+                    if not page.locator(".consent").is_visible():
+                        problems.append(f"{where}: the consent question does not come back")
                 page.evaluate(reader)
                 page.wait_for_timeout(350)
                 if row := friend_row(page, 0):
@@ -1934,7 +1947,7 @@ def bar_sweep(
                         sys.stdout.write(f"{url} {width}x{height} {theme}: top bar: {problem}\n")
                     if width < 600 and height > 520:  # on a phone the tools stay at the top over the masthead, the navigation takes over below it
                         page.evaluate("window.scrollTo(0, 0)")
-                        page.evaluate("window.scrollTo(0, document.querySelector('.top-article') ? 40 : 80)")  # an article's bar and wordmark are lower
+                        page.evaluate("window.scrollTo(0, 80)")
                         page.wait_for_timeout(30)
                         seen = page.evaluate("() => { const t = document.querySelector('.topbar-tools').getBoundingClientRect(), n = document.querySelector('.sitebar').getBoundingClientRect(); return [Math.round(t.top), Math.round(n.top), innerHeight]; }")
                         bare = page.evaluate("!!document.querySelector('.masthead-shop')")  # no masthead to stay over: the navigation takes over at once
