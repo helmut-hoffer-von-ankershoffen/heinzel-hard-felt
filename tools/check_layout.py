@@ -2294,7 +2294,7 @@ SHORTS_PROBE = """(el) => {
     if (r.width && (r.left < -1 || r.right > vw + 1 || r.top < -1 || r.bottom > vh + 1)) out.push(`${x.className} off the screen`);
     if (x.scrollWidth > x.clientWidth + 1 && !x.matches('.short-btn, .share-go')) out.push(`${x.className} spills sideways`);
   }
-  const btns = [...el.querySelectorAll('.short-band .short-actions > *')].map((x) => (x.querySelector('summary') || x)).map(R).filter((r) => r.width);
+  const btns = [...el.querySelectorAll('.short-band .short-actions > :not(.pr)')].map((x) => (x.querySelector('summary') || x)).map(R).filter((r) => r.width);
   for (let i = 0; i < btns.length; i++) for (let j = i + 1; j < btns.length; j++) {
     const a = btns[i], c = btns[j];
     if (a.left < c.right - 1 && c.left < a.right - 1 && a.top < c.bottom - 1 && c.top < a.bottom - 1) out.push('two buttons overlap');
@@ -2394,7 +2394,7 @@ SHORT_BOXES = """(el) => {
   }
   const frame = R(el.querySelector('.short-frame')), band = R(el.querySelector('.short-band'));
   const row = el.querySelector('.short-actions'), title = el.querySelector('.short-title'), by = el.querySelector('.short-by');
-  const buy = el.querySelector('.short-keep > summary'), last = R(row.lastElementChild);
+  const buy = el.querySelector('.short-keep > summary'), last = R([...row.children].filter((e) => !e.matches('.pr')).pop());  // a Heinzel at the hat is no button
   if (shown(buy)) {  // beside the words, ending where the buttons end; in a narrow column under them
     const b = R(buy), column = band.left >= frame.right - 1;
     const beside = column && shown(by) ? by : title, top = R(beside).top;
