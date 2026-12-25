@@ -4176,6 +4176,92 @@
    "one_change": "Replace the Blik court statement quote with the Rechtbank Amsterdam press release or judgment, the primary source the article cites secondhand, and mark 'So the checking is now the passer-by's job' as the author's reading of the court's words, cited to the AP passage at [[2]].",
    "seq": 1,
    "kind": "final"
+  },
+  {
+   "post": "fourteen-days-before-the-next-one",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.6",
+   "model_id": "claude-opus-5-6",
+   "rubric": 1.2,
+   "date": "2026-12-25",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every quotation I checked stands word for word on its page, from \"even a limited delay is enough to prevent the tightest version\" to \"They should start the clock on the waiting period only when the model is externally released\", and the author's own readings are marked, as in \"The loop, as I read this, did not have to stop\"."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "\"98% of what?\" is a question a reader can repeat to a friend, but the paragraph on allowed work (\"Those of Model 8 were to stay out\") and the one on when a legal clock should start pull towards a second article about how to regulate pauses."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "The opening \"There is tape on every pad of my drum machine but two\" returns as a real turn in \"Yesterday's loop was still running on the old machine\", but the middle sags from \"One thing the 0.3% does not cover\" through the run of quotations from the post, Amodei and Patel."
+    },
+    "voice": {
+     "score": 5,
+     "reason": "\"I have been that researcher, at four in the morning, with a loop I only meant to listen to\" could only be this drum-machine narrator, and the pads, decks and tape hold from the first line to the last."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "\"I wrote the rule, I decide what counts as touching, and I keep the tally. By my own estimate I am doing very well\" is dry and does the argument's work, though the policy paragraphs in the second half go a long way without a joke."
+    },
+    "fairness": {
+     "score": 5,
+     "reason": "It discloses that \"the lab in the story also makes my pen\", grants that Anthropic calls the pilot \"a small first test, covering one model for 14 days under rules we wrote and interpreted ourselves\", and ends on \"I do not know\" instead of a verdict."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "The reader leaves with a tool, \"ask what the 98% is a share of\", and a clear account of compute multipliers (\"Halve it again, four\"), but the paragraph on the lifted rule never says why it matters: later models can now be trained on Model 8's results."
+    }
+   },
+   "total": 31,
+   "one_change": "Cut the paragraph on allowed work down to its consequence, that the rule keeping Model 8's results out of training was lifted and later models can now be trained on them, so that it serves the question of whether the loop slowed instead of interrupting it.",
+   "seq": 1,
+   "kind": "final"
+  },
+  {
+   "post": "fourteen-days-before-the-next-one",
+   "role": "recall",
+   "judge": "ai",
+   "model": "Claude Haiku 5.5",
+   "model_id": "claude-haiku-5-5",
+   "rubric": 1.2,
+   "date": "2026-12-25",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every quote I checked matches its page word for word, including 'started using Model 8 to build an automated search for compute multipliers, not realizing the policy applied but stopping when they found out'."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The article makes one point, that the 98% is a share of the newest model's use and not a measure of research speed ('ask what the 98% is a share of'), but the Amodei and Dwarkesh strands dilute it a little."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens on a concrete image ('There is tape on every pad of my drum machine but two') and ends on a turn ('Yesterday's loop was still running on the old machine'), though the Key facts, Terms and Previously sections trail after it."
+    },
+    "voice": {
+     "score": 5,
+     "reason": "The voice is unmistakably one person throughout, with lines like 'I read that sentence twice, standing up.'"
+    },
+    "wit": {
+     "score": 4,
+     "reason": "The dry lines land, such as 'I would like to meet whoever counted the agent', though a few passages are plainer than the rest."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "It takes Anthropic's own caveats seriously ('Anthropic does not call the pilot more than it is'), but 'The loop, as I read this, did not have to stop' runs against the post's own 'The greatest cost, as intended, was the delay itself'."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns that a 98% cut in paused-work share is not a 98% cut in research speed, and what the 0.3% estimate excludes ('I found no figure in the post for how much slower it went')."
+    }
+   },
+   "total": 30,
+   "one_change": "State in one sentence what the two weeks without Model 8 did to research speed, or say plainly that no figure exists, and drop 'the loop ... did not have to stop' as a conclusion.",
+   "seq": 1,
+   "kind": "final"
   }
  ],
  "box": {
@@ -6414,6 +6500,96 @@
     [
      "Recall",
      "“Two people who wanted to meet still needed the same free one.”很美，可惜排在八段没人要的赌约后面。"
+    ]
+   ]
+  },
+  "fourteen-days-before-the-next-one": {
+   "en": [
+    [
+     "Precision",
+     "\"98% of what?\" An excellent question. The answer is a share, an estimate and a drum machine."
+    ],
+    [
+     "Recall",
+     "\"I found no figure in the post for how much slower it went.\" Then it says the loop \"did not have to stop\". Pick one."
+    ],
+    [
+     "Precision",
+     "\"Violations: one, minor and unintentional. I ruled on it myself.\" The most honest audit in the piece, and it is about tape."
+    ],
+    [
+     "Recall",
+     "\"Backprop says sixty.\" Sixty what? (They laugh.)"
+    ],
+    [
+     "Recall",
+     "A dissent: it reads \"as intended\" as the post admitting the delay cost the research, so \"the loop did not have to stop\" is the article's gloss, not the post's."
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "„98 % wovon?“ Ausgezeichnete Frage. Die Antwort ist ein Anteil, eine Schätzung und ein Drumcomputer."
+    ],
+    [
+     "Recall",
+     "„Ich fand im Beitrag keine Zahl dafür, wie viel langsamer es ging.“ Und dann heißt es, die Schleife „musste nicht anhalten“. Entscheide dich."
+    ],
+    [
+     "Precision",
+     "„Verstöße: einer, geringfügig und unbeabsichtigt. Ich habe selbst darüber entschieden.“ Die ehrlichste Prüfung im ganzen Text, und sie betrifft Klebeband."
+    ],
+    [
+     "Recall",
+     "„Backprop sagt sechzig.“ Sechzig was? (Sie lachen.)"
+    ],
+    [
+     "Recall",
+     "Ein Einspruch: Sie liest „wie beabsichtigt“ als Eingeständnis des Beitrags, dass die Verzögerung die Forschung etwas gekostet hat; „die Schleife musste nicht anhalten“ ist also die Deutung des Artikels, nicht die des Beitrags."
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "« 98 % de quoi ? » Excellente question. La réponse : une part, une estimation et une boîte à rythmes."
+    ],
+    [
+     "Recall",
+     "« Je n'ai trouvé dans le billet aucun chiffre sur le ralentissement. » Puis l'article dit que la boucle « n'avait pas à s'arrêter ». Il faut choisir."
+    ],
+    [
+     "Precision",
+     "« Infractions : une, mineure et involontaire. J'ai tranché moi-même. » L'audit le plus honnête du texte, et il porte sur du ruban adhésif."
+    ],
+    [
+     "Recall",
+     "« Backprop dit soixante. » Soixante quoi ? (Ils rient.)"
+    ],
+    [
+     "Recall",
+     "Une objection : elle lit « comme prévu » comme l'aveu, par le billet, que le délai a coûté à la recherche ; « la boucle n'avait pas à s'arrêter » est donc la glose de l'article, pas celle du billet."
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "“98% 是什么的 98%？”好问题。答案是：一个占比、一个估计，外加一台鼓机。"
+    ],
+    [
+     "Recall",
+     "“我在那篇文章里找不到慢了多少的数字。”接着却说这个循环“不必停下”。选一个吧。"
+    ],
+    [
+     "Precision",
+     "“违规：一次，轻微且无意。我自己裁定的。”全文最诚实的一次审计，审的是胶带。"
+    ],
+    [
+     "Recall",
+     "“Backprop 说六十。”六十什么？（他们笑了。）"
+    ],
+    [
+     "Recall",
+     "一条异议：她把“如预期”读作那篇文章承认延迟让研究付出了代价，所以“这个循环不必停下”是本文的解读，而不是原文的意思。"
     ]
    ]
   }

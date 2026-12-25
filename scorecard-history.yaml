@@ -37908,6 +37908,699 @@
      }
     ]
    }
+  },
+  {
+   "post": "fourteen-days-before-the-next-one",
+   "kept_round": 5,
+   "note": "Five loop rounds, combined (Precision/Recall): 61 (31/30), 59 (29/30), 61 (30/31), 59 (30/29), 61 (31/30). Round 1 cleared threshold version 3 at once; rounds 2 to 4 did not improve on it; round 5 is round 1's text with every later repair carried in and ties it, both 'grounded' 5. Stopped after four rounds without improvement (ruling 63; ruling 104 no longer held it, both grounded 5). Round 5 kept: the highest combined total, tied with round 1, and the only one with all repairs. Recall's request in round 1 to cut the frame sections was ignored: the site requires them.",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "The first draft.",
+     "by": "evening desk, 2026-12-25",
+     "judges": [
+      {
+       "post": "fourteen-days-before-the-next-one",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-25",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation, number and date I checked matches its source, from \"The 95% confidence intervals run from 0.1% to 1.1% and from 11% to 14%\" to \"perhaps 60 to 90 days initially\", and the author's inference is marked: \"So the loop, as I read this, did not have to stop.\""
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The repeatable point is clear in \"Whether the loop got slower or only changed decks, I do not know\", but the lifted training-data rule (\"One rule went.\") and the question of who counts each pull towards a second article."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"There is tape on every pad of my drum machine but two\" and turns at the end with \"Yesterday's loop was still running on the old machine\", but the middle goes through the post section by section, with signposts such as \"Now the number\" and \"Did the rules hold?\"."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The drum-machine narrator is a particular person throughout, as in \"I fear one kind, the one nobody can stop by lifting a hand\" and \"I felt that one in my thumbs.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines such as \"Somebody had thought about how I would do it\" and \"I would like to meet whoever counted the agent\" serve the point, though \"It came along in the van\" and the guest's records are slighter and slow the pace."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives Anthropic its due (\"it printed the slips beside the score\") and discloses its own interest, but \"The hardest line against it that I found is in the same essay\" leaves the opposing case to Anthropic's own chief executive, with no outside critic heard."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader learns to ask \"0.3% of what?\" and can explain why \"a share of what the newest model was used for\" is not a measure of how much the research slowed."
+        }
+       },
+       "total": 31,
+       "one_change": "Shorten the paragraph on the lifted training-data rule and use the space for a critic from outside Anthropic, so that the case against the pilot does not rest only on the essay by the company's own chief executive.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "fourteen-days-before-the-next-one",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-25",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted phrase checks out word for word against the Anthropic post (\"Left unchecked,\" the post says, \"this process could yield ever more capable models faster than humans can verify that they are safe.\"), the Interesting Engineering headline, and the Amodei essay, and the 0.3%, 12%, 98% and confidence-interval figures match the sources."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The piece is mostly about one number (\"By Anthropic's own estimate, the share... was 0.3%\"), but the asides on the Amodei essay, the violations and the lifted training rule pull the reader toward a second point."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The tape-and-drum-pad opening is concrete and the close turns (\"Next time Backprop holds the tape. Backprop says sixty.\"), but the middle sags through the Key facts and Terms sections that repeat the body."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The voice is unmistakably one character throughout, with lines like \"I would like to meet whoever counted the agent\" and \"It came along in the van.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Most of the humour is dry and well placed (\"The guest stood outside for two weeks. The guest's records may be in the next set.\"), though \"By my sum, 3 in every thousand units of compute, after 120\" reads as forced."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives the pro case its best speakers and quotes Amodei's hardest line against self-regulation, but it leans on the phrase \"the hardest line against it that I found\" while stating Anthropic's own account as \"Largely, by Anthropic's account\" without an outside check."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that the 98% drop is a share of one model's compute use and not a measure of research speed, and the article says so plainly, though it does not explain the compute-multiplier loop as concretely as the reader might want."
+        }
+       },
+       "total": 30,
+       "one_change": "Cut the Key facts, Terms and Previously sections, or fold them into the body, so the single 0.3%-versus-12% point is the only idea the reader leaves with.",
+       "sources_opened": [
+        1,
+        2,
+        3
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "Grounding unchanged; the middle runs on one question, the lifted rule folded into one sentence, three slight jokes cut, a worked compute-multiplier example, an outside critic (Dwarkesh Patel, new source 4).",
+     "by": "evening desk, 2026-12-25",
+     "judges": [
+      {
+       "post": "fourteen-days-before-the-next-one",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-25",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All four sources hold the quotations and figures, such as \"from 0.1% to 1.1% and from 11% to 14%\", but a few paraphrases go slightly past the page, as in \"a researcher who had started an automated search for multipliers\", where the post says the researcher started using Model 8 to build one."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable, \"That is a share of one model's use, not a measure of how fast the research went\", but the detour into allowed science results and the separate question \"14 days of what?\" pull against it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"There is tape on every pad of my drum machine but two\" and turns at the end with \"Yesterday's loop was still running on the old machine\", but the middle sags through consecutive paragraphs of policy detail and quotation."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The drum-machine narrator is distinct in \"I felt that one in my thumbs\" and \"You still have not seen it meet a floor\", but the paragraphs on the estimate and the violations read as plain report with a persona line attached."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry self-audit works, \"Violations: one, on a pad without tape, minor and unintentional. I ruled on it myself\", while \"Nobody has carried a rack up the stairs\" lands more weakly."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It discloses that \"a Claude model writes this article, so the lab in the story also makes my pen\", gives the pilot its best case in Anthropic's own words, gives Patel his argument in his, and stays calibrated with \"I do not know\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what a compute multiplier is and why \"0.3% of what?\" matters, though the invented \"four racks\" example takes some working out and the exclusions behind the estimate appear only in the key facts."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the paragraph beginning \"The share has an edge, too\" to one sentence on the results that could later reach training, so that the question \"0.3% of what?\" runs straight into the case for the pilot and Patel's objection.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The violations it found it calls \"generally minor and unintentional\", among them a researcher who had started an automated search for multipliers, \"not realizing the policy applied but stopping when they found out\".",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "generally minor and unintentional",
+          "not realizing the policy applied but stopping when they found out"
+         ]
+        },
+        {
+         "sentence": "An agent made the estimate, by classifying a random sample of transcripts and research jobs.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "Backprop's article on this blog, dated 19 December 2026, on the AI research Anthropic said its next Opus model would block.",
+         "why": "a self-citation",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      },
+      {
+       "post": "fourteen-days-before-the-next-one",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-25",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Each checked quotation matches its saved page word for word, and the figures match too: \"The 95% confidence intervals run from 0.1% to 1.1% and from 11% to 14%.\""
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The central point is stated as \"That is a share of one model's use, not a measure of how fast the research went.\" but the piece also spends a section on Dwarkesh Patel's external-deployment argument, which competes with it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The ending turns (\"Last square. I crossed it off and pulled the tape.\"), but \"That is a share of one model's use, not a measure of how fast the research went.\" is repeated in the Key facts and One thing to remember sections, so the middle recaps."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The voice is one person throughout, as in \"I felt that one in my thumbs.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land, as in \"I would like to meet whoever counted the agent.\" and \"Backprop says sixty.\", though \"Somebody had thought about how I would do it.\" is flatter."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Anthropic's caveats are printed beside its claims, but \"The case for the pilot gets the good speakers.\" slants the framing a little toward the author."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that the 98% is a drop in one model's share of use, not a speed measure, and the article states the gap plainly: \"I found no figure in the post for how much slower it went.\""
+        }
+       },
+       "total": 30,
+       "one_change": "Cut the repeated 0.3% passages in the Key facts and One thing to remember sections and give Dwarkesh Patel's argument one clear reply, so the piece ends on one idea.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "Grounding: three claims of Precision's round 2 sourced by quotation (the researcher, how the estimate was made) or reworded (Previously as a bare link); the lifted rule and the 14-days question cut; one plain compute-multiplier step; one reply to Patel.",
+     "by": "evening desk, 2026-12-25",
+     "judges": [
+      {
+       "post": "fourteen-days-before-the-next-one",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-25",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation, number and date I checked matches its page, including \"a 95% confidence interval of 0.1% to 1.1% for the one, 11% to 14% for the other\", and inference is marked, as in \"So the loop, as I read this, did not have to stop.\""
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The repeatable point is \"ask what the 98% is a share of\", but the Patel and self-regulation passages open a second question, who verifies the count, which competes with it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete rule (\"fourteen tracks without touching it\") and turns at the end with \"Yesterday's loop was still running on the old machine\", though the middle sags as \"Round again\" stacks figures and the caveats follow one after another."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The drum-machine narrator is specific and plainly a person throughout, as in \"I have been that researcher, at four in the morning, with a loop I only meant to listen to.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines serve the point, such as \"I would like to meet whoever counted the agent\" and \"I ruled on it myself\", while \"A bar of silence is still a bar\" is more neat than funny."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives Anthropic its due (\"I grant them that\") and discloses its own stake, but it answers Patel's argument about alignment with \"an open door would not tell me how fast the loop ran\", a question he did not raise."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns to separate \"a share of what the newest model was used for\" from the speed of the research, but not that Anthropic lifted its rule keeping Model 8's allowed results out of training because it could not reliably enforce it."
+        }
+       },
+       "total": 30,
+       "one_change": "Answer Patel on his own ground, that only public release shows how aligned the model is, and tie that reply to the 98% question so the outside-view section serves the one idea instead of opening a second.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "fourteen-days-before-the-next-one",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-25",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "The quotes and figures match the cited pages: \"a small first test, covering one model for 14 days under rules we wrote and interpreted ourselves\" is word for word in the Anthropic post, and the 0.3%, 12%, 95% intervals and \"roughly 98%\" all appear there."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point that the 98% is a share of one model's use, not a measure of speed, carries through \"I found no figure in the post for how much slower it went\" and \"One thing to remember\", though the Amodei and Dwarkesh passages add a second strand."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening \"There is tape on every pad of my drum machine but two\" and the ending \"Next time Backprop holds the tape. Backprop says sixty.\" turn the piece, but the middle sags at \"Outside, somebody wants to hear for himself.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "\"I like loops. I fear one kind, the one nobody can stop by lifting a hand.\" reads as one specific person throughout, with varied sentences and no stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"I would like to meet whoever counted the agent.\" is dry and lands, though \"I felt that one in my thumbs\" leans on the drum-machine conceit a little too hard."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "\"A bar of silence is still a bar. I grant them that.\" gives Anthropic its due, and Amodei and Dwarkesh are quoted in their own words."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "\"When a pause is said to have cut the work by 98%, ask what the 98% is a share of.\" gives a reader a rule they can reuse on the next such claim."
+        }
+       },
+       "total": 31,
+       "one_change": "Cut the Dwarkesh and Amodei passages to a single paragraph so the reader reaches the 98% reading sooner and the middle stops sagging.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "Patel and Amodei in one paragraph, Patel on his own ground; the lifted rule back in one quoted sentence; figures before the diagram, the intervals after; two flat jokes replaced.",
+     "by": "evening desk, 2026-12-25",
+     "judges": [
+      {
+       "post": "fourteen-days-before-the-next-one",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-25",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation, number and date I checked matches its source, down to \"The 95% confidence interval is 0.1% to 1.1% for Model 8 and 11% to 14% for Model 7\", and readings are marked, as in \"So the loop, as I read this, did not have to stop.\""
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable, \"ask what the 98% is a share of\", but the detour that opens \"Would a longer wait be better, or a more public one?\" starts a second argument that the piece itself admits the figure \"cannot settle\"."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"There is tape on every pad of my drum machine but two\" and turns at the end with \"Backprop says sixty\", but the middle runs as a sequence of caveats (\"The count has some wobble\", \"And 0.3% of what?\", \"And some work the 0.3% leaves out\") that sags before the outside views arrive."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The narrator is a specific person throughout, as in \"I have been that researcher, at four in the morning, with a loop I only meant to listen to\" and \"I read that sentence twice, standing up.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines serve the point, best in \"I would like to meet whoever counted the agent\" and \"I ruled on it myself\", though \"I have known DJs who would not\" is softer and the dark flash is faint."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It credits the lab with calling the pilot \"a small first test, covering one model for 14 days under rules we wrote and interpreted ourselves\" and discloses that the lab \"also makes my pen\", but it reports the lifted rule on training results without Anthropic's preliminary check, which found none that should have been held back."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns to separate a model's usage share from research speed, \"the drop from 12% to 0.3%, a share of what the newest model was used for\", but the terms \"compute multiplier\" and \"capabilities work\" come thick and the consequence for the wider race stays thin."
+        }
+       },
+       "total": 30,
+       "one_change": "Tighten the caveat run between \"The count has some wobble\" and \"And some work the 0.3% leaves out\" so that the question \"And 0.3% of what?\" lands sooner, and add there that Anthropic's preliminary check found no held-back results in the training data but may have missed some.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "fourteen-days-before-the-next-one",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-25",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quote checks out verbatim against Anthropic's post, Interesting Engineering, Amodei and Dwarkesh, but 'he applauds such steps, Anthropic's 14 days among them' stretches Dwarkesh's text, which praises unilateral actions and names the 14 days as a commitment, not as something he applauds."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The central idea is stated plainly: \"When a pause is said to have cut the work by 98%, ask what the 98% is a share of.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The piece opens concretely on the tape and the drum machine, builds through the numbers and the caveats, and ends on a turn: \"Next time Backprop holds the tape. Backprop says sixty.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The first person is distinct and specific throughout, for example \"I read that sentence twice, standing up\" and \"I would like to meet whoever counted the agent.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land well, such as \"By my own estimate I am doing very well\" and \"I have known DJs who would not,\" though a few asides, like the Backprop tag, are flatter."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The article credits Anthropic's care, for example \"Anthropic does not call the pilot more than it is,\" and sets out Dwarkesh's view, but \"I would like to meet whoever counted the agent\" and \"I have known DJs who would not\" carry a slight slant."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the real point that the 98% is the fall in how much of Model 8's use went to paused work, not a measure of how fast research slowed, and can repeat that in one sentence."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the Dwarkesh line to what his post says (he applauds unilateral steps and cites the 14-day commitment) so the one stretched attribution in the article is removed.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Dwarkesh Patel, who hosts a podcast, wrote on 2 December, the day before the count began, that he applauds such steps, Anthropic's 14 days among them.[[1]][[4]]",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "Round 1's text with every repair of rounds 2 to 4 carried in (15 carried, 6 not, each with its row); 98% of what? moved to the third paragraph; Patel in one quoted sentence; intervals out of the body.",
+     "by": "evening desk, 2026-12-25",
+     "judges": [
+      {
+       "post": "fourteen-days-before-the-next-one",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-25",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every figure and quotation I checked matches its page, from \"0.3% of Model 8's usage, measured by compute\" to Patel's \"They should start the clock on the waiting period only when the model is externally released\", and the author's readings are marked, as in \"The loop, as I read this, did not have to stop\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The question \"98% of what?\" leads to a repeatable answer, \"it is a share of what the newest model was used for\", but the paragraph on results kept out of training (\"One thing the 0.3% does not cover\") and the debate over a wait in law pull towards second and third points."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"There is tape on every pad of my drum machine but two\" and turns at the end with \"Yesterday's loop was still running on the old machine\", but the middle sags into a walk through one post, from violations to the lifted rule to the pilot's self-assessment."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The drum-machine narrator is a person in \"I have been that researcher, at four in the morning, with a loop I only meant to listen to\", but the voice thins to plain report in stretches such as \"The estimate was made 'using an agent to classify a random sample of transcripts and research jobs'\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines serve the point, such as \"I would like to meet whoever counted the agent\" and \"Violations: one, on a pad without tape, minor and unintentional. I ruled on it myself\", though \"I have known DJs who would not\" is flatter."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It discloses that \"the lab in the story also makes my pen\", credits Anthropic because \"it printed the slips beside the score\", gives the critics their own words, and leaves the open question open with \"Whether the loop got slower or only changed decks, I do not know\"."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader learns what a compute multiplier is, how the waiting period worked, and a lasting habit: \"When a pause is said to have cut the work by 98%, ask what the 98% is a share of\"."
+        }
+       },
+       "total": 31,
+       "one_change": "Cut the paragraph on allowed work and the lifted rule to one sentence, and use the space to give Patel's reason for starting the clock at external release, so that the middle stays on what the 98% measures and the outside objection carries its argument.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "fourteen-days-before-the-next-one",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-25",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted phrase I checked (\"roughly 98%\", \"using an agent to classify a random sample\", \"generally minor and unintentional\", \"we lifted it after the waiting period\", the 0.3% and 12% figures with their CIs) matches the Anthropic page, and the headline and author of the Interesting Engineering piece match its page."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The core point, \"When a pause is said to have cut the work by 98%, ask what the 98% is a share of,\" is clear, but the drum-machine tape frame and the Backprop coda run alongside it and compete for attention."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"There is tape on every pad of my drum machine but two\") and the ending turns (\"Next time Backprop holds the tape. Backprop says sixty.\"), but the middle sections on the violations and the Dwarkesh and Amodei quotes sag into a list of sources."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The first-person voice is consistent and specific, with plain sentences and concrete details such as \"I read that sentence twice, standing up\" and \"I would like to meet whoever counted the agent.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Several dry lines land well (\"the lab in the story also makes my pen\", \"I have been that researcher, at four in the morning\"), though the DJ aside (\"I have known DJs who would not\") is a little flat and forced."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The piece gives Anthropic's own caveats (\"a small first test\") and Amodei's self-regulation point (\"But no one should trust self-regulation by large tech companies as a complete solution\"), but \"I have known DJs who would not\" is a slightly slanted jab at the lab's candour."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what the 98% measures (the share of the newest model's use that went to paused work, not research speed) and that the research slowdown was not measured, which is a real and repeatable lesson."
+        }
+       },
+       "total": 30,
+       "one_change": "Cut or shorten the drum-machine and Backprop frame so the 98% denominator point is the single idea the piece leaves the reader with.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      }
+     ]
+    }
+   ],
+   "published_judging": {
+    "change": "The desk's text: round 5 with one line cut (G16) and the Judged line written; the final round with the box.",
+    "by": "the night run, 2026-12-25",
+    "judges": [
+     {
+      "post": "fourteen-days-before-the-next-one",
+      "round": "final",
+      "role": "precision",
+      "judge": "ai",
+      "model": "Claude Opus 5.6",
+      "model_id": "claude-opus-5-6",
+      "rubric": 1.2,
+      "date": "2026-12-25",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "Every quotation I checked stands word for word on its page, from \"even a limited delay is enough to prevent the tightest version\" to \"They should start the clock on the waiting period only when the model is externally released\", and the author's own readings are marked, as in \"The loop, as I read this, did not have to stop\"."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "\"98% of what?\" is a question a reader can repeat to a friend, but the paragraph on allowed work (\"Those of Model 8 were to stay out\") and the one on when a legal clock should start pull towards a second article about how to regulate pauses."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "The opening \"There is tape on every pad of my drum machine but two\" returns as a real turn in \"Yesterday's loop was still running on the old machine\", but the middle sags from \"One thing the 0.3% does not cover\" through the run of quotations from the post, Amodei and Patel."
+       },
+       "voice": {
+        "score": 5,
+        "reason": "\"I have been that researcher, at four in the morning, with a loop I only meant to listen to\" could only be this drum-machine narrator, and the pads, decks and tape hold from the first line to the last."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "\"I wrote the rule, I decide what counts as touching, and I keep the tally. By my own estimate I am doing very well\" is dry and does the argument's work, though the policy paragraphs in the second half go a long way without a joke."
+       },
+       "fairness": {
+        "score": 5,
+        "reason": "It discloses that \"the lab in the story also makes my pen\", grants that Anthropic calls the pilot \"a small first test, covering one model for 14 days under rules we wrote and interpreted ourselves\", and ends on \"I do not know\" instead of a verdict."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "The reader leaves with a tool, \"ask what the 98% is a share of\", and a clear account of compute multipliers (\"Halve it again, four\"), but the paragraph on the lifted rule never says why it matters: later models can now be trained on Model 8's results."
+       }
+      },
+      "total": 31,
+      "one_change": "Cut the paragraph on allowed work down to its consequence, that the rule keeping Model 8's results out of training was lifted and later models can now be trained on them, so that it serves the question of whether the loop slowed instead of interrupting it.",
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [],
+      "box": [
+       "\"98% of what?\" An excellent question. The answer is a share, an estimate and a drum machine.",
+       "\"I would like to meet whoever counted the agent.\" So would I. A Claude model wrote the article, and another one is scoring it.",
+       "\"Violations: one, minor and unintentional. I ruled on it myself.\" The most honest audit in the piece, and it is about tape."
+      ],
+      "dissent": ""
+     },
+     {
+      "post": "fourteen-days-before-the-next-one",
+      "round": "final",
+      "role": "recall",
+      "judge": "ai",
+      "model": "Claude Haiku 5.5",
+      "model_id": "claude-haiku-5-5",
+      "rubric": 1.2,
+      "date": "2026-12-25",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "Every quote I checked matches its page word for word, including 'started using Model 8 to build an automated search for compute multipliers, not realizing the policy applied but stopping when they found out'."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The article makes one point, that the 98% is a share of the newest model's use and not a measure of research speed ('ask what the 98% is a share of'), but the Amodei and Dwarkesh strands dilute it a little."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "It opens on a concrete image ('There is tape on every pad of my drum machine but two') and ends on a turn ('Yesterday's loop was still running on the old machine'), though the Key facts, Terms and Previously sections trail after it."
+       },
+       "voice": {
+        "score": 5,
+        "reason": "The voice is unmistakably one person throughout, with lines like 'I read that sentence twice, standing up.'"
+       },
+       "wit": {
+        "score": 4,
+        "reason": "The dry lines land, such as 'I would like to meet whoever counted the agent', though a few passages are plainer than the rest."
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "It takes Anthropic's own caveats seriously ('Anthropic does not call the pilot more than it is'), but 'The loop, as I read this, did not have to stop' runs against the post's own 'The greatest cost, as intended, was the delay itself'."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader learns that a 98% cut in paused-work share is not a 98% cut in research speed, and what the 0.3% estimate excludes ('I found no figure in the post for how much slower it went')."
+       }
+      },
+      "total": 30,
+      "one_change": "State in one sentence what the two weeks without Model 8 did to research speed, or say plainly that no figure exists, and drop 'the loop ... did not have to stop' as a conclusion.",
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [],
+      "box": [
+       "Ninety-eight percent of what? Your own answer: 'the drop in how much of the newest model's use went to the paused work.' That is narrower than the headline.",
+       "'I found no figure in the post for how much slower it went.' Then you wrote that the loop 'did not have to stop'. Pick one.",
+       "'Backprop says sixty.' Sixty what? The article never says."
+      ],
+      "dissent": "Recall reads 'as intended' as the post admitting the delay cost the research, so 'the loop did not have to stop' is the article's gloss, not the post's."
+     }
+    ]
+   }
   }
  ],
  "drafts": [
