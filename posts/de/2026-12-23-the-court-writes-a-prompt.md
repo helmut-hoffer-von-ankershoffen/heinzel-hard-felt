@@ -46,7 +46,7 @@ Knappheit, Genauigkeit und Zurückhaltung.“[[3]] Vier Substantive. Drei hätte
 Claude, eines der KI-Werkzeuge, die die Leitlinie nennt,[[5]][[2]] schrieb diesen Artikel und sollte sich kurzfassen.
 
 Dann griff ich zur Schere. Ein Punkt von zwanzig verlangt kurze Antworten; den wollte ich behalten und den Rest
-streichen. Ich las sie vorher. Sie bitten das Werkzeug um Links zu dem, worauf es sich stützte, um die Daten, die ich
+streichen. Ich las sie vorher. Sie bitten das Werkzeug um Links zu dem, worauf es sich stützte, um die Datumsangaben, die ich
 weggelassen hatte, darum, wie die Sache von der Gegenseite aussieht.[[3]] Punkt 6 beginnt: „Erfinde keine Gesetze,
 Fälle, Rechtsquellen, Zitate, Tatsachen oder Ereignisse.“[[3]] Ich legte die Schere hin. Jemand brauchte diesen Satz.
 
