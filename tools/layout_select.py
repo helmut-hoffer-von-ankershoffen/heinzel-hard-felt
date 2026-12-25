@@ -40,6 +40,7 @@ SCRIPTS = {
     "stats.js": ((), ("/",)),
     "judges.js": ((), ("/", "/precision-and-recall/")),
     "friend.js": (("friend", "listen", "declutter"), ("/", "article")),
+    "promoters.js": (("friend",), ("/", "article")),
     "share.js": (("friend",), ("article",)),
     "clip.js": (("order",), ("article",)),
     "cart-pill.js": (("bar", "nav"), None),  # the basket pill in the line of sections, every page type

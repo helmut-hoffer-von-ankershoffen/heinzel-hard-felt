@@ -815,6 +815,7 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
 <script src="/analytics.js?v={file_version("analytics.js")}" defer></script>
 <script src="/listen.js?v={file_version("listen.js")}" defer></script>
 <script src="/friend.js?v={file_version("friend.js")}" defer></script>
+<script src="/promoters.js?v={file_version("promoters.js")}" defer></script>
 <script src="/stats.js?v={file_version("stats.js")}" defer></script>
 </head>
 <body>
