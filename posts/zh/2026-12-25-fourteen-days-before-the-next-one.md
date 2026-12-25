@@ -25,7 +25,95 @@ Interesting Engineering 的标题说，这道限速“让 AI 自我改进研究�
 有一类被暂停的工作，能说明这样的循环是怎么提速的。算力倍增器是一种改进，让实验室用同样的计算能力，训练或运行一个能力更强的模型。[[1]]用一半的算力达到同样的能力，就有“与芯片数量翻倍类似的效果”；这样的收益会层层叠加。[[1]]我的小算术：减半，一个机架顶两个。再减半，顶四个。在那14天里，Model 8 不能被用来寻找这样的减半。它也不能用来编写让模型训练得更快的优化，不能用来搭建主要服务于能力的训练环境，也不能用来指挥另一个模型去做这些事。[[1]]最后这一条，正是我会去试的那招。
 
 <figure class="diagram">
-<img src="/images/2026-12-25-fourteen-days-before-the-next-one-waiting-period.svg" width="960" height="700" loading="lazy" alt="纸上的两幅墨水画。上面是代表等待期的十四个方格，从2026年12月3日数起，政策自12月4日起生效。下面是按同一比例画的两根条：据估计，Model 8 的使用中有0.3%流向了被暂停的几类工作，而 Model 7 在头14天里是12%。">
+<svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700" role="img" aria-labelledby="fdb-title fdb-desc">
+  <title id="fdb-title">Fourteen days, and where the newest model's use went</title>
+  <desc id="fdb-desc">Ink on paper, from Anthropic's post of 21 December 2026. Above, fourteen squares, 3 to 16 December, each crossed off: the count starts on 3 December, when training of Model 8 finished, and the policy took effect on 4 December. The dates after that are counted by Hard Felt, with 3 December as day one. Below, two bars to one scale, the estimated share of usage, measured by compute, that went to capabilities work: Model 7 in its first 14 days, 12 percent (95% confidence interval 11 to 14 percent); Model 8 during the waiting period, 0.3 percent (0.1 to 1.1 percent).</desc>
+  <rect width="960" height="700" fill="#f7f3ea"/>
+  <g fill="none" stroke="#1b1b1b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- fourteen squares, crossed off by hand -->
+    <path d="M48 110 L102 110 L103 164 L47 165 Z"/>
+    <path d="M55 157 L95 118" stroke-width="1.2"/>
+    <path d="M110 111 L164 109 L165 165 L109 164 Z"/>
+    <path d="M117 156 L157 119" stroke-width="1.2"/>
+    <path d="M172 109 L226 111 L227 163 L171 166 Z"/>
+    <path d="M179 158 L219 117" stroke-width="1.2"/>
+    <path d="M234 112 L288 108 L289 166 L233 163 Z"/>
+    <path d="M241 155 L281 120" stroke-width="1.2"/>
+    <path d="M296 110 L350 110 L351 164 L295 165 Z"/>
+    <path d="M303 157 L343 118" stroke-width="1.2"/>
+    <path d="M358 111 L412 109 L413 165 L357 164 Z"/>
+    <path d="M365 156 L405 119" stroke-width="1.2"/>
+    <path d="M420 109 L474 111 L475 163 L419 166 Z"/>
+    <path d="M427 158 L467 117" stroke-width="1.2"/>
+    <path d="M482 112 L536 108 L537 166 L481 163 Z"/>
+    <path d="M489 155 L529 120" stroke-width="1.2"/>
+    <path d="M544 110 L598 110 L599 164 L543 165 Z"/>
+    <path d="M551 157 L591 118" stroke-width="1.2"/>
+    <path d="M606 111 L660 109 L661 165 L605 164 Z"/>
+    <path d="M613 156 L653 119" stroke-width="1.2"/>
+    <path d="M668 109 L722 111 L723 163 L667 166 Z"/>
+    <path d="M675 158 L715 117" stroke-width="1.2"/>
+    <path d="M730 112 L784 108 L785 166 L729 163 Z"/>
+    <path d="M737 155 L777 120" stroke-width="1.2"/>
+    <path d="M792 110 L846 110 L847 164 L791 165 Z"/>
+    <path d="M799 157 L839 118" stroke-width="1.2"/>
+    <path d="M854 111 L908 109 L909 165 L853 164 Z"/>
+    <path d="M861 156 L901 119" stroke-width="1.2"/>
+    <!-- pointers to the first two days -->
+    <path d="M75 170 L75 226"/>
+    <path d="M137 170 L137 194"/>
+    <!-- axis, 60 units to one percent -->
+    <path d="M60 590 L904 590"/>
+    <path d="M60 590 L60 598"/>
+    <path d="M180 590 L180 598"/>
+    <path d="M300 590 L300 598"/>
+    <path d="M420 590 L420 598"/>
+    <path d="M540 590 L540 598"/>
+    <path d="M660 590 L660 598"/>
+    <path d="M780 590 L780 598"/>
+    <path d="M900 590 L900 598"/>
+    <!-- confidence intervals -->
+    <path d="M720 402 L900 402 M720 394 L720 410 M900 394 L900 410"/>
+    <path d="M66 522 L126 522 M66 514 L66 530 M126 514 L126 530"/>
+  </g>
+  <g fill="#1b1b1b">
+    <path d="M60 352 L780 351 L780 384 L60 385 Z"/>
+    <path d="M60 472 L78 472 L78 505 L60 505 Z"/>
+  </g>
+  <g font-family="Georgia, 'Times New Roman', serif" fill="#1b1b1b">
+    <text x="480" y="44" font-size="26" font-style="italic" text-anchor="middle">Fourteen days, and where the newest model's use went</text>
+    <text x="48" y="92" font-size="19">The waiting period, December 2026</text>
+    <text x="75" y="144" font-size="20" text-anchor="middle" stroke="#f7f3ea" stroke-width="5" paint-order="stroke">3</text>
+    <text x="137" y="144" font-size="20" text-anchor="middle" stroke="#f7f3ea" stroke-width="5" paint-order="stroke">4</text>
+    <text x="199" y="144" font-size="20" text-anchor="middle" stroke="#f7f3ea" stroke-width="5" paint-order="stroke">5</text>
+    <text x="261" y="144" font-size="20" text-anchor="middle" stroke="#f7f3ea" stroke-width="5" paint-order="stroke">6</text>
+    <text x="323" y="144" font-size="20" text-anchor="middle" stroke="#f7f3ea" stroke-width="5" paint-order="stroke">7</text>
+    <text x="385" y="144" font-size="20" text-anchor="middle" stroke="#f7f3ea" stroke-width="5" paint-order="stroke">8</text>
+    <text x="447" y="144" font-size="20" text-anchor="middle" stroke="#f7f3ea" stroke-width="5" paint-order="stroke">9</text>
+    <text x="509" y="144" font-size="20" text-anchor="middle" stroke="#f7f3ea" stroke-width="5" paint-order="stroke">10</text>
+    <text x="571" y="144" font-size="20" text-anchor="middle" stroke="#f7f3ea" stroke-width="5" paint-order="stroke">11</text>
+    <text x="633" y="144" font-size="20" text-anchor="middle" stroke="#f7f3ea" stroke-width="5" paint-order="stroke">12</text>
+    <text x="695" y="144" font-size="20" text-anchor="middle" stroke="#f7f3ea" stroke-width="5" paint-order="stroke">13</text>
+    <text x="757" y="144" font-size="20" text-anchor="middle" stroke="#f7f3ea" stroke-width="5" paint-order="stroke">14</text>
+    <text x="819" y="144" font-size="20" text-anchor="middle" stroke="#f7f3ea" stroke-width="5" paint-order="stroke">15</text>
+    <text x="881" y="144" font-size="20" text-anchor="middle" stroke="#f7f3ea" stroke-width="5" paint-order="stroke">16</text>
+    <text x="148" y="200" font-size="18">4 December: the policy takes effect</text>
+    <text x="86" y="232" font-size="18">3 December: training of Model 8 finishes, the count starts</text>
+    <text x="60" y="302" font-size="19">Estimated share of use, by compute, that went to capabilities work</text>
+    <text x="60" y="340" font-size="18">Model 7, first 14 days: 12% (95% CI 11 to 14%)</text>
+    <text x="60" y="460" font-size="18">Model 8, during the wait: 0.3% (95% CI 0.1 to 1.1%)</text>
+    <text x="60" y="620" font-size="17" text-anchor="middle">0%</text>
+    <text x="180" y="620" font-size="17" text-anchor="middle">2%</text>
+    <text x="300" y="620" font-size="17" text-anchor="middle">4%</text>
+    <text x="420" y="620" font-size="17" text-anchor="middle">6%</text>
+    <text x="540" y="620" font-size="17" text-anchor="middle">8%</text>
+    <text x="660" y="620" font-size="17" text-anchor="middle">10%</text>
+    <text x="780" y="620" font-size="17" text-anchor="middle">12%</text>
+    <text x="900" y="620" font-size="17" text-anchor="middle">14%</text>
+    <text x="480" y="658" font-size="16" text-anchor="middle">Source: Anthropic, "Piloting a speed limit on AI self-improvement", 21 December 2026.</text>
+    <text x="480" y="682" font-size="16" text-anchor="middle">Anthropic's own estimates. Dates after the 4th counted by Hard Felt, the 3rd as day one.</text>
+  </g>
+</svg>
 <figcaption>那十四天，以及据估计每个模型的使用中流向被暂停的几类工作的比例。数字出自 Anthropic。[[1]]4日之后的日期是我自己数的。</figcaption>
 </figure>
 
