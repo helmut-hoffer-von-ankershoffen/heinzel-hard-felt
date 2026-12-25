@@ -1349,7 +1349,7 @@ def listen_same_place(pw: Playwright, base: str, problems: list[str], only: str 
                 tag = page.locator(f"[data-listen-tag='{piece}'] .otto-tag")
                 tags[code] = (tag.locator("b").text_content() == t["listen_resume"], (tag.locator(".otto-meta").text_content() or "").strip())
                 # The full player: the same piece and time, every label in the page's language.
-                page.locator(".dk-main").tap()
+                page.evaluate("document.querySelector('.dk-open').click()")  # the small button would play: only open it
                 page.wait_for_selector("dialog.sheet[open]")
                 sheet = page.evaluate(SAME_SHEET)
                 labels = {

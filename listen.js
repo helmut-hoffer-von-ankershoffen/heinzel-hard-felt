@@ -546,6 +546,10 @@
   });
   dock.addEventListener("click", function (event) {
     if (!small) return;
+    if (event.target.closest(".dk-open")) { // only looked at: the full player, nothing starts
+      shrink(false);
+      return;
+    }
     event.preventDefault();
     event.stopPropagation();
     shrink(false);
