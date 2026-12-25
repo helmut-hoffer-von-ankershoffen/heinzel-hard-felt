@@ -7,6 +7,7 @@ in each <ol> or <ul>, the first <time datetime> of each item must not be later t
 
 from __future__ import annotations
 
+from datetime import date, timedelta
 from html.parser import HTMLParser
 from itertools import pairwise
 from typing import TYPE_CHECKING
@@ -18,6 +19,15 @@ if TYPE_CHECKING:
 def newest_first[T](items: Iterable[T], key: Callable[[T], object]) -> list[T]:
     """The items sorted by date, the newest first."""
     return sorted(items, key=key, reverse=True)
+
+
+def before(shown: Iterable[date], rest: Iterable[date]) -> date:
+    """The day before which everything in `rest` lies, for its heading below what is `shown`: the oldest day shown, or
+    the day after it when the cut falls between two of the same day."""
+    oldest, latest = min(shown), max(rest)
+    if latest > oldest:
+        raise ValueError(f"{latest} stands below {oldest}")
+    return oldest + timedelta(days=latest == oldest)
 
 
 class _Lists(HTMLParser):

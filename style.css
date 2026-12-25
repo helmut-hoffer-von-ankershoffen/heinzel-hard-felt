@@ -2408,7 +2408,8 @@ details.score-detail[open] { padding-bottom: 1.4em; }
 @media (prefers-reduced-motion: reduce) { details.score-detail > summary::before { transition: none; } }
 
 /* --- Shorter ways (23 December 2026): older articles as lines, what to read next, an article's masthead on a phone --- */
-.older { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.earlier .older-head { margin: 34px 0 12px; } /* as far from the last card as a card from the next: one line of time */
+.older { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
 .older li { display: grid; grid-template-columns: 11rem minmax(0, 1fr) auto; align-items: center; gap: 2px 20px; min-height: 64px; padding: 6px 0; border-bottom: 1px solid var(--rule); }
 .older a { font: 600 1.15rem/1.25 var(--serif); text-decoration: none; }
 .older a:hover, .older a:focus-visible { text-decoration: underline; text-decoration-thickness: 2px; }

@@ -1045,9 +1045,13 @@ def index_page(ctx: Ctx, posts: list[Post]) -> str:
     posts = [p for p in essay.first(posts) if p not in essay.teased(EVERY)]  # no picture twice on the front page
     earlier = ""
     if len(posts) > 1:
-        cards = "\n".join(card(ctx, p) for p in posts[1 : 1 + FRONT_CARDS])
-        rows = "\n".join(row(ctx, p) for p in posts[1 + FRONT_CARDS :])
-        rows = f'<ol class="older">\n{rows}\n  </ol>' if rows else ""
+        shown, rest = posts[1 : 1 + FRONT_CARDS], posts[1 + FRONT_CARDS :]
+        cards = "\n".join(card(ctx, p) for p in shown)
+        rows = "\n".join(row(ctx, p) for p in rest)
+        if rest:  # the lines go on where the cards end, and say so; essay-due.js only adds cards on top, so this stays true
+            until = ctx.t["earlier_before"].format(date=long_date(dated.before((p.date for p in shown), (p.date for p in rest)), ctx.lang))
+            rows = f'''<h3 class="contents-head older-head" id="older-head">{esc(until)}</h3>
+  <ol class="older" aria-labelledby="older-head">\n{rows}\n  </ol>'''
         earlier = f"""<section class="earlier" aria-labelledby="earlier-head">
   <h2 class="contents-head" id="earlier-head">{esc(ctx.t["earlier"])}</h2>
   <ol class="cards">
