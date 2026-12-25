@@ -588,7 +588,8 @@
       shut = true; // collapsed by the reader (the end of an episode closes it with nothing in the player)
       keep(true);
     }
-    shrink(true);
+    if (state === "paused") shrink(true); // nothing plays: the button again; while it plays the bar stays, with its arrow
+    else render();
     // Browsers that do not focus a button on a tap have nowhere to return the focus to: give it to the bar.
     var at = document.activeElement;
     var back = window.getComputedStyle(dock).display !== "none" ? dk.main : null;

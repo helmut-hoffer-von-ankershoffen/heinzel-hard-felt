@@ -622,7 +622,7 @@ def listen_phone(page: Page, base: str, say: Callable[[str], None]) -> None:  # 
     expect("home: a tag on the lead, a card, Worry or Sweep and the timeline", tags.count() >= 4)
     expect("home: the idle bar offers today's episode", page.locator(".dock").get_attribute("data-state") == "idle")
     banner, bar = page.locator(".consent").bounding_box(), page.locator(".dock").bounding_box()
-    expect("home: the bar sits on the consent banner", banner and bar and abs(bar["y"] + bar["height"] - banner["y"]) < 1.5)
+    expect("home: the small player sits just above the consent banner", banner and bar and 0 <= banner["y"] - bar["y"] - bar["height"] <= 16)
     room = page.evaluate("parseFloat(getComputedStyle(document.querySelector('.colophon')).paddingBottom)")
     expect("home: the page ends with room for the bar", bar and room >= bar["height"] - 1)
     probe("home idle")
@@ -684,7 +684,7 @@ def listen_phone(page: Page, base: str, say: Callable[[str], None]) -> None:  # 
     page.wait_for_selector(".dock:not([hidden])")
     expect("page change: the bar comes back paused", page.locator(".dock").get_attribute("data-state") == "paused" and page.evaluate(f"{AUDIO}.paused"))
     probe("listen page")
-    page.locator(".dk-play").tap()
+    page.locator(".dk-main").tap()
     page.wait_for_function(PLAYING)
     now = page.evaluate(f"[{AUDIO}.currentTime, {AUDIO}.playbackRate]")
     expect("page change: it goes on where it was, at the kept speed", abs(now[0] - place) < 4 and now[1] == 1.5)
@@ -1225,7 +1225,7 @@ def listen_defaults(pw: Playwright, base: str, problems: list[str], only: int | 
             page.goto(f"{base}{lang}/", wait_until="load")
             page.wait_for_selector(".otto-slot:not([hidden])")
             expect("another page: the bar comes back paused", page.locator(".dock").get_attribute("data-state") == "paused" and not page.locator("dialog.sheet[open]").count())
-            press(page.locator(".dk-play"))
+            press(page.locator(".dk-main"))
             page.wait_for_function(PLAYING)
             if touch:
                 page.wait_for_selector("dialog.sheet[open]")
@@ -1380,7 +1380,7 @@ def listen_same_place(pw: Playwright, base: str, problems: list[str], only: str 
             # Another article's page: one tap on the bar plays that piece inside the episode, the clock running.
             page.goto(base + f"/fr/{other}/", wait_until="load")
             page.wait_for_selector(".dock:not([hidden])")
-            page.locator(".dk-play").tap()
+            page.locator(".dk-main").tap()
             page.wait_for_function(PLAYING)
             page.wait_for_function(f"() => {AUDIO}.currentTime > 1.2")
             page.wait_for_selector("dialog.sheet[open]")  # a phone's player opens on a play
@@ -2064,7 +2064,7 @@ def player_open(pw: Playwright, base: str, only: int | None = None) -> int:
                     page.wait_for_selector(".ep-toc button")
                     page.locator(".ep-toc button").first.tap()
                 else:
-                    page.locator(".dk-play").tap()
+                    page.locator(".dk-main").tap()
                 page.wait_for_selector("dialog.sheet[open]")
                 page.wait_for_function(f"() => {AUDIO}.currentTime > 0.3")
                 page.wait_for_timeout(300)
