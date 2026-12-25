@@ -154,10 +154,11 @@ MONTHS = {
 # As on the band site: Google's hosts are allowed only for Analytics, which loads only after a reader accepts.
 GOOGLE = "https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com"
 NEWSLETTER = "https://hardfelt.substack.com/subscribe"
+NEWSLETTER_FORM = "https://hardfelt.substack.com/embed"  # Substack's form in a frame that friend.js makes at a press, never before
 CSP = (
     "default-src 'none'; style-src 'self'; script-src 'self' https://www.googletagmanager.com; "
     f"img-src 'self' data: {GOOGLE}; connect-src 'self' {GOOGLE}{shop.connect_src()}; media-src 'self' {BAND}; base-uri 'none'; "
-    "form-action 'none'; manifest-src 'self'; upgrade-insecure-requests"
+    "frame-src https://hardfelt.substack.com; form-action 'none'; manifest-src 'self'; upgrade-insecure-requests"
 )
 THEME_ICON = (
     '<svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><g filter="url(#felt-small)">'
@@ -821,7 +822,8 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
 {LISTEN_ICONS}
 <a class="skip" href="#main">{esc(t["skip"])}</a>
 <section class="consent" aria-label="{esc(t["consent_label"])}" hidden>
-  <p>{esc(t["consent_text"])} <a href="{prefix(ctx.lang)}/privacy/">{esc(t["consent_link"])}</a></p>
+  <p>{esc(t["consent_short"])} <button class="consent-more" type="button" aria-expanded="false" aria-controls="consent-all">{esc(t["consent_more"])}</button></p>
+  <p class="consent-all" id="consent-all" hidden>{esc(t["consent_text"])} <a href="{prefix(ctx.lang)}/privacy/">{esc(t["consent_link"])}</a></p>
   <div class="consent-choices"><button class="consent-decline" type="button">{esc(t["consent_decline"])}</button><button
     class="consent-allow" type="button">{esc(t["consent_accept"])}</button></div>
 </section>
@@ -2192,7 +2194,7 @@ def keep_row(ctx: Ctx, slug: str) -> str:
     t = ctx.t
     letter = f"{NEWSLETTER}?utm_source=hard-felt&utm_medium=friend&utm_campaign={slug}&utm_content=top"
     strings = esc(json.dumps({"done": t["friend_copied"], "copy": t["copy_word"]}, ensure_ascii=False))
-    return f"""<div class="keep-row"><button type="button" data-friend="share" data-friend-at="top" data-strings="{strings}" hidden>{ICON_SEND}<b>{esc(t["keep_send"])}</b></button><a data-friend="newsletter" data-friend-at="top" href="{esc(letter)}" rel="noopener">{LOGO_NEWSLETTER}<b>{esc(t["friend_letter"])}</b></a></div>"""
+    return f"""<div class="keep-row"><button type="button" data-friend="share" data-friend-at="top" data-strings="{strings}" hidden>{ICON_SEND}<b>{esc(t["keep_send"])}</b></button><a data-friend="newsletter" data-friend-at="top" href="{esc(letter)}" rel="noopener">{LOGO_NEWSLETTER}<b>{esc(t["friend_letter"])}</b></a><small>{esc(t["form_before"])}</small></div>"""
 
 
 def with_brief(ctx: Ctx, v: Version, slug: str, body: str) -> str:
@@ -2710,6 +2712,7 @@ def friend_ways(ctx: Ctx, at: str, campaign: str, button: str = "") -> str:
     note = "" if button else f"<small>{esc(t['friend_letter_note'])}</small>"  # at the end the words above say it
     return f"""<div class="fw">
     <a class="fw-letter" data-friend="newsletter" {mark} href="{esc(letter)}" rel="noopener">{LOGO_NEWSLETTER}<span><b>{esc(button or t["friend_letter"])}</b>{note}</span></a>
+    <p class="fw-note">{esc(t["form_before"])}</p>
 {call}    <a data-friend="x" {mark} href="{esc(X_FOLLOW)}" rel="noopener me">{LOGO_X}<b>{esc(t["friend_x"])}</b></a>
     <a data-friend="instagram" {mark} href="{INSTAGRAM}" rel="noopener me">{LOGO_INSTAGRAM}<b>{esc(t["friend_instagram"])}</b></a>
     <a data-friend="youtube" {mark} href="{YOUTUBE}" rel="noopener me">{LOGO_YOUTUBE}<b>{esc(t["friend_youtube"])}</b></a>
@@ -2723,7 +2726,7 @@ def friend_button(ctx: Ctx, rest: str, *, article: bool = False) -> str:
     t = ctx.t
     campaign = re.sub(r"[^a-z0-9]+", "-", rest.lower()).strip("-") or "front"
     return f"""<div class="friend-row">{heart(ctx, rest.strip("/"), "foot") if article else ""}
-<details class="friend" data-thanks="{esc(t["friend_thanks"])}">
+<details class="friend" data-thanks="{esc(t["friend_thanks"])}" data-form="{NEWSLETTER_FORM}" data-form-strings="{esc(json.dumps({k: t["form_" + k] for k in ("say", "title", "own")}, ensure_ascii=False))}">
   <summary>{ICON_FRIEND}<span>{esc(t["friend"])}</span></summary>
   <div class="friend-in">
   <p class="friend-call">{esc(t["friend_call"])}</p>

@@ -9,7 +9,7 @@
   {"name": "Resend", "does": "sends our mail", "hosts": ["api.resend.com"]},
   {"name": "Anthropic", "does": "its AI reads and answers readers' letters"},
   {"name": "Claude", "does": "the AI that reads and answers readers' letters"},
-  {"name": "Substack", "does": "sends the newsletter", "hosts": ["hardfelt.substack.com"]},
+  {"name": "Substack", "does": "sends the newsletter; its form opens in our page at a press", "hosts": ["hardfelt.substack.com"]},
   {"name": "Fourthwall", "does": "sells and ships what the shop shows", "shop": true, "hosts": ["storefront-api.fourthwall.com", "shop.hard-felt.com"]},
   {"name": "Etsy", "does": "our second shop", "hosts": ["www.etsy.com"]},
   {"name": "Instagram", "does": "a channel of ours", "hosts": ["www.instagram.com"]},

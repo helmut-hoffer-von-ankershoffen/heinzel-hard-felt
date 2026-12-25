@@ -176,6 +176,14 @@
   document.addEventListener("click", pressed, true);
   document.addEventListener("auxclick", pressed, true);
 
+  // The question is short; "More" opens the whole of it in place, with the way to the notice. Answering needs no opening.
+  const more = banner.querySelector(".consent-more");
+  const all = banner.querySelector(".consent-all");
+  more?.addEventListener("click", () => {
+    all.hidden = !all.hidden;
+    more.setAttribute("aria-expanded", String(!all.hidden));
+  });
+
   banner.querySelector(".consent-decline").addEventListener("click", () => decide("decline"));
   banner.querySelector(".consent-allow").addEventListener("click", () => decide("allow-2"));
 

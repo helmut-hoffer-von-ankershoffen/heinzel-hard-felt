@@ -637,6 +637,9 @@ main > .entries, main > .contents-head { max-width: 52rem; margin-left: auto; ma
 .consent { position: fixed; z-index: 30; left: 0; right: 0; bottom: var(--vv-lift, 0px); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 20px; padding: 12px max(14px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left)); background: var(--paper); border-top: 1px solid var(--ink); font: 400 .86rem/1.45 var(--sans); }
 .consent[hidden] { display: none; }
 .consent p { flex: 0 1 60ch; margin: 0; }
+.consent > .consent-all { order: 1; flex: 1 0 100%; max-width: 84ch; }
+.consent > .consent-all[hidden] { display: none; }
+.consent-more { margin: -8px -4px; padding: 8px 4px; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .consent-choices { flex: 0 1 320px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .consent-choices button { overflow-wrap: anywhere; }
 .consent-choices button, .consent-panel button { min-height: 44px; padding: 4px 14px; border: 1.5px solid var(--ink); border-radius: 3px; background: var(--paper); color: var(--ink); font: 600 .85rem var(--sans); cursor: pointer; }
@@ -1347,6 +1350,18 @@ html.listen-small.asking .dock { padding-bottom: 0; }
 .fw small { display: block; white-space: normal; margin-top: 1px; font-size: .82rem; font-weight: 400; color: inherit; opacity: .85; }
 .fw .fw-letter { grid-column: 1 / -1; justify-content: center; gap: 12px; min-height: 56px; padding: 8px 14px; font-size: 1.05rem; text-align: left; color: #fff; background: #b3412a; border-color: #b3412a; }
 .fw .fw-letter svg { width: 24px; height: 24px; }
+.fw .fw-note { display: block; grid-column: 1 / -1; min-height: 0; margin: -3px 0 2px; padding: 0; border: 0; color: var(--muted); font: 400 .74rem/1.35 var(--sans); cursor: auto; }
+/* Substack's form, in place: its height is fixed, so nothing jumps when it comes; it is white by day and by night */
+.fw-form { display: block; min-width: 0; margin: 0; padding: 0; border: 0; text-align: center; cursor: auto; }
+.fw > .fw-form { grid-column: 1 / -1; }
+.fw-form p { margin: 4px auto 10px; max-width: 30rem; font: 500 .92rem/1.4 var(--sans); }
+.fw-form iframe { display: block; width: 100%; height: 456px; border: 1px solid var(--rule); border-radius: 8px; background: #fff; color-scheme: light; }
+@media (max-width: 374px) { .fw-form iframe { height: 480px; } }
+.fw-form a { display: inline-block; padding: 12px 4px 6px; font: 500 .82rem/1.3 var(--sans); color: var(--ink); }
+.fw-form a.alone { font-size: 1rem; font-weight: 600; }
+.fw.typing > :is([data-friend="newsletter"], .fw-note) { display: none; }
+.friend-in:has(.typing) { max-height: calc(100dvh - var(--vv-lift, 0px) - 120px); overflow: auto; overscroll-behavior: contain; }
+.friend-in:has(.typing) > p, .friend-in .typing > [data-friend] { display: none; }
 .fw > .fw-copy { grid-column: 1 / -1; }
 .fw-copy { display: flex; gap: 6px; }
 .fw-copy input { flex: 1; min-width: 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--ink); border-radius: 6px; background: var(--paper); color: var(--ink); font: 400 16px/1.2 var(--sans); }
@@ -1362,6 +1377,7 @@ html.listen-small.asking .dock { padding-bottom: 0; }
   .keep-row b { font-weight: 600; }
   .keep-row + .fw-form { display: block; margin-bottom: 1.4em; }
   .keep-row > .fw-copy { flex: 1 0 100%; }
+  .keep-row > small { flex: 1 0 100%; margin-top: -2px; color: var(--muted); font: 400 .74rem/1.35 var(--sans); text-align: center; }
   .keep-row > *:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 }
 .friend-end { max-width: var(--text); margin: 1.6em auto 2em; padding: 22px 0 24px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); text-align: center; }
@@ -2658,6 +2674,7 @@ details.score-detail[open] { padding-bottom: 1.4em; }
   /* the question of consent: its words are law, it is lower by its type, lines and padding alone */
   .consent { gap: 5px 20px; padding: 7px max(14px, env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left)); font-size: .75rem; line-height: 1.26; }
   .consent p { flex-basis: 100%; }
+  .consent > .consent-choices { order: 2; }
   .consent > .consent-choices { flex: 1 0 100%; }
   .consent > .consent-choices button { min-height: 40px; padding: 2px 14px; }
 }
@@ -2678,6 +2695,7 @@ html:not(.stream-on) .short-stay { display: none; }
 .stay-sheet p, .stay-paper p { margin: 0 0 14px; font: 400 1.02rem/1.35 var(--serif); color: var(--ink); }
 .stay-close { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--ink); font: 400 1.6rem/1 var(--sans); cursor: pointer; }
 :is(.stay-sheet, .stay-card, .stay-thanks, .friend-end) .fw > :not(.fw-letter) small { display: none; }
+:is(.stay-card, .stay-thanks) .fw > .fw-note { display: none; } /* copies: there the letter is a link, no form opens */
 @media (prefers-reduced-motion: no-preference) { .stay-sheet[open] { animation: stay-up .22s ease-out; } @keyframes stay-up { from { transform: translateY(40%); opacity: .3; } } }
 .stay-thanks { position: absolute; z-index: 4; right: 0; bottom: calc(100% + 12px); width: max-content; max-width: calc(100vw - 28px); padding: 10px 12px 12px; border-radius: 14px; color: var(--ink); background: var(--paper-tex) 0 0 / 300px 300px, var(--paper); box-shadow: 0 8px 28px rgba(0,0,0,.55); text-shadow: none; }
 .stay-thanks p { margin: 0 0 8px; font: 600 1rem/1.3 var(--serif); text-align: center; }

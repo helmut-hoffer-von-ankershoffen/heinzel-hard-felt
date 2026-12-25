@@ -1,7 +1,7 @@
 // "Become a friend": the small felt button at the foot of every page, beside "Listen", and the same four ways once more
 // at the end of an article (build.py, friend_ways). Without script the button is a plain fold-out. With it: a mouse
 // opens it by resting on it, a finger or a key by a press; "Send it to a friend" opens the system's share sheet with a
-// sentence, or copies sentence and link where there is none. This button and the small player beside it come only when
+// sentence, or copies sentence and link where there is none; the letter's button opens Substack's form in place. This button and the small player beside it come only when
 // somebody reads (`html.stay`, below). Nothing is stored and nobody is asked anything. Counting is not done here: a
 // press is marked with data-friend and data-friend-at, and opening and a heart are told by the event "hardfelt:friend", for
 // whoever counts.
@@ -103,6 +103,46 @@
     button.addEventListener("click", () => {
       if (typeof navigator.share !== "function") { copy(); return; }
       navigator.share({ title, text, url }).catch(error => { if (error?.name !== "AbortError") copy(); });
+    });
+  }
+
+  // ----- the letter: Substack's own form in place -----
+  // The frame is made at the press and never before: until then nothing of Substack is loaded. A press with a modifier key
+  // or the middle button, a page without script and the small link under the form lead to Substack's page, as ever.
+  const said = JSON.parse(box.dataset.formStrings);
+  for (const link of document.querySelectorAll("a[data-friend='newsletter']")) {
+    let made = null;
+    link.addEventListener("click", event => {
+      if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (link.closest(".friend")) held = true; // the card stays while somebody types
+      if (made) { made.querySelector("iframe, a").focus({ preventScroll: true }); return; }
+      const row = link.closest(".fw");
+      made = document.createElement("div");
+      made.className = "fw-form";
+      const line_ = document.createElement("p");
+      line_.textContent = said.say;
+      const frame = document.createElement("iframe");
+      frame.title = said.title;
+      frame.width = "100%";
+      const own = document.createElement("a");
+      own.href = link.href;
+      own.rel = "noopener";
+      own.textContent = `${said.own} \u2197\uFE0E`;
+      made.append(line_, frame, own);
+      if (row) { row.classList.add("typing"); link.after(made); } else (link.closest(".keep-row") || link).after(made);
+      link.setAttribute("aria-expanded", "true");
+      // It answers within four seconds, or the plain link takes the frame's place.
+      const late = setTimeout(() => { frame.remove(); own.classList.add("alone"); own.focus({ preventScroll: true }); }, 4000);
+      frame.addEventListener("load", () => {
+        clearTimeout(late);
+        frame.focus({ preventScroll: true });
+        const card = link.closest(".friend-in");
+        if (card) card.scrollTop = card.scrollHeight; // a small phone: the field is what counts
+        say({ what: "form", at: link.dataset.friendAt || "foot" });
+      }, { once: true });
+      frame.src = box.dataset.form;
+      made.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     });
   }
 

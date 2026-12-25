@@ -43,6 +43,9 @@ unanswered, while the question at the end is on the screen (`html.aside`). In an
 1099 px) they come only while the reader goes back up, or with the Tab key; what they offer stands quietly in the text instead, under
 the closed facts (`keep_row`, up to 760 px): keep or send this page, and the letter.
 
+The letter's button (every `a[data-friend="newsletter"]`) opens Substack's own form in place: a frame made at the press, never before,
+from the one host the page's security policy allows frames from; under it, and without script, the link to Substack's page.
+
 An article has a heart (`heart`): beside "Share", at the foot and first in the question at the end, one count at `/likes`
 (`post/<slug>`, the same in the four languages; `infra/shorts/likes.mjs`). That a reader gave it stays in the browser, in the entry
 `hardfelt-liked` that the Shorts use too: read it again before every change. Whoever gives it is asked once to stay in touch.

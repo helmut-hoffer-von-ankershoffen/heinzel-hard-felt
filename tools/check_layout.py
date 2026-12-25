@@ -1789,7 +1789,7 @@ def friend_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:  # n
                 page.wait_for_selector(".dock:not([hidden])", state="attached")
                 page.wait_for_timeout(350)
                 problems += [f"{where}, asking: {x}" for x in page.evaluate(FRIEND, phone)]
-                high = 157 if lang == "/fr" else 141  # the French words are a line longer, and the words are law
+                high = 113 if lang == "/fr" else 97  # the French words are a line longer
                 if width == 390 and page.locator(".consent").bounding_box()["height"] > high:  # noqa: PLR2004
                     problems.append(f"{where}: the consent question is higher than it may be: {page.locator('.consent').bounding_box()['height']}")
                 reader = "() => { const b = document.querySelector('.post-body'); window.scrollTo(0, b ? b.getBoundingClientRect().top + scrollY + b.offsetHeight * .45 : innerHeight * 2); }"

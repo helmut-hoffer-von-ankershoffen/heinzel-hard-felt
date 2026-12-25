@@ -210,6 +210,8 @@
     var letter = ways.querySelector(".fw-letter");
     letter.classList.remove("fw-letter");
     ways.append(letter);
+    var note = ways.querySelector(".fw-note"); // what a press on the letter opens stays under the letter
+    if (note) letter.after(note);
     way.classList.add("fw-letter");
     if (call) way.querySelector("b").textContent = call.replace("{way}", { instagram: "Instagram", youtube: "YouTube", x: "X" }[from]);
     ways.prepend(way);
