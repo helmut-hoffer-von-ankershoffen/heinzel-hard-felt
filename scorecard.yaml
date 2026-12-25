@@ -4090,6 +4090,92 @@
    "one_change": "Correct the telephone figure for 2022 to 18.5 percent (or drop it), since the cited 2023 release does not give 29.",
    "seq": 1,
    "kind": "final"
+  },
+  {
+   "post": "the-bystander-never-agreed",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.6",
+   "model_id": "claude-opus-5-6",
+   "rubric": 1.2,
+   "date": "2026-12-24",
+   "scores": {
+    "grounded": {
+     "score": 4,
+     "reason": "All seven sources opened and every quotation and figure I checked matches, but the court and the regulator are quoted only at second hand: \"Blik op Nieuws prints the court's statement\" and \"Weert.Nieuws.nl reports what it found\", although the article's own source list says AI Insider worked from the court's judgments."
+    },
+    "one_idea": {
+     "score": 5,
+     "reason": "The whole piece serves one repeatable point, stated as \"a warning has to reach the person it is for\", and even the garage lamp (\"I am the one it warns\") carries it."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens concretely with \"walked past eleven times. I caught the blink twice\" and turns at the end with \"at the mirror, with the spectacles on my own nose. It had passed\", but the middle sags where two reports of the same test are stacked, \"Security.NL's report of the test has 'kinderlijk eenvoudig'\"."
+    },
+    "voice": {
+     "score": 5,
+     "reason": "This is plainly one tinkerer with a bench and habits: \"I would solder to that, given a number. If the appeal names one, I will walk this wire again.\""
+    },
+    "wit": {
+     "score": 4,
+     "reason": "The dry lines serve the point, as in \"It is unpaid, and the shift starts at the front door\" and \"I caught the blink twice, and I had soldered it\", though the run of Dutch quotations with glosses leaves long stretches without any."
+    },
+    "fairness": {
+     "score": 5,
+     "reason": "Meta's best case is given in terms it would sign and partly conceded, \"The first of these holds for my soldering iron too\", and limits are admitted: \"Neither page names the pairs; I cannot say whether Meta's was there.\""
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns that \"Blame can be shared without anybody's portion getting smaller\" and why a weak warning light became the seller's problem, but the article misses that, according to AI Insider, the judge himself relied on the regulator's test, which would have tied its two halves together."
+    }
+   },
+   "total": 31,
+   "one_change": "Cite the Amsterdam court's own press release or judgment and the regulator's own report directly, and say that the judge relied on that six-pair test (AI Insider reports it), so that the two quoted accounts of the test can shrink to one sentence that links it to the ruling.",
+   "seq": 1,
+   "kind": "final"
+  },
+  {
+   "post": "the-bystander-never-agreed",
+   "role": "recall",
+   "judge": "ai",
+   "model": "Claude Haiku 5.5",
+   "model_id": "claude-haiku-5-5",
+   "rubric": 1.2,
+   "date": "2026-12-24",
+   "scores": {
+    "grounded": {
+     "score": 4,
+     "reason": "Almost every quote and number matches the opened source text (the ban, the 100,000-euro penalty from 18 January 2027, 'onaannemelijk', 'gebrekkige effectiviteit', 'slecht zichtbaar en eenvoudig af te plakken', 'kinderlijk eenvoudig', 'slechts één van de zes'). Two points cost it: the Blik sentence 'So the checking is now the passer-by's job.' is an inference the cited page does not make, and the court statement is quoted through a news site although the court's own statement is the primary source."
+    },
+    "one_idea": {
+     "score": 5,
+     "reason": "The idea is in the opening and closing lines: 'a warning has to reach the person it is for', with the light as the warning and the passer-by as its reader. Each section (the light, the shop counter, the regulator's words) serves it."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "Opens concretely with the spectacles on the bench and the blink, and ends by turning back to the test ('It had passed.') rather than summarising. The 'Key facts', 'Terms explained' and 'Previously' blocks break the arc once, which sags it a little."
+    },
+    "voice": {
+     "score": 5,
+     "reason": "Unmistakably one voice throughout: 'I would have stopped: weak light, fit a better one', 'I would solder to that, given a number', 'Discreet is a fine thing in spectacles. In a warning it is a fault.' Varied sentences and specific objects (soldering iron, red lamp on the garage wall) throughout."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "Dry and mostly flat: 'It is unpaid, and the shift starts at the front door.' and 'The first of these holds for my soldering iron too.' The red lamp wired to a drawer is the one flash of the dark, and it serves the point."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "Meta's case is given in full: 'fundamentally', 'an incorrect assessment', the misuse argument, the legitimate users, the regulator's 'legitimate uses'. 'I cannot say whether Meta's was there' is calibrated. The slant is in 'So the checking is now the passer-by's job' and 'It is unpaid', which the sources do not carry."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns a real and memorable point: the warning light is the bystander's only signal, the court put liability on the seller, and the regulator asks that bystanders can see when they are filmed. The piece is about one court ruling, not the wider journey to the singularity, so the lesson is narrower than the rubric's top anchor."
+    }
+   },
+   "total": 30,
+   "one_change": "Replace the Blik court statement quote with the Rechtbank Amsterdam press release or judgment, the primary source the article cites secondhand, and mark 'So the checking is now the passer-by's job' as the author's reading of the court's words, cited to the AP passage at [[2]].",
+   "seq": 1,
+   "kind": "final"
   }
  ],
  "box": {
