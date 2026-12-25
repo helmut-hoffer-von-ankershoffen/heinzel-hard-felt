@@ -2622,7 +2622,7 @@ def friend_ways(ctx: Ctx, at: str, campaign: str) -> str:
     <a class="fw-letter" data-friend="newsletter" {mark} href="{esc(letter)}" rel="noopener">{LOGO_NEWSLETTER}<span><b>{esc(t["friend_letter"])}</b><small>{esc(t["friend_letter_note"])}</small></span></a>
     <a data-friend="instagram" {mark} href="{INSTAGRAM}" rel="noopener me">{LOGO_INSTAGRAM}<span><b>{esc(t["friend_instagram"])}</b></span></a>
     <a data-friend="youtube" {mark} href="{YOUTUBE}" rel="noopener me">{LOGO_YOUTUBE}<span><b>{esc(t["friend_youtube"])}</b></span></a>
-    <button type="button" data-friend="share" {mark} data-copied="{esc(t["friend_copied"])}" hidden>{ICON_SEND}<span><b>{esc(t["friend_share"])}</b></span></button>
+    <button type="button" data-friend="share" {mark} data-strings="{esc(json.dumps({"done": t["friend_copied"]}, ensure_ascii=False))}" hidden>{ICON_SEND}<span><b>{esc(t["friend_share"])}</b></span></button>
   </div>"""
 
 

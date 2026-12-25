@@ -56,7 +56,7 @@
     const label = button.querySelector("b");
     const word = label.textContent;
     const copy = () => (navigator.clipboard?.writeText ? navigator.clipboard.writeText(url) : Promise.reject(new Error("no clipboard")))
-      .then(() => button.dataset.copied, () => page.replace(/^https:\/\//, ""))
+      .then(() => JSON.parse(button.dataset.strings).done, () => page.replace(/^https:\/\//, ""))
       .then(text => { label.textContent = text; setTimeout(() => { label.textContent = word; }, 2600); });
     button.addEventListener("click", () => {
       if (typeof navigator.share !== "function") { copy(); return; }
