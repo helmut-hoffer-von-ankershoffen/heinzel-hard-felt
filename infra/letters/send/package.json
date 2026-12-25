@@ -2,7 +2,10 @@
   "name": "hard-felt-letters-send",
   "private": true,
   "type": "module",
-  "description": "Reply sender for letters@hard-felt.heinzel.team, through Resend (not deployed)",
+  "scripts": {
+    "test": "node --test test.mjs"
+  },
+  "description": "Sends the replies to letters and the single mails from hello@, through Resend",
   "devDependencies": {
     "cf": "1.0.0-beta.26",
     "wrangler": "4.162.0"

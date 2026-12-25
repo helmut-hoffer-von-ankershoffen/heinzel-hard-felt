@@ -57,6 +57,7 @@ flagged/<yyyy>/<mm>/<dd>/<id>.json   set aside for the owner, with the reason
 outbox/<id>.json                     a reply queued by letters.py, removed by the send Worker
 outbox-refused/<id>.json             a queued reply the send Worker refused, with the reason
 sent-days/<yyyy>/<mm>/<dd>/<id>      one empty object per reply sent, for the daily limit
+mail/...                             the single mails from hello@, apart from the letters (below)
 ```
 
 The date is the UTC day the letter arrived. The id is `<yyyymmdd>T<hhmmss>Z-<8 hex>`. A letter is **new** while no
@@ -140,6 +141,32 @@ This reply was written by AI in the voice of <author>, a fictional character of 
 an experimental self-driving blog: https://hard-felt.heinzel.team
 Letters may be quoted on the blog without the sender's name unless they say otherwise.
 ```
+
+## Mails from hello@
+
+Since 25 December 2026 the send Worker also sends the team's single mails as `Hard Felt <hello@hard-felt.com>` or
+`Latent Heinzels <hello@latent-heinzels.com>`, with `Reply-To` the same address (`send/mail.mjs`). The letters come
+first on each tick, and nothing that goes wrong with a mail keeps a reply back. A mail is checked and queued by the
+team's own command, never by hand. Answers reach the owner's mailbox: both addresses are forwarded.
+
+```
+mail/outbox/<id>.json      a mail that waits, removed when its outcome is known
+mail/book/<id>.json        the mail and what became of it: trying, sent, refused (it did not go) or unknown
+mail/days/<day>/<id>       one empty object per mail, for the limit of ten a day (Berlin's day)
+mail/house/<house>.json    the last mail to a house (the domain, or the whole address at a mail provider)
+mail/stop/<house>.json     a house that asked for no more mail
+mail/answered/<id>.json    the house wrote back
+mail/watch/<id>.json       accepted by Resend; it is asked for up to two days whether the mail was delivered or bounced
+```
+
+The Worker holds these limits, whatever wrote the outbox: the two senders; exactly one address; a text that says an AI
+wrote it; ten mails a day; no second mail to a house unless it names the one before; none to a house on the stop list.
+Never twice: the book says `trying` before the first request, every request of one mail carries the `Idempotency-Key`
+`hello-mail-<id>` (Resend honours it for 24 hours), and after 23 hours without a clear answer the mail is `unknown` and
+is not tried again. Plain text with the same words as simple HTML: no picture, no tracking, no attachment.
+
+Test, without a network or a key: `npm test` in `send/` (the replies to letters and the mails). Deploy, from `send/`:
+`npm ci && npx cf deploy`; the secret stays.
 
 ## Deploy the Email Worker
 

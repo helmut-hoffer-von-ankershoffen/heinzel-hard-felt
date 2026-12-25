@@ -8,6 +8,10 @@
 // AI footer, from FROM_ADDRESS with Reply-To letters@hard-felt.com. Hard limits: one reply per letter (no
 // replied/, ignored/ or flagged/ marker may exist yet) and 30 replies per UTC day. inbox/ is never changed.
 
+// The same timer then sends the team's single mails from hello@ (mail.mjs); they share the key and the bucket, no more.
+
+import { drainMail } from "./mail.mjs";
+
 const ADDRESS = "letters@hard-felt.com";
 // The apex heinzel.team is the domain the current key may send for. Once a key for hard-felt.com (verified in
 // Resend) is the secret, FROM_ADDRESS becomes "Hard Felt <letters@hard-felt.com>".
@@ -26,6 +30,10 @@ const FOOTER = [
 export default {
 	async scheduled(controller, env, ctx) {
 		await drain(env);
+		// After the letters and apart from them: whatever goes wrong here never keeps a reply back.
+		if (String(env.RESEND_API_KEY || "").trim()) {
+			await drainMail(env).catch((error) => console.log(JSON.stringify({ event: "mail", outcome: `error: ${error?.name}` })));
+		}
 	},
 };
 

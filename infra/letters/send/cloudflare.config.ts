@@ -1,4 +1,4 @@
-// The reply sender for letters@hard-felt.com; see ../README.md, "Turn on replies".
+// The sender of replies from letters@ and of single mails from hello@; see ../README.md, "Replies" and "Mails from hello@".
 // Sends through Resend's HTTP API. The key is the secret RESEND_API_KEY, set after the first deploy with
 // `npx wrangler secret put RESEND_API_KEY --name hard-felt-letters-send`; it is not declared here.
 import { bindings, defineConfig, triggers } from "cf/config";
