@@ -1,10 +1,11 @@
 // Daily totals for Shorts and articles, and unique and returning visitors. See README.md and schema.sql.
 // Nothing here has a public read: the owner's tools read the database with his Cloudflare sign-in.
 const TARGETS = ["native", "copy", "email", "messages", "whatsapp", "telegram", "signal", "x", "linkedin", "facebook", "bluesky", "mastodon", "threads", "reddit", "hackernews", "wechat", "weibo", "other"];
-// "Become a friend" (friend.js): opened by a mouse, a press or after a heart, and which way was pressed, at the foot of a
-// page, the end of an article or of the Shorts, in a Short or on the card between two of them (friend_card: that card was
-// in view). friend_heart: an article was given a heart (how many it has now: likes.mjs); a Short's heart is "like".
-const PLACES = ["foot", "end", "short", "card"];
+// "Become a friend" (friend.js): opened by a mouse, a press or after a heart, and which way was pressed: under the first
+// lines of an article (top), at the foot of a page, the end of an article or of the Shorts, in a Short or on the card
+// between two of them (friend_card: that card was in view). friend_heart: an article was given a heart (how many it has
+// now: likes.mjs); a Short's heart is "like".
+const PLACES = ["top", "foot", "end", "short", "card"];
 const WAYS = ["newsletter", "instagram", "youtube", "x", "share"];
 const FRIEND = [
 	"friend_open", "friend_press", "friend_heart", "friend_card",
@@ -14,7 +15,7 @@ const FRIEND = [
 // a total like every other, beside the page's own.
 const FROM = new Set(["newsletter", "instagram", "youtube", "soundcloud", "x", "search", "band", "friend", "other", "direct", "inside"]);
 const STEPS = new Set(["view", "page_view", "read_50", "finished", "complete", "like", "friend_open", "friend_press", "friend_heart", ...PLACES.flatMap((at) => WAYS.map((way) => `friend_${way}_${at}`))]);
-const step = (metric) => metric.replace(/_(foot|end|short|card)$/, "");
+const step = (metric) => metric.replace(/_(top|foot|end|short|card)$/, "");
 // Pages that are no article and no Short count under their first folder; what is not on the list is "other".
 const PAGE = /^page\/[a-z0-9-]{1,40}$/;
 const PAGES = new Set(["home", "about", "authors", "corrections", "essays", "imprint", "judges", "letters", "listen", "p-broom", "p-doom", "precision-and-recall", "privacy", "rubric", "scorecard", "series", "shop", "shorts", "sources", "tags", "team", "the-box", "the-meter", "timeline", "worry-or-sweep"]);
