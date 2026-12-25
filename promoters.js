@@ -61,7 +61,7 @@
     for (const host of sheet ? [sheet] : hosts) {
       const small = host.matches(".keep-row"); // the row under the facts: its form opens below it
       const card = small ? host.nextElementSibling : host;
-      const form = card?.querySelector(small ? ":scope > iframe" : ".fw-form iframe");
+      const form = card?.querySelector(small ? ":scope > iframe" : ".fw-form:not([hidden]) iframe");
       const node = form || host.querySelector(small ? "[data-friend='newsletter']" : ".fw > .fw-letter");
       const at = node?.getBoundingClientRect();
       if (!at?.width || (node.matches("iframe") && at.top - node.previousElementSibling.getBoundingClientRect().bottom < 60)) continue; // a low screen keeps the room for the address field

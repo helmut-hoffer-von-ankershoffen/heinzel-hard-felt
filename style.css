@@ -1362,6 +1362,7 @@ html.listen-small.asking .dock { padding-bottom: 0; }
 .fw-form a { display: inline-block; padding: 12px 4px 6px; font: 500 .82rem/1.3 var(--sans); color: var(--ink); }
 .fw-form a.alone { font-size: 1rem; font-weight: 600; }
 .fw.typing > :is([data-friend="newsletter"], .fw-note) { display: none; }
+.fw-form[hidden] { display: none !important; } /* put away with the card */
 .friend-in:has(.typing) { max-height: calc(100dvh - var(--vv-lift, 0px) - 120px); overflow: auto; overscroll-behavior: contain; }
 .friend-in:has(.typing) > p, .friend-in .typing > [data-friend] { display: none; }
 .fw > .fw-copy { grid-column: 1 / -1; }

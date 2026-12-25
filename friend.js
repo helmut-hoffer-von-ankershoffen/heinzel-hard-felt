@@ -28,8 +28,19 @@
     clearTimeout(timer);
     held = false;
     box.open = false;
+    choices(box);
     if (focus) summary.focus({ preventScroll: true });
   }
+
+  // Whoever closes the card, or the Shorts' sheet, with the letter's form open finds all the ways there the next time, not
+  // the form (the owner, 25 December 2026). It is only put away: what was typed is there again after a press on the letter.
+  function choices(card) {
+    for (const form of card.querySelectorAll(".fw .fw-form")) form.hidden = true;
+    for (const ways of card.querySelectorAll(".fw.typing")) ways.classList.remove("typing");
+    for (const link of card.querySelectorAll("a[data-friend='newsletter'][aria-expanded]")) link.setAttribute("aria-expanded", "false");
+  }
+  const sheet = document.querySelector("dialog.stay-sheet");
+  sheet?.addEventListener("close", () => choices(sheet));
 
   summary.addEventListener("click", event => {
     event.preventDefault();
@@ -116,8 +127,14 @@
       if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       if (link.closest(".friend")) held = true; // the card stays while somebody types
-      if (made) { made.querySelector("iframe, a").focus({ preventScroll: true }); return; }
       const row = link.closest(".fw");
+      if (made) {
+        made.hidden = false;
+        row?.classList.add("typing");
+        link.setAttribute("aria-expanded", "true");
+        made.querySelector("iframe, a").focus({ preventScroll: true });
+        return;
+      }
       made = document.createElement("div");
       made.className = "fw-form";
       const line_ = document.createElement("p");
