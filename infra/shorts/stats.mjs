@@ -1,17 +1,18 @@
 // Daily totals for Shorts and articles, and unique and returning visitors. See README.md and schema.sql.
 // Nothing here has a public read: the owner's tools read the database with his Cloudflare sign-in.
 const TARGETS = ["native", "copy", "email", "messages", "whatsapp", "telegram", "signal", "x", "linkedin", "facebook", "bluesky", "mastodon", "threads", "reddit", "hackernews", "wechat", "weibo", "other"];
-// "Become a friend" (friend.js): opened, and which way was pressed, at the foot of a page or the end of an article.
+// "Become a friend" (friend.js): opened by a mouse, a press or after a heart, and which way was pressed, at the foot of a
+// page or the end of an article. friend_heart: an article was given a heart (how many it has now: likes.mjs).
 const PLACES = ["foot", "end"];
 const WAYS = ["newsletter", "instagram", "youtube", "share"];
 const FRIEND = [
-	"friend_open", "friend_press",
-	...PLACES.flatMap((at) => [`friend_open_${at}_hover`, `friend_open_${at}_press`, ...WAYS.map((way) => `friend_${way}_${at}`)]),
+	"friend_open", "friend_press", "friend_heart",
+	...PLACES.flatMap((at) => [`friend_open_${at}_hover`, `friend_open_${at}_press`, `friend_open_${at}_heart`, ...WAYS.map((way) => `friend_${way}_${at}`)]),
 ];
 // Where a visit came from, as the one word the browser made of it. These steps are also kept per word, from_<word>_<step>:
 // a total like every other, beside the page's own.
 const FROM = new Set(["newsletter", "instagram", "youtube", "soundcloud", "x", "search", "band", "friend", "other", "direct", "inside"]);
-const STEPS = new Set(["view", "page_view", "read_50", "finished", "friend_open", "friend_press", ...PLACES.flatMap((at) => WAYS.map((way) => `friend_${way}_${at}`))]);
+const STEPS = new Set(["view", "page_view", "read_50", "finished", "friend_open", "friend_press", "friend_heart", ...PLACES.flatMap((at) => WAYS.map((way) => `friend_${way}_${at}`))]);
 const step = (metric) => metric.replace(/_(foot|end)$/, "");
 // Pages that are no article and no Short count under their first folder; what is not on the list is "other".
 const PAGE = /^page\/[a-z0-9-]{1,40}$/;

@@ -108,6 +108,8 @@
 
   function like(button) {
     var key = button.dataset.key;
+    // friend.js keeps the articles' hearts in the same entry: what stands there now, then this one.
+    try { liked = JSON.parse(localStorage.getItem(LIKED)) || liked; } catch (err) { /* as it was */ }
     var on = !liked[key];
     if (on) liked[key] = 1; else delete liked[key];
     try { localStorage.setItem(LIKED, JSON.stringify(liked)); } catch (err) { /* private mode: not kept */ }

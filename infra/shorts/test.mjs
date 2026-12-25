@@ -180,3 +180,22 @@ test("an origin is one of the known words or nothing, and an unknown step is dro
 	await collected([["post/a", "view"]], { from: "soundcloud" });
 	assert.ok(kept().includes("post/a en from_soundcloud_view 1"));
 });
+
+test("an article has a heart like a Short, once the site has published it, and only from its own pages", async () => {
+	assert.deepEqual(await (await post(FELT, "post/a")).json(), { key: "post/a", likes: 1 });
+	assert.deepEqual(await (await post(FELT, "post/a")).json(), { key: "post/a", likes: 2 });
+	assert.equal((await (await post(FELT, "post/a", "off")).json()).likes, 1);
+	await post(FELT, "defined/1");
+	assert.deepEqual(await read(FELT), { "defined/1": 1, "post/a": 1 });
+	assert.deepEqual(await read(BAND), {});
+	for (const key of ["post/b", "post/", "post/1", "post/A", "post/a/1", "post/a-", "page/home"]) assert.equal((await post(FELT, key)).status, 404, key);
+	assert.equal((await post(BAND, "post/a")).status, 404);
+	assert.equal((await post(FELT, "post/a", "on", BAND)).status, 403);
+	allowed = false;
+	assert.equal((await post(FELT, "post/a")).status, 429);
+});
+
+test("a heart is a step of the way, and the menu it opens says so", async () => {
+	await collected([["post/a", "friend_heart"], ["post/a", "friend_open"], ["post/a", "friend_open_foot_heart"]], { from: "x" });
+	assert.deepEqual(kept(), ["post/a en friend_heart 1", "post/a en friend_open 1", "post/a en friend_open_foot_heart 1", "post/a en from_x_friend_heart 1", "post/a en from_x_friend_open 1"]);
+});

@@ -153,6 +153,7 @@
   }
   document.addEventListener("hardfelt:friend", event => {
     const d = event.detail || {};
+    if (d.what === "heart" && d.on !== false) tell("friend_heart");
     if (d.what === "open") tell("friend_open", { place: String(d.at || ""), how: String(d.how || "") });
   });
   document.addEventListener("hardfelt:read", event => {

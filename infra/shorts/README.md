@@ -12,6 +12,7 @@ together.
 | --- | --- |
 | `GET /likes` | `{"version":1,"likes":{"<slug>/<n>":3}}`, cached 60 s |
 | `POST /likes/<slug>/<n>`, body `on` or `off` | `{"key":"<slug>/<n>","likes":N}`; never below 0 |
+| `POST /likes/post/<slug>`, body `on` or `off` | the same for an article (listed in `/stats-keys.json`); `GET /likes` has it as `post/<slug>` |
 | `POST /stats` | 204. Write only: **there is no public read of the statistics** |
 | `POST https://latent-heinzels.com/count`, body `{"key":"night/8","kind":"photo_taken"}` | 204. Write only, as above; anything not on the list below: 400 |
 
@@ -62,13 +63,13 @@ signal, x, linkedin, facebook, bluesky, mastodon, threads, reddit, hackernews, w
 ### From reader to friend
 
 "Become a friend" (`friend.js`) is counted by `stats.js`, each thing once in a visit of a page, for the article or the page:
-`friend_open` (and `friend_open_<foot|end>_<hover|press>`), `friend_press` (any way), `friend_<newsletter|instagram|youtube|share>_<foot|end>`.
+`friend_heart` (the article was given a heart), `friend_open` (and `friend_open_<foot|end>_<hover|press|heart>`), `friend_press` (any way), `friend_<newsletter|instagram|youtube|share>_<foot|end>`.
 Markup: `data-friend="<way>"` with `data-friend-at="foot|end"`; opening is the event `hardfelt:friend`
-(`{what:"open", at, how}`). A press is not yet a subscriber or a follower: that happens at Substack, Instagram and YouTube.
+(`{what:"open", at, how}`), a heart the same event (`{what:"heart", on}`; the button has no `data-friend`, for a heart is no way to stay). A press is not yet a subscriber or a follower: that happens at Substack, Instagram and YouTube.
 
 `from` is one word for where the page was opened from: newsletter, instagram, youtube, soundcloud, x, search, band, friend (an address that was
 shared, `utm_source=friend`), other, direct, inside (another page of ours). The browser makes it from `utm_source` and the
-page before, and sends nothing else of them. The steps view, page_view, read_50, finished, friend_open, friend_press and
+page before, and sends nothing else of them. The steps view, page_view, read_50, finished, friend_heart, friend_open, friend_press and
 friend_<way> are kept once more as `from_<origin>_<step>`: totals like every other. Since 25 December 2026.
 
 ## Reading (the owner's tools)

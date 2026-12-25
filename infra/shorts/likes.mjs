@@ -1,4 +1,5 @@
-// Like counter for Shorts (one aggregate number per short, nothing about who clicked) and the daily totals (stats.mjs).
+// Like counter for Shorts and articles (one aggregate number for each, nothing about who clicked) and the daily totals
+// (stats.mjs). A Short is "<series>/<n>", an article "post/<slug>", each only once the site has published it.
 // It also counts the hearts of the band's New Year's Eve set at latent-heinzels.com/likes, the same way: "night/8" is a
 // place of the set, "night/0" the set as a whole, "night/8/1-defined" a short film there. What else happens there is counted at /count (counts.mjs).
 import { count } from "./counts.mjs";
@@ -10,6 +11,7 @@ const ORIGINS = new Set([ORIGIN, "https://hard-felt.heinzel.team"]);
 const KEYS_URL = `${ORIGIN}/shorts/keys.json`;
 const ARTICLE_KEYS_URL = `${ORIGIN}/stats-keys.json`;
 const KEY = /^[a-z0-9]+(-[a-z0-9]+)*\/[1-9]\d*$/;
+const ARTICLE = /^post\/[a-z0-9]+(-[a-z0-9]+)*$/;
 
 // The set's keys are the band site's: only its pages may count them, and only the ones it has published.
 const BAND = "https://latent-heinzels.com";
@@ -105,13 +107,14 @@ export default {
 		}
 
 		const key = pathname.startsWith("/likes/") ? pathname.slice("/likes/".length) : "";
-		if (!site.key.test(key) || (site === SHORTS && key.startsWith("night/"))) return reply(404, "Not found");
+		const article = site === SHORTS && ARTICLE.test(key);
+		if (!article && (!site.key.test(key) || (site === SHORTS && /^(night|post)\//.test(key)))) return reply(404, "Not found");
 		if (request.method !== "POST") return reply(405, "Method not allowed", "no-store", { Allow: "POST" });
 		if (!site.origins.has(request.headers.get("Origin"))) return reply(403, "Forbidden");
 		if (await limited(request, env, key)) return reply(429, "Too many requests", "no-store", { "Retry-After": "60" });
 		const vote = await shortBody(request);
 		if (vote !== "on" && vote !== "off") return reply(400, 'Body must be "on" or "off"');
-		if (!(await listed(site.keys)).includes(key)) return reply(404, "Not found");
+		if (!(await listed(article ? ARTICLE_KEYS_URL : site.keys)).includes(key)) return reply(404, "Not found");
 
 		const statement =
 			vote === "on"
