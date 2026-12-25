@@ -159,7 +159,10 @@
 
   document.addEventListener("hardfelt:friend", function (ev) {
     var d = ev.detail || {};
-    if (d.what === "heart" && d.on !== false) once("friend_heart"); // taken back is no event; /likes counts it down
+    if (d.what === "heart") {
+      note(key, d.on === false ? "unlike" : "like"); // every press, as for a Short; the step only once in a visit
+      if (d.on !== false) once("friend_heart");
+    }
     if (d.what !== "open") return;
     once("friend_open");
     once("friend_open_" + d.at + "_" + d.how);

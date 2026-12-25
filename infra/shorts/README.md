@@ -63,7 +63,7 @@ signal, x, linkedin, facebook, bluesky, mastodon, threads, reddit, hackernews, w
 ### From reader to friend
 
 "Become a friend" (`friend.js`) is counted by `stats.js`, each thing once in a visit of a page, for the article or the page:
-`friend_heart` (the article was given a heart), `friend_open` (and `friend_open_<foot|end>_<hover|press|heart>`), `friend_press` (any way), `friend_<newsletter|instagram|youtube|share>_<foot|end>`.
+`friend_heart` (the article was given a heart; each press is `like` or `unlike` beside it, as for a Short), `friend_open` (and `friend_open_<foot|end>_<hover|press|heart>`), `friend_press` (any way), `friend_<newsletter|instagram|youtube|share>_<foot|end>`.
 Markup: `data-friend="<way>"` with `data-friend-at="foot|end"`; opening is the event `hardfelt:friend`
 (`{what:"open", at, how}`), a heart the same event (`{what:"heart", on}`; the button has no `data-friend`, for a heart is no way to stay). A press is not yet a subscriber or a follower: that happens at Substack, Instagram and YouTube.
 
