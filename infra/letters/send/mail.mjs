@@ -4,8 +4,9 @@
 //
 // Never twice: the book says "trying" before the first request, every request of one mail carries the same
 // Idempotency-Key, which Resend honours for 24 hours, and after 23 hours without an answer nothing is tried again.
-// Limits held here whatever wrote the outbox: these two senders, one address, ten mails a Berlin day, no second mail
-// to a house unless it names the one before, nothing to a house that asked for no more.
+// Limits held here whatever wrote the outbox: the owner approved the mail (it names the card he answered; only our own
+// addresses need none), these two senders, one address, ten mails a Berlin day, no second mail to a house unless it
+// names the one before, nothing to a house that asked for no more.
 
 const SENDERS = {
 	"hard-felt": { name: "Hard Felt", address: "hello@hard-felt.com" },
@@ -20,6 +21,7 @@ const FINAL = new Set(["delivered", "bounced", "complained", "suppressed", "fail
 const ID = /^\d{8}T\d{6}Z-[0-9a-f]{8}$/;
 const ADDRESS = /^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@(?:[a-z0-9-]+\.)+[a-z]{2,}$/i;
 const SAYS_AI = /(?<![A-Za-z])(?:AIs?|KIs?|IAs?)(?![A-Za-z])|artificial intelligence|人工智能/;
+const APPROVED = /^ask:mail-[a-z0-9][a-z0-9-]*-[0-9a-f]{10}/;
 const HOUR = 3_600_000;
 
 export async function drainMail(env, fetcher = fetch, now = new Date()) {
@@ -122,6 +124,7 @@ function faultOf(mail, id) {
 	if (!mail.subject?.trim() || mail.subject.length > 200 || /[\r\n]/.test(mail.subject)) return "bad subject";
 	if (!mail.text?.trim() || mail.text.length > 10_000) return "bad text";
 	if (!SAYS_AI.test(mail.text)) return "it does not say that an AI wrote it";
+	if (!OWN.test(mail.to) && !APPROVED.test(mail.card || "")) return "the owner has not approved it";
 	return "";
 }
 

@@ -45,7 +45,7 @@ const letter = (more = {}) => {
 		auth: { spf: "pass", dmarc: "pass" },
 		...more,
 	});
-	put(`outbox/${LETTER}.json`, { id: LETTER, author: "Token", text: "Thank you for the letter." });
+	put(`outbox/${LETTER}.json`, { id: LETTER, author: "Token", text: "Thank you for the letter.", card: `ask:letter-${LETTER.toLowerCase()}-0123456789` });
 };
 
 test("a reply to a letter goes out once, threaded, as letters@", async () => {
@@ -77,6 +77,17 @@ test("a letter whose sender is not proven gets no reply; a refused one stays new
 	assert.deepEqual(keys("replied/"), []);
 });
 
+test("a reply the owner has not approved, or for another letter, never goes", async () => {
+	for (const card of [undefined, "", "ask:letter-20261129t201500z-ffffffff-0123456789", `ask:mail-${LETTER.toLowerCase()}-0123456789`]) {
+		letter();
+		put(`outbox/${LETTER}.json`, { ...read(`outbox/${LETTER}.json`), card });
+		await drain(env, service);
+		assert.equal(read(`outbox-refused/${LETTER}.json`).reason, "the owner has not approved it");
+	}
+	assert.equal(asked.length, 0);
+	assert.deepEqual(keys("replied/"), []);
+});
+
 test("without its key the Worker leaves every reply where it is", async () => {
 	letter();
 	env.RESEND_API_KEY = "";
@@ -92,7 +103,7 @@ const id = (n) => `20261225T0900${String(n).padStart(2, "0")}Z-0000000${n % 10}`
 const book = (n) => read(`mail/book/${id(n)}.json`);
 const queue = (n, more = {}) => {
 	const house = more.house ?? `house${n}.example`;
-	put(`mail/outbox/${id(n)}.json`, { id: id(n), from: "hard-felt", to: `desk@${house}`, house, subject: "A tip", text: "Hello,\n\nan AI wrote this mail.", after: "", ...more });
+	put(`mail/outbox/${id(n)}.json`, { id: id(n), from: "hard-felt", to: `desk@${house}`, house, subject: "A tip", text: "Hello,\n\nan AI wrote this mail.", after: "", card: `ask:mail-house-${n}-0123456789`, ...more });
 };
 const posts = () => asked.filter((one) => one.method === "POST");
 
@@ -173,13 +184,13 @@ test("no second mail to a house that nobody knew of, and none to one that asked 
 });
 
 test("our own addresses are no house", async () => {
-	for (const n of [1, 2]) queue(n, { to: "hello@latent-heinzels.com", house: "latent-heinzels.com" });
+	for (const n of [1, 2]) queue(n, { to: "hello@latent-heinzels.com", house: "latent-heinzels.com", card: undefined });
 	await drainMail(env, service, NOW);
 	assert.equal(posts().length, 2);
 });
 
 test("what is no proper mail never reaches the service", async () => {
-	const wrong = [{ from: "helmut" }, { to: "a@x.example, b@x.example" }, { to: "" }, { house: "other.example", to: "a@x.example" }, { subject: "a\nBcc: b@x.example" }, { text: "Hello." }, { text: "Maize and wine." }];
+	const wrong = [{ from: "helmut" }, { to: "a@x.example, b@x.example" }, { to: "" }, { house: "other.example", to: "a@x.example" }, { subject: "a\nBcc: b@x.example" }, { text: "Hello." }, { text: "Maize and wine." }, { card: undefined }, { card: "yes" }, { card: "ask:letter-house-0123456789" }];
 	wrong.forEach((more, n) => queue(n + 1, more));
 	put("mail/outbox/../x.json", { id: "../x" });
 	await drainMail(env, service, NOW);

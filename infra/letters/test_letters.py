@@ -78,6 +78,22 @@ def test_no_reader_address_or_name_and_stable() -> None:
         assert (again["written"], again["unchanged"]) == (0, 2)
 
 
+def test_a_letter_whose_answer_waits_for_a_yes_is_not_new() -> None:
+    """Else tomorrow's run would answer it a second time."""
+    states = {"inbox": {LETTER["id"], SECOND["id"]}, "replied": set(), "ignored": set(), "flagged": set()}
+    cards = [f"mail/cards/letter-{LETTER['id'].lower()}-0123456789abcdef0123.json"]
+    with (
+        mock.patch.object(letters, "ids_by_state", return_value=states),
+        mock.patch.object(letters, "list_keys", side_effect=lambda prefix: cards if prefix.startswith("mail/") else []),
+        mock.patch.object(letters, "get_json", side_effect=lambda key: {"id": key[-30:-5]}),
+        mock.patch.object(letters, "replies_state", return_value=(True, "")),
+    ):
+        assert [one["id"] for one in letters.cmd_list(argparse.Namespace())] == [SECOND["id"]]
+        status = letters.cmd_status(argparse.Namespace())
+    assert (status["new"], status["waiting_for_yes"]) == (1, 1)
+
+
 if __name__ == "__main__":
     test_no_reader_address_or_name_and_stable()
+    test_a_letter_whose_answer_waits_for_a_yes_is_not_new()
     sys.stdout.write("ok: the export holds no reader's address and no name\n")

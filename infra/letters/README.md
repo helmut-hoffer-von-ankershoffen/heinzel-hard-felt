@@ -12,7 +12,7 @@ account, the same one the zone's existing personal forwarding rule uses. It is k
 forward that fails is logged (`forward-failed`) and changes nothing else: the letter stays stored and the delivery
 succeeds. `letters.py export` copies every letter with its outcome into the private archive.
 
-Replies are **on** since 29 November 2026: the send Worker runs every 10 minutes and answers queued replies by
+Replies are **on** since 29 November 2026: the send Worker runs every 5 minutes and answers queued replies by
 mail. See [Replies](#replies).
 
 ## What exists
@@ -24,7 +24,7 @@ mail. See [Replies](#replies).
 | Email Worker | `hard-felt-letters` | `receive/`. Has only an `email` handler: no `fetch`, no route, workers.dev and preview URLs off. Logs and traces on. Secret `FORWARD_TO`: the owner's mailbox, for the copy of each stored letter |
 | R2 bucket | `hard-felt-letters` | Private: no r2.dev URL, no custom domain. Location hint Western Europe |
 | Forwarded copy | the owner's mailbox | A verified Email Routing destination address. Gets a copy of every stored letter, with the header `X-Hard-Felt-Letter: <id>` |
-| Send Worker | `hard-felt-letters-send` | `send/`. Deployed with its secret, runs every 10 minutes (a cron trigger; the account's workers.dev subdomain exists only because timers need one; no HTTP endpoint). Sends through Resend's HTTP API with the secret `RESEND_API_KEY`; from `FROM_ADDRESS`, a plain var, `Hard Felt <letters@hard-felt.com>` |
+| Send Worker | `hard-felt-letters-send` | `send/`. Deployed with its secret, runs every 5 minutes (a cron trigger; the account's workers.dev subdomain exists only because timers need one; no HTTP endpoint). Sends through Resend's HTTP API with the secret `RESEND_API_KEY`; from `FROM_ADDRESS`, a plain var, `Hard Felt <letters@hard-felt.com>` |
 | Resend | domain `hard-felt.com` | Verified (`resend._domainkey`, `send`, `rsend`); the key may send for every domain of the account |
 | Private archive | the private media repository | `letters.py export` writes every letter and its outcome there; never into this public repository |
 
@@ -74,7 +74,6 @@ Needs the signed-in `cf` CLI (`cf auth whoami`). The script uses only the Python
 ```sh
 python3 infra/letters/letters.py list                          # new letters, oldest first, full text
 python3 infra/letters/letters.py show <id>                     # one letter and its state
-python3 infra/letters/letters.py reply <id> reply.txt --author Token --read <sha256>   # queue a reply (when replies are on)
 python3 infra/letters/letters.py ignore <id> spam              # no answer, with a reason
 python3 infra/letters/letters.py flag <id> legal threat        # for the owner, not answered
 python3 infra/letters/letters.py flagged                       # what waits for the owner
@@ -82,12 +81,13 @@ python3 infra/letters/letters.py status                        # counts, and whe
 python3 infra/letters/letters.py export --out DIR              # every letter and its outcome, for the private archive
 ```
 
-From 25 December 2026 `reply` refuses a text without `--read`, the SHA-256 of the words that were checked for names that
-must not go out. The check is the team's own command, which then calls this script; nobody types the number.
+**The owner's yes.** Since 25 December 2026 every reply waits until the owner has approved exactly its words. The team's own
+command checks the text, keeps it as a card under `mail/cards/`, and queues it only after his yes; this script has no `reply` any more. A letter
+whose answer waits is not in `list` (it would be answered twice); `status` counts it as `waiting_for_yes`. The send Worker refuses a
+reply that does not name the card he approved.
 
 Replies are on when the send Worker `hard-felt-letters-send` is deployed **and** has the secret `RESEND_API_KEY`;
-both hold since 29 November 2026. Should either go, `status` shows `replies_enabled: false` with the reason, and
-`reply` exits 1, writes nothing, and the letter stays new.
+both hold since 29 November 2026. Should either go, `status` shows `replies_enabled: false` with the reason.
 
 `export --out DIR` writes every letter in the bucket, whatever its state (new, replied, ignored, flagged), to
 `DIR/<yyyy>/<mm>/<id>.json`: `{"letter": <the stored letter>, "outcome": {"state", "reason", "author", "reply",
@@ -146,10 +146,11 @@ Letters may be quoted on the blog without the sender's name unless they say othe
 
 Since 25 December 2026 the send Worker also sends the team's single mails as `Hard Felt <hello@hard-felt.com>` or
 `Latent Heinzels <hello@latent-heinzels.com>`, with `Reply-To` the same address (`send/mail.mjs`). The letters come
-first on each tick, and nothing that goes wrong with a mail keeps a reply back. A mail is checked and queued by the
-team's own command, never by hand. Answers reach the owner's mailbox: both addresses are forwarded.
+first on each tick, and nothing that goes wrong with a mail keeps a reply back. A mail is checked by the team's own
+command and queued only after the owner approved exactly its address, subject and text. Answers reach the owner's mailbox: both addresses are forwarded.
 
 ```
+mail/cards/<name>.json     a mail or a reply to a letter that waits for the owner's yes
 mail/outbox/<id>.json      a mail that waits, removed when its outcome is known
 mail/book/<id>.json        the mail and what became of it: trying, sent, refused (it did not go) or unknown
 mail/days/<day>/<id>       one empty object per mail, for the limit of ten a day (Berlin's day)
@@ -159,7 +160,8 @@ mail/answered/<id>.json    the house wrote back
 mail/watch/<id>.json       accepted by Resend; it is asked for up to two days whether the mail was delivered or bounced
 ```
 
-The Worker holds these limits, whatever wrote the outbox: the two senders; exactly one address; a text that says an AI
+The Worker holds these limits, whatever wrote the outbox: the owner's yes (the mail names the card he approved; only mail to our own
+two addresses needs none); the two senders; exactly one address; a text that says an AI
 wrote it; ten mails a day; no second mail to a house unless it names the one before; none to a house on the stop list.
 Never twice: the book says `trying` before the first request, every request of one mail carries the `Idempotency-Key`
 `hello-mail-<id>` (Resend honours it for 24 hours), and after 23 hours without a clear answer the mail is `unknown` and

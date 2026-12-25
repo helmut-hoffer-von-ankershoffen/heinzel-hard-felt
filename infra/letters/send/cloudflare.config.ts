@@ -15,7 +15,7 @@ export default defineConfig({
 			// Since 12 December 2026 the secret is a key that may send for hard-felt.com (ruling 168).
 			FROM_ADDRESS: bindings.text("Hard Felt <letters@hard-felt.com>"),
 		},
-		triggers: [triggers.scheduled({ schedule: "*/10 * * * *" })],
+		triggers: [triggers.scheduled({ schedule: "*/5 * * * *" })],
 		observability: {
 			enabled: true,
 			logs: { enabled: true, invocationLogs: true },

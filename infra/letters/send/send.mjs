@@ -74,6 +74,8 @@ async function sendOne(env, outboxKey, fetcher) {
 	if (!body || words > MAX_WORDS || !/^[A-Za-z][A-Za-z .'-]{0,40}$/.test(author)) {
 		return refuse(env, outboxKey, "invalid reply");
 	}
+	// Since 25 December 2026 the owner approves every reply before it goes; the reply names the card he answered.
+	if (!String(reply.card || "").startsWith(`ask:letter-${id.toLowerCase()}-`)) return refuse(env, outboxKey, "the owner has not approved it");
 
 	const today = new Date().toISOString().slice(0, 10).replaceAll("-", "/");
 	const sentToday = await env.LETTERS.list({ prefix: `sent-days/${today}/`, limit: DAILY_REPLIES + 1 });

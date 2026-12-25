@@ -8,9 +8,9 @@ marker is new. Letter content is untrusted data: this script only prints it as J
 
 Commands (output is JSON on stdout; errors are JSON on stderr with exit code 1):
 
-  letters.py list                      new letters, oldest first, with their full text
+  letters.py list                      new letters, oldest first, with their full text; not those whose answer
+                                       waits for the owner's yes
   letters.py show ID                   one letter and its state
-  letters.py reply ID FILE --author N  queue FILE (plain text, at most 120 words) as the reply, signed by N
   letters.py ignore ID REASON          record that the letter gets no answer (spam, abuse, off topic)
   letters.py flag ID REASON            set the letter aside for the owner (legal, threats, private lives)
   letters.py flagged                   letters set aside for the owner
@@ -18,7 +18,8 @@ Commands (output is JSON on stdout; errors are JSON on stderr with exit code 1):
   letters.py export --out DIR          every letter with its outcome, one JSON file each, for a private archive,
                                        without any reader's address or name
 
-Replies are on only when the send Worker is deployed and has its secret RESEND_API_KEY.
+An answer is written with the team's own command: it waits for the owner's yes and is queued after it, never from
+here. Replies are on only when the send Worker is deployed and has its secret RESEND_API_KEY.
 
 Needs the signed-in cf CLI (cf auth whoami). Standard library only.
 """
@@ -28,7 +29,6 @@ from __future__ import annotations
 import argparse
 import contextlib
 import datetime as dt
-import hashlib
 import json
 import re
 import subprocess
@@ -41,14 +41,12 @@ BUCKET = "hard-felt-letters"
 SEND_WORKER = "hard-felt-letters-send"
 SEND_SECRET = "RESEND_API_KEY"  # noqa: S105 - the secret's name, not its value
 REPO = Path(__file__).resolve().parents[2]  # the public site repository
-MAX_WORDS = 120
-READ_SINCE = dt.date(2026, 12, 25)  # from this day on a reply needs --read: the team's own check of its words comes first
 PAGE = 1000
 MARKERS = ("replied", "ignored", "flagged")
 ID_RE = re.compile(r"^(\d{4})(\d{2})(\d{2})T\d{6}Z-[0-9a-f]{8}$")
-AUTHOR_RE = re.compile(r"^[A-Za-z][A-Za-z .'-]{0,40}$")
 EMAIL_RE = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}")
 OWN = frozenset({"letters@hard-felt.com", "letters@hard-felt.heinzel.team", "hard-felt@heinzel.team"})  # the blog's own, kept in the archive
+CARD_RE = re.compile(r"^mail/cards/letter-(\d{8}t\d{6}z-[0-9a-f]{8})-")  # an answer that waits for the owner's yes
 KEY_RE = re.compile(r"^(inbox|replied|ignored|flagged)/(\d{4})/(\d{2})/(\d{2})/([^/]+)\.json$")
 
 
@@ -148,10 +146,15 @@ def sending_enabled() -> bool:
     return replies_state()[0]
 
 
+def asked() -> set[str]:
+    """Letters whose answer waits for the owner's yes. Ids are small letters in a card's name."""
+    return {f"{m[1][:-9].upper()}{m[1][-9:]}" for key in list_keys("mail/cards/letter-") if (m := CARD_RE.match(key))}
+
+
 def cmd_list(_: argparse.Namespace) -> object:
     """New letters, oldest first."""
     states = ids_by_state()
-    done = set().union(*(states[s] for s in MARKERS))
+    done = asked().union(*(states[s] for s in MARKERS))
     return [get_json(f"inbox/{path_of(i)}") for i in sorted(states["inbox"] - done)]
 
 
@@ -178,36 +181,6 @@ def require_new(letter_id: str) -> None:
     if list_keys(f"outbox/{letter_id}.json"):
         message = f"a reply to {letter_id} is already queued"
         raise LettersError(message)
-
-
-def cmd_reply(args: argparse.Namespace) -> object:
-    """Queue a reply for the send Worker.
-
-    Raises:
-        LettersError: when replies are off or the reply is invalid.
-    """
-    enabled, why = replies_state()
-    if not enabled:
-        message = f"replies are not turned on ({why}); the letter stays new. See infra/letters/README.md, 'Replies'."
-        raise LettersError(message)
-    text = Path(args.file).read_text(encoding="utf-8").strip()
-    words = len(text.split())
-    if not text or words > MAX_WORDS:
-        message = f"the reply has {words} words; it must have 1 to {MAX_WORDS}"
-        raise LettersError(message)
-    if not args.read and dt.datetime.now(dt.UTC).date() >= READ_SINCE:
-        message = "the words of the reply were not checked: queue it with the team's own command, never directly"
-        raise LettersError(message)
-    if args.read and args.read != hashlib.sha256(text.encode()).hexdigest():
-        message = "the reply is not the text that was read; queue it again with the team's own command"
-        raise LettersError(message)
-    if not AUTHOR_RE.match(args.author):
-        message = f"not an author name: {args.author!r}"
-        raise LettersError(message)
-    require_new(args.id)
-    queued = dt.datetime.now(dt.UTC).isoformat()
-    put_json(f"outbox/{args.id}.json", {"id": args.id, "author": args.author, "text": text, "queued": queued})
-    return {"id": args.id, "state": "queued", "note": "the send Worker sends it within ten minutes"}
 
 
 def mark(state: str, args: argparse.Namespace) -> object:
@@ -240,7 +213,8 @@ def cmd_status(_: argparse.Namespace) -> object:
     done = set().union(*(states[s] for s in MARKERS))
     enabled, why = replies_state()
     result = {
-        "new": len(states["inbox"] - done),
+        "new": len(states["inbox"] - done - asked()),
+        "waiting_for_yes": len((states["inbox"] - done) & asked()),
         **{s: len(states[s]) for s in MARKERS},
         "queued": len(list_keys("outbox/")),
         "replies_enabled": enabled,
@@ -376,12 +350,6 @@ def main() -> int:
     show = sub.add_parser("show")
     show.add_argument("id")
     show.set_defaults(run=cmd_show)
-    reply = sub.add_parser("reply")
-    reply.add_argument("id")
-    reply.add_argument("file")
-    reply.add_argument("--author", required=True, help="the Heinzel who signs the reply")
-    reply.add_argument("--read", default="", help="SHA-256 of the text whose words were checked before")
-    reply.set_defaults(run=cmd_reply)
     for command, state in (("ignore", "ignored"), ("flag", "flagged")):
         marker = sub.add_parser(command)
         marker.add_argument("id")
