@@ -2134,6 +2134,8 @@ html:has(.short-more[open]) .stream-head { visibility: hidden; }
   .tl-scrub { top: calc(var(--topbar-h) + var(--nav-h)); }
   .article-grid .facts { top: calc(var(--topbar-h) + var(--nav-h) + 16px); }
 }
+@media (min-width: 600px) and (max-width: 699px) and (min-height: 521px) { .sitenav a.nav-home:first-child { margin: 0 -9px; } } /* the H alone: the same gap as between the words */
+@media (min-width: 700px) and (max-width: 779px) { :lang(fr) .sitenav a.nav-home span { display: none; } } /* the longest words: there the H stands alone, too */
 
 .shop-drawer { box-sizing: border-box; width: min(100%, 26rem); max-width: 100%; max-height: 90vh; margin: auto auto 0; padding: 20px 20px calc(20px + env(safe-area-inset-bottom)); border: 1px solid var(--rule); border-radius: 16px 16px 0 0; background: var(--paper); color: var(--ink); }
 @media (min-width: 700px) { .shop-drawer { margin: 0 0 0 auto; height: 100%; max-height: 100%; border-radius: 0; } }

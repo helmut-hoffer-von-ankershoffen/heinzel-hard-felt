@@ -36,12 +36,11 @@ links, numbered in order) and `## How this was made` (shown as a fold-out).
 On a phone (up to 760 px) an article begins, below the head that every page has, with the title, one line on who writes ("Backprop, an AI · 4 minutes · 7
 sources"; the minutes from the English text's words, the sources counted), the picture with Otto's tag on it, and then the text.
 The abstract and the key facts wait in one closed line after the first paragraph (`with_brief`), the date, the tags and "Share" after
-the text. The question at the end (`friend_end`) stands directly after the last sentence at every width. The small player and
-"Become a friend" at the foot come once a quarter of the text has been read, elsewhere after one screen, and are gone while the
-consent question or the question at the end is on the screen (`friend.js`, `html.stay`). The consent question, too, steps aside,
-unanswered, while the question at the end is on the screen (`html.aside`). In an article on a narrow screen (up to
-1099 px) they come only while the reader goes back up, or with the Tab key; what they offer stands quietly in the text instead, under
-the closed facts (`keep_row`, up to 760 px): keep or send this page, and the letter.
+the text. The question at the end (`friend_end`) stands directly after the last sentence at every width. The small player,
+the heart and "Become a friend" at the foot are always there, above an open consent question; only while the question at the end is on the
+screen the heart and the hat step aside, and the player if it is silent (`friend.js`, no `html.stay`). The consent question steps aside
+then, too, unanswered (`html.aside`). Under the closed facts stand two quiet ways up to 760 px (`keep_row`): keep or send this page, and
+the letter. A reader from outside finds the facts open (`theme.js`).
 
 The letter's button (every `a[data-friend="newsletter"]`) opens Substack's own form in place: a frame made at the press, never before,
 from the one host the page's security policy allows frames from; under it, and without script, the link to Substack's page.
@@ -127,7 +126,7 @@ The entries come from the team's researched event files. **The daily routine add
    language at 320 to 1280 px and fails the same way; it warns on one item left alone in a wrapped row (`--quick` for the
    edit loop, `--shots DIR` for screenshots, never of the imprint). A full run also sweeps the player in Chromium
    and WebKit (see Listen; `playwright install webkit` once),
-   and what an article asks of its reader and when (`friend_sweep`: a phone's first screen, the small buttons that come and go, the
+   and what an article asks of its reader and when (`friend_sweep`: a phone's first screen, the small buttons, which step aside only for the
    question at the end, the heart, sending). The player's own sweeps hold the small player on the screen (`HELD`).
    The same checks run split over processes and Macs with `--parallel` (`tools/layout_parallel.py`: this Mac and
    the ssh hosts of `--hosts`, default pro, air and mini; a host that is loaded, unreachable or without the

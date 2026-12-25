@@ -299,9 +299,9 @@ def usage_fixture(lang: str) -> tuple[str, int]:
 ORDER = (".post-body", ".endmatter .terms", ".endmatter .previously", ".endmatter .timeline", ".endmatter .sources", ".post > .box", ".post > .meter-box")
 
 
-# The small player and "Become a friend" are not there in a page's first screen, while the consent question is open or while
-# the question at the end is on the screen (friend.js, html.stay). That rule is friend_sweep's. The sweeps of the player test
-# what the player does once it is there, so they hold it there.
+# The small buttons at the foot, the player among them, are always there (the owner, 25 December 2026), but while the question at the end
+# is on the screen a silent player steps aside with them (friend.js, html.stay). That rule is friend_sweep's. The sweeps of the player
+# test what it does wherever they have scrolled to, so they hold it there.
 HELD = """(() => {
   const hold = () => { const root = document.documentElement; if (root && !root.classList.contains("stay")) root.classList.add("stay"); };
   const start = () => { hold(); new MutationObserver(hold).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] }); };
@@ -1657,7 +1657,7 @@ def front_sweep(pw: Playwright, base: str, langs: tuple[str, ...] = LANGS) -> in
 # language links and the theme switch, has touch-sized targets, does not wrap and never meets what is fixed to the foot.
 BAR = """(mobile) => {
   const out = [];
-  const bar = document.querySelector(innerWidth < 600 ? '.sitebar' : mobile ? '.topbar-tools' : '.topbar'); // a phone's stuck line is the navigation
+  const bar = document.querySelector(innerWidth < 600 || innerHeight > 520 ? '.sitebar' : mobile ? '.topbar-tools' : '.topbar'); // the one line that stays is the navigation, at every width
   const tools = document.querySelector('.topbar-tools');
   const langs = [...document.querySelectorAll('.topbar-tools .langs a')];
   const toggle = document.querySelector('.topbar-tools .theme-switch');
@@ -1672,9 +1672,10 @@ BAR = """(mobile) => {
   if (document.documentElement.scrollHeight > innerHeight + 400) {
     if (short ? top >= 0 : top !== 0) out.push((short ? 'short window: the bar should scroll away, top ' : 'the bar left the top: ') + top);
   }
-  if (innerWidth >= 600 && !short && document.documentElement.scrollHeight > innerHeight + 400) { // the sections stay too
-    const nav = document.querySelector('.sitebar').getBoundingClientRect();
-    if (Math.abs(nav.top - bar.getBoundingClientRect().bottom) > 1.5) out.push('the sections do not stay under the top bar: ' + Math.round(nav.top));
+  if (innerWidth >= 600 && !short && document.documentElement.scrollHeight > innerHeight + 400) { // the sections have pushed the top strip out
+    const strip = document.querySelector('.topbar').getBoundingClientRect(), mark = document.querySelector('.nav-home .nav-mark');
+    if (strip.bottom > 1) out.push('two lines stay: the top strip ends at ' + Math.round(strip.bottom));
+    if (!mark || !mark.offsetWidth) out.push('the line that stays has no H');
   }
   if (innerWidth < 600 && innerHeight > 520 && bar.getBoundingClientRect().height < 43.5) out.push('the stuck navigation is under 44px: ' + bar.getBoundingClientRect().height);
   const room = {de: 375, fr: 420}[document.documentElement.lang] || 360;
@@ -1719,9 +1720,7 @@ FRIEND = """(phone) => {
   const out = [];
   const seen = e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width > 0 && r.height > 0 && c.visibility !== "hidden" && c.opacity !== "0"; };
   const at = sel => [...document.querySelectorAll(sel)].filter(seen);
-  const small = at(".dock, .friend, .heart-foot").length;
   const article = document.querySelector("article.post");
-  if (small) out.push("the small buttons stand in the first screen: " + small);
   if (!article) return out;
   const body = article.querySelector(".post-body"), end = article.querySelector(".friend-end");
   if (!end || body.nextElementSibling !== end) out.push("the question does not stand directly after the text");
@@ -1732,13 +1731,13 @@ FRIEND = """(phone) => {
   if (keep.map(e => e.dataset.friend + seen(e)).join() !== (phone ? "sharetrue,newslettertrue" : "sharefalse,newsletterfalse")) out.push("the two quiet ways under the facts");
   if (phone && keep.some(e => e.offsetHeight < 44 || e.scrollWidth > e.clientWidth + 1)) out.push("a quiet way under the facts is too small or cut off");
   if (document.querySelector("iframe")) out.push("a frame before anybody pressed");
-  const listen = at(".otto-tag, .es-button, .dock").filter(e => e.getBoundingClientRect().top < innerHeight).length;
-  if (phone && listen > 1) out.push("more than one way to listen in the first screen: " + listen);
+  const listen = at(".otto-tag, .es-button").filter(e => e.getBoundingClientRect().top < innerHeight).length;
+  if (phone && listen > 1) out.push("more than one way to listen in the first screen, beside the player at the foot: " + listen);
   if (phone) {
     if (at(".post-who").length !== 1 || !/\\d/.test(at(".post-who")[0].textContent)) out.push("no line on who writes, how long and from how many sources");
     if (at(".byline, .affiliation, .article-grid > .standfirst, .article-grid > .facts, .post-head .post-more").length) out.push("something stands between the title and the text that belongs after it");
     const brief = article.querySelector(".brief");
-    if (!brief || !seen(brief) || brief.open) out.push("abstract and key facts are not in one closed line in the text");
+    if (!brief || !seen(brief) || !brief.open) out.push("abstract and key facts do not stand open in the text for a reader from outside");
     if (innerWidth >= 390 && body.getBoundingClientRect().top + 30 > innerHeight) out.push("the text does not begin in the first screen: " + Math.round(body.getBoundingClientRect().top));
     const date = at(".post-meta time")[0];
     if (!date || date.getBoundingClientRect().top < body.getBoundingClientRect().bottom) out.push("the date does not stand after the text");
@@ -1777,7 +1776,7 @@ def friend_row(page: Page, want: int) -> list:
 
 
 def friend_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:  # noqa: C901, PLR0915
-    """An article's first screen on a phone, when the small buttons come and go, and the question at the end: its place, its ways, the
+    """An article's first screen on a phone, the small buttons that step aside only for it, and the question at the end: its place, its ways, the
     heart, the letter's form where the page has one (a stand-in: nothing is asked of Substack) and copying where nothing can be shared."""
     strings = json.loads((ROOT / "i18n.json").read_text(encoding="utf-8"))
     problems: list[str] = []
@@ -1821,17 +1820,19 @@ def friend_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:  # n
                     page.wait_for_timeout(500)
                     if not page.locator(".consent").is_visible():
                         problems.append(f"{where}: the consent question does not come back")
-                page.evaluate(reader)
-                page.wait_for_timeout(350)
-                if row := friend_row(page, 0):
-                    problems.append(f"{where}: the small buttons stand while the consent question is open: {row}")
-                page.locator(".consent-decline").click()
-                page.evaluate("window.scrollBy(0, -240)")  # a reader who goes back up a little: there they are under every rule
-                page.wait_for_timeout(450)
                 want = 1 + (path != "/") + phone
-                row = friend_row(page, want)
-                if len(row) != want or any(a[2] > b[1] + 0.5 for a, b in itertools.pairwise(row)) or (row and (row[0][1] < 0 or row[-1][2] > width)):
-                    problems.append(f"{where}: the small buttons after a quarter of the text: {want} beside each other, not {row}")
+                for when in ("first screen, asking", "reading, asking", "reading"):  # always there, going down and with the question open
+                    if when == "reading":
+                        page.locator(".consent-decline").click()
+                    if when != "first screen, asking":
+                        page.evaluate(reader)
+                    else:
+                        page.evaluate("window.scrollTo(0, 0)")
+                    row = friend_row(page, want)
+                    if len(row) != want or any(a[2] > b[1] + 0.5 for a, b in itertools.pairwise(row)) or (row and (row[0][1] < 0 or row[-1][2] > width)):
+                        problems.append(f"{where}, {when}: the small buttons: {want} beside each other, not {row}")
+                    if page.evaluate("(() => { const c = document.querySelector('.consent'); if (c.hidden) return false; const t = c.getBoundingClientRect().top; return [...document.querySelectorAll('.dock, .heart-foot, .friend > summary')].some(e => e.offsetWidth && e.getBoundingClientRect().bottom > t + 1); })()"):
+                        problems.append(f"{where}, {when}: a small button lies on the consent question")
                 if path == "/":
                     ctx.close()
                     continue
@@ -1947,7 +1948,7 @@ def bar_sweep(
                     page.goto(base + url, wait_until="load")
                     # past the masthead, however tall its text runs in this language (French at 375 px is taller than 700)
                     page.evaluate(
-                        "(() => { const s = document.querySelector(innerWidth < 600 ? '.sitebar' : '.topbar');"
+                        "(() => { const s = document.querySelector('.sitebar');"
                         " const past = s ? s.getBoundingClientRect().top + scrollY + 100 : 0;"
                         " window.scrollTo(0, Math.min(Math.max(700, past), document.documentElement.scrollHeight)); })()"
                     )
@@ -1955,12 +1956,12 @@ def bar_sweep(
                     for problem in page.evaluate(BAR, width < 700 or height < 600 and width < 700):
                         errors += 1
                         sys.stdout.write(f"{url} {width}x{height} {theme}: top bar: {problem}\n")
-                    if width < 600 and height > 520:  # on a phone the tools stay at the top over the masthead, the navigation takes over below it
+                    if height > 520:  # the tools stay at the top over the masthead, the navigation takes over below it
                         page.evaluate("window.scrollTo(0, 0)")
-                        page.evaluate("window.scrollTo(0, 80)")
+                        page.evaluate("window.scrollTo(0, innerWidth < 600 ? 80 : 40)")
                         page.wait_for_timeout(30)
                         seen = page.evaluate("() => { const t = document.querySelector('.topbar-tools').getBoundingClientRect(), n = document.querySelector('.sitebar').getBoundingClientRect(); return [Math.round(t.top), Math.round(n.top), innerHeight]; }")
-                        bare = page.evaluate("!!document.querySelector('.masthead-shop')")  # no masthead to stay over: the navigation takes over at once
+                        bare = page.evaluate("innerWidth < 600 && !!document.querySelector('.masthead-shop')")  # no masthead to stay over: the navigation takes over at once
                         if page.evaluate("document.documentElement.scrollHeight") > height + 400 and (seen[1] != 0 if bare else (seen[0] != 0 or seen[1] <= 0)):
                             errors += 1
                             sys.stdout.write(f"{url} {width}x{height} {theme}: at the top of the page the language and theme tools are not what stays (tools {seen[0]}, navigation {seen[1]})\n")
@@ -2042,11 +2043,11 @@ DECLUTTER_PROBE = r"""
     const q = slot.querySelector(".otto-tag").getBoundingClientRect();
     if (q.right > innerWidth + 0.5 || q.left < -0.5) out.push("the tag runs off the screen");
   }
-  // The player's state on a fresh load: it is ready and idle, but no bar stands in the first screen; nothing is open.
+  // The player's state on a fresh load: the bar offers on a phone and is not there on a wide screen; nothing is open.
   const dock = document.querySelector(".dock");
   const bar = dock && visible(dock);
-  if (phone && !(dock && !dock.hidden && dock.dataset.state === "idle")) out.push("a phone's fresh load has no player that is ready and idle");
-  if (bar) out.push("a bar stands in the first screen of a fresh load");
+  if (phone && !(bar && dock.dataset.state === "idle")) out.push("a phone's fresh load has no idle bar");
+  if (!phone && bar) out.push("a wide screen's fresh load shows a bar");
   if (document.querySelector("dialog.sheet[open]")) out.push("the player is open on a fresh load");
   return out;
 }
@@ -2475,7 +2476,9 @@ def nav_line_sweep(pw: Playwright, base: str, langs: tuple[str, ...] = LANGS) ->
             page.goto(f"{base}{lang}/about/", wait_until="load")
             r = page.evaluate("""() => { const nav = document.querySelector('.sitenav');
               const as = [...nav.querySelectorAll('a')].filter((a) => a.offsetParent);
-              const boxes = as.map((a) => (a.querySelector('.nav-mark') && a.querySelector('.nav-mark').offsetWidth ? a.querySelector('.nav-mark') : a).getBoundingClientRect());
+              /* the H alone, where its word does not stand beside it */
+              const alone = (a) => a.querySelector('.nav-mark') && a.querySelector('.nav-mark').offsetWidth && !a.querySelector('span').offsetWidth;
+              const boxes = as.map((a) => (alone(a) ? a.querySelector('.nav-mark') : a).getBoundingClientRect());
               const mid = boxes.map((b) => (b.top + b.bottom) / 2);
               const gaps = boxes.slice(1).map((b, i) => b.left - boxes[i].right);
               /* the underline is the link's box: it must be as wide as the words in it */
