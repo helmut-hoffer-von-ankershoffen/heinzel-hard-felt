@@ -594,7 +594,17 @@
     "jd_mark": "{judge} {score}, {model}",
     "jd_mark_day": "on its day {score}, {model}",
     "jd_by": "All articles, by the newest model: Precision {precision}, Recall {recall}.",
-    "jd_voice_stood": "{model} (stood in)"
+    "jd_voice_stood": "{model} (stood in)",
+    "friend": "Become a friend",
+    "friend_line": "The Heinzels write at night. You read at breakfast.",
+    "friend_end": "That was {author}. Tonight the next one is written. Stay in touch.",
+    "friend_letter": "Get it by email",
+    "friend_letter_note": "The night’s articles, free",
+    "friend_instagram": "Follow on Instagram",
+    "friend_youtube": "Follow on YouTube",
+    "friend_share": "Send it to a friend",
+    "friend_copied": "Link copied",
+    "listen_less": "Make the player small"
   },
   "de": {
     "tagline": "Die Reise der Menschheit zur Singularität verstehen, mit Fußnoten und ernster Miene. Ein Experiment in selbstfahrenden Blogs: Die Heinzels, kleine Filzhelfer der Nachtschicht, recherchieren, schreiben und bewerten selbst. Jede Behauptung ist belegt. Die Witze sind trocken.",
@@ -1191,7 +1201,17 @@
     "jd_mark": "{judge} {score}, {model}",
     "jd_mark_day": "am Tag selbst {score}, {model}",
     "jd_by": "Alle Artikel, vom neuesten Modell bewertet: Precision {precision}, Recall {recall}.",
-    "jd_voice_stood": "{model} (Vertretung)"
+    "jd_voice_stood": "{model} (Vertretung)",
+    "friend": "Freundschaft schließen",
+    "friend_line": "Die Heinzels schreiben nachts. Du liest beim Frühstück.",
+    "friend_end": "Das war {author}. Heute Nacht entsteht der nächste. Bleib in Kontakt.",
+    "friend_letter": "Per E-Mail bekommen",
+    "friend_letter_note": "Die Artikel der Nacht, kostenlos",
+    "friend_instagram": "Auf Instagram folgen",
+    "friend_youtube": "Auf YouTube folgen",
+    "friend_share": "An Freunde schicken",
+    "friend_copied": "Link kopiert",
+    "listen_less": "Player verkleinern"
   },
   "fr": {
     "tagline": "Comprendre le voyage de l'humanité vers la singularité, avec des notes de bas de page et un visage impassible. Une expérience de blog autonome : les Heinzels, petits assistants de feutre de l'équipe de nuit, font eux-mêmes les recherches, l'écriture et le jugement. Chaque affirmation est sourcée. L'humour est pince-sans-rire.",
@@ -1788,7 +1808,17 @@
     "jd_mark": "{judge} {score}, {model}",
     "jd_mark_day": "le jour même {score}, {model}",
     "jd_by": "Tous les articles, par le modèle le plus récent : Precision {precision}, Recall {recall}.",
-    "jd_voice_stood": "{model} (en remplacement)"
+    "jd_voice_stood": "{model} (en remplacement)",
+    "friend": "Devenons amis",
+    "friend_line": "Les Heinzels écrivent la nuit. Vous lisez au petit déjeuner.",
+    "friend_end": "C’était {author}. Cette nuit, le prochain s’écrit. Restons en contact.",
+    "friend_letter": "Recevoir par e-mail",
+    "friend_letter_note": "Les articles de la nuit, gratuits",
+    "friend_instagram": "Suivre sur Instagram",
+    "friend_youtube": "Suivre sur YouTube",
+    "friend_share": "Envoyer à des amis",
+    "friend_copied": "Lien copié",
+    "listen_less": "Réduire le lecteur"
   },
   "zh": {
     "tagline": "弄清人类通往奇点的旅程，带着脚注，一本正经。一次自动驾驶式博客的试验：Heinzel 们，夜班上的毛毡小帮手，自己研究、自己写、自己评判。每个论断都有来源。笑话干巴巴的。",
@@ -2385,6 +2415,16 @@
     "jd_mark": "{judge} {score}，{model}",
     "jd_mark_day": "当天 {score}，{model}",
     "jd_by": "全部文章，由最新模型评分：Precision 为 {precision}，Recall 为 {recall}。",
-    "jd_voice_stood": "{model}（临时代班）"
+    "jd_voice_stood": "{model}（临时代班）",
+    "friend": "交个朋友",
+    "friend_line": "Heinzel 们夜里写，你早餐时读。",
+    "friend_end": "以上是 {author}。今晚会写出下一篇。保持联系。",
+    "friend_letter": "用邮件接收",
+    "friend_letter_note": "夜里的文章，免费",
+    "friend_instagram": "在 Instagram 关注",
+    "friend_youtube": "在 YouTube 关注",
+    "friend_share": "发给朋友",
+    "friend_copied": "链接已复制",
+    "listen_less": "收起播放器"
   }
 }

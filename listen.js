@@ -529,8 +529,33 @@
   var dk = {
     main: dock.querySelector(".dk-main"), title: dock.querySelector(".dk-txt b"),
     sub: dock.querySelector(".dk-txt span"), play: dock.querySelector(".dk-play"), open: dock.querySelector(".dk-open"),
-    line: dock.querySelector(".dk-cc"),
+    line: dock.querySelector(".dk-cc"), word: dock.querySelector(".dk-short i"), length: dock.querySelector(".dk-short span"), less: dock.querySelector(".dk-less"),
   };
+  // The bar is a small button until somebody wants to hear something (owner, 25 December 2026): a press plays and
+  // opens it, and its own arrow makes it small again, also while it plays.
+  var small = true;
+  function shrink(on) {
+    small = on;
+    root.classList.toggle("listen-small", on);
+    wide = 0;
+    render();
+  }
+  root.classList.add("listen-small");
+  audio.addEventListener("play", function () {
+    if (small) shrink(false);
+  });
+  dock.addEventListener("click", function (event) {
+    if (!small) return;
+    event.preventDefault();
+    event.stopPropagation();
+    shrink(false);
+    if (state === "paused") toggle();
+    dk.main.focus({ preventScroll: true });
+  }, true);
+  dk.less.addEventListener("click", function () {
+    shrink(true);
+    dk.main.focus({ preventScroll: true });
+  });
   var pl = {
     tag: sheet.querySelector(".pl-when"), part: sheet.querySelector(".pl-part b"), range: sheet.querySelector("input"),
     knots: sheet.querySelector(".knots"), cur: sheet.querySelector(".pl-cur"), rem: sheet.querySelector(".pl-rem"),
@@ -563,7 +588,7 @@
       shut = true; // collapsed by the reader (the end of an episode closes it with nothing in the player)
       keep(true);
     }
-    render();
+    shrink(true);
     // Browsers that do not focus a button on a tap have nowhere to return the focus to: give it to the bar.
     var at = document.activeElement;
     var back = window.getComputedStyle(dock).display !== "none" ? dk.main : null;
@@ -926,7 +951,7 @@
   function room() {
     var style = window.getComputedStyle(dock);
     var shown = !dock.hidden && style.display !== "none" && style.visibility !== "hidden";
-    set(root, "--dock-room", (shown ? dock.offsetHeight + (phone.matches ? 0 : 28) : 0) + "px");
+    set(root, "--dock-room", (shown ? dock.offsetHeight + (small ? 20 : phone.matches ? 0 : 28) : 0) + "px");
   }
   function resized() {
     wide = 0;
@@ -943,12 +968,15 @@
     attr(dock, "data-state", cur ? v.state : "idle");
     attr(dk.play, "data-state", cur ? v.state : "idle");
     set(dock, "--p", (cur ? v.p : 0).toFixed(2) + "%");
+    var going = cur && v.t > 1;
+    text(dk.word, cur && v.state === "playing" ? "" : (going ? T.resume : cur || shown !== newest ? T.part : T.today) + " · ");
+    text(dk.length, going || (cur && v.state === "playing") ? clock(v.t) : mins(it.seconds));
     if (cur) {
       text(dk.title, v.part || it.title);
       var line = v.state === "paused" ? T.resume + " · " + clock(v.t) : v.state === "playing"
         ? clock(v.t) + " · −" + clock(length(cur) - v.t) + (rate === 1 ? "" : " · " + rate + "×") : v.verb;
       text(dk.sub, line);
-      attr(dk.main, "aria-label", T.open);
+      attr(dk.main, "aria-label", small ? v.aria : T.open);
       attr(dk.play, "aria-label", v.aria);
       attr(dk.play, "aria-hidden", null);
       attr(dk.play, "tabindex", null);

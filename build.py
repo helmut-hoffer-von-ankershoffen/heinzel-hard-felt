@@ -791,6 +791,7 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
 <script src="/theme.js?v={file_version("theme.js")}"></script>
 <script src="/analytics.js?v={file_version("analytics.js")}" defer></script>
 <script src="/listen.js?v={file_version("listen.js")}" defer></script>
+<script src="/friend.js?v={file_version("friend.js")}" defer></script>
 <script src="/stats.js?v={file_version("stats.js")}" defer></script>
 </head>
 <body>
@@ -846,6 +847,7 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
     </div>
   </div>
 </footer>
+{friend_button(ctx, head.rest)}
 {listen_dock(ctx)}
 </body>
 </html>
@@ -2133,6 +2135,11 @@ ICON_SEND = (
 )
 
 
+ICON_FRIEND = (
+    '<svg class="ic-friend" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3S3.6 15.4 3.6 9.3A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.4 2.6c0 6.1-8.4 11-8.4 11z"/></svg>'
+)
+
+
 def share_control(ctx: Ctx, p: Post) -> str:
     """An article's share control (share.js): the system share sheet where the browser has one, else this menu of
     plain links, which also opens without script. Nothing is loaded from anyone. `data-share` names the target of a
@@ -2205,7 +2212,7 @@ def post_page(ctx: Ctx, p: Post, posts: list[Post]) -> str:
     {clip.place(p.slug, ctx.t, ctx.lang)}
   </div>{essay.bets(p.slug, ctx.t, ctx.lang)}{essay.series_line(p.slug, ctx.t, ctx.lang)}
   {frame_box(ctx, v, "k_remember", "frame remember")}
-  <div class="art-share-end">{share_control(ctx, p)}</div>
+  {friend_end(ctx, p, v.author)}
   {shop.article_block(sys.modules[__name__], ctx, p.slug)}
   {author_card(ctx, p)}
   {read_next(ctx, p, posts)}
@@ -2604,6 +2611,44 @@ def listen_index(ctx: Ctx) -> str:
     )
 
 
+def friend_ways(ctx: Ctx, at: str, campaign: str) -> str:
+    """The four ways to stay, `at` the foot of a page or the end of an article: the newsletter first and largest, then
+    Instagram and YouTube, then the page sent to a friend (friend.js; without script it is not there). `data-friend`
+    names the way of a press and `data-friend-at` the place, for counting."""
+    t = ctx.t
+    mark = f'data-friend-at="{at}"'
+    letter = f"{NEWSLETTER}?utm_source=hard-felt&utm_medium=friend&utm_campaign={campaign}&utm_content={at}"
+    return f"""<div class="fw">
+    <a class="fw-letter" data-friend="newsletter" {mark} href="{esc(letter)}" rel="noopener">{LOGO_NEWSLETTER}<span><b>{esc(t["friend_letter"])}</b><small>{esc(t["friend_letter_note"])}</small></span></a>
+    <a data-friend="instagram" {mark} href="{INSTAGRAM}" rel="noopener me">{LOGO_INSTAGRAM}<span><b>{esc(t["friend_instagram"])}</b></span></a>
+    <a data-friend="youtube" {mark} href="{YOUTUBE}" rel="noopener me">{LOGO_YOUTUBE}<span><b>{esc(t["friend_youtube"])}</b></span></a>
+    <button type="button" data-friend="share" {mark} data-copied="{esc(t["friend_copied"])}" hidden>{ICON_SEND}<span><b>{esc(t["friend_share"])}</b></span></button>
+  </div>"""
+
+
+def friend_button(ctx: Ctx, rest: str) -> str:
+    """The small button at the foot of every page (owner, 25 December 2026): "Become a friend" beside "Listen"."""
+    t = ctx.t
+    campaign = re.sub(r"[^a-z0-9]+", "-", rest.lower()).strip("-") or "front"
+    return f"""<details class="friend">
+  <summary>{ICON_FRIEND}<span>{esc(t["friend"])}</span></summary>
+  <div class="friend-in">
+  <p>{esc(t["friend_line"])}</p>
+  {friend_ways(ctx, "foot", campaign)}
+  </div>
+</details>"""
+
+
+def friend_end(ctx: Ctx, p: Post, author: str) -> str:
+    """The same four ways where a reader has come to the end of an article."""
+    t = ctx.t
+    return f"""<section class="friend-end" aria-label="{esc(t["friend"])}">
+  <h2>{esc(t["friend"])}</h2>
+  <p>{esc(t["friend_end"].replace("{author}", author))}</p>
+  {friend_ways(ctx, "end", p.slug)}
+</section>"""
+
+
 def listen_dock(ctx: Ctx) -> str:
     """The one player of every page: the hidden audio, the felt bar at the foot and the full player it opens.
 
@@ -2634,9 +2679,10 @@ def listen_dock(ctx: Ctx) -> str:
   <div class="dk-thread" aria-hidden="true"></div>
   <p class="dk-cc" aria-hidden="true" hidden></p>
   <div class="dk-row">
-    <button class="dk-main" type="button">{reader_face(42)}<span class="dk-txt"><b></b><span></span></span></button>
+    <button class="dk-main" type="button">{reader_face(42)}{PLAY_PAUSE}<span class="dk-short"><i></i> <span></span></span><span class="dk-txt"><b></b><span></span></span></button>
     <button class="fb dk-play" type="button">{PLAY_PAUSE}</button>
     <button class="gb dk-open" type="button" aria-label="{esc(t["listen_open"])}">{icon("up", line=True)}</button>
+    <button class="gb dk-less" type="button" aria-label="{esc(t["listen_less"])}">{icon("down", line=True)}</button>
   </div>
   <p class="vh" role="status" aria-live="polite"></p>
 </section>
