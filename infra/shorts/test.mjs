@@ -177,4 +177,6 @@ test("an origin is one of the known words or nothing, and an unknown step is dro
 	assert.deepEqual(kept(), ["post/a en view 5"]);
 	await collected([["defined/1", "view"], ["shop", "shop_click"]], { from: "x" });
 	assert.deepEqual(kept(), ["defined/1 en view 1", "post/a en view 5", "shop en shop_click 1"]);
+	await collected([["post/a", "view"]], { from: "soundcloud" });
+	assert.ok(kept().includes("post/a en from_soundcloud_view 1"));
 });

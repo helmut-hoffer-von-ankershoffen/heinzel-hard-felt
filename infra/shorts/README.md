@@ -66,7 +66,7 @@ signal, x, linkedin, facebook, bluesky, mastodon, threads, reddit, hackernews, w
 Markup: `data-friend="<way>"` with `data-friend-at="foot|end"`; opening is the event `hardfelt:friend`
 (`{what:"open", at, how}`). A press is not yet a subscriber or a follower: that happens at Substack, Instagram and YouTube.
 
-`from` is one word for where the page was opened from: newsletter, instagram, youtube, x, search, band, friend (an address that was
+`from` is one word for where the page was opened from: newsletter, instagram, youtube, soundcloud, x, search, band, friend (an address that was
 shared, `utm_source=friend`), other, direct, inside (another page of ours). The browser makes it from `utm_source` and the
 page before, and sends nothing else of them. The steps view, page_view, read_50, finished, friend_open, friend_press and
 friend_<way> are kept once more as `from_<origin>_<step>`: totals like every other. Since 25 December 2026.

@@ -23,6 +23,7 @@
     ["newsletter", /^(newsletter|substack|hardfelt|email)$/, /(^|\.)substack\.com$/],
     ["instagram", /^(instagram|ig)$/, /(^|\.)instagram\.com$/],
     ["youtube", /^(youtube|yt)$/, /(^|\.)(youtube\.com|youtu\.be)$/],
+    ["soundcloud", /^soundcloud$/, /(^|\.)soundcloud\.com$/],
     ["x", /^(x|twitter)$/, /(^|\.)(x\.com|twitter\.com|t\.co)$/],
     ["band", /^(band|latent-heinzels|latentheinzels)$/, /(^|\.)latent-heinzels\.com$|^latent-?heinzels\.heinzel\.team$/],
     ["search", /^(google|bing|duckduckgo|search)$/,

@@ -10,7 +10,7 @@ const FRIEND = [
 ];
 // Where a visit came from, as the one word the browser made of it. These steps are also kept per word, from_<word>_<step>:
 // a total like every other, beside the page's own.
-const FROM = new Set(["newsletter", "instagram", "youtube", "x", "search", "band", "friend", "other", "direct", "inside"]);
+const FROM = new Set(["newsletter", "instagram", "youtube", "soundcloud", "x", "search", "band", "friend", "other", "direct", "inside"]);
 const STEPS = new Set(["view", "page_view", "read_50", "finished", "friend_open", "friend_press", ...PLACES.flatMap((at) => WAYS.map((way) => `friend_${way}_${at}`))]);
 const step = (metric) => metric.replace(/_(foot|end)$/, "");
 // Pages that are no article and no Short count under their first folder; what is not on the list is "other".
