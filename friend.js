@@ -60,9 +60,46 @@
     button.hidden = false;
     const label = button.querySelector("b");
     const word = label.textContent;
-    const copy = () => (navigator.clipboard?.writeText ? navigator.clipboard.writeText(`${text} ${url}`) : Promise.reject(new Error("no clipboard")))
-      .then(() => JSON.parse(button.dataset.strings).done, () => page.replace(/^https:\/\//, ""))
-      .then(said => { label.textContent = said; setTimeout(() => { label.textContent = word; }, 2600); });
+    const words = JSON.parse(button.dataset.strings);
+    let back = 0;
+    const done = () => {
+      button.style.minHeight = `${button.offsetHeight}px`; // it keeps its shape while it says so
+      label.textContent = words.done;
+      clearTimeout(back);
+      back = setTimeout(() => { label.textContent = word; }, 2600);
+    };
+    // The clipboard may refuse, or never answer, inside another app's browser: then the address stands there, selected.
+    const field = () => {
+      const row = button.closest(".fw") || button.parentNode;
+      let box_ = row.querySelector(".fw-copy");
+      if (!box_) {
+        box_ = document.createElement("div");
+        box_.className = "fw-copy";
+        const input = document.createElement("input");
+        input.readOnly = true;
+        input.value = url;
+        input.setAttribute("aria-label", word);
+        const press = document.createElement("button");
+        press.type = "button";
+        press.textContent = words.copy;
+        press.addEventListener("click", () => {
+          input.focus({ preventScroll: true });
+          input.setSelectionRange(0, url.length);
+          let ok = false;
+          try { ok = document.execCommand("copy"); } catch { /* it stays selected: the reader's own copy works */ }
+          if (ok) { done(); press.textContent = words.done; }
+        });
+        box_.append(input, press);
+        row.append(box_);
+      }
+      const input = box_.querySelector("input");
+      input.focus({ preventScroll: true });
+      input.setSelectionRange(0, url.length);
+    };
+    const copy = () => new Promise((yes, no) => {
+      setTimeout(no, 900);
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(`${text} ${url}`).then(yes, no); else no();
+    }).then(done, field);
     button.addEventListener("click", () => {
       if (typeof navigator.share !== "function") { copy(); return; }
       navigator.share({ title, text, url }).catch(error => { if (error?.name !== "AbortError") copy(); });

@@ -4,7 +4,7 @@
   "use strict";
   var place = document.querySelector(".clip[data-article]");
   if (!place || !window.fetch) return;
-  var words = JSON.parse(place.dataset.words), grid = place.parentNode;
+  var words = JSON.parse(place.dataset.words), grid = place.parentNode, after = place.nextSibling, wide = window.matchMedia("(min-width: 1100px)");
   function make(tag, more, text) {
     var e = document.createElement(tag);
     Object.keys(more || {}).forEach(function (k) { e.setAttribute(k, more[k]); });
@@ -27,12 +27,20 @@
     under.append(name, tube, link(f.more.replace("{lang}", place.dataset.lang === "en" ? "" : "/" + place.dataset.lang), words[f.way] || words.album));
     place.append(frame, under);
     place.hidden = false;
-    grid.classList.add("with-clip");
+    stand();
+    if (wide.addEventListener) wide.addEventListener("change", stand);
     if (window.hardFeltFilm) window.hardFeltFilm();
     notes();
     addEventListener("resize", notes);
     addEventListener("load", notes);
     if (document.fonts) document.fonts.ready.then(notes);
+  }
+  // On a wide screen it stands in the margin; on a narrow one far below the text and the question at its end, after "Read
+  // next": readers took it there for somebody else's advert and closed the page.
+  function stand() {
+    var foot = document.querySelector("article.post > .endmatter");
+    grid.classList.toggle("with-clip", wide.matches);
+    if (wide.matches || !foot) grid.insertBefore(place, after); else foot.parentNode.insertBefore(place, foot);
   }
   // The source notes stand in the same margin: one that would lie under the short or the key facts is not shown.
   function notes() {

@@ -68,7 +68,7 @@ build.py` builds a day to come (never commit that). In the structured data `date
 
 ## The short beside an article
 
-Every article has a short of the band beside it: on a wide screen in the margin under the key facts, on a narrow one after the text.
+Every article has a short of the band beside it: on a wide screen in the margin under the key facts, on a narrow one below "Read next".
 A page holds only an empty place (`clip.py`) that `clip.js` fills from `/clips.json`, the one list for the whole site.
 
 **To promote a new album:** put its shorts into `films` of `data/clips.json` (their pictures into `images/clips/`), name the album in

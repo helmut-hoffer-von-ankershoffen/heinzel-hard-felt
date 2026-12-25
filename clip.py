@@ -15,8 +15,8 @@ anew, and every article shows them from then on.
 An article nobody chose for gets one by itself: of those that share a tag with it, the one the articles before it used least. So a new
 article needs nothing, and no article changes its film because a later one came.
 
-On a wide screen the short stands in the second column of the article's grid, below the key facts; on a narrow one after the text,
-never in it. Look and behaviour are the essays' (essay.css, essay.js), the place is filled by clip.js: silent and in a loop until
+On a wide screen the short stands in the second column of the article's grid, below the key facts; on a narrow one far below the
+text, after "Read next" (clip.js moves it), never in the text or beside the question at its end. Look and behaviour are the essays' (essay.css, essay.js), the place is filled by clip.js: silent and in a loop until
 somebody taps, and nothing of YouTube is loaded before a tap. An essay keeps its own film in its text and gets none of these.
 """
 

@@ -2255,7 +2255,7 @@ def post_page(ctx: Ctx, p: Post, posts: list[Post]) -> str:
   <header class="post-head">
     <h1 class="post-title">{esc(v.title)}</h1>
     {f'<p class="hook">{esc(v.hook)}</p>' if v.hook else ""}
-    <p class="who">{who_line(ctx, p, v.author)}</p>
+    <p class="post-who">{who_line(ctx, p, v.author)}</p>
     <p class="byline">{author_link(ctx, p, v.author, marks(p), beside_otto=True)}</p>
     <p class="affiliation">{esc(v.byline)}</p>
     {otto_tag(ctx, p.slug, cls=" post-tag")}
@@ -2700,7 +2700,7 @@ def friend_ways(ctx: Ctx, at: str, campaign: str, button: str = "") -> str:
     note = "" if button else f"<small>{esc(t['friend_letter_note'])}</small>"  # at the end the words above say it
     return f"""<div class="fw">
     <a class="fw-letter" data-friend="newsletter" {mark} href="{esc(letter)}" rel="noopener">{LOGO_NEWSLETTER}<span><b>{esc(button or t["friend_letter"])}</b>{note}</span></a>
-    <button type="button" data-friend="share" {mark} data-strings="{esc(json.dumps({"done": t["friend_copied"]}, ensure_ascii=False))}" hidden>{ICON_SEND}<b>{esc(t["friend_share"])}</b></button>
+    <button type="button" data-friend="share" {mark} data-strings="{esc(json.dumps({"done": t["friend_copied"], "copy": t["copy_word"]}, ensure_ascii=False))}" hidden>{ICON_SEND}<b>{esc(t["friend_share"])}</b></button>
     <a data-friend="instagram" {mark} href="{INSTAGRAM}" rel="noopener me" aria-label="{esc(t["friend_instagram"])}">{LOGO_INSTAGRAM}<b>Instagram</b></a>
     <a data-friend="youtube" {mark} href="{YOUTUBE}" rel="noopener me" aria-label="{esc(t["friend_youtube"])}">{LOGO_YOUTUBE}<b>YouTube</b></a>
     <a data-friend="x" {mark} href="{esc(X_FOLLOW)}" rel="noopener me" aria-label="{esc(t["friend_x"])}">{LOGO_X}<b>X</b></a>
@@ -2732,7 +2732,7 @@ def friend_end(ctx: Ctx, p: Post) -> str:
   {heart(ctx, p.slug, "end")}
   <h2>{esc(t["friend_end" + own])}</h2>
   <p>{esc(t["friend_end_what"])}</p>
-  {friend_ways(ctx, "end", p.slug, t["friend_next" + own])}
+  {friend_ways(ctx, "end", p.slug, t["friend_next"])}
 </section>"""
 
 
