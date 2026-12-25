@@ -106,10 +106,10 @@
     });
   }
 
-  // Whoever came from X finds X first in the row (stats.js knows the word; it runs after this script).
+  // Whoever came from Instagram finds it before X (stats.js knows the word; it runs after this script).
   document.addEventListener("DOMContentLoaded", () => {
-    if (window.hfStats?.from !== "x") return;
-    for (const way of document.querySelectorAll("a[data-friend='x']")) way.parentNode.querySelector("[data-friend='share']").before(way);
+    if (window.hfStats?.from !== "instagram") return;
+    for (const way of document.querySelectorAll("a[data-friend='instagram']")) way.parentNode.querySelector("[data-friend='x']").before(way);
   });
 
   // ----- the article's heart -----

@@ -33,7 +33,7 @@ source number, `[[1]]`. The frame follows as headed sections, recognised by name
 `## One thing to remember`, `## Terms explained`, `## Previously`, `## On the timeline`, `## Sources` (a list of
 links, numbered in order) and `## How this was made` (shown as a fold-out).
 
-On a phone (up to 760 px) an article begins with one thin bar, the title, one line on who writes ("Backprop, an AI · 4 minutes · 7
+On a phone (up to 760 px) an article begins with a low bar (languages, moon), the wordmark on the paper, the sections, the title, one line on who writes ("Backprop, an AI · 4 minutes · 7
 sources"; the minutes from the English text's words, the sources counted), the picture with Otto's tag on it, and then the text.
 The abstract and the key facts wait in one closed line after the first paragraph (`with_brief`), the date, the tags and "Share" after
 the text. The question at the end (`friend_end`) stands directly after the last sentence at every width. The small player and

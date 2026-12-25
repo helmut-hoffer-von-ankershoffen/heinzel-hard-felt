@@ -1329,20 +1329,21 @@ html.listen-small.asking .dock { padding-bottom: 0; }
 .ic-friend { flex: none; width: 24px; height: 24px; }
 .ic-friend .hat { fill: var(--hat); }
 .ic-friend .brim { fill: none; stroke: var(--hat); stroke-width: 2.4; stroke-linecap: round; }
-.friend-in { position: absolute; right: 0; bottom: calc(100% + 8px); width: min(23rem, calc(100vw - 24px)); padding: 14px 14px 12px; border-radius: 14px; background: var(--paper-tex) 0 0 / 300px 300px, var(--paper); border: 1px solid var(--rule); box-shadow: 0 10px 34px color-mix(in srgb, #000 34%, transparent); }
+.friend-in { position: absolute; right: 0; bottom: calc(100% + 8px); width: min(26rem, calc(100vw - 24px)); padding: 14px 14px 12px; border-radius: 14px; background: var(--paper-tex) 0 0 / 300px 300px, var(--paper); border: 1px solid var(--rule); box-shadow: 0 10px 34px color-mix(in srgb, #000 34%, transparent); }
 .friend-in::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 10px; } /* the way from the button to the card belongs to both */
-.friend-in p { margin: 0 2px 10px; font: 400 1.02rem/1.35 var(--serif); }
-.fw { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-@media (max-width: 359px) { .fw { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.fw > * { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 5px; min-width: 0; min-height: 48px; margin: 0; padding: 9px 3px 8px; border: 1px solid var(--rule); border-radius: 8px; color: var(--ink); background: none; font: 600 .8rem/1.2 var(--sans); text-align: center; text-decoration: none; text-wrap: balance; overflow-wrap: anywhere; cursor: pointer; }
+.friend-in .friend-call { margin: 0 2px 2px; font: 600 1.5rem/1.2 var(--serif); }
+.fw-why { margin: 0 2px 12px; font: 400 1rem/1.35 var(--serif); text-wrap: pretty; }
+.fw { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.fw > :is(a, button) { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 48px; margin: 0; padding: 6px 14px; border: 1px solid var(--rule); border-radius: 8px; color: var(--ink); background: none; font: 600 .98rem/1.2 var(--sans); text-align: left; text-decoration: none; white-space: nowrap; cursor: pointer; }
 .fw > [hidden] { display: none; }
 .fw svg { flex: none; width: 22px; height: 22px; }
 .fw button svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .fw b { display: block; font-weight: 600; }
-.fw small { display: block; margin-top: 1px; font-size: .82rem; font-weight: 400; color: inherit; opacity: .85; }
-.fw .fw-letter { grid-column: 1 / -1; flex-direction: row; justify-content: center; gap: 12px; min-height: 56px; padding: 8px 14px; font-size: 1.05rem; text-align: left; color: #fff; background: #b3412a; border-color: #b3412a; }
+.fw .fw-letter span { min-width: 0; }
+.fw small { display: block; white-space: normal; margin-top: 1px; font-size: .82rem; font-weight: 400; color: inherit; opacity: .85; }
+.fw .fw-letter { grid-column: 1 / -1; justify-content: center; gap: 12px; min-height: 56px; padding: 8px 14px; font-size: 1.05rem; text-align: left; color: #fff; background: #b3412a; border-color: #b3412a; }
 .fw .fw-letter svg { width: 24px; height: 24px; }
-.fw > .fw-copy { grid-column: 1 / -1; flex-direction: row; align-items: stretch; min-height: 0; padding: 0; border: 0; }
+.fw > .fw-copy { grid-column: 1 / -1; }
 .fw-copy { display: flex; gap: 6px; }
 .fw-copy input { flex: 1; min-width: 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--ink); border-radius: 6px; background: var(--paper); color: var(--ink); font: 400 16px/1.2 var(--sans); }
 .fw-copy button { flex: none; min-height: 44px; padding: 0 14px; border: 1px solid var(--ink); border-radius: 6px; background: var(--ink); color: var(--paper); font: 600 .9rem/1 var(--sans); cursor: pointer; }
@@ -1351,7 +1352,12 @@ html.listen-small.asking .dock { padding-bottom: 0; }
 .friend-end { max-width: var(--text); margin: 1.6em auto 2em; padding: 22px 0 24px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); text-align: center; }
 .friend-end h2 { margin: 0; font: 600 1.5rem/1.2 var(--serif); text-wrap: balance; }
 .friend-end > p { margin: 8px auto 16px; max-width: 32rem; color: var(--ink); font: 400 1.02rem/1.42 var(--serif); text-wrap: pretty; }
-.friend-end .fw { max-width: 30rem; margin: 0 auto; }
+.friend-end .fw { max-width: 30rem; margin: 0 auto; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.friend-end .fw > :is(.fw-or, .fw-why) { grid-column: 1 / -1; text-align: center; }
+.fw-or { margin: 12px 0 0; font: 600 1.25rem/1.2 var(--serif); }
+.friend-end .fw-why { margin: -4px auto 4px; }
+@media (max-width: 519px) { .friend-end .fw > :is(a, button):not(.fw-letter) { justify-content: center; gap: 6px; padding: 6px 4px; font-size: .8rem; } .friend-end .fw > :not(.fw-letter) svg { width: 18px; height: 18px; } }
+@media (max-width: 389px) { .friend-end .fw { grid-template-columns: minmax(0, 1fr); } .friend-end .fw > :is(a, button):not(.fw-letter) { justify-content: flex-start; gap: 12px; padding: 6px 14px; font-size: .98rem; } }
 /* When the two small buttons are there (friend.js, `html.stay`): not in a page's first screen, not while the consent question
    is open, not while the same question stands at the end of the text. What plays keeps its bar in any case. */
 .js .friend, .js .heart-foot, .listen-small .dock { transition: opacity .25s, visibility .25s, bottom .25s; }
@@ -2598,18 +2604,19 @@ details.score-detail[open] { padding-bottom: 1.4em; }
 /* room for the three at the foot of a phone: Otto's face and the sign say "Listen", the minutes stand on the picture above */
 @media (max-width: 439px) { .listen-small:has(.heart-foot) .dk-short { display: none; } .listen-small:has(.heart-foot) .dock { padding-right: 12px; } }
 
-/* An article's first screen on a phone (owner, 25 December 2026): one thin bar with the wordmark, the sections, the title,
+/* An article's first screen on a phone (owner, 25 December 2026): a low bar with the languages, the wordmark on the paper, the sections, the title,
    what happened and why it is odd, who writes, the picture, and then the text begins. The abstract and the key facts wait
    in one closed line after the first paragraph, the date, the tags and the share button after the text. */
-.bar-mark, .post-who, .brief { display: none; }
+.post-who, .brief { display: none; }
 .post-text { min-width: 0; }
 .article-grid > .post-more { display: none; }
 .hook { max-width: 40rem; margin: 0 auto .9em; font: 400 1.25rem/1.4 var(--serif); text-wrap: balance; }
 @media (max-width: 760px) {
-  .top-article .topbar .greeting, .top-article .topbar-upd, .top-article .masthead { display: none; }
+  .top-article .topbar .greeting, .top-article .topbar-upd, .top-article :is(.cover, .experiment, .doom-teaser) { display: none; }
   .top-article .topbar-tools { justify-content: flex-end; }
-  .bar-mark { display: flex; align-items: center; min-height: var(--tool); margin-right: auto; padding-right: 10px; color: var(--band-ink); }
-  .bar-mark .wordmark { width: 108px; max-width: none; color: inherit; }
+  .top-article .mast { display: block; padding: 7px 0 5px; }
+  .top-article .masthead-title { text-align: left; }
+  .top-article .wordmark { width: 10.4rem; max-width: 100%; }
   .top-article ~ .stitch-row { display: none; }
   .top-article ~ main { padding-top: 8px; }
   .post > .post-head { position: relative; margin: 0 auto 9px; }
@@ -2645,9 +2652,7 @@ details.score-detail[open] { padding-bottom: 1.4em; }
   .consent > .consent-choices { flex: 1 0 100%; }
   .consent > .consent-choices button { min-height: 40px; padding: 2px 14px; }
 }
-@media (max-width: 374px) {
-  .top-article .topbar-tools { padding-inline: 14px; }
-  .top-article .langs a { min-width: 36px; padding: 0 3px; }
-  .bar-mark { padding-right: 6px; }
-  .bar-mark .wordmark { width: 84px; }
+@media (max-width: 599px) {  /* the navigation takes the bar's place as soon as the page moves, so the bar may be low */
+  .top-article .topbar-tools, .top-article .langs a, .top-article .theme-switch { min-height: 36px; }
+  .top-article .theme-switch { height: 36px; padding: 6px 10px; }
 }

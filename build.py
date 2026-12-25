@@ -658,13 +658,11 @@ def masthead(ctx: Ctx, rest: str, *, home: bool, compact: bool = False, article:
         return f'{head} data-short="{esc(short[href])}">{mark if home else ""}<span>{esc(label)}</span></a>'
 
     nav = "".join(nav_link(href, label) for href, label in links)
-    # An article on a phone: one thin bar, the wordmark at its left (style.css); the masthead is for wider screens there.
-    bar_mark = f'<a class="bar-mark" href="{pre}/">{WORDMARK}</a>' if article else ""
     return f"""<div class="top{" top-article" if article else ""}">
 <div class="topbar">
   <p class="greeting">{esc(t["signoff"])}</p>
   <div class="topbar-tools">
-    {bar_mark}{topbar_updated(ctx, home=home)}
+    {topbar_updated(ctx, home=home)}
     {switch(ctx, rest)}
     <button class="theme-switch" type="button" aria-label="{esc(t["theme_switch"])}">{THEME_ICON}</button>
   </div>
@@ -2690,20 +2688,21 @@ def heart(ctx: Ctx, slug: str, at: str = "") -> str:
 
 
 def friend_ways(ctx: Ctx, at: str, campaign: str, button: str = "") -> str:
-    """The four ways to stay, `at` the foot of a page or the end of an article: the letter large, and in one row below it
-    the page sent to a friend (friend.js; without script it is not there), Instagram, YouTube and X, which stands first
-    for whoever came from there. `data-friend` names
-    the way of a press and `data-friend-at` the place, for counting."""
+    """The ways to stay, `at` the foot of a page or the end of an article: the letter large, then plainly to follow us, on X,
+    Instagram and YouTube, and the page sent to a friend (friend.js; without script it is not there), each a whole sentence in
+    one line. Whoever came from Instagram finds that first. `data-friend` names the way of a press and `data-friend-at` the
+    place, for counting."""
     t = ctx.t
     mark = f'data-friend-at="{at}"'
     letter = f"{NEWSLETTER}?utm_source=hard-felt&utm_medium=friend&utm_campaign={campaign}&utm_content={at}"
+    call = f'    <p class="fw-or">{esc(t["friend_or"])}</p>\n    <p class="fw-why">{esc(t["friend_why"])}</p>\n' if button else ""  # the menu says it at its top
     note = "" if button else f"<small>{esc(t['friend_letter_note'])}</small>"  # at the end the words above say it
     return f"""<div class="fw">
     <a class="fw-letter" data-friend="newsletter" {mark} href="{esc(letter)}" rel="noopener">{LOGO_NEWSLETTER}<span><b>{esc(button or t["friend_letter"])}</b>{note}</span></a>
+{call}    <a data-friend="x" {mark} href="{esc(X_FOLLOW)}" rel="noopener me">{LOGO_X}<b>{esc(t["friend_x"])}</b></a>
+    <a data-friend="instagram" {mark} href="{INSTAGRAM}" rel="noopener me">{LOGO_INSTAGRAM}<b>{esc(t["friend_instagram"])}</b></a>
+    <a data-friend="youtube" {mark} href="{YOUTUBE}" rel="noopener me">{LOGO_YOUTUBE}<b>{esc(t["friend_youtube"])}</b></a>
     <button type="button" data-friend="share" {mark} data-strings="{esc(json.dumps({"done": t["friend_copied"], "copy": t["copy_word"]}, ensure_ascii=False))}" hidden>{ICON_SEND}<b>{esc(t["friend_share"])}</b></button>
-    <a data-friend="instagram" {mark} href="{INSTAGRAM}" rel="noopener me" aria-label="{esc(t["friend_instagram"])}">{LOGO_INSTAGRAM}<b>Instagram</b></a>
-    <a data-friend="youtube" {mark} href="{YOUTUBE}" rel="noopener me" aria-label="{esc(t["friend_youtube"])}">{LOGO_YOUTUBE}<b>YouTube</b></a>
-    <a data-friend="x" {mark} href="{esc(X_FOLLOW)}" rel="noopener me" aria-label="{esc(t["friend_x"])}">{LOGO_X}<b>X</b></a>
   </div>"""
 
 
@@ -2716,7 +2715,8 @@ def friend_button(ctx: Ctx, rest: str, *, article: bool = False) -> str:
 <details class="friend" data-thanks="{esc(t["friend_thanks"])}">
   <summary>{ICON_FRIEND}<span>{esc(t["friend"])}</span></summary>
   <div class="friend-in">
-  <p>{esc(t["friend_line"])}</p>
+  <p class="friend-call">{esc(t["friend_call"])}</p>
+  <p class="fw-why">{esc(t["friend_why"])}</p>
   {friend_ways(ctx, "foot", campaign)}
   </div>
 </details>
