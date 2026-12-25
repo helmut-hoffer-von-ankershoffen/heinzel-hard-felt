@@ -17,7 +17,7 @@
     end: { first: [0, 0], move: [3, 8], who: ["pip", "context", "bit"], seam: true, // there with the first sight of the button
       point: false, hand: [2.5, 4], again: [9, 16], taps: [2, 4], most: 5 }, // point: after a while the hand taps at its words; off: three of ten test readers, themselves AIs, took it there for a sales trick (25 December 2026)
     row: 0.6, // how large he is at the letter under the facts
-    hat: { first: [2, 4], next: [8, 20], most: 8, stay: [0.8, 1.4], high: 48 }, // the Shorts: seconds after a film has begun; high: pixels at most
+    hat: { first: [2, 4], next: [12, 30], most: 10, stay: [0.8, 1.4], high: 48 }, // the Shorts: now and then (the owner, 25 December 2026), also while a film stands still; high: pixels at most
     small: 760, // up to this width Pip at the foot is smaller and gone within three seconds
     pointed: 8,
   };
@@ -316,8 +316,7 @@
     if (on !== film) { film = on; came = now(); begun = Infinity; }
     if (here?.at === "hat" && (here.film !== film || !busyless())) gone(here);
     if (!film?.querySelector(".short-stay")) return;
-    const video = film.querySelector("video");
-    if (begun === Infinity && (video ? !video.paused && video.currentTime > 0 : true)) { begun = now(); if (nextHat === Infinity) nextHat = begun + between(rule.hat.first); }
+    if (begun === Infinity) { begun = now(); if (nextHat === Infinity) nextHat = begun + between(rule.hat.first); }
     if (here || hats >= rule.hat.most || !busyless() || now() < nextHat || now() < begun + 1 || now() < came + 1) return;
     nextHat = Infinity;
     look().finally(() => { nextHat = now() + between(rule.hat.next); });
