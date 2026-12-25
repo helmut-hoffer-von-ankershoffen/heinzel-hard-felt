@@ -3,8 +3,8 @@
 // opens it by resting on it, a finger or a key by a press; "Send it to a friend" opens the system's share sheet with a
 // sentence, or copies sentence and link where there is none. This button and the small player beside it come only when
 // somebody reads (`html.stay`, below). Nothing is stored and nobody is asked anything. Counting is not done here: a
-// press is marked with data-friend and data-friend-at, and opening is told by the event "hardfelt:friend", for whoever
-// counts.
+// press is marked with data-friend and data-friend-at, and opening and a heart are told by the event "hardfelt:friend", for
+// whoever counts.
 (() => {
   "use strict";
   const box = document.querySelector("details.friend");
@@ -14,12 +14,15 @@
   let timer = 0;
   let held = false; // opened by a press: it stays until a press closes it
 
-  const tell = how => document.dispatchEvent(new CustomEvent("hardfelt:friend", { detail: { what: "open", at: "foot", how } }));
+  const say = detail => document.dispatchEvent(new CustomEvent("hardfelt:friend", { detail }));
+  const line = box.querySelector(".friend-in > p");
+  const usual = line.textContent;
   function open(how) {
     clearTimeout(timer);
+    line.textContent = how === "heart" ? box.dataset.thanks : usual;
     if (box.open) return;
     box.open = true;
-    tell(how);
+    say({ what: "open", at: "foot", how });
   }
   function close(focus) {
     clearTimeout(timer);
@@ -43,7 +46,7 @@
     clearTimeout(timer);
     timer = setTimeout(() => close(), 320); // a hand that slips off for a moment does not lose it
   });
-  document.addEventListener("pointerdown", event => { if (box.open && !box.contains(event.target)) close(); });
+  document.addEventListener("pointerdown", event => { if (box.open && !box.contains(event.target) && !event.target.closest?.(".heart")) close(); });
   document.addEventListener("keydown", event => { if (event.key === "Escape" && box.open) close(box.contains(document.activeElement)); });
   box.addEventListener("focusout", event => { if (box.open && event.relatedTarget && !box.contains(event.relatedTarget)) close(); });
 
@@ -63,6 +66,57 @@
     button.addEventListener("click", () => {
       if (typeof navigator.share !== "function") { copy(); return; }
       navigator.share({ title, text, url }).catch(error => { if (error?.name !== "AbortError") copy(); });
+    });
+  }
+
+  // Whoever came from X finds X first in the row (stats.js knows the word; it runs after this script).
+  document.addEventListener("DOMContentLoaded", () => {
+    if (window.hfStats?.from !== "x") return;
+    for (const way of document.querySelectorAll("a[data-friend='x']")) way.parentNode.querySelector("[data-friend='share']").before(way);
+  });
+
+  // ----- the article's heart -----
+  // One count per article on /likes, the same in every language. That I gave it stays in this browser, in the one entry the
+  // Shorts keep theirs in (shorts.js): read again before every change, so that neither wipes the other's.
+  const hearts = [...document.querySelectorAll(".heart[data-key]")];
+  if (hearts.length && window.fetch) {
+    const LIKED = "hardfelt-liked";
+    const key = hearts[0].dataset.key;
+    const kept = () => { try { return JSON.parse(localStorage.getItem(LIKED)) || {}; } catch { return {}; } };
+    let mine = !!kept()[key];
+    let count = 0;
+    let thanked = false; // whoever gives it is asked once, no more
+    const show = () => {
+      for (const heart of hearts) {
+        heart.hidden = false;
+        heart.setAttribute("aria-pressed", String(mine));
+        const number = heart.querySelector(".heart-n");
+        if (number) number.textContent = count > 0 ? String(count) : "";
+      }
+    };
+    const take = answer => { if (typeof answer?.likes === "number") { count = answer.likes; show(); } };
+    show();
+    fetch("/likes", { credentials: "omit" }).then(r => (r.ok ? r.json() : null)).then(d => take({ likes: d?.likes?.[key] })).catch(() => {});
+    for (const heart of hearts) heart.addEventListener("click", () => {
+      mine = !mine;
+      const all = kept();
+      if (mine) all[key] = 1; else delete all[key];
+      try { localStorage.setItem(LIKED, JSON.stringify(all)); } catch { /* private mode: not kept */ }
+      count = Math.max(0, count + (mine ? 1 : -1));
+      show();
+      say({ what: "heart", on: mine });
+      fetch(`/likes/${key}`, { method: "POST", body: mine ? "on" : "off", credentials: "omit" })
+        .then(r => (r.ok ? r.json() : null)).then(take).catch(() => {}); // no answer: it is given all the same
+      if (!mine || thanked) { if (box.open && !mine) close(); return; }
+      thanked = true;
+      const asked = heart.closest(".friend-end");
+      if (asked) { // the ways stand here already: the question alone changes
+        asked.querySelector("h2").textContent = box.dataset.thanks;
+        say({ what: "open", at: "end", how: "heart" });
+      } else {
+        held = true;
+        open("heart");
+      }
     });
   }
 

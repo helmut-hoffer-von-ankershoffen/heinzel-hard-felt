@@ -77,6 +77,8 @@ LICENCE = "https://creativecommons.org/licenses/by/4.0/"
 # Hard Felt's own accounts, where the Shorts are posted (owner, 12 December 2026); the logos are the platforms' own marks
 INSTAGRAM = "https://www.instagram.com/hard_felt_ai/"
 YOUTUBE = "https://www.youtube.com/@hard_felt_ai"
+X = "https://x.com/hard_felt_ai"
+X_FOLLOW = "https://x.com/intent/follow?screen_name=hard_felt_ai"  # X itself asks there: the follow button in one tap
 SOCIAL_HANDLE = "@hard_felt_ai"
 LOGO_INSTAGRAM = (
     '<svg class="logo logo-ig" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="ig-g" cx="30%" cy="107%" r="150%">'
@@ -88,6 +90,10 @@ LOGO_INSTAGRAM = (
 LOGO_YOUTUBE = (
     '<svg class="logo logo-yt" viewBox="0 0 28 20" aria-hidden="true"><path fill="#FF0000" d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5c.6-2.2.6-6.9.6-6.9s0-4.7-.6-6.9z"/>'
     '<path fill="#fff" d="M11.2 14.3 18.5 10l-7.3-4.3z"/></svg>'
+)
+LOGO_X = (
+    '<svg class="logo logo-x" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#000"/>'
+    '<path fill="#fff" d="M15.9 5.400h2.200l-4.800 5.500 5.700 7.500h-4.400l-3.500-4.500-4 4.500H4.900l5.200-5.900-5.500-7.100h4.600l3.100 4.100zm-.8 11.700h1.200L8.400 6.600H7.100z"/></svg>'
 )
 
 
@@ -112,7 +118,7 @@ if THREADS:
 
 
 def social(css: str = "", *, handle: bool = False) -> str:
-    """Instagram, YouTube and (once it exists) Threads, each with its own logo; `handle` adds @hard_felt_ai."""
+    """Instagram, YouTube, X and (once it exists) Threads, each with its own logo; `handle` adds @hard_felt_ai."""
     h = f' <span class="social-handle">{SOCIAL_HANDLE}</span>' if handle else ""
     threads = (
         f'<a class="social {css}" href="{THREADS}" rel="noopener me">{LOGO_THREADS}<span>Threads</span>{h}</a>'
@@ -122,6 +128,7 @@ def social(css: str = "", *, handle: bool = False) -> str:
     return (
         f'<a class="social {css}" href="{INSTAGRAM}" rel="noopener me">{LOGO_INSTAGRAM}<span>Instagram</span>{h}</a>'
         f'<a class="social {css}" href="{YOUTUBE}" rel="noopener me">{LOGO_YOUTUBE}<span>YouTube</span>{h}</a>'
+        f'<a class="social {css}" href="{X}" rel="noopener me">{LOGO_X}<span>X</span>{h}</a>'
         + threads
     )
 # Every icon, made from favicon.svg by tools/make_icons.py, and its size (the .ico holds 16, 32 and 48).
@@ -864,7 +871,7 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
     </div>
   </div>
 </footer>
-{friend_button(ctx, head.rest)}
+{friend_button(ctx, head.rest, article=head.article is not None)}
 {listen_dock(ctx)}
 </body>
 </html>
@@ -1125,7 +1132,7 @@ def publisher() -> dict[str, object]:
         "name": TITLE,
         "url": f"{SITE}/",
         "logo": {"@type": "ImageObject", "url": f"{SITE}/images/icon-512.png", "width": 512, "height": 512},
-        "sameAs": [INSTAGRAM, YOUTUBE],
+        "sameAs": [INSTAGRAM, YOUTUBE, X],
     }
 
 
@@ -2241,7 +2248,7 @@ def post_page(ctx: Ctx, p: Post, posts: list[Post]) -> str:
 </details>"""
     meta = f"""<p class="post-meta"><time class="meta" datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time></p>
     {chips(ctx, p.tags)}
-    {share_control(ctx, p)}"""
+    <div class="post-acts">{heart(ctx, p.slug)}{share_control(ctx, p)}</div>"""
     body = f"""{masthead(ctx, rest, home=False, article=True)}
 <main id="main">
 <article class="post{" essay" if essay.of(p.slug) else ""}" data-article="{p.slug}" data-send="{esc(send_line(v))}">
@@ -2670,9 +2677,22 @@ def listen_index(ctx: Ctx) -> str:
     )
 
 
+ICON_HEART = '<svg viewBox="0 0.5 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.2-9.4C1.6 7.6 4 4.5 7.3 4.5c2 0 3.6 1.1 4.7 2.7 1.1-1.6 2.7-2.7 4.7-2.7 3.3 0 5.7 3.1 4.5 6.6-1.7 4.8-9.2 9.4-9.2 9.4z"/></svg>'
+
+
+def heart(ctx: Ctx, slug: str, at: str = "") -> str:
+    """The heart of an article (owner, 25 December 2026): one count per article on /likes, the same in every language and
+    nothing about who gave it (friend.js, which also shows it: without script there is none). Several stand on a page, all
+    of them the same heart: beside "Share", at the foot (`at` = "foot", the sign alone) and at the end (`at` = "end")."""
+    word = esc(ctx.t["heart"])
+    name, inner = (f' aria-label="{word}"', "") if at == "foot" else ("", f'<b>{word}</b><span class="heart-n"></span>')
+    return f'<button type="button" class="heart{f" heart-{at}" if at else ""}" data-key="post/{slug}" aria-pressed="false"{name} hidden>{ICON_HEART}{inner}</button>'
+
+
 def friend_ways(ctx: Ctx, at: str, campaign: str, button: str = "") -> str:
     """The four ways to stay, `at` the foot of a page or the end of an article: the letter large, and in one row below it
-    the page sent to a friend (friend.js; without script it is not there), Instagram and YouTube. `data-friend` names
+    the page sent to a friend (friend.js; without script it is not there), Instagram, YouTube and X, which stands first
+    for whoever came from there. `data-friend` names
     the way of a press and `data-friend-at` the place, for counting."""
     t = ctx.t
     mark = f'data-friend-at="{at}"'
@@ -2683,21 +2703,24 @@ def friend_ways(ctx: Ctx, at: str, campaign: str, button: str = "") -> str:
     <button type="button" data-friend="share" {mark} data-strings="{esc(json.dumps({"done": t["friend_copied"]}, ensure_ascii=False))}" hidden>{ICON_SEND}<b>{esc(t["friend_share"])}</b></button>
     <a data-friend="instagram" {mark} href="{INSTAGRAM}" rel="noopener me" aria-label="{esc(t["friend_instagram"])}">{LOGO_INSTAGRAM}<b>Instagram</b></a>
     <a data-friend="youtube" {mark} href="{YOUTUBE}" rel="noopener me" aria-label="{esc(t["friend_youtube"])}">{LOGO_YOUTUBE}<b>YouTube</b></a>
+    <a data-friend="x" {mark} href="{esc(X_FOLLOW)}" rel="noopener me" aria-label="{esc(t["friend_x"])}">{LOGO_X}<b>X</b></a>
   </div>"""
 
 
-def friend_button(ctx: Ctx, rest: str) -> str:
+def friend_button(ctx: Ctx, rest: str, *, article: bool = False) -> str:
     """The small button at the foot of every page (owner, 25 December 2026): "Become a friend" beside "Listen". When the
-    two come and go says friend.js; without script this one stands there and folds out."""
+    two come and go says friend.js; without script this one stands there and folds out. An article has its heart between them."""
     t = ctx.t
     campaign = re.sub(r"[^a-z0-9]+", "-", rest.lower()).strip("-") or "front"
-    return f"""<details class="friend">
+    return f"""<div class="friend-row">{heart(ctx, rest.strip("/"), "foot") if article else ""}
+<details class="friend" data-thanks="{esc(t["friend_thanks"])}">
   <summary>{ICON_FRIEND}<span>{esc(t["friend"])}</span></summary>
   <div class="friend-in">
   <p>{esc(t["friend_line"])}</p>
   {friend_ways(ctx, "foot", campaign)}
   </div>
-</details>"""
+</details>
+</div>"""
 
 
 def friend_end(ctx: Ctx, p: Post) -> str:
@@ -2706,6 +2729,7 @@ def friend_end(ctx: Ctx, p: Post) -> str:
     t = ctx.t
     own = "_essay" if essay.of(p.slug) else ""
     return f"""<section class="friend-end" aria-label="{esc(t["friend"])}">
+  {heart(ctx, p.slug, "end")}
   <h2>{esc(t["friend_end" + own])}</h2>
   <p>{esc(t["friend_end_what"])}</p>
   {friend_ways(ctx, "end", p.slug, t["friend_next" + own])}

@@ -40,6 +40,10 @@ the text. The question at the end (`friend_end`) stands directly after the last 
 "Become a friend" at the foot come once a quarter of the text has been read, elsewhere after one screen, and are gone while the
 consent question or the question at the end is on the screen (`friend.js`, `html.stay`).
 
+An article has a heart (`heart`): beside "Share", at the foot and first in the question at the end, one count at `/likes`
+(`post/<slug>`, the same in the four languages; `infra/shorts/likes.mjs`). That a reader gave it stays in the browser, in the entry
+`hardfelt-liked` that the Shorts use too: read it again before every change. Whoever gives it is asked once to stay in touch.
+
 ## Tags
 
 `tags.yaml` is the controlled vocabulary: slug, kind, name, definition and an "is not" note, in four languages. The
@@ -301,7 +305,7 @@ after it, in the words of a page and only there, as the build's last step; `tool
 - `sources.yaml`: What we read, built from the team's watchlist (verified entries only).
 - `data/social.json`: Hard Felt's accounts beyond Instagram and YouTube; `threads` stays `null` until the profile
   exists, then the footer, About and the Shorts show it (with `images/logo-threads.svg`, the platform's own mark).
-  The footer's Follow column reads Instagram, YouTube, Threads, Newsletter, RSS. The sections are named Shorts,
+  The footer's Follow column reads Instagram, YouTube, X, Threads, Newsletter, RSS. The sections are named Shorts,
   p(doom), Exponential, Listen, Benchmark and About: one line from 600 px, two rows on a phone (the owner, 12 December
   2026); `tools/check_layout.py` checks it. Chart dates are short and thinned by `axis.py` (`tools/test_axis.py`).
 - `data/newsletters.yaml`: the newsletters the editor subscribes to, shown on What we read with their stance
