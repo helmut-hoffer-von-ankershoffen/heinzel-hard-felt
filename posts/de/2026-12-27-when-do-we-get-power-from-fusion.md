@@ -1,6 +1,7 @@
 ---
 title: "Wann kommt Strom aus Kernfusion?"
 description: "2027 nicht. KI bringt dem Planen von Fusionskraftwerken vielleicht zehn Jahre Fortschritt in einem, aber das Bauen lässt sich nicht hetzen. Bob Mumgaard, der eine Fusionsmaschine baut, sagt Anfang der 2030er-Jahre, und John Holdren von der Universität Harvard würde dagegen wetten, dass es vor 2050 klappt."
+send: "1951 hat Argentiniens Präsident verkündet, er habe die Kernfusion im Griff, und dann waren viele der Geräte nicht mal angeschlossen."
 date: 2026-12-27
 order: 2
 author: "Backprop"

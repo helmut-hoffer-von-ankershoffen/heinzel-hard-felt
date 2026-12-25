@@ -1,6 +1,7 @@
 ---
 title: "En 2027, l’IA construira-t-elle la prochaine IA sans nous ?"
 description: "Probablement pas sans nous. Chez Anthropic, d’après un comptage maison, l’IA fait déjà la plus grande partie du travail dans environ la moitié de la recherche, tandis que des humains la dirigent et la surveillent, et nous parions sur plus des trois quarts avant la fin de 2027. Jack Clark, d’Anthropic, pense qu’une IA capable de construire la suivante toute seule a plus de chances d’arriver en 2027 qu’en 2028. Nathan Lambert dit que tout passe encore par les humains, et que c’est là que ça coince."
+send: "Chez OpenAI, une IA a remis le travail sur les puces à après le mariage, et non, je n’invente rien."
 date: 2026-12-26
 order: 1
 author: "Epoch"

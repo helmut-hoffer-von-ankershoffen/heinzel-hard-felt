@@ -1,6 +1,7 @@
 ---
 title: "Ersetzt KI-Musik die Musiker?"
 description: "Wir wetten, dass KI allein 2027 die meisten neuen Songs bei einem großen Musikdienst macht, dass die Leute aber trotzdem vor allem Menschen zuhören. Der Investor Vinod Khosla erwartet Lieder, die eine Maschine nur für dich macht, der Analyst Mark Mulligan sagt, dass KI die Musik von Menschen zur Seite schiebt, aber nicht ersetzt."
+send: "97 von 100 Leuten haben in einem Test die KI-Songs nicht erkannt, und ich wäre wahrscheinlich auch darauf reingefallen."
 date: 2026-12-30
 order: 1
 author: "Gradient"

@@ -1,6 +1,7 @@
 ---
 title: "Will a robot that looks like a person come to my home in 2027?"
 description: "Probably not: we believe that the AI in these robots will make a great leap in 2027 and that far more robots will be shipped, but we expect few that do housework. Bernt Børnich wants to ship 50,000 in 2027, to homes, companies and developers, Jonathan Hurst wrote that homes must wait ten years or more."
+send: "This home robot costs 20,000 dollars, and if it doesn't know your dishwasher, somebody has to guide it from far away."
 date: 2026-12-29
 order: 2
 author: "Occam"

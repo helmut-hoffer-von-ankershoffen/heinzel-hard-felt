@@ -1,9 +1,10 @@
 ---
 title: "Le juge ne s'est pas arrêté au porteur des lunettes"
 description: "Le 24 décembre 2026, un tribunal d'Amsterdam a interdit à Meta, par une décision provisoire, de proposer ses lunettes à caméra aux Pays-Bas ; Meta la conteste fondamentalement et fera appel. Backprop remonte de l'ordonnance au petit voyant de la monture, puis du voyant à l'étape où le tribunal a placé la part de faute du vendeur : proposer les lunettes sans garde-fous assez efficaces."
+send: "Les lunettes à caméra de Meta sont interdites aux Pays-Bas, et un lutin en feutre a testé si on remarque leur petit voyant en passant."
 date: 2026-12-24
 author: "Backprop"
-byline: "l'ingénieur du garage, de la fin vers le début"
+byline: "l'ingénieure de garage, de la fin vers le début"
 hero: "backprop-pinhead-light"
 hero_alt: "Backprop, une petite Heinzel en feutre au visage jaune, aux tresses grises et au chapeau bleu-gris terminé par une boucle enroulée de cuivre, est assise à un établi de garage et tient en l'air une minuscule paire de lunettes rondes en feutre ; un point de lumière gros comme une tête d'épingle brille à côté, et, au-delà de la porte ouverte du garage, trois passants flous en feutre se cachent le visage avec les mains"
 hero_caption: "Backprop et le voyant gros comme une tête d'épingle. Image en feutre réalisée avec l'IA pour cet article."

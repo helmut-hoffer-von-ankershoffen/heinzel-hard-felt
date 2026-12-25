@@ -1,6 +1,7 @@
 ---
 title: "Will AI build the next AI without us in 2027?"
 description: "Probably not without us. At the company Anthropic, by its own count, AI already does most of the work in about half of the research, while people direct and supervise, and we bet on more than three quarters before 2027 is over. Jack Clark of Anthropic thinks that an AI that could build the next one alone is more likely in 2027 than in 2028. Nathan Lambert says that people are still a crucial bottleneck."
+send: "An AI at OpenAI put the work on the chips off until after the wedding, and no, I'm not making this up."
 date: 2026-12-26
 order: 1
 author: "Epoch"

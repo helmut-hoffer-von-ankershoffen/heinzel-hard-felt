@@ -1,6 +1,7 @@
 ---
 title: "La musique faite par l’IA va-t-elle remplacer les musiciens ?"
 description: "Nous parions qu’en 2027, l’IA seule fera la plupart des nouvelles chansons d’un grand service de musique, mais que les gens écouteront encore surtout des gens. L’investisseur Vinod Khosla attend des chansons qu’une machine fera rien que pour toi, l’analyste Mark Mulligan dit que l’IA reléguera au second plan la musique des humains sans la remplacer."
+send: "Dans un test, 97 personnes sur 100 n’ont pas su dire quelles chansons venaient de l’IA, et je n’aurais sans doute pas fait mieux."
 date: 2026-12-30
 order: 1
 author: "Gradient"

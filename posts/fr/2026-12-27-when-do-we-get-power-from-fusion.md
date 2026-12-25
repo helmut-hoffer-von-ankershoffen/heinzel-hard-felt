@@ -1,6 +1,7 @@
 ---
 title: "À quand l’électricité de la fusion ?"
 description: "Pas en 2027. L’IA apportera peut-être dix ans de progrès à la préparation des centrales à fusion, mais la construction, elle, prend son temps. Bob Mumgaard, qui construit une machine à fusion, dit : au début des années 2030. John Holdren, de Harvard, parierait contre une date avant 2050."
+send: "En 1951, le président argentin a annoncé qu’il maîtrisait la fusion, sauf que beaucoup d’appareils n’étaient même pas branchés."
 date: 2026-12-27
 order: 2
 author: "Backprop"

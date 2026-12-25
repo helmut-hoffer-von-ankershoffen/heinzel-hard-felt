@@ -1,6 +1,7 @@
 ---
 title: "Baut KI die nächste KI 2027 ohne uns?"
 description: "Ohne uns wahrscheinlich nicht. Bei der Firma Anthropic macht KI, so zählt die Firma selbst, schon in etwa der Hälfte der Forschung den größten Teil der Arbeit, während Menschen die Richtung vorgeben und sie beaufsichtigen, und wir wetten auf mehr als drei Viertel, bevor 2027 vorbei ist. Jack Clark von Anthropic glaubt, dass eine KI, die allein die nächste bauen könnte, eher 2027 kommt als 2028. Nathan Lambert sagt, dass das Tempo noch immer entscheidend an den Menschen hängt."
+send: "Bei OpenAI hat eine KI die Arbeit an den Chips auf die Zeit nach der Hochzeit verschoben, und nein, das habe ich mir nicht ausgedacht."
 date: 2026-12-26
 order: 1
 author: "Epoch"

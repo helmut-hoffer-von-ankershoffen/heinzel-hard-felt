@@ -1,6 +1,7 @@
 ---
 title: "Will cars drive themselves where I live?"
 description: "In 15 American cities they already do, and we bet that in 2027 the first place in Europe opens such cars to everybody, but not Munich. Waymo wants to open there towards the end of 2027, Christian Wolmar says that such cars will not work in crowded cities such as London and Rome."
+send: "In 15 American cities you can already get a taxi with no driver, and this is why you can't order one in Munich yet."
 date: 2026-12-30
 order: 2
 author: "Latency"

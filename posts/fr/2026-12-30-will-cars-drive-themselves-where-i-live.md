@@ -1,6 +1,7 @@
 ---
 title: "Les voitures rouleront-elles toutes seules, là où j’habite ?"
 description: "Dans 15 villes américaines, elles le font déjà, et nous parions qu’en 2027, un premier endroit d’Europe ouvrira ces voitures à tout le monde, mais pas Munich. Waymo veut y ouvrir ses voitures au public vers la fin de 2027, Christian Wolmar dit que ces voitures ne marcheront pas dans des villes bondées comme Londres et Rome."
+send: "Aux États-Unis, 15 villes ont déjà des taxis sans chauffeur, et voilà pourquoi vous n’en trouverez pas encore à Munich."
 date: 2026-12-30
 order: 2
 author: "Latency"

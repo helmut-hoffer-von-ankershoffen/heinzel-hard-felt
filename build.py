@@ -271,6 +271,8 @@ class Version:
     notes: int
     hero_alt: str
     hero_caption: str
+    hook: str = ""  # two short lines under the title: what happened and why it is odd (optional, in all four or in none)
+    send: str = ""  # the sentence a reader sends to a friend with the page (optional; else the description's first)
 
 
 @dataclass
@@ -286,6 +288,8 @@ class Post:
     author_slug: str
     events: list[str] = field(default_factory=list)  # timeline event ids the post covers (frontmatter `events:`)
     versions: dict[str, Version] = field(default_factory=dict)
+    words: int = 0  # of the English text, without its frame: the minutes are the same in every language
+    sources: int = 0
 
     def path(self, lang: str) -> str:
         """The post's path on the site in one language."""
@@ -381,6 +385,15 @@ def load_post(path: Path, vocabulary: dict[str, Tag], chrome: dict[str, dict[str
     post.versions["en"] = version("en", meta, body, chrome)
     for lang in LIVE[1:]:
         post.versions[lang] = version(lang, *translation(post, path, lang, vocabulary), chrome)
+    text, frame = split_frame(body, chrome["en"])
+    post.words = len(re.sub(r"\[\[\d+\]\]|\]\([^)]*\)", " ", text).split())
+    post.sources = len(source_titles(frame.get("sources", "")))
+    for name in ("hook", "send"):  # a line in some languages only is shown in none, and the build says so
+        said = [lang for lang in LIVE if getattr(post.versions[lang], name)]
+        if said and len(said) < len(LIVE):
+            print(f"note: {where}: `{name}` only in {', '.join(said)}; not shown until every language has it")
+            for lang in said:
+                setattr(post.versions[lang], name, "")
     return post
 
 
@@ -435,6 +448,8 @@ def version(lang: str, meta: dict[str, str], body: str, chrome: dict[str, dict[s
         notes=len(re.findall(r"\[\[\d+\]\]", body)),
         hero_alt=meta.get("hero_alt", ""),
         hero_caption=meta.get("hero_caption", ""),
+        hook=meta.get("hook", ""),
+        send=meta.get("send", ""),
     )
 
 
@@ -609,7 +624,7 @@ def sections(t: dict) -> list[tuple[str, str]]:
     ]
 
 
-def masthead(ctx: Ctx, rest: str, *, home: bool, compact: bool = False) -> str:
+def masthead(ctx: Ctx, rest: str, *, home: bool, compact: bool = False, article: bool = False) -> str:
     """The top bar (greeting, languages, theme; fixed) and the masthead: the felt cover and wordmark, the purpose on the front page, the sections."""
     t, pre = ctx.t, prefix(ctx.lang)
     tag = "h1" if home else "p"
@@ -636,11 +651,13 @@ def masthead(ctx: Ctx, rest: str, *, home: bool, compact: bool = False) -> str:
         return f'{head} data-short="{esc(short[href])}">{mark if home else ""}<span>{esc(label)}</span></a>'
 
     nav = "".join(nav_link(href, label) for href, label in links)
-    return f"""<div class="top">
+    # An article on a phone: one thin bar, the wordmark at its left (style.css); the masthead is for wider screens there.
+    bar_mark = f'<a class="bar-mark" href="{pre}/">{WORDMARK}</a>' if article else ""
+    return f"""<div class="top{" top-article" if article else ""}">
 <div class="topbar">
   <p class="greeting">{esc(t["signoff"])}</p>
   <div class="topbar-tools">
-    {topbar_updated(ctx, home=home)}
+    {bar_mark}{topbar_updated(ctx, home=home)}
     {switch(ctx, rest)}
     <button class="theme-switch" type="button" aria-label="{esc(t["theme_switch"])}">{THEME_ICON}</button>
   </div>
@@ -2135,9 +2152,45 @@ ICON_SEND = (
 )
 
 
-ICON_FRIEND = (
-    '<svg class="ic-friend" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3S3.6 15.4 3.6 9.3A4.6 4.6 0 0 1 12 6.7a4.6 4.6 0 0 1 8.4 2.6c0 6.1-8.4 11-8.4 11z"/></svg>'
+ICON_FRIEND = (  # a small pointed felt hat, its tip bent; not a heart, which readers took for a donation
+    '<svg class="ic-friend" viewBox="0 0 24 24" aria-hidden="true"><path class="hat" d="M5.4 17.2C6.7 11.6 9 6.6 13.2 3.2c1-.8 2.5-.9 3.7-.3 1.5.7 2.4 2 2.7 3.6-1.3-1-2.6-1.2-3.7-.6 1 3.500 1.900 7.300 2.600 11.300z"/>'
+    '<path class="brim" d="M2.8 18.300c5.800 1.700 12.600 1.700 18.400 0"/></svg>'
 )
+
+
+WORDS_A_MINUTE = 200
+
+
+def send_line(v: Version) -> str:
+    """What a reader sends to a friend with the page's address: the post's own `send`, else the description's first sentence."""
+    return v.send or re.split(r"(?<=[^\d][.!?…])\s+|(?<=[。！？])", v.description, maxsplit=1)[0].strip()
+
+
+def who_line(ctx: Ctx, p: Post, author: str) -> str:
+    """A phone's one line on who writes: "Backprop, an AI · 5 minutes · 7 sources". That it is an AI stands first and
+    plainly; the minutes come from the words of the English text, the sources are counted."""
+    t = ctx.t
+    name = f'<a href="{team_href(ctx, p.author_slug)}">{esc(author)}</a>' if p.author_slug in AUTHORS else esc(author)
+    several = ":" in author or "," in author
+    minutes = max(1, round(p.words / WORDS_A_MINUTE))
+    parts = [esc(t["who_ais" if several else "who_ai"]).replace("{name}", name)]
+    parts.append(esc(t["listen_minute"] if minutes == 1 else t["listen_minutes"].replace("{n}", str(minutes))))
+    if p.sources:
+        parts.append(esc(t["who_source"] if p.sources == 1 else t["who_sources"].replace("{n}", str(p.sources))))
+    return " · ".join(f"<span>{x}</span>" for x in parts)
+
+
+def with_brief(ctx: Ctx, v: Version, body: str) -> str:
+    """A phone reads the text first: the abstract and the key facts wait there in one closed line after the first
+    paragraph. A wide screen shows them beside the text as ever (style.css shows one of the two)."""
+    facts = f'<h2 class="frame-head">{esc(ctx.t["k_facts"])}</h2>\n  {v.frame["k_facts"]}' if "k_facts" in v.frame else ""
+    line = f"""<details class="brief">
+  <summary>{esc(ctx.t["brief"])}</summary>
+  <p>{esc(v.description)}</p>
+  {facts}
+</details>"""
+    first, end, rest = body.partition("</p>\n")
+    return f"{first}{end}{line}\n{rest}" if end else f"{body}\n{line}"
 
 
 def share_control(ctx: Ctx, p: Post) -> str:
@@ -2145,22 +2198,22 @@ def share_control(ctx: Ctx, p: Post) -> str:
     plain links, which also opens without script. Nothing is loaded from anyone. `data-share` names the target of a
     press and `data-article` the article, for counting."""
     t = ctx.t
-    title = p.versions[ctx.lang].title
+    title, send = p.versions[ctx.lang].title, send_line(p.versions[ctx.lang])  # a friend gets a sentence, not a title
     url = f"{SITE}{p.path(ctx.lang)}"
-    u, ti, both = (quote(x, safe="") for x in (url, title, f"{title} {url}"))
+    u, ti, said, both = (quote(x, safe="") for x in (url, title, send, f"{send} {url}"))
     who = f'data-article="{p.slug}"'
     strings = json.dumps({"done": t["art_share_copied"], "failed": t["art_share_failed"]}, ensure_ascii=False)
     links = "".join(
         f'<li><a data-share="{key}" {who} href="{esc(href)}" target="_blank" rel="noopener noreferrer">{name}</a></li>'
         for key, name, href in (
             ("threads", "Threads", f"https://www.threads.com/intent/post?text={both}"),
-            ("x", "X", f"https://x.com/intent/post?text={ti}&url={u}"),
+            ("x", "X", f"https://x.com/intent/post?text={said}&url={u}"),
             ("linkedin", "LinkedIn", f"https://www.linkedin.com/sharing/share-offsite/?url={u}"),
             ("whatsapp", "WhatsApp", f"https://wa.me/?text={both}"),
         )
     )
-    mail = esc(f"mailto:?subject={ti}&body={u}")
-    return f"""<details class="art-share">
+    mail = esc(f"mailto:?subject={ti}&body={both}")
+    return f"""<details class="art-share" data-send="{esc(send)}">
   <summary {who}>{ICON_SEND}<span>{esc(t["art_share"])}</span></summary>
   <ul>
     <li class="art-copy" hidden><button type="button" data-share="copy" {who} data-strings="{esc(strings)}">{esc(t["art_share_copy"])}</button></li>
@@ -2186,17 +2239,20 @@ def post_page(ctx: Ctx, p: Post, posts: list[Post]) -> str:
   <summary>{esc(ctx.t["how_made"])}</summary>
   {v.frame["how_made"]}
 </details>"""
-    body = f"""{masthead(ctx, rest, home=False)}
+    meta = f"""<p class="post-meta"><time class="meta" datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time></p>
+    {chips(ctx, p.tags)}
+    {share_control(ctx, p)}"""
+    body = f"""{masthead(ctx, rest, home=False, article=True)}
 <main id="main">
-<article class="post{" essay" if essay.of(p.slug) else ""}" data-article="{p.slug}">
+<article class="post{" essay" if essay.of(p.slug) else ""}" data-article="{p.slug}" data-send="{esc(send_line(v))}">
   <header class="post-head">
     <h1 class="post-title">{esc(v.title)}</h1>
+    {f'<p class="hook">{esc(v.hook)}</p>' if v.hook else ""}
+    <p class="who">{who_line(ctx, p, v.author)}</p>
     <p class="byline">{author_link(ctx, p, v.author, marks(p), beside_otto=True)}</p>
     <p class="affiliation">{esc(v.byline)}</p>
     {otto_tag(ctx, p.slug, cls=" post-tag")}
-    <p class="post-meta"><time class="meta" datetime="{p.date.isoformat()}">{long_date(p.date, ctx.lang)}</time></p>
-    {chips(ctx, p.tags)}
-    {share_control(ctx, p)}
+    <div class="post-more">{meta}</div>
   </header>
   {essay.player(p.slug, ctx.t, ctx.lang)}
   <figure class="hero">
@@ -2206,13 +2262,16 @@ def post_page(ctx: Ctx, p: Post, posts: list[Post]) -> str:
   <div class="article-grid">
     <p class="standfirst"><span class="abstract-label">{esc(ctx.t["abstract"])}</span> {esc(v.description)}</p>
     {frame_box(ctx, v, "k_facts", "frame facts")}
+    <div class="post-text">
     <div class="post-body">
-{essay.with_film(v.body, p.slug, ctx.t, ctx.lang)}
+{with_brief(ctx, v, essay.with_film(v.body, p.slug, ctx.t, ctx.lang))}
+    </div>
+    {friend_end(ctx, p)}
     </div>
     {clip.place(p.slug, ctx.t, ctx.lang)}
+    <div class="post-more">{meta}</div>
   </div>{essay.bets(p.slug, ctx.t, ctx.lang)}{essay.series_line(p.slug, ctx.t, ctx.lang)}
   {frame_box(ctx, v, "k_remember", "frame remember")}
-  {friend_end(ctx, p, v.author)}
   {shop.article_block(sys.modules[__name__], ctx, p.slug)}
   {author_card(ctx, p)}
   {read_next(ctx, p, posts)}
@@ -2611,23 +2670,25 @@ def listen_index(ctx: Ctx) -> str:
     )
 
 
-def friend_ways(ctx: Ctx, at: str, campaign: str) -> str:
-    """The four ways to stay, `at` the foot of a page or the end of an article: the newsletter first and largest, then
-    Instagram and YouTube, then the page sent to a friend (friend.js; without script it is not there). `data-friend`
-    names the way of a press and `data-friend-at` the place, for counting."""
+def friend_ways(ctx: Ctx, at: str, campaign: str, button: str = "") -> str:
+    """The four ways to stay, `at` the foot of a page or the end of an article: the letter large, and in one row below it
+    the page sent to a friend (friend.js; without script it is not there), Instagram and YouTube. `data-friend` names
+    the way of a press and `data-friend-at` the place, for counting."""
     t = ctx.t
     mark = f'data-friend-at="{at}"'
     letter = f"{NEWSLETTER}?utm_source=hard-felt&utm_medium=friend&utm_campaign={campaign}&utm_content={at}"
+    note = "" if button else f"<small>{esc(t['friend_letter_note'])}</small>"  # at the end the words above say it
     return f"""<div class="fw">
-    <a class="fw-letter" data-friend="newsletter" {mark} href="{esc(letter)}" rel="noopener">{LOGO_NEWSLETTER}<span><b>{esc(t["friend_letter"])}</b><small>{esc(t["friend_letter_note"])}</small></span></a>
-    <a data-friend="instagram" {mark} href="{INSTAGRAM}" rel="noopener me">{LOGO_INSTAGRAM}<span><b>{esc(t["friend_instagram"])}</b></span></a>
-    <a data-friend="youtube" {mark} href="{YOUTUBE}" rel="noopener me">{LOGO_YOUTUBE}<span><b>{esc(t["friend_youtube"])}</b></span></a>
-    <button type="button" data-friend="share" {mark} data-strings="{esc(json.dumps({"done": t["friend_copied"]}, ensure_ascii=False))}" hidden>{ICON_SEND}<span><b>{esc(t["friend_share"])}</b></span></button>
+    <a class="fw-letter" data-friend="newsletter" {mark} href="{esc(letter)}" rel="noopener">{LOGO_NEWSLETTER}<span><b>{esc(button or t["friend_letter"])}</b>{note}</span></a>
+    <button type="button" data-friend="share" {mark} data-strings="{esc(json.dumps({"done": t["friend_copied"]}, ensure_ascii=False))}" hidden>{ICON_SEND}<b>{esc(t["friend_share"])}</b></button>
+    <a data-friend="instagram" {mark} href="{INSTAGRAM}" rel="noopener me" aria-label="{esc(t["friend_instagram"])}">{LOGO_INSTAGRAM}<b>Instagram</b></a>
+    <a data-friend="youtube" {mark} href="{YOUTUBE}" rel="noopener me" aria-label="{esc(t["friend_youtube"])}">{LOGO_YOUTUBE}<b>YouTube</b></a>
   </div>"""
 
 
 def friend_button(ctx: Ctx, rest: str) -> str:
-    """The small button at the foot of every page (owner, 25 December 2026): "Become a friend" beside "Listen"."""
+    """The small button at the foot of every page (owner, 25 December 2026): "Become a friend" beside "Listen". When the
+    two come and go says friend.js; without script this one stands there and folds out."""
     t = ctx.t
     campaign = re.sub(r"[^a-z0-9]+", "-", rest.lower()).strip("-") or "front"
     return f"""<details class="friend">
@@ -2639,13 +2700,15 @@ def friend_button(ctx: Ctx, rest: str) -> str:
 </details>"""
 
 
-def friend_end(ctx: Ctx, p: Post, author: str) -> str:
-    """The same four ways where a reader has come to the end of an article."""
+def friend_end(ctx: Ctx, p: Post) -> str:
+    """The question, directly after the last sentence of the text. The letter brings the night's articles and the day's
+    five headlines, never an essay: so an essay's words promise the nights, not the next essay."""
     t = ctx.t
+    own = "_essay" if essay.of(p.slug) else ""
     return f"""<section class="friend-end" aria-label="{esc(t["friend"])}">
-  <h2>{esc(t["friend"])}</h2>
-  <p>{esc(t["friend_end"].replace("{author}", author))}</p>
-  {friend_ways(ctx, "end", p.slug)}
+  <h2>{esc(t["friend_end" + own])}</h2>
+  <p>{esc(t["friend_end_what"])}</p>
+  {friend_ways(ctx, "end", p.slug, t["friend_next" + own])}
 </section>"""
 
 

@@ -1,6 +1,7 @@
 ---
 title: "When do we get power from fusion?"
 description: "Not in 2027. AI may bring ten years of progress to the planning of fusion power stations, but the building takes its own time. Bob Mumgaard, who builds a fusion machine, says early 2030s, and John Holdren of Harvard would bet against it before 2050."
+send: "In 1951 a president announced that he had fusion under control, and it turned out many of the instruments weren't even connected."
 date: 2026-12-27
 order: 2
 author: "Backprop"

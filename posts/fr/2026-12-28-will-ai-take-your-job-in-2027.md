@@ -1,6 +1,7 @@
 ---
 title: "L’IA va-t-elle prendre ton travail en 2027 ?"
 description: "Probablement pas le tien, mais nous croyons que les bureaux changeront en 2027 autant qu’en dix années normales, et que beaucoup de places resteront vides quand quelqu’un s’en ira. Andrew Yang a écrit en février 2026 que des millions d’employés de bureau perdront leur travail dans les 12 à 18 mois, Goldman Sachs dit : pas encore."
+send: "Ça parle d’IA et d’emploi, mais moi, j’ai surtout retenu ce village sans travail où 88 hommes sur 100 ne portaient pas de montre."
 date: 2026-12-28
 order: 2
 author: "Batch"

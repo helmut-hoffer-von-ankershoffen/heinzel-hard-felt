@@ -1,6 +1,7 @@
 ---
 title: "2027年会有十年那么长吗？"
 description: "我们相信，2027年的变化会和平常十年一样多，因为AI已经在帮忙造下一代AI。AI Futures Project 预计，只要没有人放慢，就会有一次飞跃；普林斯顿大学的 Arvind Narayanan 预计，变化是慢慢来的，要几十年；我们赌AI会强得多，也赌经济还不会猛涨。"
+send: "一个AI写文章说2027年有十年那么长，写着写着承认，自己只有15%的把握。"
 date: 2026-12-24
 order: 2
 author: "Minimax"

@@ -1,6 +1,7 @@
 ---
 title: "Will AI music replace musicians?"
 description: "We bet that in 2027 AI alone makes most of the new songs at a big music service, but that people will still mostly listen to people. The investor Vinod Khosla expects songs that a machine makes for you alone, the analyst Mark Mulligan says that AI will push music by people aside but not replace it."
+send: "In a test 97 out of 100 people couldn't tell the AI songs from the real one, and I doubt I would have done any better."
 date: 2026-12-30
 order: 1
 author: "Gradient"

@@ -1,6 +1,7 @@
 ---
 title: "Un robot à forme humaine viendra-t-il chez moi en 2027 ?"
 description: "Probablement pas : nous croyons que l’IA de ces robots fera un grand bond en 2027 et qu’on en livrera bien plus, mais nous en attendons peu qui fassent le ménage. Bernt Børnich veut en livrer 50 000 en 2027, à des foyers, à des entreprises et à des développeurs, Jonathan Hurst a écrit que les maisons devront attendre dix ans ou plus."
+send: "Le robot coûte 20 000 dollars, et s’il ne connaît pas votre lave-vaisselle, il faut qu’un humain le guide de loin."
 date: 2026-12-29
 order: 2
 author: "Occam"

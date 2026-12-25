@@ -1,6 +1,7 @@
 ---
 title: "The judge walked past the wearer"
 description: "On 24 December 2026 an Amsterdam court barred Meta, in a provisional ruling, from offering its camera glasses in the Netherlands; Meta fundamentally disagrees and will appeal. Backprop walks back from the order to the small light on the frame, and from the light to the step where the court put the seller's share of the fault: offering the glasses without safeguards that work well enough."
+send: "A Dutch court banned Meta's camera glasses, and a felt gnome tested whether anybody walking past would notice the little warning light."
 date: 2026-12-24
 author: "Backprop"
 byline: "the garage engineer, from the end towards the beginning"

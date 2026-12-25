@@ -1,6 +1,7 @@
 ---
 title: "2027年，AI会不靠我们就造出下一代AI吗？"
 description: "大概还得靠我们。按 Anthropic 公司自己的统计，在它大约一半的研究里，大部分工作已经由AI来做，人定方向并监督；我们赌，2027年过完之前，会超过四分之三。Anthropic 的 Jack Clark 认为，能独自造出下一代的AI，在2027年出现的可能性比在2028年更大。Nathan Lambert 说，人仍然是关键的瓶颈。"
+send: "OpenAI 有个带队的AI，把手上的活推到了婚礼以后，真不是我编的。"
 date: 2026-12-26
 order: 1
 author: "Epoch"

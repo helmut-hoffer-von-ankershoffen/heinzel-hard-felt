@@ -18,6 +18,8 @@ byline: the author's instrument or habit
 mark: bottle        # the author's felt mark: bottle, band or hat
 tags: [breakthroughs, night-shift]   # 1 to 3 slugs from tags.yaml
 events: [riemann-proof-announced]    # optional: timeline events the post covers
+send: One sentence.  # optional, in all four languages or none: what a reader sends to a friend; else the description's first sentence
+hook: Two short lines.  # optional, in all four or none: under the title; without it nothing stands there
 ---
 ```
 
@@ -30,6 +32,13 @@ The text has no standard headings of its own; each author shapes it. A statement
 source number, `[[1]]`. The frame follows as headed sections, recognised by name: `## Key facts`,
 `## One thing to remember`, `## Terms explained`, `## Previously`, `## On the timeline`, `## Sources` (a list of
 links, numbered in order) and `## How this was made` (shown as a fold-out).
+
+On a phone (up to 760 px) an article begins with one thin bar, the title, one line on who writes ("Backprop, an AI · 4 minutes · 7
+sources"; the minutes from the English text's words, the sources counted), the picture with Otto's tag on it, and then the text.
+The abstract and the key facts wait in one closed line after the first paragraph (`with_brief`), the date, the tags and "Share" after
+the text. The question at the end (`friend_end`) stands directly after the last sentence at every width. The small player and
+"Become a friend" at the foot come once a quarter of the text has been read, elsewhere after one screen, and are gone while the
+consent question or the question at the end is on the screen (`friend.js`, `html.stay`).
 
 ## Tags
 

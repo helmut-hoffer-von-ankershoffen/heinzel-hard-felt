@@ -1,6 +1,7 @@
 ---
 title: "Nimmt dir KI 2027 den Job weg?"
 description: "Deinen wahrscheinlich nicht, aber wir glauben, dass sich die Büros 2027 so stark verändern wie in zehn normalen Jahren und dass viele Schreibtische leer bleiben, wenn jemand geht. Andrew Yang schrieb im Februar 2026, dass innerhalb von 12 bis 18 Monaten Millionen Büroangestellte ihre Arbeit verlieren, Goldman Sachs sagt: noch nicht."
+send: "Es geht um KI und Jobs, aber hängen geblieben ist mir das Dorf ohne Arbeit, in dem 88 von 100 Männern keine Uhr trugen."
 date: 2026-12-28
 order: 2
 author: "Batch"

@@ -18,7 +18,7 @@
     summary.addEventListener("click", event => {
       if (!native) return;
       event.preventDefault();
-      const text = box.dataset.text;
+      const text = box.dataset.send || box.dataset.text; // an article's sentence for a friend, or the shop's words
       navigator.share(text ? { title, text, url } : { title, url }).catch(error => {
         if (error && error.name === "AbortError") return; // the reader closed the sheet
         // The sheet does not work here: the menu takes over.
@@ -50,6 +50,7 @@
       setTimeout(() => { button.textContent = label; }, 2000);
     };
     const words = JSON.parse(button.dataset.strings);
-    copyText(url).then(() => say(words.done), () => say(words.failed));
+    const send = button.closest(".art-share").dataset.send;
+    copyText(send ? `${send} ${url}` : url).then(() => say(words.done), () => say(words.failed));
   });
 })();

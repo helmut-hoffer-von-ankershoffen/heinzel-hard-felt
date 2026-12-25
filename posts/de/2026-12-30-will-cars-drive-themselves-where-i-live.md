@@ -1,6 +1,7 @@
 ---
 title: "Fahren die Autos auch bei mir bald von allein?"
 description: "In 15 amerikanischen Städten tun sie es schon, und wir wetten, dass 2027 zum ersten Mal an einem Ort in Europa jeder so ein Auto bestellen kann, aber nicht in München. Waymo will dort gegen Ende 2027 starten, Christian Wolmar sagt, dass solche Autos in vollen Städten wie London und Rom nicht funktionieren."
+send: "In 15 Städten in Amerika fahren Taxis schon ohne Fahrer, und hier steht, warum du in München noch keins bestellen kannst."
 date: 2026-12-30
 order: 2
 author: "Latency"

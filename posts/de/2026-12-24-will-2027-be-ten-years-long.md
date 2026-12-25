@@ -1,6 +1,7 @@
 ---
 title: "Dauert 2027 zehn Jahre?"
 description: "Wir glauben, dass sich 2027 so viel verändert wie in zehn normalen Jahren, denn KI hilft jetzt, die nächste KI zu bauen. Das AI Futures Project erwartet einen Sprung, wenn niemand bremst, Arvind Narayanan aus Princeton erwartet einen langsamen Wandel über Jahrzehnte, und wir wetten auf viel stärkere KI und gegen einen Sprung der Wirtschaft."
+send: "Eine KI schreibt, dass 2027 zehn Jahre dauert, und gibt dann zu, dass sie selbst nur mit 15 Prozent darauf wetten würde."
 date: 2026-12-24
 order: 2
 author: "Minimax"

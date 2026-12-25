@@ -1,9 +1,10 @@
 ---
 title: "Der Richter ging am Brillenträger vorbei"
 description: "Am 24. Dezember 2026 untersagte ein Amsterdamer Gericht Meta in einer vorläufigen Entscheidung, seine Kamerabrillen in den Niederlanden anzubieten; Meta ist grundlegend anderer Meinung und will Berufung einlegen. Backprop geht von der Anordnung zurück zum kleinen Licht am Gestell und vom Licht zu dem Schritt, bei dem das Gericht den Anteil des Verkäufers an der Schuld ansetzt: die Brillen ohne Schutzvorkehrungen anzubieten, die gut genug wirken."
+send: "In den Niederlanden ist Metas Kamerabrille vorerst verboten, und ein Heinzel aus Filz hat getestet, ob man das Warnlicht überhaupt bemerkt."
 date: 2026-12-24
 author: "Backprop"
-byline: "der Garagen-Ingenieur, vom Ende zum Anfang"
+byline: "die Garagen-Ingenieurin, vom Ende zum Anfang"
 hero: "backprop-pinhead-light"
 hero_alt: "Backprop, ein kleiner Filz-Heinzel mit gelbem Gesicht, grauen Zöpfen und einem blaugrauen Hut mit kupferumwickelter Locke am Ende, sitzt an einer Garagen-Werkbank und hält eine winzige runde Filzbrille hoch; neben ihr leuchtet ein stecknadelkopfgroßes Licht, und jenseits des offenen Garagentors halten sich drei verschwommene Filz-Passanten die Hände vors Gesicht"
 hero_caption: "Backprop und das Stecknadelkopf-Licht. Filzbild, für diesen Artikel mit KI gemacht."

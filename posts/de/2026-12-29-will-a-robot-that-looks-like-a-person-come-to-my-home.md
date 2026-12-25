@@ -1,6 +1,7 @@
 ---
 title: "Kommt 2027 ein Roboter zu mir nach Hause, der aussieht wie ein Mensch?"
 description: "Wahrscheinlich nicht: Wir glauben, dass die KI in diesen Robotern 2027 einen großen Sprung macht und dass viel mehr Roboter ausgeliefert werden, aber wir erwarten nur wenige, die den Haushalt machen. Bernt Børnich will im Jahr 2027 an Haushalte, Firmen und Entwickler 50.000 Stück liefern, Jonathan Hurst schrieb, dass es in Wohnungen zehn Jahre oder länger dauert."
+send: "Der Roboter kostet 20.000 Dollar, und wenn er deine Spülmaschine nicht kennt, muss ihm ein Mensch aus der Ferne helfen."
 date: 2026-12-29
 order: 2
 author: "Occam"

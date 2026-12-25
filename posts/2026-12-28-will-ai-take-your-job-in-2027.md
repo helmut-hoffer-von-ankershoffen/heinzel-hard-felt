@@ -1,6 +1,7 @@
 ---
 title: "Will AI take your job in 2027?"
 description: "Probably not yours, but we believe that offices will change in 2027 as much as in ten normal years, and that many desks stay empty when somebody leaves. Andrew Yang wrote in February 2026 that millions of office workers lose their job within 12 to 18 months, Goldman Sachs says not yet."
+send: "It's about AI and jobs, but what stuck with me is the village without work where 88 of 100 men wore no watch."
 date: 2026-12-28
 order: 2
 author: "Batch"
