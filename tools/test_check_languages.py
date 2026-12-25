@@ -372,7 +372,7 @@ class Broken(unittest.TestCase):
         def bump(match: re.Match[str]) -> str:
             return f"{match[1]}{match[2]},{(int(match[3]) + 1) % 10}"
 
-        self.edit("de/index.html", lambda s: re.sub(r'(<span class="jm">.*?</svg>)(\d)[.,](\d)', bump, s, count=1))
+        self.edit("de/index.html", lambda s: re.sub(r'(<span class="jm"[^>]*>.*?</svg>)(\d)[.,](\d)', bump, s, count=1))
         self.assert_reported(self.found(only="^index.html$"), "de/index.html", "structure", "span.jm")
 
     def test_another_score_in_the_german_table(self) -> None:
