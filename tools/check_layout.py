@@ -42,6 +42,7 @@ from __future__ import annotations
 import argparse
 import functools
 import http.server
+import itertools
 import json
 import re
 import struct
@@ -53,7 +54,7 @@ from collections.abc import Callable
 from pathlib import Path
 
 from playwright.sync_api import Error as PlaywrightError
-from playwright.sync_api import Browser, ConsoleMessage, Page, Playwright, sync_playwright
+from playwright.sync_api import Browser, BrowserContext, ConsoleMessage, Page, Playwright, sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -298,6 +299,22 @@ def usage_fixture(lang: str) -> tuple[str, int]:
 ORDER = (".post-body", ".endmatter .terms", ".endmatter .previously", ".endmatter .timeline", ".endmatter .sources", ".post > .box", ".post > .meter-box")
 
 
+# The small player and "Become a friend" are not there in a page's first screen, while the consent question is open or while
+# the question at the end is on the screen (friend.js, html.stay). That rule is friend_sweep's. The sweeps of the player test
+# what the player does once it is there, so they hold it there.
+HELD = """(() => {
+  const hold = () => { const root = document.documentElement; if (root && !root.classList.contains("stay")) root.classList.add("stay"); };
+  const start = () => { hold(); new MutationObserver(hold).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] }); };
+  if (document.documentElement) start(); else addEventListener("DOMContentLoaded", start);
+})()"""
+
+
+def held(ctx: BrowserContext) -> BrowserContext:
+    """A context in which the small buttons at the foot always stand."""
+    ctx.add_init_script(HELD)
+    return ctx
+
+
 def order_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:
     """On every article, in every language: the body, terms, previously, timeline entries, sources, the box, the meter, in that order."""
     posts = sorted(p.stem[11:] for p in (ROOT / "posts").glob("*.md"))
@@ -510,6 +527,8 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
         path = self.path.split("?", maxsplit=1)[0]
         if path == "/audio/latest.json":
             body, kind = json.dumps(audio_manifest()).encode(), "application/json"
+        elif path == "/likes":
+            body, kind = b'{"likes": {}}', "application/json"
         elif m := re.fullmatch(r"/audio/fixture/(\d{1,4})\.wav", path):
             body, kind = wav(int(m.group(1))), "audio/wav"
         elif m := re.fullmatch(r"/audio/fixture/([a-z-]+\.[a-z]{2})\.captions\.json", path):
@@ -1060,7 +1079,7 @@ def listen_foot(pw: Playwright, base: str, say: Callable[[str], None], only: str
         browser = getattr(pw, engine).launch()
         for short in (False, True) if engine == "webkit" else (False,):  # only Safari is ever lifted (listen.js)
             where = f"foot {engine} {device}{', a short visual viewport' if short else ''}"
-            ctx = browser.new_context(**pw.devices[device])
+            ctx = held(browser.new_context(**pw.devices[device]))
             if short:
                 ctx.add_init_script(SHORT_VIEW)
             page = ctx.new_page()
@@ -1126,7 +1145,7 @@ def foot_while_opening(browser: Browser, device: dict, base: str, say: Callable[
     event. Chrome: never a lift. Safari: a gap that goes by itself is none; one that stays raises the bars, and when it
     goes without an event they come down again."""
     for name, agent in (("Chrome on an iPhone", CHROME_IOS), ("Safari", device["user_agent"])):
-        ctx = browser.new_context(**(device | {"user_agent": agent}))
+        ctx = held(browser.new_context(**(device | {"user_agent": agent})))
         ctx.add_init_script("window.__atStart = 130;" + SHORT_VIEW + ";" + LIFTS + ";" + SETTLES)
         page = ctx.new_page()
         page.set_default_timeout(15000)
@@ -1165,11 +1184,11 @@ def listen_defaults(pw: Playwright, base: str, problems: list[str], only: int | 
     for engine, device, lang, name in configs if only is None else configs[only : only + 1]:
         browser = getattr(pw, engine).launch()
         if device is None:
-            ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+            ctx = held(browser.new_context(viewport={"width": 1280, "height": 900}))
         elif isinstance(device, str):
-            ctx = browser.new_context(**pw.devices[device])
+            ctx = held(browser.new_context(**pw.devices[device]))
         else:
-            ctx = browser.new_context(**device)
+            ctx = held(browser.new_context(**device))
         page = ctx.new_page()
         page.set_default_timeout(15000)
         where = f"defaults {engine} {name}"
@@ -1299,7 +1318,7 @@ def listen_same_place(pw: Playwright, base: str, problems: list[str], only: str 
 
     for engine in ("chromium", "webkit") if only is None else (only,):
         browser = getattr(pw, engine).launch()
-        ctx = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
+        ctx = held(browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True))
         page = ctx.new_page()
         page.set_default_timeout(15000)
 
@@ -1406,7 +1425,7 @@ def listen_same_place(pw: Playwright, base: str, problems: list[str], only: str 
                     say(f"{lang}/: a place kept in French shows as {there}, not {want}")
             # What article pages wrote before: the piece's own file, at 0 when only visited (no place), else played.
             for t, title, sub in ((0, None, None), (70, str(parts[at]["title"]["en"]), f"{i18n['en']['listen_resume']} · {clock(begins('en')[at] + 70)}")):
-                old = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
+                old = held(browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True))
                 old.add_init_script(
                     "try { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1');"
                     f" localStorage.setItem('hardfelt-listen', JSON.stringify({{key: '2026-11-29/{piece}', t: {t}, o: 0}})) }} }} catch {{}}"
@@ -1440,7 +1459,7 @@ def listen_phones(pw: Playwright, base: str, problems: list[str], engines: tuple
             def say(text: str, where: str = where) -> None:
                 problems.append(f"{where}: {text}")
 
-            ctx = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
+            ctx = held(browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True))
             ctx.add_init_script(COLLAPSED)
             ctx.add_init_script(f"try {{ localStorage.setItem('hardfelt-theme', {json.dumps(theme)}) }} catch {{}}")
             page = ctx.new_page()
@@ -1492,7 +1511,7 @@ def listen_wide_all(pw: Playwright, base: str, problems: list[str]) -> None:
     def wide(text: str) -> None:
         problems.append(f"listen chromium 1280px: {text}")
 
-    ctx = browser.new_context(viewport={"width": 1280, "height": 900})
+    ctx = held(browser.new_context(viewport={"width": 1280, "height": 900}))
     ctx.add_init_script(COLLAPSED)
     page = ctx.new_page()
     page.set_default_timeout(15000)
@@ -1646,7 +1665,12 @@ BAR = """(mobile) => {
   if (langs.length !== 4) out.push('language links: ' + langs.length);
   if (langs.filter(a => a.getAttribute('aria-current') === 'page').length !== 1) out.push('aria-current on the language links');
   const upd = [...document.querySelectorAll('.topbar-upd time span')].find(e => getComputedStyle(e).display !== 'none');
-  if (!upd || !/\\d/.test(upd.textContent)) out.push('last updated missing');
+  const thin = innerWidth <= 760 && document.querySelector('.top-article');  // an article on a phone: a low bar, the wordmark on the paper
+  if (thin) {
+    const mark = document.querySelector('.masthead .wordmark');
+    if (!mark || mark.getBoundingClientRect().height < 34) out.push('an article has no large wordmark on the paper');
+    if (upd && upd.offsetWidth || document.querySelector('.greeting').offsetWidth) out.push('the bar of an article holds more than the languages and the switch');
+  } else if (!upd || !/\\d/.test(upd.textContent)) out.push('last updated missing');
   if (!toggle || getComputedStyle(toggle).display === 'none') out.push('theme switch missing');
   const short = innerHeight <= 520;
   const top = Math.round(bar.getBoundingClientRect().top);
@@ -1670,7 +1694,7 @@ BAR = """(mobile) => {
   for (const el of [...langs, toggle]) {
     if (!el) continue;
     const r = el.getBoundingClientRect();
-    if (r.width < need - 0.5 || r.height < need - 0.5) out.push('small target ' + (el.textContent.trim() || 'theme') + ' ' + r.width + 'x' + r.height);
+    if (r.width < need - 0.5 || r.height < (thin && innerWidth < 600 ? 36 : need) - 0.5) out.push('small target ' + (el.textContent.trim() || 'theme') + ' ' + r.width + 'x' + r.height);
   }
   const tops = new Set([...langs, toggle].filter(Boolean).map(el => Math.round(el.getBoundingClientRect().top)));
   if (tops.size > 1) out.push('the tools wrap');
@@ -1694,6 +1718,135 @@ BAR = """(mobile) => {
   }
   return out;
 }"""
+
+# What an article asks of its reader, and when (owner, 25 December 2026). Runs in the page.
+FRIEND = """(phone) => {
+  const out = [];
+  const seen = e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width > 0 && r.height > 0 && c.visibility !== "hidden" && c.opacity !== "0"; };
+  const at = sel => [...document.querySelectorAll(sel)].filter(seen);
+  const small = at(".dock, .friend, .heart-foot").length;
+  const article = document.querySelector("article.post");
+  if (small) out.push("the small buttons stand in the first screen: " + small);
+  if (!article) return out;
+  const body = article.querySelector(".post-body"), end = article.querySelector(".friend-end");
+  if (!end || body.nextElementSibling !== end) out.push("the question does not stand directly after the text");
+  else if (end.getBoundingClientRect().top - body.getBoundingClientRect().bottom > 70) out.push("a gap between the last sentence and the question");
+  const ways = [...end.querySelectorAll("[data-friend]")].map(e => e.dataset.friend).join();
+  if (ways !== "newsletter,x,instagram,youtube,share") out.push("the ways at the end: " + ways);
+  const keep = [...article.querySelectorAll(".keep-row > [data-friend]")];
+  if (keep.map(e => e.dataset.friend + seen(e)).join() !== (phone ? "sharetrue,newslettertrue" : "sharefalse,newsletterfalse")) out.push("the two quiet ways under the facts");
+  if (phone && keep.some(e => e.offsetHeight < 44 || e.scrollWidth > e.clientWidth + 1)) out.push("a quiet way under the facts is too small or cut off");
+  if (document.querySelector("iframe")) out.push("a frame before anybody pressed");
+  const listen = at(".otto-tag, .es-button, .dock").filter(e => e.getBoundingClientRect().top < innerHeight).length;
+  if (phone && listen > 1) out.push("more than one way to listen in the first screen: " + listen);
+  if (phone) {
+    if (at(".post-who").length !== 1 || !/\\d/.test(at(".post-who")[0].textContent)) out.push("no line on who writes, how long and from how many sources");
+    if (at(".byline, .affiliation, .article-grid > .standfirst, .article-grid > .facts, .post-head .post-more").length) out.push("something stands between the title and the text that belongs after it");
+    const brief = article.querySelector(".brief");
+    if (!brief || !seen(brief) || brief.open) out.push("abstract and key facts are not in one closed line in the text");
+    if (innerWidth >= 390 && body.getBoundingClientRect().top + 30 > innerHeight) out.push("the text does not begin in the first screen: " + Math.round(body.getBoundingClientRect().top));
+    const date = at(".post-meta time")[0];
+    if (!date || date.getBoundingClientRect().top < body.getBoundingClientRect().bottom) out.push("the date does not stand after the text");
+  } else {
+    if (at(".post-who, .brief").length) out.push("a wide screen shows what is for a phone");
+    if (at(".standfirst").length !== 1) out.push("a wide screen has no abstract beside the text");
+  }
+  return out;
+}"""
+FRIEND_ROW = """() => {
+  const seen = e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width > 0 && r.height > 0 && c.visibility !== "hidden" && c.opacity !== "0"; };
+  return [...document.querySelectorAll(".dock, .heart-foot, .friend > summary")].filter(seen).map(e => { const r = e.getBoundingClientRect(); return [e.className || "friend", r.left, r.right]; }).sort((a, b) => a[1] - b[1]);
+}"""
+FRIEND_SCREENS = (("webkit", 390, 664), ("chromium", 320, 568), ("chromium", 1280, 800))
+
+
+def friend_row(page: Page, want: int) -> list:
+    """The small buttons that are there, once they are `want` in number, or after three seconds (they fade, and a Mac may be busy)."""
+    row = page.evaluate(FRIEND_ROW)
+    for _ in range(20):
+        if len(row) == want:
+            break
+        page.wait_for_timeout(150)
+        row = page.evaluate(FRIEND_ROW)
+    return row
+
+
+def friend_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:  # noqa: C901, PLR0915
+    """An article's first screen on a phone, when the small buttons come and go, and the question at the end: its place, its ways, the
+    heart, the letter's form where the page has one (a stand-in: nothing is asked of Substack) and copying where nothing can be shared."""
+    strings = json.loads((ROOT / "i18n.json").read_text(encoding="utf-8"))
+    problems: list[str] = []
+    for engine, width, height in FRIEND_SCREENS:
+        browser = getattr(pw, engine).launch()
+        phone = width < 700
+        for lang in langs:
+            t = strings[lang.strip("/") or "en"]
+            for path in ("/no-lock-named/", "/will-2027-be-ten-years-long/", "/"):
+                where = f"{lang}{path} {width}x{height} {engine}: friend"
+                ctx = browser.new_context(viewport={"width": width, "height": height}, has_touch=phone)
+                asked: list[str] = []
+                ctx.route("https://hardfelt.substack.com/**", lambda r, asked=asked: (asked.append(r.request.url), r.fulfill(status=200, content_type="text/html", body="<input>"))[0])
+                ctx.add_init_script("delete Navigator.prototype.share; Object.defineProperty(navigator, 'clipboard', {value: {writeText: t => (window.copied = t, Promise.resolve())}});")
+                page = ctx.new_page()
+                page.set_default_timeout(15000)
+                page.on("pageerror", lambda e, where=where: problems.append(f"{where}: script error: {str(e)[:200]}"))
+                page.goto(base + lang + path, wait_until="load")
+                page.wait_for_selector(".dock:not([hidden])", state="attached")
+                page.wait_for_timeout(350)
+                problems += [f"{where}, asking: {x}" for x in page.evaluate(FRIEND, phone)]
+                high = 157 if lang == "/fr" else 141  # the French words are a line longer, and the words are law
+                if width == 390 and page.locator(".consent").bounding_box()["height"] > high:  # noqa: PLR2004
+                    problems.append(f"{where}: the consent question is higher than it may be: {page.locator('.consent').bounding_box()['height']}")
+                reader = "() => { const b = document.querySelector('.post-body'); window.scrollTo(0, b ? b.getBoundingClientRect().top + scrollY + b.offsetHeight * .45 : innerHeight * 2); }"
+                page.evaluate(reader)
+                page.wait_for_timeout(350)
+                if row := friend_row(page, 0):
+                    problems.append(f"{where}: the small buttons stand while the consent question is open: {row}")
+                page.locator(".consent-decline").click()
+                page.evaluate("window.scrollBy(0, -240)")  # a reader who goes back up a little: there they are under every rule
+                page.wait_for_timeout(450)
+                want = 1 + (path != "/") + phone
+                row = friend_row(page, want)
+                if len(row) != want or any(a[2] > b[1] + 0.5 for a, b in itertools.pairwise(row)) or (row and (row[0][1] < 0 or row[-1][2] > width)):
+                    problems.append(f"{where}: the small buttons after a quarter of the text: {want} beside each other, not {row}")
+                if path == "/":
+                    ctx.close()
+                    continue
+                page.evaluate("() => { const e = document.querySelector('.friend-end'); window.scrollTo(0, e.getBoundingClientRect().top + scrollY - innerHeight * .2); }")
+                page.wait_for_timeout(450)
+                if row := friend_row(page, 0):
+                    problems.append(f"{where}: the small buttons stand beside the question at the end: {row}")
+                end = page.locator(".friend-end")
+                low = page.evaluate("[...document.querySelectorAll('.friend-end .fw > [data-friend], .heart-end')].filter(e => { const b = e.querySelector('b'), r = document.createRange(); r.selectNodeContents(b); return e.offsetHeight < 44 || r.getClientRects().length !== 1 || b.getBoundingClientRect().right > e.getBoundingClientRect().right - 3; }).map(e => e.textContent.trim())")
+                if low:
+                    problems.append(f"{where}: too small, cut off or over two lines: {low}")
+                end.locator("[data-friend='share']").click()
+                page.wait_for_timeout(150)
+                if end.locator("[data-friend='share']").inner_text().strip() != t["friend_copied"] or base.split("//")[1] in str(page.evaluate("window.copied")) or path not in str(page.evaluate("window.copied")):
+                    problems.append(f"{where}: sending without a share sheet does not say it was copied")
+                heart = end.locator(".heart-end")
+                heart.click()
+                if heart.get_attribute("aria-pressed") != "true" or end.locator("h2").inner_text() != t["friend_thanks"]:
+                    problems.append(f"{where}: a heart is not kept or not thanked for")
+                if asked:
+                    problems.append(f"{where}: Substack was asked before a press")
+                if not page.locator("[data-form]").count():  # the letter is a link to Substack's page
+                    if not str(end.locator(".fw-letter").get_attribute("href")).startswith(NEWSLETTER_URL):
+                        problems.append(f"{where}: the letter leads nowhere")
+                    ctx.close()
+                    continue
+                end.locator(".fw-letter").click()
+                page.wait_for_timeout(500)
+                frame = end.locator("iframe")
+                if frame.count() != 1 or not asked or frame.bounding_box()["height"] < 440 or not end.locator(".fw-form a").is_visible():  # noqa: PLR2004
+                    problems.append(f"{where}: the letter's form does not open in place")
+                if page.evaluate("document.documentElement.scrollWidth > innerWidth"):
+                    problems.append(f"{where}: sideways scroll")
+                ctx.close()
+        browser.close()
+    sys.stdout.write("".join(f"{p}\n" for p in problems))
+    return len(problems)
+
 
 # The newsletter link: a plain outbound link to Substack (no form, the CSP has form-action 'none') on the home page,
 # an article, About and in every footer, one line, a touch target on a phone, and it never scrolls the page sideways.
@@ -1781,7 +1934,7 @@ def bar_sweep(
                         sys.stdout.write(f"{url} {width}x{height} {theme}: top bar: {problem}\n")
                     if width < 600 and height > 520:  # on a phone the tools stay at the top over the masthead, the navigation takes over below it
                         page.evaluate("window.scrollTo(0, 0)")
-                        page.evaluate("window.scrollTo(0, 80)")
+                        page.evaluate("window.scrollTo(0, document.querySelector('.top-article') ? 40 : 80)")  # an article's bar and wordmark are lower
                         page.wait_for_timeout(30)
                         seen = page.evaluate("() => { const t = document.querySelector('.topbar-tools').getBoundingClientRect(), n = document.querySelector('.sitebar').getBoundingClientRect(); return [Math.round(t.top), Math.round(n.top), innerHeight]; }")
                         bare = page.evaluate("!!document.querySelector('.masthead-shop')")  # no masthead to stay over: the navigation takes over at once
@@ -1866,11 +2019,11 @@ DECLUTTER_PROBE = r"""
     const q = slot.querySelector(".otto-tag").getBoundingClientRect();
     if (q.right > innerWidth + 0.5 || q.left < -0.5) out.push("the tag runs off the screen");
   }
-  // The player's state on a fresh load: the bar offers on a phone and is not there on a wide screen; nothing is open.
+  // The player's state on a fresh load: it is ready and idle, but no bar stands in the first screen; nothing is open.
   const dock = document.querySelector(".dock");
   const bar = dock && visible(dock);
-  if (phone && !(bar && dock.dataset.state === "idle")) out.push("a phone's fresh load has no idle bar");
-  if (!phone && bar) out.push("a wide screen's fresh load shows a bar");
+  if (phone && !(dock && !dock.hidden && dock.dataset.state === "idle")) out.push("a phone's fresh load has no player that is ready and idle");
+  if (bar) out.push("a bar stands in the first screen of a fresh load");
   if (document.querySelector("dialog.sheet[open]")) out.push("the player is open on a fresh load");
   return out;
 }
@@ -1891,16 +2044,15 @@ def declutter_sweep(pw: Playwright, base: str, langs: tuple[str, ...], parts: tu
     i18n = json.loads((ROOT / "i18n.json").read_text(encoding="utf-8"))
     browser = pw.chromium.launch()
 
-    def new(phone: bool, width: int = 390):  # noqa: ANN202
-        if phone:
-            return browser.new_context(viewport={"width": width, "height": 844}, has_touch=True, is_mobile=True)
-        return browser.new_context(viewport={"width": 1280, "height": 900})
+    def new(phone: bool, width: int = 390, *, hold: bool = True):  # noqa: ANN202
+        size = {"viewport": {"width": width, "height": 844}, "has_touch": True, "is_mobile": True} if phone else {"viewport": {"width": 1280, "height": 900}}
+        return held(browser.new_context(**size)) if hold else browser.new_context(**size)
 
     try:
         for lang in langs:
             code = lang.strip("/") or "en"
             for phone in (True, False) if "pages" in parts else ():
-                ctx = new(phone)
+                ctx = new(phone, hold=False)
                 page = ctx.new_page()
                 page.set_default_timeout(15000)
                 page.on("pageerror", lambda e, lang=lang: problems.append(f"{lang}/ declutter: script error: {str(e)[:200]}"))
@@ -2050,7 +2202,7 @@ def player_open(pw: Playwright, base: str, only: int | None = None) -> int:
     for engine, device, name in configs if only is None else configs[only : only + 1]:
         browser = getattr(pw, engine).launch()
         for how in ("hero tag", "bar play", "listen row"):
-            ctx = browser.new_context(**device)
+            ctx = held(browser.new_context(**device))
             ctx.add_init_script(seeded)  # an earlier collapse left 'o':0 behind
             page = ctx.new_page()
             page.set_default_timeout(15000)
@@ -2388,6 +2540,7 @@ RUNNERS: dict[str, Callable[..., object]] = {
     "nav": lambda pw, base, lang: nav_line_sweep(pw, base, (lang,)),
     "bar": lambda pw, base, urls, theme, viewport, anchors: bar_sweep(pw, base, urls, (theme,), (tuple(viewport),), anchors),
     "order": lambda pw, base, lang: order_sweep(pw, base, (lang,)),
+    "friend": lambda pw, base, lang: friend_sweep(pw, base, (lang,)),
     "newsletter": lambda pw, base, lang: newsletter_sweep(pw, base, (lang,)),
     "own_piece": lambda pw, base: own_piece_sweep(pw, base),
     "voice_model": lambda pw, base: voice_model_sweep(),
@@ -2469,6 +2622,7 @@ def build_units(args: argparse.Namespace) -> list[dict]:
     if not args.listen:
         out += bar_units(urls if not args.quick else urls[:12])
         out += [unit("order", lang=lang) for lang in langs]
+        out += [unit("friend", lang=lang) for lang in langs]
         out += [unit("newsletter", lang=lang) for lang in langs]
     if not (args.only or args.listen):
         out += [unit("own_piece"), unit("voice_model")]

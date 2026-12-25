@@ -27,6 +27,7 @@ SWEEPS = {
     "newsletter": r"newsletter|colophon",
     "usage": r"meter|table-wrap|model-id",
     "order": r"post-body|endmatter|meter-box|\bbox\b",
+    "friend": r"friend|heart|\bfw\b|fw-|post-who|brief|wordmark|post-more|post-text|top-article|post-head|consent",
 }
 # Scripts and what they reach; a script not named here means everything.
 SCRIPTS = {
@@ -38,6 +39,9 @@ SCRIPTS = {
     "analytics.js": (("bar", "listen"), ("/", "/privacy/")),
     "stats.js": ((), ("/",)),
     "judges.js": ((), ("/", "/precision-and-recall/")),
+    "friend.js": (("friend", "listen", "declutter"), ("/", "article")),
+    "share.js": (("friend",), ("article",)),
+    "clip.js": (("order",), ("article",)),
     "cart-pill.js": (("bar", "nav"), None),  # the basket pill in the line of sections, every page type
 }
 # Never drawn: nothing to check for them by themselves (what they build shows in the built pages).
@@ -198,7 +202,7 @@ def units(check: object, ref: str) -> list[dict]:  # noqa: C901, PLR0912
                         wanted.add(type_of(page, posts))
             sys.stdout.write(f"changed: style rules for {len(names)} classes{', and ones that reach every page' if reaches else ''}\n")
         elif path == "i18n.json":
-            sweeps.update(("listen", "declutter", "nav", "front", "usage"))
+            sweeps.update(("listen", "declutter", "nav", "front", "usage", "friend"))
         elif path.endswith(".js") and "/" not in path:
             if path not in SCRIPTS:
                 return full(f"{path} is a script this selection does not know")
@@ -232,7 +236,7 @@ def units(check: object, ref: str) -> list[dict]:  # noqa: C901, PLR0912
     if "/shorts/*/" in types or "/shorts/" in types:
         sweeps.add("shorts")
     if "article" in types:
-        sweeps.add("order")
+        sweeps.update(("order", "friend"))
     if "/" in types:
         sweeps.add("front")
     if "shorts" in wanted or "/shorts/" in wanted:
@@ -268,7 +272,7 @@ def units(check: object, ref: str) -> list[dict]:  # noqa: C901, PLR0912
         out += check.shorts_units()
     if "nav" in sweeps:
         out += [check.unit("nav", lang=lang) for lang in check.LANGS]
-    for name in ("front", "order", "newsletter"):
+    for name in ("front", "order", "friend", "newsletter"):
         if name in sweeps:
             out += [check.unit(name, lang=lang) for lang in check.LANGS]
     if "usage" in sweeps:

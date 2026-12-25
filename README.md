@@ -118,7 +118,9 @@ The entries come from the team's researched event files. **The daily routine add
    usage box with four model ids in every phase (`meter.phase_table`, the build's own) into an article in each
    language at 320 to 1280 px and fails the same way; it warns on one item left alone in a wrapped row (`--quick` for the
    edit loop, `--shots DIR` for screenshots, never of the imprint). A full run also sweeps the player in Chromium
-   and WebKit (see Listen; `playwright install webkit` once).
+   and WebKit (see Listen; `playwright install webkit` once),
+   and what an article asks of its reader and when (`friend_sweep`: a phone's first screen, the small buttons that come and go, the
+   question at the end, the heart, sending). The player's own sweeps hold the small player on the screen (`HELD`).
    The same checks run split over processes and Macs with `--parallel` (`tools/layout_parallel.py`: this Mac and
    the ssh hosts of `--hosts`, default pro, air and mini; a host that is loaded, unreachable or without the
    browsers is left out; `--jobs local=3,pro=8` sets the processes). `--changed --parallel`
