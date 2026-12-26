@@ -2751,7 +2751,8 @@ html.stream-on .said-card { height: 100%; }
 .said-ways { flex: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .said-ways .share { position: relative; flex: 1 1 6rem; margin: 0; }
 .said-ways :is(.said-friend, .share-go) { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin: 0; padding: 8px 14px; border: 1.5px solid var(--accent, var(--felt)); border-radius: 24px; font: 600 1.02rem/1.2 var(--sans); text-decoration: none; cursor: pointer; }
-.said-ways .said-friend { flex: 2 1 9rem; width: auto; color: #fff; background: var(--accent, var(--felt)); }
+.said-ways .said-friend { flex: 2 0 auto; width: auto; color: #fff; background: var(--accent, var(--felt)); }
+@media (max-width: 34rem) { .said-ways .said-friend { flex: 1 1 100%; padding-inline: 8px; font-size: .92rem; text-wrap: balance; } }
 .said-ways .share-go { color: var(--ink); background: transparent; }
 .said-ways .share-fallback { position: absolute; z-index: 2; right: 0; bottom: calc(100% + 8px); flex-wrap: nowrap; width: max-content; margin: 0; padding: 6px 14px; border-radius: 12px; background: var(--ink); }
 .said-ways .share-fallback a { display: inline-flex; align-items: center; min-height: 44px; color: var(--paper); }
