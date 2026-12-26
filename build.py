@@ -1428,7 +1428,8 @@ def shorts_about(ctx: Ctx) -> str:
 
 
 def team_inner(ctx: Ctx) -> str:
-    """The editorial team: the writers, the referees in their box, the crab at the desk, and who is not on it."""
+    """The editorial team: the writers, the referees in their box, the crab at the desk, who speaks into the camera, and
+    who is not on it."""
     t = ctx.t
 
     def group(name: str) -> str:
@@ -1445,6 +1446,9 @@ def team_inner(ctx: Ctx) -> str:
 <section class="team-group team-desk" aria-labelledby="team-desk"><h2 id="team-desk">{esc(t["team_desk"])}</h2>
 <p class="team-note">{esc(t["team_desk_note"])}</p>
 <ul class="team-cards">{group("desk")}</ul></section>
+<section class="team-group team-camera" aria-labelledby="team-camera"><h2 id="team-camera">{esc(t["team_camera"])}</h2>
+<p class="team-note">{esc(t["team_camera_note"])}</p>
+<ul class="team-cards">{group("camera")}</ul></section>
 <p class="team-not">{esc(t["team_not"])} <a href="#human">{esc(t["team_see"])}</a></p>"""
     return f"""<section class="about-team" id="team" aria-labelledby="team-head">
 <h2 id="team-head">{esc(t["about_team"])}</h2>
@@ -1525,6 +1529,16 @@ def voice_line(ctx: Ctx, role: str) -> str:
     return f"{esc(ctx.t['pr_voiced'].format(model=model, date=when))} {esc(rest)}"
 
 
+def shorts_of(ctx: Ctx, slug: str) -> str:
+    """The published Shorts of a member who speaks into the camera, newest first."""
+    data = series.localize(series.load(series.DATA, drafts=False), ctx.lang)
+    mine = [i for s in data.series if any(o.team == slug for o in s.owners) for i in s.items]
+    rows = "".join(
+        f'<li><a href="{i.path}">{esc(i.title)}</a></li>' for i in sorted(mine, key=lambda i: i.rank, reverse=True)
+    )
+    return f'<ul class="corrections">{rows}</ul>' if rows else f'<p class="empty">{esc(ctx.t["camera_none"])}</p>'
+
+
 def author_page(ctx: Ctx, a: dict[str, object], posts: list[Post]) -> str:
     """One member of the team: portrait, what the name means, the bio, and the work: articles, judgings or editions."""
     t = ctx.t
@@ -1561,6 +1575,9 @@ def author_page(ctx: Ctx, a: dict[str, object], posts: list[Post]) -> str:
         )
         listing = f'<ul class="corrections">{eds}</ul>'
         title = t["crab_title"]
+    elif a["group"] == "camera":
+        heading, title = t["camera_shorts"], str(a["name"])
+        listing = shorts_of(ctx, slug)
     elif a["group"] == "referee":
         heading = t["pr_judged_head"]
         listing = judged_list(ctx, slug, posts)

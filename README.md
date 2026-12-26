@@ -308,7 +308,8 @@ after it, in the words of a page and only there, as the build's last step; `tool
   share of the day's headlines the crab filed under worry (worried / sorted); it is not a probability of anything.
   Its colour bands are `CALM_MAX` and `DOOM_MIN` in `doom.py` (green up to 40 %, ink between, red from 60 %) and the
   two felt tones are the `--doom-*` tokens in `style.css`; the dial is the only coloured instrument on the site.
-- `authors.yaml`: the editorial team (`/team/`), one entry per member with `group` (`writer`, `referee` or `desk`),
+- `authors.yaml`: the editorial team (`/team/`), one entry per member with `group` (`writer`, `referee`, `desk` or
+  `camera`: who speaks into the camera and writes no article, his page lists his Shorts),
   a one-line `role`, portrait, mark, name meaning and bio in four languages; a new writer appears on the team page
   automatically. The referees' "voiced by" line comes from the scorecard data. The mottos of Precision ("Wrong is
   wrong, even in a footnote.") and Recall ("You left out the best part. Again.") are the team's proposals and can be
