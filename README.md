@@ -36,16 +36,16 @@ links, numbered in order) and `## How this was made` (shown as a fold-out).
 On a phone (up to 760 px) an article begins, below the head that every page has, with the title, one line on who writes ("Backprop, an AI · 4 minutes · 7
 sources"; the minutes from the English text's words, the sources counted), the picture with Otto's tag on it, and then the text.
 The abstract and the key facts wait in one closed line after the first paragraph (`with_brief`), the date, the tags and "Share" after
-the text. The question at the end (`friend_end`) stands directly after the last sentence at every width. The small player,
-the heart and "Become a friend" at the foot are always there, above an open consent question; only while the question at the end is on the
-screen the heart and the hat step aside, and the player if it is silent (`friend.js`, no `html.stay`). The consent question steps aside
+the text. The question at the end (`friend_end`) stands directly after the last sentence at every width. The small player and
+"Become a friend" at the foot are always there, above an open consent question; only while the question at the end is on the
+screen the hat steps aside, and the player if it is silent (`friend.js`, no `html.stay`). The consent question steps aside
 then, too, unanswered (`html.aside`). Under the closed facts stand two quiet ways up to 760 px (`keep_row`): keep or send this page, and
 the letter. A reader from outside finds the facts open (`theme.js`).
 
 The letter's button (every `a[data-friend="newsletter"]`) opens Substack's own form in place: a frame made at the press, never before,
 from the one host the page's security policy allows frames from; under it, and without script, the link to Substack's page.
 
-An article has a heart (`heart`): beside "Share", at the foot and first in the question at the end, one count at `/likes`
+An article has a heart (`heart`): under the text and first in the question at the end, one count at `/likes`
 (`post/<slug>`, the same in the four languages; `infra/shorts/likes.mjs`). That a reader gave it stays in the browser, in the entry
 `hardfelt-liked` that the Shorts use too: read it again before every change. Whoever gives it is asked once to stay in touch.
 

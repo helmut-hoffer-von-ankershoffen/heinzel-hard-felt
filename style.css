@@ -1410,13 +1410,13 @@ html.listen-small.asking .dock { padding-bottom: 0; }
 @media (max-width: 519px) { .friend-end .fw > :is(a, button):not(.fw-letter) { justify-content: center; gap: 6px; padding: 6px 4px; font-size: .8rem; } .friend-end .fw > :not(.fw-letter) svg { width: 18px; height: 18px; } }
 @media (max-width: 389px) { .friend-end .fw { grid-template-columns: minmax(0, 1fr); } .friend-end .fw > :is(a, button):not(.fw-letter) { justify-content: flex-start; gap: 12px; padding: 6px 14px; font-size: .98rem; } }
 /* The small buttons are always there (the owner, 25 December 2026). Only while the same question stands at the end of the text
-   (friend.js, no `html.stay`) the heart and the hat step aside, and the player if it is silent: what plays can always be paused. */
-.js .friend, .js .heart-foot, .listen-small .dock { transition: opacity .25s, visibility .25s, bottom .25s; }
-.js:not(.stay) .friend:not([open]), .js:not(.stay) .heart-foot, .js.listen-small:not(.stay) .dock:not([data-state="playing"], [data-state="loading"]) { opacity: 0; visibility: hidden; pointer-events: none; }
+   (friend.js, no `html.stay`) the hat steps aside, and the player if it is silent: what plays can always be paused. */
+.js .friend, .listen-small .dock { transition: opacity .25s, visibility .25s, bottom .25s; }
+.js:not(.stay) .friend:not([open]), .js.listen-small:not(.stay) .dock:not([data-state="playing"], [data-state="loading"]) { opacity: 0; visibility: hidden; pointer-events: none; }
 html:is(.stream-on, .listen-open) .friend-row { display: none; }
 @media (max-width: 1099px) { html:not(.listen-small).listen-on .friend-row { bottom: calc(var(--consent-room, 0px) + var(--vv-lift, 0px) + var(--dock-room, 0px) + 10px); } }
 .dk-short i { font-style: normal; }
-@media (max-width: 439px) { .dk-short i { display: none; } } /* a phone has room for one whole sentence: his face, the sign and the minutes say "Listen" */
+@media (max-width: 539px) { .dk-short i { display: none; } } /* a phone has room for one whole sentence: his face, the sign and the minutes say "Listen"; at 440 px "Listen to today" lay on "Become a friend" */
 @media (max-width: 359px) { .friend > summary { gap: 6px; padding: 0 11px 0 9px; font-size: .86rem; } .listen-small .dock { padding-right: 11px; } .listen-small .dk-short { display: none; } }
 
 /* The full player: a sheet from the foot on a phone, in the strip's place on a wide screen */
@@ -2655,12 +2655,8 @@ details.score-detail[open] { padding-bottom: 1.4em; }
 @media (hover: hover) { .heart:hover { border-color: var(--felt); } }
 .post-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; margin: 14px 0 0; }
 .post-acts .art-share { margin: 0; }
-.heart-foot { width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--paper-tex) 0 0 / 300px 300px, var(--paper); box-shadow: 0 2px 10px color-mix(in srgb, #000 18%, transparent), inset 0 0 0 1px var(--rule); }
-.heart-foot svg { width: 24px; height: 24px; }
 .heart-end { min-height: 48px; margin: 0 0 16px; padding: 0 20px; border-radius: 24px; background: none; }
-@media (max-width: 359px) { .friend-row { gap: 5px; } .heart-foot { width: 42px; height: 42px; } }
-/* room for the three at the foot of a phone: Otto's face and the sign say "Listen", the minutes stand on the picture above */
-@media (max-width: 439px) { .listen-small:has(.heart-foot) .dk-short { display: none; } .listen-small:has(.heart-foot) .dock { padding-right: 12px; } }
+@media (max-width: 359px) { .friend-row { gap: 5px; } }
 
 /* An article's first screen on a phone (owner, 25 December 2026): below the page's head, which is every page's: the title,
    what happened and why it is odd, who writes, the picture, and then the text begins. The abstract and the key facts wait

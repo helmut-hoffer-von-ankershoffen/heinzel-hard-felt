@@ -244,7 +244,7 @@
   // ----- when the small buttons are there -----
   // Always (the owner, 25 December 2026: "how to pause the audio player", "why not show always"): from the first screen on,
   // while the reader goes down as well as up, and above an open consent question. Only while the question at the end is on
-  // the screen the heart and the hat step aside, for the same ways stand there large; the player does so only when it is
+  // the screen the hat steps aside, for the same ways stand there large; the player does so only when it is
   // silent (style.css, `html.aside`), so whatever plays can be paused at any moment.
   const root = document.documentElement;
   const end = document.querySelector(".friend-end");

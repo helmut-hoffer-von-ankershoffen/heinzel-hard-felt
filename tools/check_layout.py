@@ -1749,9 +1749,9 @@ FRIEND = """(phone) => {
 }"""
 FRIEND_ROW = """() => {
   const seen = e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width > 0 && r.height > 0 && c.visibility !== "hidden" && c.opacity !== "0"; };
-  return [...document.querySelectorAll(".dock, .heart-foot, .friend > summary")].filter(seen).map(e => { const r = e.getBoundingClientRect(); return [e.className || "friend", r.left, r.right]; }).sort((a, b) => a[1] - b[1]);
+  return [...document.querySelectorAll(".dock, .friend > summary")].filter(seen).map(e => { const r = e.getBoundingClientRect(); return [e.className || "friend", r.left, r.right]; }).sort((a, b) => a[1] - b[1]);
 }"""
-FRIEND_SCREENS = (("webkit", 390, 664), ("chromium", 320, 568), ("chromium", 1280, 800))
+FRIEND_SCREENS = (("webkit", 390, 664), ("webkit", 440, 760), ("chromium", 320, 568), ("chromium", 1280, 800))
 
 
 def stand_in(asked: list[str]) -> Callable[[Route], None]:
@@ -1820,7 +1820,7 @@ def friend_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:  # n
                     page.wait_for_timeout(500)
                     if not page.locator(".consent").is_visible():
                         problems.append(f"{where}: the consent question does not come back")
-                want = 1 + (path != "/") + phone
+                want = 1 + phone
                 for when in ("first screen, asking", "reading, asking", "reading"):  # always there, going down and with the question open
                     if when == "reading":
                         page.locator(".consent-decline").click()
@@ -1831,7 +1831,7 @@ def friend_sweep(pw: Playwright, base: str, langs: tuple[str, ...]) -> int:  # n
                     row = friend_row(page, want)
                     if len(row) != want or any(a[2] > b[1] + 0.5 for a, b in itertools.pairwise(row)) or (row and (row[0][1] < 0 or row[-1][2] > width)):
                         problems.append(f"{where}, {when}: the small buttons: {want} beside each other, not {row}")
-                    if page.evaluate("(() => { const c = document.querySelector('.consent'); if (c.hidden) return false; const t = c.getBoundingClientRect().top; return [...document.querySelectorAll('.dock, .heart-foot, .friend > summary')].some(e => e.offsetWidth && e.getBoundingClientRect().bottom > t + 1); })()"):
+                    if page.evaluate("(() => { const c = document.querySelector('.consent'); if (c.hidden) return false; const t = c.getBoundingClientRect().top; return [...document.querySelectorAll('.dock, .friend > summary')].some(e => e.offsetWidth && e.getBoundingClientRect().bottom > t + 1); })()"):
                         problems.append(f"{where}, {when}: a small button lies on the consent question")
                 if path == "/":
                     ctx.close()

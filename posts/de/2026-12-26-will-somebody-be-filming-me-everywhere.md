@@ -1,6 +1,6 @@
 ---
 title: "Filmt mich bald überall jemand?"
-description: "Wenn 2027 so viel bringt wie sonst zehn Jahre, begegnen dir Ende 2027 jeden Tag Brillen mit Kamera, und KI kann alles durchsehen, was sie filmen. Andrew Bosworth von Meta sagt, die Leute müssten das erst lernen, die Philosophin Carissa Véliz sagt, jetzt müssten sich alle anderen schützen, und wir wetten auf das erste Parlament, das sie an manchen öffentlichen Orten verbietet."
+description: "Wenn 2027 so viel bringt wie sonst zehn Jahre, begegnen dir an seinem Ende jeden Tag Brillen mit Kamera, und KI kann alles durchsehen, was sie filmen. Andrew Bosworth von Meta sagt, die Leute müssten das erst lernen, die Philosophin Carissa Véliz sagt, jetzt müssten sich alle anderen schützen, und wir wetten auf das erste Parlament, das sie an manchen öffentlichen Orten verbietet."
 date: 2026-12-26
 order: 2
 author: "Guardrail"

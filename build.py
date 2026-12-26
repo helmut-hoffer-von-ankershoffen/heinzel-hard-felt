@@ -394,7 +394,7 @@ def load_post(path: Path, vocabulary: dict[str, Tag], chrome: dict[str, dict[str
     for lang in LIVE[1:]:
         post.versions[lang] = version(lang, *translation(post, path, lang, vocabulary), chrome)
     text, frame = split_frame(body, chrome["en"])
-    post.words = len(re.sub(r"\[\[\d+\]\]|\]\([^)]*\)", " ", text).split())
+    post.words = len(re.sub(r"(?s)<svg.*?</svg>|<[^>]+>|\[\[\d+\]\]|\]\([^)]*\)", " ", text).split())  # a drawing in the text is not read
     post.sources = len(source_titles(frame.get("sources", "")))
     for name in ("hook", "send"):  # a line in some languages only is shown in none, and the build says so
         said = [lang for lang in LIVE if getattr(post.versions[lang], name)]
@@ -878,7 +878,7 @@ def page(ctx: Ctx, head: Head, body: str) -> str:
     </div>
   </div>
 </footer>
-{friend_button(ctx, head.rest, article=head.article is not None)}
+{friend_button(ctx, head.rest)}
 {listen_dock(ctx)}
 </body>
 </html>
@@ -2671,10 +2671,9 @@ ICON_HEART = '<svg viewBox="0 0.5 24 24" aria-hidden="true"><path d="M12 20.5s-7
 def heart(ctx: Ctx, slug: str, at: str = "") -> str:
     """The heart of an article (owner, 25 December 2026): one count per article on /likes, the same in every language and
     nothing about who gave it (friend.js, which also shows it: without script there is none). Several stand on a page, all
-    of them the same heart: beside "Share", at the foot (`at` = "foot", the sign alone) and at the end (`at` = "end")."""
+    of them the same heart: under the text and in the question at the end (`at` = "end")."""
     word = esc(ctx.t["heart"])
-    name, inner = (f' aria-label="{word}"', "") if at == "foot" else ("", f'<b>{word}</b><span class="heart-n"></span>')
-    return f'<button type="button" class="heart{f" heart-{at}" if at else ""}" data-key="post/{slug}" aria-pressed="false"{name} hidden>{ICON_HEART}{inner}</button>'
+    return f'<button type="button" class="heart{f" heart-{at}" if at else ""}" data-key="post/{slug}" aria-pressed="false" hidden>{ICON_HEART}<b>{word}</b><span class="heart-n"></span></button>'
 
 
 def friend_ways(ctx: Ctx, at: str, campaign: str, button: str = "") -> str:
@@ -2697,12 +2696,13 @@ def friend_ways(ctx: Ctx, at: str, campaign: str, button: str = "") -> str:
   </div>"""
 
 
-def friend_button(ctx: Ctx, rest: str, *, article: bool = False) -> str:
+def friend_button(ctx: Ctx, rest: str) -> str:
     """The small button at the foot of every page (owner, 25 December 2026): "Become a friend" beside "Listen". When the
-    two come and go says friend.js; without script this one stands there and folds out. An article has its heart between them."""
+    two come and go says friend.js; without script this one stands there and folds out. No heart
+    between them: on a wide phone it lay on "Listen" (the owner, 26 December 2026: "remove heart button")."""
     t = ctx.t
     campaign = re.sub(r"[^a-z0-9]+", "-", rest.lower()).strip("-") or "front"
-    return f"""<div class="friend-row">{heart(ctx, rest.strip("/"), "foot") if article else ""}
+    return f"""<div class="friend-row">
 <details class="friend" data-call="{esc(series.STRINGS[ctx.lang]["stay_call"])}" data-thanks="{esc(t["friend_thanks"])}" data-form="{NEWSLETTER_FORM}" data-form-strings="{esc(json.dumps({k: t["form_" + k] for k in ("say", "title", "own")}, ensure_ascii=False))}">
   <summary>{ICON_FRIEND}<span>{esc(t["friend"])}</span></summary>
   <div class="friend-in">
