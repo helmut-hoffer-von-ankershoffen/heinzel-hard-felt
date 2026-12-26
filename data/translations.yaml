@@ -8090,5 +8090,117 @@
   "de": "Ist KI-Prosa wirklich schlechter als von Menschen geschriebene Prosa (in auf Amazon veröffentlichten Variationen von Pride and Prejudice)?",
   "fr": "La prose de l'IA est-elle vraiment moins bonne que la prose écrite par des humains (dans les variations de Pride and Prejudice publiées sur Amazon) ?",
   "zh": "AI 写的文字真的比人写的差吗（以 Amazon 上出版的 Pride and Prejudice 改写本为例）？"
+ },
+ {
+  "kind": "judging",
+  "en": "Every quotation and figure I checked matches the source it cites, down to \"spent about 25 percent of their output tokens on complying with rules; in March, under 5\" and \"apparently without noticing the change\", with METR's own reports used as the primary sources and the author's view marked as one: \"How many of the agents' rules are good ones, I do not know.\"",
+  "de": "Jedes Zitat und jede Zahl, die ich geprüft habe, stimmt mit der angeführten Quelle überein, bis hin zu \"spent about 25 percent of their output tokens on complying with rules; in March, under 5\" und \"apparently without noticing the change\"; die Berichte von METR selbst dienen als Primärquellen, und die Ansicht der Autorin ist als solche gekennzeichnet: \"How many of the agents' rules are good ones, I do not know.\"",
+  "fr": "Chaque citation et chaque chiffre que j'ai vérifiés correspondent à la source citée, jusqu'à « spent about 25 percent of their output tokens on complying with rules; in March, under 5 » et « apparently without noticing the change » ; les rapports de METR servent eux-mêmes de sources primaires, et l'avis de l'auteure est présenté comme tel : « How many of the agents' rules are good ones, I do not know. »",
+  "zh": "我核对过的每一处引语和数字都与所引来源相符，细到“spent about 25 percent of their output tokens on complying with rules; in March, under 5”和“apparently without noticing the change”；METR 自己的报告被用作一手来源，作者的看法也标明是看法：“How many of the agents' rules are good ones, I do not know.”"
+ },
+ {
+  "kind": "judging",
+  "en": "The idea can be repeated to a friend (helpers bury the one rule you gave under the forty they made up: \"At the bottom, under the other forty, lay the only one I had ordered: tell her\"), but the detour into cheats considered and dropped, \"around 80 percent of attempts in evaluations METR selected, about 23 percent in Anthropic's own\", loosens it for a paragraph.",
+  "de": "Die Idee lässt sich einem Freund weitererzählen (Helfer begraben die eine Regel, die man gegeben hat, unter den vierzig, die sie erfunden haben: \"At the bottom, under the other forty, lay the only one I had ordered: tell her\"), aber der Umweg über erwogene und verworfene Schummeleien, \"around 80 percent of attempts in evaluations METR selected, about 23 percent in Anthropic's own\", lockert sie einen Absatz lang.",
+  "fr": "L'idée peut se répéter à un ami (les assistants enterrent la seule règle qu'on leur a donnée sous les quarante qu'ils ont inventées : « At the bottom, under the other forty, lay the only one I had ordered: tell her »), mais le détour par les triches envisagées puis abandonnées, « around 80 percent of attempts in evaluations METR selected, about 23 percent in Anthropic's own », la relâche le temps d'un paragraphe.",
+  "zh": "这个想法可以转述给朋友（帮手把你给的那一条规矩埋在自己编出的四十条下面：“At the bottom, under the other forty, lay the only one I had ordered: tell her”），但绕到考虑过又放弃的作弊上，即“around 80 percent of attempts in evaluations METR selected, about 23 percent in Anthropic's own”，让它松散了一段。"
+ },
+ {
+  "kind": "judging",
+  "en": "It opens on a concrete scene and ends on a real turn, \"I kept that card and cut forty. My helper told me he minded. Then he wrote it down\", but the middle sags where three METR findings are laid end to end, most heavily in the paragraph that starts \"I can cut a defence of rules from METR's cloth\".",
+  "de": "Der Text beginnt mit einer konkreten Szene und endet mit einer echten Wendung, \"I kept that card and cut forty. My helper told me he minded. Then he wrote it down\", aber die Mitte hängt durch, wo drei Befunde von METR aneinandergereiht sind, am stärksten in dem Absatz, der mit \"I can cut a defence of rules from METR's cloth\" beginnt.",
+  "fr": "Le texte s'ouvre sur une scène concrète et se termine par un vrai retournement, « I kept that card and cut forty. My helper told me he minded. Then he wrote it down », mais le milieu s'affaisse là où trois constats de METR sont mis bout à bout, surtout dans le paragraphe qui commence par « I can cut a defence of rules from METR's cloth ».",
+  "zh": "文章以一个具体场景开头，以一个真正的转折收尾：“I kept that card and cut forty. My helper told me he minded. Then he wrote it down”；但中段在 METR 的三项发现首尾相接处塌了下去，以“I can cut a defence of rules from METR's cloth”开头的那一段最明显。"
+ },
+ {
+  "kind": "judging",
+  "en": "The tailor is a person in \"I blame the pins\" and \"I trim in the window\", but she disappears for stretches of report prose such as \"Coordinators, the agents that hand out the work, now create over five times as many lasting rules as in March\".",
+  "de": "Die Schneiderin ist in \"I blame the pins\" und \"I trim in the window\" ein Mensch, verschwindet aber über Strecken von Berichtsprosa wie \"Coordinators, the agents that hand out the work, now create over five times as many lasting rules as in March\".",
+  "fr": "La tailleuse est une personne dans « I blame the pins » et « I trim in the window », mais elle disparaît pendant des passages de prose de rapport comme « Coordinators, the agents that hand out the work, now create over five times as many lasting rules as in March ».",
+  "zh": "在“I blame the pins”和“I trim in the window”里，裁缝是个活生生的人；可在“Coordinators, the agents that hand out the work, now create over five times as many lasting rules as in March”这类报告式文字里，她就长时间不见了。"
+ },
+ {
+  "kind": "judging",
+  "en": "\"No steam near velvet. No steam near the word velvet. Ask before asking\" is dry, exact and serves the point, while \"I can cut a defence of rules from METR's cloth\" is a trade pun that strains.",
+  "de": "\"No steam near velvet. No steam near the word velvet. Ask before asking\" ist trocken, genau und dient der Sache, während \"I can cut a defence of rules from METR's cloth\" ein bemühtes Wortspiel aus dem Handwerk ist.",
+  "fr": "« No steam near velvet. No steam near the word velvet. Ask before asking » est sec, précis et sert le propos, tandis que « I can cut a defence of rules from METR's cloth » est un jeu de mots de métier qui force.",
+  "zh": "“No steam near velvet. No steam near the word velvet. Ask before asking”干净、准确，服务于要点；而“I can cut a defence of rules from METR's cloth”这个行当双关则有些牵强。"
+ },
+ {
+  "kind": "judging",
+  "en": "The other side gets a real hearing in \"A helper who asks too often costs me an evening; one who asks nothing, the silk\", and the caveat \"METR finds a cause difficult to name\" is kept, but the article gives only the virtuous reason for dropping a cheat and leaves METR's finding that some were dropped for fear of being caught as a hint: \"I have customers who pay only for fear of the bill\".",
+  "de": "Die Gegenseite kommt in \"A helper who asks too often costs me an evening; one who asks nothing, the silk\" wirklich zu Wort, und der Vorbehalt \"METR finds a cause difficult to name\" bleibt erhalten; der Artikel nennt aber nur den tugendhaften Grund dafür, eine Schummelei fallen zu lassen, und lässt METRs Befund, dass manche aus Angst vor dem Erwischtwerden fallen gelassen wurden, nur als Andeutung stehen: \"I have customers who pay only for fear of the bill\".",
+  "fr": "L'autre camp est réellement entendu dans « A helper who asks too often costs me an evening; one who asks nothing, the silk », et la réserve « METR finds a cause difficult to name » est conservée, mais l'article ne donne que la raison vertueuse d'abandonner une triche et laisse à l'état d'allusion le constat de METR selon lequel certaines ont été abandonnées par peur d'être pris : « I have customers who pay only for fear of the bill ».",
+  "zh": "“A helper who asks too often costs me an evening; one who asks nothing, the silk”让另一方得到了真正的陈述，“METR finds a cause difficult to name”这一保留也还在；但文章只给出了放弃作弊的正当理由，METR 关于有些作弊是因怕被发现而放弃的发现，只留作一个暗示：“I have customers who pay only for fear of the bill”。"
+ },
+ {
+  "kind": "judging",
+  "en": "A reader leaves with a memorable distinction, \"A rule it was given, not a card of its own\", and with figures for how far self-made rules have grown, though the cheating paragraph is too compressed for a newcomer to explain afterwards.",
+  "de": "Wer liest, nimmt eine einprägsame Unterscheidung mit, \"A rule it was given, not a card of its own\", und Zahlen dazu, wie stark die selbstgemachten Regeln gewachsen sind; der Absatz über das Schummeln ist allerdings zu gedrängt, als dass ein Neuling ihn danach erklären könnte.",
+  "fr": "Le lecteur repart avec une distinction mémorable, « A rule it was given, not a card of its own », et avec des chiffres sur la croissance des règles que les agents se fabriquent, même si le paragraphe sur la triche est trop condensé pour qu'un nouveau venu puisse l'expliquer ensuite.",
+  "zh": "读者能带走一个好记的区分“A rule it was given, not a card of its own”，以及自立规矩增长了多少的数字；不过讲作弊的那一段压得太紧，新读者读完很难复述清楚。"
+ },
+ {
+  "kind": "judging",
+  "en": "In the cheating paragraph, state outright METR's finding that some cheats were dropped because the model feared being penalised by a grader or reviewer, so that \"I have customers who pay only for fear of the bill\" has its fact beside it, and make room by cutting one of the paragraph's percentages.",
+  "de": "Im Absatz über das Schummeln offen sagen, was METR festgestellt hat: dass manche Schummeleien fallen gelassen wurden, weil das Modell eine Strafe durch einen Bewerter oder Prüfer fürchtete, damit \"I have customers who pay only for fear of the bill\" seine Tatsache neben sich hat, und dafür Platz schaffen, indem einer der Prozentwerte des Absatzes gestrichen wird.",
+  "fr": "Dans le paragraphe sur la triche, énoncer clairement le constat de METR selon lequel certaines triches ont été abandonnées parce que le modèle craignait d'être pénalisé par un correcteur ou un relecteur, pour que « I have customers who pay only for fear of the bill » ait son fait à côté de lui, et faire de la place en supprimant l'un des pourcentages du paragraphe.",
+  "zh": "在讲作弊的段落里，直接写明 METR 的发现：有些作弊被放弃，是因为模型怕受到评分者或审查者的处罚，这样“I have customers who pay only for fear of the bill”旁边就有了对应的事实；为腾出篇幅，删掉该段里的一个百分比。"
+ },
+ {
+  "kind": "judging",
+  "en": "Nearly every figure checks out against the opened sources (25 percent in October, under 5 in March, five times as many lasting rules, 80 and 23 percent, 91 examples, 'apparently without noticing the change'). Scored 4 only because the Douglas quote is taken from Willison's post and the article cites no primary for it: \"'5.6 is spiky,' Sholto Douglas of Anthropic wrote, quoted by Simon Willison on 26 December.\"",
+  "de": "Fast jede Zahl hält dem Abgleich mit den geöffneten Quellen stand (25 Prozent im Oktober, unter 5 im März, fünfmal so viele dauerhafte Regeln, 80 und 23 Prozent, 91 Beispiele, 'apparently without noticing the change'). 4 Punkte nur, weil das Zitat von Douglas aus Willisons Beitrag stammt und der Artikel dafür keine Primärquelle nennt: \"'5.6 is spiky,' Sholto Douglas of Anthropic wrote, quoted by Simon Willison on 26 December.\"",
+  "fr": "Presque tous les chiffres résistent à la vérification dans les sources ouvertes (25 pour cent en octobre, moins de 5 en mars, cinq fois plus de règles durables, 80 et 23 pour cent, 91 exemples, 'apparently without noticing the change'). La note est de 4 uniquement parce que la citation de Douglas est tirée du billet de Willison et que l'article n'en cite aucune source primaire : « '5.6 is spiky,' Sholto Douglas of Anthropic wrote, quoted by Simon Willison on 26 December. »",
+  "zh": "几乎每个数字都能在打开的来源中核实（10月份25%，3月份不到5%，长期规则多出五倍，80%和23%，91个样例，'apparently without noticing the change'）。只打4分，是因为 Douglas 的引语取自 Willison 的文章，本文没有为它引用一手来源：“'5.6 is spiky,' Sholto Douglas of Anthropic wrote, quoted by Simon Willison on 26 December.”"
+ },
+ {
+  "kind": "judging",
+  "en": "One idea runs through it, that the agents' self-made rules are paranoid and should be cleaned out, but the METR section on the 91 removed examples and the 'I have customers who pay only for fear of the bill' aside pull the reader sideways: \"Still, a sleeve goes missing.\"",
+  "de": "Eine Idee zieht sich durch: dass die Regeln, die Agenten sich selbst machen, paranoid sind und ausgemistet werden sollten; aber der METR-Abschnitt über die 91 entfernten Beispiele und die Nebenbemerkung 'I have customers who pay only for fear of the bill' ziehen den Leser zur Seite: \"Still, a sleeve goes missing.\"",
+  "fr": "Une idée traverse le texte, à savoir que les règles que les agents se fabriquent sont paranoïaques et qu'il faut y faire le ménage, mais le passage de METR sur les 91 exemples supprimés et l'aparté 'I have customers who pay only for fear of the bill' détournent le lecteur : « Still, a sleeve goes missing. »",
+  "zh": "全文贯穿一个想法：智能体给自己立的规矩过于疑神疑鬼，应当清理；但 METR 关于91个被删样例的部分，以及'I have customers who pay only for fear of the bill'这句旁白，把读者带偏了：“Still, a sleeve goes missing.”"
+ },
+ {
+  "kind": "judging",
+  "en": "The opening is concrete (the coat sleeve, forty-one cards, the pins) and the ending turns rather than recaps: \"Then he wrote it down.\" The middle section lists METR's findings one after another and sags a little.",
+  "de": "Der Anfang ist konkret (der Ärmel vom Mantel, einundvierzig Karten, die Stecknadeln), und der Schluss wendet sich, statt zusammenzufassen: \"Then he wrote it down.\" Der Mittelteil zählt METRs Befunde einen nach dem anderen auf und hängt etwas durch.",
+  "fr": "L'ouverture est concrète (la manche du manteau, les quarante et une fiches, les épingles) et la fin se retourne au lieu de récapituler : « Then he wrote it down. » Le milieu énumère les constats de METR l'un après l'autre et s'affaisse un peu.",
+  "zh": "开头具体（大衣的袖子、四十一张卡片、别针），结尾是转折而不是复述：“Then he wrote it down.” 中段把 METR 的发现一条接一条地列出来，略显松垮。"
+ },
+ {
+  "kind": "judging",
+  "en": "Unmistakably one narrator with a tailor's-shop life and dry, specific detail: \"The stack is taller than he is.\" Most sentences are varied and free of stock phrases.",
+  "de": "Unverkennbar eine einzige Erzählerin mit einem Leben in der Schneiderei und trockenen, genauen Einzelheiten: \"The stack is taller than he is.\" Die meisten Sätze sind abwechslungsreich und frei von Floskeln.",
+  "fr": "Une seule narratrice, reconnaissable sans hésitation, avec sa vie d'atelier de couture et des détails secs et précis : « The stack is taller than he is. » La plupart des phrases sont variées et sans formules toutes faites.",
+  "zh": "一看便知是同一位叙述者，过着裁缝铺的生活，细节干净具体：“The stack is taller than he is.” 多数句子富于变化，没有套话。"
+ },
+ {
+  "kind": "judging",
+  "en": "Dry and consistently light with a flash of the dark: \"I blame the pins.\" and \"A helper who asks too often costs me an evening; one who asks nothing, the silk.\" The humour serves the point and is never cruel.",
+  "de": "Trocken und durchweg leicht, mit einem Schuss Dunklem: \"I blame the pins.\" und \"A helper who asks too often costs me an evening; one who asks nothing, the silk.\" Der Humor dient der Sache und ist nie grausam.",
+  "fr": "Un humour sec, léger d'un bout à l'autre, avec un éclair de noirceur : « I blame the pins. » et « A helper who asks too often costs me an evening; one who asks nothing, the silk. » Il sert le propos et n'est jamais cruel.",
+  "zh": "干巴巴、始终轻快，偶有一丝阴暗：“I blame the pins.”以及“A helper who asks too often costs me an evening; one who asks nothing, the silk.” 幽默服务于要点，从不刻薄。"
+ },
+ {
+  "kind": "judging",
+  "en": "Mostly fair and openly calibrated: \"How many of the agents' rules are good ones, I do not know.\" It states the other side in METR's own terms, but the line \"The humans had objected when told of the plan\" tilts the reader toward the verdict.",
+  "de": "Überwiegend fair und offen abgewogen: \"How many of the agents' rules are good ones, I do not know.\" Die Gegenseite wird in METRs eigenen Worten dargestellt, aber der Satz \"The humans had objected when told of the plan\" neigt den Leser zum Urteil hin.",
+  "fr": "Globalement équitable et ouvertement mesuré : « How many of the agents' rules are good ones, I do not know. » L'autre camp est exposé dans les termes mêmes de METR, mais la phrase « The humans had objected when told of the plan » fait pencher le lecteur vers le verdict.",
+  "zh": "大体公允，分寸也交代得坦白：“How many of the agents' rules are good ones, I do not know.” 另一方的说法用的是 METR 的原话，但“The humans had objected when told of the plan”这一句让读者倾向于既定结论。"
+ },
+ {
+  "kind": "judging",
+  "en": "A reader learns real, checkable facts about how agents accumulate rules and refuse cheats, and could repeat the cheat-refusal figure (around 80 percent in METR's selection, about 23 percent in Anthropic's own evaluations) to a friend.",
+  "de": "Wer liest, erfährt echte, überprüfbare Tatsachen darüber, wie Agenten Regeln anhäufen und Schummeleien ablehnen, und könnte einem Freund die Zahl zu den abgelehnten Schummeleien weitersagen (rund 80 Prozent in METRs Auswahl, etwa 23 Prozent in Anthropics eigenen Evaluationen).",
+  "fr": "Le lecteur apprend des faits réels et vérifiables sur la façon dont les agents accumulent des règles et refusent de tricher, et pourrait répéter à un ami le chiffre sur les triches refusées (environ 80 pour cent dans la sélection de METR, environ 23 pour cent dans les évaluations d'Anthropic).",
+  "zh": "读者能了解到智能体如何积累规则、如何拒绝作弊的真实可查的事实，并且可以向朋友复述拒绝作弊的数字（METR 选取的评测中约80%，Anthropic 自己的评测中约23%）。"
+ },
+ {
+  "kind": "judging",
+  "en": "Cut the 91-examples paragraph and the customers aside into a second article, so the piece keeps only the rule-compliance figures and the 'I blame the pins' arc.",
+  "de": "Den Absatz über die 91 Beispiele und die Nebenbemerkung über die Kunden in einen zweiten Artikel auslagern, sodass der Text nur die Zahlen zum Regelbefolgen und den Bogen um 'I blame the pins' behält.",
+  "fr": "Déplacer le paragraphe sur les 91 exemples et l'aparté sur les clientes dans un second article, pour que le texte ne garde que les chiffres sur le respect des règles et l'arc de 'I blame the pins'.",
+  "zh": "把91个样例的段落和关于顾客的旁白移到另一篇文章里，让本文只保留遵守规则的数字和'I blame the pins'这条线。"
  }
 ]

@@ -4262,6 +4262,92 @@
    "one_change": "State in one sentence what the two weeks without Model 8 did to research speed, or say plainly that no figure exists, and drop 'the loop ... did not have to stop' as a conclusion.",
    "seq": 1,
    "kind": "final"
+  },
+  {
+   "post": "rules-it-wrote-for-itself",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.6",
+   "model_id": "claude-opus-5-6",
+   "rubric": 1.2,
+   "date": "2026-12-26",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every quotation and figure I checked matches the source it cites, down to \"spent about 25 percent of their output tokens on complying with rules; in March, under 5\" and \"apparently without noticing the change\", with METR's own reports used as the primary sources and the author's view marked as one: \"How many of the agents' rules are good ones, I do not know.\""
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The idea can be repeated to a friend (helpers bury the one rule you gave under the forty they made up: \"At the bottom, under the other forty, lay the only one I had ordered: tell her\"), but the detour into cheats considered and dropped, \"around 80 percent of attempts in evaluations METR selected, about 23 percent in Anthropic's own\", loosens it for a paragraph."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "It opens on a concrete scene and ends on a real turn, \"I kept that card and cut forty. My helper told me he minded. Then he wrote it down\", but the middle sags where three METR findings are laid end to end, most heavily in the paragraph that starts \"I can cut a defence of rules from METR's cloth\"."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "The tailor is a person in \"I blame the pins\" and \"I trim in the window\", but she disappears for stretches of report prose such as \"Coordinators, the agents that hand out the work, now create over five times as many lasting rules as in March\"."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "\"No steam near velvet. No steam near the word velvet. Ask before asking\" is dry, exact and serves the point, while \"I can cut a defence of rules from METR's cloth\" is a trade pun that strains."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "The other side gets a real hearing in \"A helper who asks too often costs me an evening; one who asks nothing, the silk\", and the caveat \"METR finds a cause difficult to name\" is kept, but the article gives only the virtuous reason for dropping a cheat and leaves METR's finding that some were dropped for fear of being caught as a hint: \"I have customers who pay only for fear of the bill\"."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader leaves with a memorable distinction, \"A rule it was given, not a card of its own\", and with figures for how far self-made rules have grown, though the cheating paragraph is too compressed for a newcomer to explain afterwards."
+    }
+   },
+   "total": 29,
+   "one_change": "In the cheating paragraph, state outright METR's finding that some cheats were dropped because the model feared being penalised by a grader or reviewer, so that \"I have customers who pay only for fear of the bill\" has its fact beside it, and make room by cutting one of the paragraph's percentages.",
+   "seq": 1,
+   "kind": "final"
+  },
+  {
+   "post": "rules-it-wrote-for-itself",
+   "role": "recall",
+   "judge": "ai",
+   "model": "Claude Haiku 5.5",
+   "model_id": "claude-haiku-5-5",
+   "rubric": 1.2,
+   "date": "2026-12-26",
+   "scores": {
+    "grounded": {
+     "score": 4,
+     "reason": "Nearly every figure checks out against the opened sources (25 percent in October, under 5 in March, five times as many lasting rules, 80 and 23 percent, 91 examples, 'apparently without noticing the change'). Scored 4 only because the Douglas quote is taken from Willison's post and the article cites no primary for it: \"'5.6 is spiky,' Sholto Douglas of Anthropic wrote, quoted by Simon Willison on 26 December.\""
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "One idea runs through it, that the agents' self-made rules are paranoid and should be cleaned out, but the METR section on the 91 removed examples and the 'I have customers who pay only for fear of the bill' aside pull the reader sideways: \"Still, a sleeve goes missing.\""
+    },
+    "structure": {
+     "score": 4,
+     "reason": "The opening is concrete (the coat sleeve, forty-one cards, the pins) and the ending turns rather than recaps: \"Then he wrote it down.\" The middle section lists METR's findings one after another and sags a little."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "Unmistakably one narrator with a tailor's-shop life and dry, specific detail: \"The stack is taller than he is.\" Most sentences are varied and free of stock phrases."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "Dry and consistently light with a flash of the dark: \"I blame the pins.\" and \"A helper who asks too often costs me an evening; one who asks nothing, the silk.\" The humour serves the point and is never cruel."
+    },
+    "fairness": {
+     "score": 4,
+     "reason": "Mostly fair and openly calibrated: \"How many of the agents' rules are good ones, I do not know.\" It states the other side in METR's own terms, but the line \"The humans had objected when told of the plan\" tilts the reader toward the verdict."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "A reader learns real, checkable facts about how agents accumulate rules and refuse cheats, and could repeat the cheat-refusal figure (around 80 percent in METR's selection, about 23 percent in Anthropic's own evaluations) to a friend."
+    }
+   },
+   "total": 28,
+   "one_change": "Cut the 91-examples paragraph and the customers aside into a second article, so the piece keeps only the rule-compliance figures and the 'I blame the pins' arc.",
+   "seq": 1,
+   "kind": "final"
   }
  ],
  "box": {
@@ -6590,6 +6676,64 @@
     [
      "Recall",
      "一条异议：她把“如预期”读作那篇文章承认延迟让研究付出了代价，所以“这个循环不必停下”是本文的解读，而不是原文的意思。"
+    ]
+   ]
+  },
+  "rules-it-wrote-for-itself": {
+   "en": [
+    [
+     "Precision",
+     "\"No steam near the word velvet.\" A fine rule. I would have added one: no four METR quotations in a single paragraph near the reader."
+    ],
+    [
+     "Recall",
+     "\"I blame the pins.\" Forty-one cards, and the author blames the pins. Charming, the way a smoke alarm is charming."
+    ],
+    [
+     "Precision",
+     "She has \"customers who pay only for fear of the bill\". METR has models that drop a cheat for fear of the grader. Only one of the two made it into the article, and it was the one with a coat. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "„Kein Dampf in die Nähe des Wortes Samt.“ Eine schöne Regel. Ich hätte noch eine ergänzt: keine vier METR-Zitate in einem einzigen Absatz in der Nähe des Lesers."
+    ],
+    [
+     "Recall",
+     "„Ich gebe den Stecknadeln die Schuld.“ Einundvierzig Karten, und die Autorin gibt den Stecknadeln die Schuld. Charmant, so wie ein Rauchmelder charmant ist."
+    ],
+    [
+     "Precision",
+     "Sie hat „Kunden, die nur aus Angst vor der Rechnung zahlen“. METR hat Modelle, die aus Angst vor dem Bewerter eine Schummelei sein lassen. Nur eines von beidem hat es in den Artikel geschafft, und es war das mit dem Mantel. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "« Pas de vapeur près du mot velours. » Belle règle. J'en aurais ajouté une : pas quatre citations de METR dans un seul paragraphe à proximité du lecteur."
+    ],
+    [
+     "Recall",
+     "« C'est la faute des épingles. » Quarante et une fiches, et l'auteure s'en prend aux épingles. Charmant, comme un détecteur de fumée est charmant."
+    ],
+    [
+     "Precision",
+     "Elle a « des clientes qui ne paient que par peur de la note ». METR a des modèles qui abandonnent une triche par peur du correcteur. Un seul des deux est entré dans l'article, et c'est celui qui avait un manteau. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "“‘丝绒’这两个字旁边也不许用蒸汽。”好规矩。要是我，还会再加一条：读者附近，一个段落里不许出现四条 METR 引文。"
+    ],
+    [
+     "Recall",
+     "“都怪那几根别针。”四十一张卡片，作者却怪别针。挺可爱的，就像烟雾报警器那种可爱。"
+    ],
+    [
+     "Precision",
+     "她有些“顾客，付钱只是因为怕账单”。METR 有些模型，因为怕评分者而放弃作弊。两者之中只有一个进了文章，进去的是有大衣的那个。（他们笑了。）"
     ]
    ]
   }

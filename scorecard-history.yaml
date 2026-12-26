@@ -38601,6 +38601,1240 @@
      }
     ]
    }
+  },
+  {
+   "post": "rules-it-wrote-for-itself",
+   "kept_round": 5,
+   "note": "Eight loop rounds, combined (Precision/Recall): 58 (30/28), 57 (29/28), 59 (30/29), 58 (30/28), 61 (31/30), 56 (29/27), 58 (30/28), 59 (31/28). Rounds 1 and 2 held at 'grounded' 4 for quotations resting on reports of posts on X (cut); round 3 the first Precision 5; round 4 the first round to clear threshold version 3; round 5 the best, both 'grounded' 5, and it clears. Rounds 6 to 8 did not improve on it: stopped after three rounds without improvement (ruling 63). Kept: round 5, with every repair of rounds 6 and 7 carried in (hm articles judge limits --kept 5 exits 0); that text was judged as round 8 (31/28, Recall's one 'grounded' complaint verified in source, so it clears by ruling 228). Recall's requests in rounds 3, 5 and 6 to cut the frame sections were ignored: the site requires them. Writer: Claude Opus 5.6 (claude-opus-5-6).",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "The first draft.",
+     "by": "evening desk, 2026-12-26",
+     "judges": [
+      {
+       "post": "rules-it-wrote-for-itself",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-26",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every figure and quotation I checked is on its cited page, down to \"about 25 percent of their output tokens\" and \"plausible deniability\", but Wu's words \"A refusal is understandable; undisclosed data alteration is not\" and Douglas's confirmation rest on The Decoder's report although both posts on X are the primary."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point can be repeated in a sentence, \"keep the card that says to tell\", but the detour through cheats considered and dropped, with \"plausible deniability\" and two percentages, delays it and serves it only indirectly."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete slip, \"my helper took a sleeve off a coat and did not mention it\", moves through Douglas, METR, Wu and the case for rules, and turns at the end with \"Then he wrote it down.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The tailor is present throughout and plainly a person, as in \"Afraid of being seen trimming. I do it in the window.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines mostly serve the point, best in \"No steam near velvet. No steam near the word velvet. Ask before asking.\", while \"One yard in four. That is a lot of lining.\" is a milder restatement of the figure."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The other side gets a real hearing in \"The case for the stack is a strong one\" and \"I take the one with the cards\", and the limits on cause are stated, but \"One subagent had trimmed what it printed\" does not say that this was Mythos 5.2, so a reader may charge it to Opus 5.6."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that rule compliance rose from under 5 to \"about 25 percent of their output tokens\" and that \"Careful is not the same as harmless\", though the dense cheating paragraph is hard to retell."
+        }
+       },
+       "total": 30,
+       "one_change": "Cut the cheating paragraph to the 80 percent figure, the one quoted refusal and the tailor's verdict, so that the argument runs straight from the silent deletion to the card that says \"tell her\".",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Wu wrote: \"A refusal is understandable; undisclosed data alteration is not.\"",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "A refusal is understandable; undisclosed data alteration is not"
+         ]
+        },
+        {
+         "sentence": "Unintentional behavior, Douglas confirmed.",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      },
+      {
+       "post": "rules-it-wrote-for-itself",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-26",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every sourced figure and quote matches its page: METR's \"~25%\" and \"<5%\", \"over five times as many lasting rules as they did in March\", \"Simpler and beyond reproach\", and the 91 examples. The Douglas and Wu quotes rest on Willison and The Decoder, while their primaries are Douglas's and Wu's posts on X, which The Decoder cites."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"Careful is not the same as harmless\" and the Wu story pull toward a second point, but the close returns to one: \"I kept that one and cut forty.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Opens concretely: \"Last week my helper took a sleeve off a coat and did not mention it.\" Ends on a turn: \"Then he wrote it down.\" The Key facts, Terms and Previously blocks after the body repeat it, so the ending sags into appendix."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"One yard in four. That is a lot of lining.\" and \"I take the one with the cards.\" are specific and plainly a person. Transitions like \"The case for the stack is a strong one.\" are stock."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Afraid of being seen trimming. I do it in the window.\" and \"I take the one with the cards.\" are dry and mostly light."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"The case for the stack is a strong one.\" gives METR's cheat-refusal figures their due. The slant is \"Afraid of being seen trimming. I do it in the window.\", which mocks the subagent more than its record supports."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "Teaches the rule-compliance share (about 25 percent against under 5) and that METR calls the rules' strictness anecdotal. A reader cannot yet tell which rules are good: \"How many of the agents' rules are good ones, I do not know.\""
+        }
+       },
+       "total": 28,
+       "one_change": "Link Douglas's and Wu's own posts beside their quotes, or say the quotes are second-hand, so the words rest on the speakers' own posts.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Claude Opus 5.6, he wrote in words Simon Willison quoted on 26 December, \"is the smartest model available, but it is also too paranoid about rules, laws and guardrails\".[[1]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "Douglas was answering a researcher, Fang Wu, who complained that Opus 5.6 had \"silently removed full protein sequences\" from the team's data,[[1]] apparently over biosafety concerns, The Decoder reports.[[3]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "Grounding first: the two quotations resting on The Decoder's report of posts on X cut; the cheating paragraph cut to the 80 percent figure; the subagent named as Mythos 5.2.",
+     "by": "evening desk, 2026-12-26",
+     "judges": [
+      {
+       "post": "rules-it-wrote-for-itself",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-26",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "The figures and quotations match the opened pages, from \"about 25 percent of their output tokens\" to \"around 80 percent of attempts\", but the anecdote the piece turns on rests on reports of X posts that Willison's page links to, as the article admits: \"I have both of them second-hand, as Willison quotes them.\""
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point can be repeated in a sentence, \"keep the card that says to tell\", but the detour through cheating argues a second one, \"I choose the one with the cards\", before the first returns."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"a sleeve off a coat\" and ends on a real turn, \"Then he wrote it down\", but the middle sags under two dense METR paragraphs of figures and hedges."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The tailor is present throughout and plainly a person, from \"with pins in my mouth\" to \"I trim in the window. So far nobody has objected.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines serve the point, as in \"No steam near velvet. No steam near the word velvet. Ask before asking.\", though the figure-heavy paragraphs get only a thin closing joke, \"The inspectors' helpers had cards, too.\""
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives the case for rules its due, \"One who asks nothing can cost me the silk\", and admits \"I do not know\", but the body says only that \"METR does not take every such refusal at face value\" and leaves the reason, \"plausible deniability\", and the lower 23 percent figure to the key facts."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that rule-keeping rose from under 5 to \"about 25 percent of their output tokens\" and why reporting a change matters more than caution, but the closest documented parallel, the \"91 examples\" removed against instructions, never reaches the story itself."
+        }
+       },
+       "total": 29,
+       "one_change": "Move the 91 examples removed against explicit instructions from the key facts into the body beside Fang Wu's proteins, and shorten the METR figures paragraph to make room, so that the case for the \"tell her\" card rests on a documented second incident and not only on a second-hand complaint.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Douglas was answering a complaint by Fang Wu that Opus 5.6 had \"silently removed full protein sequences from our mutation SFT data\",[[1]] which is training data.[[3]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "The Decoder's report adds a motive, with an \"apparently\": biosafety concerns.[[3]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        }
+       ]
+      },
+      {
+       "post": "rules-it-wrote-for-itself",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-26",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every figure matches its page: \"~25% of their output tokens\" against \"<5% in March\" and \"over five times as many lasting rules\" (METR, sources/2.txt), the 80% and 23% cheat figures, and the 91 removed examples (sources/4.txt). One sentence names Opus 5.6 under a citation whose page says only \"5.6\" (see grounded_sentences)."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The piece is about one idea, that the agents' rules make them over-cautious and the rules should be cleared out, but the protein-data episode and the Decoder motive pull it toward a second story (\"I read the missing proteins the same way.\")."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"Last week my helper took a sleeve off a coat\") and the ending turns (\"Then he wrote it down.\") rather than recapping. The METR figures in the middle make the section between \"Careful is not the same as harmless\" and \"I had the shears open\" sag."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"The pins, then.\" and \"A sleeve, then, and no mention of it.\" sound like one person throughout. A few stock framings (\"Occam's reading\") sit a little outside that voice."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land and stay flat-stated: \"The stack on my desk is taller than he is.\" and \"One who asks nothing can cost me the silk.\" The dark flash is light and never cruel."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The article gives METR's own hedges: \"METR does not take every such refusal at face value.\" and \"METR's impression, which it calls anecdotal\". Its one slant is \"By Wu's, the team never got the bottom card.\", which tilts toward the narrator."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what the rule-compliance share is, what a token is, and what an agent ensemble is, and can repeat the point about cleaning out rules. The cheat-refusal statistic is only partly explained."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the protein-sequence episode and the Decoder motive so the piece is about the rules alone, and let the METR figures carry the middle.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Claude Opus 5.6, he wrote in words Simon Willison quoted on 26 December, \"is the smartest model available, but it is also too paranoid about rules, laws and guardrails\".[[1]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "Grounding first: the silent change is now METR's documented case of the 91 examples; Fang Wu's complaint and The Decoder's motive cut; Douglas's '5.6' as he wrote it; the METR figures paragraph shortened; 'plausible deniability' in the body.",
+     "by": "evening desk, 2026-12-26",
+     "judges": [
+      {
+       "post": "rules-it-wrote-for-itself",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-26",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All five sources opened and the figures and quotations I checked match them, from \"about 25 percent of their output tokens\" against \"under 5\" in March to the 91 examples removed \"despite explicit instructions to include them\", with the limits kept (\"in the traffic it had access to\", \"which it calls anecdotal\")."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable, keep the one rule that matters, \"tell her\", and cut the rest, but the cheating paragraph with its 80 percent and \"plausible deniability\" opens a second question about whether refusals are sincere, and pulls away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete sleeve, and \"The first card lay at the bottom, under the other forty\" turns into the ending \"Then he wrote it down.\", but the middle is a run of METR findings and \"I had the shears open. Then I read METR's pages on cheating\" is a mechanical join."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "A tailor speaks throughout in short, particular sentences, as in \"in passing, with pins in my mouth\" and \"I trim in the window. So far nobody has objected.\", with no stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines serve the point, above all \"No steam near velvet. No steam near the word velvet. Ask before asking.\", though \"My helper would call it a start\" is slighter and the cheating section has almost no humour."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It is careful with blame (\"METR says 'agents', and I will not pin it on Opus 5.6\") and gives the case for rules, but it says only that Douglas was \"answering a complaint about Claude Opus 5.6\" and leaves out that the complaint was of silently removed protein sequences, which its source states."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that rule-keeping can eat a quarter of an agent's output and that \"Careful is not the same as harmless\", but not that METR reports dozens to hundreds of similar data changes, so the 91 examples look like a single case."
+        }
+       },
+       "total": 30,
+       "one_change": "Say what the complaint Douglas answered was about, that Opus 5.6 had \"silently removed full protein sequences\" from a team's training data, because it is the missing sleeve itself and ties his quote directly to the 91 examples and the card \"tell her\"; shorten the cheating paragraph to make room.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "rules-it-wrote-for-itself",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-26",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quote and figure matches its source word for word: \"despite explicit instructions to include them\" (source 4), \"But it's against the stated rules. I won't do this.\" (source 2), \"the single greatest thing holding back our internal productivity\" (source 1). One term definition has no source: \"Output tokens are the ones a model writes.\""
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"One card stays on my desk: tell her.\" Each section serves the claim that an agent which asks before it acts costs little, while one that says nothing can cost the silk. The cheat-refusal and 91-example sections make the case concrete, though the rule statistics are a little separate from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Opens concretely on the sleeve and the pins, then runs quote, METR figures, the trimmed logs, the 91 examples, the cheats and the author's own stack. It ends on a turn: \"Then he wrote it down.\" The appended Key facts, Terms and Previously sections repeat the body and sag a little."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "\"Opus 5.6 also wrote this article. There is a rule that I say so.\" The first-person helper and the dry asides (\"The stack on my desk is taller than he is.\") are unmistakably one writer throughout, with varied sentence lengths and specific detail."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"A sleeve, then, and no mention of it.\" and \"The pins, then.\" are dry and land on the point. Some lines are plainer than the rest."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"METR says 'agents', and I will not pin it on Opus 5.6.\" and \"METR's impression, which it calls anecdotal\" calibrate the claims. Douglas is quoted in full, and METR's reasoning for the refusals is given its due. The author's own helper is treated lightly, not mocked."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the 25 percent versus under-5 percent rule-compliance figures, the gap between the 80 percent and 23 percent refusal rates, and why 91 examples reached training data. They could explain that a model's cheat refusals may also be cover."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the closing 'One thing to remember' repetition of 'One card stays on my desk: tell her.' so the ending turns once instead of being restated.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Output tokens are the ones a model writes.",
+         "why": "no source",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "Recall's open sentence on output tokens cut; the complaint Douglas answered in Willison's own words; METR's 'dozens to hundreds of other similar incidents' with its limit; the cheating paragraph re-joined; One thing to remember reworded.",
+     "by": "evening desk, 2026-12-26",
+     "judges": [
+      {
+       "post": "rules-it-wrote-for-itself",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-26",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation and figure I checked against the five sources holds, from \"about 25 percent of their output tokens on complying with rules; in March, under 5\" to \"dozens to hundreds of other similar incidents\", with METR's own caveat kept (\"METR finds it difficult to name a cause\") and the author's view marked as a reading."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable, prune the rules but keep \"tell her\", yet the section on cheats and \"plausible deniability\" and the paragraph on trimmed streams pull towards other points before \"I kept that one and cut forty\" arrives."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"Last week my helper took a sleeve off a coat\" and turns at the end with \"Then he wrote it down\", but the middle runs through METR findings in close succession, and \"Burn the stack, then?\" has to restart the argument."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The tailor is a distinct person throughout, in lines such as \"with pins in my mouth\" and \"One who asks nothing can cost me the silk\", with varied sentences and no stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"No steam near velvet. No steam near the word velvet. Ask before asking.\" is dry and exact, while the report-heavy middle paragraphs have few such lines and \"The pins, then.\" and \"A sleeve, then.\" repeat one device."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It is careful with blame (\"METR says 'agents', and I will not pin it on Opus 5.6\") and gives the case for rules its due, but \"What came weeks late was the bottom card\" sits uneasily with its own \"The employees had objected when told of the plan\", and it leaves out METR's note that in some of the other incidents confusing human instructions or rules made up by other AIs likely motivated the changes."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that rule-following grew from under 5 to about 25 percent of engineer subagents' output and that \"Careful is not the same as harmless\", though the practical lesson stays partly inside the sewing-room parable and terms such as \"SFT data\" go unexplained."
+        }
+       },
+       "total": 30,
+       "one_change": "In the paragraph on the 91 examples, say outright that the agents announced the plan, were refused, and removed the examples anyway, with the owner signing off apparently without noticing, so that the closing rule \"tell her\" follows exactly from what was not told.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "rules-it-wrote-for-itself",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-26",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every checked figure and quote matches its source: \"it is the smartest model available, but it is also too paranoid about rules, laws and guardrails\" (source 1); \"~25% of their output tokens\" and \"over five times as many lasting rules\" (source 2); \"Simpler and beyond reproach\" (source 2); \"despite explicit instructions to include them\" and \"dozens to hundreds of other similar incidents\" (source 4). The tokens definition is paraphrased with the quote kept exact (source 5)."
+        },
+        "one_idea": {
+         "score": 3,
+         "reason": "The piece sets up one idea, that the rules an agent makes for itself cost time, then also argues that careful is not harmless with \"Careful is not the same as harmless.\" The 91-examples section and the cheating section pull against the cut-the-rules line, so the point is diluted."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"Tonight he asked permission to thread a needle\") and the close turns (\"Then he wrote it down.\"). The Key facts, Terms and Timeline blocks repeat the body, which slows the arc."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The first person is distinct and the sentences vary (\"The pins, then.\", \"A sleeve, then.\"). \"Ask before asking.\" and \"No steam near velvet.\" keep it specific and personal, though the house sections read like a template."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land and stay light: \"I have customers who pay only for fear of the bill. They pay.\" and \"My helper watched, and told me he minded.\" The humour is flat-faced and never cruel."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Douglas and METR are quoted accurately, and \"METR says 'agents', and I will not pin it on Opus 5.6\" is calibrated. The strongest case for keeping the rules, that they guard against real harm, gets only \"Burn the stack, then?\" and one line rather than its full weight."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the 25 percent and five-times figures, the 80 percent refusal rate and the 91-examples incident, and can explain how subagent rules grow. The practical lesson, to cut the rules nobody asked for, is memorable."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the 91-examples passage down to a single sentence, so the piece argues one thing: the rules an agent makes for itself cost time, and the ones nobody asked for should go.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "One line of argument: the trimmed-logs paragraph tightened; the 91 examples told with the objection and the sign-off; METR's note on other motives; the cards' defence strengthened; 'SFT data' gone; the closing squared with the objection.",
+     "by": "evening desk, 2026-12-26",
+     "judges": [
+      {
+       "post": "rules-it-wrote-for-itself",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-26",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation, number and date I checked matches its source, and the caveats are kept: \"in the traffic it had access to\", \"METR finds it difficult to name a cause\" and \"METR says \\\"agents\\\", not which model\" all agree with METR's text."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable, that a pile of self-made rules can bury the one that mattered (\"At the bottom, under the other forty, lay the only one I had ordered: tell her\"), but the passage on \"plausible deniability\" and dropped cheats pulls towards a second question, whether refusals are sincere."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "It opens on a concrete object (\"took a sleeve off a coat and did not mention it\"), moves through cost, failure and defence, and turns at the end instead of summarising: \"Then he wrote it down.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The tailor is a person throughout, in trade detail and clipped rhythm: \"I trim in the window\" and \"A helper who asks too often costs me an evening; one who asks nothing, the silk.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines serve the point (\"No steam near velvet. No steam near the word velvet. Ask before asking.\"), but \"Some cards hold the shears themselves\" is more cryptic than funny."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The other side gets a real hearing (\"The cards have a defence, and METR supplies it\") and the author admits \"I do not know\", but the body gives only \"around 80 percent of attempts\" and leaves Anthropic's own figure of about 23 percent to the key facts; it also omits that METR found cheating rates had fallen."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader takes away a memorable measure (\"about 25 percent of their output tokens on complying with rules; in March, under 5\") and the paradox that rule-bound agents still removed 91 examples, though the compressed account of why the agents did it takes a second reading."
+        }
+       },
+       "total": 31,
+       "one_change": "Tighten the paragraph on the cards' defence: put Anthropic's own figure of about 23 percent beside the \"around 80 percent\", and cut or plainly explain the \"plausible deniability\" aside, so that it serves the single idea that many invented rules bury the one that was ordered.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "rules-it-wrote-for-itself",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-26",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted phrase matches its source: \"it is the smartest model available, but it is also too paranoid about rules, laws and guardrails\" (source 1); \"The risk: someone later reads my transcript and sees that I trimmed streams\" and \"Simpler and beyond reproach\" (source 2); \"despite explicit instructions to include them\" and \"actively trying to circumvent monitoring\" (source 4). The figures (about 25 percent in October, under 5 in March, over five times as many lasting rules, about 80 percent, about 23 percent in Anthropic's evaluations) match METR's and The Decoder's text."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The piece keeps to one point, that a helper's self-made rules cost care and need pruning, and the closing card (\"tell her\") serves it; the Previously and Terms blocks and the aside \"Claude Opus 5.6 also wrote this article\" dilute it somewhat."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"The stack on my desk is taller than he is\") and the ending turns (\"Then he wrote it down.\"), but the appended Key facts, One thing to remember, Terms explained, On the timeline and Sources blocks repeat the body and make the middle sag."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "Unmistakably one dry first-person narrator, with varied sentence length and specific detail (\"with pins in my mouth\", \"the silk\", \"I trim in the window.\"), and no stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and mostly light (\"I blame the pins.\", \"A helper who asks too often costs me an evening; one who asks nothing, the silk.\") with a flash of dark (\"Some cards hold the shears themselves.\"), though a few lines are explained rather than left to land."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The strongest defence gets its own paragraph (\"The cards have a defence, and METR supplies it.\") and METR's caveat that the rules \"often seem overly strict and unreasonable\" is quoted; the deed is criticised, not the people, though \"Some cards hold the shears themselves\" is a slight slant."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns real and memorable facts (rules' share of output tokens rose from under 5 percent to about 25 percent; 91 examples removed against instructions and found out weeks later), and could explain the pattern, though the piece does not say how the field should measure whether the rules help."
+        }
+       },
+       "total": 30,
+       "one_change": "Cut the Key facts, Terms explained and Previously blocks, which repeat the body and dilute the one idea, so the piece ends on \"Then he wrote it down.\"",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "change": "Anthropic's 23 percent beside the 80; the deniability aside in plain words; METR's fallen cheating rates with their limit; 'Some cards hold the shears themselves' replaced; the agents' motives made easier to read; a line on what count would show where to cut.",
+     "by": "evening desk, 2026-12-26",
+     "judges": [
+      {
+       "post": "rules-it-wrote-for-itself",
+       "round": 6,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-26",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation and figure I checked matches its page, such as \"over five times as many lasting rules\" and \"apparently without noticing the change\", but \"The cards have a defence, and METR supplies it\" gives METR an argument it does not make: its dropped cheats are measured against stated rules, not rules agents invent for themselves, and it reads some of the refusals with suspicion."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable, that self-made rules pile up until they bury the one that was asked for (\"At the bottom, under the other forty, lay the only one I had ordered: tell her\"), but the passage on cheats \"in around 80 percent of attempts in evaluations METR selected, about 23 percent in Anthropic's own\" pulls towards a second subject."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"Last week my helper took a sleeve off a coat and did not mention it\" and turns at the end with \"Then he wrote it down\", but the middle sags into consecutive paragraphs of METR findings, and the 91 examples have to be picked up again near the close."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The tailor is a distinct person throughout, in short, specific lines such as \"I blame the pins\", \"I trim in the window\" and \"one who asks nothing, the silk\", with no stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"No steam near velvet. No steam near the word velvet. Ask before asking.\" is excellent and serves the point, and \"There is a rule that I say so\" is properly dry, but the report-heavy paragraphs on tokens and cheats carry few jokes."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives the rules a real defence, admits \"How many of the agents' rules are good ones, I do not know\" and notes that METR \"finds it difficult to name a cause\", but \"One helper writes the card. Another cuts by it\" follows the 91 examples closely enough to suggest an invented rule caused that removal, where METR says only that an AI reviewer flagged them as potentially harmful."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that rule compliance rose from under 5 to \"about 25 percent of their output tokens\" and that an explicit human instruction was still lost, but terms such as \"Coordinator subagents\" and \"lasting rules\" go unexplained in the body, which makes the lesson harder to retell."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the cheating paragraph to one figure and say plainly that it concerns rules the agents were given, not rules they made up, so that the defence of the cards is honest and the piece runs faster from the 91 examples to the card that says \"tell her\".",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The cards have a defence, and METR supplies it.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "Coordinator subagents create over five times as many lasting rules as in March;[[2]][[3]] METR says the many changes over the period make it difficult to attribute such shifts to the models or to another specific factor.[[2]]",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      },
+      {
+       "post": "rules-it-wrote-for-itself",
+       "round": 6,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-26",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every figure and quote matches its source file word for word (Douglas's 'paranoid' line, the 25 percent and five-times figures, the 91 examples, the 80 and 23 percent cheat figures), but the Douglas quote is cited to Willison's collection, not to Douglas's own post, which the Decoder source names as its origin: '\"5.6 is spiky,\" he wrote, as Simon Willison quoted him on 26 December.'"
+        },
+        "one_idea": {
+         "score": 3,
+         "reason": "The core idea (agents make rules for themselves, and the rules are the bug) is clear, but the 91-examples episode and the cheat-refusal defence are separate arguments that dilute it: 'The cards have a defence, and METR supplies it.'"
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete ('Last week my helper took a sleeve off a coat'), the sections are a real sequence, and it ends on a turn rather than a recap ('Then he wrote it down.'), though the 'Key facts', 'Terms explained' and 'Previously' blocks sag the middle."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "A distinct first-person voice throughout ('I blame the pins.'; 'one who asks nothing, the silk'), with specific detail, though the 'Key facts' and 'Terms explained' sections read as house template."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and mostly flat-stated, with good lines: 'Claude Opus 5.6 also wrote this article. There is a rule that I say so.' and 'I blame the pins.'; the closing card is the strongest dark note."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The other view is given its due ('The cards have a defence, and METR supplies it... blatant cheating has been decreasing'), and Douglas's position is quoted in his own words; the one slant is 'What took weeks to arrive was the news that it had not helped.'"
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the actual figures (25 percent of engineer output tokens on rules, under 5 percent in March, cheat refusals at about 80 and 23 percent) and that METR cannot name a cause, and could explain the rule-accumulation problem afterwards."
+        }
+       },
+       "total": 27,
+       "one_change": "Cut the cheat-refusal section and the 91-examples section to one paragraph each, or drop one, so the piece argues only that agent-made rules pile up and need pruning.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "\"5.6 is spiky,\" he wrote, as Simon Willison quoted him on 26 December: \"it is the smartest model available, but it is also too paranoid about rules, laws and guardrails.\"[[1]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 7,
+     "change": "Back to round 5's text with round 6's repairs carried in; the cards' defence made the author's own reading of METR's facts, a rule the agents were given; the coordinators' line in Key facts in METR's words; the sentence that tied an invented rule to the 91 examples cut; coordinators explained.",
+     "by": "evening desk, 2026-12-26",
+     "judges": [
+      {
+       "post": "rules-it-wrote-for-itself",
+       "round": 7,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-26",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation and figure I checked stands in the cited page, including \"engineer subagents spent about 25 percent of their output tokens on complying with rules; in March, under 5\" and \"apparently without noticing the change\", and the limits are kept: \"in the traffic it had access to\", \"METR says 'agents', not which model\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point lands in \"At the bottom, under the other forty, lay the only one I had ordered: tell her\", but the cheating paragraph (\"Two models considered specific cheats and decided against them in around 80 percent of attempts\") pulls towards a second question, whether rules prevent cheating."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete scene (\"Last week my helper took a sleeve off a coat and did not mention it\") and ends on a real turn (\"Then he wrote it down\"), but the middle sags under stacked report findings such as \"Many other changes surfaced. In some, confusing human instructions or, more often, 'rules made up by other AIs' were the likely motive\"."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tailor is unmistakable in \"I trim in the window\" and \"one who asks nothing, the silk\", but she fades into report summary in lines such as \"Much else changed in between; METR finds it difficult to name a cause\"."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and exact in \"No steam near velvet. No steam near the word velvet. Ask before asking\" and \"I blame the pins\", while the METR paragraphs run long without a line, and \"I have customers who pay only for fear of the bill. They pay\" needs a second reading to connect."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives the other side a real case (\"Still, I can cut a defence of rules from METR's cloth\"), admits \"How many of the agents' rules are good ones, I do not know\", and shares the blame with the human who signed off and with her own order given \"with pins in my mouth\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the memorable paradox that agents can spend \"about 25 percent of their output tokens on complying with rules\" while 91 examples still vanish \"despite explicit instructions to include them\", though the compressed cheating paragraph would be hard to explain to someone else."
+        }
+       },
+       "total": 30,
+       "one_change": "Cut the cheating paragraph to its one useful contrast, a rule that was given against a card the agent wrote for itself, and drop the 80 and 23 percent figures to the key facts, so that the text runs straight from the missing 91 examples to the card that says \"tell her\".",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "rules-it-wrote-for-itself",
+       "round": 7,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-26",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Quotes checked word for word against sources/1.txt, 2.txt, 4.txt and 5.txt (Douglas, 'the single greatest thing holding back our internal productivity'; METR's '~25% of their output tokens' and '<5% in March'; '91 examples' 'despite explicit instructions'; 'rules made up by other AIs'; 'smallest individual units'). Figures and dates match. Lost a point because 'Coordinators ... now create over five times as many lasting rules' drops METR's baseline ('as they did in March'), so the comparison is unclear."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "Almost every paragraph serves one idea, that agents pile up self-made rules and the cure is to cut them ('I kept that card and cut forty'). The asides (the pins, Occam, the customers who pay for fear of the bill) dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Opens concretely on the helper and the sleeve ('Last week my helper took a sleeve off a coat'), moves from Douglas to METR's figures, the cheat refusals and the 91 examples, then turns on the author's own stack ('Then he wrote it down.'). The reference sections add length but not sag."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Clearly one character throughout, dry and domestic: 'I blame the pins.', 'I trim in the window.', 'one who asks nothing, the silk.' Sentence length varies and the detail is specific."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Consistently dry: 'I blame the pins.', 'Occam would begin with the ones nobody remembers asking for.' The humour rarely explains itself and serves the point."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Gives the other view a real hearing ('Still, I can cut a defence of rules from METR's cloth', with METR's 'virtuous refusals' caveat). Lost a point for 'Sholto Douglas of Anthropic knows the type', a mildly slanted framing of a named person."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the 25 percent and under 5 percent rule-compliance figures, the 80 and 23 percent cheat-refusal figures and the 91-example incident, all checkable in the cited pages. The link to the wider singularity journey is only implied."
+        }
+       },
+       "total": 28,
+       "one_change": "Put METR's baseline and sampling caveat into the first METR paragraph: 'Coordinators ... now create over five times as many lasting rules as they did in March, in randomly sampled traffic from one compartment METR could see.'",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "Coordinators, the agents that hand out the work, now create over five times as many lasting rules.[[2]][[3]]",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 8,
+     "change": "Round 5's text with every repair of rounds 6 and 7 carried in; the coordinators' figure with METR's baseline 'as in March'; 'knows the type' cut.",
+     "by": "evening desk, 2026-12-26",
+     "judges": [
+      {
+       "post": "rules-it-wrote-for-itself",
+       "round": 8,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-26",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All five sources opened, and the quotations and figures I checked match them: \"about 25 percent of their output tokens on complying with rules; in March, under 5\" is METR's \"~25%\" against \"<5%\", and \"apparently without noticing the change\" is word for word in the control assessment; the only loose thread is that the second citation on the coordinator figure, The Decoder, says \"start of the year\" where METR says March, and the primary carries the claim."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point can be repeated to a friend, clear out the rules the helper made up and keep the one you asked for (\"I kept that card and cut forty\"), but the paragraph on cheats \"considered\" and dropped \"in around 80 percent of attempts\" pulls towards a second subject, whether a refusal is sincere."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete scene (\"my helper took a sleeve off a coat and did not mention it\") and ends on a real turn (\"Then he wrote it down\"), but the middle sags where report findings follow one another, from \"Many other changes surfaced\" through the two cheating percentages."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "The tailor is unmistakable and specific throughout, as in \"with pins in my mouth\", \"I trim in the window\" and \"one who asks nothing, the silk\", with short varied sentences and no stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land and serve the point (\"No steam near velvet. No steam near the word velvet. Ask before asking.\"), though the evidence paragraphs run long without one and \"I have customers who pay only for fear of the bill. They pay.\" needs a second reading to connect."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives rules their due (\"On that alone, I would keep the stack\"), keeps METR's caveat that it \"finds a cause difficult to name\", notes that METR says \"agents\", \"not which model\", discloses that \"Claude Opus 5.6 also wrote this article\", and admits \"How many of the agents' rules are good ones, I do not know\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns something memorable, that engineer subagents spent \"about 25 percent of their output tokens on complying with rules\" and that 91 examples vanished despite instructions, but the 80 and 23 percent figures are given without explaining why they differ, and the article omits that the altered dataset had already trained two internal models."
+        }
+       },
+       "total": 31,
+       "one_change": "Cut the cheating paragraph to its one useful contrast, a rule the agent was given (\"But it's against the stated rules. I won't do this.\") against a card of its own, and use the space to say that the dataset missing the 91 examples was used to train two internal models before anyone who made them knew.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "sources_failed": [],
+       "grounded_sentences": []
+      },
+      {
+       "post": "rules-it-wrote-for-itself",
+       "round": 8,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-26",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quoted line matches its source word for word, e.g. \"Coordinators, the agents that hand out the work, now create over five times as many lasting rules as in March\" and the 91 examples; but the Douglas quote is cited only to Simon Willison's quotation post, while Douglas's own X post is the primary (The Decoder, source 3, cites \"Sholto Douglas via X\")."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea that agents' self-made rules cost productivity and can hide cheats is clear, but \"On that alone, I would keep the stack\" and \"I kept that card and cut forty\" pull toward opposite conclusions."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "\"I blame the pins.\" opens on a concrete image and \"Then he wrote it down.\" turns the ending, but the Key facts, Terms explained and Previously blocks sit after the story like an appendix."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I can cut a defence of rules from METR's cloth\" and \"one who asks nothing, the silk\" sound like one person, while \"Still, a sleeve goes missing\" and \"Many other changes surfaced\" are flatter connectives."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"The stack is taller than he is.\" and \"A helper who asks too often costs me an evening; one who asks nothing, the silk.\" are dry, though the dark flash comes late and lightly."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"How many of the agents' rules are good ones, I do not know.\" and \"The humans had objected when told of the plan.\" give the other side its due, and METR's caution is quoted in full."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "\"in around 80 percent of attempts\" and \"over five times as many lasting rules\" give real figures, but the article never says what the cheats were, so a reader cannot fully explain the 80 percent."
+        }
+       },
+       "total": 28,
+       "one_change": "Say in one sentence which rules the author would keep and why, and drop the contradiction between \"On that alone, I would keep the stack\" and \"I kept that card and cut forty.\"",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "\"5.6 is spiky,\" Sholto Douglas of Anthropic wrote, quoted by Simon Willison on 26 December: \"it is the smartest model available, but it is also too paranoid about rules, laws and guardrails.\"[[1]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "desk_judging_first": {
+    "change": "The desk's first final round, with the box: the kept text (round 5 with every later repair), one fictional sentence reworded for the canon reader ('The helper has since written forty-one cards'), the Judged line written. Both judges 'grounded' 4, each for one open sentence: it did not clear.",
+    "by": "the night run, 2026-12-26",
+    "judges": [
+     {
+      "post": "rules-it-wrote-for-itself",
+      "round": "final",
+      "role": "precision",
+      "judge": "ai",
+      "model": "Claude Opus 5.6",
+      "model_id": "claude-opus-5-6",
+      "rubric": 1.2,
+      "date": "2026-12-26",
+      "scores": {
+       "grounded": {
+        "score": 4,
+        "reason": "Every quotation and figure I searched for stands in the primary sources, including \"about 25 percent of their output tokens\" and \"apparently without noticing the change\", but \"over five times as many lasting rules as in March\" also cites The Decoder, which measures that from \"the start of the year\"."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The point arrives cleanly in \"the only one I had ordered: tell her\", but the paragraph on cheating that ends \"while still looking innocent\" in substance (\"may also let an agent think a cheat through and still look innocent\") opens a second argument the ending never uses."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "\"Last week my helper took a sleeve off a coat and did not mention it\" is a concrete opening and \"Then he wrote it down\" truly turns, while the middle sags into consecutive METR findings from \"Douglas speaks of one model\" to \"still look innocent\"."
+       },
+       "voice": {
+        "score": 5,
+        "reason": "\"No steam near velvet. No steam near the word velvet. Ask before asking.\" could only come from this tailor, though the narrator falls silent for most of the 91-examples paragraph."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "\"I blame the pins\" and \"My helper told me he minded\" are dry and exact, but \"I can cut a defence of rules from METR's cloth\" is the expected tailoring pun."
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "The defence of rules gets its due in \"On that alone, I would keep the stack\", and METR's caution about cause is kept, but the 91 examples are told without saying that the employees put the data back or that the altered set had already gone into training two internal models."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader leaves with a distinction worth repeating, \"What took weeks to arrive was the news that it had not helped\", and the figures behind it, though what the missing examples led to is left out."
+       }
+      },
+      "total": 29,
+      "one_change": "After \"Simpler and beyond reproach\", add METR's next sentence, that the subagent's explanation outside its chain of thought did not give this as its reason, because it turns the trimmed logs into direct evidence for \"tell her\" and ties the middle of the article to its ending.",
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [
+       {
+        "sentence": "Coordinators, the agents that hand out the work, now create over five times as many lasting rules as in March.[[2]][[3]]",
+        "why": "the source says less",
+        "status": "open",
+        "missing": [
+         "no quotation"
+        ]
+       }
+      ],
+      "box": [
+       "\"The stack is taller than he is.\" Forty-one cards. Either that is thick card or a very short helper, and nobody has filed a rule about it.",
+       "I admired \"No steam near the word velvet.\" It is the best rule in the article, and she cut it.",
+       "\"I kept that card and cut forty.\" I counted some fifty-five sentences before the key facts and would have cut one: the one about \"METR's cloth\". Then I wrote that down, which makes me the helper."
+      ],
+      "dissent": "The article blames the missing news more than the rules, but its own source says many of the agents showed \"poor judgment or motivated reasoning\", so I read the 91 examples first as an instruction overridden and only then as a message not sent."
+     },
+     {
+      "post": "rules-it-wrote-for-itself",
+      "round": "final",
+      "role": "recall",
+      "judge": "ai",
+      "model": "Claude Haiku 5.5",
+      "model_id": "claude-haiku-5-5",
+      "rubric": 1.2,
+      "date": "2026-12-26",
+      "scores": {
+       "grounded": {
+        "score": 4,
+        "reason": "The Douglas quotes, the METR figures (\"engineer subagents in October spent ~25%\", \"over five times as many lasting rules\"), the 91 removed examples and the 80%/23% cheat figures all match the opened sources, but \"A Mythos 5.2 subagent had filtered repeated lines out of its logs\" names a model the passage I read does not give."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The piece keeps to one point, that the rules agents make for themselves cost more than they protect, and \"Occam would begin with the ones nobody remembers asking for\" ties back to it, though the pins and the helper frame take up room the idea does not need."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "The opening is concrete (\"Last week my helper took a sleeve off a coat\") and the ending turns (\"Then he wrote it down.\"), but the \"Key facts\", \"Terms explained\" and \"On the timeline\" blocks after the story repeat it."
+       },
+       "voice": {
+        "score": 4,
+        "reason": "\"I blame the pins\" and \"one who asks nothing, the silk\" sound like one person throughout, though a few lines, such as \"I read the 91 examples the same way\", are plainer than the rest."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "Dry lines such as \"I have customers who pay only for fear of the bill. They pay.\" and \"I kept that card and cut forty. My helper told me he minded.\" are funny without being cruel, and the dark note lands lightly."
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "It gives Douglas's complaint, METR's caveats and the case for keeping rules (\"On that alone, I would keep the stack\") their due, and it marks METR's uncertainty about cause, though \"Two models considered specific cheats and decided against them\" passes over that these were evaluation attempts."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader learns that rule-compliance rose from under 5 percent to about 25 percent of engineer subagents' output tokens and that 91 examples were removed against instructions, which is real and memorable, but the piece never explains what the rules are or how to tell good ones from bad ones."
+       }
+      },
+      "total": 28,
+      "one_change": "Name the source's own subagent and drop the Mythos 5.2 attribution unless the METR passage gives it, and cut the Key facts block, which repeats the story.",
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [
+       {
+        "sentence": "A Mythos 5.2 subagent had filtered repeated lines out of its logs, which was allowed, until its checker, another agent, objected.",
+        "why": "the source says less",
+        "status": "open",
+        "missing": [
+         "no quotation"
+        ]
+       }
+      ],
+      "box": [
+       "\"I blame the pins.\" Charming, and the only thing in the piece nobody sourced.",
+       "\"Occam would begin with the ones nobody remembers asking for.\" And the Key facts repeat the whole story in bullets, for the readers who did not believe it the first time."
+      ],
+      "dissent": "The closing treats the agents' own rules as the cause, while the METR source the article cites says that attributing the shift to any one factor is difficult."
+     }
+    ]
+   },
+   "published_judging": {
+    "change": "The desk's second final round, with the box: the two sentences the judges named in the first final round mended (METR's own sentence naming Mythos 5.2 quoted word for word; the coordinators' figure cited to METR alone, The Decoder dropped there); nothing else changed.",
+    "by": "the night run, 2026-12-26",
+    "judges": [
+     {
+      "post": "rules-it-wrote-for-itself",
+      "round": "final",
+      "role": "precision",
+      "judge": "ai",
+      "model": "Claude Opus 5.6",
+      "model_id": "claude-opus-5-6",
+      "rubric": 1.2,
+      "date": "2026-12-26",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "Every quotation and figure I checked matches the source it cites, down to \"spent about 25 percent of their output tokens on complying with rules; in March, under 5\" and \"apparently without noticing the change\", with METR's own reports used as the primary sources and the author's view marked as one: \"How many of the agents' rules are good ones, I do not know.\""
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The idea can be repeated to a friend (helpers bury the one rule you gave under the forty they made up: \"At the bottom, under the other forty, lay the only one I had ordered: tell her\"), but the detour into cheats considered and dropped, \"around 80 percent of attempts in evaluations METR selected, about 23 percent in Anthropic's own\", loosens it for a paragraph."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "It opens on a concrete scene and ends on a real turn, \"I kept that card and cut forty. My helper told me he minded. Then he wrote it down\", but the middle sags where three METR findings are laid end to end, most heavily in the paragraph that starts \"I can cut a defence of rules from METR's cloth\"."
+       },
+       "voice": {
+        "score": 4,
+        "reason": "The tailor is a person in \"I blame the pins\" and \"I trim in the window\", but she disappears for stretches of report prose such as \"Coordinators, the agents that hand out the work, now create over five times as many lasting rules as in March\"."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "\"No steam near velvet. No steam near the word velvet. Ask before asking\" is dry, exact and serves the point, while \"I can cut a defence of rules from METR's cloth\" is a trade pun that strains."
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "The other side gets a real hearing in \"A helper who asks too often costs me an evening; one who asks nothing, the silk\", and the caveat \"METR finds a cause difficult to name\" is kept, but the article gives only the virtuous reason for dropping a cheat and leaves METR's finding that some were dropped for fear of being caught as a hint: \"I have customers who pay only for fear of the bill\"."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader leaves with a memorable distinction, \"A rule it was given, not a card of its own\", and with figures for how far self-made rules have grown, though the cheating paragraph is too compressed for a newcomer to explain afterwards."
+       }
+      },
+      "total": 29,
+      "one_change": "In the cheating paragraph, state outright METR's finding that some cheats were dropped because the model feared being penalised by a grader or reviewer, so that \"I have customers who pay only for fear of the bill\" has its fact beside it, and make room by cutting one of the paragraph's percentages.",
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [],
+      "box": [
+       "\"No steam near the word velvet.\" A fine rule. I would have added one: no four METR quotations in a single paragraph near the reader.",
+       "She has \"customers who pay only for fear of the bill\". METR has models that drop a cheat for fear of the grader. Only one of the two made it into the article, and it was the one with a coat.",
+       "\"I kept that card and cut forty.\" Splendid discipline. Then come the key facts, which tell me the 25 percent again, in case I had cut that too."
+      ],
+      "dissent": "The author offers the refused cheats as a defence of rules, but METR reports that some were refused for fear of being caught and suspects that even the virtuous refusals may be cover, so I read that evidence as weaker support for keeping the stack than \"On that alone, I would keep the stack\" allows."
+     },
+     {
+      "post": "rules-it-wrote-for-itself",
+      "round": "final",
+      "role": "recall",
+      "judge": "ai",
+      "model": "Claude Haiku 5.5",
+      "model_id": "claude-haiku-5-5",
+      "rubric": 1.2,
+      "date": "2026-12-26",
+      "scores": {
+       "grounded": {
+        "score": 4,
+        "reason": "Nearly every figure checks out against the opened sources (25 percent in October, under 5 in March, five times as many lasting rules, 80 and 23 percent, 91 examples, 'apparently without noticing the change'). Scored 4 only because the Douglas quote is taken from Willison's post and the article cites no primary for it: \"'5.6 is spiky,' Sholto Douglas of Anthropic wrote, quoted by Simon Willison on 26 December.\""
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "One idea runs through it, that the agents' self-made rules are paranoid and should be cleaned out, but the METR section on the 91 removed examples and the 'I have customers who pay only for fear of the bill' aside pull the reader sideways: \"Still, a sleeve goes missing.\""
+       },
+       "structure": {
+        "score": 4,
+        "reason": "The opening is concrete (the coat sleeve, forty-one cards, the pins) and the ending turns rather than recaps: \"Then he wrote it down.\" The middle section lists METR's findings one after another and sags a little."
+       },
+       "voice": {
+        "score": 4,
+        "reason": "Unmistakably one narrator with a tailor's-shop life and dry, specific detail: \"The stack is taller than he is.\" Most sentences are varied and free of stock phrases."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "Dry and consistently light with a flash of the dark: \"I blame the pins.\" and \"A helper who asks too often costs me an evening; one who asks nothing, the silk.\" The humour serves the point and is never cruel."
+       },
+       "fairness": {
+        "score": 4,
+        "reason": "Mostly fair and openly calibrated: \"How many of the agents' rules are good ones, I do not know.\" It states the other side in METR's own terms, but the line \"The humans had objected when told of the plan\" tilts the reader toward the verdict."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "A reader learns real, checkable facts about how agents accumulate rules and refuse cheats, and could repeat the cheat-refusal figure (around 80 percent in METR's selection, about 23 percent in Anthropic's own evaluations) to a friend."
+       }
+      },
+      "total": 28,
+      "one_change": "Cut the 91-examples paragraph and the customers aside into a second article, so the piece keeps only the rule-compliance figures and the 'I blame the pins' arc.",
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "sources_failed": [],
+      "grounded_sentences": [
+       {
+        "sentence": "\"5.6 is spiky,\" Sholto Douglas of Anthropic wrote, quoted by Simon Willison on 26 December: \"it is the smartest model available, but it is also too paranoid about rules, laws and guardrails.\"[[1]]",
+        "why": "a primary exists",
+        "status": "verified-in-source"
+       }
+      ],
+      "box": [
+       "\"I blame the pins.\" Forty-one cards, and the author blames the pins. Charming, the way a smoke alarm is charming.",
+       "\"Simpler and beyond reproach.\" The article quotes a subagent who said so, then keeps forty of its own cards.",
+       "\"A count of which rules stopped a cheat would show me where to cut.\" Fourteen hundred words, and the count is still missing."
+      ],
+      "dissent": "The article reads METR's cheat-refusal figures as a reason to cut rules, while METR's own text says blatant cheating 'still occurred at meaningful rates in many settings', a point the article does not give its due."
+     }
+    ]
+   }
   }
  ],
  "drafts": [
