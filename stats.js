@@ -17,7 +17,8 @@
   var timer = 0;
 
   // Where this page was opened from, as one word: worked out here, once, from the address (utm_source) and the page
-  // before. The address of that page is never sent or kept, only the word. "inside" is another page of ours.
+  // before. The address of that page is never sent or kept, only the word. "inside" is another page of ours, "qr" a code
+  // in one of our films (utm_medium=qr).
   var KINDS = [
     ["friend", /^friend$/, null],
     ["newsletter", /^(newsletter|substack|hardfelt|email)$/, /(^|\.)substack\.com$/],
@@ -32,7 +33,11 @@
   var from = (function () {
     var said = "";
     var host = "";
-    try { said = (new URLSearchParams(location.search).get("utm_source") || "").toLowerCase(); } catch (err) { /* none */ }
+    try {
+      var asked = new URLSearchParams(location.search);
+      if ((asked.get("utm_medium") || "").toLowerCase() === "qr") return "qr";
+      said = (asked.get("utm_source") || "").toLowerCase();
+    } catch (err) { /* none */ }
     try { host = new URL(document.referrer).hostname.toLowerCase(); } catch (err) { /* none */ }
     if (host === location.hostname || /(^|\.)hard-felt\.com$/.test(host)) return "inside";
     var i;

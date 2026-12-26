@@ -127,6 +127,30 @@ class FilmsInTheStore(unittest.TestCase):
                 self.film(**wrong)
 
 
+class AFilmThatSpeaks(unittest.TestCase):
+    """What somebody says in a film stands under it as text to read, then the button to stay and the one to share."""
+
+    def item(self, **more: object) -> object:
+        path = variant(lambda d: d["series"][0]["items"][0].update(transcript=["I am an AI.", "Call her & ask."], **more))
+        return next(i for i in series.load(path, drafts=True).series[0].items if i.n == 1)
+
+    def test_only_where_it_is_said_to_speak(self) -> None:
+        self.assertFalse(self.item().spoken)
+        self.assertTrue(self.item(spoken=True).spoken)
+
+    def test_its_words_then_two_things_to_do(self) -> None:
+        for lang in ("en", "de", "fr", "zh"):
+            site = types.SimpleNamespace(SITE="https://site.example")
+            out = types.SimpleNamespace(b=site, lang=lang, t=series.STRINGS[lang], esc=html.escape, url=lambda src: f"/{src}",
+                                        ctx=types.SimpleNamespace(t={"friend": "Stay"}))
+            item = self.item(spoken=True)
+            page = series.said(out, item.series, item)
+            order = [page.index(x) for x in ("<p>I am an AI.</p>", "<p>Call her &amp; ask.</p>", "said-friend", "share-go")]
+            self.assertEqual(order, sorted(order))
+            self.assertIn(html.escape(series.STRINGS[lang]["spoken"]), page)
+            self.assertIn(f'data-url="https://site.example{item.path}"', page)
+
+
 class TheOrderOfADay(unittest.TestCase):
     """The newest day first; within a day the day's own Shorts, then a set published together, in its own order."""
 

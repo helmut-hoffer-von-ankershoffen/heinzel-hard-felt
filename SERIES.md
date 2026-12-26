@@ -68,6 +68,8 @@ pictures Right/Left and the swipe go through them first.
              {"text": "..."}],                                                         // plain text
    "caption": "or null",
    "transcript": ["every word on the cards, in their order"],
+   "spoken": true,                       // only for a film in which somebody speaks: `transcript` is what he says; it stands under
+                                         // the film on its own page, with the buttons to stay and to share
    "i18n": {"de": {"title": "...", "still": {}, "slides": [], "film": {}, "lines": [], "transcript": [],
                    "caption": null}, "fr": {}, "zh": {}},   // same shapes and counts as the English
    "sources": [{"title": "...", "url": "https://..."}],

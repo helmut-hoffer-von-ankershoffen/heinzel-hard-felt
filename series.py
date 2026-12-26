@@ -117,6 +117,8 @@ EN = {
     "makers": "Who makes them",
     "watch": "Watch as Shorts",
     "transcript": "The words on the cards",
+    "spoken": "The words of the film",
+    "said_friend": "Become a friend of the Heinzelmännchen",
     "and": " and ",
     "number": "No. {n}",
     "share_text": "{series} by {who}, sent by Hard Felt.",
@@ -190,6 +192,8 @@ DE = {
     "makers": "Wer sie macht",
     "watch": "Als Shorts ansehen",
     "transcript": "Der Text auf den Karten",
+    "spoken": "Die Worte des Films",
+    "said_friend": "Bleib bei den Heinzelmännchen",
     "number": "Nr. {n}",
     "share_text": "{series} von {who}, verschickt von Hard Felt.",
     "item_meta": "{title}: {words}",
@@ -263,6 +267,8 @@ FR = {
     "makers": "Qui les fait",
     "watch": "Regarder en Shorts",
     "transcript": "Le texte des cartes",
+    "spoken": "Les mots du film",
+    "said_friend": "Restez avec les Heinzelmännchen",
     "number": "N° {n}",
     "share_text": "{series} par {who}, envoyé par Hard Felt.",
     "item_meta": "{title} : {words}",
@@ -336,6 +342,8 @@ ZH = {
     "makers": "它们出自谁手",
     "watch": "以短片方式观看",
     "transcript": "卡片上的文字",
+    "spoken": "短片里的话",
+    "said_friend": "和 Heinzelmännchen 交个朋友",
     "number": "第{n}期",
     "share_text": "{who} 的《{series}》，由 Hard Felt 发出。",
     "item_meta": "{title}：{words}",
@@ -428,6 +436,7 @@ class Item:
     approved: bool
     series: Series | None = None
     transcript: list[str] = field(default_factory=list)  # every word on the cards, in their order
+    spoken: bool = False  # somebody speaks in the film: the transcript is what he says, and stands under it
     article: str = ""  # the slug of the Hard Felt article it comes from (ruling 225); the page links it
     set_track: int = 0  # the track of the band's DJ set it belongs to; the page links that place
     order: int = 0  # its place among many published on one day, 1 first; 0 for every other Short
@@ -636,6 +645,7 @@ def item(obj: dict[str, object], base: Path, where: str) -> Item:
         youtube=https(opt(obj, "youtube"), where),
         approved=obj.get("approved") is True,
         transcript=[str(x) for x in obj.get("transcript") or []],  # type: ignore[union-attr]
+        spoken=obj.get("spoken") is True,
         article=str((obj.get("article") or {}).get("slug", "")),  # type: ignore[union-attr]
         set_track=track,
         order=int(need(obj, "order", int, where)) if obj.get("order") is not None else 0,  # type: ignore[call-overload]
@@ -1217,7 +1227,7 @@ def short(o: Out, s: Series, i: Item, eager: bool) -> str:
     words = text_block(o, i)
     if i.transcript:  # every word on the cards as real text: searchable, and read aloud
         rows = "".join(f"<p>{e(x)}</p>" for x in i.transcript)
-        words += f'<section class="series-transcript"><h4>{e(o.t["transcript"])}</h4>{rows}</section>'
+        words += f'<section class="series-transcript"><h4>{e(o.t["spoken" if i.spoken else "transcript"])}</h4>{rows}</section>'
     caption = " ".join(x for x in (i.caption, s.caption_end or HOUSE_LINE) if x)
     place = set_link(o, i)
     post = source_post(o, s, i)
@@ -1274,6 +1284,21 @@ def short(o: Out, s: Series, i: Item, eager: bool) -> str:
 </article>"""
 
 
+def said(o: Out, s: Series, i: Item) -> str:
+    """Under a film in which somebody speaks, on its own page: everything he says as text to read, then the two things
+    to do. It stands between this Short and the next as a stop of its own (shorts.js)."""
+    e, url = o.esc, o.b.SITE + i.path
+    title, text = share_text(s, i)
+    rows = "".join(f"<p>{e(x)}</p>" for x in i.transcript)
+    share = share_box(o, url, title, text, o.url(i.still.src), o.t["share"], mail_link(o, s, url, title, text), "said-share")
+    return f"""<section class="said-card series-{s.slug}" aria-label="{e(o.t["spoken"])}"><div class="said-paper">
+  <h2>{e(i.title)}</h2>
+  <div class="said-words">{rows}</div>
+  <div class="said-ways"><button type="button" class="short-stay said-friend" aria-haspopup="dialog">{e(o.t["said_friend"])}</button>
+  {share}</div>
+</div></section>"""
+
+
 def stream_page(o: Out, start: Item | None) -> str:
     """The Shorts as a full-screen vertical stream (shorts.js: snap, autoplay with sound, address follows the Short).
     /shorts/ starts at the newest and holds every Short; /shorts/<slug>/<n>/ is the same stream opened at that Short,
@@ -1312,7 +1337,8 @@ def stream_page(o: Out, start: Item | None) -> str:
         at = next(k for k, (_, i) in enumerate(items) if i is start)
         shown = items[max(0, at - BEFORE) : at + AFTER + 1]
     shorts = "\n".join(
-        short(o, s, i, eager=(i is start) or (start is None and k == 0)) for k, (s, i) in enumerate(shown)
+        short(o, s, i, eager=(i is start) or (start is None and k == 0)) + (said(o, s, i) if i is start and i.spoken else "")
+        for k, (s, i) in enumerate(shown)
     )
     options = f'<option value="">{e(o.t["all"])}</option>' + "".join(
         f'<option value="{s.slug}">{e(s.title)}</option>' for s in o.data.series

@@ -2739,6 +2739,23 @@ html:not(.stream-on) .short-stay { display: none; }
 .stay-card { box-sizing: border-box; height: 100dvh; scroll-snap-align: start; scroll-snap-stop: always; display: grid; place-items: center; padding: calc(env(safe-area-inset-top) + 60px) 16px calc(env(safe-area-inset-bottom) + 24px); }
 html.stream-on .stay-card { height: 100%; }
 .stay-paper, .stream-end .friend-end { width: 100%; max-width: 24rem; box-sizing: border-box; margin: 0 auto; padding: 26px 18px 20px; border: 0; border-radius: 16px; color: var(--ink); background: var(--paper-tex) 0 0 / 300px 300px, var(--paper); text-align: center; }
+/* What somebody says in a film, on paper under it, as a stop of its own; two things to do at its foot */
+.said-card { box-sizing: border-box; height: 100dvh; scroll-snap-align: start; scroll-snap-stop: always; display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; padding: calc(env(safe-area-inset-top) + 60px) 16px calc(env(safe-area-inset-bottom) + 20px); }
+.said-card[hidden] { display: none; }
+html.stream-on .said-card { height: 100%; }
+.said-paper { display: flex; flex-direction: column; width: 100%; max-width: 32rem; max-height: 100%; box-sizing: border-box; padding: 26px 22px 20px; border-radius: 16px; color: var(--ink); background: var(--paper-tex) 0 0 / 300px 300px, var(--paper); }
+.said-paper h2 { flex: none; margin: 0 0 14px; font: 600 1.5rem/1.2 var(--serif); color: var(--ink); }
+.said-words { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: auto; }
+.said-words p { margin: 0 0 .7em; font: 400 1.15rem/1.45 var(--serif); color: var(--ink); }
+.said-words p:last-child { margin-bottom: 0; font-weight: 600; }
+.said-ways { flex: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.said-ways .share { position: relative; flex: 1 1 6rem; margin: 0; }
+.said-ways :is(.said-friend, .share-go) { box-sizing: border-box; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin: 0; padding: 8px 14px; border: 1.5px solid var(--accent, var(--felt)); border-radius: 24px; font: 600 1.02rem/1.2 var(--sans); text-decoration: none; cursor: pointer; }
+.said-ways .said-friend { flex: 2 1 9rem; width: auto; color: #fff; background: var(--accent, var(--felt)); }
+.said-ways .share-go { color: var(--ink); background: transparent; }
+.said-ways .share-fallback { position: absolute; z-index: 2; right: 0; bottom: calc(100% + 8px); flex-wrap: nowrap; width: max-content; margin: 0; padding: 6px 14px; border-radius: 12px; background: var(--ink); }
+.said-ways .share-fallback a { display: inline-flex; align-items: center; min-height: 44px; color: var(--paper); }
+.said-ways .share-fallback[hidden] { display: none; }
 .series-page .friend-end h2 { margin: 0; font: 600 1.5rem/1.2 var(--serif); letter-spacing: normal; text-transform: none; }
 .series-page .friend-end h2::before { content: none; }
 .stream-end .friend-end { max-width: 30rem; margin: 0 auto 2.6em; }

@@ -89,7 +89,7 @@
   }
 
   function noteShare(box, target) {
-    var el = box.closest(".short");
+    var el = box.closest(".said-card") ? speaker : box.closest(".short");
     if (el) note(el.dataset.key, "share_" + target);
   }
 
@@ -145,7 +145,7 @@
   // The small share panel of a Short: one at most; a tap outside, Escape or another Short closes it.
   function closePanels(keep) {
     var closed = null;
-    [].forEach.call(document.querySelectorAll(".short-share .share-fallback:not([hidden])"), function (panel) {
+    [].forEach.call(document.querySelectorAll(":is(.short-share, .said-share) .share-fallback:not([hidden])"), function (panel) {
       if (panel.parentNode !== keep) { panel.hidden = true; closed = panel.parentNode; }
     });
     return closed;
@@ -195,7 +195,7 @@
   // --- To stay: the ways of build.py's friend_ways, in the sheet, in the thanks after a heart and on the card. ---
   var stay = document.querySelector(".stay-sheet");
   var between = document.querySelector(".stay-between");
-  var card = null; // between two Shorts, once in a visit
+  var card = null; // between two Shorts, once in a visit; on the page of a film that speaks its words, from the start
   var onCard = false;
   var thanks = null;
   var thanked = false;
@@ -576,6 +576,10 @@
     ready(card);
     aim(card);
     el.after(card);
+    watch(card);
+  }
+
+  function watch(card) {
     new IntersectionObserver(function (entries) {
       onCard = entries[entries.length - 1].isIntersecting;
       if (!onCard) return;
@@ -583,10 +587,15 @@
       hush();
       var v = current && current.querySelector("video.short-film");
       if (v) v.pause();
-      tell({ what: "card", key: card.getAttribute("data-friend-key") });
+      if (card !== said) tell({ what: "card", key: card.getAttribute("data-friend-key") });
       steps();
     }, { root: stream, threshold: 0.6 }).observe(card);
   }
+
+  // The words of a film that speaks, under it: they belong to their Short, wherever the others are put.
+  var said = stream.querySelector(".said-card");
+  var speaker = said && said.previousElementSibling;
+  if (said) { card = said; watch(said); }
 
   // The reader is busy with this Short or has moved off it: the stream stays where it is.
   function held(el) {
@@ -672,6 +681,7 @@
 
   function applyFilter(keepStart) {
     shorts.forEach(function (el) { el.hidden = !!filter && el.dataset.series !== filter; });
+    if (said) said.hidden = speaker.hidden;
     if (!keepStart) {
       var first = visible()[0];
       if (first) { first.scrollIntoView({ block: "start" }); current = null; enter(first); }
@@ -737,7 +747,7 @@
     var list = visible();
     var k = list.indexOf(current);
     if ((atEnd || onCard) && d < 0) k += 1;
-    var next = list[k + d];
+    var next = d > 0 && said && !onCard && !atEnd && current === speaker ? said : list[k + d];
     if (next) next.scrollIntoView({ behavior: "smooth", block: "start" });
     else if (d > 0) stream.querySelector(".stream-end").scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -821,7 +831,7 @@
     var fresh = [];
     all.forEach(function (el) {
       var here = document.getElementById(el.id);
-      if (here) { last = here; return; }
+      if (here) { last = said && here === speaker ? said : here; return; }
       el = document.importNode(el, true);
       if (last) last.after(el); else place.before(el);
       if (last) last = el;
