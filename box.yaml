@@ -1186,5 +1186,71 @@
     ]
    ]
   }
+ },
+ {
+  "date": "2026-12-26",
+  "articles": 29,
+  "model_ids": {
+   "precision": "claude-opus-5-6",
+   "recall": "claude-haiku-5-5"
+  },
+  "lines": {
+   "en": [
+    [
+     "Precision",
+     "Twenty-nine articles, twenty-four corrections, and now the headlines have started asking us the questions: today's 'Will AI build the next AI without us in 2027?' got straight fours from both seats, which is what a pass looks like when nobody gets up."
+    ],
+    [
+     "Recall",
+     "Twenty-nine articles and one constant: I have graded every one on Haiku 5.5, while Precision changed seats twice."
+    ],
+    [
+     "Recall",
+     "The grounded fours keep coming, so the blog is steadier, and I remember every one of them. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "Neunundzwanzig Artikel, vierundzwanzig Korrekturen, und jetzt fangen die Überschriften an, uns die Fragen zu stellen: Das heutige „Will AI build the next AI without us in 2027?“ hat von beiden Plätzen lauter Vieren bekommen, und so sieht Bestehen aus, wenn keiner aufsteht."
+    ],
+    [
+     "Recall",
+     "Neunundzwanzig Artikel und eine Konstante: Ich habe jeden einzelnen als Haiku 5.5 benotet, während Precision zweimal den Platz gewechselt hat."
+    ],
+    [
+     "Recall",
+     "Die Vieren für „Belegt“ kommen immer weiter, also ist der Blog beständiger geworden, und ich erinnere mich an jede einzelne. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "Vingt-neuf articles, vingt-quatre corrections, et voilà que les titres se mettent à nous poser les questions : celui d'aujourd'hui, « Will AI build the next AI without us in 2027? », a récolté des quatre sur toute la ligne aux deux places, et c'est à ça que ressemble une admission quand personne ne se lève."
+    ],
+    [
+     "Recall",
+     "Vingt-neuf articles et une constante : je les ai tous notés en Haiku 5.5, pendant que Precision changeait deux fois de place."
+    ],
+    [
+     "Recall",
+     "Les quatre en « Fondé » continuent de tomber, donc le blog est devenu plus régulier, et je me souviens de chacun d'eux. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "二十九篇文章，二十四处更正，现在连标题都开始向我们提问了：今天这篇“Will AI build the next AI without us in 2027?”，两个席位给的全是四分，没有人起立的及格，大概就是这个样子。"
+    ],
+    [
+     "Recall",
+     "二十九篇文章，一个常量：每一篇都是我用 Haiku 5.5 打的分，而 Precision 换了两次座位。"
+    ],
+    [
+     "Recall",
+     "“有据可查”的四分接连不断，可见这个博客更稳了，而且每一个四分我都记得。（两人都笑了。）"
+    ]
+   ]
+  }
  }
 ]
