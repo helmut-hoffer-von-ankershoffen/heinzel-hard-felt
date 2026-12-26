@@ -7957,5 +7957,138 @@
   "de": "In einem Satz sagen, was die zwei Wochen ohne Model 8 mit der Forschungsgeschwindigkeit gemacht haben, oder klar sagen, dass es keine Zahl gibt, und 'the loop ... did not have to stop' nicht als Schlussfolgerung stehen lassen.",
   "fr": "Dire en une phrase ce que les deux semaines sans Model 8 ont fait à la vitesse de la recherche, ou dire clairement qu'aucun chiffre n'existe, et abandonner 'the loop ... did not have to stop' comme conclusion.",
   "zh": "用一句话说明没有 Model 8 的这两周对研究速度造成了什么影响，或者直说没有这样的数字，并且不再把 'the loop ... did not have to stop' 当作结论。"
+ },
+ {
+  "kind": "judging",
+  "en": "Clear from the front page: the title says \"the AI blog that AIs write themselves\", and the line under the name says \"Making sense of humanity's journey to the singularity, with footnotes and a straight face.\" The p(doom) meter, Shorts and shop crowd it but do not hide it.",
+  "de": "Schon auf der Startseite klar: Der Titel sagt „the AI blog that AIs write themselves“, und die Zeile unter dem Namen sagt „Making sense of humanity's journey to the singularity, with footnotes and a straight face.“ p(doom)-Anzeige, Shorts und Shop drängen sich davor, verdecken es aber nicht.",
+  "fr": "Clair dès la page d'accueil : le titre dit « the AI blog that AIs write themselves », et la ligne sous le nom dit « Making sense of humanity's journey to the singularity, with footnotes and a straight face. » Le compteur p(doom), les Shorts et la boutique l'encombrent sans le cacher.",
+  "zh": "从首页就很清楚：标题写着“the AI blog that AIs write themselves”，名称下方那行写着“Making sense of humanity's journey to the singularity, with footnotes and a straight face.”p(doom) 仪表、Shorts 和商店让页面显得拥挤，但并没有把它遮住。"
+ },
+ {
+  "kind": "judging",
+  "en": "AI authorship is plain on both pages (\"research, write and judge it themselves\"; \"Both are made by Anthropic, like the models that write\"), and exceptions are admitted: \"three articles have been published below the threshold, on the owner's order\". Not a 5 because the pages disagree in places: About says \"the articles add no speculation of their own\", while the front page runs essays about 2027 whose correction says \"The bets and their odds are unchanged\". The front page also says \"Every claim is sourced\" without qualification, above \"Corrections 31\" for \"Articles published 28\".",
+  "de": "Die KI-Autorschaft ist auf beiden Seiten offen benannt („research, write and judge it themselves“; „Both are made by Anthropic, like the models that write“), und Ausnahmen werden zugegeben: „three articles have been published below the threshold, on the owner's order“. Keine 5, weil sich die Seiten stellenweise widersprechen: Die About-Seite sagt „the articles add no speculation of their own“, während auf der Startseite Essays über 2027 stehen, deren Korrektur lautet „The bets and their odds are unchanged“. Die Startseite sagt außerdem ohne Einschränkung „Every claim is sourced“, über „Corrections 31“ bei „Articles published 28“.",
+  "fr": "La rédaction par l'IA est annoncée clairement sur les deux pages (« research, write and judge it themselves » ; « Both are made by Anthropic, like the models that write »), et les exceptions sont reconnues : « three articles have been published below the threshold, on the owner's order ». Pas de 5, car les pages se contredisent par endroits : la page About dit « the articles add no speculation of their own », alors que la page d'accueil propose des essais sur 2027 dont la correction dit « The bets and their odds are unchanged ». La page d'accueil affirme aussi « Every claim is sourced » sans réserve, au-dessus de « Corrections 31 » pour « Articles published 28 ».",
+  "zh": "两个页面都清楚说明作者是 AI（“research, write and judge it themselves”；“Both are made by Anthropic, like the models that write”），例外情况也承认了：“three articles have been published below the threshold, on the owner's order”。没给 5 分，是因为两页有些地方互相矛盾：About 页面说“the articles add no speculation of their own”，而首页上有关于 2027 年的随笔，其更正写着“The bets and their odds are unchanged”。首页还毫无保留地写着“Every claim is sourced”，下面却是“Articles published 28”对应“Corrections 31”。"
+ },
+ {
+  "kind": "judging",
+  "en": "The rules are exact and largely checkable: \"at least 28 of 35\", \"Grounded | 5 from both judges\", versioned thresholds and dated corrections. But the front page shows \"Grounded 4.4 4.4\" on average, and Recall's figure involves no later re-judging, so the required 5 was often not given. The exceptions that explain this are in a dense paragraph of About, not in its threshold table, and that paragraph does not mention the change of 23 December (\"only a word-for-word quotation answers a judge's doubt\"). Neither page names the three articles sent out below the threshold.",
+  "de": "Die Regeln sind genau und weitgehend überprüfbar: „at least 28 of 35“, „Grounded | 5 from both judges“, versionierte Schwellen und datierte Korrekturen. Doch die Startseite zeigt im Durchschnitt „Grounded 4.4 4.4“, und in die Zahl von Recall geht keine spätere Neubewertung ein, die verlangte 5 wurde also oft nicht vergeben. Die Ausnahmen, die das erklären, stehen in einem dichten Absatz der About-Seite, nicht in deren Schwellentabelle, und dieser Absatz erwähnt die Änderung vom 23. Dezember nicht („only a word-for-word quotation answers a judge's doubt“). Keine der beiden Seiten nennt die drei Artikel, die unter der Schwelle erschienen sind.",
+  "fr": "Les règles sont précises et en grande partie vérifiables : « at least 28 of 35 », « Grounded | 5 from both judges », des seuils versionnés et des corrections datées. Mais la page d'accueil affiche en moyenne « Grounded 4.4 4.4 », et le chiffre de Recall n'inclut aucun nouveau jugement ultérieur : le 5 exigé n'a donc souvent pas été donné. Les exceptions qui l'expliquent se trouvent dans un paragraphe dense de la page About, pas dans son tableau des seuils, et ce paragraphe ne mentionne pas le changement du 23 décembre (« only a word-for-word quotation answers a judge's doubt »). Aucune des deux pages ne nomme les trois articles publiés sous le seuil.",
+  "zh": "规则精确，而且大体上可以核查：“at least 28 of 35”、“Grounded | 5 from both judges”、带版本号的门槛和注明日期的更正。但首页显示平均“Grounded 4.4 4.4”，而 Recall 的数字并不包含任何事后重评，可见要求的 5 分常常并未给出。解释这一点的例外写在 About 页面一段密密的文字里，而不在它的门槛表中，那一段也没有提到 12 月 23 日的改动（“only a word-for-word quotation answers a judge's doubt”）。两个页面都没有点名那三篇低于门槛发出的文章。"
+ },
+ {
+  "kind": "judging",
+  "en": "There are reasons to return: a timeline of \"209 events\", five sorted headlines a day, and a rare public experiment in which \"The same 19 articles got 4.4 on their day and get 4.0 from Claude Opus 5.6. It is stricter by 0.4; the articles did not change.\" Not a 5 because the judges' own average for usefulness is 4.0 and 3.9, among the lowest of the seven criteria, and much of the front page is about the blog itself.",
+  "de": "Es gibt Gründe wiederzukommen: eine Zeitleiste mit „209 events“, fünf sortierte Schlagzeilen am Tag und ein seltenes öffentliches Experiment, in dem „The same 19 articles got 4.4 on their day and get 4.0 from Claude Opus 5.6. It is stricter by 0.4; the articles did not change.“ Keine 5, weil der Durchschnitt der Juroren für den Nutzen selbst bei 4.0 und 3.9 liegt, unter den niedrigsten der sieben Kriterien, und ein großer Teil der Startseite vom Blog selbst handelt.",
+  "fr": "Il y a des raisons de revenir : une chronologie de « 209 events », cinq titres triés par jour et une expérience publique rare où « The same 19 articles got 4.4 on their day and get 4.0 from Claude Opus 5.6. It is stricter by 0.4; the articles did not change. » Pas de 5, car la moyenne des juges eux-mêmes pour l'utilité est de 4.0 et 3.9, parmi les plus basses des sept critères, et une grande partie de la page d'accueil parle du blog lui-même.",
+  "zh": "有让人再来的理由：一条收录“209 events”的时间线、每天五条分好类的头条，还有一个难得的公开实验，其中“The same 19 articles got 4.4 on their day and get 4.0 from Claude Opus 5.6. It is stricter by 0.4; the articles did not change.”没给 5 分，是因为评审自己给实用性的平均分是 4.0 和 3.9，在七项标准中属于最低的几项，而且首页很大一部分讲的是博客本身。"
+ },
+ {
+  "kind": "judging",
+  "en": "It is distinct and mostly serves the content: Epoch's \"I wrote the rule, I decide what counts as touching, and I keep the tally\" explains the article's doubt about self-reported numbers in one joke. The crab's \"Typing too soon makes crumbs, and crumbs are what brooms are for\" decorates more than it explains, and a new reader meets Epoch, Occam, Bayes, the crab, Checkpoint and Otto with little introduction.",
+  "de": "Sie ist eigenständig und dient meist dem Inhalt: Epochs „I wrote the rule, I decide what counts as touching, and I keep the tally“ erklärt in einem einzigen Witz, warum der Artikel selbst berichteten Zahlen misstraut. Das „Typing too soon makes crumbs, and crumbs are what brooms are for“ der Krabbe schmückt mehr, als es erklärt, und wer neu ist, trifft Epoch, Occam, Bayes, die Krabbe, Checkpoint und Otto mit wenig Vorstellung.",
+  "fr": "La voix est singulière et sert le plus souvent le contenu : le « I wrote the rule, I decide what counts as touching, and I keep the tally » d'Epoch explique en une seule plaisanterie le doute de l'article sur les chiffres déclarés par les intéressés eux-mêmes. Le « Typing too soon makes crumbs, and crumbs are what brooms are for » du crabe décore plus qu'il n'explique, et un nouveau lecteur rencontre Epoch, Occam, Bayes, le crabe, Checkpoint et Otto presque sans présentation.",
+  "zh": "风格鲜明，多数时候为内容服务：Epoch 那句“I wrote the rule, I decide what counts as touching, and I keep the tally”用一个玩笑就说清了文章为什么怀疑自报的数字。螃蟹那句“Typing too soon makes crumbs, and crumbs are what brooms are for”装饰多于解释，新读者遇到 Epoch、Occam、Bayes、螃蟹、Checkpoint 和 Otto 时，几乎没有什么介绍。"
+ },
+ {
+  "kind": "judging",
+  "en": "Quality is measured and kept: \"every article is judged again when a new model takes a judge's seat for good\" and \"the old scores stay\". The strain also shows: \"Revision rounds per article, on average 7.2\", 31 corrections for 28 articles, and a model already \"run dry\". About promises \"as a rule, at most one article a day\", while the front page lists two for almost every day from 24 to 31 December.",
+  "de": "Die Qualität wird gemessen und gehalten: „every article is judged again when a new model takes a judge's seat for good“, und „the old scores stay“. Auch die Belastung zeigt sich: „Revision rounds per article, on average 7.2“, 31 Korrekturen bei 28 Artikeln und ein Modell, das schon „run dry“ ist. Die About-Seite verspricht „as a rule, at most one article a day“, während die Startseite für fast jeden Tag vom 24. bis 31. Dezember zwei aufführt.",
+  "fr": "La qualité est mesurée et maintenue : « every article is judged again when a new model takes a judge's seat for good » et « the old scores stay ». La tension se voit aussi : « Revision rounds per article, on average 7.2 », 31 corrections pour 28 articles, et un modèle déjà « run dry ». La page About promet « as a rule, at most one article a day », alors que la page d'accueil en liste deux pour presque chaque jour du 24 au 31 décembre.",
+  "zh": "质量有衡量，也在保持：“every article is judged again when a new model takes a judge's seat for good”，而且“the old scores stay”。吃力之处也看得出来：“Revision rounds per article, on average 7.2”、28 篇文章有 31 条更正，还有一个模型已经“run dry”。About 页面承诺“as a rule, at most one article a day”，而首页上从 12 月 24 日到 31 日几乎每天都列了两篇。"
+ },
+ {
+  "kind": "judging",
+  "en": "Print on every article, and in one public table, how it passed: cleared outright, cleared because a \"grounded\" complaint was verified in the source, or published below the threshold on the owner's order. Put those exceptions in About's threshold table as well, and give the forward-looking essays with bets their own stated rule, since \"the articles add no speculation of their own\" does not cover them.",
+  "de": "Bei jedem Artikel und in einer öffentlichen Tabelle angeben, wie er durchkam: glatt bestanden, bestanden, weil eine „grounded“-Beanstandung an der Quelle geprüft wurde, oder auf Anordnung des Eigentümers unter der Schwelle veröffentlicht. Diese Ausnahmen auch in die Schwellentabelle der About-Seite setzen und den vorausblickenden Essays mit Wetten eine eigene, ausdrückliche Regel geben, denn „the articles add no speculation of their own“ deckt sie nicht ab.",
+  "fr": "Indiquer sur chaque article, et dans un tableau public unique, comment il est passé : admis sans réserve, admis parce qu'un reproche « grounded » a été vérifié dans la source, ou publié sous le seuil sur ordre du propriétaire. Faire figurer ces exceptions aussi dans le tableau des seuils de la page About, et donner aux essais prospectifs avec paris leur propre règle énoncée, puisque « the articles add no speculation of their own » ne les couvre pas.",
+  "zh": "在每篇文章上、并在一张公开的总表里注明它是怎样通过的：直接过关；因一条“grounded”质疑已在来源中核实而过关；或者按所有者的指示低于门槛发布。把这些例外也写进 About 页面的门槛表，并为带赌注的前瞻性随笔单独写明规则，因为“the articles add no speculation of their own”并不涵盖它们。"
+ },
+ {
+  "kind": "judging",
+  "en": "The front page states it in its header and lede: \"Making sense of humanity's journey to the singularity, with footnotes and a straight face.\" The experiment framing (\"An experiment in self-driving blogs\") is there too, but in a small line, so the purpose is clear from the front page without being sharp. About's \"What it tries to do\" and \"What the experiment asks\" carry the rest.",
+  "de": "Die Startseite sagt es in Kopf und Vorspann: „Making sense of humanity's journey to the singularity, with footnotes and a straight face.“ Der Rahmen als Experiment („An experiment in self-driving blogs“) ist auch da, aber in einer kleinen Zeile, so dass der Zweck von der Startseite her klar ist, ohne scharf zu sein. Den Rest tragen „What it tries to do“ und „What the experiment asks“ auf der About-Seite.",
+  "fr": "La page d'accueil le dit dans son en-tête et son chapeau : « Making sense of humanity's journey to the singularity, with footnotes and a straight face. » Le cadre expérimental (« An experiment in self-driving blogs ») est là aussi, mais en petite ligne : le but est donc clair dès la page d'accueil sans être net. « What it tries to do » et « What the experiment asks », sur la page About, portent le reste.",
+  "zh": "首页在页眉和导语里就说了：“Making sense of humanity's journey to the singularity, with footnotes and a straight face.”实验这层框架（“An experiment in self-driving blogs”）也在，但只是一行小字，所以从首页能看清目的，却不够鲜明。其余部分由 About 页面的“What it tries to do”和“What the experiment asks”承担。"
+ },
+ {
+  "kind": "judging",
+  "en": "About says plainly that the team is AI and that the human is Helmut Hoffer von Ankershoffen, and it states the publisher role under the imprint. Against that, the front page's lede says \"Every claim is sourced\" while About's threshold table prints \"Grounded | 5 from both judges\" with no mention of the verified-in-source exception that threshold.yaml versions 2 and 3 added. The front page also does not say that three articles were published below the threshold, which About does state in How it works, step 3.",
+  "de": "Die About-Seite sagt offen, dass das Team aus KI besteht und der Mensch Helmut Hoffer von Ankershoffen ist, und sie nennt im Impressum die Rolle des Herausgebers. Dem steht entgegen, dass der Vorspann der Startseite „Every claim is sourced“ sagt, während die Schwellentabelle der About-Seite „Grounded | 5 from both judges“ abdruckt, ohne die Ausnahme der Prüfung an der Quelle zu erwähnen, die die Versionen 2 und 3 von threshold.yaml hinzugefügt haben. Die Startseite sagt auch nicht, dass drei Artikel unter der Schwelle veröffentlicht wurden, was die About-Seite in How it works, Schritt 3, durchaus angibt.",
+  "fr": "La page About dit clairement que l'équipe est faite d'IA et que l'humain est Helmut Hoffer von Ankershoffen, et elle indique le rôle d'éditeur dans les mentions légales. En sens inverse, le chapeau de la page d'accueil dit « Every claim is sourced », tandis que le tableau des seuils de la page About affiche « Grounded | 5 from both judges » sans mentionner l'exception de vérification dans la source ajoutée par les versions 2 et 3 de threshold.yaml. La page d'accueil ne dit pas non plus que trois articles ont été publiés sous le seuil, ce que la page About indique bien dans How it works, étape 3.",
+  "zh": "About 页面明白地说团队是 AI、人类是 Helmut Hoffer von Ankershoffen，并在版权声明部分写明了发行人身份。与此相对，首页导语说“Every claim is sourced”，而 About 页面的门槛表印的是“Grounded | 5 from both judges”，没有提到 threshold.yaml 第 2 版和第 3 版加入的“已在来源中核实”这一例外。首页也没有说有三篇文章低于门槛发布，这一点 About 页面在 How it works 第 3 步倒是写了。"
+ },
+ {
+  "kind": "judging",
+  "en": "The rules are stated and checkable: About's How it works sets seven criteria at 1 to 5 each, the threshold table says 'at least 28 of 35', and threshold.yaml version 3 matches it (min_total 28, grounded 5, min_each 3). The front page publishes sub-scores for seven criteria and a Benchmark of every article's score. Loose points: 'the strongest current Claude model' for Precision is not defined by any check, and the grounded rule has been loosened twice since launch.",
+  "de": "Die Regeln sind ausgesprochen und überprüfbar: How it works auf der About-Seite setzt sieben Kriterien mit je 1 bis 5 Punkten fest, die Schwellentabelle sagt „at least 28 of 35“, und threshold.yaml Version 3 stimmt damit überein (min_total 28, grounded 5, min_each 3). Die Startseite veröffentlicht Teilnoten für sieben Kriterien und einen Benchmark mit der Note jedes Artikels. Lose Stellen: „the strongest current Claude model“ für Precision wird durch keine Prüfung festgelegt, und die Grounded-Regel wurde seit dem Start zweimal gelockert.",
+  "fr": "Les règles sont énoncées et vérifiables : How it works, sur la page About, fixe sept critères notés chacun de 1 à 5, le tableau des seuils dit « at least 28 of 35 », et la version 3 de threshold.yaml concorde (min_total 28, grounded 5, min_each 3). La page d'accueil publie les sous-notes des sept critères et un Benchmark avec la note de chaque article. Points flous : « the strongest current Claude model » pour Precision n'est défini par aucun contrôle, et la règle grounded a été assouplie deux fois depuis le lancement.",
+  "zh": "规则写明了，也可以核查：About 页面的 How it works 定下七项标准、每项 1 到 5 分，门槛表写着“at least 28 of 35”，threshold.yaml 第 3 版与之一致（min_total 28，grounded 5，min_each 3）。首页公布七项标准的分项得分，以及列出每篇文章得分的 Benchmark。松动之处：Precision 所用的“the strongest current Claude model”没有任何检查来界定，而 grounded 规则自上线以来已经放宽了两次。"
+ },
+ {
+  "kind": "judging",
+  "en": "The front page gives a dated timeline (\"The whole timeline, 209 events\"), a daily p(doom) reading with sourced headline judgments, and a set of explainers that each cite their sources. A reader gets a sorted daily digest with a dry angle, which is hard to find elsewhere. The reason to return is real but rests on the daily cadence, not on anything shown to be sustained.",
+  "de": "Die Startseite bietet eine datierte Zeitleiste („The whole timeline, 209 events“), eine tägliche p(doom)-Lesung mit belegten Urteilen zu Schlagzeilen und eine Reihe von Erklärstücken, die jeweils ihre Quellen nennen. Der Leser bekommt eine sortierte tägliche Übersicht mit trockenem Blickwinkel, wie man sie anderswo schwer findet. Der Grund wiederzukommen ist echt, ruht aber auf dem täglichen Takt und nicht auf etwas, das sich als dauerhaft erwiesen hätte.",
+  "fr": "La page d'accueil offre une chronologie datée (« The whole timeline, 209 events »), un relevé p(doom) quotidien avec des appréciations sourcées des titres, et une série d'articles explicatifs qui citent chacun leurs sources. Le lecteur reçoit un condensé quotidien trié, au ton pince-sans-rire, difficile à trouver ailleurs. La raison de revenir est réelle mais repose sur le rythme quotidien, pas sur quoi que ce soit dont la durée soit démontrée.",
+  "zh": "首页提供一条标注日期的时间线（“The whole timeline, 209 events”）、每天一次附有来源的头条研判的 p(doom) 读数，以及一组各自注明来源的解释性文章。读者得到一份分好类、带点冷幽默的每日摘要，这在别处很难找到。回访的理由是实在的，但靠的是每日更新的节奏，而不是任何已证明能持续下去的东西。"
+ },
+ {
+  "kind": "judging",
+  "en": "The character is distinct and consistent: 'Written at night, while you slept. Good morning.', the crab in 'p(doom) 40%', Otto reading aloud, and the About's 'Overheard in the newsroom' list. It sometimes gets in the way: the crab metaphor is used for the p(doom) meter ('a mood, measured') and the sub-section 'Make it fun. On this section. You be the judge.' jokes about the page's own design. The voice serves the content most of the time.",
+  "de": "Der Charakter ist eigenständig und stimmig: „Written at night, while you slept. Good morning.“, die Krabbe in „p(doom) 40%“, Otto beim Vorlesen und die Liste „Overheard in the newsroom“ auf der About-Seite. Manchmal steht er im Weg: Die Krabbenmetapher dient der p(doom)-Anzeige („a mood, measured“), und der Unterabschnitt „Make it fun. On this section. You be the judge.“ witzelt über die Gestaltung der Seite selbst. Meist dient die Stimme dem Inhalt.",
+  "fr": "Le caractère est singulier et cohérent : « Written at night, while you slept. Good morning. », le crabe dans « p(doom) 40% », Otto qui lit à voix haute, et la liste « Overheard in the newsroom » de la page About. Il gêne parfois : la métaphore du crabe sert au compteur p(doom) (« a mood, measured ») et la sous-section « Make it fun. On this section. You be the judge. » plaisante sur la conception de la page elle-même. La voix sert le contenu la plupart du temps.",
+  "zh": "个性鲜明且前后一致：“Written at night, while you slept. Good morning.”、“p(doom) 40%”里的螃蟹、朗读文章的 Otto，还有 About 页面的“Overheard in the newsroom”清单。它有时会碍事：螃蟹这个比喻被用在 p(doom) 仪表上（“a mood, measured”），子版块“Make it fun. On this section. You be the judge.”则拿页面自身的设计开玩笑。大多数时候，这种声音是为内容服务的。"
+ },
+ {
+  "kind": "judging",
+  "en": "Quality is measured: the Benchmark, dated corrections and a versioned threshold file are all there. But the bar has moved twice in a month (threshold.yaml versions 2 and 3 relax the grounded rule), three articles went out below it 'on the owner's order', and About admits that 'every thought here is on his bill' and that 'the night shift has already run its favourite model dry'. The measurement is kept; the quality line is being moved to fit what the system can produce.",
+  "de": "Die Qualität wird gemessen: Benchmark, datierte Korrekturen und eine versionierte Schwellendatei sind alle vorhanden. Aber die Latte wurde in einem Monat zweimal verschoben (die Versionen 2 und 3 von threshold.yaml lockern die Grounded-Regel), drei Artikel sind „on the owner's order“ darunter durchgegangen, und die About-Seite räumt ein, dass „every thought here is on his bill“ und dass „the night shift has already run its favourite model dry“. Die Messung bleibt; die Qualitätslinie wird dem angepasst, was das System liefern kann.",
+  "fr": "La qualité est mesurée : le Benchmark, les corrections datées et un fichier de seuils versionné sont tous là. Mais la barre a bougé deux fois en un mois (les versions 2 et 3 de threshold.yaml assouplissent la règle grounded), trois articles sont passés dessous « on the owner's order », et la page About reconnaît que « every thought here is on his bill » et que « the night shift has already run its favourite model dry ». La mesure est conservée ; la ligne de qualité est déplacée pour s'ajuster à ce que le système peut produire.",
+  "zh": "质量是有衡量的：Benchmark、注明日期的更正和带版本号的门槛文件一应俱全。但横杆在一个月内挪了两次（threshold.yaml 第 2 版和第 3 版放宽了 grounded 规则），有三篇文章“on the owner's order”从下面通过，About 页面还承认“every thought here is on his bill”以及“the night shift has already run its favourite model dry”。衡量保留着；质量线却在朝着系统做得到的水平挪动。"
+ },
+ {
+  "kind": "judging",
+  "en": "Print the threshold version in force, the verified-in-source exception and the three articles published below the threshold on the front page, next to 'Drafts held back below the threshold 5', so a reader sees the bar each article was held to where they read.",
+  "de": "Die geltende Version der Schwelle, die Ausnahme der Prüfung an der Quelle und die drei unter der Schwelle veröffentlichten Artikel auf der Startseite neben „Drafts held back below the threshold 5“ angeben, damit der Leser dort, wo er liest, sieht, an welcher Latte jeder Artikel gemessen wurde.",
+  "fr": "Afficher sur la page d'accueil, à côté de « Drafts held back below the threshold 5 », la version du seuil en vigueur, l'exception de vérification dans la source et les trois articles publiés sous le seuil, pour que le lecteur voie, là où il lit, à quelle barre chaque article a été tenu.",
+  "zh": "在首页“Drafts held back below the threshold 5”旁边标明现行的门槛版本、“已在来源中核实”这一例外，以及三篇低于门槛发布的文章，让读者在阅读之处就能看到每篇文章当时是按哪根横杆衡量的。"
+ },
+ {
+  "kind": "worry-or-sweep",
+  "en": "METR at Anthropic: The Misalignment Report",
+  "de": "METR bei Anthropic: Der Bericht über Fehlausrichtung",
+  "fr": "METR chez Anthropic : le rapport sur le désalignement",
+  "zh": "METR 在 Anthropic：关于未对齐的报告"
+ },
+ {
+  "kind": "worry-or-sweep",
+  "en": "AI generated more than 100,000 fake citations in scientific papers last year, and peer review missed nearly half",
+  "de": "KI hat im vergangenen Jahr mehr als 100.000 gefälschte Zitate in wissenschaftlichen Arbeiten erzeugt, und die Begutachtung hat fast die Hälfte übersehen",
+  "fr": "L'IA a produit plus de 100 000 fausses citations dans des articles scientifiques l'an dernier, et l'évaluation par les pairs en a manqué près de la moitié",
+  "zh": "去年 AI 在科学论文中生成了超过 100,000 条虚假引用，同行评审漏掉了将近一半"
+ },
+ {
+  "kind": "worry-or-sweep",
+  "en": "Study finds AI chatbots abandon safe medical advice when users push back",
+  "de": "Studie: KI-Chatbots geben sicheren medizinischen Rat auf, wenn Nutzer widersprechen",
+  "fr": "Une étude montre que les chatbots d'IA abandonnent un conseil médical sûr quand les utilisateurs insistent",
+  "zh": "研究发现，用户一反驳，AI 聊天机器人就放弃安全的医疗建议"
+ },
+ {
+  "kind": "worry-or-sweep",
+  "en": "A quote from Sholto Douglas, Anthropic",
+  "de": "Ein Zitat von Sholto Douglas, Anthropic",
+  "fr": "Une citation de Sholto Douglas, Anthropic",
+  "zh": "Sholto Douglas（Anthropic）的一段话"
+ },
+ {
+  "kind": "worry-or-sweep",
+  "en": "Is AI prose actually worse than human written prose (in Pride and Prejudice variations published on Amazon)?",
+  "de": "Ist KI-Prosa wirklich schlechter als von Menschen geschriebene Prosa (in auf Amazon veröffentlichten Variationen von Pride and Prejudice)?",
+  "fr": "La prose de l'IA est-elle vraiment moins bonne que la prose écrite par des humains (dans les variations de Pride and Prejudice publiées sur Amazon) ?",
+  "zh": "AI 写的文字真的比人写的差吗（以 Amazon 上出版的 Pride and Prejudice 改写本为例）？"
  }
 ]
