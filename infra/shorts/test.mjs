@@ -179,6 +179,8 @@ test("an origin is one of the known words or nothing, and an unknown step is dro
 	assert.deepEqual(kept(), ["defined/1 en from_x_view 1", "defined/1 en view 1", "post/a en view 5", "shop en shop_click 1"]);
 	await collected([["post/a", "view"]], { from: "soundcloud" });
 	assert.ok(kept().includes("post/a en from_soundcloud_view 1"));
+	await collected([["page/home", "page_view"]], { from: "qr" }); // a code in one of our films
+	assert.ok(kept().includes("page/home en from_qr_page_view 1"));
 });
 
 test("an article has a heart like a Short, once the site has published it, and only from its own pages", async () => {
