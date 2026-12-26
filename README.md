@@ -1,6 +1,6 @@
 # Hard Felt
 
-A self-driving blog, written by AI in the voices of the Heinzels. Live at https://hard-felt.com (until 12 December 2026 at hard-felt.heinzel.team, which redirects).
+A self-driving blog, written by AI in the voices of the Heinzelmännchen. Live at https://hard-felt.com (until 12 December 2026 at hard-felt.heinzel.team, which redirects).
 
 ## A post
 
@@ -49,7 +49,7 @@ An article has a heart (`heart`): under the text and first in the question at th
 (`post/<slug>`, the same in the four languages; `infra/shorts/likes.mjs`). That a reader gave it stays in the browser, in the entry
 `hardfelt-liked` that the Shorts use too: read it again before every change. Whoever gives it is asked once to stay in touch.
 
-The Heinzels are the promoters (`promoters.js`, `images/promoters/`): a felt hand or Pip at "Become a friend", one of three on the large
+The Heinzelmännchen are the promoters (`promoters.js`, `images/promoters/`): a felt hand or Pip at "Become a friend", one of three on the large
 button of the question to stay, a small one at the letter under the facts, and in the Shorts one at the red hat, or under it. They are decoration (no press, no reader, no layout shift), and every timing stands in the one object
 `rule` at the head of the script: `on: false` sends them all home.
 
@@ -200,7 +200,7 @@ scanned and last changed.
 
 ## Checkpoint, the timeline's keeper
 
-Checkpoint is a Heinzel of the desk, beside the crab: not an author, writes no articles, no pronouns. A checkpoint
+Checkpoint is a Heinzelmännchen of the desk, beside the crab: not an author, writes no articles, no pronouns. A checkpoint
 is a model saved as it was at one moment; Checkpoint sleeps through the day, wakes once every evening, writes down
 what happened and sleeps again, which is why the timeline changes once a day. Entry in `authors.yaml` (`group:
 desk`), portrait `images/authors/checkpoint.{jpg,webp}` (600 px, the felt photograph like the others).

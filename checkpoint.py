@@ -1,4 +1,4 @@
-"""Checkpoint, the timeline's keeper, drawn small: a round felt Heinzel the size of a large dot on the timeline's line.
+"""Checkpoint, the timeline's keeper, drawn small: a round felt Heinzelmännchen the size of a large dot on the timeline's line.
 
 The felt portrait (images/authors/checkpoint.jpg) is for the team and the bio page; this drawing is the same being at
 dot size, so the dashed line of the timeline reads as a row of saved states with their keeper at its head. Parts, back

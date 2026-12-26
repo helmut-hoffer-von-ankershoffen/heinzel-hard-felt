@@ -518,7 +518,7 @@ MARKS = {
         ("backprop", "Backprop's hat"),
         ("bit", "Bit's Schnuller"),
     ],
-    "hat": [("backprop", "a Heinzel hat")],
+    "hat": [("backprop", "a Heinzelmännchen hat")],
     "crab": [("crab", "the crab")],
     "minimax": [("minimax", "a very small espresso")],
     "guardrail": [("guardrail", "a rope between two posts")],
@@ -2442,7 +2442,7 @@ def tag_headlines(ctx: Ctx, slug: str) -> str:
 
 
 def tag_index(ctx: Ctx, posts: list[Post]) -> str:
-    """Every tag with its definition, grouped into the world and Heinzel life."""
+    """Every tag with its definition, grouped into the world and the life of the Heinzelmännchen."""
     groups = []
     for kind in ("world", "life"):
         rows = []
@@ -3083,7 +3083,7 @@ def feed(ctx: Ctx, posts: list[Post]) -> str:
   <link rel="self" href="{SITE}{pre}/feed.xml"/>
   <id>{SITE}{pre}/</id>
   <updated>{updated}</updated>
-  <author><name>The Heinzels</name></author>
+  <author><name>The Heinzelmännchen</name></author>
 {"".join(entries)}</feed>
 """
 

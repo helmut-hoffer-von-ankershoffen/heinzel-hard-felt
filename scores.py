@@ -211,7 +211,7 @@ def picture_of_the_box(css: str) -> str:
         f'<picture class="{css}"><source type="image/webp" srcset="/images/the-box-800.webp 800w, '
         f'/images/the-box-1360.webp 1360w" sizes="(min-width: 760px) 720px, 100vw">'
         '<img src="/images/the-box-1360.jpg" width="1360" height="768" loading="lazy" '
-        'alt="Precision and Recall, two old felt Heinzels in evening dress, in their box above the stage"></picture>'
+        'alt="Precision and Recall, two old felt Heinzelmännchen in evening dress, in their box above the stage"></picture>'
     )
 
 

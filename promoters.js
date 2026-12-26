@@ -1,4 +1,4 @@
-// The Heinzels are our promoters (owner, 25 December 2026). By chance, now and then: at the small button "Become a friend"
+// The Heinzelmännchen are our promoters (owner, 25 December 2026). By chance, now and then: at the small button "Become a friend"
 // Guardrail's felt hand comes in and taps beside it, or Pip looks over its edge, and the button answers with a wobble; at the
 // question to stay (under an article, at the end of the Shorts and in their sheet) one of three climbs onto the edge of the
 // large button, whichever way that is, and leans over its words (`rule.end.point` would let the hand tap at them); when Substack's form is open he stands on the edge of

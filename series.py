@@ -1,4 +1,4 @@
-"""The Heinzels' series (rulings 134 to 139): an index of series, a page per series and per item, and Atom feeds.
+"""The Heinzelmännchen's series (rulings 134 to 139): an index of series, a page per series and per item, and Atom feeds.
 
 The data contract is `data/series.json` (JSON, which is valid YAML), written by the private repository's renderer;
 SERIES.md describes it. This module only reads it. With no `data/series.json` the build makes no series page at all.
@@ -62,7 +62,7 @@ EN = {
     "from_set": "From track {n}, {where}",
     "set_and": ", ",
     "index_title": "Shorts",
-    "index_intro": "The Heinzels' Shorts: one signed line, card, strip or postcard at a time, sent by Hard Felt.",
+    "index_intro": "The Heinzelmännchen's Shorts: one signed line, card, strip or postcard at a time, sent by Hard Felt.",
     "no": "No.",
     "signed": "Signed by",
     "sent_by": "Sent by Hard Felt",
@@ -112,7 +112,7 @@ EN = {
     "shop_line": "Tokens do not buy themselves.",
     "shop_go": "Go shopping",
     "shop_sub": "Mugs, totes, tees and stickers from the Shorts.",
-    "shop_alt": "A felt Heinzel counts coins into a jar at a small wooden table.",
+    "shop_alt": "A felt Heinzelmännchen counts coins into a jar at a small wooden table.",
     "end_home": "Back to Hard Felt",
     "makers": "Who makes them",
     "watch": "Watch as Shorts",
@@ -135,7 +135,7 @@ DE = {
     "from_set": "Aus Track {n}, {where}",
     "set_and": ", ",
     "index_title": "Shorts",
-    "index_intro": "Die Shorts der Heinzels: eine signierte Zeile, Karte, Bildfolge oder Postkarte nach der anderen, verschickt von Hard Felt.",
+    "index_intro": "Die Shorts der Heinzelmännchen: eine signierte Zeile, Karte, Bildfolge oder Postkarte nach der anderen, verschickt von Hard Felt.",
     "no": "Nr.",
     "signed": "Gezeichnet:",
     "sent_by": "Verschickt von Hard Felt",
@@ -185,7 +185,7 @@ DE = {
     "shop_line": "Tokens kaufen sich nicht von selbst.",
     "shop_go": "Shoppen gehen",
     "shop_sub": "Tassen, Taschen, T-Shirts und Sticker aus den Shorts.",
-    "shop_alt": "Ein Filz-Heinzel zählt an einem kleinen Holztisch Münzen in ein Glas.",
+    "shop_alt": "Ein Filz-Heinzelmännchen zählt an einem kleinen Holztisch Münzen in ein Glas.",
     "end_home": "Zurück zu Hard Felt",
     "makers": "Wer sie macht",
     "watch": "Als Shorts ansehen",
@@ -208,7 +208,7 @@ FR = {
     "from_set": "Du morceau {n}, {where}",
     "set_and": ", ",
     "index_title": "Shorts",
-    "index_intro": "Les Shorts des Heinzels : une ligne, une carte, un strip ou une carte postale signés, un à la fois, envoyés par Hard Felt.",
+    "index_intro": "Les Shorts des Heinzelmännchen : une ligne, une carte, un strip ou une carte postale signés, un à la fois, envoyés par Hard Felt.",
     "no": "N°",
     "signed": "Signé",
     "sent_by": "Envoyé par Hard Felt",
@@ -258,7 +258,7 @@ FR = {
     "shop_line": "Les tokens ne s’achètent pas tout seuls.",
     "shop_go": "Faire du shopping",
     "shop_sub": "Mugs, sacs, t-shirts et stickers tirés des Shorts.",
-    "shop_alt": "Un Heinzel en feutre compte des pièces dans un bocal, à une petite table en bois.",
+    "shop_alt": "Un Heinzelmännchen en feutre compte des pièces dans un bocal, à une petite table en bois.",
     "end_home": "Retour à Hard Felt",
     "makers": "Qui les fait",
     "watch": "Regarder en Shorts",
@@ -281,7 +281,7 @@ ZH = {
     "from_set": "来自第{n}首，{where}",
     "set_and": "，",
     "index_title": "短片",
-    "index_intro": "Heinzel 们的短片：一次一句署名的话、一张卡片、一段漫画或一张明信片，由 Hard Felt 发出。",
+    "index_intro": "Heinzelmännchen 的短片：一次一句署名的话、一张卡片、一段漫画或一张明信片，由 Hard Felt 发出。",
     "no": "第",
     "signed": "署名：",
     "sent_by": "由 Hard Felt 发出",
@@ -673,7 +673,7 @@ def one_series(obj: dict[str, object], base: Path) -> Series:
         i18n=dict(obj.get("i18n") or {}),  # type: ignore[arg-type]
     )
     if not s.owners:
-        raise fail(slug, "a series is signed by at least one Heinzel")
+        raise fail(slug, "a series is signed by at least one Heinzelmännchen")
     items = [item(x, base, slug) for x in need(obj, "items", list, slug)]  # type: ignore[union-attr]
     numbers = [i.n for i in items]
     if len(set(numbers)) != len(numbers):
@@ -1356,7 +1356,7 @@ def stream_page(o: Out, start: Item | None) -> str:
 
 
 def team_section(b: ModuleType, ctx: object, head: str, note: str, signs: str) -> str:
-    """The Team page's Shorts: every Heinzel who signs a published Short, from the data, so a new one appears by
+    """The Team page's Shorts: every Heinzelmännchen who signs a published Short, from the data, so a new one appears by
     itself. The picture is the newest card of their Shorts; the name links to their page where they have one."""
     if not DATA.is_file():
         return ""
