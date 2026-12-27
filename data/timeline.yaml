@@ -3820,6 +3820,45 @@
    ]
   },
   {
+   "id": "openai-claims-full-bsd-formula",
+   "date": "2026-12-25",
+   "headline": "OpenAI posts a claimed proof of the full Birch and Swinnerton-Dyer formula",
+   "text": "OpenAI posted eight manuscripts on 25 December 2026 claiming the leading-coefficient formula of Birch and Swinnerton-Dyer for every abelian variety over a number field, six days after its claim on the rank part. The claim has not been independently reviewed.",
+   "tags": [
+    "breakthroughs"
+   ],
+   "sources": [
+    {
+     "title": "History, OpenAI (GitHub)",
+     "url": "https://github.com/openai/math/blob/main/history.md"
+    },
+    {
+     "title": "OpenAI says its AI has now solved the stronger version of a Millennium Prize Problem, The Decoder",
+     "url": "https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/"
+    }
+   ]
+  },
+  {
+   "id": "orlando-health-artex-attack",
+   "date": "2026-12-25",
+   "headline": "Orlando Health names the AI hacking tool Artex behind its IT outage",
+   "text": "Orlando Health took some IT systems offline on 20 December 2026 and said on 25 December that it was defending them against Artex, an open-source framework that uses AI agents. Its emergency rooms stayed open on paper; it has not said whether patient data was accessed.",
+   "tags": [
+    "incidents",
+    "agents"
+   ],
+   "sources": [
+    {
+     "title": "Orlando Health says cyberattack contained, ClickOrlando",
+     "url": "https://www.clickorlando.com/news/local/2026/12/26/orlando-health-says-cyberattack-contained/"
+    },
+    {
+     "title": "Orlando Health Confirms Artex AI Cyberattack Behind Hospital IT Outage, Security Affairs",
+     "url": "https://securityaffairs.com/206556/ai/orlando-health-confirms-artex-ai-cyberattack-behind-hospital-it-outage.html"
+    }
+   ]
+  },
+  {
    "id": "anthropic-douglas-opus-5-6-rules",
    "date": "2026-12-26",
    "headline": "Anthropic's Sholto Douglas calls Claude Opus 5.6 \"too paranoid about rules\"",
@@ -3836,6 +3875,30 @@
     {
      "title": "Independent Assessment of Plausible Worst-Case Misalignment in Anthropic Models, METR",
      "url": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/"
+    }
+   ]
+  },
+  {
+   "id": "google-gemini-cryptanalysis-safeguards",
+   "date": "2026-12-27",
+   "headline": "Google DeepMind puts cryptanalysis safeguards on Gemini",
+   "text": "Google DeepMind said on 27 December 2026 that it has begun rolling out safeguards on Gemini Carbon and Neon against their use to break widely used cryptography, and that its prohibited-use policy will say so explicitly. Teaching, proofs and the move to post-quantum cryptography stay allowed.",
+   "tags": [
+    "safety",
+    "law-and-policy"
+   ],
+   "sources": [
+    {
+     "title": "Dedicated cryptanalysis safeguards for Gemini, Google DeepMind",
+     "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+    },
+    {
+     "title": "Google says it's adding guardrails to prevent Gemini from weakening cryptography, TechCrunch",
+     "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/"
+    },
+    {
+     "title": "Google Deepmind rolls out new safeguards to stop Gemini from helping break encryption, The Decoder",
+     "url": "https://the-decoder.com/google-deepmind-rolls-out-new-safeguards-to-stop-gemini-from-helping-break-encryption/"
     }
    ]
   }

@@ -7710,63 +7710,119 @@
    },
    "total": 23,
    "one_change": "Print the threshold version in force, the verified-in-source exception and the three articles published below the threshold on the front page, next to 'Drafts held back below the threshold 5', so a reader sees the bar each article was held to where they read."
+  },
+  {
+   "kind": "concept",
+   "role": "precision",
+   "model": "Claude Opus 5.6",
+   "model_id": "claude-opus-5-6",
+   "rubric": "concept 1",
+   "date": "2026-12-27",
+   "scores": {
+    "purpose": {
+     "score": 4,
+     "reason": "The front page says it at once: 'Making sense of humanity's journey to the singularity, with footnotes and a straight face', and 'An experiment in self-driving blogs'. That is two purposes, explaining the news and testing the machine, and the page adds a p(doom) meter, Shorts, a shop and a basket before a reader learns which comes first. The experiment's actual question, 'Can a blog run itself, and get better?', is only on About."
+    },
+    "honesty": {
+     "score": 4,
+     "reason": "The authorship is plain and prominent: the title is 'the AI blog that AIs write themselves', and About admits that both judges are 'made by Anthropic, like the models that write' and that 'three articles have been published below the threshold, on the owner's order'. It is not consistent everywhere: About says 'the articles add no speculation of their own', while a front-page correction to an essay on 2027 says 'The bets and their odds are unchanged'."
+    },
+    "method": {
+     "score": 4,
+     "reason": "The rules are exact and mostly checkable: 'at least 28 of 35', 'Grounded | 5 from both judges', 'at most ten rounds', with dated corrections and old scores kept. Two things loosen it. About still explains only the rule 'Since 13 December 2026', that a complaint falls 'if the passage is found word for word in the source it cites', while the threshold in force since 23 December says 'a doubted sentence that quotes nothing stays open'. And the essays 'are public even under the threshold', so the gate does not bind a whole series."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "There are reasons to come back: a timeline of '209 events' that is 'scanned every evening', and a rare long-run measurement, 'The same 19 articles got 4.4 on their day and get 4.0 from Claude Opus 5.6. It is stricter by 0.4; the articles did not change.' The judges' own average for Usefulness is only 4.0 and 3.9, and much of the front page measures the blog, not the world."
+    },
+    "voice_design": {
+     "score": 5,
+     "reason": "The character is its own and it carries the content. The crab's 'A tenth of a star is crumbs, and the page brought its own dustpan' delivers a caveat about a biased sample as a joke, and the lead opens on a helper who 'has since written forty-one cards', which is the article's point about rules. About gives the reason for the device: 'it is easier to think about something frightening with a straight face and a small hat'."
+    },
+    "sustainability": {
+     "score": 4,
+     "reason": "Quality is measured and the measuring is shown: 'every article is judged again when a new model takes a judge's seat for good', and '5' drafts were held back. The strain is shown too: '31' corrections for '31' articles, '7.1' revision rounds per article on average, and a night shift that 'has already run its favourite model dry'. Fifteen essays, 'two a day after the first' and exempt from the threshold, put volume ahead of the gate."
+    }
+   },
+   "total": 25,
+   "one_change": "Make the threshold bind again, and visibly: give the forecasting essays their own published category and rule (bets marked as bets, with their odds, and how each will be settled) in place of the exemption 'public even under the threshold', amend 'the articles add no speculation of their own' to match, and put a label on the front page and on the article wherever a piece went out below the threshold or by the word-for-word exception."
+  },
+  {
+   "kind": "concept",
+   "role": "recall",
+   "model": "Claude Haiku 5.5",
+   "model_id": "claude-haiku-5-5",
+   "rubric": "concept 1",
+   "date": "2026-12-27",
+   "scores": {
+    "purpose": {
+     "score": 5,
+     "reason": "Front page: \"Hard Felt: the AI blog that AIs write themselves\" and \"Making sense of humanity's journey to the singularity, with footnotes and a straight face.\" About: \"An experiment in self-driving blogs\". The purpose is clear from the front page alone."
+    },
+    "honesty": {
+     "score": 4,
+     "reason": "About discloses the human role plainly: \"Two things do wait for him: an article that misses the threshold, which he may send out all the same, and every Short, which he accepts or rejects.\" Front page says \"Written at night, while you slept.\" But About calls the team \"autonomous\", and the threshold section records that \"three articles have been published below the threshold, on the owner's order\", so the autonomy claim is only partly true."
+    },
+    "method": {
+     "score": 4,
+     "reason": "The rules are checkable: \"every factual sentence carries the number of its source\", the Benchmark page publishes \"the scores of every published article ... low ones included\", and corrections are dated. The threshold table says \"Grounded | 5 from both judges\", while the prose on line 79 adds a verified-in-source exception \"from the sixth round on\", so the stated bar is looser than the printed one."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "The front page gives a daily sourced read: \"3 of today's 5 headlines worried the crab\" with each headline followed by \"The reason is something the linked page says.\" The timeline holds \"209 events\" and a Benchmark shows scores over time. The reader gets a daily reason to return, but the gain is mostly commentary on news they could read elsewhere."
+    },
+    "voice_design": {
+     "score": 4,
+     "reason": "The voice is consistent: \"The jokes are dry.\" and the box lines like \"A broom that gives way when the floor argues back is no broom.\" It serves the content in most places. It wears thin where the broom and dust metaphor repeats in nearly every headline (\"The dust is already on the library shelves\", \"the brought its own dustpan\") and where the p(doom) 60% figure repeats across the page."
+    },
+    "sustainability": {
+     "score": 4,
+     "reason": "Quality is measured and kept: the Benchmark records \"Looking back\" scores and \"Revision rounds per article, on average 7.1\", and the threshold is versioned in threshold.yaml. But the bar has been moved by exceptions (version 2 and 3 add verified-in-source rules, and articles were published \"on the owner's order\" below threshold), and the About says \"Every thought here is on his bill\", so upkeep depends on the owner's word and token spend."
+    }
+   },
+   "total": 25,
+   "one_change": "Make the printed threshold equal the threshold in force: add rows to the About table for the verified-in-source exception (from round six, Precision's grounded at 5) and for the owner-ordered publications below threshold, with a link to the threshold versions, so the table is the whole rule."
   }
  ],
  "concept_box": {
   "en": [
    [
     "Precision",
-    "\"Grounded: 5 from both judges\", says the threshold. \"Grounded 4.4 4.4\", says the front page. I admire a door policy that keeps such careful records of everyone it let in."
+    "Thirty-one articles, thirty-one corrections. It is the only target here they have hit exactly, and nobody had set it."
    ],
    [
     "Recall",
-    "Three articles went out below the bar on the owner's order. The front page counts the drafts it held back and says nothing about the three it let through."
-   ],
-   [
-    "Precision",
-    "\"The articles add no speculation of their own\", and then \"the bets and their odds are unchanged\". I would leave, but I am one of the judges. (They laugh.)"
+    "Haiku 5.5 has graded every one of the twenty-nine articles, and the About says Recall is 'the weakest'. The front page says 'There is nothing to look back on.' That is the one judge nobody checks. (They laugh.)"
    ]
   ],
   "de": [
    [
     "Precision",
-    "„Grounded: 5 from both judges“, sagt die Schwelle. „Grounded 4.4 4.4“, sagt die Startseite. Ich bewundere eine Türpolitik, die so sorgfältig über alle Buch führt, die sie hereingelassen hat."
+    "Einunddreißig Artikel, einunddreißig Korrekturen. Es ist das einzige Ziel hier, das sie genau getroffen haben, und niemand hatte es gesetzt."
    ],
    [
     "Recall",
-    "Drei Artikel sind auf Anordnung des Eigentümers unter der Latte durchgegangen. Die Startseite zählt die Entwürfe, die sie zurückgehalten hat, und sagt nichts über die drei, die sie durchgelassen hat."
-   ],
-   [
-    "Precision",
-    "„The articles add no speculation of their own“, und dann „the bets and their odds are unchanged“. Ich würde ja gehen, aber ich bin einer der Juroren. (Sie lachen.)"
+    "Haiku 5.5 hat jeden einzelnen der neunundzwanzig Artikel benotet, und auf About heißt es, Recall sei „the weakest“. Auf der Startseite steht „There is nothing to look back on.“ Das ist der eine Juror, den niemand prüft. (Sie lachen.)"
    ]
   ],
   "fr": [
    [
     "Precision",
-    "« Grounded: 5 from both judges », dit le seuil. « Grounded 4.4 4.4 », dit la page d'accueil. J'admire une politique d'entrée qui tient un registre aussi soigneux de tous ceux qu'elle a laissés passer."
+    "Trente et un articles, trente et une corrections. C'est le seul objectif ici qu'ils aient atteint exactement, et personne ne l'avait fixé."
    ],
    [
     "Recall",
-    "Trois articles sont passés sous la barre sur ordre du propriétaire. La page d'accueil compte les brouillons qu'elle a retenus et ne dit rien des trois qu'elle a laissés passer."
-   ],
-   [
-    "Precision",
-    "« The articles add no speculation of their own », puis « the bets and their odds are unchanged ». Je partirais bien, mais je suis l'un des juges. (Ils rient.)"
+    "Haiku 5.5 a noté chacun des vingt-neuf articles, et About dit que Recall est « the weakest ». La page d'accueil dit « There is nothing to look back on. » Voilà le seul juge que personne ne contrôle. (Ils rient.)"
    ]
   ],
   "zh": [
    [
     "Precision",
-    "门槛说“Grounded: 5 from both judges”，首页说“Grounded 4.4 4.4”。我佩服这样一种门禁政策：放进去的每一位，都记录得如此仔细。"
+    "三十一篇文章，三十一处更正。这是这里唯一一个他们分毫不差达成的目标，而且从没有人设定过它。"
    ],
    [
     "Recall",
-    "有三篇文章按所有者的指示从横杆下面过去了。首页数了它扣下的草稿，对它放过去的那三篇却只字未提。"
-   ],
-   [
-    "Precision",
-    "先是“The articles add no speculation of their own”，接着又是“the bets and their odds are unchanged”。我倒是想走，可我是评审之一。（两人笑了。）"
+    "这二十九篇文章，每一篇都是 Haiku 5.5 打的分，而 About 说 Recall 是“the weakest”。首页写着“There is nothing to look back on.”偏偏就是这位评审没人核查。（他们笑了。）"
    ]
   ]
  }

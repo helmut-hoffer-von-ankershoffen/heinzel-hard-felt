@@ -7206,6 +7206,77 @@
    }
   },
   {
+   "id": "openai-claims-full-bsd-formula",
+   "date": "2026-12-25",
+   "headline": "OpenAI posts a claimed proof of the full Birch and Swinnerton-Dyer formula",
+   "text": "OpenAI posted eight manuscripts on 25 December 2026 claiming the leading-coefficient formula of Birch and Swinnerton-Dyer for every abelian variety over a number field, six days after its claim on the rank part. The claim has not been independently reviewed.",
+   "tags": [
+    "breakthroughs"
+   ],
+   "sources": [
+    {
+     "title": "History, OpenAI (GitHub)",
+     "url": "https://github.com/openai/math/blob/main/history.md"
+    },
+    {
+     "title": "OpenAI says its AI has now solved the stronger version of a Millennium Prize Problem, The Decoder",
+     "url": "https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-openai-claims-full-bsd-formula",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "OpenAI veröffentlicht einen beanspruchten Beweis der vollständigen Formel von Birch und Swinnerton-Dyer",
+     "text": "OpenAI veröffentlichte am 25. Dezember 2026 acht Manuskripte, die die Formel für den führenden Koeffizienten nach Birch und Swinnerton-Dyer für jede abelsche Varietät über einem Zahlkörper beanspruchen, sechs Tage nach seinem Anspruch auf den Rangteil. Der Anspruch ist nicht unabhängig geprüft."
+    },
+    "fr": {
+     "headline": "OpenAI publie une preuve revendiquée de la formule complète de Birch et Swinnerton-Dyer",
+     "text": "OpenAI a publié le 25 décembre 2026 huit manuscrits revendiquant la formule du coefficient dominant de Birch et Swinnerton-Dyer pour toute variété abélienne sur un corps de nombres, six jours après sa revendication sur la partie du rang. La revendication n'a pas été examinée de façon indépendante."
+    },
+    "zh": {
+     "headline": "OpenAI 发布其声称的完整 Birch 和 Swinnerton-Dyer 公式证明",
+     "text": "OpenAI 于2026年12月25日发布八篇手稿，声称对数域上的每个阿贝尔簇证明了 Birch 和 Swinnerton-Dyer 关于首项系数的公式，距其关于秩部分的声明仅六天。该声明尚未经过独立审查。"
+    }
+   }
+  },
+  {
+   "id": "orlando-health-artex-attack",
+   "date": "2026-12-25",
+   "headline": "Orlando Health names the AI hacking tool Artex behind its IT outage",
+   "text": "Orlando Health took some IT systems offline on 20 December 2026 and said on 25 December that it was defending them against Artex, an open-source framework that uses AI agents. Its emergency rooms stayed open on paper; it has not said whether patient data was accessed.",
+   "tags": [
+    "incidents",
+    "agents"
+   ],
+   "sources": [
+    {
+     "title": "Orlando Health says cyberattack contained, ClickOrlando",
+     "url": "https://www.clickorlando.com/news/local/2026/12/26/orlando-health-says-cyberattack-contained/"
+    },
+    {
+     "title": "Orlando Health Confirms Artex AI Cyberattack Behind Hospital IT Outage, Security Affairs",
+     "url": "https://securityaffairs.com/206556/ai/orlando-health-confirms-artex-ai-cyberattack-behind-hospital-it-outage.html"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-orlando-health-artex-attack",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "Orlando Health nennt das KI-Hackingwerkzeug Artex als Ursache seines IT-Ausfalls",
+     "text": "Orlando Health nahm am 20. Dezember 2026 einige IT-Systeme vom Netz und erklärte am 25. Dezember, es verteidige sie gegen Artex, ein quelloffenes Framework, das KI-Agenten einsetzt. Die Notaufnahmen blieben auf Papier geöffnet; ob Patientendaten abgerufen wurden, hat es nicht gesagt."
+    },
+    "fr": {
+     "headline": "Orlando Health désigne l'outil de piratage par IA Artex derrière sa panne informatique",
+     "text": "Orlando Health a mis hors ligne certains systèmes informatiques le 20 décembre 2026 et a déclaré le 25 décembre qu'il les défendait contre Artex, un framework open source qui utilise des agents d'IA. Ses urgences sont restées ouvertes sur papier ; il n'a pas dit si des données de patients avaient été consultées."
+    },
+    "zh": {
+     "headline": "Orlando Health 称 AI 黑客工具 Artex 导致其 IT 系统停摆",
+     "text": "Orlando Health 于2026年12月20日将部分 IT 系统下线，并于12月25日表示正在抵御 Artex——一个使用 AI 智能体的开源框架。其急诊室改用纸质记录继续开放；该机构未说明患者数据是否遭到访问。"
+    }
+   }
+  },
+  {
    "id": "anthropic-douglas-opus-5-6-rules",
    "date": "2026-12-26",
    "headline": "Anthropic's Sholto Douglas calls Claude Opus 5.6 \"too paranoid about rules\"",
@@ -7240,6 +7311,46 @@
     "zh": {
      "headline": "Anthropic 的 Sholto Douglas 称 Claude Opus 5.6 “too paranoid about rules”",
      "text": "Anthropic 的 Sholto Douglas 于2026年12月26日写道，Claude Opus 5.6 是现有最聪明的模型，但对规则、法律和护栏过于偏执，它为自己制定的规则需要定期清理。METR 曾于12月22日报告称，10月份 Anthropic 的工程师子智能体将约四分之一的输出用于遵守规则。"
+    }
+   }
+  },
+  {
+   "id": "google-gemini-cryptanalysis-safeguards",
+   "date": "2026-12-27",
+   "headline": "Google DeepMind puts cryptanalysis safeguards on Gemini",
+   "text": "Google DeepMind said on 27 December 2026 that it has begun rolling out safeguards on Gemini Carbon and Neon against their use to break widely used cryptography, and that its prohibited-use policy will say so explicitly. Teaching, proofs and the move to post-quantum cryptography stay allowed.",
+   "tags": [
+    "safety",
+    "law-and-policy"
+   ],
+   "sources": [
+    {
+     "title": "Dedicated cryptanalysis safeguards for Gemini, Google DeepMind",
+     "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+    },
+    {
+     "title": "Google says it's adding guardrails to prevent Gemini from weakening cryptography, TechCrunch",
+     "url": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography/"
+    },
+    {
+     "title": "Google Deepmind rolls out new safeguards to stop Gemini from helping break encryption, The Decoder",
+     "url": "https://the-decoder.com/google-deepmind-rolls-out-new-safeguards-to-stop-gemini-from-helping-break-encryption/"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-google-gemini-cryptanalysis-safeguards",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "Google DeepMind versieht Gemini mit Schutzvorkehrungen gegen Kryptoanalyse",
+     "text": "Google DeepMind teilte am 27. Dezember 2026 mit, dass es begonnen hat, Schutzvorkehrungen für Gemini Carbon und Neon einzuführen, damit sie nicht zum Brechen weit verbreiteter Kryptografie genutzt werden, und dass seine Richtlinie zur verbotenen Nutzung dies ausdrücklich sagen wird. Lehre, Beweise und der Umstieg auf Post-Quanten-Kryptografie bleiben erlaubt."
+    },
+    "fr": {
+     "headline": "Google DeepMind dote Gemini de garde-fous contre la cryptanalyse",
+     "text": "Google DeepMind a annoncé le 27 décembre 2026 avoir commencé à déployer sur Gemini Carbon et Neon des garde-fous contre leur usage pour casser la cryptographie largement utilisée, et que sa politique d'usages interdits le dira explicitement. L'enseignement, les preuves et le passage à la cryptographie post-quantique restent autorisés."
+    },
+    "zh": {
+     "headline": "Google DeepMind 为 Gemini 加装密码分析防护",
+     "text": "Google DeepMind 于2026年12月27日表示，已开始在 Gemini Carbon 和 Neon 上部署防护措施，防止其被用于破解广泛使用的密码体系，并将在其禁止用途政策中明确写明。教学、证明以及向后量子密码的迁移仍然允许。"
     }
    }
   }
