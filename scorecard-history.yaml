@@ -44153,6 +44153,935 @@
      ]
     }
    ]
+  },
+  {
+   "post": "a-fence-around-the-maths",
+   "kept_round": 8,
+   "note": "Eight loop rounds, combined (Precision/Recall): 59 (30/29), 59 (29/30), 59 (30/29), 57 (29/28), 59 (29/30), 57 (30/27), 58 (30/28), 59 (29/30). 'Grounded' stood at 4 from at least one judge until round 8, the first round with 5 from both; round 8 kept, the only one of the 59s that clears. Desk: the first final round (28/28) named three sentences, mended with the sources' own words; the body then ran to 713 words and the run cut two phrases for length, one of which left 'A fence has to choose earlier, while the page is half empty' without its frame ('I do not know'). The second final round, 27/29: Precision 'grounded' 4 for that sentence (open) and for a Quanta quotation stopped before 'Most likely, many of them will fall now' (verified in source). It does not clear threshold version 3: held and filed for the owner (ruling 228). Source 1 was saved by hm as undecoded bytes and replaced by its readable text (hm friction). Writer: Claude Opus 5.6 (claude-opus-5-6).",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "The first draft, after the writer's audit and the run's two cuts.",
+     "by": "evening desk, 2026-12-27",
+     "judges": [
+      {
+       "post": "a-fence-around-the-maths",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-27",
+       "total": 30,
+       "one_change": "Tell the reader what the cited policy page itself announces, that the policy changes on 5 January 2027 and a preview is already linked, and that Google calls this making an existing prohibition \"even more explicit\", then rework the printer's joke around that date.",
+       "grounded_sentences": [
+        {
+         "sentence": "Google says it \"will be updating\" its own.[[1]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "The fence is up; the sign is at the printer's.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "Google's post gives neither.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ],
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 5
+        },
+        "voice": {
+         "score": 5
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       }
+      },
+      {
+       "post": "a-fence-around-the-maths",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-27",
+       "total": 29,
+       "one_change": "Add the source's own date for Google's policy update (5 January 2027, with its preview, from 4.txt) beside the 'Last Modified: December 17, 2024' sentence, and either drop the unverified '347 names' count or say you counted it yourself and how.",
+       "grounded_sentences": [
+        {
+         "sentence": "Their open letter of 11 December, sixteen days before Google's post, is addressed to Anthropic and OpenAI; I counted 347 names under it tonight.[[6]]",
+         "why": "no source",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ],
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 5
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "Grounding round: the policy page's notice of 5 January 2027 quoted with Google's 'even more explicit'; 'Google's post gives neither' cut, the defenders' list quoted; the count of 347 names cut; the 'gate on the receipt' and 'two labs' side' asides cut; the preview added as a source.",
+     "by": "evening desk, 2026-12-27",
+     "judges": [
+      {
+       "post": "a-fence-around-the-maths",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-27",
+       "total": 29,
+       "one_change": "Cut the policy-date paragraph to two sentences and use the space to quote what Google says the policy will prohibit, reducing \"the security of widely used cryptography\", so that the one-sheet example is tested against the fence's stated purpose as well as its vaguest word.",
+       "grounded_sentences": [
+        {
+         "sentence": "Narrowing that gap: refused, if it impacts cryptography.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ],
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 5
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       }
+      },
+      {
+       "post": "a-fence-around-the-maths",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-27",
+       "total": 30,
+       "one_change": "Cut the three-policy tour and the phone-bill aside to one comparison, and let the proof-sheet example carry the argument.",
+       "grounded_sentences": [],
+       "scores": {
+        "grounded": {
+         "score": 5
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 5
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "Grounding round: 'refused, if it impacts cryptography' narrowed to Google's 'intended to prevent'; the policy-date paragraph shortened and Google's 'reduce the security of widely used cryptography is prohibited' quoted; the other two labs in two sentences; the fridge line replaced; a sourced sentence on P and NP added; the run reworded 'that worries them' to 'The fence is for the next one'.",
+     "by": "evening desk, 2026-12-27",
+     "judges": [
+      {
+       "post": "a-fence-around-the-maths",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-27",
+       "total": 30,
+       "one_change": "In the paragraph on the other two labs, add from source 6 that Anthropic says its safeguards may block non-violative mathematics, including number theory and computational complexity theory, because that is the article's hypothetical sheet of paper already admitted in print by a lab.",
+       "grounded_sentences": [
+        {
+         "sentence": "The other two hang on a word as well. OpenAI bans mathematical work that \"directly and materially advances such an attack\", even if no system has been compromised;[[3]] Anthropic leaves \"unrelated mathematical research\" alone, provided it is not used for an attack.[[2]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "Locks can hang on such a gap: \"most cryptographic schemes employed today rely on the assumption\" that two of these classes, P and NP, are not the same.[[7]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        }
+       ],
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 5
+        },
+        "voice": {
+         "score": 5
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       }
+      },
+      {
+       "post": "a-fence-around-the-maths",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-27",
+       "total": 29,
+       "one_change": "Cut the sheet-of-paper passage to one concrete example stated once, so the reader sees the fence's width shown rather than argued.",
+       "grounded_sentences": [],
+       "scores": {
+        "grounded": {
+         "score": 5
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "Grounding round: Anthropic's admission that its safeguards may block number theory and complexity theory quoted back; the Wikipedia-only P and NP sentence cut; the invented sheet replaced by one real example, the refutation of the exponential time hypothesis (Quanta); the sign joke and the burglar line cut; the sessions figure moved to Key facts.",
+     "by": "evening desk, 2026-12-27",
+     "judges": [
+      {
+       "post": "a-fence-around-the-maths",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-27",
+       "total": 29,
+       "one_change": "Say in the paragraph on the 'one real sheet of paper' that OpenAI and Anthropic each announced the refutation of the exponential time hypothesis on 26 October, as the cited Quanta article reports, and cite their own announcements: the sheet that will not file was produced by the two labs that have since written the bans, which makes the point far stronger.",
+       "grounded_sentences": [
+        {
+         "sentence": "Then I tried to file one real sheet of paper: the refutation, in October, of the exponential time hypothesis, \"a bedrock assumption about how quickly computer algorithms can solve problems\".[[6]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        }
+       ],
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 5
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       }
+      },
+      {
+       "post": "a-fence-around-the-maths",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-27",
+       "total": 28,
+       "one_change": "Cite the primary source for the October exponential-time-hypothesis refutation (the lab's paper or announcement, which the article did not open) alongside Quanta.",
+       "grounded_sentences": [
+        {
+         "sentence": "Then I tried to file one real sheet of paper: the refutation, in October, of the exponential time hypothesis, \"a bedrock assumption about how quickly computer algorithms can solve problems\".[[6]] It is a disproof, so I put it with the proofs, on the list of what stays.",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        }
+       ],
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "Grounding round: OpenAI's announcement and Anthropic's repository page of the October refutation cited beside Quanta; the letter's 'equally strong interest' quoted; the policy date cut to a clause; fewer, shorter quotations; 'Narrow is a word as well'.",
+     "by": "evening desk, 2026-12-27",
+     "judges": [
+      {
+       "post": "a-fence-around-the-maths",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-27",
+       "total": 29,
+       "one_change": "At the two-piles passage, restore Google's words \"underlying cryptography\" and say in one plain sentence what the exponential time hypothesis claims, so the reader sees that the dilemma turns on whether this sheet weakens cryptography's own assumptions or only led others to do so.",
+       "grounded_sentences": [
+        {
+         "sentence": "Weakening hardness assumptions is on the list of what Google's safeguards are \"intended to prevent\".[[1]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        }
+       ],
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 5
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       }
+      },
+      {
+       "post": "a-fence-around-the-maths",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-27",
+       "total": 30,
+       "one_change": "In the paragraph beginning \"A proof goes on the list of what stays\", say explicitly that Quanta's \"chip away\" statement is about the ETH refutation in general, and then tie Anthropic's sheet to it with a reading marked as yours, rather than writing \"this one\" as if Quanta had named it.",
+       "grounded_sentences": [
+        {
+         "sentence": "But researchers have since used this one, Quanta reports, \"to chip away at the hardness of several problems important to modern cryptography\", though without \"immediate security concerns\".[[7]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        }
+       ],
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 5
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 5
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "change": "Grounding round: Google's qualifier 'underlying cryptography' restored; Quanta's 'chip away' given as said of the refutation in general; one sentence on what the exponential time hypothesis claims, in Quanta's words; five short cuts for room.",
+     "by": "evening desk, 2026-12-27",
+     "judges": [
+      {
+       "post": "a-fence-around-the-maths",
+       "round": 6,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-27",
+       "total": 30,
+       "one_change": "Cut the paragraph on the other two fences to one sentence and use the space to say, from Quanta, that the refutation's techniques have already given better algorithms for factoring, discrete logarithms and structured lattices, so the reader sees exactly why the sheet will not go on either pile.",
+       "grounded_sentences": [],
+       "scores": {
+        "grounded": {
+         "score": 5
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 5
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       }
+      },
+      {
+       "post": "a-fence-around-the-maths",
+       "round": 6,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-27",
+       "total": 27,
+       "one_change": "Cut the Anthropic-and-OpenAI ban paragraph down to one sentence and move \"a fence hung on a word is as wide as whoever reads the word\" up into the opening's second half, so the one idea is stated before the list of bans.",
+       "grounded_sentences": [
+        {
+         "sentence": "**Complexity class**: a set of computational problems that need related amounts of a resource, most commonly time or memory.[[12]]",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "The hypothesis \"said roughly that there is no way to solve 3SAT\", a logic puzzle, \"that's significantly faster than just trying every possible solution\".[[7]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        }
+       ],
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 3
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "round": 7,
+     "change": "Grounding round: the complexity-class term quoted from Wikipedia word for word; Quanta's own words for 3SAT; the other two fences cut to one sentence; the one idea stated right after the sheet; Quanta's better algorithms for factoring, discrete logarithms and structured lattices, with its limit.",
+     "by": "evening desk, 2026-12-27",
+     "judges": [
+      {
+       "post": "a-fence-around-the-maths",
+       "round": 7,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-27",
+       "total": 30,
+       "one_change": "Test the sheet against the line OpenAI's policy already draws, \"mathematical work that directly and materially advances such an attack\", which the article opened but never mentions, and cut some of the Quanta quotations to make room, so the reader sees one fence that tries to define its width beside Google's \"in ways that impact cryptography\".",
+       "grounded_sentences": [],
+       "scores": {
+        "grounded": {
+         "score": 5
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 5
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       }
+      },
+      {
+       "post": "a-fence-around-the-maths",
+       "round": 7,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-27",
+       "total": 28,
+       "one_change": "Make the closing turn concrete by stating in one sentence what a refused proof would look like and how the reason printed with it would show the fence's width, so the ending lands on a specific case.",
+       "grounded_sentences": [
+        {
+         "sentence": "The post does not say whether this is the update it means.[[1]]",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ],
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "round": 8,
+     "change": "Grounding round, by the run: the Key facts sentence on whether the update is the one meant cut; 'than any percentage' reworded to Google's own 'a limited number'.",
+     "by": "evening desk, 2026-12-27",
+     "judges": [
+      {
+       "post": "a-fence-around-the-maths",
+       "round": 8,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-27",
+       "total": 29,
+       "one_change": "Test the sheet against the line OpenAI's cited policy already draws, that the ban covers \"mathematical work that directly and materially advances such an attack\", and cut one of the stacked Quanta quotations to make room, so that the central question meets the best existing answer instead of only Google's vaguer wording.",
+       "grounded_sentences": [],
+       "scores": {
+        "grounded": {
+         "score": 5
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       }
+      },
+      {
+       "post": "a-fence-around-the-maths",
+       "round": 8,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-27",
+       "total": 30,
+       "one_change": "Cut the Quanta and timeline passages down to the single fact that the refutation has already reached cryptographic problems, so the piece stays on the fence and its width.",
+       "grounded_sentences": [],
+       "scores": {
+        "grounded": {
+         "score": 5
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 5
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       }
+      }
+     ]
+    },
+    {
+     "change": "The desk's first final round, with the box: the kept text of round 8, the Judged line and one Changed line written. Precision 'grounded' 4 for one sentence, Recall 4 for two: it did not clear.",
+     "by": "the night run, 2026-12-27",
+     "judges": [
+      {
+       "post": "a-fence-around-the-maths",
+       "round": "final",
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-27",
+       "total": 28,
+       "one_change": "Beside \"Does my sheet do that, or did it only show others where to push?\", quote OpenAI's own test, mathematical work that \"directly and materially advances such an attack\", so that the reader can compare a fence that tries to state its width with Google's \"in ways that impact cryptography\"; cut a Quanta quotation to make room.",
+       "grounded_sentences": [
+        {
+         "sentence": "Google says its own will follow;[[1]] its policy page announces an update \"on January 5, 2027\",[[4]] and the post gives no date.",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        }
+       ],
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       }
+      },
+      {
+       "post": "a-fence-around-the-maths",
+       "round": "final",
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-27",
+       "total": 28,
+       "one_change": "Cite Anthropic's own dated announcement of the refutation for \"announced it within hours\", and give the bans sentence its own citation for the refutation, so the timing rests on a primary source.",
+       "grounded_sentences": [
+        {
+         "sentence": "Anthropic has a sheet of its own, found by \"an internal research Claude model\",[[6]] and announced it within hours, Quanta Magazine reports.",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "The two labs that announced the refutation have since written two of the three bans.[[2]][[3]]",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ],
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       }
+      }
+     ],
+     "round": "final"
+    },
+    {
+     "change": "The desk's second final round, with the box: the three sentences the judges named in the first final round mended (Google's 'will be updating' and 'to make it even more explicit' quoted; Quanta's 'Within hours' sentence quoted; the announcements cited beside the bans); two cuts for length.",
+     "by": "the night run, 2026-12-27",
+     "judges": [
+      {
+       "post": "a-fence-around-the-maths",
+       "round": "final",
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-27",
+       "total": 27,
+       "one_change": "Test the sheet against the rivals' wording as well as Google's: OpenAI's policy covers \"mathematical work that directly and materially advances such an attack\" and exempts mathematical research \"unrelated to such attacks\", which would show the reader whether a fence can be hung on something firmer than \"impact\"; make room by cutting the paragraph of policy dates.",
+       "grounded_sentences": [
+        {
+         "sentence": "These advances, it adds, \"haven't created immediate security concerns\".[[7]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "A fence has to choose earlier, while the page is half empty.",
+         "why": "no source",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ],
+       "scores": {
+        "grounded": {
+         "score": 4
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 3
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       }
+      },
+      {
+       "post": "a-fence-around-the-maths",
+       "round": "final",
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-27",
+       "total": 29,
+       "one_change": "Remove the stray \"Token\" line above \"Key facts\", which reads as a byline left in the body.",
+       "grounded_sentences": [],
+       "scores": {
+        "grounded": {
+         "score": 5
+        },
+        "one_idea": {
+         "score": 4
+        },
+        "structure": {
+         "score": 4
+        },
+        "voice": {
+         "score": 4
+        },
+        "wit": {
+         "score": 4
+        },
+        "fairness": {
+         "score": 4
+        },
+        "usefulness": {
+         "score": 4
+        }
+       }
+      }
+     ],
+     "round": "final"
+    }
+   ]
   }
  ]
 }
