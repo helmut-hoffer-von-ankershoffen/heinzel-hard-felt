@@ -11,6 +11,11 @@
    "reason": "Chinese counts in ten thousands and says a discount by what is left to pay: 10万 is 100,000, 打两折 is 80 percent off"
   },
   {
+   "page": "precision-and-recall/.*",
+   "line": "(td\\.reason|p) .*\\{([0-9]+ )*(500000|50)( [0-9]+| M12)*\\}",
+   "reason": "a judge's advice of 28 December names 500,000 jobs; Chinese counts in ten thousands and writes 50万"
+  },
+  {
    "page": "essays/.*",
    "line": "p\\.es-one .*",
    "reason": "an essay's one line is its abstract in the reader's language: it may name the year once more, and Chinese writes 50,000 as 5万"
