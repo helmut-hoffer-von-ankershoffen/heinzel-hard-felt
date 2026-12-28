@@ -45082,6 +45082,906 @@
      "round": "final"
     }
    ]
+  },
+  {
+   "post": "a-law-without-a-signature",
+   "kept_round": 6,
+   "note": "Six loop rounds, combined (Precision/Recall): 57 (28/29), 56 (28/28), 56 (28/28), 56 (28/28), 57 (28/29), 56 (28/28). Round 1: Precision 'grounded' 4 for two sentences on the rule's 50 percent cap. Rounds 2 and 3 widened the article (a think tank, a second report of the post, a lawyer's view) and drew new complaints, Recall's 'a primary exists' for the president's post, which refuses every fetch (HTTP 403). Round 4 started again from round 1's text with the needed repairs: Precision 'grounded' 5. Round 6: Precision 'grounded' 5, Recall's one complaint verified in source: the first and only round to clear threshold version 3, kept; no round improved on 57 for three rounds after it. Desk: the first final round (27/28) named three sentences, mended with the act's and the rule's own words, and the body was cut back to 700 words; the second final round, 28/28: every complaint verified in source, but Precision 'grounded' 4. It does not clear threshold version 3: held and filed for the owner (ruling 228). Writer: Claude Opus 5.6 (claude-opus-5-6).",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "The first draft.",
+     "by": "evening desk, 2026-12-28",
+     "judges": [
+      {
+       "post": "a-law-without-a-signature",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-28",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All eight sources opened and the dates, votes, thresholds and quotations match them, but \"One condition capped shipments to China and Macau at 50 percent of what went to customers in the United States\" flattens the rule, which caps aggregate processing performance (TPP) for the same chip, and \"The act had that cap, too\" equates it with the act's cap on aggregate shipments of the circuit."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"So the department chalked a line in January, and in December Congress sewed along it\" is an idea a reader could repeat, but the counting of days and the Reagan precedent pull towards a second subject, the missing signature."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"raised a pencil to the sixth square\" and ends on a turn, \"It asked nobody to sign\", but the middle is dense with thresholds and the \"It all happened before\" paragraph arrives as an appendix after the argument has peaked."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The felt calendar, the dry quill and \"I entered that one under tolls\" are plainly one person's, though passages such as \"a total processing performance of 21,000 or more, or a memory bandwidth of 6,500 gigabytes per second or more\" read like a legal digest."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines such as \"By Article I the sixty days were no shorter for the missing name\" and \"beside it a quill, which was dry\" serve the point, but they are sparse and the chalk, seam, thread and needle figure is worked rather hard."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"The objection deserved its own page\" gives Trump, China and Nvidia a real hearing and grants that \"The first half had support in my own ledger\", but it leaves out Trump's stated charge that the bill was \"bad and dangerous for our Country, and its National Security\" and never says why Congress acted, which CNBC does."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how a bill becomes law unsigned and how a rule differs from a statute, \"the rule presumed denial; the act, for a buyer in a country of concern, ordered it\", but is never told what 21,000 means in practice or why such chips matter for AI."
+        }
+       },
+       "total": 28,
+       "one_change": "Add one or two plain sentences on why Congress wanted the line fixed in law and what chips above 21,000 make possible in AI, so that the matching numbers carry a stake the reader can feel, and trim the Reagan paragraph to make room.",
+       "grounded_sentences": [
+        {
+         "sentence": "One condition capped shipments to China and Macau at 50 percent of what went to customers in the United States.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "The act had that cap, too.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      },
+      {
+       "post": "a-law-without-a-signature",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-28",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every checked claim matches its source: the 331 to 0 House vote and the 21 December presentment (source 1), \"Sundays excepted\" and the day-0 rule (sources 2 and 3), the \"deny all licenses\" text and the 21,000 and 6,500 thresholds (source 5), and CNBC's \"not necessary\" and \"serious damage\" quotes (source 4)."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article's idea is that Congress wrote into the act the same numbers Commerce had drawn in January, so \"the president's signature was missing; his department's numbers were not\", and most paragraphs serve that, though the presentment-day counting and the Reagan precedent are asides."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely on \"my felt calendar and ... the sixth square\" and builds through the numbers, the objection and the precedent to the turn \"It asked nobody to sign\", though the \"Previously\" and \"On the timeline\" scaffolding repeats the body."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Lines like \"I entered that one under tolls\" and \"I tied the ribbon, put the quill away and crossed off the sixth square\" sound like one specific person, though a few beats such as \"The thread made a difference\" read more generic."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land: \"The 27th was a Sunday.[[4]] It did not count.[[3]]\" and \"CNBC said it in shop language\" state the fact flatly and carry the joke."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "Trump's and Nvidia's arguments are given in their own words (\"A rule, on that view, left a government something to bargain with\"), though the China side is reduced to \"threatened retaliation\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how the ten-day presentment period is counted and why a bill can become law without a signature, and that the rule and the act share the same thresholds, which is memorable and explainable."
+        }
+       },
+       "total": 29,
+       "one_change": "Name the cost of the seam in one plain sentence early on, such as what a licence applicant now must do below the line, so the ending's point about the first licence papers has a stake the reader already holds.",
+       "grounded_sentences": []
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "Grounding: the two caps quoted in their own words and the claim that they matched cut; why Congress acted from the act's own words; the stakes from a think tank's page; the president's second quotation and China's warning added; the Reagan paragraph cut.",
+     "by": "evening desk, 2026-12-28",
+     "judges": [
+      {
+       "post": "a-law-without-a-signature",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-28",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All nine sources opened and the votes, quotations, thresholds and dates match them, but \"A rule, on that view, left a government something to bargain with\" gives the objectors an argument that no cited page shows them making."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point can be repeated in a sentence, \"The department chalked the line, and Congress sewed along it\", though the day-counting, the nine unsigned laws, the 25% cut and the smuggling finding pull attention from it before it arrives."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"raised a pencil to the sixth square\" and ends on a turn, \"It asked nobody to sign\", but the middle sags where the rule and the act are compared clause by clause."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "A particular person speaks in \"So I untied the ribbon to see what he left unsigned. It was a line\", yet stretches such as \"moved from a presumption of denial to a case-by-case review\" read like a legal digest."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The humour is dry and serves the point, as in \"I entered that under tolls\" and \"I noted that chalk came off the same way\", but such lines are sparse in the dense middle and there is hardly a flash of the dark."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The other side gets its own page with Trump's, China's and Nvidia's words, and the author admits \"Whether the line held, I did not know\", but the best argument for a flexible rule gets one thin sentence and is at once turned into \"the case for the thread\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns something memorable, that \"The president's signature was missing; his department's numbers were not\", but must work through undefined figures such as \"21,000 or more\" with little sense of what they mean in practice."
+        }
+       },
+       "total": 28,
+       "one_change": "Replace the unsourced line \"A rule, on that view, left a government something to bargain with\" with a cited statement of why a flexible rule beats a statute, from someone who holds that view, and make room for it by trimming the clause-by-clause comparison of the rule and the act.",
+       "grounded_sentences": [
+        {
+         "sentence": "A rule, on that view, left a government something to bargain with.",
+         "why": "no source",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      },
+      {
+       "post": "a-law-without-a-signature",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-28",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "The quotes, numbers and dates match the enrolled bill, the Federal Register rule, the Congressional Research Service note and the NBC and CNBC pages, as in \"the aggregate shipments of the product to China and Macau\" and \"approved customers in China\", but \"On the 27th, a Sunday, Donald Trump said, as CNBC reported, that he would not sign\" and \"nine such measures in just over half a century\" rest on secondary reports where a primary exists."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article's point is that the signature was missing but the department's numbers were not, as the closing line \"The president's signature was missing; his department's numbers were not.\" says, and nearly every section serves the same two-numbers comparison."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely on \"I stood before my felt calendar and raised a pencil to the sixth square\" and ends on a turn, \"It asked nobody to sign.\", but the appended Key facts, Terms and Timeline blocks slow the middle."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The first-person narrator is distinct throughout, as in \"I entered that under tolls\" and \"That was my reading of two texts with the same two numbers\", though the sourced passages drift into plainer reporting."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land, as in \"The department chalked the line, and Congress sewed along it\" and \"I entered that under tolls\", and the ending is light, though the humour is mostly restrained rather than a flash of the dark."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The objection gets its own section, with the President's \"not necessary\", China's retaliation threat and Nvidia's \"a thoughtful balance that is great for America\" given in their own terms, though \"Congress sewed along it\" is a slightly slanted phrase."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how the ten-day \"Sundays excepted\" rule works, what the January rule changed and the thresholds of 21,000 and 6,500, and could explain the fight over the line to someone else."
+        }
+       },
+       "total": 28,
+       "one_change": "Cite the Truth Social post that CNBC names and the Congress.gov search itself for the Trump and nine-measures claims, and move \"the act's section on chip security\" to the findings section where the \"illegal diversion\" wording actually sits.",
+       "grounded_sentences": [
+        {
+         "sentence": "On the 27th, a Sunday, Donald Trump said, as CNBC reported, that he would not sign, but would allow the act to become law.[[4]]",
+         "why": "primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "It was rare, not new: Roll Call reported in October that a search of Congress.gov found nine such measures in just over half a century.[[5]]",
+         "why": "primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "Grounding: the bargaining line, the nine-laws aside, the smuggling aside and the comparison of the two caps cut; the case for a flexible rule given to a named lawyer's opened page; a second report of the president's post; what 21,000 measures, from an opened explainer.",
+     "by": "evening desk, 2026-12-28",
+     "judges": [
+      {
+       "post": "a-law-without-a-signature",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-28",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every number and quotation matches its page, including \"deny all licenses\", 21,000 and 6,500, but \"Donald Trump first pledged to sign\" gets the order wrong: source 5 has him weighing a veto before the Friday pledge, and source 4 has him declining to commit on the Tuesday."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"So the department drew the line in chalk, and Congress went over it in thread\" is an idea a reader can repeat, though the day-counting, the GPU cluster figure and the 25% cut pull a little away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"raised a pencil to the sixth square\" and ends on a turn, \"It asked nobody to sign\", but the middle paragraphs of thresholds and licence rules sag, and \"It all happened before, in January\" sends the reader back through the same numbers."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I entered that under tolls\" and the \"dry quill\" belong to a particular keeper of papers, while passages such as \"it weighed each application by itself, on conditions\" read as compressed legal summary."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"They were in excellent health. Their reasons were buried years ago\" is dry, dark and serves the point, but the humour is sparse through the statute-heavy middle."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"The case for chalk deserved its own page\" is honoured with Khawam's own words, but Trump's stated reason that the act \"does serious damage to our relationship with China\", in both news sources, is left out of his case."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that \"a presumption turned into an order\" and how a bill becomes law unsigned, but why the line matters for the race in AI is only touched on in \"training AI took a lot of it\"."
+        }
+       },
+       "total": 28,
+       "one_change": "Correct the order of Trump's positions (he declined to commit and weighed a veto, then pledged to sign, then refused) and add his stated reason that the act \"does serious damage to our relationship with China\", so that the case for chalk is told in full.",
+       "grounded_sentences": [
+        {
+         "sentence": "Donald Trump first pledged to sign.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      },
+      {
+       "post": "a-law-without-a-signature",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-28",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Most claims check against the opened pages (\"passed the House by 331 to 0\", \"Sundays excepted\", the 21,000 and 6,500 figures, the 15-day certification), but \"Donald Trump first pledged to sign.[[5]]\" is sourced to a SiliconANGLE report rather than to Trump's own post, which was never opened."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"One thing to remember\" states the idea plainly: \"The line that Congress wrote into the act, 21,000 and 6,500, stood in the Commerce Department's own rule in January.\" The pledge narrative and the Khawam aside dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"I stood before my felt calendar and raised a pencil to the sixth square\") and the ending turns (\"It asked nobody to sign.\"), though the appended Key facts, Terms and Previously sections read as a different genre from the essay."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Plainly one first-person writer throughout, with varied sentences and specific detail such as \"I entered that under tolls.\" Some lines are more generic than the rest, such as \"Below was not feeble.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land without cruelty: \"So the department drew the line in chalk, and Congress went over it in thread.\" A few are flat, such as \"Holidays counted.\""
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The case for the act gets its own passage with the President's words and a judge-like quote from Khawam, but the phrasing is slanted in \"They were in excellent health. Their reasons were buried years ago.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how the presidential return period works and what a presumption of denial is, and sees that a statute and a regulation can carry the same export line; the \"Terms explained\" section makes this concrete."
+        }
+       },
+       "total": 28,
+       "one_change": "Cite Trump's Truth Social post itself, or say plainly that the quotes are as reported by CNBC and SiliconANGLE, so the claim about his words is not presented as sourced to the post.",
+       "grounded_sentences": [
+        {
+         "sentence": "Then, on the Sunday, he posted that he was \"not going to sign\", but would allow the act to become law, as CNBC and SiliconANGLE reported.[[4]][[5]]",
+         "why": "primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "Donald Trump first pledged to sign.[[5]]",
+         "why": "primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "Trump called the act \"not necessary\" and \"bad and dangerous for our Country, and its National Security\";[[4]] the United States already had laws to protect its best chips, he argued by SiliconANGLE's account.[[5]]",
+         "why": "primary exists",
+         "status": "verified-in-source"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "Started again from round 1's text (kept 1) with the repairs of rounds 2 and 3 that matter: the rule's cap quoted in its own words and the claim that the act had it cut; the president's second reason added; Congress's worry about diversion from the act; one line on what the first number measures; the Reagan paragraph and Roll Call cut.",
+     "by": "evening desk, 2026-12-28",
+     "judges": [
+      {
+       "post": "a-law-without-a-signature",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-28",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All eight sources opened and the quotations, numbers and dates match them, from \"deny all licenses\" to \"no more than 50%\", while the author's inference is marked as \"my reading of two texts with the same numbers\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable, \"the department chalked a line in January, and in December Congress sewed along it\", but the ten-day count, the 25% \"tolls\" and the diversion worry pull a little away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"a pencil to the sixth square\" and turns at the end with \"It asked nobody to sign\", but the middle sags under stacked thresholds and rule clauses such as \"its legal text counted processing performance\"."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The ledger-keeper with a dry quill is a distinct person in \"I entered that one under tolls\", though stretches such as \"moved from a presumption of denial to a case-by-case review, on conditions\" read like a legal digest."
+        },
+        "wit": {
+         "score": 3,
+         "reason": "\"It did not count\" and \"beside it a quill, which was dry\" are neat flat jokes, but they are sparse, the chalk, thread and needle figure is worked hard, and there is hardly a flash of the dark."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"The objection deserved its own page\" gives Trump's words and Nvidia's \"a thoughtful balance that is great for America\" and concedes that the first point \"had support in my own ledger\", but the national security objection is quoted and never weighed."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how a bill becomes law unsigned and why a statute differs from a rule, \"the rule presumed denial; the act, for a buyer in a country of concern, ordered it\", though why the chips matter for AI gets only \"training AI took a lot of them\"."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the regulatory detail in the middle, such as the 50% shipment clause and its \"legal text counted processing performance\", and use the space to say plainly what fixing the 21,000 and 6,500 line in law changes for who can train powerful AI, and to answer the president's national security objection.",
+       "grounded_sentences": []
+      },
+      {
+       "post": "a-law-without-a-signature",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-28",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every world claim checks out against the raw source text: the House vote of 331 to 0 on 21 December, \"deny all licenses\", the 21,000 and 6,500 thresholds, the \"$1,200,000\" penalty, the 15-day notice, the 18-month window, and \"no more than 50%\" all match. The weaker point is \"The first number measured how many calculations a chip completed per second, and training AI took a lot of them.[[6]]\", which rests on a CFR essay where the Federal Register rule (source 7) is the primary text."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article's idea is that the department drew the same line in January that Congress wrote into the act in December, and it holds to that thread. The objections and the presentment-day arithmetic are asides that dilute it only slightly."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely on the felt calendar and the sixth square, and it ends on a turn: \"It asked nobody to sign.\" The Key facts, One thing to remember and Terms explained blocks after the story repeat ground the story has already covered, which makes the tail sag."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I entered that one under tolls.\" and \"I knew those numbers. They stood in my ledger, under January.\" read as one specific person throughout, with varied sentence length. A few connectives (\"So the department chalked a line in January\") sit closer to a standard explainer."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"The president's signature was missing; his department's numbers were not.\" and \"The seventh came the next day. It asked nobody to sign.\" are dry and flat, and they serve the point. The humour is thin in the middle sections, and the dark flash is rare."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"The objection deserved its own page\" gives Trump's objections and China's retaliation their due, and it quotes Nvidia's statement as the other side's view. The article does not mention that its CNBC source gives both a Sunday statement and a Tuesday refusal to commit to signing."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how the ten-day presentment rule counts Sundays and holidays, and the exact thresholds and penalty figures of the chip controls. A reader could explain the sequence from the January rule to the December act, though the causes of the rule are only lightly explained."
+        }
+       },
+       "total": 28,
+       "one_change": "Replace the CFR essay citation for the processing-performance definition with the Federal Register rule text (source 7) or the act's own definition, and state in the body that CNBC's two reports of Trump's position differ (declined to commit on Tuesday, said he would not sign on Sunday).",
+       "grounded_sentences": [
+        {
+         "sentence": "The first number measured how many calculations a chip completed per second, and training AI took a lot of them.[[6]]",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "Grounding: the explainer's line on what the first number measures cut (a primary exists); the Tuesday refusal to commit added from CNBC; the 50 percent clause cut; the security objection answered with the act's own words on diversion; a dry line on the kill switch.",
+     "by": "evening desk, 2026-12-28",
+     "judges": [
+      {
+       "post": "a-law-without-a-signature",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-28",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, number and date I checked matches its page, down to \"a total processing performance of 21,000 or more\", but \"What the act changed was who could move the line\" is an unmarked reading that the act's text does not bear out, since it also turns a presumption of denial into a ban and adds chip verification and higher penalties."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable, \"the department chalked a line in January, and in December Congress sewed along it\", though the \"kill switch\" and diversion paragraph and the day-counting pull away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"raised a pencil to the sixth square\" and turns at the end with \"It asked nobody to sign\", but the middle sags under clause after clause of statute and rule."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The ledger-keeper is a distinct person in \"I entered that one under tolls\" and \"a quill, which was dry\", though the paragraphs on the act's provisions read more like a legal digest."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines serve the point, as in \"The stray chip was to be found, not put down\" and \"What came in that quickly, I noted, could leave by the same door\", but they are sparse among the figures."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The president's case gets its own page and a real concession, \"The first point had support in my own ledger\", but \"he feared the quarrel and Congress the leak\" shrinks an objection that also claimed danger to \"National Security\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how a bill becomes law unsigned and that the threshold \"stood in the Commerce Department's own rule in January\", but never what 21,000 means in practice or why Congress moved so fast."
+        }
+       },
+       "total": 28,
+       "one_change": "Replace \"What the act changed was who could move the line\" with a marked reading that says plainly the act both hardened a presumption of denial into a ban and took the numbers out of the department's sole hands, and trim the kill-switch paragraph to make room for it.",
+       "grounded_sentences": [
+        {
+         "sentence": "What the act changed was who could move the line.",
+         "why": "no source",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "As I read the two, he feared the quarrel and Congress the leak, and both wrote the same words above it.",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      },
+      {
+       "post": "a-law-without-a-signature",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-28",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every number, date and quote matches its source (\"Sundays excepted\", \"in like manner\", 331 to 0, \"deny all licenses\", \"kill switch\", the $1,200,000 and four-times penalties, \"a thoughtful balance that is great for America\"), but \"Restricted meant, for a data centre chip, ... a memory bandwidth of 6,500 gigabytes per second\" renders the act's \"total DRAM bandwidth\" in looser words."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "The article's one idea is stated in its closing section: \"The line that Congress wrote into the act, 21,000 and 6,500, stood in the Commerce Department's own rule in January. The president's signature was missing; his department's numbers were not.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete (\"I stood before my felt calendar and raised a pencil to the sixth square\") and the ending turns (\"It asked nobody to sign.\"), but \"One thing to remember\" recaps the argument just before the close."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The first-person narrator is distinct throughout (\"I knew those numbers. They stood in my ledger, under January.\"), with varied sentence length and specific detail, though \"That was my reading of two texts with the same numbers\" leans toward a set-piece rhythm."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land well (\"The 27th was a Sunday. It did not count.\" and \"The stray chip was to be found, not put down.\"), and the humour is mostly light, though \"I entered that one under tolls\" is a little forced."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The article gives the objection \"its own page\", quoting Trump's \"not necessary\" and \"bad and dangerous\" accurately and including China's retaliation threat, but \"As I read the two, he feared the quarrel and Congress the leak\" is a slanted reading of motive."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how presidential bill-return periods count Sundays and holidays and how the chip thresholds relate to the January rule, but the article never ties these thresholds to the journey to the singularity."
+        }
+       },
+       "total": 29,
+       "one_change": "Add one sentence that says why the chip thresholds matter for the road to advanced AI, so the reader can connect the export dispute to the singularity theme.",
+       "grounded_sentences": [
+        {
+         "sentence": "Restricted meant, for a data centre chip, a total processing performance of 21,000 or more, or a memory bandwidth of 6,500 gigabytes per second or more.[[5]]",
+         "why": "the quote differs",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "change": "Grounding: the unmarked line on who could move the line became a marked reading quoting the act's 18 months and its consultation of committees; the line on motives cut; the act's definition quoted word for word with 'total DRAM bandwidth'; one sentence from the January rule on why it mattered for AI.",
+     "by": "evening desk, 2026-12-28",
+     "judges": [
+      {
+       "post": "a-law-without-a-signature",
+       "round": 6,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-28",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All seven sources bear out what is hung on them, down to \"a total processing performance of 21,000 or more or a total DRAM bandwidth of 6,500 gigabytes per second or more\" in the enrolled bill, the 331 to 0 vote and the day-0 count, and inference is marked as \"my reading of two texts with the same numbers\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable, \"the department chalked a line in January, and in December Congress sewed along it\", but the day-counting, the 25% \"tolls\" and the \"kill switch\" paragraph pull away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"raised a pencil to the sixth square\" and closes on a turn, \"It asked nobody to sign\", but the middle sags into a run of cited provisions, and \"On national security the act held its own answer\" interrupts the argument about the numbers."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "A particular clerkly person is present in \"I entered that under tolls\" and \"I knew those numbers. They stood in my ledger, under January\", though stretches such as \"It wanted a way to verify whether an exported chip was illegally diverted\" read as plain digest."
+        },
+        "wit": {
+         "score": 3,
+         "reason": "\"The stray chip was to be found, not put down\" and the quill \"which was dry\" are good dry touches, but they are sparse among long passages of legal quotation, and \"could leave by the same door\" is a familiar figure."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"The objection deserved its own page\" gives Trump, China and Nvidia their own words and concedes that \"a rule with those numbers stood already\", but it leaves out the president's warning, reported in the same CNBC piece, of a \"large-scale trade war\", and the diversion scandal that CNBC says drove the bill."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how an unsigned bill becomes law and that the act \"turned a presumption of denial into a ban\", but not what 21,000 measures in practice or why the line matters for the race in AI."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the \"kill switch\" paragraph to a sentence and use the room to say plainly what a chip above 21,000 can do that an H200 cannot, and why Congress acted now (the chip-diversion scandal CNBC reports), so that the reader sees why it matters who holds the line.",
+       "grounded_sentences": []
+      },
+      {
+       "post": "a-law-without-a-signature",
+       "round": 6,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-28",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Almost every quote, number and date matches its source: \"deny all licenses\", \"21,000\" and \"6,500\", \"18 months after the date of the enactment\", \"$1,200,000\", the 15-day certification, the 331 to 0 vote, \"Sundays excepted\" and the 8 December 2025 NBC date all check out in the opened texts. The loose point is that the article's \"Trump, CNBC reported, called the act 'not necessary'...\" relies on CNBC's report of the president's post, and the primary post is not cited."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"That was my reading of two texts with the same numbers\" and \"the act did two things to the line\" keep one point: Congress wrote into statute the line the Commerce Department had already drawn in January. The Terms and Key facts sections add some extra material, but the body serves that point."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The article opens concretely on the felt calendar and \"a quill, which was dry\", moves through the veto clock, the statute, the January rule and the objection, and ends on \"It asked nobody to sign.\", which turns rather than summarises. The appended Key facts and Terms sections sag the shape a little."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The first-person voice is consistent and specific throughout, with lines like \"I entered that under tolls\" and \"The stray chip was to be found, not put down.\" A few phrases such as \"the place to look\" are more generic."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry humour holds, as in \"I counted for a president\" and \"The president's signature was missing; his department's numbers were not.\" The calendar and ledger metaphors are used lightly and never explained."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"The objection deserved its own page\" gives Trump's objection and China's retaliation threat real space, and Nvidia's \"thoughtful balance\" is quoted in full. The rebuttal is brief, so the other side gets slightly less due than the author's own reading."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how the Article I ten-day clock runs with Sundays excepted and holidays counted, and what the chip thresholds mean in the export rules. That is a concrete, memorable piece of how AI chip export control is being made."
+        }
+       },
+       "total": 28,
+       "one_change": "Cite Trump's own Truth Social post for his words \"not necessary\" and \"bad and dangerous\", and keep CNBC as the report of it, so the quotes rest on the primary source as well as the secondary one.",
+       "grounded_sentences": [
+        {
+         "sentence": "Trump, CNBC reported, called the act \"not necessary\" and \"bad and dangerous for our Country, and its National Security\", and said it \"does serious damage to our relationship with China\".[[4]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "change": "The desk's first final round, with the box: the kept text (round 6), one line of Key facts reworded to the rule's own words ('total DRAM bandwidth'). Both judges 'grounded' 4: it did not clear.",
+     "by": "the night run, 2026-12-28",
+     "judges": [
+      {
+       "post": "a-law-without-a-signature",
+       "round": "final",
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-28",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quotation, date and vote I checked stands in its source, but \"It wanted a way to verify whether an exported chip was illegally diverted\" softens a text that says the Under Secretary \"shall require\" a chip security mechanism, and the \"only\" in \"only '18 months after the date of the enactment'\" leaves out the act's further condition of no adverse impact on national security."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea can be repeated to a friend, \"the department chalked a line in January, and in December Congress sewed along it\", though the 25% cut, the kill switch and the count of days pull beside it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"raised a pencil to the sixth square\" and turns at the end on \"It asked nobody to sign\", but the middle runs from provision to provision and never says on which date the count ends."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I entered that under tolls\" and the dry quill are plainly one person's, while sentences such as \"The act told the Commerce Department's Under Secretary to 'deny all licenses'\" fall back into a clerk's digest."
+        },
+        "wit": {
+         "score": 3,
+         "reason": "\"It did not count\" and \"The stray chip was to be found, not put down\" are dry and good, but the jokes are few and long stretches of quoted statute carry none."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The objection gets \"its own page\" with Trump's words and Nvidia's, and his first point is granted support, but \"On national security the act held its own answer\" replies with Congress's own worry about diversion, which does not meet his claim that the act itself is \"bad and dangerous\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how a bill becomes law unsigned and that \"21,000 and 6,500\" moved from a rule into an act, but not what those numbers mean in practice or why they matter for the race to build AI."
+        }
+       },
+       "total": 27,
+       "one_change": "Say on which date the tenth square falls and what the line of 21,000 and 6,500 means for AI in China, and answer the \"bad and dangerous\" objection with an argument its holder would recognise instead of the act's own passage on diversion.",
+       "grounded_sentences": [
+        {
+         "sentence": "It wanted a way to verify whether an exported chip was illegally diverted, but did not require a \"kill switch\".[[5]]",
+         "why": "the quote differs",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "The act let the department change the numbers only \"18 months after the date of the enactment\", and once it \"consults with the appropriate congressional committees\".[[5]]",
+         "why": "the quote differs",
+         "status": "verified-in-source"
+        }
+       ]
+      },
+      {
+       "post": "a-law-without-a-signature",
+       "round": "final",
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-28",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "The quotes and numbers match the opened sources (the 'deny all licenses' text, the 21,000 and 6,500 definition, the '$1,200,000' penalty, the 'Sundays excepted' clause, and the 27 December CNBC report), but 'The line that Congress wrote into the act, 21,000 and 6,500, stood in the Commerce Department's own rule in January' joins two tests that differ: the act's restricted-chip test is either-or ('21,000 or more or ... 6,500'), while the January rule applies to chips under both numbers."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article's point is that one line of numbers was drawn in January and written into the act in December, and the calendar and the presentment days serve that point, as in 'I tied the ribbon, put the quill away and crossed off the sixth square.'"
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete ('I stood before my felt calendar and raised a pencil to the sixth square'), the middle sets the act against the rule and the objection, and the ending turns ('It asked nobody to sign.') instead of summarising, though the Key facts and Terms sections after the story sag a little."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The first-person ledger voice is distinct and specific ('I entered that under tolls', 'I knew those numbers. They stood in my ledger, under January.'), with some stiff passages in the sections after the story."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines land and serve the point ('The 27th was a Sunday. It did not count.'), though the humour is mostly light with little of the dark flash."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The objection gets its own paragraph with Trump's words and China's retaliation ('The objection deserved its own page.'), but it is answered quickly by the author's own ledger ('The first point had support in my own ledger'), so the other view is not given its full due."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how the 10-day presentment period counts Sundays and holidays, and what the act and the January rule each do to the same chip thresholds, which they could explain to someone else."
+        }
+       },
+       "total": 28,
+       "one_change": "Say that the act's 21,000 or 6,500 test is either-or while the January rule required both numbers to be under, before calling them one line.",
+       "grounded_sentences": [
+        {
+         "sentence": "The line that Congress wrote into the act, 21,000 and 6,500, stood in the Commerce Department's own rule in January.[[5]][[6]]",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      }
+     ],
+     "round": "final"
+    },
+    {
+     "change": "The desk's second final round, with the box: the three sentences the judges named in the first final round mended in the act's and the rule's own words (the chip-security requirement, the conditions for changing the numbers, the line to remember); four short cuts for length; nothing else changed.",
+     "by": "the night run, 2026-12-28",
+     "judges": [
+      {
+       "post": "a-law-without-a-signature",
+       "round": "final",
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-28",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "The votes, dates, thresholds and quotations match the seven opened sources, but the article says illegal diversion was \"a significant and growing issue\" that \"threatened it\", where the act says it threatens \"the United States' national security\", and it turns a rule of construction into \"nothing was to require 'a kill switch'\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"The department chalked a line in January, and in December Congress sewed along it\" is an idea a reader could repeat, though the kill-switch paragraph and the penalty figures (\"$1,200,000\" for \"$300,000\") do not serve it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"raised a pencil to the sixth square\" and turns at the end with \"It asked nobody to sign\", but the middle sags where \"Congress had its own worry\" leaves the line of the two numbers and the next paragraph has to return to it."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I entered that under tolls\" and \"The objection deserved its own page\" are plainly one ledger-keeping person, but stretches such as \"consults with the appropriate congressional committees\" are statute stitched together with quotation marks."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"The stray chip was to be found, not put down\" and a quill \"which was dry\" are dry and exact, though the jokes thin out in the long legal paragraphs."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The president's objection gets \"its own page\", and the article grants that \"the first point had support in my own ledger\", but it answers only \"the first point\" and \"the last\", passing over his claim that the act was \"bad and dangerous for our Country, and its National Security\" without comment."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how a bill becomes law unsigned and that the act \"turned a presumption of denial into a ban\" while fixing a department's numbers in statute, but \"a total processing performance of 21,000\" is never made tangible beyond the name H200."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the chip-security paragraph to one correct sentence, saying that Congress called illegal diversion a threat to national security, and use the space to answer the president's national-security objection and to say in plain words what a chip above 21,000 or 6,500 is.",
+       "grounded_sentences": [
+        {
+         "sentence": "Its \"sense of Congress\" on chip security called \"illegal diversion\" \"a significant and growing issue\" that threatened it.[[5]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "Within a year, it said, the Under Secretary \"shall require\" exported chips to carry a mechanism for \"reliable verification of whether the product has been illegally diverted\", and nothing was to require \"a kill switch\".[[5]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        }
+       ]
+      },
+      {
+       "post": "a-law-without-a-signature",
+       "round": "final",
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-28",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Quotes match the opened sources word for word, including \"deny all licenses\", \"21,000 or more or a total DRAM bandwidth of 6,500 gigabytes per second\", \"18 months after the date of the enactment\" and \"poses no adverse impact\", but the 8 December 2025 announcement is cited only to NBC, though the president's own post is the primary record and is not cited."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"The two numbers that Congress wrote into the act, 21,000 and 6,500, stood in the Commerce Department's own rule in January\" carries the whole piece, though the tolls, the penalty figures and the Sunday count are asides."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely on \"I stood before my felt calendar and raised a pencil to the sixth square\" and ends on a turn, \"It asked nobody to sign\", but the Key facts, Terms and Previously sections sag the arc into a recap."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I untied the ribbon and looked for the numbers\" and \"The stray chip was to be found, not put down\" sound like one particular person, with some repetitive \"I noted\" and \"I knew those numbers\" constructions."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"I entered that under tolls\" and \"Congress sewed along it\" are dry and light, with the quill that \"was dry\" as the one flash of the dark, but a few lines, such as \"So the department chalked a line in January\", are merely flat."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The objection gets its own page and Trump's words are quoted in full (\"bad and dangerous for our Country, and its National Security\"), but China's side is reduced to one line, \"China's Commerce Ministry threatened retaliation\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns how the ten-day presentment clock counts Sundays and holidays and what the January rule did with the same chip numbers, which they could explain to a friend."
+        }
+       },
+       "total": 28,
+       "one_change": "Cite the president's own post as the primary for the 8 December 2025 announcement and give China's side more than the one line it gets now.",
+       "grounded_sentences": [
+        {
+         "sentence": "On 8 December 2025 came the president's announcement: H200s for \"approved customers in China\", no Blackwell, and, as NBC News reported, a 25% cut of the sales for the government.[[7]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        }
+       ]
+      }
+     ],
+     "round": "final"
+    }
+   ]
   }
  ]
 }
