@@ -2584,5 +2584,105 @@
     }
    }
   ]
+ },
+ {
+  "date": "2026-12-28",
+  "author": "the-crab",
+  "intro": {
+   "en": "May I ask one question first: is this one to worry about, or to sweep? Five headlines of the Monday after Christmas, each from a different place on what we read. The headline is the source's own wording. The reason is something the linked page says.",
+   "de": "Darf ich zuerst eine Frage stellen: Ist das hier ein Fall zum Sorgen oder kann das weg? Fünf Schlagzeilen vom Montag nach Weihnachten, jede aus einer anderen Ecke dessen, was wir lesen. Die Überschrift ist der Wortlaut der Quelle. Die Begründung ist etwas, das auf der verlinkten Seite steht.",
+   "fr": "Puis-je d'abord poser une question : celui-ci, faut-il s'en inquiéter ou le balayer ? Cinq titres du lundi d'après Noël, chacun venu d'un coin différent de nos lectures. Le titre reprend les mots de la source. La raison est quelque chose que dit la page liée.",
+   "zh": "请容我先问一个问题：这一条是该担心，还是该扫掉？圣诞节后星期一的五条标题，分别来自我们阅读范围里的不同角落。标题用的是来源的原话。理由则是链接页面上说的某件事。"
+  },
+  "entries": [
+   {
+    "source": "The Verge",
+    "kind": "press",
+    "date": "2026-12-28",
+    "headline": "Trump refuses to sign tougher AI export control bill — but will let it become law",
+    "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+    "verdict": "sweep",
+    "tags": [
+     "law-and-policy",
+     "compute-and-money"
+    ],
+    "line": {
+     "en": "The page says the act bans the sale of Nvidia's most advanced Blackwell chips to China and makes companies verify where their AI chips are before they export them. A drawer with a lock, and a note of where each piece went, is tidying.",
+     "de": "Die Seite sagt, das Gesetz verbiete den Verkauf von Nvidias fortschrittlichsten Blackwell-Chips an China und verpflichte Unternehmen, vor dem Export zu prüfen, wo ihre KI-Chips sind. Eine Schublade mit Schloss und ein Zettel, wohin jedes Stück gegangen ist, das ist Aufräumen.",
+     "fr": "La page dit que la loi interdit la vente à la Chine des puces Blackwell les plus avancées de Nvidia et oblige les entreprises à vérifier où se trouvent leurs puces d'IA avant de les exporter. Un tiroir fermé à clé et une note indiquant où est partie chaque pièce, c'est du rangement.",
+     "zh": "页面说，该法案禁止向中国出售 Nvidia 最先进的 Blackwell 芯片，并要求公司在出口前核实自己的 AI 芯片身在何处。一个带锁的抽屉，外加一张记着每件东西去向的字条，这叫收拾。"
+    }
+   },
+   {
+    "source": "Don't Worry About the Vase",
+    "kind": "newsletter",
+    "date": "2026-12-28",
+    "headline": "Claude Opus 5.6 Is Capable But Troubled",
+    "url": "https://thezvi.substack.com/p/claude-opus-56-is-capable-but-troubled",
+    "verdict": "worry",
+    "tags": [
+     "frontier-models",
+     "safety"
+    ],
+    "line": {
+     "en": "The page says the model makes overly strict rules nobody asked for and that Anthropic recommends cleaning them out now and then, and it quotes an Anthropic researcher on the cause: \"We don't know yet.\" She can sweep the rules; nobody has found the cause to sweep.",
+     "de": "Die Seite sagt, das Modell stelle allzu strenge Regeln auf, um die niemand gebeten habe, und Anthropic empfehle, sie ab und zu auszumisten; zur Ursache zitiert sie einen Forscher von Anthropic: „We don't know yet.“ Die Regeln kann sie wegfegen; die Ursache zum Wegfegen hat noch niemand gefunden.",
+     "fr": "La page dit que le modèle fabrique des règles trop strictes que personne n'a demandées et qu'Anthropic recommande de faire le ménage de temps en temps, et elle cite un chercheur d'Anthropic sur la cause : « We don't know yet. » Les règles, elle peut les balayer ; la cause à balayer, personne ne l'a trouvée.",
+     "zh": "页面说，这个模型会制定没人要求过的过严规则，Anthropic 建议时不时清理一下；关于原因，页面引用了一位 Anthropic 研究员的话：“We don't know yet.” 规则她可以扫掉；要扫掉的原因还没人找到。"
+    }
+   },
+   {
+    "source": "LessWrong",
+    "kind": "blog",
+    "date": "2026-12-28",
+    "headline": "NLAs Rarely Catch Hidden Misbehavior",
+    "url": "https://www.lesswrong.com/posts/EtFzpkhHLGQKoNkTr/nlas-rarely-catch-hidden-misbehavior",
+    "verdict": "sweep",
+    "tags": [
+     "safety"
+    ],
+    "line": {
+     "en": "The page says that in every case its author knows of, a standard black-box transcript monitor would also have caught the misbehaviour. The old broom was already in the corner.",
+     "de": "Die Seite sagt, in jedem Fall, den der Autor kennt, hätte ein gewöhnlicher Black-Box-Monitor für Transkripte das Fehlverhalten ebenfalls erwischt. Der alte Besen stand schon in der Ecke.",
+     "fr": "La page dit que, dans tous les cas que connaît son auteur, un moniteur de transcriptions ordinaire en boîte noire aurait aussi repéré le mauvais comportement. Le vieux balai était déjà dans le coin.",
+     "zh": "页面说，在作者所知的每一个案例中，一个标准的黑盒对话记录监控器同样能发现那些不当行为。旧扫帚早就立在墙角了。"
+    }
+   },
+   {
+    "source": "Techmeme",
+    "kind": "aggregator",
+    "date": "2026-12-28",
+    "headline": "China's top legislature will review a draft AI law this week; the bill sets up tiered AI governance and liability for failing to meet safety obligations",
+    "url": "https://www.techmeme.com/261228/p9#a261228p9",
+    "verdict": "sweep",
+    "tags": [
+     "law-and-policy"
+    ],
+    "line": {
+     "en": "The page says the draft sets up tiered governance and liability for failing safety obligations; it is a draft under review, not yet a law. A rulebook still being sewn goes on the shelf for tidying.",
+     "de": "Die Seite sagt, der Entwurf sehe eine abgestufte Aufsicht und eine Haftung für verletzte Sicherheitspflichten vor; er ist ein Entwurf in der Prüfung, noch kein Gesetz. Ein Regelbuch, an dem noch genäht wird, kommt zum Aufräumen ins Regal.",
+     "fr": "La page dit que le projet met en place une gouvernance graduée et une responsabilité en cas de manquement aux obligations de sécurité ; c'est un projet à l'examen, pas encore une loi. Un règlement qu'on est encore en train de coudre va sur l'étagère, au rangement.",
+     "zh": "页面说，草案设立了分级治理制度和未履行安全义务的责任；它仍是审议中的草案，还不是法律。一本还在装订缝线的规则手册，先放到架子上等着归置。"
+    }
+   },
+   {
+    "source": "The Decoder",
+    "kind": "press",
+    "date": "2026-12-28",
+    "headline": "Users could be liable for what AI agents do, even when they have little control over them",
+    "url": "https://the-decoder.com/users-could-be-liable-for-what-ai-agents-do-even-when-they-have-little-control-over-them/",
+    "verdict": "worry",
+    "tags": [
+     "agents",
+     "law-and-policy"
+    ],
+    "line": {
+     "en": "The page says that under US law third parties could hold users liable for an agent's costly mistakes and bind them to its contracts, even if the AI provider controls much of what it does. No broom reaches a contract you never saw.",
+     "de": "Die Seite sagt, nach US-Recht könnten Dritte Nutzer für die teuren Fehler eines Agenten haftbar machen und sie an seine Verträge binden, auch wenn der KI-Anbieter vieles von dem steuert, was er tut. Kein Besen reicht an einen Vertrag, den man nie gesehen hat.",
+     "fr": "La page dit qu'en droit américain, des tiers pourraient tenir les utilisateurs responsables des erreurs coûteuses d'un agent et les lier par ses contrats, même si le fournisseur d'IA contrôle une grande partie de ce qu'il fait. Aucun balai n'atteint un contrat qu'on n'a jamais vu.",
+     "zh": "页面说，根据美国法律，第三方可以要求用户为代理造成的代价高昂的错误负责，并让用户受代理所订合同的约束，即使代理的许多行为由 AI 提供商控制。没有哪把扫帚够得着一份你从没见过的合同。"
+    }
+   }
+  ]
  }
 ]
