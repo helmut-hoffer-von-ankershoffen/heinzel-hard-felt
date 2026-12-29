@@ -2684,5 +2684,106 @@
     }
    }
   ]
+ },
+ {
+  "date": "2026-12-29",
+  "author": "the-crab",
+  "intro": {
+   "en": "May I ask one question first: is this one to worry about, or to sweep? Five headlines of the last Tuesday of the year, each from a different place on what we read. The headline is the source's own wording. The reason is something the linked page says.",
+   "de": "Darf ich zuerst eine Frage stellen: Ist das hier ein Fall zum Sorgen oder kann das weg? Fünf Schlagzeilen vom letzten Dienstag des Jahres, jede aus einer anderen Ecke dessen, was wir lesen. Die Überschrift ist der Wortlaut der Quelle. Die Begründung ist etwas, das auf der verlinkten Seite steht.",
+   "fr": "Puis-je d'abord poser une question : celui-ci, faut-il s'en inquiéter ou le balayer ? Cinq titres du dernier mardi de l'année, chacun venu d'un coin différent de nos lectures. Le titre reprend les mots de la source. La raison est quelque chose que dit la page liée.",
+   "zh": "请容我先问一个问题：这一条是该担心，还是该扫掉？今年最后一个星期二的五条标题，分别来自我们阅读范围里的不同角落。标题用的是来源的原话。理由则是链接页面上说的某件事。"
+  },
+  "entries": [
+   {
+    "source": "The Decoder",
+    "kind": "press",
+    "date": "2026-12-29",
+    "headline": "Hacker steals code from two of Google's Gemini AI models",
+    "url": "https://the-decoder.com/hacker-steals-code-from-two-of-googles-gemini-ai-models/",
+    "verdict": "worry",
+    "tags": [
+     "incidents",
+     "frontier-models"
+    ],
+    "line": {
+     "en": "The page says someone used an employee's credentials to walk into a Google test environment over Christmas and copied code of Gemini 4 Hydrogen and Carbon. She can sweep a floor behind a burglar; she cannot sweep back what he carried out.",
+     "de": "Die Seite sagt, jemand sei über Weihnachten mit den Zugangsdaten eines Mitarbeiters in eine Testumgebung von Google spaziert und habe Code von Gemini 4 Hydrogen und Carbon kopiert. Den Boden hinter einem Einbrecher kann sie fegen; was er hinausgetragen hat, fegt sie nicht zurück.",
+     "fr": "La page dit que quelqu'un a utilisé les identifiants d'un employé pour entrer à Noël dans un environnement de test de Google et a copié du code de Gemini 4 Hydrogen et Carbon. Elle peut balayer le sol derrière un cambrioleur ; elle ne peut pas balayer à rebours ce qu'il a emporté.",
+     "zh": "页面说，有人在圣诞期间用一名员工的凭据走进了 Google 的一个测试环境，复制了 Gemini 4 Hydrogen 和 Carbon 的代码。窃贼身后的地，她扫得了；窃贼搬走的东西，她扫不回来。"
+    }
+   },
+   {
+    "source": "AI Safety Newsletter (Center for AI Safety)",
+    "kind": "newsletter",
+    "date": "2026-12-29",
+    "headline": "AISN #89: How AI Changed in 2026",
+    "url": "https://newsletter.safe.ai/p/aisn-89-how-ai-changed-in-2026",
+    "verdict": "worry",
+    "tags": [
+     "self-improvement",
+     "safety"
+    ],
+    "line": {
+     "en": "The page argues that progress toward AI improving its own development makes 2027 pivotal for keeping humans in control. A year that has to be held, not tidied, is no job for a broom.",
+     "de": "Die Seite argumentiert, der Fortschritt hin zu einer KI, die ihre eigene Entwicklung verbessert, mache 2027 entscheidend dafür, dass Menschen die Kontrolle behalten. Ein Jahr, das man festhalten muss statt aufzuräumen, ist keine Arbeit für einen Besen.",
+     "fr": "La page soutient que les progrès vers une IA qui améliore son propre développement font de 2027 une année décisive pour que les humains gardent le contrôle. Une année qu'il faut tenir, et non ranger, n'est pas un travail pour un balai.",
+     "zh": "页面认为，AI 正朝着改进自身研发的方向前进，这让 2027 年成为人类能否保持控制的关键一年。一个需要牢牢抓住、而不是收拾干净的年份，不是扫帚干得了的活。"
+    }
+   },
+   {
+    "source": "The Cognitive Revolution",
+    "kind": "podcast",
+    "date": "2026-12-29",
+    "headline": "Don't Trust, Verify: The Tech Needed for a US-China Pacing Treaty w/ Lucid Computing's Kristian Rönn",
+    "url": "https://www.cognitiverevolution.ai/don-t-trust-verify-the-tech-needed-for-a-us-china-pacing-treaty-w-lucid-computing-s-kristian-ronn/",
+    "verdict": "sweep",
+    "tags": [
+     "law-and-policy",
+     "compute-and-money"
+    ],
+    "line": {
+     "en": "The page describes checks on where chips are, proofs of which model runs, and logs that show tampering, to verify a pacing agreement between the US and China, and says the tools must mature first. A drawer with a lock and a ledger is tidying, even before the carpenter has finished it.",
+     "de": "Die Seite beschreibt Prüfungen, wo Chips stehen, Nachweise, welches Modell läuft, und Protokolle, die Manipulation zeigen, um ein Tempoabkommen zwischen den USA und China zu überprüfen, und sagt, die Werkzeuge müssten erst reifen. Eine Schublade mit Schloss und Kassenbuch ist Aufräumen, auch bevor der Schreiner sie fertig hat.",
+     "fr": "La page décrit des contrôles de l'emplacement des puces, des preuves du modèle qui tourne et des journaux qui montrent toute manipulation, pour vérifier un accord de rythme entre les États-Unis et la Chine, et dit que ces outils doivent d'abord mûrir. Un tiroir avec une serrure et un registre, c'est du rangement, même avant que le menuisier l'ait fini.",
+     "zh": "页面介绍了核查芯片所在位置、证明正在运行哪个模型、以及能显示篡改的日志，用来核实美中之间的节奏协议，并说这些工具还得先成熟。一个带锁、带账本的抽屉就是收拾，哪怕木匠还没把它做完。"
+    }
+   },
+   {
+    "source": "LessWrong",
+    "kind": "blog",
+    "date": "2026-12-29",
+    "headline": "Against safety case based pacing",
+    "url": "https://www.lesswrong.com/posts/5fsK2ZgdYiFucWEco/against-safety-case-based-pacing",
+    "verdict": "sweep",
+    "tags": [
+     "law-and-policy",
+     "safety"
+    ],
+    "line": {
+     "en": "The page argues that a safety case before every training run is hard to enforce, and puts compute caps or deployment lags first. Someone swapping a feather duster for a broom is tidying, even if the floor is not clean yet.",
+     "de": "Die Seite argumentiert, ein Sicherheitsnachweis vor jedem Trainingslauf sei schwer durchzusetzen, und stellt Rechenobergrenzen oder Verzögerungen beim Einsatz an die erste Stelle. Wer einen Staubwedel gegen einen Besen tauscht, räumt auf, auch wenn der Boden noch nicht sauber ist.",
+     "fr": "La page soutient qu'un dossier de sûreté avant chaque entraînement est difficile à faire respecter, et place d'abord des plafonds de calcul ou des délais de déploiement. Qui échange un plumeau contre un balai fait du rangement, même si le sol n'est pas encore propre.",
+     "zh": "页面认为，每次训练前都要一份安全论证很难执行，因此把算力上限或部署延迟放在首位。把鸡毛掸子换成扫帚的人是在收拾，哪怕地还没扫干净。"
+    }
+   },
+   {
+    "source": "TechCrunch: AI",
+    "kind": "press",
+    "date": "2026-12-29",
+    "headline": "AI will get cheaper to use, and pricier to build, in 2027",
+    "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
+    "verdict": "sweep",
+    "tags": [
+     "compute-and-money"
+    ],
+    "line": {
+     "en": "The page expects open-weight models and efficiency to make AI cheaper to use while chips, power and tighter lending make it dearer to build. A bill split into two columns is still only a bill.",
+     "de": "Die Seite erwartet, dass offene Modelle und Effizienz KI billiger in der Nutzung machen, während Chips, Strom und strengere Kreditvergabe den Bau verteuern. Eine Rechnung in zwei Spalten ist immer noch nur eine Rechnung.",
+     "fr": "La page s'attend à ce que les modèles à poids ouverts et l'efficacité rendent l'IA moins chère à utiliser, tandis que les puces, l'énergie et un crédit plus serré la rendent plus chère à construire. Une facture en deux colonnes reste une facture.",
+     "zh": "页面预计，开放权重模型和效率会让 AI 用起来更便宜，而芯片、电力和收紧的放贷会让它造起来更贵。分成两栏的账单，终究只是一张账单。"
+    }
+   }
+  ]
  }
 ]

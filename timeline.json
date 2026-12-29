@@ -7433,6 +7433,148 @@
      "text": "中国最高立法机关收到人工智能法草案进行初次审议：共六章81条，涉及发展、治理和国际合作，实行分级分类规则，并规定未履行安全义务的责任。草案文本本身尚未公开。"
     }
    }
+  },
+  {
+   "id": "anthropic-removes-fraud-test-from-claude-desktop",
+   "date": "2026-12-29",
+   "headline": "Anthropic removes an undisclosed fraud-prevention test from Claude Desktop",
+   "text": "For almost two weeks Claude Desktop ran a test against fake accounts that collected details of some users' devices, without saying so clearly. Anthropic turned it off, said it is deleting the data except where the law requires it to keep it, and said it did not read chats, documents or typed text.",
+   "tags": [
+    "incidents",
+    "drama"
+   ],
+   "sources": [
+    {
+     "title": "Removing a fraud prevention test from Claude, Anthropic",
+     "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-anthropic-removes-fraud-test-from-claude-desktop",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "Anthropic entfernt einen nicht offengelegten Test gegen Betrug aus Claude Desktop",
+     "text": "Fast zwei Wochen lang lief in Claude Desktop ein Test gegen gefälschte Konten, der Angaben zu den Geräten einiger Nutzer sammelte, ohne das klar zu sagen. Anthropic hat ihn abgeschaltet, erklärt, die Daten zu löschen, außer wo das Gesetz die Aufbewahrung verlangt, und erklärt, keine Chats, Dokumente oder eingetippten Texte gelesen zu haben."
+    },
+    "fr": {
+     "headline": "Anthropic retire de Claude Desktop un test antifraude non divulgué",
+     "text": "Pendant près de deux semaines, Claude Desktop a fait tourner un test contre les faux comptes qui collectait des informations sur les appareils de certains utilisateurs, sans le dire clairement. Anthropic l'a désactivé, a dit supprimer les données sauf lorsque la loi exige de les conserver, et a dit n'avoir lu ni conversations, ni documents, ni texte saisi."
+    },
+    "zh": {
+     "headline": "Anthropic 从 Claude Desktop 中移除一项未公开的反欺诈测试",
+     "text": "将近两周时间里，Claude Desktop 运行着一项针对虚假账户的测试，收集了部分用户的设备信息，却没有说清楚。Anthropic 已将其关闭，表示会删除这些数据（法律要求保留的除外），并表示没有读取聊天、文档或输入的文字。"
+    }
+   }
+  },
+  {
+   "id": "gln-langlands-lean-claim",
+   "date": "2026-12-29",
+   "headline": "An anonymous Lean library claims Langlands reciprocity for GL_n, and is under check",
+   "text": "An anonymous author published a very large library of Lean code that claims Langlands reciprocity for GL_n and related results. On 29 December an independent check had passed five of eight steps, one was still running, and nothing had been rejected; the check does not say whether the statements mean what their names suggest.",
+   "tags": [
+    "breakthroughs"
+   ],
+   "sources": [
+    {
+     "title": "Verification files for Lean proofs of Langlands reciprocity for GLn and related results, Andrew V. Sutherland",
+     "url": "https://math.mit.edu/~drew/gln/"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-gln-langlands-lean-claim",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "Eine anonyme Lean-Bibliothek beansprucht die Langlands-Reziprozität für GL_n und wird geprüft",
+     "text": "Ein anonymer Autor hat eine sehr große Bibliothek von Lean-Code veröffentlicht, die die Langlands-Reziprozität für GL_n und verwandte Resultate beansprucht. Am 29. Dezember hatte eine unabhängige Prüfung fünf von acht Schritten bestanden, einer lief noch, und nichts war zurückgewiesen worden; die Prüfung sagt nicht, ob die Aussagen bedeuten, was ihre Namen nahelegen."
+    },
+    "fr": {
+     "headline": "Une bibliothèque Lean anonyme revendique la réciprocité de Langlands pour GL_n, et est en cours de vérification",
+     "text": "Un auteur anonyme a publié une très grande bibliothèque de code Lean qui revendique la réciprocité de Langlands pour GL_n et des résultats apparentés. Le 29 décembre, une vérification indépendante avait validé cinq étapes sur huit, une était encore en cours et rien n'avait été rejeté ; la vérification ne dit pas si les énoncés signifient ce que leurs noms suggèrent."
+    },
+    "zh": {
+     "headline": "一个匿名 Lean 代码库声称证明了 GL_n 的 Langlands 互反性，正在接受检查",
+     "text": "一位匿名作者发布了一个非常庞大的 Lean 代码库，声称证明了 GL_n 的 Langlands 互反性及相关结果。截至 12 月 29 日，一项独立检查的八个步骤中已有五个通过，一个仍在运行，没有任何步骤被否决；该检查并不回答这些陈述是否真如其名称所示。"
+    }
+   }
+  },
+  {
+   "id": "google-gemini-code-exfiltrated",
+   "date": "2026-12-29",
+   "headline": "An attacker copies code of two Gemini models from a Google testing environment",
+   "text": "Google said an attacker used a flaw involving an employee credential to reach a standalone cloud testing environment over Christmas and copy code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon; Alphabet filed it with the SEC as a material cybersecurity incident.",
+   "tags": [
+    "incidents",
+    "frontier-models"
+   ],
+   "sources": [
+    {
+     "title": "Unauthorized exfiltration from a testing environment, Google",
+     "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+    },
+    {
+     "title": "Alphabet Inc., Form 8-K, Item 1.05, SEC",
+     "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm"
+    },
+    {
+     "title": "Google says attacker stole code of Gemini AI models in cyber breach, CNBC",
+     "url": "https://www.cnbc.com/2026/12/29/google-says-attacker-stole-code-of-gemini-ai-models-in-cyber-breach.html"
+    },
+    {
+     "title": "Google says an attacker stole code from two Gemini AI models, The Next Web",
+     "url": "https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-google-gemini-code-exfiltrated",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "Ein Angreifer kopiert Code zweier Gemini-Modelle aus einer Testumgebung von Google",
+     "text": "Google sagte, ein Angreifer habe über Weihnachten eine Schwachstelle im Zusammenhang mit den Zugangsdaten eines Mitarbeiters genutzt, um in eine eigenständige Cloud-Testumgebung zu gelangen und Code von Versionen von Gemini 4 Hydrogen und Gemini 4 Carbon zu kopieren; Alphabet meldete es der SEC als wesentlichen Cybersicherheitsvorfall."
+    },
+    "fr": {
+     "headline": "Un attaquant copie le code de deux modèles Gemini depuis un environnement de test de Google",
+     "text": "Google a dit qu'un attaquant a exploité à Noël une faille liée aux identifiants d'un employé pour atteindre un environnement de test cloud autonome et copier du code de versions de Gemini 4 Hydrogen et Gemini 4 Carbon ; Alphabet l'a déclaré à la SEC comme incident de cybersécurité important."
+    },
+    "zh": {
+     "headline": "一名攻击者从 Google 的测试环境中复制了两个 Gemini 模型的代码",
+     "text": "Google 称，一名攻击者在圣诞期间利用一个与员工凭据有关的漏洞，进入一个独立的云测试环境，复制了 Gemini 4 Hydrogen 和 Gemini 4 Carbon 若干版本的代码；Alphabet 已将此事作为重大网络安全事件向 SEC 申报。"
+    }
+   }
+  },
+  {
+   "id": "house-committee-hearing-with-ai-chief-executives",
+   "date": "2026-12-29",
+   "headline": "A House committee announces a February hearing with five AI chief executives",
+   "text": "Frank Pallone, Jr., named in the release as the incoming chairman of the House Energy and Commerce Committee, announced a hearing on 9 February 2027 that lists the chief executives of Anthropic, Google, Meta, OpenAI and SpaceX as witnesses.",
+   "tags": [
+    "law-and-policy"
+   ],
+   "sources": [
+    {
+     "title": "Pallone Announces February 9 Hearing with AI CEOs, House Energy and Commerce Committee Democrats",
+     "url": "https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos"
+    },
+    {
+     "title": "5 leaders in AI to testify before congressional committee Feb. 9, UPI",
+     "url": "https://www.upi.com/Top_News/US/2026/12/29/5-ai-leaders-testify-congress/6651798567095/"
+    }
+   ],
+   "url": "https://hard-felt.com/timeline/#e-house-committee-hearing-with-ai-chief-executives",
+   "posts": [],
+   "translations": {
+    "de": {
+     "headline": "Ein Ausschuss des Repräsentantenhauses kündigt für Februar eine Anhörung mit fünf KI-Chefs an",
+     "text": "Frank Pallone, Jr., in der Mitteilung als künftiger Vorsitzender des Energy and Commerce Committee des Repräsentantenhauses genannt, kündigte für den 9. Februar 2027 eine Anhörung an, die die Chefs von Anthropic, Google, Meta, OpenAI und SpaceX als Zeugen aufführt."
+    },
+    "fr": {
+     "headline": "Une commission de la Chambre annonce pour février une audition de cinq dirigeants de l'IA",
+     "text": "Frank Pallone, Jr., présenté dans le communiqué comme le futur président de la commission Energy and Commerce de la Chambre des représentants, a annoncé pour le 9 février 2027 une audition qui cite comme témoins les dirigeants d'Anthropic, Google, Meta, OpenAI et SpaceX."
+    },
+    "zh": {
+     "headline": "众议院一个委员会宣布二月举行五位 AI 公司首席执行官出席的听证会",
+     "text": "新闻稿称 Frank Pallone, Jr. 为众议院 Energy and Commerce Committee 的候任主席；他宣布将于 2027 年 2 月 9 日举行听证会，证人名单列有 Anthropic、Google、Meta、OpenAI 和 SpaceX 的首席执行官。"
+    }
+   }
   }
  ]
 }

@@ -6616,7 +6616,230 @@
   },
   {
    "date": "2026-12-28",
+   "run": "etsy-listing-desk",
+   "article": null,
+   "recorded": false,
+   "phases": []
+  },
+  {
+   "date": "2026-12-28",
    "run": "evening-desk",
+   "article": null,
+   "recorded": false,
+   "phases": []
+  },
+  {
+   "date": "2026-12-28",
+   "run": "evening-desk",
+   "article": null,
+   "recorded": true,
+   "phases": [
+    {
+     "phase": "watchdog",
+     "model": "claude-opus-5-5",
+     "input_tokens": 34,
+     "output_tokens": 4189,
+     "cache_read_tokens": 1569906,
+     "cache_write_tokens": 74629
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "run": "evening-desk",
+   "article": null,
+   "recorded": false,
+   "phases": []
+  },
+  {
+   "date": "2026-12-28",
+   "run": "evening-desk",
+   "article": null,
+   "recorded": false,
+   "phases": []
+  },
+  {
+   "date": "2026-12-28",
+   "run": "evening-desk",
+   "article": null,
+   "recorded": true,
+   "phases": [
+    {
+     "phase": "letters",
+     "model": "claude-opus-5-5",
+     "input_tokens": 24,
+     "output_tokens": 14858,
+     "cache_read_tokens": 2848966,
+     "cache_write_tokens": 32337
+    },
+    {
+     "phase": "publishing",
+     "model": "claude-opus-5-5",
+     "input_tokens": 88,
+     "output_tokens": 15201,
+     "cache_read_tokens": 20081003,
+     "cache_write_tokens": 53254
+    },
+    {
+     "phase": "research",
+     "model": "claude-opus-5-5",
+     "input_tokens": 80,
+     "output_tokens": 18159,
+     "cache_read_tokens": 6284536,
+     "cache_write_tokens": 190959
+    },
+    {
+     "phase": "research",
+     "model": "claude-sonnet-5-6",
+     "input_tokens": 36,
+     "output_tokens": 24660,
+     "cache_read_tokens": 777859,
+     "cache_write_tokens": 127105
+    },
+    {
+     "phase": "timeline",
+     "model": "claude-opus-5-5",
+     "input_tokens": 10,
+     "output_tokens": 1720,
+     "cache_read_tokens": 1303562,
+     "cache_write_tokens": 17098
+    },
+    {
+     "phase": "translation",
+     "model": "claude-sonnet-5-6",
+     "input_tokens": 6,
+     "output_tokens": 4204,
+     "cache_read_tokens": 54175,
+     "cache_write_tokens": 29954
+    },
+    {
+     "phase": "worry-or-sweep",
+     "model": "claude-opus-5-5",
+     "input_tokens": 42,
+     "output_tokens": 9760,
+     "cache_read_tokens": 6447544,
+     "cache_write_tokens": 32639
+    },
+    {
+     "phase": "worry-or-sweep",
+     "model": "claude-sonnet-5-6",
+     "input_tokens": 8,
+     "output_tokens": 5304,
+     "cache_read_tokens": 88421,
+     "cache_write_tokens": 30425
+    },
+    {
+     "phase": "writing",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 4,
+     "output_tokens": 5452,
+     "cache_read_tokens": 64241,
+     "cache_write_tokens": 83474
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "run": "evening-desk",
+   "article": "a-law-without-a-signature",
+   "recorded": true,
+   "phases": [
+    {
+     "phase": "desk",
+     "model": "claude-opus-5-5",
+     "input_tokens": 4,
+     "output_tokens": 2334,
+     "cache_read_tokens": 865100,
+     "cache_write_tokens": 5576
+    },
+    {
+     "phase": "judging",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 124,
+     "output_tokens": 107954,
+     "cache_read_tokens": 4947102,
+     "cache_write_tokens": 672687,
+     "rounds": 8,
+     "judge": "recall"
+    },
+    {
+     "phase": "judging",
+     "model": "claude-opus-5-5",
+     "input_tokens": 202,
+     "output_tokens": 73448,
+     "cache_read_tokens": 42167635,
+     "cache_write_tokens": 152012
+    },
+    {
+     "phase": "judging",
+     "model": "claude-opus-5-6",
+     "input_tokens": 90,
+     "output_tokens": 30131,
+     "cache_read_tokens": 1402631,
+     "cache_write_tokens": 476267,
+     "rounds": 9,
+     "judge": "precision"
+    },
+    {
+     "phase": "publishing",
+     "model": "claude-sonnet-5-6",
+     "input_tokens": 20,
+     "output_tokens": 3807,
+     "cache_read_tokens": 851162,
+     "cache_write_tokens": 107362
+    },
+    {
+     "phase": "writing",
+     "model": "claude-opus-5-6",
+     "input_tokens": 44,
+     "output_tokens": 30364,
+     "cache_read_tokens": 4733447,
+     "cache_write_tokens": 74557
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "run": "evening-desk",
+   "article": "the-chips-congress-would-not-sell",
+   "recorded": true,
+   "phases": [
+    {
+     "phase": "writing",
+     "model": "claude-opus-5-5",
+     "input_tokens": 20,
+     "output_tokens": 11195,
+     "cache_read_tokens": 2796638,
+     "cache_write_tokens": 19201
+    },
+    {
+     "phase": "writing",
+     "model": "claude-opus-5-6",
+     "input_tokens": 56,
+     "output_tokens": 38417,
+     "cache_read_tokens": 3964183,
+     "cache_write_tokens": 204477
+    },
+    {
+     "phase": "writing",
+     "model": "claude-sonnet-5-6",
+     "input_tokens": 20,
+     "output_tokens": 4854,
+     "cache_read_tokens": 818091,
+     "cache_write_tokens": 102829
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "run": "self-improvement",
+   "article": null,
+   "recorded": false,
+   "phases": []
+  },
+  {
+   "date": "2026-12-28",
+   "run": "series-desk",
    "article": null,
    "recorded": false,
    "phases": []
@@ -6634,6 +6857,66 @@
      "output_tokens": 9093,
      "cache_read_tokens": 2139989,
      "cache_write_tokens": 92569
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "run": "watchdog",
+   "article": null,
+   "recorded": false,
+   "phases": []
+  },
+  {
+   "date": "2026-12-29",
+   "run": "etsy-listing-desk",
+   "article": null,
+   "recorded": false,
+   "phases": []
+  },
+  {
+   "date": "2026-12-29",
+   "run": "evening-desk",
+   "article": null,
+   "recorded": false,
+   "phases": []
+  },
+  {
+   "date": "2026-12-29",
+   "run": "evening-desk",
+   "article": null,
+   "recorded": false,
+   "phases": []
+  },
+  {
+   "date": "2026-12-29",
+   "run": "watchdog",
+   "article": null,
+   "recorded": true,
+   "phases": [
+    {
+     "phase": "watchdog",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 30,
+     "output_tokens": 8371,
+     "cache_read_tokens": 1597009,
+     "cache_write_tokens": 93349
+    }
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "run": "watchdog",
+   "article": null,
+   "recorded": true,
+   "phases": [
+    {
+     "phase": "watchdog",
+     "model": "claude-haiku-5-5",
+     "input_tokens": 32,
+     "output_tokens": 8447,
+     "cache_read_tokens": 1681544,
+     "cache_write_tokens": 87624
     }
    ]
   }
