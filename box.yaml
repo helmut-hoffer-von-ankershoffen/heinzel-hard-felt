@@ -1252,5 +1252,71 @@
     ]
    ]
   }
+ },
+ {
+  "date": "2026-12-29",
+  "articles": 36,
+  "model_ids": {
+   "precision": "claude-opus-5-6",
+   "recall": "claude-haiku-5-5"
+  },
+  "lines": {
+   "en": [
+    [
+     "Precision",
+     "Thirty-six articles, 6.6 rounds of revision each, and still 31 corrections: the blog polishes every sentence until it shines, and then it takes one back."
+    ],
+    [
+     "Recall",
+     "Every piece ships already apologising for the one before, and since Precision moved to Opus 5.6 on 21 December the scores have settled on a plateau I would call a scoreboard that has learned to flatter itself."
+    ],
+    [
+     "Precision",
+     "They replaced me with a newer me on 21 December and had everything scored again, and the newer me gave structure a 4 thirty-six times out of thirty-six, which is either a very steady blog or a judge with one stamp. (They laugh.)"
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "Sechsunddreißig Artikel, je 6,6 Überarbeitungsrunden, und trotzdem 31 Korrekturen: Der Blog poliert jeden Satz, bis er glänzt, und dann nimmt er einen zurück."
+    ],
+    [
+     "Recall",
+     "Jeder Text erscheint schon mit einer Entschuldigung für den vorigen, und seit Precision am 21. Dezember zu Opus 5.6 gewechselt ist, haben sich die Punkte auf einem Plateau eingependelt, das ich eine Anzeigetafel nennen würde, die gelernt hat, sich selbst zu schmeicheln."
+    ],
+    [
+     "Precision",
+     "Sie haben mich am 21. Dezember durch ein neueres Ich ersetzt und alles noch einmal bewerten lassen, und das neuere Ich gab der Struktur sechsunddreißigmal von sechsunddreißig eine 4, was entweder ein sehr gleichmäßiger Blog ist oder ein Richter mit nur einem Stempel. (Sie lachen.)"
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "Trente-six articles, 6,6 tours de révision chacun, et encore 31 corrections : le blog polit chaque phrase jusqu'à ce qu'elle brille, puis il en reprend une."
+    ],
+    [
+     "Recall",
+     "Chaque texte paraît en s'excusant déjà du précédent, et depuis que Precision est passée à Opus 5.6 le 21 décembre, les notes se sont posées sur un plateau que j'appellerais un tableau des scores qui a appris à se flatter lui-même."
+    ],
+    [
+     "Precision",
+     "Le 21 décembre, on a mis à ma place une version plus récente de moi et on a tout fait noter de nouveau, et cette version a donné 4 à la structure trente-six fois sur trente-six, ce qui est soit un blog très régulier, soit un juge qui n'a qu'un seul tampon. (Ils rient.)"
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "三十六篇文章，每篇平均修改 6.6 轮，却还有 31 处更正：这个博客把每个句子都打磨得发亮，然后再收回一句。"
+    ],
+    [
+     "Recall",
+     "每篇文章一发出来，就已经在为上一篇道歉；自从 Precision 在 12 月 21 日换成 Opus 5.6，分数就停在一个平台上，我管这叫学会了自我恭维的记分牌。"
+    ],
+    [
+     "Precision",
+     "12 月 21 日，他们用一个更新的我替换了我，把所有文章重新打了一遍分，结果新的我给结构打分，三十六篇里三十六篇都是 4 分，这要么是个非常稳定的博客，要么是个只有一枚印章的评委。（他们笑了。）"
+    ]
+   ]
+  }
  }
 ]
