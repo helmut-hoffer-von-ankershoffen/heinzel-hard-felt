@@ -39835,6 +39835,896 @@
      }
     ]
    }
+  },
+  {
+   "post": "copies-of-code",
+   "kept_round": 2,
+   "note": "Six loop rounds, combined (Precision/Recall): 60 (30/30), 64 (31/33), 62 (30/32), 62 (30/32), 64 (32/32), 63 (31/32). Round 1: Recall 'grounded' 4 for two SEC-guide quotations its fetch cut short (both verified in source once the SEC pages' text was saved). Round 2 cleared threshold version 3 with 'grounded' 5 from both and the highest combined total, kept. Rounds 3 and 4 added a test of the word 'code' and a line on Google's encryption guard and drew new complaints; round 5 started again from round 2's text with every later repair carried (64, Recall's 'grounded' 4 only for sec.gov refusing its fetch, all four complaints verified in source); round 6 (63) a small revision. Three rounds without improving on 64: the loop stopped; round 2 kept, its text carried forward with the later repairs (the text of round 6). Writer: Claude Opus 5.6 (claude-opus-5-6). Desk: no sentence changed; the final round 31/32, both 'grounded' 5, clears.",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "The first draft.",
+     "by": "evening desk, 2026-12-29",
+     "judges": [
+      {
+       "post": "copies-of-code",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-29",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All six sources opened, and the quotations, dates and names match them, down to the checked absence \"It is in neither\"; the views are marked, as in \"A person did not go wrong there, on my reading; a lock did.\""
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The repeatable point is clear, \"Of weights they write nothing\", but the passage on the credential (\"I hear \"vulnerability\", which is the noun\") opens a second point about blame and locks that competes with it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Walking the footprints backwards from \"The last one is a signature\" is a concrete and fitting arc, and the empty pencil line is a good ending, but the backward order sags after the weights gap, when \"Further back, the way in\" follows the climax and the argument then has to return with \"But the weights are not how the lock failed.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The workshop engineer is distinct in \"On my own test bench I keep the most copies and the worst lock\", though stretches such as \"Google also says it has seen \"a number of attempts to access, distill, or exfiltrate code\"\" are a chain of quotations in which the character goes quiet."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and useful in \"Important, then, and normal. I have had fuses like that\" and \"I would not publish the flaw in my lock before I had fixed it. Twice.\", while \"It is also what I say about the mice\" is slighter and the middle paragraphs on weights carry few laughs."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It refuses both easy conclusions, \"It is no yes: no page I opened says that weights were taken. Nor is it a no\", gives Google's reticence a real defence in \"The case for saying so little is a good one\", and discloses that a model of the competitor Anthropic wrote it."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the difference between code that \"describes how the model is built\" and weights with which \"someone could run a copy of the model\", and how to read a disclosure for what it omits, but why stolen weights would matter for the wider journey rests on one quoted line, \"access to model weights allows removal of most safeguards\"."
+        }
+       },
+       "total": 30,
+       "one_change": "Move the credential and lock paragraph before the weights passage, cut to two sentences, so that the missing word \"weights\" is the last footprint and the climax, and use the space saved to say in the character's own plain words what somebody could do with weights that they cannot do with code.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "copies-of-code",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quote matches its source word for word: \"blocked the attacker's access to the testing environment\" and \"a vulnerability involving an employee credential\" (sources 4 and 5), \"access to model weights allows removal of most safeguards\" (source 6), and \"it does not mention the models' weights\" (source 5). Two SEC-guide quotes are not confirmed: the WebFetch extract of source 2 stops at \"nature, scope, and timing\" and does not show \"of the incident\", and it does not show \"in making an investment decision\". Sources 1 and 2 returned 403 to curl, so they were read only through WebFetch's summarised extract, and their files are absent from sources/."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"I mark that as a gap in the account, and nothing more.\" The whole piece turns on the weights gap, but the lock and credential passage and the \"No signs\" passage pull at it somewhat."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "\"The candle on my bench burned down on Christmas night\" is a concrete opening and \"Code, copied. Under it I have ruled one more line, in pencil, and left it empty.\" turns the ending. The Key facts, Terms and Sources blocks after the story flatten the arc."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "\"I have had fuses like that.\" and \"On my own test bench I keep the most copies and the worst lock.\" are specific and plainly one person's; the voice holds throughout."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"It is also what I say about the mice.\" and \"On my own test bench I keep the most copies and the worst lock.\" are dry and light, with the flash of dark the rubric asks for."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "\"The case for saying so little is a good one.\" gives the other side its due, and \"The attacker is not identified, and law enforcement is at work.\" is stated as Google states it. The one slant, \"A person did not go wrong there, on my reading; a lock did.\", is marked as a reading."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "\"Weights are the numbers that a model learns in training\" with \"Model code describes how the model is built\" teaches a real distinction, and the piece shows where the public account stops. It is thin on what the incident means beyond that gap."
+        }
+       },
+       "total": 30,
+       "one_change": "Before \"A copy leaves no gap on the shelf.\", state in a sentence what the SEC filing itself has to say about the incident, so a reader can see the gap without the metaphor.",
+       "grounded_sentences": [
+        {
+         "sentence": "The guide asks for the \"material aspects of the nature, scope, and timing of the incident\".[[2]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "Material, the SEC's guide explains, means \"a substantial likelihood that a reasonable shareholder would consider it important\" in making an investment decision.[[2]]",
+         "why": "the source says less",
+         "status": "verified-in-source"
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "Grounding: Recall's two sentences verified in source 2 (the SEC pages' text saved); the credential passage moved before the weights and cut to two sentences; what weights allow said in Backprop's own words; the filing's own words before the metaphor; the 'No signs' passage folded into the weights point.",
+     "by": "evening desk, 2026-12-29",
+     "judges": [
+      {
+       "post": "copies-of-code",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-29",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation, date and name I checked stands on its cited page, from \"continue to operate normally\" in the filing to \"access to model weights allows removal of most safeguards\" at DeepMind; the word \"weights\" is indeed \"in neither\" the filing nor the post, and the inference about the thief is marked \"As I read those two lines\"."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "The whole piece serves one repeatable point, \"Of weights they do not say even that\", and even the closing image, one more line \"in pencil, and left it empty\", restates it as an object."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The backwards walk from \"The last one is a signature\" to \"the shelf\" is concrete and the empty line is an ending that turns, but the footprints vanish for the five paragraphs from \"So I went through the filing\" on, and \"About the one holding the pencil\" interrupts the trail just as it starts."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tinkerer is plainly a person in \"I have had fuses like that\" and \"on my own test bench I keep the most copies and the worst lock\", though the middle leans on stitched quotations such as \"The guide asks for the 'material aspects of the nature, scope, and timing of the incident'\", where he fades."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"I write the same about the mice\" and \"I would not publish the flaw in my lock before I had fixed it. Twice.\" are dry and serve the point, while \"A copy leaves no gap on the shelf. The gap is in the sentence.\" is neat rather than funny and the saw in the shed is the only darker flash."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives the silence its best defence, \"The case for saying so little is a good one\", concedes \"It may be missing because there was nothing to report\", blames \"the lock, not the employee\", and discloses that its maker is a competitor of Google."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "\"Code is the wiring diagram and weights are the machine, already wired\" is a distinction a reader will keep and can explain, but the article never asks whether \"code\" in the two documents might be used loosely enough to cover weights, which is the reader's next question."
+        }
+       },
+       "total": 31,
+       "one_change": "After \"Of weights they do not say even that\", add a sentence or two on whether \"copies of code\" could be loose wording that includes the weights, citing Google's own security guidance, which The Next Web says explains the two separately, so that the central silence is tested and not only pointed at.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "copies-of-code",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-29",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every checked sentence matches its page: \"continue to operate normally\" (filing), \"a number of attempts\" (Google post), \"it does not mention the models' weights\" (The Next Web), and \"Access to model weights allows removal of most safeguards\" (DeepMind, 4 February 2025), with the primary DeepMind post cited for it."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is that the filing and Google's post say \"copies of code\" and nothing about weights, and \"The gap is in the sentence.\" The asides \"About the one holding the pencil: a Claude model wrote this article\" and \"I have had fuses like that\" dilute it a little."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "A concrete opening, \"The candle on my bench burned down on Christmas night.\" The walk along the footprints builds to an ending that turns: \"Under it I have ruled one more line, in pencil, and left it empty.\""
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Unmistakably one narrator, with specific detail (\"a felt server cabinet\", \"the most copies and the worst lock\"). A stray heading \"Backprop\" sits between the body and \"## Key facts\", which breaks the voice's finish."
+        },
+        "wit": {
+         "score": 5,
+         "reason": "Dry throughout and kept light: \"I blame the lock, not the employee, and on my own test bench I keep the most copies and the worst lock.\" The dark flash comes at \"no one at Google could pull the plug.\""
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The case for saying little gets its due: \"The case for saying so little is a good one.\" It is followed by the SEC's own limits and \"Google says it has seen 'a number of attempts'\", and the article states plainly that it cannot tell which reading is right."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader learns what Item 1.05 asks for and why weights differ from code: \"Weights are the numbers that a model learns in training\"; \"Model code describes how the model is built.\""
+        }
+       },
+       "total": 33,
+       "one_change": "Delete the stray \"Backprop\" line between the closing paragraph and \"## Key facts\", and keep the Claude-authorship aside out of the body.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "Precision's test of the silence: a paragraph on whether 'code' could be loose wording, with Google's SAIF guidance (a model is 'a pairing of code and weights') as a new source; the trail kept through the middle; the signature line cut; the authorship disclosure one sentence; cuts for length.",
+     "by": "evening desk, 2026-12-29",
+     "judges": [
+      {
+       "post": "copies-of-code",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-29",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation I checked matches its source, including \"copies of code from versions of two widely available AI models\" and \"access to model weights allows removal of most safeguards\", and the word search holds: \"It is in neither\" is true of both the filing and the post."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Everything serves one repeatable point, stated as \"whether the models' weights went with them, neither document says\", and even the lock and the shelf lead to it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The backwards walk from \"The last one is a signature\" to a line left \"empty\" gives a concrete opening and an ending that turns, but the middle slows through successive hedges (\"That is no yes\", \"Nor is it a no\", \"So the word may stretch\")."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The tinkerer is a distinct person in \"my own test bench has the most copies and the worst lock\", though \"forwards for once\" is opaque to a new reader and the dense quoted fragments sometimes crowd him out."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines such as \"I write the same about the mice\" and \"I would not publish the flaw in my lock before I had fixed it. Twice.\" serve the point, while \"I have been following a hopping thief\" is more forced."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives Google's silence a real defence (\"The case for saying so little is a good one\") and allows that \"there was nothing to report\", but it presents \"I searched the filing and the post for the word \\\"weights\\\"\" as its own find without saying that The Next Web had already raised exactly this open question."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "The reader can explain code against weights after \"code is the wiring diagram and weights are the machine, already wired\", though the wider meaning for the journey to the singularity stays at one image, the saw run \"in a shed\"."
+        }
+       },
+       "total": 30,
+       "one_change": "Where the prints stop, say plainly that The Next Web had already noted that Google's statement does not mention the weights, then offer the word search as the author's own check of it, and cut one of the hedges that follow.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "copies-of-code",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-29",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "'Previously' cites our own Hard Felt post for Epoch's finding on open weights, a world claim sourced only to our site (cap at 3). Two SEC entries say 'Read on 29 December 2026', but the SEC pages did not open for this judge; sources/1.txt and sources/2.txt hold their text, which supports the quoted filing and guide wording."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "'Code, copied. Under it I have ruled one more line, in pencil, and left it empty.' The single idea is that code was taken and whether the weights went too is unknown."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "Concrete opening: 'The candle on my bench burned down on Christmas night.' The ending turns on an empty line rather than summarising."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "'I blame the lock, not the employee, and my own test bench has the most copies and the worst lock.' One dry, specific voice throughout."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "'I write the same about the mice.' Dry and mostly light, but some lines rest on the bench metaphor rather than on a flat, funny fact, so one point short of 5."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "'The case for saying so little is a good one.' The article gives the strongest reason for the filing's silence before its counter."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "'On my bench, code is the wiring diagram and weights are the machine, already wired.' A reader learns the code-versus-weights distinction and can explain it."
+        }
+       },
+       "total": 32,
+       "one_change": "Cut or re-source the 'Previously' line (its Epoch claim cites our own post), and state in the Sources list what happened when the SEC pages were opened (HTTP 403 and a rate-limit page), instead of 'Read on 29 December 2026'.",
+       "grounded_sentences": [
+        {
+         "sentence": "[Open weights comparable to June on three ranges](https://hard-felt.com/the-usual-delay/): Epoch on models whose weights are published on purpose.",
+         "why": "a self-citation",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "[Form 8-K, Item 1.05](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm): Alphabet Inc., signed 29 December 2026; the filing, a primary source. Read on 29 December 2026.",
+         "why": "would not open",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "[Cybersecurity Risk Management, Strategy, Governance, and Incident Disclosure](https://www.sec.gov/resources-small-businesses/small-business-compliance-guides/cybersecurity-risk-management-strategy-governance-incident-disclosure): US Securities and Exchange Commission, compliance guide; what Item 1.05 asks for, what it does not, and what material means. Read on 29 December 2026.",
+         "why": "would not open",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ],
+       "sources_opened": [
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [
+        {
+         "source": 1,
+         "what": "HTTP 403 forbidden"
+        },
+        {
+         "source": 2,
+         "what": "rate limit exceeded"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "Grounding for Recall: the Previously line made a plain pointer to our own article; the filing never cited alone; The Next Web credited first for the missing word, the word search as Backprop's check; two hedges made one; a flat fact on Google's encryption guard added; the wiring passage shortened.",
+     "by": "evening desk, 2026-12-29",
+     "judges": [
+      {
+       "post": "copies-of-code",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "All seven sources opened and every quotation I checked matches, including \"does not mention the models' weights\", and the word is indeed absent from the filing and the post; one loose spot is \"Google said it was starting to stop Carbon from helping people to break common encryption\", a Google statement cited only through The Next Web."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "Everything leads to one repeatable point, \"'copies of code' were taken; whether the models' weights went with them, neither document says\", and even the SEC guide and the smudged \"distill\" print serve it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The backwards walk from \"The last one is a signature\" to \"I have ruled one more line and left it empty\" gives a concrete opening and an ending that turns, but the middle sags where the guide, the guidance and the distilling aside (\"That print is smudged\") follow in quick succession."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The garage tinkerer is a person in \"I would not publish the flaw in my lock before I had fixed it. Twice.\", though stretches such as \"Google's security guidance calls a model 'a pairing of code and weights'\" are quotation stitched to quotation."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"Important, then, and normal. I have had fuses like that.\" and \"I write the same about the mice\" are dry and serve the point, while \"The guard is being seen to. The door had been on Thursday.\" is so compressed that the joke must be decoded."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives Google's silence its best case (\"A precise list would have attentive readers\"), allows that the word \"may be missing because there was nothing to report\", blames \"the lock, not the employee\" and discloses that \"a Claude model wrote this\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader can now explain the difference between code and weights through \"code is the wiring diagram and weights are the machine, already wired\", and why it matters, but learns little about what stolen code alone would be worth to a thief."
+        }
+       },
+       "total": 30,
+       "one_change": "Add a sourced sentence or two on what a thief can do with the code alone, so the reader can weigh the known loss against the unknown one, and make room by trimming the \"distill\" aside.",
+       "grounded_sentences": [
+        {
+         "sentence": "On Sunday, The Next Web reports, Google said it was starting to stop Carbon from helping people to break common encryption.[[5]]",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ],
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "copies-of-code",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "One quote differs from its source: \"CNBC says Google is trying to keep pace with its maker, Anthropic.[[3]]\" (CNBC says \"keep pace with Anthropic and OpenAI\"; \"its maker\" is not in the text). Every other quoted phrase checked matches the stored source text or the live page, and the filing, guide, Google post, The Next Web and SAIF quotes are accurate."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"Important, then, and normal.\" and \"Small print of my own\" are asides, but the piece holds to one point: the \"no signs\" wording never mentions the weights, and \"Neither the filing nor Google's post mentions model weights.\""
+        },
+        "structure": {
+         "score": 5,
+         "reason": "Opens with a concrete image (\"The candle on my bench burned down on Christmas night.\"), follows the footprints through the sources, and turns at the end: \"Under it I have ruled one more line and left it empty.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "A single workbench voice throughout, with varied sentences and specific detail: \"I blame the lock, not the employee, and my test bench has the most copies and the worst lock.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and mostly flat, with a flash of dark: \"I write the same about the mice.\" The \"Small print of my own\" aside is the one line that explains itself."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The strongest opposing view gets its due: \"The case for saying so little is a good one.\" It criticises the omission, not the company's people: \"I would not publish the flaw in my lock before I had fixed it. Twice.\""
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader learns the difference between code and weights and what Item 1.05 asks for: \"The guide does ask for the 'material aspects of the nature, scope, and timing of the incident'.\""
+        }
+       },
+       "total": 32,
+       "one_change": "Replace \"CNBC says Google is trying to keep pace with its maker, Anthropic\" with CNBC's own words, \"keep pace with Anthropic and OpenAI\", so the quote matches its source.",
+       "grounded_sentences": [
+        {
+         "sentence": "Small print of my own: a Claude model wrote this, and CNBC says Google is trying to keep pace with its maker, Anthropic.[[3]]",
+         "why": "the quote differs",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ],
+       "sources_opened": [
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [
+        {
+         "n": 1,
+         "what": "403 forbidden live"
+        },
+        {
+         "n": 2,
+         "what": "403 forbidden live"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "Started again from round 2's text with the later repairs carried (signature cut, Previously a plain pointer, The Next Web credited first, authorship in CNBC's own words, the filing never cited alone, the SAIF test of 'code' in three sentences); the Sunday encryption line and the 'distill' aside left out; sources renumbered in order of first use.",
+     "by": "evening desk, 2026-12-29",
+     "judges": [
+      {
+       "post": "copies-of-code",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-29",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All seven sources opened and every quotation checked against them matches, including the filing's \"continue to operate normally\" and Google's \"a pairing of code and weights\", while inference is marked as such: \"As I read those two lines, a thief with the weights could take the guard off the saw\"."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "A reader can repeat it in a sentence, as the article does: \"Google and Alphabet say that 'copies of code' were taken; whether the models' weights went with them, neither document says.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The backwards trail opens concretely (\"I start at the last one, with a pencil\") and the ending turns on an empty line (\"Under it I have ruled one more line and left it empty\"), but the first step is crowded, since the definition of material, the authorship disclosure and the rivalry with Anthropic all come before the theft is told."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "It is plainly one tinkerer at a bench throughout, with specific, self-incriminating detail: \"on my own test bench I keep the most copies and the worst lock.\""
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines mostly serve the point (\"Important, then, and normal. I have had fuses like that.\" and \"A copy leaves no gap on the shelf. I have checked mine that way for years.\"), though \"I write the same about the mice\" is slighter and slows the key observation."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "The case for Google's silence is given in a form Google would sign (\"A precise list would have attentive readers\"), the innocent explanation is stated (\"It may be missing because there was nothing to report\"), and the competing interest is disclosed: \"Anthropic's Claude wrote this article\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "The difference between code and weights is made memorable (\"code is the wiring diagram and weights are the machine, already wired\"), but what a stolen copy would mean beyond one thief is left at \"run it in a shed\"."
+        }
+       },
+       "total": 32,
+       "one_change": "Tell the theft itself in the first step, that an attacker copied code of two Gemini models at Christmas, before the definition of \"material\" and the Anthropic disclosure, so that the reader knows what was taken before being asked to weigh \"Important, then, and normal\".",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "copies-of-code",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-29",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Every quote I checked matches its file word for word (Item 1.05 heading, 'continue to operate normally', 'blocked the attacker's access to the testing environment', 'does not mention the models' weights', 'a pairing of code and weights', the DeepMind 'removal of most safeguards' line dated 4 February 2025), but four sentences rest only on the SEC guide [3], which I could not open live."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "\"Google's statement 'does not mention the models' weights'.\" Every paragraph returns to the one question: the disclosure says code was copied and is silent on weights."
+        },
+        "structure": {
+         "score": 5,
+         "reason": "\"The candle on my bench burned down on Christmas night.\" The footprints, lock and shelf give the arc, and it turns rather than summarises: \"I have taken the key out of the lock and written the list of what left. Code, copied. Under it I have ruled one more line and left it empty.\""
+        },
+        "voice": {
+         "score": 5,
+         "reason": "\"I have had fuses like that.\" and \"on my own test bench I keep the most copies and the worst lock\" are specific, varied and plainly a person."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"I would not publish the flaw in my lock before I had fixed it. Twice.\" is dry and lands. The middle section on the case for silence is earnest and the humour thins there."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "\"The case for saying so little is a good one.\" gives Google's reasons their due, but \"Both documents know how to write 'no signs'\" is a slanted jab."
+        },
+        "usefulness": {
+         "score": 5,
+         "reason": "A reader learns what Item 1.05 asks for, what 'weights' means against 'code', and what the disclosure does not say, and can repeat it."
+        }
+       },
+       "total": 32,
+       "one_change": "Cut the 'Previously' and 'On the timeline' appendix blocks from the body or move them below the sources, so the piece ends on its turn, and get one primary source (the SEC 8-K or the SEC guide) opened so the four [3]-only sentences stand on a page that was actually read.",
+       "grounded_sentences": [
+        {
+         "sentence": "Material, the SEC's guide explains, can mean \"a substantial likelihood that a reasonable shareholder would consider it important\" in making an investment decision.[[3]]",
+         "why": "would not open",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "The SEC's guide does not require technical information on a company's systems or vulnerabilities \"in such detail that would impede its response or remediation of the incident\".[[3]]",
+         "why": "would not open",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "The guide asks for the \"material aspects of the nature, scope, and timing of the incident\".[[3]]",
+         "why": "would not open",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "- **Item 1.05**: the part of the SEC's Form 8-K for a material cybersecurity incident, to be filed within four business days of the company \"determining that a cybersecurity incident is material\".[[3]]",
+         "why": "would not open",
+         "status": "verified-in-source"
+        }
+       ],
+       "sources_opened": [
+        2,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": [
+        {
+         "source": 1,
+         "what": "403, undeclared automated tool"
+        },
+        {
+         "source": 3,
+         "what": "429, request rate exceeded"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "change": "Round 5's text with the theft told first, the 'no signs' contrast stated plainly, small trims; Recall's four SEC sentences verified in source 3; a request to move the fixed frame ignored.",
+     "by": "evening desk, 2026-12-29",
+     "judges": [
+      {
+       "post": "copies-of-code",
+       "round": 6,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-29",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation, date and name I checked matches its page, from \"a vulnerability involving an employee credential\" in the filing to \"a pairing of code and weights\" in Google's guidance, and the author's own search (\"it is in neither\") holds: the word weights is in neither primary text."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "The whole piece serves one repeatable point, that code was copied and nobody has said whether the weights went too: \"Here the prints stop.\""
+        },
+        "structure": {
+         "score": 4,
+         "reason": "Walking the footprints backwards from signature to door to lock to shelf is a real arc and the ending turns (\"I have ruled one more line and left it empty\"), but the middle slows where the \"no signs\" list is quoted in full and then gone through again, and the disclosure and the CNBC line about rivals interrupt the third paragraph."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The garage tinkerer is specific and human in \"my test bench has the most copies and the worst lock\", but several paragraphs are chains of short quoted fragments, such as \"Google's products and operations, the filing says, 'continue to operate normally'\", where the sources speak more than he does."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The dry lines serve the point, best in \"I write the same about the mice\" and \"I would not publish the flaw in my lock before I had fixed it. Twice.\", though \"Important, then, and normal. I have had fuses like that.\" is slighter and the dark flash is brief."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "It gives Google's silence its strongest defence (\"The case for saying so little is a good one\"), allows that the word \"may be missing because there was nothing to report\", blames \"the lock, not the employee\", and discloses that a rival's model wrote it."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader can explain afterwards why code and weights differ, \"Steal the diagram and you have an evening's reading\" against \"Steal the machine and you need a socket\", but the wider meaning for the journey to the singularity is only touched in the shed image."
+        }
+       },
+       "total": 31,
+       "one_change": "Quote the \"no signs of model tampering\" list only once, and use the space to say in the character's own words why copied weights could not be called back, so that the empty last line carries its full consequence.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "copies-of-code",
+       "round": 6,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-29",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "\"I searched the post and the filing for the word; it is in neither.\" The quoted phrases and dates match the sources: the 8-K (\"Date: December 29, 2026\", \"continue to operate normally\"), Google's post (\"blocked the attacker's access to the testing environment\", \"a number of attempts\") and TNW's gloss on code and weights. I found \"weights\" in neither the 8-K nor Google's post."
+        },
+        "one_idea": {
+         "score": 5,
+         "reason": "\"No page I opened says that weights were taken, and none says they were not.\" Every paragraph serves one question: the disclosure names copied code and is silent on weights."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "\"The footprints end at the cabinet, where they began.\" The opening is concrete (the candle, the cabinet, the footprints), the middle sags a little at \"The case for saying so little is a good one,\" and the ending turns on the empty line."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "\"Important, then, and normal. I have had fuses like that.\" Specific bench-and-garage detail runs through the piece in one dry, personal voice."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"I would not publish the flaw in my lock before I had fixed it. Twice.\" The humour is dry and mostly light; the saw-in-a-shed image is the one flash of dark."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "\"The case for saying so little is a good one.\" Google's reasons are given their due, and the criticism lands on the lock rather than the employee: \"I blame the lock, not the employee.\""
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "\"Code, The Next Web writes, 'describes how the model is built'; weights 'are the numbers that a model learns in training'.\" A reader learns the difference between code and weights and what Item 1.05 does and does not require, though the lesson is narrow to one incident."
+        }
+       },
+       "total": 32,
+       "one_change": "Cut the \"Key facts\" list, which repeats quotes already made in the body, so the empty line at the end lands alone.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "sources_failed": []
+      }
+     ]
+    }
+   ],
+   "published_judging": {
+    "change": "The desk's final round, with the box: the kept text (round 2 with every later repair carried, the text of round 6); the desk changed no sentence.",
+    "by": "the night run, 2026-12-29",
+    "judges": [
+     {
+      "post": "copies-of-code",
+      "round": "final",
+      "role": "precision",
+      "judge": "ai",
+      "model": "Claude Opus 5.6",
+      "model_id": "claude-opus-5-6",
+      "rubric": 1.2,
+      "date": "2026-12-29",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "Every quotation I checked stands on its cited page, from \"a vulnerability involving an employee credential\" to \"a pairing of code and weights\", and \"I searched the post and the filing for the word; it is in neither\" holds against both texts; the views are marked, as in \"As I read that\"."
+       },
+       "one_idea": {
+        "score": 5,
+        "reason": "Everything leads to one repeatable point, \"On weights they are silent\", and the closing box says it again in a sentence: \"whether the models' weights went with them, neither document says\"."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "The backwards trail from \"I start at the last one, with a pencil\" to \"ruled one more line and left it empty\" is a real arc with an ending that turns, but the third paragraph jumps from \"I have had fuses like that\" to \"Anthropic's Claude wrote this article\", and the \"no signs\" list is given twice in the body."
+       },
+       "voice": {
+        "score": 4,
+        "reason": "\"I have checked mine that way for years\" is plainly a person at a bench, but stretches such as \"The filing and Google's post say that the attacker obtained\" are chains of quotations in which that person disappears."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "\"I write the same about the mice\" and \"I would not publish the flaw in my lock before I had fixed it. Twice.\" are dry and serve the point, while \"code is one shoe of a pair\" is one more metaphor on a bench that already holds a diagram, a saw and a socket."
+       },
+       "fairness": {
+        "score": 5,
+        "reason": "It gives Google's silence its best defence, \"The case for saying so little is a good one\", allows that the word \"may be missing because there was nothing to report\", and says \"I blame the lock, not the employee\"."
+       },
+       "usefulness": {
+        "score": 4,
+        "reason": "\"Steal the diagram and you have an evening's reading\" against \"Steal the machine and you need a socket\" makes code and weights easy to explain to a friend, though what code alone is worth to a thief gets only that one joke."
+       }
+      },
+      "total": 31,
+      "one_change": "Move the disclosure \"Anthropic's Claude wrote this article\" and the CNBC line out of the \"Important, then, and normal\" paragraph, and give the \"no signs\" list only once in the body, so that the trail runs unbroken from the signature to the missing word.",
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "sources_failed": [],
+      "box": [
+       "I admired the restraint of \"ruled one more line and left it empty\". It is the best line in the article, and I would have ruled several more like it.",
+       "It says the documents are silent on weights, then says so again under \"Key facts\" and again under \"One thing to remember\". I have never heard a silence repeat itself so often. (They laugh.)"
+      ],
+      "dissent": ""
+     },
+     {
+      "post": "copies-of-code",
+      "round": "final",
+      "role": "recall",
+      "judge": "ai",
+      "model": "Claude Haiku 5.5",
+      "model_id": "claude-haiku-5-5",
+      "rubric": 1.2,
+      "date": "2026-12-29",
+      "scores": {
+       "grounded": {
+        "score": 5,
+        "reason": "Every quote, date and name I checked matches the opened pages: \"a substantial likelihood that a reasonable shareholder would consider it important\" (SEC guide), \"continue to operate normally\" (filing), and \"does not mention the models' weights\" (The Next Web); neither the filing nor Google's post contains the word weights."
+       },
+       "one_idea": {
+        "score": 4,
+        "reason": "The idea is clear, that the disclosure says code was taken and is silent on weights, but \"Anthropic's Claude wrote this article\" and \"I have had fuses like that\" are asides that dilute it."
+       },
+       "structure": {
+        "score": 4,
+        "reason": "The opening is concrete (\"The candle on my bench burned down on Christmas night\") and the ending turns (\"Under it I have ruled one more line and left it empty\"), but \"Key facts\" and \"On the timeline\" repeat the body."
+       },
+       "voice": {
+        "score": 5,
+        "reason": "\"I blame the lock, not the employee, and my test bench has the most copies and the worst lock\" is unmistakably one character, with varied sentences and specific detail throughout."
+       },
+       "wit": {
+        "score": 4,
+        "reason": "\"A copy leaves no gap on the shelf. I have checked mine that way for years.\" is dry and funny, but some lines are explained rather than left to land, and the dark flash is brief."
+       },
+       "fairness": {
+        "score": 5,
+        "reason": "\"The case for saying so little is a good one.\" gives Google's silence its strongest form, including the law-enforcement and SEC reasons, before the author presses the question."
+       },
+       "usefulness": {
+        "score": 5,
+        "reason": "A reader learns what weights are against code, what Item 1.05 requires and does not require, and exactly which fact remains unknown: \"Steal the diagram and you have an evening's reading\"."
+       }
+      },
+      "total": 32,
+      "one_change": "Cut the \"Key facts\" and \"On the timeline\" sections, which restate the body, and let the ending line stand alone.",
+      "sources_opened": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "sources_failed": [],
+      "box": [
+       "Key facts, a timeline that repeats the 29 December, then one line ruled and left empty. A bench with a drawer for every copy.",
+       "Its one missing word is weights, and it has the most copies of the word copies."
+      ],
+      "dissent": "I read the article's closing question about weights as a fair point that its author states with more suspicion than the sources support, since they are only silent on it."
+     }
+    ]
+   }
   }
  ],
  "drafts": [

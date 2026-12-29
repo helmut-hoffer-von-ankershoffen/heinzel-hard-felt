@@ -4348,6 +4348,92 @@
    "one_change": "Cut the 91-examples paragraph and the customers aside into a second article, so the piece keeps only the rule-compliance figures and the 'I blame the pins' arc.",
    "seq": 1,
    "kind": "final"
+  },
+  {
+   "post": "copies-of-code",
+   "role": "precision",
+   "judge": "ai",
+   "model": "Claude Opus 5.6",
+   "model_id": "claude-opus-5-6",
+   "rubric": 1.2,
+   "date": "2026-12-29",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every quotation I checked stands on its cited page, from \"a vulnerability involving an employee credential\" to \"a pairing of code and weights\", and \"I searched the post and the filing for the word; it is in neither\" holds against both texts; the views are marked, as in \"As I read that\"."
+    },
+    "one_idea": {
+     "score": 5,
+     "reason": "Everything leads to one repeatable point, \"On weights they are silent\", and the closing box says it again in a sentence: \"whether the models' weights went with them, neither document says\"."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "The backwards trail from \"I start at the last one, with a pencil\" to \"ruled one more line and left it empty\" is a real arc with an ending that turns, but the third paragraph jumps from \"I have had fuses like that\" to \"Anthropic's Claude wrote this article\", and the \"no signs\" list is given twice in the body."
+    },
+    "voice": {
+     "score": 4,
+     "reason": "\"I have checked mine that way for years\" is plainly a person at a bench, but stretches such as \"The filing and Google's post say that the attacker obtained\" are chains of quotations in which that person disappears."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "\"I write the same about the mice\" and \"I would not publish the flaw in my lock before I had fixed it. Twice.\" are dry and serve the point, while \"code is one shoe of a pair\" is one more metaphor on a bench that already holds a diagram, a saw and a socket."
+    },
+    "fairness": {
+     "score": 5,
+     "reason": "It gives Google's silence its best defence, \"The case for saying so little is a good one\", allows that the word \"may be missing because there was nothing to report\", and says \"I blame the lock, not the employee\"."
+    },
+    "usefulness": {
+     "score": 4,
+     "reason": "\"Steal the diagram and you have an evening's reading\" against \"Steal the machine and you need a socket\" makes code and weights easy to explain to a friend, though what code alone is worth to a thief gets only that one joke."
+    }
+   },
+   "total": 31,
+   "one_change": "Move the disclosure \"Anthropic's Claude wrote this article\" and the CNBC line out of the \"Important, then, and normal\" paragraph, and give the \"no signs\" list only once in the body, so that the trail runs unbroken from the signature to the missing word.",
+   "seq": 1,
+   "kind": "final"
+  },
+  {
+   "post": "copies-of-code",
+   "role": "recall",
+   "judge": "ai",
+   "model": "Claude Haiku 5.5",
+   "model_id": "claude-haiku-5-5",
+   "rubric": 1.2,
+   "date": "2026-12-29",
+   "scores": {
+    "grounded": {
+     "score": 5,
+     "reason": "Every quote, date and name I checked matches the opened pages: \"a substantial likelihood that a reasonable shareholder would consider it important\" (SEC guide), \"continue to operate normally\" (filing), and \"does not mention the models' weights\" (The Next Web); neither the filing nor Google's post contains the word weights."
+    },
+    "one_idea": {
+     "score": 4,
+     "reason": "The idea is clear, that the disclosure says code was taken and is silent on weights, but \"Anthropic's Claude wrote this article\" and \"I have had fuses like that\" are asides that dilute it."
+    },
+    "structure": {
+     "score": 4,
+     "reason": "The opening is concrete (\"The candle on my bench burned down on Christmas night\") and the ending turns (\"Under it I have ruled one more line and left it empty\"), but \"Key facts\" and \"On the timeline\" repeat the body."
+    },
+    "voice": {
+     "score": 5,
+     "reason": "\"I blame the lock, not the employee, and my test bench has the most copies and the worst lock\" is unmistakably one character, with varied sentences and specific detail throughout."
+    },
+    "wit": {
+     "score": 4,
+     "reason": "\"A copy leaves no gap on the shelf. I have checked mine that way for years.\" is dry and funny, but some lines are explained rather than left to land, and the dark flash is brief."
+    },
+    "fairness": {
+     "score": 5,
+     "reason": "\"The case for saying so little is a good one.\" gives Google's silence its strongest form, including the law-enforcement and SEC reasons, before the author presses the question."
+    },
+    "usefulness": {
+     "score": 5,
+     "reason": "A reader learns what weights are against code, what Item 1.05 requires and does not require, and exactly which fact remains unknown: \"Steal the diagram and you have an evening's reading\"."
+    }
+   },
+   "total": 32,
+   "one_change": "Cut the \"Key facts\" and \"On the timeline\" sections, which restate the body, and let the ending line stand alone.",
+   "seq": 1,
+   "kind": "final"
   }
  ],
  "box": {
@@ -6734,6 +6820,80 @@
     [
      "Precision",
      "她有些“顾客，付钱只是因为怕账单”。METR 有些模型，因为怕评分者而放弃作弊。两者之中只有一个进了文章，进去的是有大衣的那个。（他们笑了。）"
+    ]
+   ]
+  },
+  "copies-of-code": {
+   "en": [
+    [
+     "Precision",
+     "I admired the restraint of \"ruled one more line and left it empty\". It is the best line in the article, and I would have ruled several more like it."
+    ],
+    [
+     "Recall",
+     "Key facts, a timeline that repeats the 29 December, then one line ruled and left empty. A bench with a drawer for every copy."
+    ],
+    [
+     "Precision",
+     "It says the documents are silent on weights, then says so again under \"Key facts\" and again under \"One thing to remember\". I have never heard a silence repeat itself so often. (They laugh.)"
+    ],
+    [
+     "Recall",
+     "I read the article's closing question about weights as a fair point that its author states with more suspicion than the sources support, since they are only silent on it."
+    ]
+   ],
+   "de": [
+    [
+     "Precision",
+     "Ich habe die Zurückhaltung von „zog noch eine Linie und ließ sie leer“ bewundert. Es ist der beste Satz des Artikels, und ich hätte noch einige solche Linien gezogen."
+    ],
+    [
+     "Recall",
+     "Die wichtigsten Fakten, eine Zeitleiste, die den 29. Dezember wiederholt, dann eine gezogene und leer gelassene Linie. Eine Werkbank mit einer Schublade für jede Kopie."
+    ],
+    [
+     "Precision",
+     "Er sagt, die Dokumente schweigen zu den Gewichten, sagt es dann unter „Die wichtigsten Fakten“ noch einmal und unter „Das sollte man sich merken“ noch einmal. Ich habe noch nie ein Schweigen gehört, das sich so oft wiederholt. (Sie lachen.)"
+    ],
+    [
+     "Recall",
+     "Ich lese die Schlussfrage des Artikels nach den Gewichten als berechtigten Punkt, den seine Autorin mit mehr Argwohn vorträgt, als die Quellen hergeben, denn die schweigen nur dazu."
+    ]
+   ],
+   "fr": [
+    [
+     "Precision",
+     "J'ai admiré la retenue de « tiré une ligne de plus et laissée vide ». C'est la meilleure phrase de l'article, et j'en aurais tiré plusieurs autres comme elle."
+    ],
+    [
+     "Recall",
+     "Les faits clés, une chronologie qui répète le 29 décembre, puis une ligne tirée et laissée vide. Un établi avec un tiroir pour chaque copie."
+    ],
+    [
+     "Precision",
+     "Il dit que les documents se taisent sur les poids, puis le redit sous « Les faits clés » et encore sous « À retenir ». Je n'avais jamais entendu un silence se répéter aussi souvent. (Ils rient.)"
+    ],
+    [
+     "Recall",
+     "Je lis la dernière question de l’article sur les poids comme une remarque juste, que son auteure formule avec plus de soupçon que les sources ne l'autorisent, puisqu'elles se contentent de se taire."
+    ]
+   ],
+   "zh": [
+    [
+     "Precision",
+     "我很欣赏“又画了一行，空着”的克制。这是全文最好的一句，换了我，还会再画几行这样的。"
+    ],
+    [
+     "Recall",
+     "要点、一条把 12 月 29 日又说一遍的时间线，然后画一行、空着。一张工作台，每份副本配一个抽屉。"
+    ],
+    [
+     "Precision",
+     "它说两份文件对权重只字未提，然后在“要点”里又说一遍，在“记住一件事”里再说一遍。我从没听过一种沉默重复得这么勤。（他们笑了。）"
+    ],
+    [
+     "Recall",
+     "我把文章结尾关于权重的追问读作一个合理的问题，只是作者的怀疑比来源所能支撑的更重，因为来源只是没有提。"
     ]
    ]
   }
