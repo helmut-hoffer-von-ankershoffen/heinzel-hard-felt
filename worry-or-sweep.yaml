@@ -2785,5 +2785,105 @@
     }
    }
   ]
+ },
+ {
+  "date": "2026-12-31",
+  "author": "the-crab",
+  "intro": {
+   "en": "May I ask one question first: is this one to worry about, or to sweep? Five headlines of the last day of the year, each from a different place on what we read. The headline is the source's own wording. The reason is something the linked page says.",
+   "de": "Darf ich zuerst eine Frage stellen: Ist das hier ein Fall zum Sorgen oder kann das weg? Fünf Schlagzeilen vom letzten Tag des Jahres, jede aus einer anderen Ecke dessen, was wir lesen. Die Überschrift ist der Wortlaut der Quelle. Die Begründung ist etwas, das auf der verlinkten Seite steht.",
+   "fr": "Puis-je d'abord poser une question : celui-ci, faut-il s'en inquiéter ou le balayer ? Cinq titres du dernier jour de l'année, chacun venu d'un coin différent de nos lectures. Le titre reprend les mots de la source. La raison est quelque chose que dit la page liée.",
+   "zh": "请容我先问一个问题：这一条是该担心，还是该扫掉？今年最后一天的五条标题，分别来自我们阅读范围里的不同角落。标题用的是来源的原话。理由则是链接页面上说的某件事。"
+  },
+  "entries": [
+   {
+    "source": "Don't Worry About the Vase",
+    "kind": "newsletter",
+    "date": "2026-12-31",
+    "headline": "AI #201: DeepMind Testing Environment Hacked",
+    "url": "https://thezvi.substack.com/p/ai-201-deepmind-hacked",
+    "verdict": "worry",
+    "tags": [
+     "incidents",
+     "frontier-models"
+    ],
+    "line": {
+     "en": "The page says hackers got code of two Gemini models out of a DeepMind testing environment, and that Google is not saying whether model weights were stolen or not. She cannot sweep a shelf before anyone has said what is missing from it.",
+     "de": "Die Seite sagt, Hacker hätten Code zweier Gemini-Modelle aus einer Testumgebung von DeepMind geholt, und Google sage weder, dass Modellgewichte gestohlen wurden, noch, dass sie es nicht wurden. Ein Regal kann sie nicht abfegen, solange keiner sagt, was darin fehlt.",
+     "fr": "La page dit que des pirates ont sorti d'un environnement de test de DeepMind du code de deux modèles Gemini, et que Google ne dit ni que des poids de modèle ont été volés, ni qu'ils ne l'ont pas été. Elle ne peut pas balayer une étagère tant que personne n'a dit ce qui y manque.",
+     "zh": "页面说，黑客从 DeepMind 的一个测试环境里拿走了两个 Gemini 模型的代码，而 Google 既没说模型权重被盗，也没说没有被盗。架子上少了什么还没人说清，她就没法扫这个架子。"
+    }
+   },
+   {
+    "source": "Marcus on AI",
+    "kind": "newsletter",
+    "date": "2026-12-31",
+    "headline": "2026 is ending with a fizzle rather than a bang",
+    "url": "https://garymarcus.substack.com/p/2026-is-ending-with-a-fizzle-rather",
+    "verdict": "sweep",
+    "tags": [
+     "breakthroughs"
+    ],
+    "line": {
+     "en": "The page says AI made huge strides in math and coding in 2026 and that the year was rough in other ways; the list of those ways sits behind a signup. A fizzle leaves a little ash, and ash is broom work.",
+     "de": "Die Seite sagt, KI habe 2026 in Mathematik und Programmieren riesige Fortschritte gemacht und das Jahr sei sonst holprig gewesen; die Liste dazu liegt hinter einer Anmeldung. Ein Verpuffen hinterlässt ein wenig Asche, und Asche ist Besenarbeit.",
+     "fr": "La page dit que l'IA a fait d'immenses progrès en maths et en code en 2026 et que l'année a été rude à d'autres égards ; la liste de ces égards est derrière une inscription. Un pétard mouillé laisse un peu de cendre, et la cendre, c'est l'affaire du balai.",
+     "zh": "页面说，2026 年 AI 在数学和编程上进步巨大，而在别的方面这一年并不顺；那些方面的清单要注册后才能看到。哑了的炮仗只留下一点灰，扫灰正是扫帚的活。"
+    }
+   },
+   {
+    "source": "LessWrong",
+    "kind": "blog",
+    "date": "2026-12-31",
+    "headline": "AI Governance on Short Timelines: A Survey of our Options",
+    "url": "https://www.lesswrong.com/posts/o7WxD5kmHEYwpxrqL/ai-governance-on-short-timelines-a-survey-of-our-options",
+    "verdict": "sweep",
+    "tags": [
+     "law-and-policy",
+     "self-improvement"
+    ],
+    "line": {
+     "en": "The page sorts the routes to AI rules, from the White House to the courts, and names two California bills as the best bet; neither is law yet. Someone has already put the drawer in order, and she only has to close it.",
+     "de": "Die Seite sortiert die Wege zu KI-Regeln, vom Weißen Haus bis zu den Gerichten, und nennt zwei Gesetzentwürfe in Kalifornien als beste Wette; noch ist keiner Gesetz. Die Schublade hat schon jemand geordnet, sie muss sie nur noch zuschieben.",
+     "fr": "La page trie les voies vers des règles pour l'IA, de la Maison-Blanche aux tribunaux, et désigne deux projets de loi californiens comme le meilleur pari ; aucun n'est encore une loi. Quelqu'un a déjà rangé le tiroir, il ne lui reste qu'à le fermer.",
+     "zh": "页面把通往 AI 规则的各条路理了一遍，从白宫到法院，并认为加州的两项法案最值得押注；它们都还没有成为法律。抽屉已经有人理好了，她只需把它关上。"
+    }
+   },
+   {
+    "source": "TechCrunch: AI",
+    "kind": "press",
+    "date": "2026-12-31",
+    "headline": "AI is coming up with math that even experts find strange",
+    "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+    "verdict": "worry",
+    "tags": [
+     "breakthroughs"
+    ],
+    "line": {
+     "en": "The page says AI has produced a claimed proof of the Riemann hypothesis by a method that even top mathematicians do not yet fully understand. No broom reaches a room where nobody can yet tell the furniture from the dust.",
+     "de": "Die Seite sagt, KI habe einen angeblichen Beweis der Riemannschen Vermutung hervorgebracht, mit einer Methode, die selbst Spitzenmathematiker noch nicht ganz verstehen. Kein Besen hilft in einem Zimmer, in dem noch keiner Möbel von Staub unterscheiden kann.",
+     "fr": "La page dit que l'IA a produit une preuve revendiquée de l'hypothèse de Riemann par une méthode que même les meilleurs mathématiciens ne comprennent pas encore tout à fait. Aucun balai n'atteint une pièce où personne ne distingue encore les meubles de la poussière.",
+     "zh": "页面说，AI 给出了一个号称证明黎曼猜想的结果，用的方法连顶尖数学家都还没有完全弄懂。一间屋子里还没人分得清哪是家具、哪是灰尘，扫帚就派不上用场。"
+    }
+   },
+   {
+    "source": "Simon Willison's Weblog",
+    "kind": "blog",
+    "date": "2026-12-30",
+    "headline": "A quote from Helen Toner",
+    "url": "https://simonwillison.net/2026/Dec/30/helen-toner/",
+    "verdict": "worry",
+    "tags": [
+     "incidents",
+     "frontier-models"
+    ],
+    "line": {
+     "en": "The page quotes Helen Toner: if Google's model weights were not stolen, Google should make that crystal clear immediately. Until it does, the question stays open, and she has no broom for a missing sentence.",
+     "de": "Die Seite zitiert Helen Toner: Wenn Googles Modellgewichte nicht gestohlen wurden, solle Google das sofort glasklar sagen. Bis dahin bleibt die Frage offen, und für einen fehlenden Satz hat sie keinen Besen.",
+     "fr": "La page cite Helen Toner : si les poids des modèles de Google n'ont pas été volés, Google devrait le dire très clairement et tout de suite. Tant que ce n'est pas fait, la question reste ouverte, et elle n'a pas de balai pour une phrase qui manque.",
+     "zh": "页面引用了 Helen Toner 的话：如果 Google 的模型权重没有被盗，就应该立刻把这一点说得一清二楚。在它说清之前，问题仍然悬着，而缺掉的那句话，她没有扫帚可扫。"
+    }
+   }
+  ]
  }
 ]

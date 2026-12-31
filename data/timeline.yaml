@@ -4027,6 +4027,150 @@
      "url": "https://www.upi.com/Top_News/US/2026/12/29/5-ai-leaders-testify-congress/6651798567095/"
     }
    ]
+  },
+  {
+   "id": "spotify-ai-artists-lose-listeners",
+   "date": "2026-12-30",
+   "headline": "Tracked AI artists on Spotify lose monthly listeners over six months",
+   "text": "A site that tracks AI artists counted far fewer listeners for most of them than six months before. The headline drop of two thirds leaves out the largest act; with it the drop is about two fifths.",
+   "tags": [
+    "compute-and-money"
+   ],
+   "sources": [
+    {
+     "title": "The AI artist crash: Spotify's biggest AI acts lost 66% of their listeners in six months, Soulless Music",
+     "url": "https://soullessmusic.com/articles/biggest-ai-artists-december-2026"
+    },
+    {
+     "title": "Novelty fades as Spotify's biggest AI artists lose two-thirds of their listeners over six months, Digital Trends",
+     "url": "https://www.digitaltrends.com/home-theater/novelty-fades-as-spotifys-biggest-ai-artists-lose-two-thirds-of-their-listeners-over-six-months/"
+    }
+   ]
+  },
+  {
+   "id": "us-agencies-accelerate-cryptographic-transition",
+   "date": "2026-12-30",
+   "headline": "Five US agencies speed up the move away from some public-key cryptography",
+   "text": "Five US agencies told companies which kinds of encryption and signature to replace first, and gave as a reason mathematical findings by US frontier labs. NIST moved its retirement dates earlier.",
+   "tags": [
+    "law-and-policy",
+    "breakthroughs"
+   ],
+   "sources": [
+    {
+     "title": "USG Follow-Up Joint Statement on Post Quantum Cryptography, CISA",
+     "url": "https://www.cisa.gov/news-events/news/usg-follow-joint-statement-post-quantum-cryptography"
+    },
+    {
+     "title": "USG Follow-Up Joint Statement on Post Quantum Cryptography, NIST",
+     "url": "https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography"
+    },
+    {
+     "title": "Accelerating Cryptographic Algorithm Transition Timelines, NIST CSRC",
+     "url": "https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition"
+    },
+    {
+     "title": "A security warning about the BN254 curve, Ethereum Foundation Blog",
+     "url": "https://blog.ethereum.org/2026/12/06/bn254-security-warning"
+    },
+    {
+     "title": "Justin Drake Doubles Down on Tornado Cash Warning, Unchained",
+     "url": "https://unchainedcrypto.com/justin-drake-doubles-down-on-tornado-cash-warning-says-its-cryptography-is-burnt-to-a-crisp/"
+    }
+   ]
+  },
+  {
+   "id": "chatgpt-mac-app-sent-codex-diffs-with-analytics-off",
+   "date": "2026-12-31",
+   "headline": "ChatGPT desktop app sent local code changes with analytics switched off",
+   "text": "A desktop app that helps people write code sent parts of their local files to its maker although they had switched analytics off. OpenAI was reported to have disabled the feature and called it a mistake.",
+   "tags": [
+    "incidents"
+   ],
+   "sources": [
+    {
+     "title": "ChatGPT Desktop uploads local code with training and analytics off, Mooth",
+     "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+    },
+    {
+     "title": "Codex Desktop sends raw Git diffs to analytics with analytics disabled (issue 71902), GitHub",
+     "url": "https://github.com/openai/codex/issues/71902"
+    },
+    {
+     "title": "OpenAI admits its AI coding app sent users' code changes to its servers with analytics off after June bug, CASRAI",
+     "url": "https://casrai.org/news/chatgpt-app-sent-code-changes-openai-analytics-off-bug-since-june-2026"
+    }
+   ]
+  },
+  {
+   "id": "claim-claude-desktop-sent-chat-titles-to-sift",
+   "date": "2026-12-31",
+   "headline": "Claim: Claude Desktop sent private chat titles to the fraud-detection firm Sift",
+   "text": "A researcher says the Claude app passed the title of a private chat to an outside company that checks for fraud. A chat title can name the subject, such as a health question.",
+   "tags": [
+    "incidents"
+   ],
+   "sources": [
+    {
+     "title": "Raw Claude Desktop cache evidence, David Bellamy",
+     "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
+    },
+    {
+     "title": "File shows Claude sent private chat title to fraud-detection firm, Implicator",
+     "url": "https://www.implicator.ai/claude-chat-titles-sift-fraud-firm/"
+    },
+    {
+     "title": "Claude sent a private chat title to a fraud detection company, Sulat",
+     "url": "https://news.sulat.com/2026/12/31/claude-chat-titles-sift/"
+    }
+   ]
+  },
+  {
+   "id": "justin-drake-urges-exit-from-bn254-privacy-pools",
+   "date": "2026-12-31",
+   "headline": "Justin Drake urges users to leave privacy pools that rely on the BN254 curve",
+   "text": "A researcher told people to take their money out of privacy tools that depend on one mathematical curve, a day after US agencies flagged the family of cryptography it belongs to. He has shown no proof, and others disagree about the hurry.",
+   "tags": [
+    "drama"
+   ],
+   "sources": [
+    {
+     "title": "Ethereum researcher urges privacy protocol withdrawals, warns $500M at risk, Cointelegraph",
+     "url": "https://cointelegraph.com/news/ethereum-researcher-urges-privacy-protocol-withdrawals-warns-500m-at-risk"
+    },
+    {
+     "title": "Justin Drake Doubles Down on Tornado Cash Warning, Unchained",
+     "url": "https://unchainedcrypto.com/justin-drake-doubles-down-on-tornado-cash-warning-says-its-cryptography-is-burnt-to-a-crisp/"
+    },
+    {
+     "title": "A security warning about the BN254 curve, Ethereum Foundation Blog",
+     "url": "https://blog.ethereum.org/2026/12/06/bn254-security-warning"
+    }
+   ]
+  },
+  {
+   "id": "river-ai-releases-river-1-base",
+   "date": "2026-12-31",
+   "headline": "River AI releases River-1-Base, an open-weight base model with 2.66 trillion parameters",
+   "text": "A small company published a very large model that anyone may download and change. By its own account four people built it in about two months; the scores are its own.",
+   "tags": [
+    "frontier-models",
+    "open-source"
+   ],
+   "sources": [
+    {
+     "title": "Introducing River-1-Base, River AI",
+     "url": "https://river.ai/river-1-base"
+    },
+    {
+     "title": "River-1 Base model card, Hugging Face",
+     "url": "https://huggingface.co/riverai-org/River-1-Base"
+    },
+    {
+     "title": "River AI Says Four-Person Team Built River-1-Base in Roughly 60 Days, Unite.AI",
+     "url": "https://www.unite.ai/river-ai-says-four-person-team-built-river-1-base-in-roughly-60-days/"
+    }
+   ]
   }
  ]
 }

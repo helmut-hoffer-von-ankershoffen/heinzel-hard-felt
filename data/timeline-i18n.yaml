@@ -3922,5 +3922,113 @@
    "headline": "众议院一个委员会宣布二月举行五位 AI 公司首席执行官出席的听证会",
    "text": "新闻稿称 Frank Pallone, Jr. 为众议院 Energy and Commerce Committee 的候任主席；他宣布将于 2027 年 2 月 9 日举行听证会，证人名单列有 Anthropic、Google、Meta、OpenAI 和 SpaceX 的首席执行官。"
   }
+ },
+ "spotify-ai-artists-lose-listeners": {
+  "en": {
+   "headline": "Tracked AI artists on Spotify lose monthly listeners over six months",
+   "text": "A site that tracks AI artists counted far fewer listeners for most of them than six months before. The headline drop of two thirds leaves out the largest act; with it the drop is about two fifths."
+  },
+  "de": {
+   "headline": "Erfasste KI-Acts auf Spotify verlieren über sechs Monate monatliche Hörer",
+   "text": "Eine Website, die KI-Acts erfasst, zählte für die meisten von ihnen weit weniger Hörer als sechs Monate zuvor. Der in der Überschrift genannte Rückgang um zwei Drittel lässt den größten Act außen vor; mit ihm beträgt der Rückgang etwa zwei Fünftel."
+  },
+  "fr": {
+   "headline": "Les artistes IA suivis sur Spotify perdent des auditeurs mensuels en six mois",
+   "text": "Un site qui suit les artistes IA a compté pour la plupart d'entre eux beaucoup moins d'auditeurs que six mois auparavant. La baisse des deux tiers mise en titre laisse de côté le plus grand d'entre eux ; en l'incluant, la baisse est d'environ deux cinquièmes."
+  },
+  "zh": {
+   "headline": "被追踪的 Spotify AI 艺人六个月间月听众减少",
+   "text": "一个追踪 AI 艺人的网站统计到，其中大多数的听众远少于六个月前。标题中三分之二的降幅没有计入最大的那一位艺人；计入之后，降幅约为五分之二。"
+  }
+ },
+ "us-agencies-accelerate-cryptographic-transition": {
+  "en": {
+   "headline": "Five US agencies speed up the move away from some public-key cryptography",
+   "text": "Five US agencies told companies which kinds of encryption and signature to replace first, and gave as a reason mathematical findings by US frontier labs. NIST moved its retirement dates earlier."
+  },
+  "de": {
+   "headline": "Fünf US-Behörden beschleunigen die Abkehr von einem Teil der Public-Key-Kryptografie",
+   "text": "Fünf US-Behörden sagten Unternehmen, welche Arten von Verschlüsselung und Signatur sie zuerst ersetzen sollen, und nannten als einen Grund mathematische Funde von US-amerikanischen Frontier-Labs. NIST hat seine Termine für die Außerbetriebnahme vorgezogen."
+  },
+  "fr": {
+   "headline": "Cinq agences américaines accélèrent l'abandon d'une partie de la cryptographie à clé publique",
+   "text": "Cinq agences américaines ont indiqué aux entreprises quels types de chiffrement et de signature remplacer en premier, et ont donné comme raison des découvertes mathématiques de laboratoires de pointe américains. NIST a avancé ses dates de retrait."
+  },
+  "zh": {
+   "headline": "美国五个机构加快弃用部分公钥密码",
+   "text": "美国五个机构告诉企业应当首先替换哪些类型的加密和签名，并把美国前沿实验室的数学发现列为理由之一。NIST 提前了停用日期。"
+  }
+ },
+ "chatgpt-mac-app-sent-codex-diffs-with-analytics-off": {
+  "en": {
+   "headline": "ChatGPT desktop app sent local code changes with analytics switched off",
+   "text": "A desktop app that helps people write code sent parts of their local files to its maker although they had switched analytics off. OpenAI was reported to have disabled the feature and called it a mistake."
+  },
+  "de": {
+   "headline": "ChatGPT-Desktop-App sendete lokale Codeänderungen bei abgeschalteter Analyse",
+   "text": "Eine Desktop-App, die beim Programmieren hilft, sendete Teile lokaler Dateien von Nutzern an ihren Hersteller, obwohl diese die Analyse abgeschaltet hatten. OpenAI habe die Funktion Berichten zufolge deaktiviert und sie als Fehler bezeichnet."
+  },
+  "fr": {
+   "headline": "L'application de bureau ChatGPT a envoyé des modifications de code locales alors que les analyses étaient désactivées",
+   "text": "Une application de bureau qui aide à écrire du code a envoyé à son éditeur des parties de fichiers locaux d'utilisateurs alors qu'ils avaient désactivé les analyses. OpenAI aurait désactivé la fonction et parlé d'une erreur."
+  },
+  "zh": {
+   "headline": "ChatGPT 桌面应用在分析功能关闭时发送了本地代码改动",
+   "text": "一款帮助人们写代码的桌面应用在用户已关闭分析功能的情况下，把他们本地文件的部分内容发给了开发商。据报道，OpenAI 已停用该功能，并称这是一个错误。"
+  }
+ },
+ "claim-claude-desktop-sent-chat-titles-to-sift": {
+  "en": {
+   "headline": "Claim: Claude Desktop sent private chat titles to the fraud-detection firm Sift",
+   "text": "A researcher says the Claude app passed the title of a private chat to an outside company that checks for fraud. A chat title can name the subject, such as a health question."
+  },
+  "de": {
+   "headline": "Behauptung: Claude Desktop sendete private Chat-Titel an die Betrugserkennungsfirma Sift",
+   "text": "Ein Forscher sagt, die Claude-App habe den Titel eines privaten Chats an eine externe Firma weitergegeben, die auf Betrug prüft. Ein Chat-Titel kann das Thema nennen, etwa eine Gesundheitsfrage."
+  },
+  "fr": {
+   "headline": "Affirmation : Claude Desktop a envoyé des titres de conversations privées à Sift, une société de détection des fraudes",
+   "text": "Un chercheur dit que l'application Claude a transmis le titre d'une conversation privée à une entreprise extérieure chargée de détecter la fraude. Un titre de conversation peut en nommer le sujet, par exemple une question de santé."
+  },
+  "zh": {
+   "headline": "指称：Claude Desktop 将私密对话标题发给了反欺诈公司 Sift",
+   "text": "一名研究者称，Claude 应用把一段私密对话的标题传给了一家检查欺诈的外部公司。对话标题可能点明主题，例如一个健康问题。"
+  }
+ },
+ "justin-drake-urges-exit-from-bn254-privacy-pools": {
+  "en": {
+   "headline": "Justin Drake urges users to leave privacy pools that rely on the BN254 curve",
+   "text": "A researcher told people to take their money out of privacy tools that depend on one mathematical curve, a day after US agencies flagged the family of cryptography it belongs to. He has shown no proof, and others disagree about the hurry."
+  },
+  "de": {
+   "headline": "Justin Drake rät Nutzern, Privacy-Pools zu verlassen, die auf der Kurve BN254 beruhen",
+   "text": "Ein Forscher riet dazu, Geld aus Privacy-Werkzeugen abzuziehen, die von einer bestimmten mathematischen Kurve abhängen, einen Tag nachdem US-Behörden auf die Kryptografiefamilie hingewiesen hatten, zu der sie gehört. Er hat keinen Beweis vorgelegt, und andere sehen die Eile anders."
+  },
+  "fr": {
+   "headline": "Justin Drake exhorte les utilisateurs à quitter les pools de confidentialité qui reposent sur la courbe BN254",
+   "text": "Un chercheur a dit aux gens de retirer leur argent des outils de confidentialité qui dépendent d'une certaine courbe mathématique, un jour après que des agences américaines ont signalé la famille de cryptographie à laquelle elle appartient. Il n'a montré aucune preuve, et d'autres ne partagent pas son avis sur l'urgence."
+  },
+  "zh": {
+   "headline": "Justin Drake 敦促用户退出依赖 BN254 曲线的隐私池",
+   "text": "一名研究者让人们把钱从依赖某一条数学曲线的隐私工具中取出，此前一天美国机构点名了它所属的密码学类别。他没有出示任何证明，其他人对是否紧迫看法不同。"
+  }
+ },
+ "river-ai-releases-river-1-base": {
+  "en": {
+   "headline": "River AI releases River-1-Base, an open-weight base model with 2.66 trillion parameters",
+   "text": "A small company published a very large model that anyone may download and change. By its own account four people built it in about two months; the scores are its own."
+  },
+  "de": {
+   "headline": "River AI veröffentlicht River-1-Base, ein Basismodell mit offenen Gewichten und 2,66 Billionen Parametern",
+   "text": "Eine kleine Firma veröffentlichte ein sehr großes Modell, das jeder herunterladen und verändern darf. Nach eigener Darstellung haben vier Personen es in etwa zwei Monaten gebaut; die Testwerte stammen von der Firma selbst."
+  },
+  "fr": {
+   "headline": "River AI publie River-1-Base, un modèle de base à poids ouverts de 2,66 billions de paramètres",
+   "text": "Une petite entreprise a publié un très grand modèle que chacun peut télécharger et modifier. Selon ses propres dires, quatre personnes l'ont construit en environ deux mois ; les scores sont les siens."
+  },
+  "zh": {
+   "headline": "River AI 发布 River-1-Base：参数量 2.66 万亿的开放权重基础模型",
+   "text": "一家小公司发布了一个任何人都可以下载和修改的超大模型。据该公司自己介绍，四个人用大约两个月做出了它；分数也是它自己给出的。"
+  }
  }
 }
