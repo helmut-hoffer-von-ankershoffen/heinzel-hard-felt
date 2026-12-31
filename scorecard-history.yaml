@@ -46872,6 +46872,837 @@
      "round": "final"
     }
    ]
+  },
+  {
+   "post": "the-locks-get-a-deadline",
+   "kept_round": 6,
+   "note": "Six loop rounds, combined (Precision/Recall): 56 (27/29), 55 (28/27), 58 (29/29), 58 (29/29), 57 (28/29), 58 (29/29). Rounds 1 and 2: 'grounded' 4 or 3 for claims resting on a secondary account (the October report's 2035 date, Drake's post on X, the meaning of 'SI'); round 3 cut or re-sourced them to the agencies' and NIST's own pages and cleared threshold version 3 with 'grounded' 5 from both. Rounds 4 to 6 did not improve on 58: round 4 cut the piece to one idea, round 5 (57) reworked the middle, round 6 started again from round 4's text with the later repair (Drake's line cut) and one plain line on what such a curve is for. Three rounds without improving: the loop stopped; round 6, tied for the best total and carrying every repair, kept. Recall's round-6 answer lacked one reason and was asked once more; the scores stayed as given. Writer: Claude Opus 5.6 (claude-opus-5-6). Desk: first final round 28/28, Precision 'grounded' 4 for 'one exception' (NIST's table also allows a dual signature); the loop's kept text restored with the required fix (the exception and the dual signature quoted in full, the Key fact with it) and cuts for length; second final round 28/29, 'grounded' 4 from both, each for one open sentence ('The old lock may stay on whatever it has already locked.'; 'Google's guide recommends that websites support P-256.'): held.",
+   "rounds": [
+    {
+     "round": 1,
+     "change": "The first draft.",
+     "by": "evening desk, 2026-12-31",
+     "judges": [
+      {
+       "post": "the-locks-get-a-deadline",
+       "round": 1,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-31",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "The quotations I checked match their pages word for word and the sixty-four days are counted correctly, but two official facts rest on a private writer: 'By Marin Ivezic's account \"the term that US agencies now use for AI\"', although the article's own source 10 prints 'Super Intelligence (SI)', and IR 8547's 2035 date, for which NIST's report itself is not cited."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The idea is repeatable, 'The date says how long NIST is willing to wait. It does not say how long the lock will hold', but the BN254 dispute over whether pools 'will eventually be drained' and the aside on what SI stands for pull a short piece towards two other points."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete act, 'On the last night of the year I am changing a lock', and ends on a turn, 'Then I put the fan away. On top.', but the middle sags where the agencies, the labs, Drake and Williamson follow one another as a relay of quotations."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The fan, the booth and 'Round again' make a recognisable person, as in 'Then I opened my hand fan, and now the years are all over the floor', but the reporting paragraphs lose her, as in 'NIST's dates are for US federal systems, national security systems excepted'."
+        },
+        "wit": {
+         "score": 3,
+         "reason": "There are good dry lines, 'So that has arrived, too, as an abbreviation' and 'That one I wrote in pencil', but they are sparse, and 'Somebody was already dancing' is more decorative than funny."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It discloses its maker's interest and gives the case against hurry, 'do not present an immediate and widespread threat to that cryptography', but it quotes the labs only as 'not publishing our methods' without their statement that the findings 'aren't an immediate threat to the public', and quotes Drake's 'days or weeks' without his 'Don't panic and don't rush'."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that a deadline is not a measurement, helped by 'It does not say that they are broken, or when they might be', but the body never says what replaces the old curves and leaves '2027, then 2028, then 2032' to be decoded in the key facts."
+        }
+       },
+       "total": 27,
+       "one_change": "In the disclosure paragraph, add the labs' own statement that the findings 'aren't an immediate threat to the public' and that they consulted the US government on what to disclose, so that the wish for 'the maths, printed' meets the strongest argument for withholding it; make room by trimming the BN254 paragraph.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "In a report it finished on 27 October, two curves called P-256 and Ed25519 still had until the end of 2035, writes Marin Ivezic, who runs a cryptography company.[[1]]",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "Ivezic does: \"Super Intelligence\", he writes, \"the term that US agencies now use for AI\".[[1]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "- **SI**: \"Super Intelligence\", by Marin Ivezic's account \"the term that US agencies now use for AI\".[[1]]",
+         "why": "a primary exists",
+         "status": "verified-in-source"
+        },
+        {
+         "sentence": "The maths, printed, would tell people who can read it.",
+         "why": "no source",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      },
+      {
+       "post": "the-locks-get-a-deadline",
+       "round": 1,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-31",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Most quotes match their pages word for word (NIST's 'disallowed' and 'already protected' wording, the agencies' 'should be mitigated immediately', Drake's 'will eventually be drained', CISA's 'do not present an immediate and widespread threat'), but the Terms section's 'In Epoch's words: who sent it, and that nobody changed it.' names a source that is not in the list and does not appear in any opened source; 'Apple and Google create passkeys on P-256.' rests only on Ivezic's playbook, not on a primary from Apple or Google; and the 'from October 2023' start date for OpenSSH's Ed25519 default appears only in Ivezic (source 4), not in the OpenSSH release notes (source 5) the article also cites."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article keeps to one idea, 'The date says how long NIST is willing to wait. It does not say how long the lock will hold.', and nearly every paragraph serves it, though the Drake and BN254 paragraph is a side trip into a second story."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete ('On the last night of the year I am changing a lock') and the ending turns ('Then I put the fan away. On top.'), but the 'Key facts', 'Terms explained', 'Previously', 'On the timeline' and 'Sources' appendices after the piece sag and repeat its dates."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The voice is distinct and plainly a person's throughout ('Round again, as a question: which labs, which discoveries?', 'Somebody was already dancing.', 'That one I wrote in pencil.'), with varied sentence lengths and specific detail; 'Here is how I hear it.' is the only stock phrase."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and consistently light: 'Sixty-four days later, eight years shorter. The counting is mine.' and 'Only one of those hangs on a wall.' land without explanation, and the lock-and-fan image carries the joke, though the darkest flash ('will eventually be drained') is quoted rather than made by the writer."
+        },
+        "fairness": {
+         "score": 5,
+         "reason": "Scrupulously fair: 'The best case against my hurry comes from the agencies.' gives the other side its strongest form, Drake's post is marked as 'a personal take' with his own admission of 'just my word and reputation', and the article discloses that Claude wrote it."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the real difference between 'deprecated' and 'disallowed', that NIST's dates apply to US federal systems, and that a date is not a break; the Key facts section lets them explain it."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut 'In Epoch's words: who sent it, and that nobody changed it.' or cite its source, and give the passkey and OpenSSH October 2023 claims a primary source (Apple or Google's developer documentation; the OpenSSH release notes for the start date).",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "In Epoch's words: who sent it, and that nobody changed it.",
+         "why": "no source",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "Apple and Google create passkeys on P-256.[[4]]",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "OpenSSH, the login tool, made Ed25519 keys by default from October 2023 until 28 December.[[4]][[5]]",
+         "why": "the source says less",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "change": "Grounding round: the 2035 plan to NIST's project page, SI to the agencies' own words, passkeys to Google's guide, OpenSSH to its own release notes; two unsourced lines cut or marked; the labs' case added.",
+     "by": "evening desk, 2026-12-31",
+     "judges": [
+      {
+       "post": "the-locks-get-a-deadline",
+       "round": 2,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-31",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "The quotations I checked match their pages word for word, including \"planned to be generally disallowed\" and \"remains confident\", but \"The report was finished on 27 October and gave two curves, P-256 and Ed25519, until the end of that year, writes Marin Ivezic\" rests on a secondary account where NIST's own IR 8547 exists, and Drake's post on X is quoted only through Unchained."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The point is repeatable, \"The date says how long NIST is willing to wait, not how long the lock will hold\", but it arrives late and the BN254 quarrel and the passkey and OpenSSH details pull away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete act, \"On the last night of the year I am changing a lock\", and ends on a turn, \"The fan is in my bag. On top.\", but the middle from \"Why the hurry?\" to Williamson is a dense run of quoted fragments where the arc sags."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The narrator is a distinct person in \"I know clubs like that\" and \"That one I wrote in pencil\", but passages such as \"They report \"close consultation\" with it \"on what to disclose and when\"\" read as stitched quotation in nobody's voice."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"So it has arrived, as an abbreviation\" is an exact fact stated flatly and very funny, while \"NIST, the US standards institute, has had a draught of its own\" is a more forced join and the middle paragraphs go long without a line."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives the other side real room with \"The best case against my hurry\" and discloses that \"Claude writes this article\", but it leaves out that Drake called his post \"a personal take, not an EF one\", that Williamson's own network uses BN254, and that the agencies said on 30 December \"Our assessment has not changed\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the new dates and that \"It does not say that they are broken, or when they might be\", but \"it changed that default\" never says to what (P-384, itself deprecated after 2028), and BN254 is not explained."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the BN254 paragraph to two sentences that say Drake spoke for himself and that Williamson's network uses the same curve, and use the space to bring forward the central line, \"The date says how long NIST is willing to wait, not how long the lock will hold\".",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The report was finished on 27 October and gave two curves, P-256 and Ed25519, until the end of that year, writes Marin Ivezic, who runs a cryptography company.[[2]]",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "Now, Unchained reports, he says on X that pools relying on it may plausibly be drained \"in days or weeks\", and: \"Don't panic and don't rush.\"",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "in days or weeks",
+          "Don't panic and don't rush"
+         ]
+        }
+       ]
+      },
+      {
+       "post": "the-locks-get-a-deadline",
+       "round": 2,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-31",
+       "scores": {
+        "grounded": {
+         "score": 3,
+         "reason": "Most quotes match their pages word for word (NIST 'disallowed', 'remains confident', the 2 December 'Super Intelligence (SI)', the labs' 'aren't an immediate threat to the public'). But 'The report was finished on 27 October and gave two curves, P-256 and Ed25519, until the end of that year, writes Marin Ivezic' rests on Ivezic's account, though the primary NIST IR 8547 exists and is not cited; and 'he says on X that pools relying on it may plausibly be drained' cites Unchained, not the X post, and Unchained's wording is 'will eventually be drained' and 'may plausibly happen in days or weeks'."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article keeps to one point, that NIST's date says when the curves stop being allowed and not when they break, and it repeats that point in the lock metaphor; the OpenSSH and Drake asides serve it, though they add some weight."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete ('On the last night of the year I am changing a lock') and the ending turns ('I have hung the years back up ... That one I wrote in pencil. The fan is in my bag. On top.'); the middle sags under the Key facts, Terms, Previously, On the timeline and Sources blocks."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The voice is one person throughout, dry and first-person ('I know clubs like that.', 'Somebody was already dancing.'), with specific detail; 'Here is how I hear it.' and 'So: a date and no working.' lean slightly toward stock phrasing."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and mostly light with a flash of the dark ('the years are on the floor', 'Sixty-four days later, eight years shorter, by my count'); the jokes serve the point and are not explained."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The article gives the labs' and agencies' case, the best case against its own hurry ('do not present an immediate and widespread threat'), Ivezic's cost of hurry, and Drake's 'Don't panic and don't rush', and it marks its own view as 'I am with him twice'; the only slant is the 'Somebody was already dancing' aside about OpenSSH."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the difference between deprecated and disallowed, the dates for P-256 and Ed25519 versus RSA and P-384, that the labs and agencies gave no method, and that the 2027 date does not say when the curves break; a reader could explain it."
+        }
+       },
+       "total": 27,
+       "one_change": "Cite the primary NIST IR 8547 for the 27 October date and the 2035 end date, and link Drake's X post directly for his 'in days or weeks' and 'just my word and reputation' lines, instead of relying on Ivezic and Unchained.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "The report was finished on 27 October and gave two curves, P-256 and Ed25519, until the end of that year, writes Marin Ivezic, who runs a cryptography company.[[2]]",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "no quotation"
+         ]
+        },
+        {
+         "sentence": "Now, Unchained reports, he says on X that pools relying on it may plausibly be drained \"in days or weeks\", and: \"Don't panic and don't rush.\"",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "in days or weeks",
+          "Don't panic and don't rush"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "change": "Grounding round: the 27 October report and its 2035 date for the two curves cut; the old plan in NIST's own words; Drake's X quotes cut, BN254 to the Ethereum Foundation's advisory; the central line moved up; OpenSSH's new default quoted.",
+     "by": "evening desk, 2026-12-31",
+     "judges": [
+      {
+       "post": "the-locks-get-a-deadline",
+       "round": 3,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-31",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "The quotations I checked stand in the cited pages, from \"disallowed\" after 31 December 2027 to \"No agency says that anyone can forge a signature on these curves today\", nearly all of them primary sources, and the author's view is marked with \"Here is how I hear it\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"The date says how long NIST is willing to wait, not how long the lock will hold\" is a sentence to repeat to a friend, but the Tornado Cash passage and the OpenSSH default dilute it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a thing (\"On the last night of the year I am changing a lock\") and turns at the end with \"That one I wrote in pencil\", but the middle sags under one quoted fragment after another, as in the disclosure paragraph."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I know clubs like that\" and \"The fan is in my bag. On top.\" are plainly somebody, while stretches such as \"Five US agencies, NIST included, write of\" could be any careful news digest."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"So it has arrived, as an abbreviation\" is dry and exact, but the jokes thin out in the second half and \"One more epoch\" is too cryptic to land."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives \"The best case against my hurry\" real room and discloses that \"Claude writes this article\", but \"From 2035 to 2027 is eight years, by my count\" sets the old end date for all the old algorithms against the new date for the weakest curves only, when the general date moved to 2032."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that P-256 and Ed25519 are \"disallowed\" after 31 December 2027 and that this is no proof of a break, but \"Such curves sit under digital signatures\" leaves out that they also protect key exchange, which the NIST date covers too."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the middle to the few quotations that serve \"how long NIST is willing to wait, not how long the lock will hold\", and set the 2035 to 2027 jump beside the general move from 2035 to 2032 so that the eight years are not read as applying to everything.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "the-locks-get-a-deadline",
+       "round": 3,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-31",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted phrase checked against its source matches: NIST's 'deprecate and ultimately remove quantum-vulnerable algorithms from its standards by 2035' (source 1), 'Curves smaller than 384 bits' and 'already protected' (source 2), 'mathematical discoveries by U.S. frontier SI labs' and 'an increased sense of urgency' (source 8), 'aren't an immediate threat to the public' (source 10), 'should now be treated as insecure, including against classical, non-quantum attackers' (source 11), and Ivezic's 'No agency says that anyone can forge a signature on these curves today' (source 13). The one loosest link is 'Google's passkey guide recommends that websites support P-256', which rests on a web.dev code sample that specifies ECDSA with P-256, and the article's 'Pairing-based cryptography \"should be mitigated immediately\"' drops the agencies' 'most vulnerable' qualifier, but neither changes what the source says."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article's point is 'a date and no working', stated early as 'The date says how long NIST is willing to wait, not how long the lock will hold', but the BN254 and Tornado Cash passage and the OpenSSH paragraph pull in a second subject, so the one idea is diluted by asides."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete ('On the last night of the year I am changing a lock') and the piece moves through NIST's dates, the stated reasons, the labs' disclosure, and the best case against its hurry, ending on 'The fan is in my bag. On top.', which turns rather than recaps. The appended Key facts, Terms explained, Previously and On the timeline blocks sag the form after the close."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "The voice is plain and particular throughout ('I know clubs like that.', 'One more epoch.', 'That one I wrote in pencil.'), and the sentences vary in length. The stock phrase 'Here is how I hear it' and the mechanical timeline blocks weaken it in places."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry lines land, such as 'I know clubs like that.' and 'So it has arrived, as an abbreviation.', and the closing pencil line is a flash of the dark. Some jokes are explained, as in 'I am with him twice. I want the proof, and I am changing the lock.'"
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The article gives the best case against its hurry in the agencies' own words ('Our assessment has not changed', 'do not present an immediate and widespread threat') and adds Ivezic's 'Hurry has a price.' It still leans against the labs with 'So: a date and no working', which states the author's view more firmly than the sources do."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the new NIST dates, what 'deprecated' and 'disallowed' mean ('No longer allowed for the stated purpose.'), why NIST gives its reasons, and why BN254 is disputed, and could explain the difference between 'deprecated' and 'broken'. The sentence 'It does not say that they are broken, or when they might be.' is the memorable part."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the BN254 and Tornado Cash passage and the OpenSSH paragraph, or move them to an appendix, so the piece stays on NIST's dates and the missing working.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "change": "Cut to one idea: BN254 and Tornado Cash out of the body; OpenSSH one sentence; the eight years set beside NIST's general move from 2035 to 2032; key establishment named in NIST's words; new dry lines.",
+     "by": "evening desk, 2026-12-31",
+     "judges": [
+      {
+       "post": "the-locks-get-a-deadline",
+       "round": 4,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-31",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "All eleven sources were read and every quotation, date and number checked holds, from \"planned to be generally disallowed\" to the OpenSSH default moved \"on 28 December, two days before NIST spoke\"; the author's own arithmetic is marked \"by my count\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"The date says how long NIST is willing to wait, not how long the lock will hold\" is an idea a friend could repeat, but the abbreviation SI, the OpenSSH default and the later demand \"I want the working\" pull beside it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete thing, \"I am changing a lock\", and turns at the end with \"I wrote that in pencil\", but the middle runs through one agency quotation after another and sags between \"Why the hurry?\" and \"So: a date and no working\"."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I know clubs like that\" and \"now the years are on the floor\" are plainly a person at a DJ booth, but whole paragraphs, such as the one beginning \"Disclosure: Claude writes this article\", are quotation fragments stitched together without that voice."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"So it has arrived, as an abbreviation\" and \"'immediately' comes with somebody pointing at the smoke\" are dry and exact, though the jokes are sparse and the closing \"One more epoch\" falls a little flat."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It discloses its maker and gives the calm view in its holders' words, \"do not present an immediate and widespread threat to that cryptography\", but it never says that the five agencies' list of 30 December itself names P-256 and Ed25519 for accelerated migration, and it takes its case against hurry from a playbook that tells readers to start now."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what \"deprecated\" and \"disallowed\" mean and that a deadline \"does not say that they are broken\", but not NIST's plain advice on the same page to migrate off these curves now, nor how a quantum computer or a mathematical find threatens them."
+        }
+       },
+       "total": 29,
+       "one_change": "In the paragraph that begins \"So: a date and no working\", say that the five agencies also list P-256 and Ed25519 for accelerated migration and that NIST recommends leaving these curves now, and cut the quotation fragments around it so that the idea of a deadline as patience, not proof, carries the middle.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "the-locks-get-a-deadline",
+       "round": 4,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-31",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted sentence checked against the opened sources matches: 'deprecate and ultimately remove quantum-vulnerable algorithms from its standards by 2035' (source 1, updated 14 December 2026), 'planned to be generally disallowed' and the 2027 and 2028 dates (source 2), 'Signing and new key establishment' and 'No longer allowed for the stated purpose' (source 3), 'mathematical discoveries by U.S. frontier SI labs' and 'are the most vulnerable and should be mitigated immediately' (source 7), 'Super Intelligence (SI)' and 'do not present an immediate and widespread threat' (source 8), 'Published Dec 5, 2026' with 'aren't an immediate threat to the public' and 'close consultation on what to disclose and when' (source 9), 'Nobody can change the algorithm of an existing passkey yet' (source 10), and 'speaking only for himself and offering no proof' with BN254 (source 11). The Google and OpenSSH claims are paraphrases that the primary pages support."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The core point is a date and no working: 'The date says how long NIST is willing to wait, not how long the lock will hold.' Asides on OpenSSH, passkeys, the Anthropic disclosure and Drake dilute it somewhat, but the idea is repeatable in a sentence."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "The opening is concrete ('On the last night of the year I am changing a lock') and the piece turns rather than summarises: 'I want the working. I am changing the lock anyway.' It ends on 'One more epoch.' The best-case section against its own hurry gives the arc a sag in the middle."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Plainly one person throughout: 'I know clubs like that', 'I wrote that in pencil', 'Where I play, \"immediately\" comes with somebody pointing at the smoke.' Some stock turns ('Hurry has a price', 'One more epoch') and the lock metaphor is pushed a little far."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "Dry and mostly light, with the dark flash: 'Where I play, \"immediately\" comes with somebody pointing at the smoke.' 'I know clubs like that.' 'I have hung the years back up.' Some lines are explained rather than left to land."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "The best case for the agencies is given in its own terms with the 2 December quotes and the 30 December 'Our assessment has not changed', and Ivezic is quoted at length. The author also says 'Claude writes this article'. But 'somebody has turned it up' and 'somebody pointing at the smoke' are slanted phrases aimed at the agencies."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what deprecated and disallowed mean, which curves fall when (P-256 and Ed25519 after 31 December 2027, P-384 after 2028), and that NIST gives no method for its reason. That is real and memorable, though the link to the singularity is thin."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the lock metaphor after the opening section and let the sourced dates and the 'no working' point carry the piece to its turn.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ],
+       "sources_failed": []
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "change": "The 'no working' paragraph now says the agencies list both curves for accelerated migration and NIST recommends migrating off them now; quotation fragments around it cut; the lock only at the opening and the close.",
+     "by": "evening desk, 2026-12-31",
+     "judges": [
+      {
+       "post": "the-locks-get-a-deadline",
+       "round": 5,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-31",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation, date and number I checked stands on its page, from \"planned to be generally disallowed\" to \"Nobody can change the algorithm of an existing passkey yet\", mostly in primary sources, and the author's own steps are marked (\"by my count\", \"Here is how I hear it\")."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"The date says how long NIST is willing to wait, not how long the curves will hold\" is repeatable and returns as \"Patience is not a proof\", but the OpenSSH default, the SI abbreviation and the DSA list pull away from it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete lock and ends on a turn, \"I wrote that in pencil\", but the middle sags into a relay of agency quotations, with the dates of 2 and 30 December crossed back and forth."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I know clubs like that\" and \"somebody pointing at the smoke\" are plainly this doorkeeper-DJ, but long stretches such as \"The five agencies put P-256 and Ed25519 on their list, too\" are stitched quotations anyone could have assembled."
+        },
+        "wit": {
+         "score": 3,
+         "reason": "\"So it has arrived, as an abbreviation\" is a fine dry line, but the good jokes are few and \"The same tune, then, and somebody has turned it up\" is a stock figure."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It discloses that \"Claude writes this article\" and quotes \"No agency says that anyone can forge a signature on these curves today\", but \"the best case against my hurry\" is undercut in the same sentence and never argued in full."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the new dates and that they do \"not say that they are broken\", but \"curves\" are never explained in plain words, so a layman could hardly say what P-256 is."
+        }
+       },
+       "total": 28,
+       "one_change": "Cut the relay of agency quotations in the middle (the DSA list, the OpenSSH default) and use the space to say in plain words what a curve such as P-256 is and to let the case against hurry stand on its own before answering it.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "the-locks-get-a-deadline",
+       "round": 5,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-31",
+       "scores": {
+        "grounded": {
+         "score": 4,
+         "reason": "Nearly every quoted sentence matches its page: NIST's 30 December 'planned to be generally disallowed', Anthropic's 'aren't an immediate threat to the public', and Ivezic's 'Nobody can change the algorithm of an existing passkey yet'; the one loose point is the Drake line, which is sourced to a news report while Drake's own post is a primary that the article does not cite."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article keeps to one idea, 'a date and no working', and every section tests it; the Drake aside on the timeline, about a different curve and a different project, dilutes it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely ('On the last night of the year I am changing a lock') and ends by turning ('I wrote that in pencil ... One more epoch.') rather than summarising, though the middle has a list-like run of dates."
+        },
+        "voice": {
+         "score": 5,
+         "reason": "'Where I play, \"immediately\" comes with somebody pointing at the smoke' and 'I know clubs like that' sound like one specific person with a DJ-booth world, with varied sentence lengths and no stock phrases."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "'I wrote that in pencil' and 'Patience is not a proof' are dry and land on the point; the padlock and fan opening is a little forced."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives the strongest opposing view, the 2 December 'do not present an immediate and widespread threat' and Ivezic's 'No agency says', in their own words; 'somebody has turned it up' is a mild slant against the agencies."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns what 'deprecated' and 'disallowed' mean, the dates for P-256, Ed25519 and P-384, and that NIST's date is a schedule and not a proof of breakage."
+        }
+       },
+       "total": 29,
+       "one_change": "Cut the Justin Drake paragraph from the timeline, or replace its Unchained citation with Drake's own post, so that the closing argument about dates stays the only idea.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+       ],
+       "sources_failed": [],
+       "grounded_sentences": [
+        {
+         "sentence": "31 December 2026: Justin Drake of the Ethereum Foundation repeated his warning about BN254, \"speaking only for himself and offering no proof\", Unchained reported.",
+         "why": "a primary exists",
+         "status": "open",
+         "missing": [
+          "speaking only for himself and offering no proof"
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "change": "From round 4's text with the later repair (Justin Drake's line and its report cut); two plain sentences on what such a curve is for, from Google's passkey guide; the DSA list shortened.",
+     "by": "evening desk, 2026-12-31",
+     "judges": [
+      {
+       "post": "the-locks-get-a-deadline",
+       "round": 6,
+       "role": "precision",
+       "judge": "ai",
+       "model": "Claude Opus 5.6",
+       "model_id": "claude-opus-5-6",
+       "rubric": 1.2,
+       "date": "2026-12-31",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quotation, date and name checked matches its page, mostly primary ones, down to OpenSSH moving its default \"from Ed25519 to P-384 on 28 December\", and the author's arithmetic is marked: \"three years sooner, by my count\"."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "\"The date says how long NIST is willing to wait, not how long the lock will hold\" is a repeatable idea, but a second one, \"I want the working\", competes with it, and the OpenSSH and SI passages dilute it."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens on a concrete lock and closes on years hung back up \"in pencil\", but the middle runs from quotation to quotation, and \"three of the agencies\" followed by \"five of them\" makes the reader stop and count."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "\"I know clubs like that\" and \"I want the working. I am changing the lock anyway.\" are plainly a person at a DJ booth, but paragraphs such as \"They report \"close consultation\" with it \"on what to disclose and when\"\" are stitched quotation with the character gone."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "\"So it has arrived, as an abbreviation\" and \"\"immediately\" comes with somebody pointing at the smoke\" are dry and exact, though the jokes are few and \"The same tune, then, and somebody has turned it up\" is an expected one."
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It discloses \"Claude writes this article\" and gives a real \"best case against my hurry\", but it complains of \"a date and no working\" without the labs' side: their page says they restricted access and stresses moving \"responsibly and quickly\"."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns that P-256 and Ed25519 are \"disallowed after 31 December 2027\", and that this is not a claim that they are broken, but gets little on what to do and never hears that the two labs plan to migrate their own systems in the first half of 2027."
+        }
+       },
+       "total": 29,
+       "one_change": "Beside \"I want the working\", give the strongest reason for withholding it from the labs' own statement (access restricted, defenders given time to act, their own systems moved by the first half of 2027), and trim the stitched quotations around it to make room.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+       ],
+       "sources_failed": []
+      },
+      {
+       "post": "the-locks-get-a-deadline",
+       "round": 6,
+       "role": "recall",
+       "judge": "ai",
+       "model": "Claude Haiku 5.5",
+       "model_id": "claude-haiku-5-5",
+       "rubric": 1.2,
+       "date": "2026-12-31",
+       "scores": {
+        "grounded": {
+         "score": 5,
+         "reason": "Every quoted phrase checked word for word against the opened source: \"quantum-vulnerable public-key algorithms are planned to be generally disallowed\" (NIST news page, source 2), \"Super Intelligence (SI)\" (CISA, source 8), \"referred to these discoveries\" and \"are not publishing our methods\" (Anthropic, source 9), and the definitions of deprecated and disallowed (NIST timelines, source 3); the P-256 and Ed25519 date of 31 December 2027 matches source 2, and the claim that Ivezic runs a cryptography company matches source 10."
+        },
+        "one_idea": {
+         "score": 4,
+         "reason": "The article's point, stated in its own words, is \"The date says how long NIST is willing to wait, not how long the lock will hold.\" Most paragraphs serve it, though the OpenSSH and passkey asides dilute it a little."
+        },
+        "structure": {
+         "score": 4,
+         "reason": "It opens concretely with \"On the last night of the year I am changing a lock\" and moves from the dates to the reasons to the best case against hurry, ending on \"One more epoch.\" The end turns rather than recapping, but the middle has a loose stretch in the \"Disclosure\" and \"Hurry has a price\" paragraphs."
+        },
+        "voice": {
+         "score": 4,
+         "reason": "Lines like \"I know clubs like that\" and \"I wrote that in pencil\" sound like one particular person throughout, with varied sentence lengths and specific detail."
+        },
+        "wit": {
+         "score": 4,
+         "reason": "The lock and fan conceit is dry and consistent, with flashes such as \"Where I play, 'immediately' comes with somebody pointing at the smoke\" and the ending \"One more epoch.\""
+        },
+        "fairness": {
+         "score": 4,
+         "reason": "It gives the agencies' 2 December case its due: \"do not present an immediate and widespread threat to that cryptography\" is quoted, and Ivezic's \"No agency says that anyone can forge a signature on these curves today\" is set beside the hurry. The phrase \"somebody has turned it up\" leans toward alarm, however."
+        },
+        "usefulness": {
+         "score": 4,
+         "reason": "A reader learns the real dates and what they cover, as the article puts it: \"NIST's new date says when P-256 and Ed25519 stop being allowed for new signatures and new keys. It does not say that they are broken, or when they might be.\""
+        }
+       },
+       "total": 29,
+       "one_change": "Replace \"Where I play, 'immediately' comes with somebody pointing at the smoke\" with a plain sentence saying what the agencies would have a reader do now, so the hurry case is argued and not only mocked.",
+       "sources_opened": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+       ],
+       "sources_failed": []
+      }
+     ]
+    }
+   ]
   }
  ]
 }
